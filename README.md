@@ -4,7 +4,11 @@ Can repeating four pretrained layers help a small language model use the evidenc
 
 [Read the final paper (PDF)](paper/grounded-answers/grounded-answers.pdf) · [Version 1.0 release](https://github.com/lukifer23/LoopQwen-MLX/releases/tag/paper-v1.0) · [Run the standalone models](docs/STANDALONE_MIDDLE.md) · [Inspect the results and decision](RESEARCH_GOAL.md)
 
-## What the experiment found
+## LoopQwen v2
+
+**The v2 study closed at the registered two-miss stop.** The first fit gained 6.25 points on 24 development sources. On 28 disjoint sources the targeted correction scored 25.00% versus 34.72% for untouched Base. The second pass lost one strict edited-document answer on each checkpoint and fixed none. Broad parity, 15% relative improvement and replication remain unresolved. Both fitted checkpoints have verified standalone restores. [V2 draft paper](paper/loopqwen-v2/loopqwen-v2.pdf) · [Progress and paired results](docs/LOOPQWEN_V2_RESULTS.md) · [Run or restore v2](docs/LOOPQWEN_V2.md)
+
+## What the v1 experiment found
 
 The selected research checkpoint executes layers 12–15 twice, for 28 layer visits per token. Untouched Qwen Base uses 24. The loop retrieved a changed age that one pass misreported, but still omitted the requested subtraction. Its four-family development gain was **+2.08 percentage points** (paired 95% interval **−9.72 to +15.97**). The interval crosses the two-point deployment margin.
 

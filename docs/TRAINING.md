@@ -1,5 +1,9 @@
 # Training and reproduction
 
+## V2 fitting and retention
+
+Both registered native fits finished. Update 986 used 590,073 positions and correction update 676 used 360,511. The fitter retains the latest verified optimizer generation and its predecessor for each v2 run. The two-miss rule closed training. [Exact fit and restore commands](LOOPQWEN_V2.md) · [Development decisions](LOOPQWEN_V2_RESULTS.md) · [Storage guide](STORAGE.md)
+
 <a name="current-direct-study"></a>
 
 ## Reproduce the completed direct study

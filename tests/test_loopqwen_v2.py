@@ -66,3 +66,63 @@ def test_trajectory_requires_grounded_calculation_and_general_sql():
     }
     assert sql_pass("SELECT SUM(n) FROM jobs", sql)
     assert not sql_pass("SELECT 9", sql)
+
+
+def test_rotation_requires_two_valid_restart_generations(tmp_path):
+    import pytest
+
+    from loopqwen.io import digest, save
+    from scripts.loopqwen_v2_rotation import rotate
+
+    for n in range(1, 4):
+        path = tmp_path / f"step-{n:04d}"
+        path.mkdir()
+        for f in ("adapters", "optimizer"):
+            mx.save_safetensors(str(path / (f + ".safetensors")), {"x": mx.array([n])})
+        save(path / "registration.json", {"branch": "test"})
+        sha = {p.name: digest(p) for p in path.iterdir()}
+        save(path / "state.json", dict(step=n, identity={"seed": 1}, hashes=sha))
+    last = tmp_path / "step-0003"
+    save(
+        tmp_path / "latest.json",
+        dict(path=last.name, previous="step-0002", state=digest(last / "state.json")),
+    )
+    older = tmp_path / "step-0001"
+    prev = tmp_path / "step-0002/optimizer.safetensors"
+    data = prev.read_bytes()
+    prev.write_bytes(data[:-1])
+    with pytest.raises(ValueError):
+        rotate(tmp_path, apply=True)
+    assert older.exists()
+    prev.write_bytes(data)
+    assert rotate(tmp_path)["generations"][0]["name"] == older.name
+    rotate(tmp_path, apply=True)
+    assert not older.exists() and prev.exists() and last.exists()
+
+
+def test_cold_cache_checks_every_archived_and_restored_byte(tmp_path):
+    import subprocess
+    import tarfile
+    import pytest
+    import shutil
+
+    from loopqwen.io import digest
+    from scripts.loopqwen_feature_storage import check_archive
+
+    if not shutil.which("zstd"):
+        pytest.skip("zstd is required for the optional historical cache archive")
+    tensor = tmp_path / "00000.safetensors"
+    mx.save_safetensors(str(tensor), {"feature": mx.array([3, 1, 4])})
+    index = {tensor.name: dict(bytes=tensor.stat().st_size, sha256=digest(tensor))}
+    raw = tmp_path / "cache.tar"
+    with tarfile.open(raw, "w") as tar:
+        tar.add(tensor, arcname=tensor.name)
+    archive = tmp_path / "cache.tar.zst"
+    subprocess.run(["zstd", "-q", str(raw), "-o", str(archive)], check=True)
+    restored = tmp_path / "restored"
+    restored.mkdir()
+    check_archive(archive, index, restored)
+    assert (restored / tensor.name).read_bytes() == tensor.read_bytes()
+    index[tensor.name]["sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="Archived payload differs"):
+        check_archive(archive, index)

@@ -1,5 +1,11 @@
 # LoopQwen versus untouched Qwen Base
 
+## V2 decision
+
+The first fixed development screen gained 6.25 percentage points. Its one permitted correction lost 9.72 points on disjoint sources and gained zero complete tool jobs or supported edited-document answers over Base. The second visit also missed its strict gate on each checkpoint. This closes expansion, sealed confirmation, public parity and replication. [V2 paired results and verdicts](docs/LOOPQWEN_V2_RESULTS.md) · [V2 draft](paper/loopqwen-v2/loopqwen-v2.pdf)
+
+## Published v1 study
+
 The project evaluates one trained looped checkpoint against pinned, untouched Qwen3.5-0.8B-Base at ordinary depth. The study asked whether the loop could stay within two percentage points of Base overall and deliver materially better recall, executed tool work and time to a correct answer. The general improvement targets remain +5 and +10 points. Results on the two models quantify the effect of the complete training and architecture recipe. [Standing scope](research/diagnostics/middle-depth/direct-pair.md) · [Specialist thresholds](research/diagnostics/middle-depth/specialist-transfer.md) · [Final paper](paper/grounded-answers/grounded-answers.pdf)
 
 ## Development decision

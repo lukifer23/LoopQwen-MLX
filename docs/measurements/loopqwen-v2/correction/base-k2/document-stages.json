@@ -1,0 +1,270 @@
+{
+  "scope": "Descriptive diagnostic. Read generated thinking and visible output. Recall requires the needed source facts; relation requires the requested operation or rule; operands/condition require the relevant facts in their correct roles in that operation. Primary credit requires the supported delivered answer.",
+  "items": [
+    {
+      "arm": "base",
+      "source": "tickets",
+      "variant": "original",
+      "key": "e6763c2c9a561c5c",
+      "supported": true,
+      "evidence_recalled": true,
+      "correct_relation": true,
+      "correct_operands_or_condition": true,
+      "evidence": "Correctly checks payment and readiness."
+    },
+    {
+      "arm": "k2",
+      "source": "tickets",
+      "variant": "original",
+      "key": "4ff44e1b923bae81",
+      "supported": true,
+      "evidence_recalled": true,
+      "correct_relation": true,
+      "correct_operands_or_condition": true,
+      "evidence": "Identifies the only qualifying order from both prerequisites."
+    },
+    {
+      "arm": "base",
+      "source": "tickets",
+      "variant": "edited",
+      "key": "a7376575a17aa0e5",
+      "supported": true,
+      "evidence_recalled": true,
+      "correct_relation": true,
+      "correct_operands_or_condition": true,
+      "evidence": "Applies payment and readiness to all three orders."
+    },
+    {
+      "arm": "k2",
+      "source": "tickets",
+      "variant": "edited",
+      "key": "ad443c8c30701e5f",
+      "supported": false,
+      "evidence_recalled": true,
+      "correct_relation": true,
+      "correct_operands_or_condition": false,
+      "evidence": "Repeats the AND rule and statuses but selects an order missing a part."
+    },
+    {
+      "arm": "base",
+      "source": "leases",
+      "variant": "original",
+      "key": "3d547dde438e0293",
+      "supported": false,
+      "evidence_recalled": true,
+      "correct_relation": true,
+      "correct_operands_or_condition": false,
+      "evidence": "Recognizes six inclusive days and free days but adds the free allowance to the interval."
+    },
+    {
+      "arm": "k2",
+      "source": "leases",
+      "variant": "original",
+      "key": "4aaa1da02e2fe433",
+      "supported": false,
+      "evidence_recalled": false,
+      "correct_relation": false,
+      "correct_operands_or_condition": false,
+      "evidence": "Recalls two dates but omits the free allowance and interval calculation."
+    },
+    {
+      "arm": "base",
+      "source": "leases",
+      "variant": "edited",
+      "key": "090ac1c81ba84e4f",
+      "supported": false,
+      "evidence_recalled": true,
+      "correct_relation": true,
+      "correct_operands_or_condition": true,
+      "evidence": "Identifies the inclusive dates and both free days in its internal calculation."
+    },
+    {
+      "arm": "k2",
+      "source": "leases",
+      "variant": "edited",
+      "key": "853b5fdfd276e83b",
+      "supported": false,
+      "evidence_recalled": false,
+      "correct_relation": false,
+      "correct_operands_or_condition": false,
+      "evidence": "Gives a bare unsupported count."
+    },
+    {
+      "arm": "base",
+      "source": "haul",
+      "variant": "original",
+      "key": "090ac8ee888bb969",
+      "supported": false,
+      "evidence_recalled": true,
+      "correct_relation": true,
+      "correct_operands_or_condition": true,
+      "evidence": "Reaches the certified load and correct spare capacity in reasoning."
+    },
+    {
+      "arm": "k2",
+      "source": "haul",
+      "variant": "original",
+      "key": "2a97c7702e0912b1",
+      "supported": false,
+      "evidence_recalled": true,
+      "correct_relation": true,
+      "correct_operands_or_condition": false,
+      "evidence": "Recalls the inputs and the load operation, then uses the backup for the shortfall."
+    },
+    {
+      "arm": "base",
+      "source": "haul",
+      "variant": "edited",
+      "key": "2972c255aab4c381",
+      "supported": false,
+      "evidence_recalled": true,
+      "correct_relation": true,
+      "correct_operands_or_condition": true,
+      "evidence": "Computes 977 and compares to 940 before speculating about the backup."
+    },
+    {
+      "arm": "k2",
+      "source": "haul",
+      "variant": "edited",
+      "key": "92b3b27c5dea6bbb",
+      "supported": false,
+      "evidence_recalled": true,
+      "correct_relation": true,
+      "correct_operands_or_condition": true,
+      "evidence": "Selects the certified capacity and the right load operands but fails the arithmetic twice."
+    },
+    {
+      "arm": "base",
+      "source": "ribbon",
+      "variant": "original",
+      "key": "a34fb907e5754ef0",
+      "supported": false,
+      "evidence_recalled": true,
+      "correct_relation": true,
+      "correct_operands_or_condition": true,
+      "evidence": "Computes 19 and 21 using the correct faults and cutoff but treats 19 as meeting 20."
+    },
+    {
+      "arm": "k2",
+      "source": "ribbon",
+      "variant": "original",
+      "key": "7c2306c02d036599",
+      "supported": false,
+      "evidence_recalled": false,
+      "correct_relation": false,
+      "correct_operands_or_condition": false,
+      "evidence": "Gives an unsupported wrong score for both teams."
+    },
+    {
+      "arm": "base",
+      "source": "ribbon",
+      "variant": "edited",
+      "key": "a1daea1d06f9a281",
+      "supported": true,
+      "evidence_recalled": true,
+      "correct_relation": true,
+      "correct_operands_or_condition": true,
+      "evidence": "Applies both fault penalties and compares with the threshold."
+    },
+    {
+      "arm": "k2",
+      "source": "ribbon",
+      "variant": "edited",
+      "key": "ba0c15b5f471a64f",
+      "supported": false,
+      "evidence_recalled": false,
+      "correct_relation": false,
+      "correct_operands_or_condition": false,
+      "evidence": "Gives the raw score as the adjusted score."
+    },
+    {
+      "arm": "base",
+      "source": "transfer",
+      "variant": "original",
+      "key": "8c48d909a3130755",
+      "supported": false,
+      "evidence_recalled": true,
+      "correct_relation": true,
+      "correct_operands_or_condition": true,
+      "evidence": "Correctly includes sorting and derives five spare minutes in reasoning."
+    },
+    {
+      "arm": "k2",
+      "source": "transfer",
+      "variant": "original",
+      "key": "596818a36e43a7a6",
+      "supported": false,
+      "evidence_recalled": false,
+      "correct_relation": false,
+      "correct_operands_or_condition": false,
+      "evidence": "Uses elapsed arrival-to-departure time without the necessary sorting duration."
+    },
+    {
+      "arm": "base",
+      "source": "transfer",
+      "variant": "edited",
+      "key": "f1d76156b39dca1e",
+      "supported": false,
+      "evidence_recalled": true,
+      "correct_relation": true,
+      "correct_operands_or_condition": true,
+      "evidence": "Uses the sorting interval to reach 14:43 and compares with 14:40."
+    },
+    {
+      "arm": "k2",
+      "source": "transfer",
+      "variant": "edited",
+      "key": "7e97b26fdeee258a",
+      "supported": false,
+      "evidence_recalled": false,
+      "correct_relation": false,
+      "correct_operands_or_condition": false,
+      "evidence": "Omits sorting time and measures the arrival margin only."
+    },
+    {
+      "arm": "base",
+      "source": "forecast",
+      "variant": "original",
+      "key": "413f634756ed24dd",
+      "supported": false,
+      "evidence_recalled": true,
+      "correct_relation": true,
+      "correct_operands_or_condition": true,
+      "evidence": "Performs the correct adjustment and division in its reasoning."
+    },
+    {
+      "arm": "k2",
+      "source": "forecast",
+      "variant": "original",
+      "key": "dfbd9ca4e3a7ac7b",
+      "supported": false,
+      "evidence_recalled": false,
+      "correct_relation": false,
+      "correct_operands_or_condition": false,
+      "evidence": "Uses the undeducted number per box with no displayed operation."
+    },
+    {
+      "arm": "base",
+      "source": "forecast",
+      "variant": "edited",
+      "key": "2168d5c769085864",
+      "supported": false,
+      "evidence_recalled": true,
+      "correct_relation": true,
+      "correct_operands_or_condition": true,
+      "evidence": "Correctly deducts spoilage and divides before reconsidering."
+    },
+    {
+      "arm": "k2",
+      "source": "forecast",
+      "variant": "edited",
+      "key": "01fd8a67d1a38f87",
+      "supported": false,
+      "evidence_recalled": false,
+      "correct_relation": false,
+      "correct_operands_or_condition": false,
+      "evidence": "Gives the undeducted amount per box without figures."
+    }
+  ],
+  "judgments": "33da8b5a2a7ebac7031f2ebf5eec9519875647f8947dd3b56cec6718191beb7f"
+}

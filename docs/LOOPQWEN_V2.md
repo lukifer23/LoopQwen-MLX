@@ -135,3 +135,12 @@ data/standard-five/env/bin/python -m scripts.loopqwen_v2_public
 .venv/bin/python -m scripts.loopqwen_v2_overlap --correction
 .venv/bin/python -m scripts.loopqwen_v2_wording
 ```
+
+## Rebuild the draft paper
+
+From the repository root, Typst reads the committed paired decisions directly. Changing a gate or rerunning a screen requires reviewing the prose, figures and tables together. Update the results guide at the end of a fit or scoring stage, then reconcile the README and paper before a release. [Draft PDF](../paper/loopqwen-v2/loopqwen-v2.pdf) · [Source](../paper/loopqwen-v2/loopqwen-v2.typ) · [Storage policy and recovery](STORAGE.md)
+
+```sh
+uv sync --locked --group paper --group data --group dev
+.venv/bin/python -c "import typst; typst.compile('paper/loopqwen-v2/loopqwen-v2.typ', output='paper/loopqwen-v2/loopqwen-v2.pdf', root='.')"
+```

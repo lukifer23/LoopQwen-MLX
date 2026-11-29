@@ -1,5 +1,9 @@
 # Does recurrent depth improve grounded answers?
 
+## LoopQwen v2
+
+The v2 draft reports two completed native fits, source-paired development outcomes, same-weight recurrence and serving cost. The published v1 paper remains at its original tag. [V2 draft PDF](loopqwen-v2/loopqwen-v2.pdf) · [Typst source](loopqwen-v2/loopqwen-v2.typ) · [Reproduction guide](../docs/LOOPQWEN_V2.md)
+
 **lukifer23 and GPT 6.2 Astra** · Technical report, version 1.0 · 29 November 2026
 
 The two-pass checkpoint recovered a changed age in a complete novel but omitted the requested subtraction. Across four task families, its advantage over untouched Base depended on the output allowance. The registered 512-token comparison left overall parity unresolved. [Read the paper (14-page PDF)](grounded-answers/grounded-answers.pdf) · [Citable release](https://github.com/lukifer23/LoopQwen-MLX/releases/tag/paper-v1.0) · [Citation metadata](../CITATION.cff)

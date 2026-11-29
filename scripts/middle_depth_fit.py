@@ -131,6 +131,10 @@ def checkpoint(folder, model, opt, step, identity, log, seed, depth):
         pointer,
         dict(path=final.name, previous=previous, state=digest(final / "state.json")),
     )
+    if folder.is_relative_to(Path("checkpoints/loopqwen-v2")) and identity.get("branch"):
+        from scripts.loopqwen_v2_rotation import rotate
+
+        rotate(folder, apply=True)
     return final
 
 
