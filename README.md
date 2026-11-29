@@ -2,6 +2,18 @@
 
 Can repeating four pretrained layers help a small language model use the evidence it has read? LoopQwen tests that question on an **18 GiB Apple M3 Pro**, using native MLX, a Qwen3.5-0.8B text decoder, real tool callbacks and complete documents.
 
+## V2.1 research status
+
+**The v2.1 mechanism gate missed, with a real depth effect.** The selected checkpoint
+(step 491, 500,853 processed positions) solved 145/240 held-out three-transition cases
+at K3 versus 83/240 at K1, **+25.83 points** (paired 95% +17.50 to +34.58). Routing
+gained +21.25 and power +55.00; ledger stayed at 11.25%. K3 reached **60.42%**, below
+the registered 70% bar. A donor-state transplant produced no directed effect, K6 fell
+to 35.00% and was 7.50 points worse than K3, and free generation fell 7.37 points.
+Memory, curriculum and product were closed unopened. Storage/recovery, the native
+decoder and the portable verifier passed independently. [Results and verdicts](docs/LOOPQWEN_V21_RESULTS.md)
+· [Run guide](docs/LOOPQWEN_V21.md) · [Store](docs/STORE.md) · [Draft paper](paper/loopqwen-v21/loopqwen-v21.pdf)
+
 ## V2 research status
 
 **The v2 study closed after two development misses.** The trained two-pass candidate gained 6.25 percentage points over untouched Base on the first screen. The one permitted correction lost 9.72 points on fresh development sources. Neither checkpoint earned sealed confirmation. Broad parity and a verified 15% relative improvement remain open. [Development results and paired intervals](docs/LOOPQWEN_V2_RESULTS.md) · [V2 draft paper](paper/loopqwen-v2/loopqwen-v2.pdf)

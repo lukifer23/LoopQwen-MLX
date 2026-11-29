@@ -1,5 +1,34 @@
 # LoopQwen versus untouched Qwen Base
 
+## V2.1 research handoff
+
+The v2.1 mechanism branch is **closed after one miss**. A 4-12-8 decoder (frozen
+prelude 0-3, weight-tied body 4-15, frozen coda 16-23) was fitted from untouched Base
+to 500,853 positions and pinned at step 491. On 240 held-out three-transition cases the
+same weights solved **145 at K3 versus 83 at K1**, a paired **+25.83 points** (95%
++17.50 to +34.58); routing gained +21.25 and power +55.00, while ledger stayed at
+11.25%. K3 reached **60.42%**, below the registered 70% absolute bar. The donor-state
+intervention was null: the donor patch preferred the implied endpoint on 19/32 pairs,
+exactly the unpatched and same-state controls. K6 reached 35.00% and was 7.50 points
+worse than K3, so deeper-than-trained transfer failed. Free generation fell from 21.05%
+to 13.68%. The permitted repair was not used; the branch was closed by direction with
+three independent gate failures. [Results](docs/LOOPQWEN_V21_RESULTS.md) · [Registration](research/diagnostics/loopqwen-v21/registration.md) · [Gate receipt](docs/measurements/loopqwen-v21/mechanism/gate.json)
+
+**What was demonstrated.** More recurrent depth improved ordered three-transition
+endpoint accuracy, with a large effect on routing and power. **What was not:** a
+single-vector carried-state transplant did not transfer the computation, the loop
+degraded beyond its trained depth, and free-form delivery got worse. The memory,
+matched-time curriculum and product branches were not opened because the mechanism
+prerequisite failed. Storage/recovery, the native decoder and the portable wasm
+verifier passed independently and remain runnable. [Run guide](docs/LOOPQWEN_V21.md) · [Store](docs/STORE.md)
+
+**A next experiment, if v2.1 is reopened.** Test the carried-state hypothesis with an
+intervention that patches the whole carried state or uses the trained state readout to
+locate where the intermediate value lives, rather than one boundary vector. Train an
+explicit continuation objective before expecting K4/K6. Give the ledger family its own
+intermediate arithmetic supervision. Keep the 70% absolute bar and the K6 extrapolation
+test unchanged.
+
 ## V2 research handoff
 
 The registered branch is **closed**. Native MLX qualification, two fits, two development screens, same-weight pass comparisons and offline CLI restores finished. The six-family development effect against untouched Qwen3.5-0.8B-Base was +6.25 points at update 986 (95% interval −16.67 to +27.08) and −9.72 at correction update 676 (−23.61 to +2.78). Each screen required at least +8 points and additional complete tool jobs and material-edit answers on at least two independent sources apiece. Both fits missed all three conditions and passed ordinary preservation. The 35 charged attempts used 1.12 of 24 native worker-hours. The two-miss rule ended the study. [Frozen registration](research/diagnostics/loopqwen-v2/registration.md) · [Final gate receipts](docs/measurements/loopqwen-v2/study-decision.json) · [Worker ledger](docs/measurements/loopqwen-v2/worker-manifest.json)

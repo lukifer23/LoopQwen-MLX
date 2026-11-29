@@ -162,6 +162,10 @@ def open_assistant(args):
         from .io import digest, read
 
         spec = read(bundle)
+        if spec.get("schema") == 5:
+            from .v21 import load_bundle
+
+            return load_bundle(args.checkpoint, spec)
         if (
             spec["schema"] not in (1, 2, 3)
             or spec["base_revision"] != REVISION

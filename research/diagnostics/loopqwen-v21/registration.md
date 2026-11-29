@@ -55,7 +55,7 @@ separate and are never pooled with the product estimate.
   2,916,897, under the 6M ceiling. The readout is never exported for serving.
 - Re-entry for pass `p>=1`: `h_p = h_{p-1} + sigmoid(a) * (A - h_{p-1})`, where `A`
   is the frozen prelude state of the same token position. `a` initialized so the
-  blend starts at 0.5 and is learned. Pass 0 has no blend, so K1 equals Base at
+  blend starts at 0.2 and is learned. Pass 0 has no blend, so K1 equals Base at
   initialization exactly.
 - The coda reads the actual last recurrent state. K is fixed for the whole sequence
   or tool conversation. K1, K2, K3, K4, K6, K8 cost 24, 36, 48, 60, 84, 108 decoder
@@ -250,3 +250,14 @@ machine-readable stage state and final decision; a v2.1 paper draft and updated 
 docs with a separate verdict for storage and recovery, carried computation,
 deeper-than-trained transfer, memory, matched-time curriculum and broad product quality,
 each with its measured cost and any unresolved condition.
+
+## Pre-fit implementation corrections
+
+- **2026-11-29, before the first v2.1 update.** The anchor blend is initialized at
+  0.2 rather than 0.5. A 0.5 blend replaces half of the carried state on the first
+  re-entry and makes untrained K2/K3 nearly random; 0.2 keeps the first re-entry near
+  the ordinary path while remaining a learned, bounded convex blend. K1 is unchanged.
+- **2026-11-29, before the first v2.1 update.** The registered body adapter count is
+  2,359,296, not 2,162,688: the Qwen attention output projection has a 2,048-wide
+  input because of its output gate. The training-only state readout is 557,600
+  parameters. Total trainable 2,916,897, under the 6M ceiling.

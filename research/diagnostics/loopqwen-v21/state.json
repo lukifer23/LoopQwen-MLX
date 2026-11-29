@@ -44,8 +44,19 @@
       ]
     },
     "mechanism": {
-      "status": "pending",
-      "gate": "registered H1/H2/intervention gate"
+      "status": "missed",
+      "gate": "registered H1/H2/intervention gate",
+      "receipt": "e62de5286464f6d6d50584e923fe09d2eac68feba3a35dbfe5bbfbdb26841bcf",
+      "fit_receipt": "73505f69dc70801df72db9c6abfb14c88e47f692526da626930a2633961790e6",
+      "grades": "1d30d17df57dd75c9edf6d5278f3a6abffc8c28428d62c9c569c5b004a07c27b",
+      "selected_pin": "pins/mechanism/0.5m",
+      "notes": [
+        "K3-K1 +25.83 points, pooled 95% +17.50 to +34.58; two of three families >= +10 points; K3 60.42% below the 70% bar.",
+        "K6 35.00% and -7.50 points versus K3; degradation at K4/K6.",
+        "Donor-state intervention null: 19/32 donor, 19/32 unpatched, 19/32 same-state, 18/32 noise.",
+        "Expansion was stopped at the 500k pin by direction; generations 694 and 695 are not the selected checkpoint.",
+        "The permitted repair was not used; three independent gate conditions failed."
+      ]
     },
     "memory": {
       "status": "closed_prerequisite",
@@ -60,17 +71,17 @@
       "gate": "registered development, recurrence and sealed bars"
     },
     "docs": {
-      "status": "pending",
-      "gate": "settled receipts and verdicts"
+      "status": "running",
+      "gate": "settled receipts, guide, README, state, paper and remote publication"
     }
   },
   "worker_seconds": {
     "core": {
-      "profile": 99.28,
-      "mechanism": 0,
-      "broad": 0,
-      "eval": 0,
-      "verify": 0
+      "profile": 99.3,
+      "mechanism": 4215.0,
+      "broad": 0.0,
+      "eval": 0.0,
+      "verify": 0.0
     },
     "extension": {
       "memory": 0,
@@ -90,7 +101,33 @@
   },
   "artifacts": {
     "decoder_trainables": "8a7fc766bf934db549bc76e773eefd1cb2f7eedd2b11041014fec7292da642e5",
-    "world_cohorts": "db2b2254958689a3592286077f3ef8f3c3696328867bc2c740bbc89cb1618c5b"
+    "world_cohorts": "db2b2254958689a3592286077f3ef8f3c3696328867bc2c740bbc89cb1618c5b",
+    "fit_500k": "73505f69dc70801df72db9c6abfb14c88e47f692526da626930a2633961790e6",
+    "gate": "e62de5286464f6d6d50584e923fe09d2eac68feba3a35dbfe5bbfbdb26841bcf",
+    "grades": "1d30d17df57dd75c9edf6d5278f3a6abffc8c28428d62c9c569c5b004a07c27b",
+    "worlds": "db2b2254958689a3592286077f3ef8f3c3696328867bc2c740bbc89cb1618c5b",
+    "store_receipts": "3f230e8dc39b402ae80888023b8961ce6c95f87562be4f19b566798729537607"
   },
-  "decisions": []
+  "decisions": [
+    {
+      "at": "2026-11-29",
+      "stage": "mechanism",
+      "decision": "missed",
+      "detail": "Registered gate missed on absolute K3 accuracy (60.42% < 70%), K6 extrapolation (35.00%, -7.50 points vs K3) and the donor-state intervention (0.0 donor-unpatched). Extra depth improved three-transition endpoints +25.83 points.",
+      "receipt": "e62de5286464f6d6d50584e923fe09d2eac68feba3a35dbfe5bbfbdb26841bcf"
+    },
+    {
+      "at": "2026-11-29",
+      "stage": "mechanism",
+      "decision": "expansion_stopped",
+      "detail": "The registered early signal passed at 500k; expansion began and was stopped at the 500k pin by run direction. Later generations 694/695 were not selected.",
+      "receipt": "73505f69dc70801df72db9c6abfb14c88e47f692526da626930a2633961790e6"
+    },
+    {
+      "at": "2026-11-29",
+      "stage": "memory|curriculum|product",
+      "decision": "closed_prerequisite",
+      "detail": "The mechanism prerequisite failed; no memory, curriculum or product cohort was opened."
+    }
+  ]
 }

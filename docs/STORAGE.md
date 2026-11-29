@@ -1,5 +1,8 @@
 # Project storage
 
+The v2.1 dedicated store, its fault qualification and its cleanup policy are in
+[the v2.1 store guide](STORE.md). The historical restore paths below remain valid.
+
 The v2-focused checkout contains **39.21 GiB of file contents**. APFS reports **28.72 GiB of private regular-file allocation**. The latest cleanup reduced apparent contents by 44.81 GiB. Free space on the Mac rose from **131.85 to 148.54 GiB**, a **16.69 GiB** gain. The volume also serves other processes. Across both cleanup rounds the checkout went from 129.91 to 39.21 GiB apparent. [Current measurement](measurements/loopqwen-v2/storage/checkout-v2-focused.json) · [Previous measurement](measurements/loopqwen-v2/storage/checkout-after-eviction.json) · [Volume readings](measurements/loopqwen-v2/storage/v2-focus-volume.json)
 
 | Working directory | Allocated sum including clones, GiB | APFS private regular files, GiB |

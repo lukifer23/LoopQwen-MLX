@@ -1,5 +1,15 @@
 # Research decisions
 
+## v2.1 close and the next question
+
+The v2.1 mechanism gate missed after a real depth effect: K3 solved 60.42% of
+three-transition cases versus 34.58% for K1, but the 70% absolute bar, K6 extrapolation
+and the donor-state intervention failed. Do not spend the remaining core allowance on
+memory, curriculum or product from this checkpoint. If reopened, first make the
+carried-state test load-bearing (patch the whole carried state or locate the state with
+the trained readout), then train an explicit continuation objective before K4/K6. Keep
+the registered thresholds. [Verdicts](LOOPQWEN_V21_RESULTS.md) · [Open handoff](../RESEARCH_GOAL.md#v21-research-handoff)
+
 The registered v2 branch closed after the permitted correction missed its development gate. The research handoff describes a possible new experiment on operand roles, operation choice and verified delivery. Reproduction uses the archived fits. [Open research questions](../RESEARCH_GOAL.md#v2-research-handoff) · [Reproduction commands](LOOPQWEN_V2.md)
 
 The entries below preserve earlier research decisions.

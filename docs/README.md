@@ -2,6 +2,7 @@
 
 | To reproduce or inspect | Start here |
 |---|---|
+| Understand the v2.1 mechanism result | [Results and verdicts](LOOPQWEN_V21_RESULTS.md) · [Run guide](LOOPQWEN_V21.md) · [Store](STORE.md) · [Draft](../paper/loopqwen-v21/loopqwen-v21.pdf) |
 | Understand the v2 stop and open research questions | [Research handoff](../RESEARCH_GOAL.md#v2-research-handoff) · [Development scores and gate verdicts](LOOPQWEN_V2_RESULTS.md) · [V2 draft](../paper/loopqwen-v2/loopqwen-v2.pdf) |
 | Run, restore or reproduce v2 | [Native MLX setup, checkpoints and CLI replay](LOOPQWEN_V2.md) · [Disk usage and recovery](STORAGE.md) |
 | Read or cite the published v1 experiment | [Final paper, figures and build instructions](../paper/README.md) · [Citation](../CITATION.cff) |

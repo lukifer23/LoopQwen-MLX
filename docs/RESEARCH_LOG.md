@@ -1,5 +1,17 @@
 # Research ledger
 
+## November 29, 2026 · LoopQwen v2.1 mechanism gate misses
+
+A 4-12-8 recurrent decoder trained from untouched Base to 500,853 positions solved
+145/240 held-out three-transition cases at K3 versus 83/240 at K1 (+25.83 points, paired
+95% +17.50 to +34.58), with routing +21.25 and power +55.00. K3 reached 60.42%, below
+the 70% bar; the ledger family stayed at 11.25%. The donor-state transplant was null
+(19/32 for donor, unpatched and same-state), K6 fell to 35.00% and was 7.50 points worse
+than K3, and free generation fell 7.37 points. The memory, matched-time curriculum and
+product branches closed on the failed prerequisite. The permitted repair was not used;
+the run was closed at the selected milestone by direction. Storage/recovery, the native
+decoder and the wasm verifier passed. [Results](LOOPQWEN_V21_RESULTS.md) · [Registration](../research/diagnostics/loopqwen-v21/registration.md) · [Gate](../docs/measurements/loopqwen-v21/mechanism/gate.json)
+
 ## November 29, 2026 · LoopQwen v2 closes at development
 
 Both fitted checkpoints and their recovery generations have been archived. The first six-family development screen gained 6.25 points against untouched Base. The correction lost 9.72 on a disjoint cohort. Both missed the registered improvement in complete tool jobs and supported material edits. The second visit failed its same-weight test on each checkpoint. Confirmation used zero worker time. [Current handoff](../RESEARCH_GOAL.md#v2-research-handoff) · [Decisions and costs](LOOPQWEN_V2_RESULTS.md) · [Storage and restoration](STORAGE.md)

@@ -1,0 +1,148 @@
+{
+  "passed": false,
+  "gates": {
+    "k3_minus_k1_10pp_two_families": true,
+    "k3_minus_k1_positive_lower": true,
+    "k3_absolute_70": false,
+    "k6_minus_k3_positive_lower": false,
+    "k6_absolute_50": false,
+    "intervention_beats_controls": false,
+    "free_generation_above_chance": true
+  },
+  "primary": {
+    "k3_minus_k1": {
+      "mean": 0.25833333333333336,
+      "low": 0.175,
+      "high": 0.3458333333333333,
+      "n": 120
+    },
+    "families": {
+      "routing": {
+        "mean": 0.2125,
+        "low": 0.075,
+        "high": 0.3625,
+        "n": 40
+      },
+      "ledger": {
+        "mean": 0.0125,
+        "low": -0.075,
+        "high": 0.1125,
+        "n": 40
+      },
+      "power": {
+        "mean": 0.55,
+        "low": 0.4,
+        "high": 0.7,
+        "n": 40
+      }
+    },
+    "k3_accuracy": 0.6041666666666666,
+    "family_k3": {
+      "routing": {
+        "correct": 56,
+        "total": 80,
+        "accuracy": 0.7
+      },
+      "ledger": {
+        "correct": 9,
+        "total": 80,
+        "accuracy": 0.1125
+      },
+      "power": {
+        "correct": 80,
+        "total": 80,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "extrapolation": {
+    "k6_minus_k3": {
+      "mean": -0.075,
+      "low": -0.12083333333333333,
+      "high": -0.03333333333333333,
+      "n": 120
+    },
+    "k6_accuracy": 0.35,
+    "families": {
+      "routing": {
+        "mean": -0.2,
+        "low": -0.3,
+        "high": -0.1,
+        "n": 40
+      },
+      "ledger": {
+        "mean": -0.0375,
+        "low": -0.1,
+        "high": 0.0,
+        "n": 40
+      },
+      "power": {
+        "mean": 0.0125,
+        "low": 0.0,
+        "high": 0.0375,
+        "n": 40
+      }
+    }
+  },
+  "degradation_three_transition": {
+    "1": 0.3333333333333333,
+    "2": 0.5416666666666666,
+    "3": 0.625,
+    "4": 0.5,
+    "6": 0.4083333333333333
+  },
+  "natural": {
+    "probe": {
+      "1": 0.4342105263157895,
+      "3": 0.4631578947368421
+    },
+    "free": {
+      "1": 0.21052631578947367,
+      "3": 0.1368421052631579
+    }
+  },
+  "interventions": {
+    "unpatched": {
+      "implied_wins": 19,
+      "total": 32,
+      "rate": 0.59375,
+      "mean_margin": 0.22905898289519477
+    },
+    "donor": {
+      "implied_wins": 19,
+      "total": 32,
+      "rate": 0.59375,
+      "mean_margin": 0.23593146709129975
+    },
+    "noise": {
+      "implied_wins": 18,
+      "total": 32,
+      "rate": 0.5625,
+      "mean_margin": 0.17886463266913744
+    },
+    "same_state": {
+      "implied_wins": 19,
+      "total": 32,
+      "rate": 0.59375,
+      "mean_margin": 0.23101382811600146
+    }
+  },
+  "intervention_patch_minus_unpatched": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "n": 32
+  },
+  "generation": "921e4d491c1f6f0d12e2100ee46f25fc38370e922364317cef7051a743750176",
+  "step": 491,
+  "positions": 500853,
+  "cost": {
+    "peak_bytes": 8,
+    "generations": 0
+  },
+  "verdict": "The registered mechanism gate missed. Extra passes improved three-transition endpoint accuracy but the donor-state intervention did not beat its controls, K6 did not exceed K3, and free generation did not improve.",
+  "grades_sha256": "1d30d17df57dd75c9edf6d5278f3a6abffc8c28428d62c9c569c5b004a07c27b",
+  "recomputed_from_grades": true,
+  "selected_pin": "pins/mechanism-0.5m",
+  "fit_receipt": "73505f69dc70801df72db9c6abfb14c88e47f692526da626930a2633961790e6"
+}

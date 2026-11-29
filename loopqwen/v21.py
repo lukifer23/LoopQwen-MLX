@@ -131,7 +131,7 @@ class V21Cache(SiteCache):
 class V21Model(LoopedModel):
     """Subclass so cache and export helpers share the historical interface."""
 
-    def __init__(self, text, span=None, *, registers=False, alpha=0.5, readout=True):
+    def __init__(self, text, span=None, *, registers=False, alpha=0.2, readout=True):
         nn.Module.__init__(self)
         self._generation = object()
         self.text = text
@@ -205,7 +205,7 @@ class V21Model(LoopedModel):
                 observer("exit", physical, h)
         return self.coda(h, cache, window_size)
 
-    def pass_states(self, ids, passes, observer=None):
+    def pass_states(self, ids, passes, observer=None, patch=None):
         """Uncached training exits. No target token or gold state enters the graph."""
         h = self.text.model.embed_tokens(ids)
         anchor = self.prelude(h)
@@ -214,6 +214,8 @@ class V21Model(LoopedModel):
         states = []
         for physical in range(passes):
             h, registers = self._pass(h, anchor, registers, physical, None, None)
+            if patch is not None:
+                h = patch(h, physical)
             if observer is not None:
                 observer("exit", physical, h)
             states.append(h)
@@ -229,7 +231,7 @@ def locate(layer, name):
     raise ValueError(name)
 
 
-def install(text, *, passes=3, seed=2141, registers=False, readout=True, alpha=0.5):
+def install(text, *, passes=3, seed=2141, registers=False, readout=True, alpha=0.2):
     """Freeze the prelude, coda and head; attach shared body adapters and readout."""
     text.freeze()
     model = V21Model(
@@ -315,9 +317,14 @@ def load_v21(directory, spec, *, readout=False):
         seed=spec.get("seed", 2141),
         registers=spec.get("registers", False),
         readout=readout,
-        alpha=spec.get("alpha_init", 0.5),
+        alpha=spec.get("alpha_init", 0.2),
     )
     weights = mx.load(str(path))
+    weights = {
+        name: value
+        for name, value in weights.items()
+        if not name.startswith("state_readout.")
+    }
     expected = dict(tree_flatten(model.trainable_parameters()))
     if weights.keys() != expected.keys() or any(
         value.shape != expected[key].shape or value.dtype != expected[key].dtype

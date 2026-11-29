@@ -1,5 +1,13 @@
 # Local results on Apple M3 Pro
 
+## LoopQwen v2.1
+
+The selected 500k checkpoint improved held-out three-transition endpoint accuracy from
+34.58% at K1 to 60.42% at K3 (**+25.83 points**, paired 95% +17.50 to +34.58) but missed
+the registered 70% absolute bar. A donor-state transplant produced no directed effect,
+K6 scored 35.00% and was 7.50 points worse than K3, and free generation fell from 21.05%
+to 13.68%. The memory, curriculum and product branches closed unopened. [Results and verdicts](LOOPQWEN_V21_RESULTS.md) · [Run guide](LOOPQWEN_V21.md) · [Store](STORE.md)
+
 ## LoopQwen v2
 
 The targeted correction scored 25.00% against 34.72% for untouched Base across six equally weighted families on development sources. Confirmation and public parity closed before scoring. The results guide gives both checkpoints’ paired intervals, real tool trajectories and same-weight second-pass outcomes. [V2 results](LOOPQWEN_V2_RESULTS.md) · [Open questions](../RESEARCH_GOAL.md#v2-research-handoff)
