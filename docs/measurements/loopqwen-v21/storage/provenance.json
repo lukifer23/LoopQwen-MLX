@@ -1,0 +1,377 @@
+{
+  "as_of": "2026-11-29T20:59:58.346101+00:00",
+  "checkout": {
+    "logical_bytes": 40749677592,
+    "allocated_bytes_unique_inode": 40862711808,
+    "apfs_private_bytes": 27830845440,
+    "free_bytes": 159220436992,
+    "volume_total_bytes": 494384795648
+  },
+  "method": "Logical bytes count file contents once per name. Allocated bytes count each inode once. APFS private allocation excludes shared clone extents and can include inodes hard-linked outside the tree. None of the three is an exact deletion forecast; free space is the observed volume value.",
+  "minimum_reported_bytes": 104857600,
+  "artifacts": [
+    {
+      "path": ".venv",
+      "files": 10222,
+      "logical_bytes": 681462242,
+      "allocated_bytes": 712978432,
+      "apfs_private_bytes": 100638720,
+      "class": "python_environment",
+      "protected": false,
+      "origin": "Locked virtual environment.",
+      "restore": "uv sync --locked --group data --group dev",
+      "children": [
+        {
+          "path": ".venv/lib",
+          "files": 10167,
+          "logical_bytes": 659165245,
+          "class": "python_environment",
+          "protected": false,
+          "origin": "Locked virtual environment.",
+          "restore": "uv sync --locked --group data --group dev"
+        }
+      ]
+    },
+    {
+      "path": "checkpoints",
+      "files": 3486,
+      "logical_bytes": 11933957913,
+      "allocated_bytes": 11942543360,
+      "apfs_private_bytes": 11276836864,
+      "class": "historical_checkpoint",
+      "protected": true,
+      "origin": "Historical optimizer generations.",
+      "restore": "Lineage transport under research/results; review before any removal",
+      "children": [
+        {
+          "path": "checkpoints/extended_dense",
+          "files": 32,
+          "logical_bytes": 162960198,
+          "class": "historical_checkpoint",
+          "protected": true,
+          "origin": "Historical optimizer generations.",
+          "restore": "Lineage transport under research/results; review before any removal"
+        },
+        {
+          "path": "checkpoints/extended_loop",
+          "files": 32,
+          "logical_bytes": 162957934,
+          "class": "historical_checkpoint",
+          "protected": true,
+          "origin": "Historical optimizer generations.",
+          "restore": "Lineage transport under research/results; review before any removal"
+        },
+        {
+          "path": "checkpoints/middle-depth",
+          "files": 533,
+          "logical_bytes": 671878567,
+          "class": "middepth_fitted_generations",
+          "protected": true,
+          "origin": "v1 middle-depth fits.",
+          "restore": "research/results/middle-depth-576 transport"
+        },
+        {
+          "path": "checkpoints/p3_dense",
+          "files": 56,
+          "logical_bytes": 276364045,
+          "class": "historical_checkpoint",
+          "protected": true,
+          "origin": "Historical optimizer generations.",
+          "restore": "Lineage transport under research/results; review before any removal"
+        },
+        {
+          "path": "checkpoints/p3_direct",
+          "files": 31,
+          "logical_bytes": 132997263,
+          "class": "historical_checkpoint",
+          "protected": true,
+          "origin": "Historical optimizer generations.",
+          "restore": "Lineage transport under research/results; review before any removal"
+        },
+        {
+          "path": "checkpoints/p3_learn1",
+          "files": 62,
+          "logical_bytes": 310774705,
+          "class": "historical_checkpoint",
+          "protected": true,
+          "origin": "Historical optimizer generations.",
+          "restore": "Lineage transport under research/results; review before any removal"
+        },
+        {
+          "path": "checkpoints/p4_109_dense",
+          "files": 61,
+          "logical_bytes": 328719822,
+          "class": "historical_checkpoint",
+          "protected": true,
+          "origin": "Historical optimizer generations.",
+          "restore": "Lineage transport under research/results; review before any removal"
+        },
+        {
+          "path": "checkpoints/p4_109_gated",
+          "files": 46,
+          "logical_bytes": 231787872,
+          "class": "historical_checkpoint",
+          "protected": true,
+          "origin": "Historical optimizer generations.",
+          "restore": "Lineage transport under research/results; review before any removal"
+        },
+        {
+          "path": "checkpoints/p5_109_full",
+          "files": 32,
+          "logical_bytes": 148490624,
+          "class": "historical_checkpoint",
+          "protected": true,
+          "origin": "Historical optimizer generations.",
+          "restore": "Lineage transport under research/results; review before any removal"
+        },
+        {
+          "path": "checkpoints/p5_109_middle",
+          "files": 32,
+          "logical_bytes": 148493232,
+          "class": "historical_checkpoint",
+          "protected": true,
+          "origin": "Historical optimizer generations.",
+          "restore": "Lineage transport under research/results; review before any removal"
+        },
+        {
+          "path": "checkpoints/p5_109_multi",
+          "files": 32,
+          "logical_bytes": 148902148,
+          "class": "historical_checkpoint",
+          "protected": true,
+          "origin": "Historical optimizer generations.",
+          "restore": "Lineage transport under research/results; review before any removal"
+        },
+        {
+          "path": "checkpoints/p5_109_recurrent",
+          "files": 32,
+          "logical_bytes": 148580653,
+          "class": "historical_checkpoint",
+          "protected": true,
+          "origin": "Historical optimizer generations.",
+          "restore": "Lineage transport under research/results; review before any removal"
+        },
+        {
+          "path": "checkpoints/p5_109_terminal",
+          "files": 32,
+          "logical_bytes": 148492715,
+          "class": "historical_checkpoint",
+          "protected": true,
+          "origin": "Historical optimizer generations.",
+          "restore": "Lineage transport under research/results; review before any removal"
+        },
+        {
+          "path": "checkpoints/phase6",
+          "files": 100,
+          "logical_bytes": 414463740,
+          "class": "historical_phase_fit",
+          "protected": true,
+          "origin": "Published phase fit checkpoints.",
+          "restore": "research/results/<phase lineage> transport"
+        },
+        {
+          "path": "checkpoints/pilot_dense",
+          "files": 26,
+          "logical_bytes": 129065852,
+          "class": "historical_checkpoint",
+          "protected": true,
+          "origin": "Historical optimizer generations.",
+          "restore": "Lineage transport under research/results; review before any removal"
+        },
+        {
+          "path": "checkpoints/pilot_loop",
+          "files": 26,
+          "logical_bytes": 129065778,
+          "class": "historical_checkpoint",
+          "protected": true,
+          "origin": "Historical optimizer generations.",
+          "restore": "Lineage transport under research/results; review before any removal"
+        },
+        {
+          "path": "checkpoints/research",
+          "files": 1781,
+          "logical_bytes": 6728160069,
+          "class": "historical_fitted_generations",
+          "protected": true,
+          "origin": "Historical research fits recorded under research/results.",
+          "restore": "Restore from research/results/<lineage> transport; see docs/STORAGE.md"
+        }
+      ]
+    },
+    {
+      "path": "data",
+      "files": 27660,
+      "logical_bytes": 3871436167,
+      "allocated_bytes": 3959164928,
+      "apfs_private_bytes": 3493048320,
+      "class": "generated_or_external_data",
+      "protected": true,
+      "origin": "Tokenized pilots, external corpora or generated panels.",
+      "restore": "Rebuild from the recorded source manifest; review before any removal",
+      "children": [
+        {
+          "path": "data/research_external",
+          "files": 1302,
+          "logical_bytes": 3066578706,
+          "class": "external_corpus",
+          "protected": true,
+          "origin": "Pinned upstream research corpora.",
+          "restore": "scripts.loopqwen_restore_download or the upstream release URL"
+        },
+        {
+          "path": "data/smoltalk2-fc6cc210",
+          "files": 4,
+          "logical_bytes": 299157578,
+          "class": "generated_or_external_data",
+          "protected": true,
+          "origin": "Tokenized pilots, external corpora or generated panels.",
+          "restore": "Rebuild from the recorded source manifest; review before any removal"
+        },
+        {
+          "path": "data/standard-five",
+          "files": 26300,
+          "logical_bytes": 435321794,
+          "class": "generated_or_external_data",
+          "protected": true,
+          "origin": "Tokenized pilots, external corpora or generated panels.",
+          "restore": "Rebuild from the recorded source manifest; review before any removal"
+        }
+      ]
+    },
+    {
+      "path": "docs",
+      "files": 3245,
+      "logical_bytes": 198055933,
+      "allocated_bytes": 206016512,
+      "apfs_private_bytes": 206016512,
+      "class": "documentation",
+      "protected": true,
+      "origin": "Project documentation.",
+      "restore": "Tracked in Git",
+      "children": [
+        {
+          "path": "docs/measurements",
+          "files": 3176,
+          "logical_bytes": 197316331,
+          "class": "measurement_receipt",
+          "protected": true,
+          "origin": "Settled measurement receipts.",
+          "restore": "Tracked in Git"
+        }
+      ]
+    },
+    {
+      "path": "exports",
+      "files": 134,
+      "logical_bytes": 19192875660,
+      "allocated_bytes": 19193159680,
+      "apfs_private_bytes": 9985830912,
+      "class": "historical_release_transport",
+      "protected": true,
+      "origin": "Published release archives, field kits and lossless transports.",
+      "restore": "loopqwen.weight_transport unpack or unzip; see docs/STORAGE.md",
+      "children": [
+        {
+          "path": "exports/compact-revision-reader-01",
+          "files": 8,
+          "logical_bytes": 822885940,
+          "class": "historical_release_transport",
+          "protected": true,
+          "origin": "Published release archives, field kits and lossless transports.",
+          "restore": "loopqwen.weight_transport unpack or unzip; see docs/STORAGE.md"
+        },
+        {
+          "path": "exports/loopqwen-v2",
+          "files": 30,
+          "logical_bytes": 3066631860,
+          "class": "v2_terminal_standalone_pair",
+          "protected": true,
+          "origin": "Built from v2 correction update 676 and the pinned Base inventory.",
+          "restore": "scripts.loopqwen_v2_restore_check correction then scripts.loopqwen_v2_export"
+        },
+        {
+          "path": "exports/middle-depth",
+          "files": 29,
+          "logical_bytes": 1964087395,
+          "class": "v1_middepth_standalone_pair",
+          "protected": true,
+          "origin": "Published v1 four-layer standalone pair.",
+          "restore": "scripts.middle_depth_portable restore"
+        },
+        {
+          "path": "exports/standalone-middle-576",
+          "files": 27,
+          "logical_bytes": 3058956082,
+          "class": "pinned_base_and_v1_parent",
+          "protected": true,
+          "origin": "Certified standalone release 05 built from Qwen3.5-0.8B-Base revision dc7dfe2e.",
+          "restore": "scripts.middle_depth_portable restore --snapshot data/standalone-qwen-base"
+        }
+      ]
+    },
+    {
+      "path": "outputs",
+      "files": 2350,
+      "logical_bytes": 3135799888,
+      "allocated_bytes": 3141971968,
+      "apfs_private_bytes": 1946750976,
+      "class": "working_output",
+      "protected": false,
+      "origin": "Disposable working outputs.",
+      "restore": "Regenerate with the producer that names this file",
+      "children": [
+        {
+          "path": "outputs/legacy-export-storage",
+          "files": 28,
+          "logical_bytes": 1780628962,
+          "class": "local_recovery_files",
+          "protected": true,
+          "origin": "Recovery files for retired historical exports.",
+          "restore": "Keep with backups; see measurements/loopqwen-v2/storage/legacy-exports.json"
+        },
+        {
+          "path": "outputs/research",
+          "files": 1564,
+          "logical_bytes": 1238572571,
+          "class": "working_output",
+          "protected": false,
+          "origin": "Disposable working outputs.",
+          "restore": "Regenerate with the producer that names this file"
+        }
+      ]
+    },
+    {
+      "path": "research",
+      "files": 2601,
+      "logical_bytes": 1593459007,
+      "allocated_bytes": 1599868928,
+      "apfs_private_bytes": 747241472,
+      "class": "research_evidence",
+      "protected": true,
+      "origin": "Registrations, sources, results and diagnostics for every study.",
+      "restore": "Tracked in Git; transports restore model generations",
+      "children": [
+        {
+          "path": "research/data",
+          "files": 187,
+          "logical_bytes": 244841009,
+          "class": "research_evidence",
+          "protected": true,
+          "origin": "Registrations, sources, results and diagnostics for every study.",
+          "restore": "Tracked in Git; transports restore model generations"
+        },
+        {
+          "path": "research/results",
+          "files": 1680,
+          "logical_bytes": 1279900814,
+          "class": "research_evidence",
+          "protected": true,
+          "origin": "Registrations, sources, results and diagnostics for every study.",
+          "restore": "Tracked in Git; transports restore model generations"
+        }
+      ]
+    }
+  ],
+  "unclassified": [],
+  "policy": "Unclassified material is protected and excluded from automatic cleanup. Directories classified as protected evidence stay outside disposable quotas."
+}

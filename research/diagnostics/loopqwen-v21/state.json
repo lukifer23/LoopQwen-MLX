@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "study": "loopqwen-v21",
+  "registration": "research/diagnostics/loopqwen-v21/registration.md",
+  "decision_rule_seed": 21027,
+  "starting_checkout": "9c99191bf6a4649a7027431e5ca706c2ca2e3920",
+  "stages": {
+    "storage": {"status": "running", "gate": "inventory, atomic publish, rollback, cleanup recovery, lease refusal, native resume, one historical restore, backup disposition"},
+    "verifier": {"status": "pending", "gate": "independent reference agrees with wasm32 module on gold and seeded differential suite"},
+    "decoder": {"status": "pending", "gate": "K1 parity, K2/K3 uncached agreement, cache equivalence, finite gradients, exact restart, K1-K8 cost, offline export with callback"},
+    "mechanism": {"status": "pending", "gate": "registered H1/H2/intervention gate"},
+    "memory": {"status": "closed_prerequisite", "gate": "registered memory gate"},
+    "curriculum": {"status": "closed_prerequisite", "gate": "registered matched-update and matched-time gate"},
+    "product": {"status": "closed_prerequisite", "gate": "registered development, recurrence and sealed bars"},
+    "docs": {"status": "pending", "gate": "settled receipts and verdicts"}
+  },
+  "worker_seconds": {
+    "core": {"profile": 0, "mechanism": 0, "broad": 0, "eval": 0, "verify": 0},
+    "extension": {"memory": 0, "curriculum": 0, "selector": 0},
+    "limits": {"profile": 7200, "mechanism": 18000, "broad": 21600, "eval": 32400, "verify": 7200, "memory": 10800, "curriculum": 10800, "selector": 7200}
+  },
+  "artifacts": {},
+  "decisions": []
+}

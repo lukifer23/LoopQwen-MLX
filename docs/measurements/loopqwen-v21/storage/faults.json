@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "faults": {
+    "staged_write": {
+      "child": {
+        "returncode": 9,
+        "stdout": "",
+        "stderr": ""
+      },
+      "blob_published": false,
+      "staged_files": [
+        "48f4a719b54c4a52af3c4ca2d698167c.blob"
+      ],
+      "staging_recovery": {
+        "removed": [
+          "48f4a719b54c4a52af3c4ca2d698167c.blob"
+        ],
+        "force": true
+      },
+      "staging_after": [],
+      "retry_published": true
+    },
+    "corrupt_generation": {
+      "published": [
+        "1f6bb2b95a6c3ff101d40f0a85bfb1254dd0c2bb90864173463d3c46662a2fc3",
+        "3e34c75dfa142bfab3fb42e941b78eb9c86ee74d3b9344b519259ee2bfc1d3fa"
+      ],
+      "resumed": "1f6bb2b95a6c3ff101d40f0a85bfb1254dd0c2bb90864173463d3c46662a2fc3",
+      "rolled_back": true,
+      "validated_steps": [
+        1
+      ],
+      "rollback_record": {
+        "lineage": "qualification/faults-1795985919551",
+        "failed": "3e34c75dfa142bfab3fb42e941b78eb9c86ee74d3b9344b519259ee2bfc1d3fa",
+        "recovered": "1f6bb2b95a6c3ff101d40f0a85bfb1254dd0c2bb90864173463d3c46662a2fc3",
+        "replayed": "b821f2a77cb9e2ad7c1744813e450f86623f4923017efb86998b594dec949a1f",
+        "reason": "corrupt newest blob",
+        "at": "2026-11-29T20:58:39.601983+00:00"
+      },
+      "replay_matches_intended_step": true
+    },
+    "interrupted_cleanup": {
+      "child": {
+        "returncode": 9,
+        "stdout": "",
+        "stderr": ""
+      },
+      "quarantined": [
+        "bfd33e1fbfb40f354bbf822350c83de33ea007ec4f5ec963a507585ed3ad0071.eb95fbe9540b"
+      ],
+      "blob_present_during_crash": false,
+      "recovery": {
+        "restored": [],
+        "dropped": 2
+      },
+      "quarantine_after": [],
+      "cleanup_blob_row_removed": true
+    },
+    "lease_eviction": {
+      "held": {
+        "lease_line": "{\"manifest\": \"795bcf1304835e2996982f8766737a700148f64d7ad42a41f7168ff21f1e1985\", \"leased\": true}",
+        "blob_present": true,
+        "applied": []
+      },
+      "after_release": {
+        "applied": [
+          {
+            "sha": "bf91c519eacdba435803eb24b653cdfd12d0c425f83766e9ffb259acd77699f7",
+            "bytes": 11
+          }
+        ],
+        "blob_present": false
+      }
+    }
+  }
+}
