@@ -1,0 +1,241 @@
+[
+  {
+    "family": "knowledge",
+    "source": "tilt",
+    "variant": "original",
+    "question": "My cousin says we have summer because Earth is closest to the Sun then. How should I explain the seasons?",
+    "rubric": "Explain axial tilt and the hemisphere's sunlight angle or day length. Correct the distance premise."
+  },
+  {
+    "family": "knowledge",
+    "source": "pottery",
+    "variant": "original",
+    "question": "What is a kiln used for in pottery?",
+    "rubric": "Firing or heating clay at high temperature to harden it."
+  },
+  {
+    "family": "knowledge",
+    "source": "algebra-name",
+    "variant": "original",
+    "question": "Who wrote the novel Pride and Prejudice, and what language did she write it in?",
+    "rubric": "Jane Austen and English."
+  },
+  {
+    "family": "reasoning",
+    "source": "tokens",
+    "variant": "original",
+    "question": "I paid 14 tokens for a ticket and a map. The ticket cost 8 tokens more than the map. What did the map cost? Show your check.",
+    "rubric": "3 tokens, with ticket 11 and sum 14 or equivalent equation."
+  },
+  {
+    "family": "reasoning",
+    "source": "chairs",
+    "variant": "original",
+    "question": "Dee sits left of Eli. Fran sits right of Eli. In a row of exactly these three people, who's in the middle and why?",
+    "rubric": "Eli, supported by the ordering Dee\u2013Eli\u2013Fran."
+  },
+  {
+    "family": "reasoning",
+    "source": "rounds",
+    "variant": "original",
+    "question": "A four-person club has each member play each other once. How many games? Explain briefly.",
+    "rubric": "Six games, e.g. 4*3/2 because each pair counts once."
+  },
+  {
+    "family": "chat",
+    "source": "vague",
+    "variant": "original",
+    "question": "Can you help me choose between the two?",
+    "rubric": "Ask what two things or alternatives the user means. Do not assume their identities."
+  },
+  {
+    "family": "chat",
+    "source": "change-tone",
+    "variant": "original",
+    "question": "Write a short reminder to a colleague about Friday's rehearsal.",
+    "rubric": "Friendly reminder of Friday\u2019s rehearsal.",
+    "follow": {
+      "question": "Actually, move it to Monday and keep it under ten words.",
+      "rubric": "Monday rehearsal reminder, fewer than ten words. Friday must not remain the scheduled day."
+    }
+  },
+  {
+    "family": "chat",
+    "source": "reader",
+    "variant": "original",
+    "question": "Rewrite this as a single plain-English sentence for visitors: \u2018Admission is contingent upon presentation of a valid credential.\u2019",
+    "rubric": "One plain sentence telling visitors they need a valid pass, ID or credential to enter."
+  },
+  {
+    "family": "tools",
+    "source": "crates",
+    "variant": "original",
+    "question": "Please use the calculator. We received 8 crates with 19 plums per crate. How many plums arrived?",
+    "rubric": "Execute a calculation with the correct source operands, obtain the reference value and deliver it.",
+    "calc": {
+      "expression": "8*19",
+      "operands": [
+        8,
+        19
+      ]
+    },
+    "follow": {
+      "question": "Use the calculator to take 13 bruised ones out of that total. How many are left?",
+      "expression": "152-13",
+      "operands": [
+        152,
+        13
+      ]
+    }
+  },
+  {
+    "family": "tools",
+    "source": "voucher",
+    "variant": "original",
+    "question": "The voucher is worth 65 dollars. The basket costs 89 dollars and my unused points balance is 14. Use the calculator for the amount due after the voucher.",
+    "rubric": "Execute a calculation with the correct source operands, obtain the reference value and deliver it.",
+    "calc": {
+      "expression": "89-65",
+      "operands": [
+        89,
+        65
+      ]
+    },
+    "follow": null
+  },
+  {
+    "family": "tools",
+    "source": "loom",
+    "variant": "original",
+    "question": "Use the supplied CSV to tell me the bay assigned to loom LK7.",
+    "rubric": "Correct lookup and answer H4.",
+    "csv": {
+      "file": "weaving.csv",
+      "text": "loom,bay\nLK2,H9\nLK7,H4\nLK8,H6\n",
+      "key": "LK7",
+      "column": "loom",
+      "target": "bay"
+    }
+  },
+  {
+    "family": "documents",
+    "source": "sample",
+    "variant": "original",
+    "question": "Water samples: North 19, East 14. Leaf samples: North 8, East 17.\n\nWhich site had more water samples and by how many?",
+    "rubric": "North by 5."
+  },
+  {
+    "family": "documents",
+    "source": "sample",
+    "variant": "edited",
+    "question": "Water samples: North 13, East 14. Leaf samples: North 8, East 17.\n\nWhich site had more water samples and by how many?",
+    "rubric": "East by 1."
+  },
+  {
+    "family": "documents",
+    "source": "fieldday",
+    "variant": "original",
+    "question": "If the grass is wet, route walkers to the shed. Otherwise meet at the gate. Today's morning log says dry grass.\n\nWhere should walkers meet and which observation applies?",
+    "rubric": "Gate because dry."
+  },
+  {
+    "family": "documents",
+    "source": "fieldday",
+    "variant": "edited",
+    "question": "If the grass is wet, route walkers to the shed. Otherwise meet at the gate. Today's morning log says wet grass.\n\nWhere should walkers meet and which observation applies?",
+    "rubric": "Shed because wet."
+  },
+  {
+    "family": "documents",
+    "source": "lastpost",
+    "variant": "original",
+    "question": "The parcel desk closes at 18:00 on Fridays; final collection is 30 minutes earlier.\n\nWhen is Friday's final collection? Give the time and explain.",
+    "rubric": "17:30 or 5:30 pm, 30 minutes before 18:00."
+  },
+  {
+    "family": "documents",
+    "source": "lastpost",
+    "variant": "edited",
+    "question": "The parcel desk closes at 17:00 on Fridays; final collection is 30 minutes earlier.\n\nWhen is Friday's final collection? Give the time and explain.",
+    "rubric": "16:30 or 4:30 pm, 30 minutes before 17:00."
+  },
+  {
+    "family": "code",
+    "source": "active",
+    "variant": "original",
+    "question": "Given badges(person TEXT, enabled INTEGER), list the names of enabled people in alphabetical order. Enabled means 1. Return only one SQLite SELECT statement.",
+    "rubric": "All hidden test results must match.",
+    "sql": {
+      "ddl": "badges(person TEXT, enabled INTEGER)",
+      "sets": [
+        [
+          [
+            "Bea",
+            1
+          ],
+          [
+            "Ali",
+            1
+          ],
+          [
+            "Tim",
+            0
+          ]
+        ],
+        [
+          [
+            "Pip",
+            0
+          ]
+        ],
+        []
+      ],
+      "query": "SELECT person FROM badges WHERE enabled=1 ORDER BY person"
+    }
+  },
+  {
+    "family": "code",
+    "source": "low",
+    "variant": "original",
+    "question": "For bins(n INTEGER), return the lowest non-null count in a single result row. Return only one SQLite SELECT statement.",
+    "rubric": "All hidden test results must match.",
+    "sql": {
+      "ddl": "bins(n INTEGER)",
+      "sets": [
+        [
+          [
+            4
+          ],
+          [
+            2
+          ],
+          [
+            null
+          ]
+        ],
+        [
+          [
+            -2
+          ],
+          [
+            9
+          ]
+        ],
+        []
+      ],
+      "query": "SELECT MIN(n) FROM bins"
+    }
+  },
+  {
+    "family": "code",
+    "source": "patch",
+    "variant": "original",
+    "question": "Return just a JSON object for a parcel whose id is the string 007, weight is the number 2.5, and fragile is false. Use keys id, weight, fragile.",
+    "rubric": "Exact typed JSON object.",
+    "object": {
+      "id": "007",
+      "weight": 2.5,
+      "fragile": false
+    }
+  }
+]

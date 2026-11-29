@@ -1,0 +1,72 @@
+{
+  "seed": 8129,
+  "rows": "8ea2e6944068d4f38ab9561644ea32321b7506516914ed4430776122dd11aca9",
+  "order": "5933a8e86c6a4f35f74799c2e2f228f67852b8375576710abd0accc13d02f9c3",
+  "inputs": {
+    "research/sources/middle-depth/training.json.gz": "1dc6bfa524162758dea23e3000a3041c388f6cf678f7c2109f7bcb03b2435349",
+    "data/research_external/dolly/original.jsonl": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec"
+  },
+  "positions": 590073,
+  "unique_groups": {
+    "ordinary": 276,
+    "evidence": 120,
+    "tools": 120
+  },
+  "mix": {
+    "ordinary": {
+      "rows": 1091,
+      "positions": 235083,
+      "tokens_by_skill": {
+        "brainstorming": 9879,
+        "closed_qa": 34501,
+        "reasoning": 100990,
+        "information_extraction": 40699,
+        "chat": 38258,
+        "open_qa": 8747,
+        "sql": 2009
+      },
+      "target_tokens": 45860,
+      "max_target": 160,
+      "max_sequence": 1278,
+      "all_thinking_closed": true
+    },
+    "evidence": {
+      "rows": 2620,
+      "positions": 206057,
+      "tokens_by_skill": {
+        "original": 40745,
+        "edit": 40779,
+        "operation": 44347,
+        "irrelevant": 40810,
+        "missing": 39376
+      },
+      "target_tokens": 53078,
+      "max_target": 26,
+      "max_sequence": 91,
+      "all_thinking_closed": true
+    },
+    "tools": {
+      "rows": 232,
+      "positions": 148933,
+      "tokens_by_skill": {
+        "old-code": 7248,
+        "lookup": 15388,
+        "delivery": 38490,
+        "tool-free": 16444,
+        "opening": 20985,
+        "follow": 24452,
+        "own-delivery": 25926
+      },
+      "target_tokens": 6477,
+      "max_target": 72,
+      "max_sequence": 744,
+      "all_thinking_closed": true
+    }
+  },
+  "matched_wording": {
+    "pairs": 120,
+    "different_answers_same_question": 120,
+    "lineages": 5
+  },
+  "teacher": "Full-vocabulary Base KL on up to eight evenly spaced ordinary answer positions per row."
+}

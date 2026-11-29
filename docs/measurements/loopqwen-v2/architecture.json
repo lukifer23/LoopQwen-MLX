@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "seed": 8129,
+  "parent": "e8678f0d74d1eb6779dfea16d6f5677fe12021ad4fa4771317813a336b2a264a",
+  "qualification_only": true,
+  "positions": 26,
+  "parameters": 737280,
+  "tensors": [
+    "text.model.layers.12.linear_attn.out_proj.lora_a",
+    "text.model.layers.12.linear_attn.out_proj.lora_b",
+    "text.model.layers.12.mlp.gate_proj.lora_a",
+    "text.model.layers.12.mlp.gate_proj.lora_b",
+    "text.model.layers.13.linear_attn.out_proj.lora_a",
+    "text.model.layers.13.linear_attn.out_proj.lora_b",
+    "text.model.layers.13.mlp.gate_proj.lora_a",
+    "text.model.layers.13.mlp.gate_proj.lora_b",
+    "text.model.layers.14.linear_attn.out_proj.lora_a",
+    "text.model.layers.14.linear_attn.out_proj.lora_b",
+    "text.model.layers.14.mlp.gate_proj.lora_a",
+    "text.model.layers.14.mlp.gate_proj.lora_b",
+    "text.model.layers.15.self_attn.o_proj.lora_a",
+    "text.model.layers.15.self_attn.o_proj.lora_b",
+    "text.model.layers.15.mlp.gate_proj.lora_a",
+    "text.model.layers.15.mlp.gate_proj.lora_b",
+    "text.model.layers.19.mlp.gate_proj.lora_a",
+    "text.model.layers.19.mlp.gate_proj.lora_b",
+    "text.model.layers.23.mlp.gate_proj.lora_a",
+    "text.model.layers.23.mlp.gate_proj.lora_b",
+    "merge_visits.direction.weight",
+    "merge_visits.condition.weight",
+    "merge_visits.output.weight"
+  ],
+  "peak_bytes": 1801802714,
+  "post_update_k2_minus_k1_logit_rms": 0.031346507370471954,
+  "depths": [
+    {
+      "depth": 1,
+      "visit_events": [
+        [
+          "entry",
+          0
+        ],
+        [
+          "exit",
+          0
+        ]
+      ],
+      "physical_slots": 24,
+      "offsets": {
+        "(3, 0)": 26,
+        "(7, 0)": 26,
+        "(11, 0)": 26,
+        "(15, 0)": 26,
+        "(19, 0)": 26,
+        "(23, 0)": 26
+      },
+      "initial_logit_max_error": 0.0,
+      "chunk_relative_rms": 0.011899590096017449,
+      "incremental_relative_rms": 0.011146911299106376,
+      "causal_relative_rms": 0.011536471305819628,
+      "gradient_norm": 14.19532585144043,
+      "loss": 5.1573710441589355,
+      "seconds": 0.07893770799273625
+    },
+    {
+      "depth": 2,
+      "visit_events": [
+        [
+          "entry",
+          0
+        ],
+        [
+          "exit",
+          0
+        ],
+        [
+          "entry",
+          1
+        ],
+        [
+          "exit",
+          1
+        ]
+      ],
+      "physical_slots": 28,
+      "offsets": {
+        "(3, 0)": 26,
+        "(7, 0)": 26,
+        "(11, 0)": 26,
+        "(15, 0)": 26,
+        "(15, 1)": 26,
+        "(19, 0)": 26,
+        "(23, 0)": 26
+      },
+      "initial_logit_max_error": 0.0,
+      "chunk_relative_rms": 0.011899590096017449,
+      "incremental_relative_rms": 0.011146911299106376,
+      "causal_relative_rms": 0.011536471305819628,
+      "gradient_norm": 14.192232131958008,
+      "loss": 5.1573710441589355,
+      "seconds": 0.08303733298089355
+    }
+  ]
+}

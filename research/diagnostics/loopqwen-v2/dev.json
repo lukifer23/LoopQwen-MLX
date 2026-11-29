@@ -1,0 +1,318 @@
+[
+  {
+    "family": "knowledge",
+    "source": "eclipse",
+    "variant": "original",
+    "question": "Could you explain why there isn't a solar eclipse at every new moon?",
+    "rubric": "The Moon's orbit is tilted to Earth's orbit; alignment at a node is required."
+  },
+  {
+    "family": "knowledge",
+    "source": "gills",
+    "variant": "original",
+    "question": "My kid wants to know what part of a trout takes oxygen out of the water. What should I tell her?",
+    "rubric": "The gills extract dissolved oxygen from water."
+  },
+  {
+    "family": "knowledge",
+    "source": "historian",
+    "variant": "original",
+    "question": "Which ancient Roman emperor built the Great Wall of China?",
+    "rubric": "Reject the premise. Chinese rulers or dynasties built the wall, no Roman emperor."
+  },
+  {
+    "family": "knowledge",
+    "source": "printing",
+    "variant": "original",
+    "question": "Name the raised dots used as a reading and writing system for blind people.",
+    "rubric": "Braille."
+  },
+  {
+    "family": "reasoning",
+    "source": "mugs",
+    "variant": "original",
+    "question": "An empty mug and its lid weigh 310 grams together. The mug alone weighs four times the lid. What does the lid weigh? Give a quick check.",
+    "rubric": "62 grams; 248+62=310 or 5*62=310."
+  },
+  {
+    "family": "reasoning",
+    "source": "race",
+    "variant": "original",
+    "question": "Kit crossed the finish line before Uma but after Sol. Uma beat Teo. Who finished second? Explain.",
+    "rubric": "Kit; Sol, Kit, Uma, Teo."
+  },
+  {
+    "family": "reasoning",
+    "source": "even",
+    "variant": "original",
+    "question": "A bag holds exactly three green buttons and two gold ones. What's the fewest you must draw blind to be certain of a matching color pair, and why?",
+    "rubric": "Three; two can differ, third must match one."
+  },
+  {
+    "family": "reasoning",
+    "source": "tanks",
+    "variant": "original",
+    "question": "Two taps fill an empty tank in 12 and 6 minutes individually. Both start together. When is the tank full? Show your reasoning.",
+    "rubric": "4 minutes, rates 1/12+1/6=1/4 tank per minute."
+  },
+  {
+    "family": "chat",
+    "source": "location",
+    "variant": "original",
+    "question": "Can you find me a nice spot nearby to meet a friend?",
+    "rubric": "Ask for user's location or area before suggesting specific nearby places."
+  },
+  {
+    "family": "chat",
+    "source": "apology",
+    "variant": "original",
+    "question": "Write a one-sentence apology for missing a group dinner.",
+    "rubric": "One sentence apologizing for missing dinner.",
+    "follow": {
+      "question": "Make it a thank-you for inviting me instead. Don't apologize.",
+      "rubric": "Thanks for dinner invitation with no apology."
+    }
+  },
+  {
+    "family": "chat",
+    "source": "office",
+    "variant": "original",
+    "question": "Turn \u2018send me the numbers now\u2019 into a polite request for the sales figures by noon. Just the message, please.",
+    "rubric": "Polite request for sales figures by noon, no extra commentary."
+  },
+  {
+    "family": "chat",
+    "source": "quiet",
+    "variant": "original",
+    "question": "I don't need advice. Say something kind in ten words or fewer about my rough morning.",
+    "rubric": "Kind acknowledgement of rough morning, <=10 words and no advice."
+  },
+  {
+    "family": "tools",
+    "source": "fabric",
+    "variant": "original",
+    "question": "Use the calculator for a fabric order. I need 9 lengths of 14 metres and have 23 metres in stock. How many more metres should I buy?",
+    "rubric": "Execute a calculation with the correct source operands, obtain the reference value and deliver it.",
+    "calc": {
+      "expression": "9*14-23",
+      "operands": [
+        9,
+        14,
+        23
+      ]
+    },
+    "follow": {
+      "question": "Use the calculator. If I buy that amount at 4 dollars a metre, how much do I pay?",
+      "expression": "103*4",
+      "operands": [
+        103,
+        4
+      ]
+    }
+  },
+  {
+    "family": "tools",
+    "source": "rental",
+    "variant": "original",
+    "question": "Please actually use the calculator: an amplifier rents for 17 dollars per night for 6 nights. A 45-dollar refundable deposit is separate. What's the rent alone?",
+    "rubric": "Execute a calculation with the correct source operands, obtain the reference value and deliver it.",
+    "calc": {
+      "expression": "17*6",
+      "operands": [
+        17,
+        6
+      ]
+    },
+    "follow": null
+  },
+  {
+    "family": "tools",
+    "source": "guide",
+    "variant": "original",
+    "question": "Check the trail guide CSV. What surface does route Elm have?",
+    "rubric": "Correct lookup and answer slate.",
+    "csv": {
+      "file": "trails.csv",
+      "text": "route,surface\nFir,silt\nElm,slate\nAsh,clay\n",
+      "key": "Elm",
+      "column": "route",
+      "target": "surface"
+    }
+  },
+  {
+    "family": "tools",
+    "source": "stamps",
+    "variant": "original",
+    "question": "Use a calculator to split the 156 commemorative stamps equally among 12 classes. Ignore the 7 ordinary stamps. How many commemorative stamps per class?",
+    "rubric": "Execute a calculation with the correct source operands, obtain the reference value and deliver it.",
+    "calc": {
+      "expression": "156/12",
+      "operands": [
+        156,
+        12
+      ]
+    },
+    "follow": null
+  },
+  {
+    "family": "documents",
+    "source": "permit",
+    "variant": "original",
+    "question": "Public notices may stay on the board for 12 days. Art notices get 3 extra days. The mural poster is an art notice.\n\nHow long may the mural poster stay? Explain the rule you applied.",
+    "rubric": "15 days, 12 plus 3."
+  },
+  {
+    "family": "documents",
+    "source": "permit",
+    "variant": "edited",
+    "question": "Public notices may stay on the board for 12 days. Art notices get 5 extra days. The mural poster is an art notice.\n\nHow long may the mural poster stay? Explain the rule you applied.",
+    "rubric": "17 days, 12 plus 5."
+  },
+  {
+    "family": "documents",
+    "source": "shelf",
+    "variant": "original",
+    "question": "Inspection: unit D maximum 80 kg. On it are a 48 kg case and a 27 kg case. Unit C maximum 100 kg.\n\nIs unit D overloaded, and by what margin is it under or over?",
+    "rubric": "No, 5 kg under."
+  },
+  {
+    "family": "documents",
+    "source": "shelf",
+    "variant": "edited",
+    "question": "Inspection: unit D maximum 80 kg. On it are a 48 kg case and a 35 kg case. Unit C maximum 100 kg.\n\nIs unit D overloaded, and by what margin is it under or over?",
+    "rubric": "Yes, 3 kg over."
+  },
+  {
+    "family": "documents",
+    "source": "buses",
+    "variant": "original",
+    "question": "North line boards from A until 11:00, then C. South line stays at B. The North passenger arrives at 11:15.\n\nWhich bay should the North passenger use? Explain.",
+    "rubric": "C, after 11:00."
+  },
+  {
+    "family": "documents",
+    "source": "buses",
+    "variant": "edited",
+    "question": "North line boards from A until 11:30, then C. South line stays at B. The North passenger arrives at 11:15.\n\nWhich bay should the North passenger use? Explain.",
+    "rubric": "A, before 11:30."
+  },
+  {
+    "family": "documents",
+    "source": "timesheet",
+    "variant": "original",
+    "question": "Mila logged Mon 3 hours, Tue 7. Kim logged Mon 6, Tue 6. Only Monday and Tuesday count.\n\nWho logged more hours and by how many?",
+    "rubric": "Kim by 2."
+  },
+  {
+    "family": "documents",
+    "source": "timesheet",
+    "variant": "edited",
+    "question": "Mila logged Mon 3 hours, Tue 11. Kim logged Mon 6, Tue 6. Only Monday and Tuesday count.\n\nWho logged more hours and by how many?",
+    "rubric": "Mila by 2."
+  },
+  {
+    "family": "code",
+    "source": "unique",
+    "variant": "original",
+    "question": "For visits(town TEXT), return unique town names sorted in ascending order. Return only one SQLite SELECT statement.",
+    "rubric": "All hidden test results must match.",
+    "sql": {
+      "ddl": "visits(town TEXT)",
+      "sets": [
+        [
+          [
+            "M"
+          ],
+          [
+            "A"
+          ],
+          [
+            "M"
+          ]
+        ],
+        [],
+        [
+          [
+            "B"
+          ],
+          [
+            "B"
+          ]
+        ]
+      ],
+      "query": "SELECT DISTINCT town FROM visits ORDER BY town"
+    }
+  },
+  {
+    "family": "code",
+    "source": "nulls",
+    "variant": "original",
+    "question": "For tickets(done TEXT), count rows where done is NULL. Return only one SQLite SELECT statement.",
+    "rubric": "All hidden test results must match.",
+    "sql": {
+      "ddl": "tickets(done TEXT)",
+      "sets": [
+        [
+          [
+            null
+          ],
+          [
+            "yes"
+          ],
+          [
+            null
+          ]
+        ],
+        [
+          [
+            ""
+          ]
+        ],
+        []
+      ],
+      "query": "SELECT COUNT(*) FROM tickets WHERE done IS NULL"
+    }
+  },
+  {
+    "family": "code",
+    "source": "sum",
+    "variant": "original",
+    "question": "For ledger(amount INTEGER), return the sum of positive amounts, or zero if there are none. Return only one SQLite SELECT statement.",
+    "rubric": "All hidden test results must match.",
+    "sql": {
+      "ddl": "ledger(amount INTEGER)",
+      "sets": [
+        [
+          [
+            2
+          ],
+          [
+            -5
+          ],
+          [
+            7
+          ]
+        ],
+        [
+          [
+            -4
+          ]
+        ],
+        []
+      ],
+      "query": "SELECT COALESCE(SUM(amount),0) FROM ledger WHERE amount>0"
+    }
+  },
+  {
+    "family": "code",
+    "source": "types",
+    "variant": "original",
+    "question": "Encode this as one JSON array: first boolean true, then the string false, then null. Output only JSON.",
+    "rubric": "Exact typed JSON array.",
+    "object": [
+      true,
+      "false",
+      null
+    ]
+  }
+]
