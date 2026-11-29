@@ -65,7 +65,7 @@ def export(checkpoint, destination, passes):
         )
 
 
-def cli(directory, tag, stage, prompt=PROBE):
+def cli(directory, tag, stage, prompt=PROBE, follow=None):
     with charged(stage, "cli/" + tag) as guard, TemporaryDirectory() as tmp:
         root = Path(tmp)
         (wheel,) = directory.glob("*.whl")
@@ -102,6 +102,11 @@ def cli(directory, tag, stage, prompt=PROBE):
                     "--max-tokens",
                     "512",
                     "--trace",
+                    *(
+                        ["--follow-up", follow, "--no-reuse-prefix"]
+                        if follow is not None
+                        else []
+                    ),
                 ],
                 cwd=root,
                 env=env,

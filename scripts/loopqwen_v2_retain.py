@@ -27,7 +27,17 @@ def files(branch):
     teacher = RUN / "teacher" / (fit["identity"]["data"] + ".safetensors")
     if digest(teacher) != fit["identity"]["teacher"]:
         raise ValueError("Different teacher")
-    return [pointer, *sorted(checkpoint.iterdir()), teacher]
+    paths = [pointer, *sorted(checkpoint.iterdir()), teacher]
+    previous = read(pointer)["previous"]
+    if previous is not None:
+        prior = checkpoint.parent / previous
+        state = read(prior / "state.json")
+        if state["identity"] != fit["identity"] or any(
+            digest(prior / name) != sha for name, sha in state["hashes"].items()
+        ):
+            raise ValueError("Previous optimizer generation differs")
+        paths.extend(sorted(prior.iterdir()))
+    return paths
 
 
 def retain(branch):
