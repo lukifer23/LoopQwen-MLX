@@ -1,6 +1,12 @@
 # Local results on Apple M3 Pro
 
-## Current finding and research history
+## Grounded answers at update 576
+
+At 512 generated tokens per turn, the two-pass loop solved 5/27 short requests and 0/4 complete-book questions. Untouched Base solved 2/27 and 1/4. The four-family difference was +2.08 percentage points (paired 95% interval −9.72 to +15.97). At 128 generated tokens, the loop cleared the minimum development gate (+13.89 points). All five successes at that allowance came from chat or reasoning. The registered selection closed at 512 tokens with a development miss. [Final paper](../paper/grounded-answers/grounded-answers.pdf) · [Source-level outcomes](../paper/grounded-answers/grounded-answers-sources.csv) · [Selection decision](measurements/middle-depth/direct/development-close.json)
+
+<a name="current-finding-and-research-history"></a>
+
+## Earlier research on categorical maps
 
 Phase 6 trained a matched seed-109 recurrent model with randomized display order. It completed 2,873/3,072 paths across eight shuffles of 384 development maps. Canonical third-hop accuracy reached 360/384 and missed the 95% floor by five maps. [Phase 6 results](PHASE6_RESULTS.md)
 

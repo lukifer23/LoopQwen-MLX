@@ -1,9 +1,10 @@
 # Training and reproduction
 
-## Current direct study
+<a name="current-direct-study"></a>
 
-Train the loop only and compare the deployed checkpoint with pinned untouched Base. The latest native features, checkpoints, budget charges and resume commands are referenced by the current handoff. Older multi-arm commands below reproduce their archived experiments. [Direct handoff](../RESEARCH_GOAL.md) · [Standing comparison](../research/diagnostics/middle-depth/direct-pair.md)
+## Reproduce the completed direct study
 
+The published experiment compares the trained loop with pinned, untouched Qwen Base. Its handoff records feature extraction, optimizer updates, resource charges and the resume point. Older multi-arm commands below reproduce the archived controls. [Research handoff](../RESEARCH_GOAL.md) · [Registered comparison](../research/diagnostics/middle-depth/direct-pair.md) · [Publication and build instructions](../paper/README.md)
 
 Update 576 is the retained research checkpoint. The full-document child lost a short success and gained no supported book answer. The separate attention-read controller also missed its development gate. Both can be restored for inspection. The public benchmark and the 116-request installed replay use the standalone update-576 model and untouched Base. [Standalone restoration and benchmarking](STANDALONE_MIDDLE.md) · [Checkpoint selection](measurements/middle-depth/direct-decision.json) · [Controller decision and resume states](../research/results/middle-read-0084)
 

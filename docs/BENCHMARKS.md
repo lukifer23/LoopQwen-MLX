@@ -1,4 +1,20 @@
-# Metal benchmark
+# Benchmarks on the M3 Pro
+
+## Published standalone comparison
+
+Each standalone BF16 model scored the same 50 frozen items from each benchmark. The table reports correct choices under the registered likelihood scorer.
+
+| Benchmark | Untouched Base | Two-pass loop |
+|---|---:|---:|
+| ARC-Challenge | 25/50 | 21/50 |
+| HellaSwag | 26/50 | 28/50 |
+| WinoGrande | 33/50 | 35/50 |
+| OpenBookQA | 15/50 | 17/50 |
+| SciQ | 49/50 | 49/50 |
+
+The paired gain was +0.8 percentage points (95% interval −2.8 to +4.4). Base took 32.84 seconds across the items and the loop took 36.58 seconds. Base ran first. These timings cover candidate scoring. The paper separately measures time to a correct generated answer. [Item enrollment](measurements/middle-depth/standard-five/enrollment.json) · [Scores, intervals and serving costs](measurements/middle-depth/standard-five/result.json) · [Free-generation results](RESULTS.md#grounded-answers-at-update-576)
+
+## Historical Metal benchmarks
 
 The Phase 5 categorical benchmark reports maps per second, state labels per second and peak memory. The historical language-model benchmark below measures token generation and vocabulary training. [Phase 5 native measurements](PHASE5_OPTIMIZATIONS.md) · [Fixed-work inference latency](PHASE5_RESULTS.md#runtime-and-reproducibility)
 
