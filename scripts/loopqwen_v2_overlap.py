@@ -1,5 +1,6 @@
 """Check enrolled public stems against actual fitted turns without reading benchmark labels."""
 
+import argparse
 import re
 from pathlib import Path
 import pyarrow.parquet as pq
@@ -15,9 +16,10 @@ def normalized(s):
     return " ".join(re.findall(r"\w+", s.casefold()))
 
 
-def run():
+def run(correction=False):
     tok = tokenizer({"checkpoint": str(MODELS / "base")})
-    data = Path("research/sources/loopqwen-v2/rows.json.gz")
+    source = "loopqwen-v2-correction" if correction else "loopqwen-v2"
+    data = Path("research/sources") / source / "rows.json.gz"
     texts = [normalized(tok.decode(r["p"] + r["y"])) for r in unpack(data)]
     bank = "\n".join(" " + line + " " for line in texts)
     index = read(ROOT / "public-enrollment.json")
@@ -41,7 +43,12 @@ def run():
             matched_lengths_words=[len(normalized(stems[i]).split()) for i in matches],
         )
     save(
-        REPORT / "public-fit-overlap.json",
+        REPORT
+        / (
+            "correction-public-fit-overlap.json"
+            if correction
+            else "public-fit-overlap.json"
+        ),
         dict(
             data=digest(data),
             enrollment=digest(ROOT / "public-enrollment.json"),
@@ -49,6 +56,8 @@ def run():
             tasks=result,
         ),
     )
+    if correction:
+        return result
     # The sole match was a one-word stem embedded in a source-identified HotpotQA turn.
     if any(
         v["exact_normalized_matches"] != ([395] if k == "openbookqa" else [])
@@ -59,4 +68,6 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--correction", action="store_true")
+    run(parser.parse_args().correction)

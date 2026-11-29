@@ -1,0 +1,24 @@
+# LoopQwen v2 development results
+
+## First screen
+
+Update 986 scored **27.08%** across the six families. Untouched Base scored **20.83%**. The paired gain was **6.25 points** (95% interval −16.67 to +27.08), below the registered eight-point development threshold. The point estimate of relative lift was 30%, with a paired interval from −53% to +300%. The models each finished one of four real tool jobs. K2 gained one tool source and zero material-edit document sources. The first fit therefore qualified for the single targeted correction. [Paired decision with all fixes and losses](measurements/loopqwen-v2/dev/base-k2/decision.json)
+
+| Family | Base | K2 | Difference in percentage points (paired 95% interval) |
+|---|---:|---:|---:|
+| Knowledge | 0% | 50% | +50 [0, +100] |
+| Reasoning | 0% | 50% | +50 [0, +100] |
+| Chat | 25% | 0% | −25 [−75, 0] |
+| Executed tools | 25% | 25% | 0 [−75, +75] |
+| Documents | 50% | 12.5% | −37.5 [−75, 0] |
+| Code and structured data | 25% | 25% | 0 [−75, +75] |
+
+Each row has four independent sources. Original and edited documents share a source. Zero-Base families are ineligible for relative breadth. With only four sources per family, these intervals describe a development screen. Across all 28 openings the warm totals were 194.72 seconds and 13,271 generated tokens for Base, versus 26.04 seconds and 1,318 tokens for K2. Base spent 10,452 tokens inside thinking spans and K2 spent 36, counting generated whitespace. Mean time to correct with failures charged their full deadline was 12.03 versus 11.22 seconds. [Paired item scores](measurements/loopqwen-v2/dev/base-k2/scores.json) · [Timing, memory and truncation](measurements/loopqwen-v2/dev/base-k2/decision.json)
+
+The evidence-to-operation failure appeared in both directions. Given four timesheet entries, K2 recited all four, then subtracted Mila’s Monday hours from her Tuesday hours. On the original timesheet it computed the two correct totals and stopped before identifying the winner and margin. Across eight document openings, the descriptive masked review found the needed facts in five K2 generations and all eight Base generations. The right operation appeared in two and five respectively, with the right operands or condition in one and five. Only the supported visible answer earned credit. Supplying both models the verified facts yielded 3/8 supported document answers for K2 and 4/8 for Base. Supplying the verified tool observation yielded 1/4 supported opening deliveries for K2 and 3/4 for Base. [Document-stage judgments](measurements/loopqwen-v2/dev/base-k2/document-stages.json) · [Common-observation comparison](measurements/loopqwen-v2/dev/observation/intervals.json)
+
+On the rental job K2 correctly calculated `17*6`, received 102 and described the total as a nightly rate. On the fabric job it used `23-9*23`, received −184, delivered −184 metres and used that value to return −736 on the follow-up. Base recovered from an invalid multiplication sign and delivered 103 metres followed by 412 dollars. Its successful first call used the three literal steps `9*14`, `126-23`, `103`. The frozen operand-intervention scorer rejected that call because its final literal stays fixed when an input changes. Crediting that numerically correct chain would move Base from one to two complete jobs and reduce the observed macro advantage to 2.08 points. Both readings miss the gate. [All calls and replayed responses](measurements/loopqwen-v2/dev/base-k2/tool-stages.json) · [Full Base fabric conversation](measurements/loopqwen-v2/dev/base/512/fabric-original.json.gz) · [Full K2 fabric conversation](measurements/loopqwen-v2/dev/k2/512/fabric-original.json.gz)
+
+The natural chat item asked for a one-sentence apology for missing dinner, then changed it to a thank-you. Base opened with “I apologize for missing the group dinner.” On the follow-up it implied it had attended. K2 opened with “Sorry about missing the group dinner, I had to work on a project.” It invented the project, then handled the change with “Thank you for inviting me to the group dinner.” Neither completed both turns. [Prompt, replies and masked rubrics](measurements/loopqwen-v2/dev/base-k2/masked.json)
+
+At identical update-986 weights, the strict edited-document and tool diagnostic went from **25% at K1 to 12.5% at K2**, a change of −12.5 points [−37.5, 0]. K1 applied the edited five-day extension to the twelve-day permit and answered 17. K2 answered 15. The second visit fixed no strict case. Ordinary macro was unchanged. K1 used 22.50 seconds across the screen and K2 took 26.04 seconds. The trained K2 effect on probe logits was measurable at 0.0662 RMS. [Same-weight paired decision](measurements/loopqwen-v2/dev/k1-k2/decision.json) · [Physical visit audit](measurements/loopqwen-v2/trained-audit/screen.json)

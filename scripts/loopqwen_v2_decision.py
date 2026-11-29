@@ -8,7 +8,7 @@ import numpy as np
 
 from loopqwen.evaluation.mechanism import unpack
 from loopqwen.io import read, save, digest
-from scripts.loopqwen_v2_common import REPORT
+from scripts.loopqwen_v2_common import MODELS, REPORT
 from scripts.loopqwen_v2_grade import intervals, group_rows
 from scripts.loopqwen_v2_panel import FAMILIES
 
@@ -57,6 +57,13 @@ def transitions(scores, arms):
 
 
 def efficiency(split, scores):
+    config = read(MODELS / "base" / "tokenizer_config.json")
+    delimiters = {
+        entry["content"]: int(token)
+        for token, entry in config["added_tokens_decoder"].items()
+        if entry["content"] in ("<think>", "</think>")
+    }
+    end = delimiters["</think>"]
     result = {}
     for arm in sorted({r["arm"] for r in scores}):
         costs = defaultdict(list)
@@ -82,6 +89,17 @@ def efficiency(split, scores):
             costs["warm_time_to_correct_s"].append(row["time_to_correct"])
             costs["generated_tokens"].append(row["tokens"])
             costs["thinking_closed"].extend(t["closed_thinking"] for t in turns)
+            for turn in turns:
+                # All six families use the same reasoning-enabled chat template.
+                assert delimiters["<think>"] in turn["prompt_ids"][-3:]
+                ids = turn["token_ids"]
+                assert (end in ids) == turn["closed_thinking"]
+                length = ids.index(end) if end in ids else len(ids)
+                costs["thinking_span_tokens"].append(length)
+                costs["post_thinking_tokens"].append(
+                    len(ids) - length - int(end in ids)
+                )
+                costs["input_tokens"].append(len(turn["prompt_ids"]))
             costs["budget_truncation"].extend(
                 o["status"] == "token_limit" for o in x["outputs"]
             )

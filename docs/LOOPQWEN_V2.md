@@ -6,7 +6,7 @@ The v2 product comparison uses the trained candidate and the certified 24-layer 
 
 The first twelve layers are frozen. The candidate keeps update 576’s six trained MLP adapters and input anchor. Its four shared layers run once at K1 and twice at K2. At K2 the suffix receives the first exit plus a rank-32 correction of the second-minus-first state, gated by features of the first exit. The correction starts at zero. Rank-16 adapters on attention output projections in layers 12–15 and MLP gate projections in layers 12–15, 19 and 23 bring the new trainable count to 737,280. The suffix and vocabulary head run at both depths.
 
-Both depths reproduced the one-pass v1 logits exactly on the 26-position real probe. K1 used 24 physical histories and K2 used 28. The largest relative RMS discrepancy across the causal-prefix, chunked-prefill and incremental checks was 1.19%. One disposable optimizer step produced a K2-minus-K1 logit RMS of 0.03135. A cold restart with the saved derivative reproduced all 71 model and optimizer tensors at the following update. Both installed offline wheels executed `35-18` and answered 17. Qualification weights are restricted to these engineering checks. [Architecture measurements](measurements/loopqwen-v2/architecture.json) · [Restart proof](measurements/loopqwen-v2/restart.json) · [Installed K2 trace](measurements/loopqwen-v2/cli/qualification-k2.json)
+Both depths reproduced the one-pass v1 logits exactly on the 26-position real probe. K1 used 24 physical histories and K2 used 28. The largest relative RMS discrepancy across the causal-prefix, chunked-prefill and incremental checks was 1.19%. One disposable optimizer step produced a K2-minus-K1 logit RMS of 0.03135. A cold restart with the saved derivative reproduced all 71 model and optimizer tensors at the following update. Both depth configurations of the installed offline wheel executed `35-18` and answered 17. Qualification weights are restricted to these engineering checks. [Architecture measurements](measurements/loopqwen-v2/architecture.json) · [Restart proof](measurements/loopqwen-v2/restart.json) · [Installed K2 trace](measurements/loopqwen-v2/cli/qualification-k2.json)
 
 ## Enrollment
 
@@ -19,7 +19,7 @@ The ordinary training rows include human OASST conversations, Dolly responses an
 From the repository root on an Apple Silicon Mac, use the locked Python 3.12 environment and restore the published pair once. Restoring checks the official shard and the complete inventory of both directories. Use empty destination directories when first restoring v1. [V1 standalone restoration](STANDALONE_MIDDLE.md)
 
 ```sh
-uv sync --locked
+uv sync --locked --group data --group dev
 .venv/bin/hf download Qwen/Qwen3.5-0.8B-Base --revision dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68 --local-dir data/standalone-qwen-base
 .venv/bin/python -m scripts.middle_depth_portable restore --snapshot data/standalone-qwen-base --arm base --out exports/standalone-middle-576/base
 .venv/bin/python -m scripts.middle_depth_portable restore --snapshot data/standalone-qwen-base --arm loop --out exports/standalone-middle-576/loop
@@ -55,4 +55,37 @@ The 20,550,408-byte transport contains generations 960 and 986, their exact Adam
 .venv/bin/python -m scripts.loopqwen_v2_export export --checkpoint checkpoints/loopqwen-v2/screen/8129/step-0986 --destination exports/loopqwen-v2/screen-k2 --passes 2 --tag dev-k2
 .venv/bin/python -m scripts.loopqwen_v2_export export --checkpoint checkpoints/loopqwen-v2/screen/8129/step-0986 --destination exports/loopqwen-v2/screen-k1 --passes 1 --tag dev-k1
 .venv/bin/python -m loopqwen ask --checkpoint exports/loopqwen-v2/screen-k2 --tool-format qwen --calculator --prompt 'Please actually use the calculator: an amplifier rents for 17 dollars per night for 6 nights. A 45-dollar refundable deposit is separate. What is the rent alone?' --max-tokens 512 --trace
+```
+
+## Reproduce the correction
+
+The second fit restarts from the verified v1 one-pass state. It uses the 12-source training-only roll-in from update 986, including five observed first-action failures. Its 360,511 processed positions comprise 143,787 ordinary, 126,261 evidence and 90,463 tool positions. All 2,704 targets close thinking. Peak learning rate is 0.00012. Each fit has its own restart pointer and retains its two latest complete generations. [Correction registration](../research/diagnostics/loopqwen-v2/correction-fit.md) · [Actual rows, positions and source hashes](../research/sources/loopqwen-v2-correction/manifest.json) · [Real learner histories](measurements/loopqwen-v2/learner-fit-only/receipt.json)
+
+After masking digits, the original and material-edit prompts have identical wording for all 120 paired synthetic sources in the first fit and all 184 in the correction. Every material edit changes the supervised visible answer. Every irrelevant edit preserves it. The correction has a numerical shortcut: 110 of 124 fitted regional material edits have a margin of three. The held-out correction documents use independently specified decisions and amounts. Across 2,000 enrolled public stems, the first fit contains one incidental one-word overlap. The correction contains two short matches, “Seeds” and “Planets orbit,” in identified Dolly, ASDiv and qualitative-relation fit sources. No benchmark answers entered the fits. [Matched wording and margin distributions](measurements/loopqwen-v2/wording-audit.json) · [Correction stem audit](measurements/loopqwen-v2/correction-public-fit-overlap.json)
+
+The tracked compressed rows and order are ready for the teacher and fit commands. To reconstruct them from source, first restore the initial screen K2 export. Rebuild the training-only learner histories and then the data stream.
+
+```sh
+.venv/bin/python -m scripts.loopqwen_v2_learner freeze
+.venv/bin/python -m scripts.loopqwen_v2_learner run
+.venv/bin/python -m scripts.loopqwen_v2_correction_data
+.venv/bin/python -m scripts.loopqwen_v2_fit teacher --source research/sources/loopqwen-v2-correction
+.venv/bin/python -m scripts.loopqwen_v2_fit fit --source research/sources/loopqwen-v2-correction --branch correction
+.venv/bin/python -m scripts.loopqwen_v2_screen correction
+.venv/bin/python -m scripts.loopqwen_v2_replay correction
+```
+
+Both screens store prompt IDs, raw and delivered generations, all provider requests and actual responses, wall time and MLX peak in compressed JSON. The first screen uses the split name `dev`, the correction uses `correction`. The analysis averages variants within sources before computing family means. Language rubrics have a single arm-masked review. SQLite execution on hidden records, structured-output comparison, callback semantics and source bootstrap calculations run locally. A rerun uses the retained reviews for identical outputs. Newly generated answers with different content hashes require a fresh masked review.
+
+```sh
+for split in dev correction; do
+  .venv/bin/python -m scripts.loopqwen_v2_grade "$split" base k2
+  .venv/bin/python -m scripts.loopqwen_v2_grade "$split" k1 k2
+  .venv/bin/python -m scripts.loopqwen_v2_decision "$split"
+  .venv/bin/python -m scripts.loopqwen_v2_decision "$split" --recurrence
+  .venv/bin/python -m scripts.loopqwen_v2_stages "$split" base k2
+  .venv/bin/python -m scripts.loopqwen_v2_doc_stages "$split"
+done
+.venv/bin/python -m scripts.loopqwen_v2_verify
+.venv/bin/python -m scripts.loopqwen_v2_account
 ```
