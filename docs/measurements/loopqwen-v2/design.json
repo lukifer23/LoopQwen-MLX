@@ -1,0 +1,136 @@
+{
+  "planning_complete": true,
+  "registration": "08047aaed9544abb0660e44d2d6b4ccd0edc7e2da68308e1a052688050813b8d",
+  "pilot": "5549fec3f6e3cb3d559e7cba0e34870ca2f9450b6adc108c2eb0922dfa7253f4",
+  "pilot_groups": 18,
+  "source_mean_absolute_paired_discordance": {
+    "knowledge": 0.0,
+    "reasoning": 0.6666666666666666,
+    "chat": 0.6666666666666666,
+    "tools": 0.3333333333333333,
+    "documents": 0.8333333333333334,
+    "code": 0.3333333333333333
+  },
+  "seconds_per_source_pair": {
+    "knowledge": 8.178897735992601,
+    "reasoning": 4.2867324029987985,
+    "chat": 6.8016849856746076,
+    "tools": 13.714838027992906,
+    "documents": 11.636965334007982,
+    "code": 7.907093916651017
+  },
+  "design_assumption": "One binary paired outcome per independent source. Perfect within-source variant dependence. Pilot discordance clipped to feasible marginal bounds. Public planning uses archived v1 discordance.",
+  "design_marginals": [
+    0.48,
+    0.65
+  ],
+  "public_marginal_delta": 0,
+  "primary": [
+    {
+      "n": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "interval_gate_probability": 0.81,
+      "full_point_and_interval_probability": 0.65,
+      "simulations": 200
+    },
+    {
+      "n": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "interval_gate_probability": 0.91,
+      "full_point_and_interval_probability": 0.775,
+      "simulations": 200
+    },
+    {
+      "n": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "interval_gate_probability": 0.95,
+      "full_point_and_interval_probability": 0.82,
+      "simulations": 200
+    }
+  ],
+  "public": [
+    {
+      "n": [
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "interval_gate_probability": 0.655,
+      "full_point_and_interval_probability": null,
+      "simulations": 200
+    },
+    {
+      "n": [
+        400,
+        400,
+        400,
+        400,
+        400
+      ],
+      "interval_gate_probability": 0.85,
+      "full_point_and_interval_probability": null,
+      "simulations": 200
+    },
+    {
+      "n": [
+        513,
+        513,
+        512,
+        450,
+        512
+      ],
+      "interval_gate_probability": 0.95,
+      "full_point_and_interval_probability": null,
+      "simulations": 200
+    },
+    {
+      "n": [
+        638,
+        638,
+        637,
+        450,
+        637
+      ],
+      "interval_gate_probability": 0.925,
+      "full_point_and_interval_probability": null,
+      "simulations": 200
+    }
+  ],
+  "locked_groups_per_family": 80,
+  "locked_public_sizes": {
+    "arc_challenge": 400,
+    "hellaswag": 400,
+    "winogrande": 400,
+    "openbookqa": 400,
+    "sciq": 400
+  },
+  "public_enrollment": "504b50a63a6851484115d6b5bd4872574b9be69ccb5436bc1f54d77719bf4d6a",
+  "projected_confirmation_seconds": 13716.985212261789,
+  "projection": "Two cohorts, both arms, pilot variants and follow-ups, 25% repeated with double generation cost; includes public for both seeds. Secondary cross-checks and process overhead draw on remaining credit.",
+  "affordable_at_pilot_rate": true,
+  "screen_independent": true,
+  "seed": 81027,
+  "bootstrap": 10000,
+  "locked_dev": "8d0b69b4b97b852a424612f1fee670bdd2974d76a969da8cd2618a636c441af4",
+  "grader": "8a4ebc53cc5afc65ee0666dffe78705e0e6161b5701b384daeffa7403af2a905"
+}

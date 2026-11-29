@@ -126,9 +126,10 @@ def generate(split, arm, bundle, cap, diagnose):
                         + ". Use it to answer directly."
                     )
                 else:
+                    oracle = read(ROOT / (split + "-oracle.json"))
                     opening += (
-                        "\nRelevant evidence (verbatim): "
-                        + opening.split("\n\n")[0]
+                        "\nVerified facts: "
+                        + oracle[row["source"] + "-" + row["variant"]]
                         + "\nUse the applicable facts to give the final decision."
                     )
             expected = assistant.tokenizer.encode(
