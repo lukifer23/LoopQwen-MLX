@@ -1,10 +1,10 @@
 """Run five 50-item canonical benchmarks, one independent model process at a time."""
 
 import argparse
-from math import comb, sqrt
-from pathlib import Path
 import subprocess
 import sys
+from math import comb, sqrt
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import sleep, time
 

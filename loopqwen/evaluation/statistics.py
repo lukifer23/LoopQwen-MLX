@@ -47,15 +47,15 @@ def paired(left, right):
     )
     wins = int((diff > 0).sum())
     losses = int((diff < 0).sum())
-    return diff, dict(
-        dense=sum(r["correct"] for r in left),
-        loop=sum(r["correct"] for r in right),
-        wins=wins,
-        losses=losses,
-        n=len(left),
-        difference=float(diff.mean()),
-        mcnemar=exact_mcnemar(wins, losses),
-    )
+    return diff, {
+        "dense": sum(r["correct"] for r in left),
+        "loop": sum(r["correct"] for r in right),
+        "wins": wins,
+        "losses": losses,
+        "n": len(left),
+        "difference": float(diff.mean()),
+        "mcnemar": exact_mcnemar(wins, losses),
+    }
 
 
 def summarize(name="phase2_confirm"):
@@ -109,23 +109,24 @@ def summarize(name="phase2_confirm"):
                 summary = {}
                 for arm in ("dense", "loop"):
                     acc = [s[arm] / s["n"] for s in per_seed]
-                    summary[arm] = dict(
-                        mean=statistics.mean(acc), sd=statistics.stdev(acc)
-                    )
-                result[f"{split}/{protocol}/{control}"] = dict(
-                    seeds=per_seed,
-                    accuracy=summary,
-                    mean_difference=float(arr.mean()),
-                    paired_ci95=np.percentile(dist, [2.5, 97.5]).tolist(),
-                    groups={
-                        k: dict(
-                            items_per_seed=len(v) // len(items),
-                            dense_accuracy=float(np.mean(v, axis=0)[0]),
-                            loop_accuracy=float(np.mean(v, axis=0)[1]),
-                        )
+                    summary[arm] = {
+                        "mean": statistics.mean(acc),
+                        "sd": statistics.stdev(acc),
+                    }
+                result[f"{split}/{protocol}/{control}"] = {
+                    "seeds": per_seed,
+                    "accuracy": summary,
+                    "mean_difference": float(arr.mean()),
+                    "paired_ci95": np.percentile(dist, [2.5, 97.5]).tolist(),
+                    "groups": {
+                        k: {
+                            "items_per_seed": len(v) // len(items),
+                            "dense_accuracy": float(np.mean(v, axis=0)[0]),
+                            "loop_accuracy": float(np.mean(v, axis=0)[1]),
+                        }
                         for k, v in groups.items()
                     },
-                )
+                }
     save(root / "paired.json", result)
     return result
 

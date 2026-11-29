@@ -2,8 +2,8 @@
 
 import argparse
 import csv
-from collections import Counter, defaultdict
 import json
+from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import fmean
 from tempfile import TemporaryDirectory
@@ -12,8 +12,8 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from pypdf import PdfReader
 import typst
+from pypdf import PdfReader
 
 from loopqwen.io import digest, read, save
 from scripts.middle_depth_budget import ROOT
@@ -147,15 +147,15 @@ def snapshot():
                     if (r["family"], r["source"]) == (family, source)
                 ]
                 caps[str(cap)]["sources"].append(
-                    dict(
-                        family=family,
-                        source=source,
-                        n=len(subset),
-                        base=sum(r["right"][0] for r in subset),
-                        loop=sum(r["left"][0] for r in subset),
-                        gained=[r["world"] for r in subset if r["delta"] == 1],
-                        lost=[r["world"] for r in subset if r["delta"] == -1],
-                    )
+                    {
+                        "family": family,
+                        "source": source,
+                        "n": len(subset),
+                        "base": sum(r["right"][0] for r in subset),
+                        "loop": sum(r["left"][0] for r in subset),
+                        "gained": [r["world"] for r in subset if r["delta"] == 1],
+                        "lost": [r["world"] for r in subset if r["delta"] == -1],
+                    }
                 )
         if cap == 512:
             data["completion_events"] = completion_events(x)
@@ -198,17 +198,19 @@ def snapshot():
         ]
         if len(part) != 27:
             raise ValueError(f"Incomplete short cohort for {arm}")
-        data["serving"][arm] = dict(
-            seconds=sum(r["seconds"] for r in part),
-            tokens=sum(r["token_count"] for r in part),
-            peak=max(r["peak"] for r in part),
-            visible=sum(r["first_visible"] is not None for r in part),
-            correct=sum(r["grade"]["correct"] for r in part),
-            by_deadline=sum(r["grade"]["correct"] and r["seconds"] <= 8 for r in part),
-            mean_time_to_correct=fmean(
+        data["serving"][arm] = {
+            "seconds": sum(r["seconds"] for r in part),
+            "tokens": sum(r["token_count"] for r in part),
+            "peak": max(r["peak"] for r in part),
+            "visible": sum(r["first_visible"] is not None for r in part),
+            "correct": sum(r["grade"]["correct"] for r in part),
+            "by_deadline": sum(
+                r["grade"]["correct"] and r["seconds"] <= 8 for r in part
+            ),
+            "mean_time_to_correct": fmean(
                 min(8, r["seconds"]) if r["grade"]["correct"] else 8 for r in part
             ),
-        )
+        }
     past = use("research/results/native-induction-anchored-longbase-01/decision.json")
     data["historical_induction"] = past["scores"]
     use(ROOT / "standalone/base-files.json")

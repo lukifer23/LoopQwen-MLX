@@ -1,7 +1,7 @@
 """Exercise archived benchmark reuse with real scores and native process receipts."""
 
-from pathlib import Path
 import shutil
+from pathlib import Path
 
 import pytest
 
