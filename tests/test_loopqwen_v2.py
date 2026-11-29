@@ -57,6 +57,8 @@ def test_trajectory_requires_grounded_calculation_and_general_sql():
     spec = {"expression": "9*14-23", "operands": [9, 14, 23]}
     assert semantic({"steps": ["14*9", "r1-23"]}, spec)
     assert not semantic({"steps": ["103"]}, spec)
+    assert semantic({"steps": ["24+24"]}, {"expression": "24*2", "operands": [24, 2]})
+    assert not semantic({"steps": ["48"]}, {"expression": "24*2", "operands": [24, 2]})
     sql = {
         "ddl": "jobs(n INTEGER)",
         "sets": [[[3], [6]], [[-1]], []],

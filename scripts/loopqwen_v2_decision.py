@@ -174,7 +174,9 @@ def run(split, arm, recurrence):
             additional_complete_tool_sources=tools,
             additional_complete_changed_sources=edits,
         )
-    info.update(gates=tests, passed=all(tests.values()))
+    info.update(
+        gates={k: bool(v) for k, v in tests.items()}, passed=all(tests.values())
+    )
     save(out / "decision.json", info)
     print(split, arms, tests, full["macro"], flush=True)
 

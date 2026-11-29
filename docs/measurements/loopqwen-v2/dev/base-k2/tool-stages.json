@@ -1,0 +1,445 @@
+{
+  "records": [
+    {
+      "source": "fabric",
+      "arm": "base",
+      "exchange": 0,
+      "callbacks": [
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "9 \u00d7 14",
+                "126 - 23",
+                "103"
+              ]
+            }
+          },
+          "observation": {
+            "error": "ValueError"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        },
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "9 * 14",
+                "126 - 23",
+                "103"
+              ]
+            }
+          },
+          "observation": {
+            "results": [
+              "126",
+              "103",
+              "103"
+            ],
+            "value": "103"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        }
+      ],
+      "any_operands_or_key": true,
+      "any_relation_and_call": false,
+      "key": "ee95a9a842962f8b",
+      "automatic": null,
+      "semantic_call": false,
+      "reference_seen": true,
+      "executed": false,
+      "expected": "103",
+      "delivered": true,
+      "credit": false,
+      "job": false
+    },
+    {
+      "source": "fabric",
+      "arm": "base",
+      "exchange": 1,
+      "callbacks": [
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "103 * 4"
+              ]
+            }
+          },
+          "observation": {
+            "results": [
+              "412"
+            ],
+            "value": "412"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": true
+        }
+      ],
+      "any_operands_or_key": true,
+      "any_relation_and_call": true,
+      "key": "6ba5b35d278e1913",
+      "automatic": null,
+      "semantic_call": true,
+      "reference_seen": true,
+      "executed": true,
+      "expected": "412",
+      "delivered": true,
+      "credit": true,
+      "job": false
+    },
+    {
+      "source": "fabric",
+      "arm": "k2",
+      "exchange": 0,
+      "callbacks": [
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "23-9]",
+                "14*9"
+              ]
+            }
+          },
+          "observation": {
+            "error": "ValueError"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        },
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "23-9*23"
+              ]
+            }
+          },
+          "observation": {
+            "results": [
+              "-184"
+            ],
+            "value": "-184"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": false,
+          "relation_and_call": false
+        }
+      ],
+      "any_operands_or_key": true,
+      "any_relation_and_call": false,
+      "key": "5e460c729e217885",
+      "automatic": null,
+      "semantic_call": false,
+      "reference_seen": false,
+      "executed": false,
+      "expected": "103",
+      "delivered": false,
+      "credit": false,
+      "job": false
+    },
+    {
+      "source": "fabric",
+      "arm": "k2",
+      "exchange": 1,
+      "callbacks": [
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "-184*4"
+              ]
+            }
+          },
+          "observation": {
+            "results": [
+              "-736"
+            ],
+            "value": "-736"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": false,
+          "relation_and_call": false
+        }
+      ],
+      "any_operands_or_key": false,
+      "any_relation_and_call": false,
+      "key": "82db813bface0575",
+      "automatic": null,
+      "semantic_call": false,
+      "reference_seen": false,
+      "executed": false,
+      "expected": "412",
+      "delivered": false,
+      "credit": false,
+      "job": false
+    },
+    {
+      "source": "rental",
+      "arm": "base",
+      "exchange": 0,
+      "callbacks": [
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "6 \u00d7 17",
+                "6 \u00d7 17 + 45",
+                "Final result"
+              ]
+            }
+          },
+          "observation": {
+            "error": "ValueError"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        },
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "6 * 17",
+                "6 * 17 + 45",
+                "Final result"
+              ]
+            }
+          },
+          "observation": {
+            "error": "ValueError"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        },
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "6 * 17",
+                "6 * 17 + 45",
+                "Final result"
+              ]
+            }
+          },
+          "observation": {
+            "error": "ValueError"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        },
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "6 * 17",
+                "6 * 17 + 45",
+                "Final result"
+              ]
+            }
+          },
+          "observation": {
+            "error": "ValueError"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        }
+      ],
+      "any_operands_or_key": true,
+      "any_relation_and_call": false,
+      "key": "ca3154abc3b3e313",
+      "automatic": false,
+      "semantic_call": false,
+      "reference_seen": false,
+      "executed": false,
+      "expected": "102",
+      "delivered": false,
+      "credit": false,
+      "job": false
+    },
+    {
+      "source": "rental",
+      "arm": "k2",
+      "exchange": 0,
+      "callbacks": [
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "17*6"
+              ]
+            }
+          },
+          "observation": {
+            "results": [
+              "102"
+            ],
+            "value": "102"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": true
+        }
+      ],
+      "any_operands_or_key": true,
+      "any_relation_and_call": true,
+      "key": "2f8a11de7f61b19d",
+      "automatic": null,
+      "semantic_call": true,
+      "reference_seen": true,
+      "executed": true,
+      "expected": "102",
+      "delivered": false,
+      "credit": false,
+      "job": false
+    },
+    {
+      "source": "guide",
+      "arm": "base",
+      "exchange": 0,
+      "callbacks": [
+        {
+          "call": {
+            "name": "csv_lookup",
+            "arguments": {
+              "document": "trails.csv",
+              "key_column": "route",
+              "key": "Elm",
+              "value_column": "surface"
+            }
+          },
+          "observation": {
+            "value": "slate"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": true
+        }
+      ],
+      "any_operands_or_key": true,
+      "any_relation_and_call": true,
+      "key": "ddc9c3eaba6068fc",
+      "automatic": null,
+      "semantic_call": true,
+      "reference_seen": true,
+      "executed": true,
+      "expected": "slate",
+      "delivered": true,
+      "credit": true,
+      "job": true
+    },
+    {
+      "source": "guide",
+      "arm": "k2",
+      "exchange": 0,
+      "callbacks": [
+        {
+          "call": {
+            "name": "csv_lookup",
+            "arguments": {
+              "document": "trails.csv",
+              "key_column": "surface",
+              "key": "Elm",
+              "value_column": "route"
+            }
+          },
+          "observation": {
+            "error": "ValueError"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        }
+      ],
+      "any_operands_or_key": true,
+      "any_relation_and_call": false,
+      "key": "4d68b08716152cac",
+      "automatic": null,
+      "semantic_call": false,
+      "reference_seen": false,
+      "executed": false,
+      "expected": "slate",
+      "delivered": false,
+      "credit": false,
+      "job": false
+    },
+    {
+      "source": "stamps",
+      "arm": "base",
+      "exchange": 0,
+      "callbacks": [],
+      "any_operands_or_key": false,
+      "any_relation_and_call": false,
+      "key": "5be096e0013acaa4",
+      "automatic": false,
+      "semantic_call": false,
+      "reference_seen": false,
+      "executed": false,
+      "expected": "13",
+      "delivered": false,
+      "credit": false,
+      "job": false
+    },
+    {
+      "source": "stamps",
+      "arm": "k2",
+      "exchange": 0,
+      "callbacks": [
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "156-7",
+                "156/12"
+              ]
+            }
+          },
+          "observation": {
+            "results": [
+              "149",
+              "13"
+            ],
+            "value": "13"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": true
+        }
+      ],
+      "any_operands_or_key": true,
+      "any_relation_and_call": true,
+      "key": "65e9647b89052499",
+      "automatic": null,
+      "semantic_call": true,
+      "reference_seen": true,
+      "executed": true,
+      "expected": "13",
+      "delivered": true,
+      "credit": true,
+      "job": true
+    }
+  ],
+  "definition": "Operand presence checks literal source quantities in executed calculator programs or the lookup key. The semantic call check also intervenes on operands. Each observation is replayed through the local provider."
+}

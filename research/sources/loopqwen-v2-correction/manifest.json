@@ -1,0 +1,89 @@
+{
+  "rows": "134f1dcf597583ad5268ea502371a827b22376324ce3e83f627fe0d2ade4f53b",
+  "order": "d606b6a03e20ec464af8109ee3762ed9850507b4bdc469b14539d5208481b2b0",
+  "positions": 360511,
+  "mix": {
+    "ordinary": {
+      "rows": 1180,
+      "positions": 143787,
+      "tokens_by_skill": {
+        "concise chat": 973,
+        "open_qa": 5413,
+        "classification": 6144,
+        "brainstorming": 7105,
+        "summarization": 24027,
+        "general_qa": 9522,
+        "human reasoning": 15781,
+        "creative_writing": 9669,
+        "closed_qa": 21564,
+        "chat": 15360,
+        "information_extraction": 28229
+      },
+      "sources": 494,
+      "target_tokens": 53892,
+      "max_target": 154,
+      "max_sequence": 548,
+      "closed_targets": 1180
+    },
+    "evidence": {
+      "rows": 1346,
+      "positions": 126261,
+      "tokens_by_skill": {
+        "human relation": 27789,
+        "original": 15238,
+        "material": 15163,
+        "operation": 15006,
+        "irrelevant": 15238,
+        "missing": 12268,
+        "scope-original": 5315,
+        "scope-material": 5343,
+        "scope-operation": 4751,
+        "scope-irrelevant": 5335,
+        "scope-missing": 4815
+      },
+      "sources": 397,
+      "target_tokens": 37231,
+      "max_target": 73,
+      "max_sequence": 148,
+      "closed_targets": 1346
+    },
+    "tools": {
+      "rows": 178,
+      "positions": 90463,
+      "tokens_by_skill": {
+        "learner opening": 2555,
+        "learner recovery": 2935,
+        "learner delivery": 3138,
+        "key and return column": 12760,
+        "file delivery": 13348,
+        "first lookup": 2416,
+        "semantic first action": 18481,
+        "delivery with unit": 19913,
+        "own-history calculation": 7221,
+        "own-history delivery": 7696
+      },
+      "sources": 68,
+      "target_tokens": 4856,
+      "max_target": 71,
+      "max_sequence": 725,
+      "closed_targets": 178
+    }
+  },
+  "seed": 8129,
+  "order_seed": 90291,
+  "inputs": {
+    "data/research_external/dolly/original.jsonl": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec",
+    "data/research_external/asdiv.xml": "ef8904068482919ac48c8eeaaf6df344b8a308ba66d048c2d4d87eab82dc4929",
+    "research/sources/qualitative-pairs/training.json.gz": "5b770b83ddd2913862b6caea2702c25a6fccfc55e9818135e1690380fa2f9846",
+    "research/sources/human-assistance/originals.json": "d78f896fae9e0967523e776e3aa735640264a1eaa6d0fe038fb708e6d0700000",
+    "docs/measurements/loopqwen-v2/learner-fit-only/receipt.json": "15e94e7967af89e0c9fa9db017b1303a877df30b05040100d286e0e209418fbb"
+  },
+  "learner_failure_sources": [
+    "asdiv-nluds-0160",
+    "asdiv-nluds-1022",
+    "asdiv-nluds-1252",
+    "asdiv-nluds-1786",
+    "asdiv-nluds-2282"
+  ],
+  "registered": "c2185e72e214ccbd0620108c4b0c8708ccab3e7ecf3dc3183e47ce27fc53aa26"
+}

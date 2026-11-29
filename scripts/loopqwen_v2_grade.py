@@ -35,6 +35,16 @@ def semantic(args, spec):
         want = Fraction(reference(spec["expression"]))
         if execute(steps)[-1] != want:
             return False
+        # A multiplication factor can be represented by the count of repeated
+        # addends. Confirm both the repeated source value and its exact multiplicity.
+        product = re.fullmatch(r"\s*(\d+)\s*\*\s*(\d+)\s*", spec["expression"])
+        if product and len(steps) == 1:
+            terms = [x.strip() for x in steps[0].strip().strip("()").split("+")]
+            a, b = product.groups()
+            if (len(terms) == int(a) and set(terms) == {b}) or (
+                len(terms) == int(b) and set(terms) == {a}
+            ):
+                return True
         # Intervene on each enrolled operand separately. Constants with the same
         # returned value do not count as a grounded calculation.
         for n in spec["operands"]:
