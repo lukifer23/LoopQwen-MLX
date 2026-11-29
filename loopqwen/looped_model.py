@@ -87,6 +87,8 @@ class LoopedModel(nn.Module):
                 )
             if p and refinement_observer is not None:
                 refinement_observer(previous, candidate, h)
+            if p and hasattr(self, "merge_visits"):
+                h = self.merge_visits(previous, h)
             yield h
 
     def suffix(self, h):
@@ -139,6 +141,14 @@ class LoopedModel(nn.Module):
                     else mx.sigmoid(self.alpha_logit)
                 )
                 h = (previous + alpha * (h - previous)).astype(h.dtype)
+            if (
+                hasattr(self, "merge_visits")
+                and i == self.span.start + self.span.length - 1
+            ):
+                if p == 0:
+                    first_exit = h
+                else:
+                    h = self.merge_visits(first_exit, h)
             if observer is not None and i == self.span.start + self.span.length - 1:
                 observer("exit", p, h)
         return h

@@ -163,7 +163,7 @@ def open_assistant(args):
 
         spec = read(bundle)
         if (
-            spec["schema"] not in (1, 2)
+            spec["schema"] not in (1, 2, 3)
             or spec["base_revision"] != REVISION
             or getattr(args, "tool_format", "compact") != "qwen"
             or getattr(args, "session_policy", None) is not None
@@ -196,6 +196,14 @@ def open_assistant(args):
                 )
             if spec["schema"] == 1:
                 return MiddleAssistant(args.checkpoint, args.checkpoint)
+            if spec["schema"] == 3:
+                from .v2 import load_policy
+
+                return load_policy(
+                    MiddleAssistant(args.checkpoint, args.checkpoint),
+                    bundle.parent,
+                    spec,
+                )
             from .middle_read import install
 
             policy_file = bundle.parent / "read-policy.json"
