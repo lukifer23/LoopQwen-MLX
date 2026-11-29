@@ -9,13 +9,13 @@ from loopqwen.evaluation.mechanism import unpack
 from loopqwen.evaluation.statistics import discordant_interval, exact_mcnemar
 from loopqwen.identity import fingerprint
 from loopqwen.io import digest, read, save
-from loopqwen.research.cross_view_study import tokenizer
-from scripts.middle_depth_budget import BASE, ROOT
+from scripts.middle_depth_budget import ROOT
 from scripts.middle_depth_manuals import (
     FROZEN,
     LIMIT,
     STAGE,
     WORLD_ORDER,
+    manual_tokenizer,
     openings,
     restore,
 )
@@ -32,7 +32,7 @@ def review(score):
         "loop": read(ROOT / "direct-decision.json")["models"]["loop"]["weights"],
     }
     enrollment = digest(FROZEN)
-    tok = tokenizer({"checkpoint": str(BASE)})
+    tok = manual_tokenizer()
     blinded, rows, unmeasured = {}, [], []
     for name, enrolled in frozen["manuals"].items():
         verified, (_, providers, worlds, _) = openings(name, tok)

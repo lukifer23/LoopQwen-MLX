@@ -115,7 +115,7 @@ The one-book depth intervention motivates a fresh transfer test on complete GNU 
 .venv/bin/python -m scripts.middle_depth_manuals verify
 ```
 
-The verification command reconstructs all six openings on CPU. The original native run finished seven of the twelve model requests and stopped during the loop’s published Tar request at the 2,100-second ceiling. Reinvoking `run` on this ledger reports the exhausted allowance before dispatch. To inspect or rescore finished requests on the training checkout, use the following commands. [Frozen protocol](../research/diagnostics/middle-depth/manual-recall.md) · [Input identities](../research/diagnostics/middle-depth/manual-openings.json) · [Recorded outcomes](measurements/middle-depth/manual-recall/result.json)
+With the restored standalone Base directory above, the verification command downloads the two pinned GNU release archives on first use and reconstructs all six openings on CPU. The original native run finished seven of the twelve model requests and stopped during the loop’s published Tar request at the 2,100-second ceiling. Reinvoking `run` on this ledger reports the exhausted allowance before dispatch. To inspect or rescore finished requests from the published archives, use the following commands. [Frozen protocol](../research/diagnostics/middle-depth/manual-recall.md) · [Input identities](../research/diagnostics/middle-depth/manual-openings.json) · [Recorded outcomes](measurements/middle-depth/manual-recall/result.json)
 
 ```sh
 .venv/bin/python -m scripts.middle_depth_manuals restore --name make --world edited --arm loop --out /tmp/loopqwen-make-edited.json.gz

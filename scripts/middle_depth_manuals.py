@@ -26,6 +26,14 @@ LIMIT = 2100
 WORLD_ORDER = ("original", "edited", "irrelevant")
 
 
+def manual_tokenizer():
+    """Use the public standalone Base, with the original training layout as fallback."""
+    from scripts.middle_depth_standalone import MODELS
+
+    public = MODELS / "base"
+    return tokenizer({"checkpoint": str(public if public.is_dir() else BASE)})
+
+
 def material(name):
     spec = read(SPECS / "manual-sources.json")[name]
     path = LOCAL / spec["url"].rsplit("/", 1)[1]
@@ -145,7 +153,7 @@ def openings(name, tok):
 
 
 def freeze(check=False):
-    tok = tokenizer({"checkpoint": str(BASE)})
+    tok = manual_tokenizer()
     record = {
         "registration": digest(PLAN),
         "sources": digest(SPECS / "manual-sources.json"),
@@ -282,7 +290,7 @@ def run_pair():
         )
     for arm in ("base", "loop"):
         check(MODELS / arm, arm)
-    tok = tokenizer({"checkpoint": str(BASE)})
+    tok = manual_tokenizer()
     for i, name in enumerate(("make", "tar")):
         enrolled, (_, _, worlds, _) = openings(name, tok)
         if enrolled != frozen["manuals"][name]:
@@ -358,7 +366,7 @@ if __name__ == "__main__":
     elif a.action == "restore":
         if not all((a.name, a.arm, a.world, a.out)):
             parser.error("restore requires --name, --world, --arm and --out")
-        tok = tokenizer({"checkpoint": str(BASE)})
+        tok = manual_tokenizer()
         _, (_, _, worlds, _) = openings(a.name, tok)
         archive = ROOT / STAGE / a.name / a.arm / (a.world + ".trace.json.gz")
         restore(archive, a.out, *worlds[a.world])
