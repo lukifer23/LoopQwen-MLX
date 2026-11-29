@@ -15,6 +15,8 @@ To edit the manuscript, work in [the Typst source](paper-draft.typ) and run `.ve
 
 [Evidence snapshot](paper-draft-data.json) · [Family accuracy figure](paper-draft-quality.svg) · [Completion-time figure](paper-draft-deadlines.svg) · [Gains and losses by source](paper-draft-sources.csv) · [Study decision](../docs/measurements/middle-depth/direct/development-close.json)
 
+The publication review rebuilt the current draft in a fresh checkout, regraded the benchmark likelihoods, and tested both restored standalone models with live calculator calls. [Review and replay receipts](../docs/measurements/middle-depth/publication-review/review.json) · [Citation metadata](../CITATION.cff)
+
 ## Historical publications and assets
 
 The latest additions trace correct calculator outputs through delivery and show answer loss, source location and two-version preferences on 24 held names in complete long documents. [Financial program figure](source-copy-program-audit.svg) · [Long-context figure](long-copy-held.svg) · [Paired quality by source](source-copy-supported-delivery.csv) · [Resume handoff](../RESEARCH_GOAL.md)

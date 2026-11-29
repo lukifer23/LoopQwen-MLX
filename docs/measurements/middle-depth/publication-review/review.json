@@ -1,0 +1,444 @@
+{
+  "code_revision": "0ea3d464e4204c2bbfe998d640daaf7fb10deb84",
+  "experiment_evidence_cut": "906a33792ba9ced68bbd364c7f47af1357746299",
+  "scope": "Publication, reproducibility and regression verification. The two CLI smoke requests are outside the scientific cohorts.",
+  "source_checks": {
+    "compiled_python_files": 992,
+    "touched_python_lint": "passed",
+    "native_modules": 83,
+    "native_tests_passed": 249,
+    "module_runs": {
+      "test_all_layer_reasoning.py": {
+        "passed": 1,
+        "process_seconds": 2.28
+      },
+      "test_arithmetic_actions.py": {
+        "passed": 2,
+        "process_seconds": 0.2
+      },
+      "test_attention_memory.py": {
+        "passed": 6,
+        "process_seconds": 1.74
+      },
+      "test_bounded_read.py": {
+        "passed": 1,
+        "process_seconds": 0.8
+      },
+      "test_causal_prediction.py": {
+        "passed": 1,
+        "process_seconds": 0.78
+      },
+      "test_checked_ledger.py": {
+        "passed": 4,
+        "process_seconds": 1.42
+      },
+      "test_conditional.py": {
+        "passed": 2,
+        "process_seconds": 0.76
+      },
+      "test_conditional_reentry.py": {
+        "passed": 6,
+        "process_seconds": 1.14
+      },
+      "test_content_read.py": {
+        "passed": 1,
+        "process_seconds": 0.81
+      },
+      "test_contrastive_worlds.py": {
+        "passed": 3,
+        "process_seconds": 0.94
+      },
+      "test_conversation_prefill.py": {
+        "passed": 3,
+        "process_seconds": 0.19
+      },
+      "test_counterfactual_memory.py": {
+        "passed": 1,
+        "process_seconds": 1.71
+      },
+      "test_cross_view.py": {
+        "passed": 1,
+        "process_seconds": 0.82
+      },
+      "test_csv_tools.py": {
+        "passed": 3,
+        "process_seconds": 0.82
+      },
+      "test_deliberation.py": {
+        "passed": 2,
+        "process_seconds": 3.17
+      },
+      "test_dialogue_state_fit.py": {
+        "passed": 1,
+        "process_seconds": 0.82
+      },
+      "test_document_attention_kernel.py": {
+        "passed": 1,
+        "process_seconds": 0.78
+      },
+      "test_document_generation.py": {
+        "passed": 4,
+        "process_seconds": 1.4
+      },
+      "test_document_reader.py": {
+        "passed": 2,
+        "process_seconds": 1.71
+      },
+      "test_document_tools.py": {
+        "passed": 2,
+        "process_seconds": 0.88
+      },
+      "test_draft_program.py": {
+        "passed": 1,
+        "process_seconds": 0.85
+      },
+      "test_evidence_loop.py": {
+        "passed": 8,
+        "process_seconds": 1.37
+      },
+      "test_experiment.py": {
+        "passed": 3,
+        "process_seconds": 1.98
+      },
+      "test_field_selection.py": {
+        "passed": 2,
+        "process_seconds": 1.41
+      },
+      "test_file_evidence.py": {
+        "passed": 1,
+        "process_seconds": 0.83
+      },
+      "test_file_tools.py": {
+        "passed": 2,
+        "process_seconds": 0.19
+      },
+      "test_folded_decoder.py": {
+        "passed": 1,
+        "process_seconds": 0.8
+      },
+      "test_frozen_memory_attention.py": {
+        "passed": 2,
+        "process_seconds": 0.81
+      },
+      "test_future_refinement.py": {
+        "passed": 3,
+        "process_seconds": 0.84
+      },
+      "test_instruction_interpolation.py": {
+        "passed": 2,
+        "process_seconds": 0.81
+      },
+      "test_keyed_csv.py": {
+        "passed": 4,
+        "process_seconds": 0.19
+      },
+      "test_linked_rollin.py": {
+        "passed": 2,
+        "process_seconds": 0.85
+      },
+      "test_long_training_memory.py": {
+        "passed": 1,
+        "process_seconds": 0.96
+      },
+      "test_meaning_alignment.py": {
+        "passed": 1,
+        "process_seconds": 0.83
+      },
+      "test_mixed_register.py": {
+        "passed": 1,
+        "process_seconds": 0.79
+      },
+      "test_offloaded_prefill.py": {
+        "passed": 6,
+        "process_seconds": 0.99
+      },
+      "test_package_tools.py": {
+        "passed": 1,
+        "process_seconds": 0.19
+      },
+      "test_page_prefill.py": {
+        "passed": 6,
+        "process_seconds": 0.81
+      },
+      "test_passage_copy.py": {
+        "passed": 1,
+        "process_seconds": 0.8
+      },
+      "test_phase2.py": {
+        "passed": 12,
+        "process_seconds": 2.07
+      },
+      "test_phase3.py": {
+        "passed": 7,
+        "process_seconds": 1.09
+      },
+      "test_phase4.py": {
+        "passed": 6,
+        "process_seconds": 2.25
+      },
+      "test_phase5.py": {
+        "passed": 4,
+        "process_seconds": 3.28
+      },
+      "test_phase6.py": {
+        "passed": 4,
+        "process_seconds": 3.72
+      },
+      "test_phase7.py": {
+        "passed": 4,
+        "process_seconds": 2.12
+      },
+      "test_portable_comparison.py": {
+        "passed": 3,
+        "process_seconds": 1.43
+      },
+      "test_processes.py": {
+        "passed": 1,
+        "process_seconds": 0.25
+      },
+      "test_program_tool.py": {
+        "passed": 7,
+        "process_seconds": 0.19
+      },
+      "test_projected_distillation.py": {
+        "passed": 2,
+        "process_seconds": 0.8
+      },
+      "test_proof_curriculum.py": {
+        "passed": 2,
+        "process_seconds": 0.9
+      },
+      "test_protected_update.py": {
+        "passed": 4,
+        "process_seconds": 0.85
+      },
+      "test_qwen_tools.py": {
+        "passed": 7,
+        "process_seconds": 3.01
+      },
+      "test_reading_and_voting.py": {
+        "passed": 2,
+        "process_seconds": 0.77
+      },
+      "test_receipt_repair.py": {
+        "passed": 1,
+        "process_seconds": 0.94
+      },
+      "test_reentry.py": {
+        "passed": 2,
+        "process_seconds": 0.92
+      },
+      "test_register_session.py": {
+        "passed": 1,
+        "process_seconds": 0.8
+      },
+      "test_relational_tools.py": {
+        "passed": 2,
+        "process_seconds": 0.19
+      },
+      "test_report_action_scoring.py": {
+        "passed": 2,
+        "process_seconds": 0.81
+      },
+      "test_report_calculation.py": {
+        "passed": 2,
+        "process_seconds": 0.81
+      },
+      "test_research.py": {
+        "passed": 12,
+        "process_seconds": 18.89
+      },
+      "test_research_sessions.py": {
+        "passed": 2,
+        "process_seconds": 1.27
+      },
+      "test_reserved_cache.py": {
+        "passed": 1,
+        "process_seconds": 0.75
+      },
+      "test_resource_tools.py": {
+        "passed": 1,
+        "process_seconds": 0.18
+      },
+      "test_resumed_research.py": {
+        "passed": 3,
+        "process_seconds": 0.77
+      },
+      "test_role_binding.py": {
+        "passed": 2,
+        "process_seconds": 0.8
+      },
+      "test_rsi.py": {
+        "passed": 2,
+        "process_seconds": 0.78
+      },
+      "test_service_answer_meaning.py": {
+        "passed": 3,
+        "process_seconds": 0.17
+      },
+      "test_session_tokenizer.py": {
+        "passed": 2,
+        "process_seconds": 1.79
+      },
+      "test_shared_query.py": {
+        "passed": 8,
+        "process_seconds": 1.02
+      },
+      "test_shared_query_protocol.py": {
+        "passed": 4,
+        "process_seconds": 0.93
+      },
+      "test_source_copy.py": {
+        "passed": 2,
+        "process_seconds": 0.82
+      },
+      "test_standard_benchmark_receipts.py": {
+        "passed": 1,
+        "process_seconds": 0.83
+      },
+      "test_table_tool.py": {
+        "passed": 3,
+        "process_seconds": 0.21
+      },
+      "test_task_merge.py": {
+        "passed": 3,
+        "process_seconds": 0.82
+      },
+      "test_tool_cli_release.py": {
+        "passed": 9,
+        "process_seconds": 38.68
+      },
+      "test_tool_grammar.py": {
+        "passed": 1,
+        "process_seconds": 2.02
+      },
+      "test_tool_session.py": {
+        "passed": 11,
+        "process_seconds": 0.79
+      },
+      "test_unified_supervision.py": {
+        "passed": 1,
+        "process_seconds": 0.77
+      },
+      "test_valid_return.py": {
+        "passed": 1,
+        "process_seconds": 0.82
+      },
+      "test_venue_state.py": {
+        "passed": 1,
+        "process_seconds": 0.2
+      },
+      "test_visit_residual.py": {
+        "passed": 3,
+        "process_seconds": 0.88
+      },
+      "test_weight_transport.py": {
+        "passed": 1,
+        "process_seconds": 0.21
+      },
+      "test_wheel_tools.py": {
+        "passed": 2,
+        "process_seconds": 0.2
+      }
+    }
+  },
+  "historical_registry": [
+    "209 complete archive inventories, 1479 payloads checked",
+    "212 registrations, 190 dataset identities"
+  ],
+  "relative_links": {
+    "markdown_files": 140,
+    "local_file_targets_checked": 1713,
+    "missing_tracked_targets": []
+  },
+  "paper": {
+    "pdf_sha256": "3005d75fda6c0764961ede5746c9dcbf8c219d1d0567abf888d03c391da86e63",
+    "snapshot_sha256": "0150d1c62ae2916236f464c5c6938be8bf74083783e420639374129b711cb97c",
+    "checked_digests": 904,
+    "pages": 14,
+    "authors": [
+      "lukifer23",
+      "GPT 6.2 Astra"
+    ],
+    "rebuild": "Fresh locked dependency environment. PDF, two SVGs and source CSV reproduced byte for byte. An altered input was rejected without changing publication assets. All 22 source CSV rows agreed with the paired opening records."
+  },
+  "metric_replays": {
+    "custom": [
+      "direct/parent-audit.json",
+      "direct/chosen-audit.json"
+    ],
+    "caps": [
+      128,
+      512
+    ],
+    "standard": "The pinned lm-evaluation-harness 0.4.13 rescored all 250 stored native items for each of Base, two passes and one pass. Both aggregate reports reproduced.",
+    "manual": "Restored all seven measured records against complete source inputs and replayed observed calculator outputs from the clean checkout. The result file reproduced byte for byte.",
+    "unmeasured_manual_requests": [
+      [
+        "tar",
+        "original",
+        "loop"
+      ],
+      [
+        "tar",
+        "edited",
+        "base"
+      ],
+      [
+        "tar",
+        "edited",
+        "loop"
+      ],
+      [
+        "tar",
+        "irrelevant",
+        "base"
+      ],
+      [
+        "tar",
+        "irrelevant",
+        "loop"
+      ]
+    ]
+  },
+  "standalone_smoke": {
+    "environment": "Fresh local clone, locked Python environment, pinned upstream weights, sequential native CLI processes and HF_HUB_OFFLINE=1.",
+    "prompt": "Use the calculator to subtract 18 from 35.",
+    "max_generated_tokens_per_turn": 512,
+    "arms": {
+      "base": {
+        "standalone_manifest": "1e1614696a67734467d02c6244cf4ab96d5eda0277db7e8321dd3cd2609b015a",
+        "verified_files": 12,
+        "raw_trace": "base-cli.json.gz",
+        "archive_sha256": "6de200f25869026af4085b1edddc9b4bb77221b13415c29b7f0dadec8c6a6024",
+        "restored_trace_sha256": "d825f4fe54b597f9033508558365cdf3a1878ffde832fa48814f33b32c4ba96b",
+        "callbacks": 1,
+        "answer": "The result of 35 - 18 is **17**.",
+        "trace_seconds": 2.2281306250370108
+      },
+      "loop": {
+        "standalone_manifest": "3fd8c60ef1017edebc15045d44c683f07769be98dc126f4b527c5efe29c933bc",
+        "verified_files": 14,
+        "raw_trace": "loop-cli.json.gz",
+        "archive_sha256": "f66c6498051bcbf5e31dc20130689d5834ceaf39160ba1a3a72578474777e6ae",
+        "restored_trace_sha256": "4745ae2bd7a303074bb6bf58b714d916a711198aa8fa58ed19bb3c5c8f56184f",
+        "callbacks": 1,
+        "answer": "17 is 35 minus 18.",
+        "trace_seconds": 1.036758457950782
+      }
+    }
+  },
+  "checks": [
+    "uv sync --locked --group figures --group paper",
+    "python -m scripts.paper_draft --check",
+    "python scripts/research_registry.py --verify-files",
+    "python -m scripts.middle_depth_pair_audit parent",
+    "python -m scripts.middle_depth_pair_audit chosen",
+    "python -m scripts.middle_depth_bench report",
+    "python -m scripts.middle_depth_bench depth-report",
+    "python -m scripts.middle_depth_manuals verify",
+    "python -m scripts.middle_depth_manual_review score",
+    "pytest -q tests (one fresh native process per module)"
+  ],
+  "limits": "Archived historical training was verified from saved inventories. Static compilation and regression tests do not exercise every legacy experiment branch. The smoke prompt establishes CLI execution only."
+}
