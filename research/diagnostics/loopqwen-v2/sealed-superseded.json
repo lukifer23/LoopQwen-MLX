@@ -1,0 +1,69 @@
+{
+  "splits": {
+    "confirmation": {
+      "sha": "20955f6351f8d2cb5fc9119a102b6209839a9ffc0c6bd21ed9364f62adc64b52",
+      "groups": 480,
+      "requests": 520,
+      "robustness_groups": 120,
+      "strata": {
+        "tools/lookup": 40,
+        "documents/decision": 40,
+        "knowledge/factual": 40,
+        "tools/calculate": 40,
+        "documents/reading": 40,
+        "knowledge/premise": 40,
+        "code/aggregation": 40,
+        "code/extrema": 40,
+        "chat/service-clarify": 40,
+        "chat/revise": 40,
+        "reasoning/logic": 40,
+        "reasoning/quantity": 40
+      },
+      "prompts": "78f37552999ee985f0fbe134b63ea118df9653d8cbbbcf08a91a81d2377dd9aa",
+      "gold": "c3033b584e0d089a77d136901dce2c1c6e05394648c850b3e833c1a545cd536d"
+    },
+    "replication": {
+      "sha": "30084a34797b8a8e88d31233585f0c9ddcfd9cafc181f210038240af3d88f6a9",
+      "groups": 480,
+      "requests": 520,
+      "robustness_groups": 120,
+      "strata": {
+        "knowledge/premise": 40,
+        "documents/reading": 40,
+        "tools/lookup": 40,
+        "knowledge/factual": 40,
+        "reasoning/quantity": 40,
+        "chat/service-clarify": 40,
+        "chat/revise": 40,
+        "documents/decision": 40,
+        "code/aggregation": 40,
+        "tools/calculate": 40,
+        "code/extrema": 40,
+        "reasoning/logic": 40
+      },
+      "prompts": "b0efccfb2772520f794a794a385509c3ea263388fd3fcf03a1741fb2fc0998f1",
+      "gold": "23e6fd0c4f61c3cf3b284976fd586d8740c02bdbfdbeaf02b51e9c2e75c6ba99"
+    }
+  },
+  "upstream_sha256": {
+    "strategyqa/strategyqa_dataset.zip": "4911d85eb6721a93bed7645419df77e721808b32b9785dee14ad80e6249e0a90",
+    "folio/folio-validation.jsonl": "6922c988ef10987bd6545568ee8e63e897af80994591fa20539767da58f8e3d1",
+    "folio/folio-train.jsonl": "008d34b750d31fa7f014e953228adf4db81ec34bbda9e7f67c96c60438d1e6b2",
+    "gsm-test-official.jsonl": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "coqa/coqa-dev-v1.0.json": "dfa367a9733ce53222918d0231d9b3bedc2b8ee831a2845f62dfc70701f2540a",
+    "finqa/test.json": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc",
+    "finqa/dev.json": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+    "tabmwp-test.json": "c47607dad36477725087cb4e5317fe1e89a69dfed404eca430673bda36fda45c",
+    "sgd/dev/dialogues_001.json": "fe3a8ed9e160c15e20e7cfd16d03734b4473df0d3864f2ad687ea9eeee5eea52",
+    "sgd/dev/dialogues_002.json": "fcbc8ba411ed8b3e0b06dff31819dc366f6bc6d228e021053920365e11004b03",
+    "sgd/dev/dialogues_003.json": "5915cea36b77de920fbd66569333db2395626ec465ba23e2f0caa77fba2e5dae",
+    "sgd/dev/dialogues_004.json": "d379a5149a86304a22162531e122ff9a7b8e9e46178789a5170e0a7091dd2bbf",
+    "wikisql/source.tar.bz2": "755c728ab188e364575705c8641f3fafd86fb089cb8b08e8c03f01832aae0881"
+  },
+  "compiler": "02c1a096327b2db2c27e59e4ab8d19baaaf7e0c1e91bdaf9d035a1e176aa9bfb",
+  "design": "c03e47ca8622e1459deaab8c9bf17421063fe6ffa988729820bef4a83d0424f4",
+  "grader": "a0acb44b1ac9ebfaaad366b69a6a242593a9578bdfb653b91900cc23cdd22204",
+  "unique_sources": 960,
+  "split_seed": 194621,
+  "author_scope": "Issuer for filings, article for tables, document/story/dialogue for other corpora; individual annotator identities unavailable."
+}

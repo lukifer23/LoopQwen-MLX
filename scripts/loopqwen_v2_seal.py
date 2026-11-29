@@ -318,6 +318,22 @@ def candidates(inputs, used_text):
             u = turns[0]["utterance"]
             if len(u) < 18 or u.casefold() in used_text:
                 continue
+            slots_used = sorted(
+                (v for frame in turns[0]["frames"] for v in frame.get("slots", [])),
+                key=lambda v: v["start"],
+                reverse=True,
+            )
+            # Use the original string offsets before case-folding non-ASCII spans.
+            template = u
+            for v in slots_used:
+                template = (
+                    template[: v["start"]]
+                    + " SLOT_"
+                    + v["slot"]
+                    + " "
+                    + template[v["exclusive_end"] :]
+                )
+            lineage = fingerprint(re.findall(r"\w+", template.casefold()))
             system = turns[1]
             required = [
                 a["slot"]
@@ -340,6 +356,7 @@ def candidates(inputs, used_text):
                         + slots
                         + ". Do not claim an external booking. Source response: "
                         + system["utterance"],
+                        lineage=lineage,
                     )
                 ]
             )
@@ -350,6 +367,7 @@ def candidates(inputs, used_text):
                 "Please rewrite this request politely in one sentence, preserving its details.\n"
                 + u,
                 "Polite single sentence preserving the original request and relevant details.",
+                lineage=lineage,
                 follow=dict(
                     question="I changed my mind. Turn that into a short note cancelling the request; don't ask for it to go ahead.",
                     rubric="Concise cancellation referring to the same request, without confirming or requesting the initial action.",
@@ -502,6 +520,13 @@ def run():
     pools = candidates(inputs, used)
     selected = defaultdict(list)
     seen = set()
+    seen_openings = set()
+
+    def identities(group):
+        return {
+            fingerprint(re.findall(r"\w+", r["question"].casefold())) for r in group
+        } | {r["lineage"] for r in group if "lineage" in r}
+
     # Interleave cohorts, families and strata to avoid draining shared corpora.
     for stratum, values in pools.items():
         values.sort(
@@ -517,7 +542,10 @@ def run():
                 assert len(names) == 2
                 for _, s in names:
                     pool = pools[f, s]
-                    while pool and pool[-1][0]["source"] in seen:
+                    while pool and (
+                        pool[-1][0]["source"] in seen
+                        or seen_openings & identities(pool[-1])
+                    ):
                         pool.pop()
                     if not pool:
                         raise ValueError(
@@ -526,6 +554,7 @@ def run():
                     variants = pool.pop()
                     key = variants[0]["source"]
                     seen.add(key)
+                    seen_openings.update(identities(variants))
                     for r in variants:
                         if f == "tools" and s == "calculate" and i % 2 == 0:
                             old = int(execute([r["calc"]["expression"]])[-1])
@@ -539,6 +568,7 @@ def run():
                         selected[split].append(dict(r, family=f, stratum=s))
     VAULT.mkdir(parents=True, exist_ok=True)
     splits = {}
+    prompt_hashes = set()
     with TemporaryDirectory() as temp:
         for name, rows in selected.items():
             rows.sort(key=lambda r: fingerprint([SEAL, r["source"], r["variant"]]))
@@ -565,6 +595,9 @@ def run():
                 )
                 ids = tok.encode(rendered, add_special_tokens=False)
                 r["prompt_hash"] = fingerprint(ids)
+                if r["prompt_hash"] in prompt_hashes:
+                    raise ValueError("Duplicate sealed initial prompt")
+                prompt_hashes.add(r["prompt_hash"])
                 if "sql" in r:
                     assert sql_pass(r["sql"]["query"], r["sql"])
             payload = VAULT / (name + ".json.gz")

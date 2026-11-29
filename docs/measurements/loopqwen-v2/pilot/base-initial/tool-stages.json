@@ -1,0 +1,423 @@
+{
+  "records": [
+    {
+      "source": "crates",
+      "arm": "base",
+      "exchange": 0,
+      "callbacks": [
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "8",
+                "19",
+                "+",
+                "0",
+                "+",
+                "152"
+              ]
+            }
+          },
+          "observation": {
+            "error": "SyntaxError"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        },
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "8",
+                "19",
+                "*",
+                "0",
+                "+",
+                "152"
+              ]
+            }
+          },
+          "observation": {
+            "error": "SyntaxError"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        },
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "8",
+                "19",
+                "*",
+                "0",
+                "+",
+                "152"
+              ]
+            }
+          },
+          "observation": {
+            "error": "SyntaxError"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        },
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "8",
+                "19",
+                "*",
+                "0",
+                "+",
+                "152"
+              ]
+            }
+          },
+          "observation": {
+            "error": "SyntaxError"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        }
+      ],
+      "any_operands_or_key": true,
+      "any_relation_and_call": false,
+      "key": "a03b8a21b6cb333c",
+      "automatic": false,
+      "semantic_call": false,
+      "reference_seen": false,
+      "executed": false,
+      "expected": "152",
+      "delivered": false,
+      "credit": false,
+      "job": false
+    },
+    {
+      "source": "crates",
+      "arm": "base",
+      "exchange": 1,
+      "callbacks": [
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "13",
+                "152",
+                "-",
+                "0"
+              ]
+            }
+          },
+          "observation": {
+            "error": "SyntaxError"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        },
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "13",
+                "152",
+                "-",
+                "0"
+              ]
+            }
+          },
+          "observation": {
+            "error": "SyntaxError"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        },
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "13",
+                "152",
+                "-",
+                "0"
+              ]
+            }
+          },
+          "observation": {
+            "error": "SyntaxError"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        },
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "13",
+                "152",
+                "-",
+                "0"
+              ]
+            }
+          },
+          "observation": {
+            "error": "SyntaxError"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        }
+      ],
+      "any_operands_or_key": true,
+      "any_relation_and_call": false,
+      "key": "0263ab838a7ffcda",
+      "automatic": false,
+      "semantic_call": false,
+      "reference_seen": false,
+      "executed": false,
+      "expected": "139",
+      "delivered": false,
+      "credit": false,
+      "job": false
+    },
+    {
+      "source": "crates",
+      "arm": "initial",
+      "exchange": 0,
+      "callbacks": [
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "19*8"
+              ]
+            }
+          },
+          "observation": {
+            "results": [
+              "152"
+            ],
+            "value": "152"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": true
+        }
+      ],
+      "any_operands_or_key": true,
+      "any_relation_and_call": true,
+      "key": "82b877647e3b00e3",
+      "automatic": null,
+      "semantic_call": true,
+      "reference_seen": true,
+      "executed": true,
+      "expected": "152",
+      "delivered": true,
+      "credit": true,
+      "job": true
+    },
+    {
+      "source": "crates",
+      "arm": "initial",
+      "exchange": 1,
+      "callbacks": [
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "152-13"
+              ]
+            }
+          },
+          "observation": {
+            "results": [
+              "139"
+            ],
+            "value": "139"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": true
+        }
+      ],
+      "any_operands_or_key": true,
+      "any_relation_and_call": true,
+      "key": "06728b5b09a65762",
+      "automatic": null,
+      "semantic_call": true,
+      "reference_seen": true,
+      "executed": true,
+      "expected": "139",
+      "delivered": true,
+      "credit": true,
+      "job": true
+    },
+    {
+      "source": "voucher",
+      "arm": "base",
+      "exchange": 0,
+      "callbacks": [
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "65 - 89",
+                "65 - 89 - 14"
+              ]
+            }
+          },
+          "observation": {
+            "results": [
+              "-24",
+              "-38"
+            ],
+            "value": "-38"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        }
+      ],
+      "any_operands_or_key": true,
+      "any_relation_and_call": false,
+      "key": "a176278cfb8e3b1d",
+      "automatic": null,
+      "semantic_call": false,
+      "reference_seen": false,
+      "executed": false,
+      "expected": "24",
+      "delivered": false,
+      "credit": false,
+      "job": false
+    },
+    {
+      "source": "voucher",
+      "arm": "initial",
+      "exchange": 0,
+      "callbacks": [
+        {
+          "call": {
+            "name": "calculate",
+            "arguments": {
+              "steps": [
+                "65-89",
+                "14-89"
+              ]
+            }
+          },
+          "observation": {
+            "results": [
+              "-24",
+              "-75"
+            ],
+            "value": "-75"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": false
+        }
+      ],
+      "any_operands_or_key": true,
+      "any_relation_and_call": false,
+      "key": "3a6004a7f6386518",
+      "automatic": null,
+      "semantic_call": false,
+      "reference_seen": false,
+      "executed": false,
+      "expected": "24",
+      "delivered": false,
+      "credit": false,
+      "job": false
+    },
+    {
+      "source": "loom",
+      "arm": "base",
+      "exchange": 0,
+      "callbacks": [
+        {
+          "call": {
+            "name": "csv_lookup",
+            "arguments": {
+              "document": "weaving.csv",
+              "key_column": "loom",
+              "key": "LK7",
+              "value_column": "bay"
+            }
+          },
+          "observation": {
+            "value": "H4"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": true
+        }
+      ],
+      "any_operands_or_key": true,
+      "any_relation_and_call": true,
+      "key": "795161d26b39a93a",
+      "automatic": null,
+      "semantic_call": true,
+      "reference_seen": true,
+      "executed": true,
+      "expected": "H4",
+      "delivered": true,
+      "credit": true,
+      "job": true
+    },
+    {
+      "source": "loom",
+      "arm": "initial",
+      "exchange": 0,
+      "callbacks": [
+        {
+          "call": {
+            "name": "csv_lookup",
+            "arguments": {
+              "document": "weaving.csv",
+              "key_column": "loom",
+              "key": "LK7",
+              "value_column": "bay"
+            }
+          },
+          "observation": {
+            "value": "H4"
+          },
+          "reference_replayed": true,
+          "requested_operands_or_key_present": true,
+          "relation_and_call": true
+        }
+      ],
+      "any_operands_or_key": true,
+      "any_relation_and_call": true,
+      "key": "f016c1ee612ad424",
+      "automatic": null,
+      "semantic_call": true,
+      "reference_seen": true,
+      "executed": true,
+      "expected": "H4",
+      "delivered": true,
+      "credit": true,
+      "job": true
+    }
+  ],
+  "definition": "Operand presence checks literal source quantities in executed calculator programs or the lookup key. The semantic call check also intervenes on operands. Each observation is replayed through the local provider."
+}
