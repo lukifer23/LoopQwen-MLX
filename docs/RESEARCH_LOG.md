@@ -1,6 +1,8 @@
 # Research ledger
 
-The November 27 pause handoff records the latest conversational comparison, the completed long-context pointer fit, and the remaining budget for financial repair. [Current goal and next steps](../RESEARCH_GOAL.md) · [Measured results and figure](../paper/repair-query.pdf)
+## November 29, 2026 · LoopQwen v2 closes at development
+
+Both fitted checkpoints and their recovery generations have been archived. The first six-family development screen gained 6.25 points against untouched Base. The correction lost 9.72 on a disjoint cohort. Both missed the registered improvement in complete tool jobs and supported material edits. The second visit failed its same-weight test on each checkpoint. Confirmation used zero worker time. [Current handoff](../RESEARCH_GOAL.md#v2-research-handoff) · [Decisions and costs](LOOPQWEN_V2_RESULTS.md) · [Storage and restoration](STORAGE.md)
 
 ## November 27 explanation qualification and proof training
 

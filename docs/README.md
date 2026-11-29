@@ -2,8 +2,10 @@
 
 | To reproduce or inspect | Start here |
 |---|---|
-| Read or cite the published experiment | [Final paper, figures and build instructions](../paper/README.md) · [Citation](../CITATION.cff) |
-| Run the two standalone models | [Restore BF16 weights, run the CLI and verify the bundles](STANDALONE_MIDDLE.md) |
-| Understand the experimental decision | [Research results and limitations](../RESEARCH_GOAL.md) · [Acceptance criteria](RELEASE_EVIDENCE.md) · [Final decision record](measurements/middle-depth/direct/development-close.json) |
-| Inspect training and evaluation | [Training and resume commands](TRAINING.md) · [Standard benchmark scores](BENCHMARKS.md) · [Measured worker costs](measurements/middle-depth/accounting/direct-development-close.json) |
+| Understand the v2 stop and open research questions | [Research handoff](../RESEARCH_GOAL.md#v2-research-handoff) · [Development scores and gate verdicts](LOOPQWEN_V2_RESULTS.md) · [V2 draft](../paper/loopqwen-v2/loopqwen-v2.pdf) |
+| Run, restore or reproduce v2 | [Native MLX setup, checkpoints and CLI replay](LOOPQWEN_V2.md) · [Disk usage and recovery](STORAGE.md) |
+| Read or cite the published v1 experiment | [Final paper, figures and build instructions](../paper/README.md) · [Citation](../CITATION.cff) |
+| Run the published v1 pair | [Restore BF16 weights, run the CLI and verify the bundles](STANDALONE_MIDDLE.md) |
+| Inspect the v1 decision | [Research results and limitations](../RESEARCH_GOAL.md#published-v1-study) · [Acceptance criteria](RELEASE_EVIDENCE.md) · [Final decision record](measurements/middle-depth/direct/development-close.json) |
+| Inspect v1 training and evaluation | [Training and resume commands](TRAINING.md) · [Standard benchmark scores](BENCHMARKS.md) · [Measured worker costs](measurements/middle-depth/accounting/direct-development-close.json) |
 | Trace an earlier model or experiment | [Historical workflows](../RESEARCH_HISTORY.md) · [Historical paper archive](../paper/HISTORY.md) · [Study registry](../research/registry.json) |

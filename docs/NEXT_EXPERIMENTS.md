@@ -1,6 +1,8 @@
 # Research decisions
 
-The active handoff, present stopping point and first resume command are in [the research goal](../RESEARCH_GOAL.md). The entries below preserve earlier research decisions.
+The registered v2 branch closed after the permitted correction missed its development gate. The research handoff describes a possible new experiment on operand roles, operation choice and verified delivery. Reproduction uses the archived fits. [Open research questions](../RESEARCH_GOAL.md#v2-research-handoff) · [Reproduction commands](LOOPQWEN_V2.md)
+
+The entries below preserve earlier research decisions.
 
 ## Source-conditioned recurrence
 

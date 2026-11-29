@@ -1,5 +1,5 @@
 #set document(title: "LoopQwen v2: Does a second visit improve decisions?", author: "LoopQwen-MLX", date: datetime(year: 2026, month: 11, day: 29))
-#set page(paper: "a4", margin: (x: 23mm, y: 21mm), numbering: "1")
+#set page(paper: "a4", margin: (x: 19mm, y: 19mm), numbering: "1")
 #set text(size: 10pt, lang: "en")
 #set par(justify: true, leading: 0.68em)
 #set heading(numbering: "1.")
@@ -57,7 +57,9 @@ On the same correction weights, K1 scored #percent(second.strict_diagnostic.macr
 = Scope and reproducibility
 The initial document prompts measured 48–63 tokens on the first screen and 64–76 on the correction. The two screens use different sources. Each measures a whole-model effect against untouched Base. Only the within-checkpoint comparisons address the second visit. Neither fit earned a sealed comparison. Broad public parity, a lower confidence bound of 15% relative lift, longer outputs, long documents and cross-seed replication remain unresolved. The small development family intervals, single masked language reviewer and numeric concentration in part of the training stream limit inference.
 
+A future study could vary whether a quantity is a charge or discount and require a follow-up from the actual tool result. Score complete jobs on fresh sources. Separate trials with identical verified operands or observations could locate errors in operation choice and delivery.
+
 #let ledger = json(folder + "worker-manifest.json")
 The settled native ledger records #str(calc.round(ledger.total / 3600, digits: 2)) hours across #str(ledger.attempts.len()) attempts, including stops and retries. Confirmation used zero worker time. All 33 affected tests passed with the native resource guards enabled.
 
-The shipped archives restore two optimizer generations per fit. Offline installed-wheel replays on both fitted pairs reproduced the complete prompt and generated IDs, real tool observations and both user exchanges. The project provides the exact data order, source indexes, preregistration, blind judgments and per-item timings. The v1 release remains reproducible at `paper-v1.0`. The pinned Base, v1 parent and both terminal v2 serving depths are retained locally. The storage guide records recovery inputs and hashes for retired historical working exports. See `docs/LOOPQWEN_V2.md`, `docs/LOOPQWEN_V2_RESULTS.md` and `docs/STORAGE.md`.
+Both fits retain two optimizer generations. Offline CLI replays from installed wheels reproduced prompt and generated IDs, real tool observations and both user exchanges. Data order, source indexes, registration, masked grades and item timings are archived. The v1 release is tagged `paper-v1.0`. The pinned Base, v1 parent and both terminal v2 depths remain available locally. For restore commands, outcomes and historical export recovery, see `docs/LOOPQWEN_V2.md`, `docs/LOOPQWEN_V2_RESULTS.md` and `docs/STORAGE.md`.

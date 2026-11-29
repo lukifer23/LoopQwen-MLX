@@ -1,8 +1,14 @@
 # LoopQwen versus untouched Qwen Base
 
-## V2 decision
+## V2 research handoff
 
-The first fixed development screen gained 6.25 percentage points. Its one permitted correction lost 9.72 points on disjoint sources and gained zero complete tool jobs or supported edited-document answers over Base. The second visit also missed its strict gate on each checkpoint. This closes expansion, sealed confirmation, public parity and replication. [V2 paired results and verdicts](docs/LOOPQWEN_V2_RESULTS.md) · [V2 draft](paper/loopqwen-v2/loopqwen-v2.pdf)
+The registered branch is **closed**. Native MLX qualification, two fits, two development screens, same-weight pass comparisons and offline CLI restores finished. The six-family development effect against untouched Qwen3.5-0.8B-Base was +6.25 points at update 986 (95% interval −16.67 to +27.08) and −9.72 at correction update 676 (−23.61 to +2.78). Each screen required at least +8 points and additional complete tool jobs and material-edit answers on at least two independent sources apiece. Both fits missed all three conditions and passed ordinary preservation. The 35 charged attempts used 1.12 of 24 native worker-hours. The two-miss rule ended the study. [Frozen registration](research/diagnostics/loopqwen-v2/registration.md) · [Final gate receipts](docs/measurements/loopqwen-v2/study-decision.json) · [Worker ledger](docs/measurements/loopqwen-v2/worker-manifest.json)
+
+**What the errors locate.** The correction completed one of six tool jobs versus two for Base. On the freight job it added a discount, then failed to deliver the halved amount returned by the calculator. Even when both models received identical verified document facts, the correction delivered one of twelve supported answers and Base delivered seven. At identical fitted weights, a second pass lost one strict edited-document answer and fixed none on each screen. These observations motivate checking operand selection, operation and final delivery separately. [Paired trajectories, stage diagnoses and recurrence costs](docs/LOOPQWEN_V2_RESULTS.md)
+
+**What remains unmeasured.** Neither fit advanced to the sealed six-family comparison or the separately enrolled second seed. The 2,000-item public parity panel, ARC-Challenge regression review, strict IFEval, DROP and the 1,024-token robustness panel have no v2 scores. Document openings reached 76 tokens in development. Transfer to complete 2K-token and longer documents remains open. The published v1 long-document results describe a different checkpoint. [Gate-by-gate disposition](docs/LOOPQWEN_V2_RESULTS.md#gate-disposition)
+
+**A next experiment, if a new study is opened.** Use fresh source groups in which the same quantities take different roles, such as a charge or a discount. Score the model on the full job, including a follow-up that consumes its own tool result. For diagnosis, separately supply each model the same verified operands or the same real observation and grade its next action and final answer. Keep the whole-model comparison against untouched Base and register the budget, advancement threshold and stop rule before fitting. The v2 transports remain available for reproduction. [V2 run and restore guide](docs/LOOPQWEN_V2.md) · [Draft paper](paper/loopqwen-v2/loopqwen-v2.pdf)
 
 ## Published v1 study
 

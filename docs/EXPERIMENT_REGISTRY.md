@@ -2,6 +2,7 @@
 
 | Study | Cohort | Protocol and outcome |
 |---|---|---|
+| LoopQwen v2 | 24 development source groups, then 28 disjoint groups for the targeted correction | Both fits missed the development gate. The same-weight second visit missed twice. [Registration](../research/diagnostics/loopqwen-v2/registration.md) · [Final decision](measurements/loopqwen-v2/study-decision.json) |
 | Original pilot and extended | Matched rank-8 adapters on the original procedural set | Dense scored 61/110 after 200 updates and 65/110 after 1,000. Direct recurrence scored 50/110 and 59/110. [Phase 1 results](RESULTS.md) |
 | Phase 2 | V2, 84 updates per data-matched confirmatory arm, seeds 43, 53 and 67 | Traced-generation ID accuracy averaged 45.9% dense and 40.0% loop. [Phase 2 results](PHASE2_RESULTS.md) |
 | Phase 3 gate LR | Seed 73, 8 updates, 1,360 identical targets | Both groups moved. Development trace NLL selected LR 0.001. |

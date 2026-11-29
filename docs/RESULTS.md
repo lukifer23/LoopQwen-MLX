@@ -1,5 +1,9 @@
 # Local results on Apple M3 Pro
 
+## LoopQwen v2
+
+The targeted correction scored 25.00% against 34.72% for untouched Base across six equally weighted families on development sources. Confirmation and public parity closed before scoring. The results guide gives both checkpoints’ paired intervals, real tool trajectories and same-weight second-pass outcomes. [V2 results](LOOPQWEN_V2_RESULTS.md) · [Open questions](../RESEARCH_GOAL.md#v2-research-handoff)
+
 ## Grounded answers at update 576
 
 At 512 generated tokens per turn, the two-pass loop solved 5/27 short requests and 0/4 complete-book questions. Untouched Base solved 2/27 and 1/4. The four-family difference was +2.08 percentage points (paired 95% interval −9.72 to +15.97). At 128 generated tokens, the loop cleared the minimum development gate (+13.89 points). All five successes at that allowance came from chat or reasoning. The registered selection closed at 512 tokens with a development miss. [Final paper](../paper/grounded-answers/grounded-answers.pdf) · [Source-level outcomes](../paper/grounded-answers/grounded-answers-sources.csv) · [Selection decision](measurements/middle-depth/direct/development-close.json)
