@@ -1,0 +1,47 @@
+# LoopQwen v2 on the M3 Pro
+
+The v2 product comparison uses the trained candidate and the certified 24-layer Qwen3.5-0.8B-Base. K1 and K2 use the same candidate weights for a separate recurrence measurement. The starting checkout is `e1385b781824865b59c2ce075ca8e9bd39f50adb`, tagged `paper-v1.0`. The preregistration preceded the first parameter update in `ae1a528`. [Frozen hypotheses, thresholds and stopping rules](../research/diagnostics/loopqwen-v2/registration.md)
+
+## Model and qualification
+
+The first twelve layers are frozen. The candidate keeps update 576’s six trained MLP adapters and input anchor. Its four shared layers run once at K1 and twice at K2. At K2 the suffix receives the first exit plus a rank-32 correction of the second-minus-first state, gated by features of the first exit. The correction starts at zero. Rank-16 adapters on attention output projections in layers 12–15 and MLP gate projections in layers 12–15, 19 and 23 bring the new trainable count to 737,280. The suffix and vocabulary head run at both depths.
+
+Both depths reproduced the one-pass v1 logits exactly on the 26-position real probe. K1 used 24 physical histories and K2 used 28. The largest relative RMS discrepancy across the causal-prefix, chunked-prefill and incremental checks was 1.19%. One disposable optimizer step produced a K2-minus-K1 logit RMS of 0.03135. A cold restart with the saved derivative reproduced all 71 model and optimizer tensors at the following update. Both installed offline wheels executed `35-18` and answered 17. Qualification weights are restricted to these engineering checks. [Architecture measurements](measurements/loopqwen-v2/architecture.json) · [Restart proof](measurements/loopqwen-v2/restart.json) · [Installed K2 trace](measurements/loopqwen-v2/cli/qualification-k2.json)
+
+## Enrollment
+
+Each of the two sealed cohorts contains 480 independent source groups. The 520 opening variants per cohort include material edits. Each cohort pre-enrolls 120 groups for the longer-output check. The simulation used the 18-group development-independent pilot for source discordance and processing cost. At the design alternative of 48% Base and 65% candidate success, the simulated probability of meeting the primary macro, absolute and relative interval thresholds was 81% at 80 groups per family. The probability including the family point thresholds was 65%. The public panel contains 400 new items from each of five tasks. At zero true public difference and the historical discordance, simulated parity power was 85%. The estimates use 200 simulated studies per size with 10,000 paired bootstrap draws each. They are sensitive to the small pilot and within-source dependence. [Design simulation](measurements/loopqwen-v2/design.json) · [Sealed hashes and source scope](../research/diagnostics/loopqwen-v2/sealed-manifest.json) · [Public benchmark hashes](../research/diagnostics/loopqwen-v2/public-hashes.json) · [Secondary cross-checks](../research/diagnostics/loopqwen-v2/secondary-hashes.json)
+
+The ordinary training rows include human OASST conversations, Dolly responses and reasoning examples. Matched inventory, dispatch and related scenarios vary the material evidence, operation, irrelevant record or availability of an operand. The tool examples start before the opening action and use the local calculator and CSV provider, including error recovery and subsequent turns. The fixed stream contains 235,083 ordinary, 206,057 evidence and 148,933 tool input positions. Every target closes thinking and ends the assistant turn. The fit supervises both exits, contrasts distinguishable outcome tokens and preserves the full Base distribution at up to eight ordinary target positions per row. [Training data, order and hashes](../research/sources/loopqwen-v2/manifest.json) · [Fixed fit settings](../research/sources/loopqwen-v2/fit.json)
+
+## Native setup
+
+From the repository root on an Apple Silicon Mac, use the locked Python 3.12 environment and restore the published pair once. Restoring checks the official shard and the complete inventory of both directories. Use empty destination directories when first restoring v1. [V1 standalone restoration](STANDALONE_MIDDLE.md)
+
+```sh
+uv sync --locked
+.venv/bin/hf download Qwen/Qwen3.5-0.8B-Base --revision dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68 --local-dir data/standalone-qwen-base
+.venv/bin/python -m scripts.middle_depth_portable restore --snapshot data/standalone-qwen-base --arm base --out exports/standalone-middle-576/base
+.venv/bin/python -m scripts.middle_depth_portable restore --snapshot data/standalone-qwen-base --arm loop --out exports/standalone-middle-576/loop
+.venv/bin/python -m loopqwen resources
+```
+
+The native jobs below take the same user-wide lease. Their v2 ledger records elapsed time on every dispatch, including interrupted attempts. The worker stops on elevated pressure, less than 1.5 GiB available memory, swap growth above 1 GiB, peak MLX allocation at 8 GiB or less than 24 GiB disk free. [Native receipts](measurements/loopqwen-v2/charges)
+
+## Reproduce the fixed first screen
+
+Use a fresh checkout for a new measurement. Retain the tracked pilot design and study registration. The committed tokenized training stream is sufficient to fit. The source-recovery and material builder commands independently reconstruct it from the hashed source files. Startup paths are relative to the repository root.
+
+```sh
+.venv/bin/python -m scripts.loopqwen_v2_sources
+.venv/bin/python -m scripts.loopqwen_v2_data
+.venv/bin/python -m scripts.loopqwen_v2_profile
+.venv/bin/python -m scripts.loopqwen_v2_profile --restart
+.venv/bin/python -m scripts.loopqwen_v2_export qualify
+.venv/bin/python -m scripts.loopqwen_v2_export qualify --passes 1 --destination exports/loopqwen-v2/qualification-k1 --tag qualification-k1
+.venv/bin/python -m scripts.loopqwen_v2_fit teacher
+.venv/bin/python -m scripts.loopqwen_v2_fit fit
+.venv/bin/python -m scripts.loopqwen_v2_screen screen
+```
+
+Reinvoking the fitter resumes its latest fully written generation with verified parameter and AdamW tensors, fixed row order and next per-update RNG seed. The model and optimizer update use native MLX. Masked language grades apply the frozen per-item rubric. Executed SQL, JSON, real tool observations and paired source intervals are graded by code. Intermediate checkpoints serve restart only. [Development rubrics](../research/diagnostics/loopqwen-v2/dev.json) · [Grader validation](../research/diagnostics/loopqwen-v2/grading-addendum.json)
