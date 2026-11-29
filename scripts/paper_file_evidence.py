@@ -2,7 +2,6 @@
 
 import csv
 import json
-from math import comb
 from pathlib import Path
 
 import matplotlib
@@ -13,34 +12,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from loopqwen.evaluation.mechanism import unpack
+from loopqwen.evaluation.statistics import discordant_interval
 from loopqwen.io import read, save
 from loopqwen.research.native_function_study import executions
 from scripts.file_evidence_audit import NAME, PANEL
 
 P = Path("paper")
 OUT = Path("research/results") / NAME
-
-
-def discordant_interval(wins, losses):
-    """Invert equal-tailed binomial tests for the loop win share among discordant articles."""
-    n = wins + losses
-    if n == 0:
-        return None
-
-    def upper(k):
-        if k == n:
-            return 1.0
-        lo, hi = 0.0, 1.0
-        for _ in range(60):
-            p = (lo + hi) / 2
-            cdf = sum(comb(n, j) * p**j * (1 - p) ** (n - j) for j in range(k + 1))
-            if cdf > 0.025:
-                lo = p
-            else:
-                hi = p
-        return (lo + hi) / 2
-
-    return 1 - upper(losses), upper(wins)
 
 
 def uncertainty(rows, records, result):

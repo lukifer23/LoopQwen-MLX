@@ -2,7 +2,7 @@
 
 import argparse
 import csv
-from collections import defaultdict
+from collections import Counter, defaultdict
 import json
 from pathlib import Path
 from statistics import fmean
@@ -26,6 +26,38 @@ FAMILIES = ("reasoning", "tools", "chat", "documents")
 LABELS = ("Reasoning", "Executed tools", "Chat", "Full documents")
 
 
+def completion_events(product):
+    """Weight each correct completion by its source and family, as in the primary score."""
+    source_sizes = Counter((r["family"], r["source"]) for r in product["rows"])
+    events = {}
+    for panel, families in (("short", FAMILIES[:3]), ("books", ("documents",))):
+        panel_events = {"base": [], "loop": []}
+        for row in product["rows"]:
+            family = row["family"]
+            if family not in families:
+                continue
+            n_sources = len(product["families"][family]["sources"])
+            weight = 1 / (
+                len(families) * n_sources * source_sizes[family, row["source"]]
+            )
+            for arm, side in (("base", "right"), ("loop", "left")):
+                correct, seconds = row[side][:2]
+                if correct:
+                    panel_events[arm].append([seconds, weight])
+        for arm, side in (("base", "right"), ("loop", "left")):
+            panel_events[arm].sort()
+            curves = product["quality_by_deadline"]
+            for deadline in curves[families[0]]:
+                expected = fmean(curves[f][deadline][side] for f in families)
+                observed = sum(w for t, w in panel_events[arm] if t <= int(deadline))
+                if abs(observed - expected) > 1e-12:
+                    raise ValueError(
+                        f"Completion times disagree at {deadline}s for {arm}"
+                    )
+        events[panel] = panel_events
+    return events
+
+
 def snapshot():
     hashes = {}
 
@@ -36,7 +68,7 @@ def snapshot():
 
     data = {
         "authors": ["lukifer23", "GPT 6.2 Astra"],
-        "title": "LoopQwen versus Qwen Base",
+        "title": "Does recurrent depth improve grounded answers?",
         "arms": list(ARMS),
     }
     for label, file in (
@@ -48,6 +80,12 @@ def snapshot():
         ("source_audit", "data-audit.json"),
     ):
         data[label] = use(ROOT / file)
+    closure = use(ROOT / "direct/development-close.json")
+    data["historical_control"] = closure["historic_matched_depth"]
+    for name, sha in closure["evidence"].items():
+        if digest(Path(name)) != sha:
+            raise ValueError(f"Study decision refers to different evidence: {name}")
+        hashes[name] = sha
     data["specialist"] = (
         use(ROOT / "specialist-result.json")
         if (ROOT / "specialist-result.json").is_file()
@@ -59,6 +97,9 @@ def snapshot():
     trained = use(ROOT / "terminal-fit-integrity.json")
     data["weights"] = trained["models"]["loop"]
     data["donor"] = trained["matched_identity"]["base_text"]
+    data["fit_config"] = use("research/diagnostics/middle-depth/fit.json")
+    data["trainable_parameters"] = use(ROOT / "profile-base.json")["trainable"]
+    data["donor_screen"] = use(ROOT / "donor-decision.json")["correct"]
     data["train"] = use("research/sources/middle-depth/inventory.json")["quotas"]
     data["format"] = use(ROOT / "training-format-audit.json")["families"]
     actions = use(ROOT / "direct/training-first-actions.json")
@@ -77,7 +118,8 @@ def snapshot():
     caps = {}
     for cap in (128, 512):
         comparison = use(ROOT / f"direct/parent-{cap}.json")
-        assert comparison["models"] == ["loop", "base"]
+        if comparison["models"] != ["loop", "base"]:
+            raise ValueError("Unexpected order of the product comparison")
         x = comparison["product"]
         for row in x["rows"]:
             for _, _, relative, sha, _ in (row["left"], row["right"]):
@@ -115,6 +157,8 @@ def snapshot():
                         lost=[r["world"] for r in subset if r["delta"] == -1],
                     )
                 )
+        if cap == 512:
+            data["completion_events"] = completion_events(x)
         for r in books:
             if (
                 r["arm"] in ARMS
@@ -152,7 +196,8 @@ def snapshot():
             and r["cap"] == 512
             and r["world"] in ("original", "changed", "irrelevant")
         ]
-        assert len(part) == 27
+        if len(part) != 27:
+            raise ValueError(f"Incomplete short cohort for {arm}")
         data["serving"][arm] = dict(
             seconds=sum(r["seconds"] for r in part),
             tokens=sum(r["token_count"] for r in part),
@@ -280,7 +325,8 @@ def snapshot():
     if (installed / "audit.json").is_file():
         record = use(installed / "audit.json")
         scores = use(installed / "result.json")
-        assert record["result"] == digest(installed / "result.json")
+        if record["result"] != digest(installed / "result.json"):
+            raise ValueError("Installed benchmark result changed")
         for label, run in record["runs"].items():
             cap, arm = label.split("/")
             trace_file = installed / cap / (arm + "-replay.json.gz")
@@ -488,7 +534,7 @@ def snapshot():
             charges[r["stage"]] += r["seconds"]
     data["charges"] = charges
     data["input_files"] = hashes
-    save(SNAPSHOT, data)
+    return data
 
 
 def figures(d, folder):
@@ -524,29 +570,38 @@ def figures(d, folder):
     fig.savefig(folder / "quality.svg", metadata={"Date": None})
     plt.close(fig)
     fig, axs = plt.subplots(1, 2, figsize=(8.2, 2.7), layout="constrained")
-    result = d["caps"]["512"]["quality_by_deadline"]
-    for ax, long in zip(axs, (False, True), strict=True):
-        families = ["documents"] if long else ["chat", "reasoning", "tools"]
-        xs = sorted(map(int, result[families[0]]))
-        for arm, side in (("base", "right"), ("loop", "left")):
-            ys = [100 * fmean(result[f][str(x)][side] for f in families) for x in xs]
+    for ax, panel, deadline in zip(axs, ("short", "books"), (8, 600), strict=True):
+        for arm, line, marker in (("base", "--", "s"), ("loop", "-", "o")):
+            xs, ys = [0], [0.0]
+            for seconds, weight in d["completion_events"][panel][arm]:
+                if seconds <= deadline:
+                    xs.append(seconds)
+                    ys.append(ys[-1] + 100 * weight)
             ax.step(
-                xs, ys, where="post", label=NAMES[arm], color=colors[arm], linewidth=2
+                [*xs, deadline],
+                [*ys, ys[-1]],
+                where="post",
+                label=NAMES[arm],
+                color=colors[arm],
+                linestyle=line,
+                linewidth=2,
             )
-            ax.scatter(xs, ys, color=colors[arm], s=14)
-        ax.set_xscale("log", base=2)
-        ax.set_xticks(xs, [str(x) for x in xs], fontsize=8)
+            ax.scatter(xs[1:], ys[1:], color=colors[arm], marker=marker, s=17)
+        ax.set_xlim(0, deadline)
         ax.set_ylim(-2, 31)
         ax.set_ylabel("Correct by deadline (%)")
-        ax.set_xlabel("Deadline (seconds)")
-        ax.set_title("Complete books, cold" if long else "Short requests", fontsize=10)
+        ax.set_xlabel("Elapsed time (seconds)")
+        ax.set_title(
+            "Complete books, cold" if panel == "books" else "Short requests",
+            fontsize=10,
+        )
         ax.grid(alpha=0.17)
     axs[0].legend(frameon=False, fontsize=8)
     fig.savefig(folder / "deadline.svg", metadata={"Date": None})
     plt.close(fig)
 
 
-def render():
+def render(destination=P):
     d = read(SNAPSHOT)
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
@@ -566,13 +621,13 @@ def render():
                 f"Inspect PDF pagination and byline: {[len(p) for p in pages]}"
             )
         # Publish the plotted data and the exact artwork embedded in this draft.
-        (P / "paper-draft-quality.svg").write_bytes(
+        (destination / "paper-draft-quality.svg").write_bytes(
             (folder / "quality.svg").read_bytes()
         )
-        (P / "paper-draft-deadlines.svg").write_bytes(
+        (destination / "paper-draft-deadlines.svg").write_bytes(
             (folder / "deadline.svg").read_bytes()
         )
-        with (P / "paper-draft-sources.csv").open("w", newline="") as out:
+        with (destination / "paper-draft-sources.csv").open("w", newline="") as out:
             writer = csv.writer(out, lineterminator="\n")
             writer.writerow(
                 (
@@ -600,19 +655,50 @@ def render():
                             "|".join(row["lost"]),
                         )
                     )
-        (P / "paper-draft.pdf").write_bytes(pdf)
+        (destination / "paper-draft.pdf").write_bytes(pdf)
         print(
             len(pages),
             "pages",
             len(d["input_files"]),
             "evidence digests",
-            digest(P / "paper-draft.pdf"),
+            digest(destination / "paper-draft.pdf"),
         )
+
+
+def verify():
+    """Check the frozen evidence and reproduce the four published artifacts in isolation."""
+    frozen = read(SNAPSHOT)
+    for name, expected in frozen["input_files"].items():
+        if digest(Path(name)) != expected:
+            raise ValueError(f"Evidence digest differs: {name}")
+    if snapshot() != frozen:
+        raise ValueError("The archived records produce a different paper snapshot")
+    with TemporaryDirectory() as tmp:
+        destination = Path(tmp)
+        render(destination)
+        for product in destination.iterdir():
+            if digest(product) != digest(P / product.name):
+                raise ValueError(f"Published artifact differs: {product.name}")
+    print("Verified the snapshot, PDF, both figures and source-level CSV.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--refresh", action="store_true")
-    if parser.parse_args().refresh:
-        snapshot()
-    render()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--refresh",
+        action="store_true",
+        help="Rebuild the snapshot from archived results before rendering",
+    )
+    mode.add_argument(
+        "--check",
+        action="store_true",
+        help="Verify evidence and reproduce the published artifacts without modifying them",
+    )
+    args = parser.parse_args()
+    if args.check:
+        verify()
+    else:
+        if args.refresh:
+            save(SNAPSHOT, snapshot())
+        render()

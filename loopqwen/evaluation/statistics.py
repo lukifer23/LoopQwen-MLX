@@ -15,6 +15,28 @@ def exact_mcnemar(a, b):
     return min(1.0, 2 * sum(math.comb(n, k) for k in range(min(a, b) + 1)) / 2**n)
 
 
+def discordant_interval(wins, losses):
+    """Invert equal-tailed binomial tests for the loop win share among discordant pairs."""
+    n = wins + losses
+    if n == 0:
+        return None
+
+    def upper(k):
+        if k == n:
+            return 1.0
+        lo, hi = 0.0, 1.0
+        for _ in range(60):
+            p = (lo + hi) / 2
+            cdf = sum(math.comb(n, j) * p**j * (1 - p) ** (n - j) for j in range(k + 1))
+            if cdf > 0.025:
+                lo = p
+            else:
+                hi = p
+        return (lo + hi) / 2
+
+    return 1 - upper(losses), upper(wins)
+
+
 def paired(left, right):
     import numpy as np
 

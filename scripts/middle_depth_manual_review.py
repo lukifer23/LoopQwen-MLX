@@ -6,7 +6,7 @@ from statistics import mean
 from tempfile import TemporaryDirectory
 
 from loopqwen.evaluation.mechanism import unpack
-from loopqwen.evaluation.statistics import exact_mcnemar
+from loopqwen.evaluation.statistics import discordant_interval, exact_mcnemar
 from loopqwen.identity import fingerprint
 from loopqwen.io import digest, read, save
 from loopqwen.research.cross_view_study import tokenizer
@@ -21,13 +21,17 @@ from scripts.middle_depth_manuals import (
 )
 from scripts.middle_depth_pair_audit import serving
 from scripts.middle_depth_review import first_visible
-from scripts.paper_file_evidence import discordant_interval
 
 OUT = ROOT / STAGE
 
 
 def review(score):
     frozen = read(FROZEN)
+    weights = {
+        "base": "base-dc7cdfe",
+        "loop": read(ROOT / "direct-decision.json")["models"]["loop"]["weights"],
+    }
+    enrollment = digest(FROZEN)
     tok = tokenizer({"checkpoint": str(BASE)})
     blinded, rows, unmeasured = {}, [], []
     for name, enrolled in frozen["manuals"].items():
@@ -52,6 +56,16 @@ def review(score):
                     if digest(path) != receipt["sha256"]:
                         raise ValueError("Raw trajectory changed")
                     raw = unpack(path)
+                if (
+                    raw["frozen"] != enrollment
+                    or raw["source"] != enrolled["source"]
+                    or raw["weights"] != weights[arm]
+                    or receipt["weights"] != weights[arm]
+                    or receipt["source"] != enrolled["source"]
+                    or receipt["input"] != expected["input"]
+                    or receipt["input_tokens"] != expected["length"]
+                ):
+                    raise ValueError(f"Manual trajectory identity differs: {file}")
                 trace = raw["trace"]
                 turns = trace["turns"]
                 ids = turns[0]["prompt_ids"]

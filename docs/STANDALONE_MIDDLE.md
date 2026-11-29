@@ -2,7 +2,7 @@
 
 The research checkpoint repeats native Qwen layers 12–15 twice at serving time. The comparison model is the untouched 24-layer Qwen3.5-0.8B-Base text decoder. Each directory contains every model file, the tokenizer and the native runtime wheel. The loop directory includes its four-epoch trained weights. Both use the ordinary vocabulary head. You can move either directory by itself and run it offline with the pinned Apple Silicon Python environment.
 
-From a checkout with the project dependencies installed, fetch the original Qwen snapshot once. The public restoration kit supplies the trained coefficients and layout information. Restoration checks the official shard SHA-256 and the complete hash of each final file. Each destination must be a new directory.
+From the repository root on an Apple Silicon Mac, run `uv sync --locked` to install the pinned Python dependencies. Fetch the original Qwen snapshot once. The public restoration kit supplies the trained coefficients and layout information. Restoration checks the official shard SHA-256 and the complete hash of each final file. Each destination must be a new directory.
 
 ```sh
 .venv/bin/hf download Qwen/Qwen3.5-0.8B-Base \
@@ -34,7 +34,7 @@ The cold replay matched all 20 reference trajectories. Base exited 1.58 seconds 
 
 The four-epoch short panel gave 5/27 supported answers for the loop and 2/27 for untouched Base at 512 generated tokens. Weight-only Q4 made the loop faster and smaller but changed actual decisions. BF16 remains the direct-pair reference. [Weight-only quantization](measurements/middle-depth/quantization/short-decision.json) · [Restoration kit and identities](../research/results/middle-depth-576)
 
-On the first published-edition Anne opening, the trained loop returned a 27-token response to 145,891 actual input tokens in 301.0 seconds cold (27.1 seconds with the prefix ready), peaking at 3.73 GiB MLX. Untouched Base reached its 128-token output limit in 275.3 seconds cold (28.5 seconds warm), peaking at 3.43 GiB. Their opening token IDs were identical. Both resident caches reproduced the exact staged vocabulary logits at two consecutive positions. Source-masked review of both complete editions credited 0/2 for each model at 128 tokens. At 512, Base supported the published answer and missed the edit (1/2). LoopQwen scored 0/2. The loop retrieved both ages in both editions and stopped before reporting their difference. [Source-level grades](measurements/middle-depth/document-review/parent/books/anne-512.json). [Registered document panel and trace hashes](measurements/middle-depth/document-panels/parent.json) · [Paper draft, complete books](../paper/paper-draft.pdf)
+On the first published-edition Anne opening, the trained loop returned a 27-token response to 145,891 actual input tokens in 301.0 seconds cold (27.1 seconds with the prefix ready), peaking at 3.73 GiB MLX. Untouched Base reached its 128-token output limit in 275.3 seconds cold (28.5 seconds warm), peaking at 3.43 GiB. Their opening token IDs were identical. Both resident caches reproduced the exact staged vocabulary logits at two consecutive positions. Model-blinded review of both complete editions credited 0/2 for each model at 128 tokens. At 512, Base supported the published answer and missed the edit (1/2). LoopQwen scored 0/2. The loop retrieved both ages in both editions and stopped before reporting their difference. [Source-level grades](measurements/middle-depth/document-review/parent/books/anne-512.json). [Registered document panel and trace hashes](measurements/middle-depth/document-panels/parent.json) · [Paper draft, complete books](../paper/paper-draft.pdf)
 
 ## Local jobs and time to a correct result
 
@@ -113,10 +113,14 @@ The one-book depth intervention motivates a fresh transfer test on complete GNU 
 
 ```sh
 .venv/bin/python -m scripts.middle_depth_manuals verify
-.venv/bin/python -m scripts.middle_depth_manuals run
 ```
 
-The first command reconstructs and verifies all six openings without loading a model. The second enforces the existing long-context allowance and writes source-linked receipts. [Registration](../research/diagnostics/middle-depth/manual-recall.md) · [Physical inputs and references](../research/diagnostics/middle-depth/manual-openings.json)
+The verification command reconstructs all six openings on CPU. The original native run finished seven of the twelve model requests and stopped during the loop’s published Tar request at the 2,100-second ceiling. Reinvoking `run` on this ledger reports the exhausted allowance before dispatch. To inspect or rescore finished requests on the training checkout, use the following commands. [Frozen protocol](../research/diagnostics/middle-depth/manual-recall.md) · [Input identities](../research/diagnostics/middle-depth/manual-openings.json) · [Recorded outcomes](measurements/middle-depth/manual-recall/result.json)
+
+```sh
+.venv/bin/python -m scripts.middle_depth_manuals restore --name make --world edited --arm loop --out /tmp/loopqwen-make-edited.json.gz
+.venv/bin/python -m scripts.middle_depth_manual_review score
+```
 
 ## Restoring the trained middle-layer evidence reader
 

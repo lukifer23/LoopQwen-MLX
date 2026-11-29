@@ -3,7 +3,7 @@
     "lukifer23",
     "GPT 6.2 Astra"
   ],
-  "title": "LoopQwen versus Qwen Base",
+  "title": "Does recurrent depth improve grounded answers?",
   "arms": [
     "base",
     "loop"
@@ -303,6 +303,14 @@
     "matched_order": "95fac676895743bdf521f86a8cc0f69c91bba0426843291240151b03cc29026f",
     "fit_rows": 1152
   },
+  "historical_control": {
+    "macro_delta": 0.027777777777777776,
+    "paired_interval": [
+      -0.05555555555555555,
+      0.1111111111111111
+    ],
+    "deadline_macro_delta": 0.027777777777777776
+  },
   "specialist": {
     "arms": {
       "base": {
@@ -471,6 +479,30 @@
     "last_mixing_coefficient": 0.8101872205734253
   },
   "donor": "98a608c74cfb5ca1beb41c33f76dfd119e5e69eeefabda089eb2c077eac23617",
+  "fit_config": {
+    "seed": 4619,
+    "donor": "base",
+    "base_text": "98a608c74cfb5ca1beb41c33f76dfd119e5e69eeefabda089eb2c077eac23617",
+    "prelude_code": {
+      "loopqwen/kernels/gdn_backend.py": "2c1a99ba910a16b6e764f8990800512fffaa0de6d1101dc3a7b4bdc998837a01",
+      "loopqwen/looped_model.py": "54e5369d40d4d37ae0f50fc9645ba018746fd1e124203286d6a262c9afa94e6c"
+    },
+    "data": "1dc6bfa524162758dea23e3000a3041c388f6cf678f7c2109f7bcb03b2435349",
+    "batch": 2,
+    "epochs": 4,
+    "steps": 576,
+    "lr": 0.0003,
+    "warmup": 24,
+    "two_exit_warmup": 32,
+    "early": 32,
+    "checkpoint_every": 16,
+    "decisions": "Perform the deliberate process restart after the first update, verify update two against uninterrupted continuation, and make a fixed early development measurement at 32. Complete both fits if safe and retain matched exposure on resource stop. Estimate from 0.154/0.231 s per 121-token K=1/3 training gradient; 565k input and target positions per arm under the 18,000 s shared fit ceiling. Quantify realized cost independently. Gate promotion on complete public generation."
+  },
+  "trainable_parameters": 442369,
+  "donor_screen": {
+    "instruction": 0,
+    "base": 3
+  },
   "train": {
     "reasoning": {
       "polarity": 48,
@@ -912,6 +944,51 @@
       "scratch_bytes": 2355115635
     }
   ],
+  "completion_events": {
+    "short": {
+      "base": [
+        [
+          2.304852666973602,
+          0.037037037037037035
+        ],
+        [
+          2.3228306669625454,
+          0.037037037037037035
+        ]
+      ],
+      "loop": [
+        [
+          0.23004791600396857,
+          0.037037037037037035
+        ],
+        [
+          0.43574104097206146,
+          0.037037037037037035
+        ],
+        [
+          0.7369253750075586,
+          0.037037037037037035
+        ],
+        [
+          0.8417632500058971,
+          0.037037037037037035
+        ],
+        [
+          1.2653684580000117,
+          0.037037037037037035
+        ]
+      ]
+    },
+    "books": {
+      "base": [
+        [
+          285.6210859999992,
+          0.25
+        ]
+      ],
+      "loop": []
+    }
+  },
   "caps": {
     "128": {
       "macro_delta": 0.1388888888888889,
@@ -4873,12 +4950,41 @@
     "docs/measurements/middle-depth/direct/parent-audit.json": "87b40461440646df250b9a6c3f2d6e3eca4283951e8332b229bc209e53904b07",
     "docs/measurements/middle-depth/standalone/restore.json": "a96d1b73528cd1fa05247f64c77e835358504a6e1350d9bc70c6096485e4ec9e",
     "docs/measurements/middle-depth/data-audit.json": "4b836a5fde225199670321ac31efd7d229b3ee9ac6f71f589cd627ec1c474eb4",
+    "docs/measurements/middle-depth/direct/development-close.json": "7dc2e3df42b43deecb6b5137703fcdf6f219e9b7d32058f17d1a1e942c74f9bb",
+    "docs/measurements/middle-depth/direct/parent-512.json": "6768834e76ab1337b4c29032ffb822d81d373b200013df6fc75db969719de0d0",
+    "docs/measurements/middle-depth/four-families/terminal-parents-512.json": "9c5f2bd5c97eebeca8ef0f975b361be7b03823154be8ca87530aaf331910dff1",
+    "docs/measurements/middle-depth/direct-decision.json": "c586243c2f89940553a88469784f414e7aef60855b85d8d8ff9cf2c56c63e5ba",
+    "docs/measurements/middle-depth/direct/primary-books.json": "83bf19f3af97f69418c0c7a85abbf5599eee5a78d79c0bc3c9b262bb7519e063",
+    "docs/measurements/middle-depth/standard-five/result.json": "506c53b218514b7d89fefb69ae0b33846f5445e37e018b8bb94de71d3046050c",
+    "docs/measurements/middle-depth/standard-five/depth-result.json": "aab828c12460c84db677d90b13f9b1f8231c4a05a79ceebc96fcba2edcd63c08",
+    "docs/measurements/middle-depth/direct/short-depth-probe.json": "4261a3bdb1d414b9f0ce5c474fab0874669089d33d51c18b47dd7cb889ee1347",
+    "docs/measurements/middle-depth/direct/book-recall-depth.json": "4593610c8daf645083836d148294749c7a6dad428b6efffcd7cb8949b2b06d1c",
     "docs/measurements/middle-depth/specialist-result.json": "e06fc031b998b46b4a7e7a1b496db159a565281c2350534437fbb6ca9a1114ec",
+    "docs/measurements/middle-depth/direct/first-calculations.json": "1eb72b7add8244f0e9918ba7ef2e97b02ea4c9eafa2e1ba3759fe979c3c5fcd0",
+    "docs/measurements/middle-depth/direct/training-first-actions.json": "d0613cece27528afc7f198dae42ba92571a35e1fc70ef2ef2c530a15beb108ba",
+    "docs/measurements/middle-depth/quantization/short-decision.json": "9f132a0140df4bfd7a760fe95b16d83cf7ef7d551af55ed13ddab94d56716b2f",
+    "docs/measurements/middle-depth/middle-read/early-decision.json": "8e2680ab9496b1ba5681cc349a0aef23f2cb10918ecc1d72c746d54e1ec5c516",
+    "docs/measurements/middle-depth/standalone/selected-benchmark/audit.json": "760048d89bd2ee17dea4afb2f8675e62a936605baff1e0ebdb601c95aa183423",
+    "docs/measurements/middle-depth/standalone/selected-benchmark/cold/pair.json": "45f0eb40b37328d7fbfe1040bd79343ea962c0bc02b133ca4bf3ec914efe34c1",
+    "docs/measurements/middle-depth/headroom/short-outcomes.json": "caf8674112780d24a738012e641640c4dee071666d3b004600d045dbd5a7ec8c",
+    "docs/measurements/middle-depth/headroom/document-outcomes.json": "723dfcfbab9b581baf7a003e3ed3e14cab197a63ba6bf23ed47d82155d7a0c69",
+    "docs/measurements/middle-depth/manual-recall/result.json": "7f3a7bd6738b7ca06f4e5ccdfe38d67296cb5edaa62fb381bd2defafd53f7315",
+    "docs/measurements/middle-depth/full-regression-isolated.json": "5855015eb7fec939af679747f2bd82035598acad05cbcd37e7702c1f004a0a54",
+    "docs/measurements/middle-depth/accounting/direct-development-close.json": "56180d034c49ef6a14495de977874ad5e348dce57a04717aee2a197b0d5d823c",
+    "docs/measurements/middle-depth/retention/full-fit-prefix-reclamation.json": "aac903be6d66f7d372731b6a178521431b02d86b934944fe992c81ef86a32af2",
+    "docs/measurements/receipt-repair-fit-streamed/closure.json": "563fcb1e5c00430b1f1e81e4655ec0441b68c47248e0bbd5f4e75685350b3c71",
+    "research/results/middle-depth-576/transport.json": "32251d566906a7e07bc34b9839f13664c083c315505970cb25cded3e5e226886",
+    "research/results/middle-depth-full-document/resume.json": "61be0029853b5bfd312dad15044fdc643a9e84e4593c31ec311caa97c5869c8e",
+    "research/results/middle-read-0084/decision.json": "020bcc8a3274338d1e184fcd566c5a239bb0aa09754d72d6f4f7794109857351",
+    "research/diagnostics/middle-depth/direct-pair.md": "f96d98e65f0f994c85fe365f82e7b56e78c1fb838bd5e3321ba7d78eb3449d13",
+    "research/diagnostics/middle-depth/manual-recall.md": "3c05afdd318c9f53e29bfa82c9c2a433eecb733223b3c32500180b13aefd9648",
     "docs/measurements/middle-depth/fit-work-0576.json": "6b485e67afb9e0c75ec9f7b44e4086e553c3a8dc29a52a973256a093631c8387",
     "docs/measurements/middle-depth/terminal-fit-integrity.json": "e620d45970eba77c1b184b141c6d9ae626c23dc1a181a1f029f1c453dc18244c",
+    "research/diagnostics/middle-depth/fit.json": "8b93b3c8a9dfacf0738819d64c960d94d4b545d75e2ecdbca730727cd114ddf4",
+    "docs/measurements/middle-depth/profile-base.json": "bfa75f555bf1597d8cfcfd92602eede7fe29ccc75a8e7b63b5ecac365b6f0867",
+    "docs/measurements/middle-depth/donor-decision.json": "d584898f5e8c0865e769b68d23617d379301d16fb29bab3b8a1a7fca65e6c6dd",
     "research/sources/middle-depth/inventory.json": "c29564af32757cd1e0cf4d170f654481f0e6cbdfedf147842627640807e7e6da",
     "docs/measurements/middle-depth/training-format-audit.json": "a650818fd0d30dc3bfc659b936633c524211bacc1182c6e0206519d59a84deb2",
-    "docs/measurements/middle-depth/direct/training-first-actions.json": "d0613cece27528afc7f198dae42ba92571a35e1fc70ef2ef2c530a15beb108ba",
     "docs/measurements/middle-depth/parent-evidence-recall.json": "362bdd400726812e1d99848ce883d4a3195e9d3dc5962e1d9b135b3e1912e169",
     "docs/measurements/middle-depth/document-review/parent/scored.json": "31cf4cd484dabfd31579b99ff20f16b4e91ccb5021ef094fcebdf1728d9ce388",
     "docs/measurements/middle-depth/direct/parent-128.json": "6fc005d2b36539f6fa74606b04ea4f5d8171a493aa9ba65db103570b65b9c204",
@@ -4944,7 +5050,6 @@
     "docs/measurements/middle-depth/short/terminal/128/base/tiles-irrelevant.json.gz": "97b13e4cea14bb44be7f9838af50d1ccb2df62154b9b30d99500ee355c0ce34f",
     "docs/measurements/middle-depth/short/terminal/128/loop/tiles-original.json.gz": "b090f7582e483ecb8c49951539b8992d8d831cbf60a48d6d39effe26f0cfbe57",
     "docs/measurements/middle-depth/short/terminal/128/base/tiles-original.json.gz": "14600c37e8705f4a7a643ba7f154808fcb0ec3b906527bd98395503d0a45bbb1",
-    "docs/measurements/middle-depth/direct/parent-512.json": "6768834e76ab1337b4c29032ffb822d81d373b200013df6fc75db969719de0d0",
     "docs/measurements/middle-depth/short/terminal/512/loop/parcel-changed.json.gz": "f370e22536dfb1513aaaccf36091218d4c212cff495b5d953c4ac87425aae1f2",
     "docs/measurements/middle-depth/short/terminal/512/base/parcel-changed.json.gz": "39a0b8200a65ca53bed44827d467b1493551a186c06ff2482ece679d5bb374e1",
     "docs/measurements/middle-depth/short/terminal/512/loop/parcel-irrelevant.json.gz": "6ea743cb6aed3734c97e34c1c759284c01238510608f6d6ca15915b0e8946c35",
@@ -5012,7 +5117,6 @@
     "docs/measurements/middle-depth/standalone/base-files.json": "1e1614696a67734467d02c6244cf4ab96d5eda0277db7e8321dd3cd2609b015a",
     "docs/measurements/middle-depth/standalone/loop-files.json": "3fd8c60ef1017edebc15045d44c683f07769be98dc126f4b527c5efe29c933bc",
     "docs/measurements/middle-depth/ordinary-full-fit-closure.json": "a3183df100abbf4436a500321e9cf7b048e0c011ee1893ec0a51a55e65b8244c",
-    "docs/measurements/middle-depth/standard-five/result.json": "506c53b218514b7d89fefb69ae0b33846f5445e37e018b8bb94de71d3046050c",
     "docs/measurements/middle-depth/standard-five/source-audit.json": "deb33d8c00c3af6b74e63342588968dfcecfa4bd0fa4fc96763ff0ee74753895",
     "docs/measurements/middle-depth/standard-five/tokens.json": "62618adc1604c3c3c67e90c401fc0286f87346d6a5cfd9f5aacd56abf31a099c",
     "docs/measurements/middle-depth/standard-five/enrollment.json": "e115174a0496efdedd007b3c82e990c12593997d7fc3a4a7ac9722680cf81a14",
@@ -5030,7 +5134,6 @@
     "docs/measurements/middle-depth/standard-five/loop/winogrande.json": "32b5b248ba2a452d5ea16a62d308024791c68befb1b60887a79f5f6851cbafa4",
     "docs/measurements/middle-depth/standard-five/loop/openbookqa.json": "b92f25aa5d439a72d2b8c8a681dba53130948a8e4bb366e7487bc8dfdf71559e",
     "docs/measurements/middle-depth/standard-five/loop/sciq.json": "a393b747fb7229e09d2ea5f9626dce9c11e205622c0bf313c66102e7b64aea92",
-    "docs/measurements/middle-depth/standard-five/depth-result.json": "aab828c12460c84db677d90b13f9b1f8231c4a05a79ceebc96fcba2edcd63c08",
     "docs/measurements/middle-depth/standard-five/loop-k1-process.json": "50a338a6e83511cda9323c17dc5c76f81b769b95d2645a8a5cc82dae7f0d9a13",
     "docs/measurements/middle-depth/standard-five/loop-k1-grades.json": "8b970980f062947d54208ad78517d2becfaf971b76c9ad8e20f1d2045b173ffb",
     "docs/measurements/middle-depth/standard-five/loop-k1/arc_challenge.json": "3d6e468f664fbbbe563086fe8282d55fe0ec4d246a949ed26c4d76f18a7217f1",
@@ -5038,11 +5141,9 @@
     "docs/measurements/middle-depth/standard-five/loop-k1/winogrande.json": "f78abf3e362095100bcf8f3ef742b780355e43099978331ab9eb616893395b33",
     "docs/measurements/middle-depth/standard-five/loop-k1/openbookqa.json": "f375ecad7b4f5d72ad41c7a9517d22e01339193071e41b0d82f809b9a5e0f067",
     "docs/measurements/middle-depth/standard-five/loop-k1/sciq.json": "cb0b7d3811c46785dd83fd914f3e0242a6cf3a3608904687058b5dc45ccff709",
-    "docs/measurements/middle-depth/direct-decision.json": "c586243c2f89940553a88469784f414e7aef60855b85d8d8ff9cf2c56c63e5ba",
     "docs/measurements/middle-depth/long-fit-loop.json": "39210fc9b85f522143a00f9eb7837ad53a27dea4d0a76d9c610eede807bd758d",
     "docs/measurements/middle-depth/full-fit-resume-replay.json": "05b31b6effdf599f477da5c5abe141fa434082cd77458a00b1e43fe99462c590",
     "docs/measurements/middle-depth/direct/quantity-review.json": "931e6d8c116f387993a29ab75b92d4689cb5a4c950ef6b812adea72106f01a91",
-    "docs/measurements/middle-depth/direct/first-calculations.json": "1eb72b7add8244f0e9918ba7ef2e97b02ea4c9eafa2e1ba3759fe979c3c5fcd0",
     "docs/measurements/middle-depth/direct/callback-replay.json": "82afb5d3d2b9514f55359d718f612ea66105d275755797a3c02908e0a6389eeb",
     "docs/measurements/middle-depth/document-review/direct-child/grades.json": "42b547f63252835188a2f9ee0a2eb33476775d6562baf15b8db5275b6b524548",
     "docs/measurements/middle-depth/review/direct-full-fit/grades.json": "bad3aedb1e634aac200298910dcf752ae775c41ab4d5c83705b46b573f9e4a5f",
@@ -5119,7 +5220,6 @@
     "docs/measurements/middle-depth/short/direct-full-fit/512/loop/volunteer-irrelevant.json.gz": "b5bb8737d33b73b43a8d5eb2896c07fbc596ec02de71acee274c76fbabd27b17",
     "docs/measurements/middle-depth/short/direct-full-fit/512/loop/volunteer-original.json.gz": "f331c7a9c8815c291b2a4d054ffddc4d0af7594fa23ecbfd867d2afb22e3edf1",
     "docs/measurements/middle-depth/long-features-loop.json": "142460c252a7b8ad3d6d942f725a82081bde8bc20cd064edf8c6ca063a3d5266",
-    "docs/measurements/middle-depth/direct/short-depth-probe.json": "4261a3bdb1d414b9f0ce5c474fab0874669089d33d51c18b47dd7cb889ee1347",
     "docs/measurements/middle-depth/review/depth/grades.json": "ae73ed735e29f1d6fbdb06e1fcfe40191d78fd9675a0ffbb5feb220a296abf8c",
     "docs/measurements/middle-depth/review/depth/scored.json": "c3ce54646a2889d6b0c0f6dee9409f2e259510c98ef594f4c18ccae2a10f6d32",
     "docs/measurements/middle-depth/short/depth/512/loop-k1/archive-changed.json.gz": "0dd14a659a7cb3d711c7624a71b4a00c40fc7650d5af32318ff700741198dfce",
@@ -5184,19 +5284,16 @@
     "docs/measurements/middle-depth/short/depth/512/loop-k3/volunteer-changed.json.gz": "a815ded1b5de43a9e0ce8c72f060f5d79caa11a75c515da01b875c14b29892bd",
     "docs/measurements/middle-depth/short/depth/512/loop-k3/volunteer-irrelevant.json.gz": "1b79d158874efc1bd2f87767f8b40efb576565ce1152d4db36f86e4e768ad06f",
     "docs/measurements/middle-depth/short/depth/512/loop-k3/volunteer-original.json.gz": "10b382cc8a4dec319b83bf851a5f02361c552144a24c35e41e7165d2ffe5094c",
-    "docs/measurements/middle-depth/standalone/selected-benchmark/audit.json": "760048d89bd2ee17dea4afb2f8675e62a936605baff1e0ebdb601c95aa183423",
     "docs/measurements/middle-depth/standalone/selected-benchmark/result.json": "43e619f5f565fa34e497ac4e4c406b098f8645644269cfb0c7725404386d92c6",
     "docs/measurements/middle-depth/standalone/selected-benchmark/128/loop-replay.json.gz": "fb76ddb2928e5bf0a432c1a8fb2844ffe739b6f49570dc6ab0b45dbcf5d39a71",
     "docs/measurements/middle-depth/standalone/selected-benchmark/128/base-replay.json.gz": "144923b4a51d5e64f344705320245a4f2efd4a2c1f4f023fe7e866a836e7cd55",
     "docs/measurements/middle-depth/standalone/selected-benchmark/512/base-replay.json.gz": "0966e3e46aef015ac21dcb0321dde5009de40c7ade212b7acc5815fccf919d77",
     "docs/measurements/middle-depth/standalone/selected-benchmark/512/loop-replay.json.gz": "adb6ccd1989b3926b605a88b27d3a0ceb97779713de6a1ba134fe973852a7497",
-    "docs/measurements/middle-depth/direct/book-recall-depth.json": "4593610c8daf645083836d148294749c7a6dad428b6efffcd7cb8949b2b06d1c",
     "docs/measurements/middle-depth/direct/short-depth-uncertainty.json": "5c8c208c6f8504bbc2cb112a843edda6b0bf23dfc1370d4364b49ba2733d6aac",
     "docs/measurements/middle-depth/document-review/recall-depth/fact-grades.json": "f70c21ce6e4bb1ebb0c6bae4975a5662f2e1c687b33f84a95c03cea7efdd9b17",
     "docs/measurements/middle-depth/document-review/recall-depth/grades.json": "6a4f44c2b4a4f6b9a9bf6fcc1721253ebfce925894aebced36e45d4547a10564",
     "docs/measurements/middle-depth/documents/recall-depth/anne/loop-k1/512/edited-first.json.gz": "3a024bbefb62580ca101fd4472cb4a7313252e12bd260999c7f8572cf603ef27",
     "docs/measurements/middle-depth/documents/recall-depth/anne/loop-k1/512/original-first.json.gz": "f779a673ae3cde06b6be63f780b768cab15b1834d5787c68df131fa80b5460b4",
-    "docs/measurements/middle-depth/direct/primary-books.json": "83bf19f3af97f69418c0c7a85abbf5599eee5a78d79c0bc3c9b262bb7519e063",
     "docs/measurements/middle-depth/document-review/direct-primary-books/grades.json": "242be0c1ea482b482ece510556d9069df5ef2f7a842b252b8a9f11ec83ba6804",
     "docs/measurements/middle-depth/document-review/direct-primary-books/scored.json": "332705b4eabb6f9c8a55d8c4759683c84ad61c2c5b02a8833294a2b2ce6cb067",
     "docs/measurements/middle-depth/documents/parent/anne/base/128/edited-own.json.gz": "1843ed4f9d97df359a3f8eef3092b729b2a0e07c95b69fb6292533fb790dd0e0",
@@ -5231,9 +5328,7 @@
     "docs/measurements/middle-depth/documents/parent/book/base/512/irrelevant-first.json.gz": "f44d9a5ed33f8c7932d43df29b698e5b7bfbee9bbcd694c0db853f7c8ca291ff",
     "docs/measurements/middle-depth/documents/parent/book/loop/128/irrelevant-first.json.gz": "20471cefa72145847899ec85ac0c6984a8497caf4c3a9bc89cb852e1d0193b82",
     "docs/measurements/middle-depth/documents/parent/book/loop/512/irrelevant-first.json.gz": "8478b256693258cbcaedaa57751fef44ce43d8b35f30bdad60b29364175d6436",
-    "research/results/middle-read-0084/decision.json": "020bcc8a3274338d1e184fcd566c5a239bb0aa09754d72d6f4f7794109857351",
     "docs/measurements/middle-depth/middle-read/early-fit.json": "5869b1740cd5cee3412ac65bd1bfb0f1b106a6b26522434a6bea890b34606f9b",
-    "docs/measurements/middle-depth/middle-read/early-decision.json": "8e2680ab9496b1ba5681cc349a0aef23f2cb10918ecc1d72c746d54e1ec5c516",
     "docs/measurements/middle-depth/middle-read/restart.json": "bd3ddf05767d1e37a0e34c88cce326a5d1f78f552afa64476a12841c9096e99e",
     "docs/measurements/middle-depth/middle-read/restart-diagnosis.json": "31819bfa4560684aa140013c6d32af0fe0ba450498152719d9f49789f5389b80",
     "docs/measurements/middle-depth/middle-read/trained-state.json": "6a9682af6a903d8e7a7592e36ca504ebc7ac831c58ba4de4227c86fe1398cbe1",
@@ -5308,7 +5403,6 @@
     "research/sources/middle-read/preparation.json": "d4e19f13a17c179161b957d41e3609f9841263d6ca6dc362435014e9edf72fc1",
     "research/diagnostics/middle-depth/middle-read-fit.json": "92fa171c25a5f9ea7af31961a7ec2253bc75da050bba4f7d72af82c48ea6bec7",
     "docs/measurements/middle-depth/middle-read/profile.json": "db8e9de761f1608cb82ba19848cdab1ab56a7079cf0666619c2849211484222a",
-    "docs/measurements/middle-depth/headroom/short-outcomes.json": "caf8674112780d24a738012e641640c4dee071666d3b004600d045dbd5a7ec8c",
     "docs/measurements/middle-depth/short/direct-headroom/4096/base/archive-original.json.gz": "d691fae7d51873750d9c2750dad605598d037cd77e96ffebc783063f85f20c44",
     "docs/measurements/middle-depth/short/direct-headroom/4096/base/bridge-irrelevant.json.gz": "d948112a7f3539e7beb9ce977c8221b8f8488b3a3081c59746e8ad4b3ffa7cd1",
     "docs/measurements/middle-depth/short/direct-headroom/4096/base/kiln-changed.json.gz": "89de68f4e4d7142a065b2d264662d5c3bc2603753cdaf60b27a63ceb2648b52c",
@@ -5341,7 +5435,6 @@
     "docs/measurements/middle-depth/short/direct-headroom/4096/loop/parcels-shared.json.gz": "3585fdb548b6f6060bd6dd9daac2848c52e08455067a2c16832a6d0bf0ad68e4",
     "docs/measurements/middle-depth/short/terminal/512/loop/tiles-shared.json.gz": "1010cd063d46bf2fda72911feff657b752881f7540ce02554bcb4daf6bdc6384",
     "docs/measurements/middle-depth/short/direct-headroom/4096/loop/tiles-shared.json.gz": "9db09084e04eeb8603245df28448c026f5c5a7c247963d0b4412fb00eda127a6",
-    "docs/measurements/middle-depth/headroom/document-outcomes.json": "723dfcfbab9b581baf7a003e3ed3e14cab197a63ba6bf23ed47d82155d7a0c69",
     "docs/measurements/middle-depth/documents/parent/anne/base/4096/edited-first.json.gz": "b8941897d64e6f0eb73fb47dfac020d5aed509e840ff664a60f8ab7bde1f6d70",
     "docs/measurements/middle-depth/documents/parent/anne/base/4096/original-first.json.gz": "e9059322804277b84b4446d026bc9d72cc77cc925df67d1e63a1e9b33da6d806",
     "docs/measurements/middle-depth/documents/parent/book/base/4096/edited-first.json.gz": "892aaa7325c518175bc836a193c4399f6c3583922e772344f14e6d0e31abd58b",
@@ -5364,12 +5457,9 @@
     "docs/measurements/middle-depth/documents/parent/anne/base/4096/original-unanswerable.json.gz": "b591b644b98bb20b8828e1fe215c0bfa32dc938ef00ba550cccb26c8b7200c32",
     "docs/measurements/middle-depth/documents/parent/anne/loop/4096/edited-unanswerable.json.gz": "1948863684ac0f1b507c755ec7e98504aaf81fdab9192623f2f11eb1c04a240c",
     "docs/measurements/middle-depth/documents/parent/anne/loop/4096/original-unanswerable.json.gz": "377b82b5df703614fe1f4c1c2033eb48050bfcc6c16b7bcda1476aad8ffef45c",
-    "docs/measurements/middle-depth/standalone/selected-benchmark/cold/pair.json": "45f0eb40b37328d7fbfe1040bd79343ea962c0bc02b133ca4bf3ec914efe34c1",
     "docs/measurements/middle-depth/standalone/selected-benchmark/cold/parent-base-anne-512.json.gz": "04119cee48677225c176c6305d4c7e84ca905ba745f66e308e1bda31df0fc5af",
     "docs/measurements/middle-depth/standalone/selected-benchmark/cold/parent-loop-anne-512.json.gz": "eff4faecf17ef1e6cf87476ac9264fdc277362fd592155ae78f094459e4fa35a",
     "docs/measurements/middle-depth/direct/short-grade-consistency.json": "fa710ceab2af0415994e10910dfd7797a3679407c3443c0715f3e372c325ceef",
-    "docs/measurements/middle-depth/full-regression-isolated.json": "5855015eb7fec939af679747f2bd82035598acad05cbcd37e7702c1f004a0a54",
-    "docs/measurements/middle-depth/manual-recall/result.json": "7f3a7bd6738b7ca06f4e5ccdfe38d67296cb5edaa62fb381bd2defafd53f7315",
     "research/diagnostics/middle-depth/manual-openings.json": "40cdca81fa54fbf0190ec51241d7fb36f64ea76657740f15acd590f4a956cb8a",
     "research/diagnostics/middle-depth/manual-sources.json": "0ad95d6e9a8b5359a156918d1368ed7390f4aad45ecbe0ebf7cd37cec24567df",
     "docs/measurements/middle-depth/manual-recall/blinded.json": "954dd37ad6bb173ec271f1ee9330dd2cab7dbcfd2bc9d5b33a3c63a0478b0611",

@@ -248,6 +248,23 @@ def run_pair():
     charges = [read(p) for p in (ROOT / "charges").glob("*.json")]
     used = sum(r["seconds"] for r in charges if r["stage"] == "long")
     manual_used = sum(r["seconds"] for r in charges if r["job"].endswith("/" + STAGE))
+    if manual_used >= LIMIT:
+        missing_trajectories = [
+            (source, world, arm)
+            for source in frozen["manuals"]
+            for world in WORLD_ORDER
+            for arm in ("base", "loop")
+            if not (ROOT / STAGE / source / arm / (world + ".trace.json.gz")).is_file()
+            and not (
+                RAW / STAGE / source / arm / "512" / (world + "-first.json.gz")
+            ).is_file()
+        ]
+        if missing_trajectories:
+            raise RuntimeError(
+                f"Manual study closed at {manual_used:.2f} of {LIMIT} worker-seconds. "
+                f"{len(missing_trajectories)} trajectories are unmeasured. "
+                "See the archived manual-recall result."
+            )
     if BUDGET["long"] - used < LIMIT - manual_used:
         save(
             ROOT / STAGE / "dispatch.json",

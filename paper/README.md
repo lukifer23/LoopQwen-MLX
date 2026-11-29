@@ -1,14 +1,25 @@
-# LoopQwen versus Qwen Base
+# Research paper
 
-[Current supported-answer figure](paper-draft-quality.svg) · [Time-to-correct figure](paper-draft-deadlines.svg) · [Source counts and paired gains and losses](paper-draft-sources.csv). These are generated from the same evidence snapshot as the working PDF.
+**Does recurrent depth improve grounded answers?** compares the trained update-576 loop with untouched Qwen3.5-0.8B-Base on an 18 GiB M3 Pro. The paper reports source-level outcomes, paired intervals, elapsed time and the measured effect of varying the pass count on the same weights. [Read the PDF](paper-draft.pdf)
 
-The current working paper compares one trained LoopQwen checkpoint with untouched Qwen3.5-0.8B-Base throughout. It reports source-by-source gains and losses, native training and serving costs, both complete-document bands, executable local jobs and the two-point overall margin. [Read the current PDF](paper-draft.pdf) · [Frozen evidence](paper-draft-data.json) · [Rebuild the PDF](../scripts/paper_draft.py)
+## Reproduce the current draft
+
+From the repository root on the study Mac, use the locked environment. The verification command reconstructs the snapshot from the archived measurements and renders the PDF, both SVG figures and the source-level CSV in a temporary directory. It checks the digests against the published files. Rendering uses the installed fonts, so cross-platform font substitutions can change the PDF bytes.
+
+```sh
+uv sync --locked --group figures --group paper
+.venv/bin/python -m scripts.paper_draft --check
+```
+
+To edit the manuscript, work in [the Typst source](paper-draft.typ) and run `.venv/bin/python -m scripts.paper_draft`. Use `--refresh` when regenerating the snapshot from the archived data.
+
+[Evidence snapshot](paper-draft-data.json) · [Family accuracy figure](paper-draft-quality.svg) · [Completion-time figure](paper-draft-deadlines.svg) · [Gains and losses by source](paper-draft-sources.csv) · [Study decision](../docs/measurements/middle-depth/direct/development-close.json)
 
 ## Historical publications and assets
 
 The latest additions trace correct calculator outputs through delivery and show answer loss, source location and two-version preferences on 24 held names in complete long documents. [Financial program figure](source-copy-program-audit.svg) · [Long-context figure](long-copy-held.svg) · [Paired quality by source](source-copy-supported-delivery.csv) · [Resume handoff](../RESEARCH_GOAL.md)
 
-The current manuscript follows the trained loop from source selection and optimization through verification against the pinned Qwen Base. The standalone study includes the physical one- and two-read measurements, the frozen evaluation design and the conditions for a release. [Complete manuscript](loopqwen-repair-query-study.pdf) · [Standalone study](repair-query.pdf) · [Optimization measurements](repair-query-updates.csv) · [Per-example depth measurements](repair-query-depth-probes.csv)
+The archived manuscript follows the trained loop from source selection and optimization through verification against the pinned Qwen Base. The standalone study includes the physical one- and two-read measurements, the frozen evaluation design and the conditions for a release. [Complete manuscript](loopqwen-repair-query-study.pdf) · [Standalone study](repair-query.pdf) · [Optimization measurements](repair-query-updates.csv) · [Per-example depth measurements](repair-query-depth-probes.csv)
 
 The evidence overview summarizes reasoning accuracy, tool execution, whole-request time and full-context results. The archive index identifies the registered studies and their recovered measurements. [Evidence overview](evidence-overview.pdf) · [Archive index](research-scope.csv)
 
