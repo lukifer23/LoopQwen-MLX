@@ -1,0 +1,45 @@
+{
+  "job": "decoder/qualification",
+  "allocator": {
+    "cache_bytes": 67108864
+  },
+  "stage": "profile",
+  "dispatch": 1795986347.877165,
+  "pid": 76529,
+  "process_start": 1795986347.213581,
+  "initial_process_disk_io": {
+    "read": 253952,
+    "written": 28672
+  },
+  "initial": {
+    "pressure": 1,
+    "available": 6963494912,
+    "swap": 516489216,
+    "free": 160649170944,
+    "active": 8,
+    "peak": 0
+  },
+  "status": "stopped",
+  "seconds": 6.077148707991,
+  "last": {
+    "pressure": 1,
+    "available": 5266227200,
+    "swap": 516489216,
+    "free": 160649080832,
+    "active": 1514310398,
+    "peak": 1683359128
+  },
+  "reason": "RuntimeError('[scaled_dot_product_attention] the vector kernels do not produce a logsumexp; the VJP path requires the full-attention kernel.')",
+  "final": {
+    "pressure": 1,
+    "available": 5273272320,
+    "swap": 516489216,
+    "free": 160649060352,
+    "active": 1514474850,
+    "peak": 2140351064
+  },
+  "final_process_disk_io": {
+    "read": 434176,
+    "written": 36864
+  }
+}

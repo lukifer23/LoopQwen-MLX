@@ -49,7 +49,10 @@ separate and are never pooled with the product estimate.
   frozen coda. Shared frozen vocabulary head (tied embeddings).
 - Shared rank-16 LoRA (`scale=2`, dropout 0) on every body layer's attention output
   projection and on its MLP `up_proj` and `down_proj`. No adapters in the prelude,
-  coda or head. Trainable count 2,162,688 plus one scalar anchor gate.
+  coda or head. The attention output projection has a 2,048-wide input because of the
+  Qwen output gate, so the body adapters hold 2,359,296 parameters. The scalar anchor
+  gate and the training-only 557,600-parameter state readout bring the total to
+  2,916,897, under the 6M ceiling. The readout is never exported for serving.
 - Re-entry for pass `p>=1`: `h_p = h_{p-1} + sigmoid(a) * (A - h_{p-1})`, where `A`
   is the frozen prelude state of the same token position. `a` initialized so the
   blend starts at 0.5 and is learned. Pass 0 has no blend, so K1 equals Base at

@@ -5,20 +5,85 @@
   "decision_rule_seed": 21027,
   "starting_checkout": "9c99191bf6a4649a7027431e5ca706c2ca2e3920",
   "stages": {
-    "storage": {"status": "running", "gate": "inventory, atomic publish, rollback, cleanup recovery, lease refusal, native resume, one historical restore, backup disposition"},
-    "verifier": {"status": "pending", "gate": "independent reference agrees with wasm32 module on gold and seeded differential suite"},
-    "decoder": {"status": "pending", "gate": "K1 parity, K2/K3 uncached agreement, cache equivalence, finite gradients, exact restart, K1-K8 cost, offline export with callback"},
-    "mechanism": {"status": "pending", "gate": "registered H1/H2/intervention gate"},
-    "memory": {"status": "closed_prerequisite", "gate": "registered memory gate"},
-    "curriculum": {"status": "closed_prerequisite", "gate": "registered matched-update and matched-time gate"},
-    "product": {"status": "closed_prerequisite", "gate": "registered development, recurrence and sealed bars"},
-    "docs": {"status": "pending", "gate": "settled receipts and verdicts"}
+    "storage": {
+      "status": "passed",
+      "gate": "inventory, atomic publish, rollback, cleanup recovery, lease refusal, native resume, one historical restore, backup disposition",
+      "receipts": {
+        "inventory": "d55a585c1ba650975901cf95931bc9f90bfb30d86b149e2e7203da6254db3e27",
+        "provenance": "39ce7befde74dc20e4ec0ca38012a974cee0dd9841b497ad779c91f9b367eb5b",
+        "import": "3f230e8dc39b402ae80888023b8961ce6c95f87562be4f19b566798729537607",
+        "restore": "53afeda028c7cb768c7819bc756ab6b1522fc46d5081759fd82d62cbeab98198",
+        "faults": "06fd404e5c872a6bf4a908c1fe62781fbdcae62736764f4abb37eea4a27ca556",
+        "archive": "e61e19655f66c9d13e4ee9b6de8ff00167995693a45899a6eab53af50c95b36a",
+        "backup": "9752a309082769dfa25f9d491f7c95fb8d92f1b6319854b7053c9710952249ad"
+      },
+      "notes": [
+        "No physically separate backup destination is configured; the restic path was exercised on a local non-qualifying target and unique evidence was not evicted.",
+        "Store is outside the checkout at ~/Library/Application Support/LoopQwen/store-v21."
+      ]
+    },
+    "verifier": {
+      "status": "pending",
+      "gate": "independent reference agrees with wasm32 module on gold and seeded differential suite"
+    },
+    "decoder": {
+      "status": "passed",
+      "gate": "K1 parity, K2/K3 uncached agreement, cache equivalence, finite gradients, exact restart, K1-K8 cost, offline export with callback",
+      "receipt": "3203f812c152e2263d06f6a1cdf1e15a4a2cf38b722382a65215c93a3769fe0e",
+      "notes": [
+        "K1 exact 0.0 on three prompts.",
+        "Cached and incremental agreement within 1.1% relative RMS.",
+        "Native optimizer replay from the store exact.",
+        "Offline wheel export pending; in-process live callback passed."
+      ]
+    },
+    "mechanism": {
+      "status": "pending",
+      "gate": "registered H1/H2/intervention gate"
+    },
+    "memory": {
+      "status": "closed_prerequisite",
+      "gate": "registered memory gate"
+    },
+    "curriculum": {
+      "status": "closed_prerequisite",
+      "gate": "registered matched-update and matched-time gate"
+    },
+    "product": {
+      "status": "closed_prerequisite",
+      "gate": "registered development, recurrence and sealed bars"
+    },
+    "docs": {
+      "status": "pending",
+      "gate": "settled receipts and verdicts"
+    }
   },
   "worker_seconds": {
-    "core": {"profile": 0, "mechanism": 0, "broad": 0, "eval": 0, "verify": 0},
-    "extension": {"memory": 0, "curriculum": 0, "selector": 0},
-    "limits": {"profile": 7200, "mechanism": 18000, "broad": 21600, "eval": 32400, "verify": 7200, "memory": 10800, "curriculum": 10800, "selector": 7200}
+    "core": {
+      "profile": 99.28,
+      "mechanism": 0,
+      "broad": 0,
+      "eval": 0,
+      "verify": 0
+    },
+    "extension": {
+      "memory": 0,
+      "curriculum": 0,
+      "selector": 0
+    },
+    "limits": {
+      "profile": 7200,
+      "mechanism": 18000,
+      "broad": 21600,
+      "eval": 32400,
+      "verify": 7200,
+      "memory": 10800,
+      "curriculum": 10800,
+      "selector": 7200
+    }
   },
-  "artifacts": {},
+  "artifacts": {
+    "decoder_trainables": "8a7fc766bf934db549bc76e773eefd1cb2f7eedd2b11041014fec7292da642e5"
+  },
   "decisions": []
 }

@@ -1,0 +1,252 @@
+{
+  "passed": true,
+  "seed": 2141,
+  "base": "exports/standalone-middle-576/base",
+  "architecture": {
+    "prelude": [
+      0,
+      4
+    ],
+    "body": [
+      4,
+      16
+    ],
+    "coda": [
+      16,
+      24
+    ],
+    "passes": 3
+  },
+  "trainable": {
+    "trainable_tensors": 75,
+    "trainable_parameters": 2916897,
+    "body_adapter_tensors": 72,
+    "frozen_violations": [],
+    "frozen_parameter_count": 320
+  },
+  "k1_parity": [
+    {
+      "prompt": "The sum of two and three is four.",
+      "tokens": 9,
+      "relative_rms": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "prompt": "A parcel leaves the depot at nine and arrives at the hub at noon after a detour.",
+      "tokens": 19,
+      "relative_rms": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "prompt": "In the freight ledger, eleven crates arrive and three are shipped the same day.",
+      "tokens": 16,
+      "relative_rms": 0.0,
+      "max_abs": 0.0
+    }
+  ],
+  "cache": [
+    {
+      "passes": 2,
+      "chunk": 1,
+      "tokens": 19,
+      "physical_slots": 36,
+      "relative_rms": 0.01095576025545597,
+      "max_abs": 0.3125
+    },
+    {
+      "passes": 2,
+      "chunk": 7,
+      "tokens": 19,
+      "physical_slots": 36,
+      "relative_rms": 0.010799001902341843,
+      "max_abs": 0.3125
+    },
+    {
+      "passes": 2,
+      "chunk": 13,
+      "tokens": 19,
+      "physical_slots": 36,
+      "relative_rms": 0.010481210425496101,
+      "max_abs": 0.2734375
+    },
+    {
+      "passes": 2,
+      "incremental": true,
+      "prefix_identity": "8eba64e5b95b03d2845c8d30737e07295a2f52bb58640966f48fba3f830d0650",
+      "final_shape": [
+        1,
+        1,
+        248320
+      ],
+      "prefix_mismatch_rejected": true
+    },
+    {
+      "passes": 3,
+      "chunk": 1,
+      "tokens": 19,
+      "physical_slots": 48,
+      "relative_rms": 0.009904038161039352,
+      "max_abs": 0.5
+    },
+    {
+      "passes": 3,
+      "chunk": 7,
+      "tokens": 19,
+      "physical_slots": 48,
+      "relative_rms": 0.01012094970792532,
+      "max_abs": 0.375
+    },
+    {
+      "passes": 3,
+      "chunk": 13,
+      "tokens": 19,
+      "physical_slots": 48,
+      "relative_rms": 0.010113589465618134,
+      "max_abs": 0.2578125
+    },
+    {
+      "passes": 3,
+      "incremental": true,
+      "prefix_identity": "8eba64e5b95b03d2845c8d30737e07295a2f52bb58640966f48fba3f830d0650",
+      "final_shape": [
+        1,
+        1,
+        248320
+      ],
+      "prefix_mismatch_rejected": true
+    }
+  ],
+  "visits": {
+    "events": [
+      [
+        "exit",
+        0
+      ],
+      [
+        "exit",
+        1
+      ],
+      [
+        "exit",
+        2
+      ]
+    ],
+    "exits": [
+      0,
+      1,
+      2
+    ],
+    "sites": 48
+  },
+  "cost": [
+    {
+      "passes": 1,
+      "layer_visits_per_token": 24,
+      "physical_slots": 24,
+      "forward_32_s": 0.029624763992615044,
+      "decode_step_s": 0.015505593750276603,
+      "peak_bytes": 1596649602,
+      "top1": 561
+    },
+    {
+      "passes": 2,
+      "layer_visits_per_token": 36,
+      "physical_slots": 36,
+      "forward_32_s": 0.042695958322534956,
+      "decode_step_s": 0.02217726050002966,
+      "peak_bytes": 1614932744,
+      "top1": 561
+    },
+    {
+      "passes": 3,
+      "layer_visits_per_token": 48,
+      "physical_slots": 48,
+      "forward_32_s": 0.05420209700241685,
+      "decode_step_s": 0.028902375008328818,
+      "peak_bytes": 1628828256,
+      "top1": 561
+    },
+    {
+      "passes": 4,
+      "layer_visits_per_token": 60,
+      "physical_slots": 60,
+      "forward_32_s": 0.06686148600419983,
+      "decode_step_s": 0.03550041650305502,
+      "peak_bytes": 1637836194,
+      "top1": 561
+    },
+    {
+      "passes": 6,
+      "layer_visits_per_token": 84,
+      "physical_slots": 84,
+      "forward_32_s": 0.0919718473451212,
+      "decode_step_s": 0.04847768750914838,
+      "peak_bytes": 1666903441,
+      "top1": 561
+    },
+    {
+      "passes": 8,
+      "layer_visits_per_token": 108,
+      "physical_slots": 108,
+      "forward_32_s": 0.11616097233491018,
+      "decode_step_s": 0.06150937500933651,
+      "peak_bytes": 1695217163,
+      "top1": 561
+    }
+  ],
+  "gradients": {
+    "endpoint": [
+      {
+        "passes": 1,
+        "loss": 3.658029556274414,
+        "body_tensors": 72,
+        "min_body_norm": 0.0,
+        "max_body_norm": 2.726942777633667,
+        "zero_lora_a_at_initialization": 36,
+        "frozen_parameter_tensors": 3,
+        "frozen_hits": []
+      },
+      {
+        "passes": 3,
+        "loss": 4.044071674346924,
+        "body_tensors": 72,
+        "min_body_norm": 0.0,
+        "max_body_norm": 3.7238643169403076,
+        "zero_lora_a_at_initialization": 36,
+        "frozen_parameter_tensors": 3,
+        "frozen_hits": []
+      }
+    ],
+    "state_readout": {
+      "loss": 3.4948482513427734,
+      "readout_norm": 3.8364851474761963,
+      "body_norm": 0.5347390174865723
+    }
+  },
+  "restart": {
+    "lineage": "qualification/decoder-1795986470",
+    "generation": "128deed5d2d32af263ed0eb15c15521ff33c9024e5382e416db024d14c452c5d",
+    "resumed_rolled_back": false,
+    "control_step": 2,
+    "resumed_step": 2,
+    "weight_max_abs_difference": 0.0,
+    "optimizer_max_abs_difference": 0.0,
+    "replayed_gradient_norm": 7.760020732879639,
+    "step_one_loss": 4.540632724761963,
+    "replay_scope": "The generation stores the exact next-update gradient as a training input. Resume restores weights and optimizer moments from the store and replays that update. Recomputed gradients can differ in the last bits on Metal."
+  },
+  "callback": {
+    "turns": 2,
+    "observations": [
+      {
+        "results": [
+          "17"
+        ],
+        "value": "17"
+      }
+    ],
+    "text": "The user wants to subtract 18 from 35 using the calculator. I need to use the calculate function with the steps parameter. The steps should be a list of arithmetic expressions. Since this is a simple subtraction, I can use a single step: \"35 - 18\".\n</think>\n\n<tool_call>\n<function=calculate>\n<parameter=steps>\n[\"35 - 18\"]\n</parameter>\n</function>\n</tool_call><|im_end|>The calculator returned the result of 35 - 18, which is 17. I should provide this result to the user.\n</think>\n\nThe result of 35 - 18 is **17**.<|im_end|>",
+    "status": "answered"
+  },
+  "peak_bytes": 3308422638
+}
