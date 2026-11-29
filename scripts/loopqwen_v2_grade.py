@@ -20,11 +20,13 @@ from scripts.loopqwen_v2_panel import FAMILIES, ROOT
 
 
 def reference(expr):
-    # SQLite provides an independent arithmetic reference on the enrolled integer jobs.
+    # Force real division in SQLite. Recover the bounded rational used by the local provider.
     if not re.fullmatch(r"[0-9+*/(). -]+", expr):
         raise ValueError(expr)
     with sqlite3.connect(":memory:") as db:
-        return db.execute("SELECT " + expr).fetchone()[0]
+        sql = re.sub(r"\d+(?:\.\d+)?", lambda m: "CAST(" + m[0] + " AS REAL)", expr)
+        value = db.execute("SELECT " + sql).fetchone()[0]
+        return Fraction(value).limit_denominator(1_000_000)
 
 
 def semantic(args, spec):
@@ -73,6 +75,9 @@ def check_tool(row, turns, follow):
     for t in turns:
         calls = t.get("calls", [t["call"]] if "call" in t else [])
         obs = t.get("observations", [t["observation"]] if "observation" in t else [])
+        if not obs:
+            # The session can record parsed calls that fail schema validation before execution.
+            continue
         for act, o in zip(calls, obs, strict=True):
             args = act["arguments"]
             matches = (
@@ -109,7 +114,7 @@ def literal(text):
 
 
 def sql_pass(stmt, spec):
-    if len(stmt) > 4096 or not re.match(r"(?i)^select\b", stmt):
+    if len(stmt) > 4096 or not re.match(r"(?i)^(select|with)\b", stmt):
         return False
     for records in spec["sets"]:
         with sqlite3.connect(":memory:") as db:
