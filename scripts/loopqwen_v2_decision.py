@@ -103,6 +103,9 @@ def efficiency(split, scores):
             costs["budget_truncation"].extend(
                 o["status"] == "token_limit" for o in x["outputs"]
             )
+            costs["tool_turn_limit"].extend(
+                o["status"] == "turn_limit" for o in x["outputs"]
+            )
             costs["deadline_miss"].append(x["seconds"] > x["deadline_s"])
             costs["cold_model_load_s"].append(x["load_s"])
         result[arm] = {

@@ -30,7 +30,24 @@ The native jobs below take the same user-wide lease. Their v2 ledger records ela
 
 ## Reproduce the fixed first screen
 
-Use a fresh checkout for a new measurement. Retain the tracked pilot design and study registration. The committed tokenized training stream is sufficient to fit. The source-recovery and material builder commands independently reconstruct it from the hashed source files. Startup paths are relative to the repository root.
+Use a separate checkout for a fresh timing or fit. The normal runners resume any trace already present and verify existing archives. In the code below, move the tracked receipts and original transports aside **in the new checkout** so independent measurements get their own ledger, archive and per-item files. Keep the tracked design, rubrics and masked judgments in place. Perform the native setup above inside the new checkout after preparing it.
+
+```sh
+git worktree add --detach ../LoopQwen-v2-reproduction HEAD
+cd ../LoopQwen-v2-reproduction
+mkdir -p outputs/reference
+mv research/results/loopqwen-v2 outputs/reference/transports
+mv docs/measurements/loopqwen-v2/charges outputs/reference/charges
+for split in dev correction; do
+  mkdir -p "outputs/reference/$split"
+  for arm in base k1 k2 base-observation k2-observation; do
+    path="docs/measurements/loopqwen-v2/$split/$arm"
+    if test -d "$path"; then mv "$path" "outputs/reference/$split/"; fi
+  done
+done
+```
+
+Timing and hardware counters naturally differ on remeasurement. The installed-wheel replay checks prompt IDs, generated token IDs, executed calls, actual observations, status and delivered text. The committed tokenized training stream is sufficient to fit. The source-recovery and material builder commands independently reconstruct it from the hashed source files. Startup paths are relative to the repository root.
 
 ```sh
 .venv/bin/python -m scripts.loopqwen_v2_sources
@@ -57,11 +74,24 @@ The 20,550,408-byte transport contains generations 960 and 986, their exact Adam
 .venv/bin/python -m loopqwen ask --checkpoint exports/loopqwen-v2/screen-k2 --tool-format qwen --calculator --prompt 'Please actually use the calculator: an amplifier rents for 17 dollars per night for 6 nights. A 45-dollar refundable deposit is separate. What is the rent alone?' --max-tokens 512 --trace
 ```
 
+## Restore correction update 676 without fitting
+
+After restoring the published parent directories, the correction archive reconstructs the exact resume boundary, previous generation and Base teacher state. The 22,879,082-byte archive rebuilt all 15 K2 export files byte for byte. The packaged runtime is built at `fb6d303f8b31695670d2fd1aa2b3e2d044b36e5b`. The K1 bundle shares the fitted tensor SHA-256 `44475bea485bfc4229676195fb3dc38b7a9f21d3924f243ce7edf76d0bab8823`. [Checkpoint transport](../research/results/loopqwen-v2/correction.json) · [Cold restore inventory](measurements/loopqwen-v2/exports/correction-restore-check.json)
+
+```sh
+.venv/bin/python -m scripts.loopqwen_v2_retain restore correction
+.venv/bin/python -m scripts.loopqwen_v2_export export --checkpoint checkpoints/loopqwen-v2/correction/8129/step-0676 --destination exports/loopqwen-v2/correction-k2 --passes 2 --tag correction-k2
+.venv/bin/python -m scripts.loopqwen_v2_export export --checkpoint checkpoints/loopqwen-v2/correction/8129/step-0676 --destination exports/loopqwen-v2/correction-k1 --passes 1 --tag correction-k1
+.venv/bin/python -m scripts.loopqwen_v2_restore_check correction
+.venv/bin/python -m scripts.loopqwen_v2_replay correction
+.venv/bin/python -m loopqwen ask --checkpoint exports/loopqwen-v2/correction-k2 --tool-format qwen --calculator --prompt 'Use the calculator for the shipping invoice. We sent 7 parcels at 16 dollars each, with one flat 9-dollar discount on the invoice. How much do we owe?' --follow-up 'Use the calculator to split that invoice equally between two branches. What does each branch owe?' --no-reuse-prefix --max-tokens 512 --trace
+```
+
 ## Reproduce the correction
 
 The second fit restarts from the verified v1 one-pass state. It uses the 12-source training-only roll-in from update 986, including five observed first-action failures. Its 360,511 processed positions comprise 143,787 ordinary, 126,261 evidence and 90,463 tool positions. All 2,704 targets close thinking. Peak learning rate is 0.00012. Each fit has its own restart pointer and retains its two latest complete generations. [Correction registration](../research/diagnostics/loopqwen-v2/correction-fit.md) · [Actual rows, positions and source hashes](../research/sources/loopqwen-v2-correction/manifest.json) · [Real learner histories](measurements/loopqwen-v2/learner-fit-only/receipt.json)
 
-After masking digits, the original and material-edit prompts have identical wording for all 120 paired synthetic sources in the first fit and all 184 in the correction. Every material edit changes the supervised visible answer. Every irrelevant edit preserves it. The correction has a numerical shortcut: 110 of 124 fitted regional material edits have a margin of three. The held-out correction documents use independently specified decisions and amounts. Across 2,000 enrolled public stems, the first fit contains one incidental one-word overlap. The correction contains two short matches, “Seeds” and “Planets orbit,” in identified Dolly, ASDiv and qualitative-relation fit sources. No benchmark answers entered the fits. [Matched wording and margin distributions](measurements/loopqwen-v2/wording-audit.json) · [Correction stem audit](measurements/loopqwen-v2/correction-public-fit-overlap.json)
+After masking digits, the original and material-edit prompts have identical wording for all 120 paired synthetic sources in the first fit and all 184 in the correction. Every material edit changes the supervised visible answer. Every irrelevant edit preserves it. The correction has a numerical shortcut: 110 of 125 fitted regional material edits have a margin of three. The held-out correction documents use independently specified decisions and amounts. Across 2,000 enrolled public stems, the first fit contains one incidental one-word overlap. The correction contains two short matches, “Seeds” and “Planets orbit,” in identified Dolly, ASDiv and qualitative-relation fit sources. No benchmark answers entered the fits. [Matched wording and margin distributions](measurements/loopqwen-v2/wording-audit.json) · [Correction stem audit](measurements/loopqwen-v2/correction-public-fit-overlap.json)
 
 The tracked compressed rows and order are ready for the teacher and fit commands. To reconstruct them from source, first restore the initial screen K2 export. Rebuild the training-only learner histories and then the data stream.
 
@@ -75,7 +105,7 @@ The tracked compressed rows and order are ready for the teacher and fit commands
 .venv/bin/python -m scripts.loopqwen_v2_replay correction
 ```
 
-Both screens store prompt IDs, raw and delivered generations, all provider requests and actual responses, wall time and MLX peak in compressed JSON. The first screen uses the split name `dev`, the correction uses `correction`. The analysis averages variants within sources before computing family means. Language rubrics have a single arm-masked review. SQLite execution on hidden records, structured-output comparison, callback semantics and source bootstrap calculations run locally. A rerun uses the retained reviews for identical outputs. Newly generated answers with different content hashes require a fresh masked review.
+Both screens store prompt IDs, raw and delivered generations, all provider requests and actual responses, wall time and MLX peak in compressed JSON. The first screen uses the split name `dev`, the correction uses `correction`. The 512-token allowance applies to each model generation, including a generation after a real callback. Each user exchange permits up to four such generations. Both models finish the full-budget job. The common deadline score counts jobs completed in time, using 12 seconds for ordinary requests and 30 for tool jobs. Late completions and failures are charged the deadline in time-to-correct. The analysis averages variants within sources before computing family means. Language rubrics have a single arm-masked review. SQLite execution on hidden records, structured-output comparison, callback semantics and source bootstrap calculations run locally. A rerun uses the retained reviews for identical outputs. Newly generated answers with different content hashes require a fresh masked review.
 
 ```sh
 for split in dev correction; do
@@ -88,4 +118,20 @@ for split in dev correction; do
 done
 .venv/bin/python -m scripts.loopqwen_v2_verify
 .venv/bin/python -m scripts.loopqwen_v2_account
+```
+
+## Recover the enrolled evaluation material
+
+The original cohort identities and grading manifests are tracked. These commands recover the source bytes, reconstruct the local evaluation payloads, and check their hashes. They perform enrollment only. Public harness dependencies live in their own environment.
+
+```sh
+.venv/bin/python -m scripts.loopqwen_v2_sources
+uv venv --python .venv/bin/python data/standard-five/env
+uv pip install --python data/standard-five/env/bin/python 'lm-eval==0.4.13'
+data/standard-five/env/bin/python -m scripts.loopqwen_v2_public
+.venv/bin/python -m scripts.loopqwen_v2_seal
+.venv/bin/python -m scripts.loopqwen_v2_secondary
+.venv/bin/python -m scripts.loopqwen_v2_overlap
+.venv/bin/python -m scripts.loopqwen_v2_overlap --correction
+.venv/bin/python -m scripts.loopqwen_v2_wording
 ```

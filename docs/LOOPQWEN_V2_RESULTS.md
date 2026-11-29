@@ -2,7 +2,7 @@
 
 ## First screen
 
-Update 986 scored **27.08%** across the six families. Untouched Base scored **20.83%**. The paired gain was **6.25 points** (95% interval −16.67 to +27.08), below the registered eight-point development threshold. The point estimate of relative lift was 30%, with a paired interval from −53% to +300%. The models each finished one of four real tool jobs. K2 gained one tool source and zero material-edit document sources. The first fit therefore qualified for the single targeted correction. [Paired decision with all fixes and losses](measurements/loopqwen-v2/dev/base-k2/decision.json)
+Update 986 scored **27.08%** across the six families. Untouched Base scored **20.83%**. The paired gain was **6.25 points** (95% interval −16.67 to +27.08), below the registered eight-point development threshold. The point estimate of relative lift was 30%, with a paired interval from −53% to +300%. The models each finished one of four real tool jobs. K2 gained the gills and printing questions, mugs and tanks reasoning problems, stamp calculation and uniqueness query. Base alone completed the quiet-room chat, trail lookup, both load-limit variants, original bay assignment and typed-data task. K2 gained one tool source and zero material-edit document sources. The first fit therefore qualified for the single targeted correction. [Paired decision with all fixes and losses](measurements/loopqwen-v2/dev/base-k2/decision.json)
 
 | Family | Base | K2 | Difference in percentage points (paired 95% interval) |
 |---|---:|---:|---:|
