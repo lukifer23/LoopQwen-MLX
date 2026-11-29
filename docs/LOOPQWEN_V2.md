@@ -45,3 +45,14 @@ Use a fresh checkout for a new measurement. Retain the tracked pilot design and 
 ```
 
 Reinvoking the fitter resumes its latest fully written generation with verified parameter and AdamW tensors, fixed row order and next per-update RNG seed. The model and optimizer update use native MLX. Masked language grades apply the frozen per-item rubric. Executed SQL, JSON, real tool observations and paired source intervals are graded by code. Intermediate checkpoints serve restart only. [Development rubrics](../research/diagnostics/loopqwen-v2/dev.json) · [Grader validation](../research/diagnostics/loopqwen-v2/grading-addendum.json)
+
+## Restore update 986 without fitting
+
+The 20,550,408-byte transport contains generations 960 and 986, their exact AdamW states and fitted tensors, the resume pointer, and the ordinary teacher targets. Restore the v1 directories using the commands above first. The restored K2 file inventory matched the original export byte for byte. Both K1 and K2 use the update-986 weights. [Transport manifest](../research/results/loopqwen-v2/screen.json) · [Restore verification](measurements/loopqwen-v2/exports/screen-restore-check.json)
+
+```sh
+.venv/bin/python -m scripts.loopqwen_v2_retain restore screen
+.venv/bin/python -m scripts.loopqwen_v2_export export --checkpoint checkpoints/loopqwen-v2/screen/8129/step-0986 --destination exports/loopqwen-v2/screen-k2 --passes 2 --tag dev-k2
+.venv/bin/python -m scripts.loopqwen_v2_export export --checkpoint checkpoints/loopqwen-v2/screen/8129/step-0986 --destination exports/loopqwen-v2/screen-k1 --passes 1 --tag dev-k1
+.venv/bin/python -m loopqwen ask --checkpoint exports/loopqwen-v2/screen-k2 --tool-format qwen --calculator --prompt 'Please actually use the calculator: an amplifier rents for 17 dollars per night for 6 nights. A 45-dollar refundable deposit is separate. What is the rent alone?' --max-tokens 512 --trace
+```
