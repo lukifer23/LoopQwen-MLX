@@ -1,0 +1,294 @@
+{
+  "passed": true,
+  "seed": 2141,
+  "verifier": {
+    "module_sha256": "438cfddee23eaab785f5af2b589f41ba501e19597155b0c4d5aa022ac5c3633d",
+    "module_bytes": 102614,
+    "wasmtime": "51.0.0",
+    "abi_version": 1,
+    "fuel": 50000000,
+    "wall_seconds": 2.0,
+    "memory_bytes": 67108864,
+    "input_cap": 65536,
+    "output_cap": 262144,
+    "imports": []
+  },
+  "gold_cases_per_family": 96,
+  "gold_cases": 288,
+  "misspecification_variants": [
+    {
+      "family": "routing",
+      "variant": "leg_range",
+      "python": {
+        "ok": false,
+        "error": "E_SCHEMA",
+        "detail": "leg condition"
+      },
+      "guest": {
+        "code": -2,
+        "detail": "leg must be a condition index 0..3",
+        "error": "E_SCHEMA",
+        "ok": false,
+        "fuel_remaining": 49915475
+      },
+      "expected_code": "E_SCHEMA"
+    },
+    {
+      "family": "routing",
+      "variant": "leg_empty",
+      "python": {
+        "ok": false,
+        "error": "E_BUDGET",
+        "detail": "transition count"
+      },
+      "guest": {
+        "code": -5,
+        "detail": "transition count outside 1..6",
+        "error": "E_BUDGET",
+        "ok": false,
+        "fuel_remaining": 49916797
+      },
+      "expected_code": "E_BUDGET"
+    },
+    {
+      "family": "routing",
+      "variant": "node_range",
+      "python": {
+        "ok": false,
+        "error": "E_RANGE",
+        "detail": "start node"
+      },
+      "guest": {
+        "code": -4,
+        "detail": "start outside [0,7]",
+        "error": "E_RANGE",
+        "ok": false,
+        "fuel_remaining": 49913535
+      },
+      "expected_code": "E_RANGE"
+    },
+    {
+      "family": "routing",
+      "variant": "duplicate_edge",
+      "python": {
+        "ok": false,
+        "error": "E_SCHEMA",
+        "detail": "duplicate conditional edge"
+      },
+      "guest": {
+        "code": -2,
+        "detail": "duplicate conditional edge",
+        "error": "E_SCHEMA",
+        "ok": false,
+        "fuel_remaining": 49909398
+      },
+      "expected_code": "E_SCHEMA"
+    },
+    {
+      "family": "routing",
+      "variant": "illegal_leg",
+      "python": {
+        "ok": false,
+        "error": "E_ILLEGAL",
+        "detail": "no legal edge"
+      },
+      "guest": {
+        "code": -3,
+        "detail": "no legal edge for the requested leg",
+        "error": "E_ILLEGAL",
+        "ok": false,
+        "fuel_remaining": 49914604
+      },
+      "expected_code": "E_ILLEGAL"
+    },
+    {
+      "family": "ledger",
+      "variant": "ship_over",
+      "python": {
+        "ok": false,
+        "error": "E_ILLEGAL",
+        "detail": "ship stock"
+      },
+      "guest": {
+        "code": -3,
+        "detail": "ship exceeds available stock",
+        "error": "E_ILLEGAL",
+        "ok": false,
+        "fuel_remaining": 49939152
+      },
+      "expected_code": "E_ILLEGAL"
+    },
+    {
+      "family": "ledger",
+      "variant": "split_inexact",
+      "python": {
+        "ok": false,
+        "error": "E_ILLEGAL",
+        "detail": "split exactness"
+      },
+      "guest": {
+        "code": -3,
+        "detail": "split is not exact",
+        "error": "E_ILLEGAL",
+        "ok": false,
+        "fuel_remaining": 49939183
+      },
+      "expected_code": "E_ILLEGAL"
+    },
+    {
+      "family": "ledger",
+      "variant": "discount_range",
+      "python": {
+        "ok": false,
+        "error": "E_RANGE",
+        "detail": "discount"
+      },
+      "guest": {
+        "code": -4,
+        "detail": "discount must be 10, 20, 25 or 50",
+        "error": "E_RANGE",
+        "ok": false,
+        "fuel_remaining": 49938850
+      },
+      "expected_code": "E_RANGE"
+    },
+    {
+      "family": "ledger",
+      "variant": "item_range",
+      "python": {
+        "ok": false,
+        "error": "E_RANGE",
+        "detail": "ledger item index"
+      },
+      "guest": {
+        "code": -4,
+        "detail": "item outside [0,2]",
+        "error": "E_RANGE",
+        "ok": false,
+        "fuel_remaining": 49939399
+      },
+      "expected_code": "E_SCHEMA"
+    },
+    {
+      "family": "ledger",
+      "variant": "too_many",
+      "python": {
+        "ok": false,
+        "error": "E_BUDGET",
+        "detail": "transition count"
+      },
+      "guest": {
+        "code": -5,
+        "detail": "transition count outside 1..6",
+        "error": "E_BUDGET",
+        "ok": false,
+        "fuel_remaining": 49872483
+      },
+      "expected_code": "E_BUDGET"
+    },
+    {
+      "family": "power",
+      "variant": "assign_over",
+      "python": {
+        "ok": false,
+        "error": "E_ILLEGAL",
+        "detail": "assign over demand"
+      },
+      "guest": {
+        "code": -3,
+        "detail": "assign exceeds remaining demand",
+        "error": "E_ILLEGAL",
+        "ok": false,
+        "fuel_remaining": 49927704
+      },
+      "expected_code": "E_ILLEGAL"
+    },
+    {
+      "family": "power",
+      "variant": "shift_over",
+      "python": {
+        "ok": false,
+        "error": "E_ILLEGAL",
+        "detail": "shift source"
+      },
+      "guest": {
+        "code": -3,
+        "detail": "shift exceeds the source allocation",
+        "error": "E_ILLEGAL",
+        "ok": false,
+        "fuel_remaining": 49927700
+      },
+      "expected_code": "E_ILLEGAL"
+    },
+    {
+      "family": "power",
+      "variant": "too_many",
+      "python": {
+        "ok": false,
+        "error": "E_BUDGET",
+        "detail": "transition count"
+      },
+      "guest": {
+        "code": -5,
+        "detail": "transition count outside 1..6",
+        "error": "E_BUDGET",
+        "ok": false,
+        "fuel_remaining": 49839981
+      },
+      "expected_code": "E_BUDGET"
+    },
+    {
+      "family": "power",
+      "variant": "capacity_conflict",
+      "python": {
+        "ok": false,
+        "error": "E_RANGE",
+        "detail": "power bounds"
+      },
+      "guest": {
+        "code": -4,
+        "detail": "demand outside [0,10]",
+        "error": "E_RANGE",
+        "ok": false,
+        "fuel_remaining": 49917704
+      },
+      "expected_code": "E_RANGE"
+    },
+    {
+      "family": "power",
+      "variant": "entity_range",
+      "python": {
+        "ok": false,
+        "error": "E_SCHEMA",
+        "detail": "power entities"
+      },
+      "guest": {
+        "code": -2,
+        "detail": "power needs exactly four entities",
+        "error": "E_SCHEMA",
+        "ok": false,
+        "fuel_remaining": 49928594
+      },
+      "expected_code": "E_SCHEMA"
+    }
+  ],
+  "budget": {
+    "malformed_json": {
+      "ok": false,
+      "error": "E_JSON",
+      "detail": "guest status -1"
+    },
+    "oversized_input": {
+      "ok": false,
+      "error": "E_BUDGET",
+      "detail": "input too large"
+    },
+    "starved_fuel": {
+      "ok": false,
+      "error": "E_BUDGET",
+      "detail": "error while executing at wasm backtrace:\n    0:   0x5196 - <unknown>!<wasm function 28>\n    1:   0x2b1e - <unknown>!<wasm function 10>\n    2:   0x1f18 - <unknown>!<wasm function 9>\n    3:   0xf07f - <unknown>!<wasm function 89>\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n"
+    }
+  },
+  "failures": [],
+  "replay": "python -m scripts.loopqwen_v21_worlds replay <cohort> <case_id>"
+}

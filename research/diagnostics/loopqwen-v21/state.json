@@ -23,8 +23,14 @@
       ]
     },
     "verifier": {
-      "status": "pending",
-      "gate": "independent reference agrees with wasm32 module on gold and seeded differential suite"
+      "status": "passed",
+      "gate": "independent reference agrees with wasm32 module on gold and seeded differential suite",
+      "receipt": "dcabcf2995f5208fb64e3618d4b0c88600e287b4faea22384368ab48ed36f6fb",
+      "module": "438cfddee23eaab785f5af2b589f41ba501e19597155b0c4d5aa022ac5c3633d",
+      "notes": [
+        "No guest imports; fuel, memory, input and wall limits enforced.",
+        "288 gold cases and 15 misspecification variants agree."
+      ]
     },
     "decoder": {
       "status": "passed",
@@ -83,7 +89,8 @@
     }
   },
   "artifacts": {
-    "decoder_trainables": "8a7fc766bf934db549bc76e773eefd1cb2f7eedd2b11041014fec7292da642e5"
+    "decoder_trainables": "8a7fc766bf934db549bc76e773eefd1cb2f7eedd2b11041014fec7292da642e5",
+    "world_cohorts": "db2b2254958689a3592286077f3ef8f3c3696328867bc2c740bbc89cb1618c5b"
   },
   "decisions": []
 }
