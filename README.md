@@ -15,6 +15,8 @@ The selected research checkpoint repeats layers 12–15 twice, for 28 layer visi
 | Five standard multiple-choice benchmarks, 50 items each | 148/250 | 150/250 |
 | Completed local jobs requiring executable tools and follow-ups | 0/2 | 0/2 |
 
+The output allowance mattered. At **128 generated tokens per turn**, the loop met the minimum development gate at **+13.89 points** (paired 95% interval **+2.78 to +22.22**). At 512, Base gained two chat answers and one book answer. Both models scored zero on the verified tool openings at both allowances. [128-token decision](docs/measurements/middle-depth/direct/parent-128.json) · [512-token decision](docs/measurements/middle-depth/direct/parent-512.json)
+
 The custom score gives reasoning, tools, chat and documents equal weight. The standard benchmarks use candidate likelihoods and have a separate paired interval of −2.8 to +4.4 points. Holding the trained weights fixed, one, two and three passes solved **10, 5 and 3** of the 27 short requests. The measured advantage over Base depends on the task and does not establish a general benefit from extra depth. [Per-source outcomes](paper/paper-draft-sources.csv) · [Benchmark breakdown](docs/measurements/middle-depth/standard-five/result.json) · [Depth intervention](docs/measurements/middle-depth/direct/short-depth-probe.json)
 
 ## Run or reproduce

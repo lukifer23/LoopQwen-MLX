@@ -553,20 +553,28 @@ def figures(d, folder):
     for ax, cap in zip(axs, ("128", "512"), strict=True):
         for i, (arm, side) in enumerate((("base", "right"), ("loop", "left"))):
             vals = [100 * d["caps"][cap]["families"][f][side] for f in FAMILIES]
-            ax.barh(
+            bars = ax.barh(
                 [3 - j + (i - 0.5) * 0.34 for j in range(4)],
                 vals,
                 height=0.32,
                 color=colors[arm],
                 label=NAMES[arm],
             )
+            sources = d["caps"][cap]["sources"]
+            counts = []
+            for family in FAMILIES:
+                cells = [r for r in sources if r["family"] == family]
+                counts.append(
+                    f"{sum(r[arm] for r in cells)}/{sum(r['n'] for r in cells)}"
+                )
+            ax.bar_label(bars, labels=counts, padding=3, fontsize=7)
         ax.set_yticks([3, 2, 1, 0], LABELS)
-        ax.set_xlim(0, 51)
+        ax.set_xlim(0, 58)
         ax.set_title(cap + " output tokens / turn", fontsize=10)
         ax.set_xlabel("Supported answers (%)")
         ax.grid(axis="x", alpha=0.17)
         ax.set_axisbelow(True)
-    axs[1].legend(frameon=False, fontsize=8)
+    axs[1].legend(loc="upper right", frameon=False, fontsize=8)
     fig.savefig(folder / "quality.svg", metadata={"Date": None})
     plt.close(fig)
     fig, axs = plt.subplots(1, 2, figsize=(8.2, 2.7), layout="constrained")
