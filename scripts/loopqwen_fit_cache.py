@@ -1,4 +1,4 @@
-"""Rebuild or retire the indexed activation cache from two closed historical fits."""
+"""Rebuild or retire indexed activation caches from closed historical fits."""
 
 import argparse
 from pathlib import Path
@@ -7,12 +7,13 @@ from types import SimpleNamespace
 
 from loopqwen.evaluation.mechanism import unpack
 from loopqwen.io import digest, read, save
+from loopqwen.research import source_copy_fit
 from loopqwen.research.content_read_fit import build
 from loopqwen.research.learner_prefix_fit import extract
 from loopqwen.shared_query_assistant import SharedQueryAssistant
 from scripts.middle_depth_budget import worker
 
-STUDIES = ("learner-prefix-fit-01", "content-read-fit-01")
+STUDIES = ("learner-prefix-fit-01", "content-read-fit-01", source_copy_fit.NAME)
 REPORT = Path("docs/measurements/loopqwen-v2/storage")
 
 
@@ -47,13 +48,14 @@ def run(name, action):
             budgets={"restore": spec["limits"]["wall_seconds"]},
         ) as guard,
     ):
-        model = (
-            build(spec)
-            if name == "content-read-fit-01"
-            else SharedQueryAssistant(
+        if name == source_copy_fit.NAME:
+            model = source_copy_fit.build(spec)
+        elif name == "content-read-fit-01":
+            model = build(spec)
+        else:
+            model = SharedQueryAssistant(
                 spec["checkpoint"], Path("research/results") / spec["parent"]
             )._tool_model
-        )
         target = folder if action == "restore" else Path(tmp) / "probe"
         target.mkdir(parents=True, exist_ok=True)
         if action == "restore":
@@ -61,9 +63,14 @@ def run(name, action):
         else:
             selected = sorted({0, len(rows) // 2, len(rows) - 1})
         for i in selected:
-            (generated,) = extract(
-                model, [rows[i]], target, SimpleNamespace(check=guard)
-            )
+            if name == source_copy_fit.NAME:
+                (generated,) = source_copy_fit.features(
+                    model, [rows[i]], spec, target, SimpleNamespace(check=guard)
+                )
+            else:
+                (generated,) = extract(
+                    model, [rows[i]], target, SimpleNamespace(check=guard)
+                )
             if generated != expected[i]:
                 raise ValueError(f"Generation differs from archived index at row {i}")
         if action == "evict":

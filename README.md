@@ -6,7 +6,7 @@ Can repeating four pretrained layers help a small language model use the evidenc
 
 ## LoopQwen v2
 
-**The v2 study closed at the registered two-miss stop.** The first fit gained 6.25 points on 24 development sources. On 28 disjoint sources the targeted correction scored 25.00% versus 34.72% for untouched Base. The second pass lost one strict edited-document answer on each checkpoint and fixed none. Broad parity, 15% relative improvement and replication remain unresolved. Both fitted checkpoints have verified standalone restores. [V2 draft paper](paper/loopqwen-v2/loopqwen-v2.pdf) · [Progress and paired results](docs/LOOPQWEN_V2_RESULTS.md) · [Run or restore v2](docs/LOOPQWEN_V2.md) · [Storage footprint and checkpoint rotation](docs/STORAGE.md)
+**The v2 study closed at the registered two-miss stop.** The first fit gained 6.25 points on 24 development sources. On 28 disjoint sources the targeted correction scored 25.00% versus 34.72% for untouched Base. The second pass lost one strict edited-document answer on each checkpoint and fixed none. Broad parity, 15% relative improvement and replication remain unresolved. Both fitted checkpoints have verified standalone restores. [V2 draft paper](paper/loopqwen-v2/loopqwen-v2.pdf) · [Progress and paired results](docs/LOOPQWEN_V2_RESULTS.md) · [Run or restore v2](docs/LOOPQWEN_V2.md) · [Disk footprint, checkpoint rotation and historical restores](docs/STORAGE.md)
 
 ## What the v1 experiment found
 

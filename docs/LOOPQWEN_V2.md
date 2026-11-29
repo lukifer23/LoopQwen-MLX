@@ -2,6 +2,8 @@
 
 The v2 product comparison uses the trained candidate and the certified 24-layer Qwen3.5-0.8B-Base. K1 and K2 use the same candidate weights for a separate recurrence measurement. The starting checkout is `e1385b781824865b59c2ce075ca8e9bd39f50adb`, tagged `paper-v1.0`. The preregistration preceded the first parameter update in `ae1a528`. [Frozen hypotheses, thresholds and stopping rules](../research/diagnostics/loopqwen-v2/registration.md)
 
+For daily v2 work, the ready-to-run directories are `exports/standalone-middle-576/base` and `exports/loopqwen-v2/correction-k1` or `correction-k2`. Both depths share the same fitted weights. The parent for a fresh fit is `exports/standalone-middle-576/loop`. Historical tool-release tests have their own on-demand restore commands. [Storage and recovery](STORAGE.md)
+
 ## Model and qualification
 
 The first twelve layers are frozen. The candidate keeps update 576’s six trained MLP adapters and input anchor. Its four shared layers run once at K1 and twice at K2. At K2 the suffix receives the first exit plus a rank-32 correction of the second-minus-first state, gated by features of the first exit. The correction starts at zero. Rank-16 adapters on attention output projections in layers 12–15 and MLP gate projections in layers 12–15, 19 and 23 bring the new trainable count to 737,280. The suffix and vocabulary head run at both depths.

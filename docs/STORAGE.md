@@ -1,18 +1,34 @@
 # Project storage
 
-The local checkout contains **84.02 GiB of file contents**. APFS reports **40.43 GiB of private regular-file allocation**. The volume had **35.80 GiB more free space** after this cleanup, increasing from 96.08 to 131.87 GiB. Volume free space also reflects other activity on the Mac. The preceding measurement was 129.91 GiB apparent and 75.70 GiB private. [Before](measurements/loopqwen-v2/storage/checkout.json) · [After](measurements/loopqwen-v2/storage/checkout-after-eviction.json) · [Volume readings and archive identities](measurements/loopqwen-v2/storage/approved-cache-cleanup.json)
+The v2-focused checkout contains **39.21 GiB of file contents**. APFS reports **28.72 GiB of private regular-file allocation**. The latest cleanup reduced apparent contents by 44.81 GiB. Free space on the Mac rose from **131.85 to 148.54 GiB**, a **16.69 GiB** gain. The volume also serves other processes. Across both cleanup rounds the checkout went from 129.91 to 39.21 GiB apparent. [Current measurement](measurements/loopqwen-v2/storage/checkout-v2-focused.json) · [Previous measurement](measurements/loopqwen-v2/storage/checkout-after-eviction.json) · [Volume readings](measurements/loopqwen-v2/storage/v2-focus-volume.json)
 
 | Working directory | Allocated sum including clones, GiB | APFS private regular files, GiB |
 |---|---:|---:|
-| Exports | 52.94 | 14.95 |
-| Checkpoints | 13.07 | 12.49 |
-| Data | 8.23 | 7.80 |
-| Outputs | 6.11 | 2.82 |
+| Exports | 17.88 | 10.74 |
+| Checkpoints | 11.09 | 10.50 |
+| Data | 3.69 | 3.26 |
+| Outputs | 2.96 | 1.85 |
 | Git database | 1.28 | 1.28 |
 
-Many exports refer to shared APFS extents. Their apparent sizes add up each copy. Removing a clone can also make blocks private to the last remaining copy. The volume reading measures the practical space gain.
+The four ready-to-run directories for pinned Base, the v1 parent and v2 correction K1 and K2 contain **1.43 GiB of distinct file contents** when counted by SHA-256. The Python environment, source data, fitted transports, optimizer generations and evidence are additional. The whole checkout includes **9.56 GiB in 18 historical release archives** and **7.05 GiB of pre-v2 optimizer files**. Moving the archives to another physical drive could reclaim local space once the destination hashes match. Exact restarts at old optimizer steps require those states or verified copies. APFS can share blocks between files and can assign private blocks to the final surviving clone. [Archive hashes, optimizer inventory and verified model directories](measurements/loopqwen-v2/storage/v2-focus-verification.json)
 
-## What was removed and how to recover it
+## Keeping the working set focused on v2
+
+- **28 inactive working exports** contained 37.27 GiB. All 788 files were reconstructed and checked against their originals before retiring the working directories. Recovery uses retained release archives, pinned weights, tracked files and **1.66 GiB** of local recovery files under `outputs/legacy-export-storage/`. Include that directory in backups. Git carries its inventory and hashes. The active v2 pair and its v1 parent were verified again after cleanup. [Retired export inventory](measurements/loopqwen-v2/storage/legacy-exports.json)
+- **Four historical downloads** occupied 4.54 GiB. The pinned 4B teacher and LongBench-v2 source matched upstream LFS identities. Both CoSQL downloads matched the hashes of full remote streams. The recovery command checks the length and SHA-256 before installing the file. [URLs, local paths and digests](measurements/loopqwen-v2/storage/legacy-downloads.json)
+- **One interrupted historical document prefill** occupied 2.68 GiB. The ordinary-control job had stopped after 518 seconds with five recorded groups and zero optimizer updates. A historical replay starts prefill from the original document. The retained receipt identifies the published states and the unfinished group's local file. [Prefill manifest](measurements/loopqwen-v2/storage/legacy-prefill.json) · [Run closure](measurements/middle-depth/ordinary-full-fit-closure.json)
+- **Four historical feature caches** accounted for 1.98 GiB. The three document caches matched their published per-file hashes. A separate native source-copy probe regenerated rows 0, 450 and 899, then all 900 source-copy files were checked against the published index before removal. The document checks used the saved files and indexes. Their full native extraction was last measured in the original studies. [Document receipts and producer commands](measurements/loopqwen-v2/storage/legacy-document-features.json) · [Source-copy verification](measurements/loopqwen-v2/storage/source-copy-fit-01-eviction.json)
+
+Run the following commands from the project root for the historical assets a replay requires. The two export restores shown here supply the source-copy producer. Historical tool CLI release tests also use `exports/tool-language-01`, which accepts the same restore command. Retiring an already restored export reconstructs it independently again and checks every file before removal. For a complete historical document study, provision its original sources in a separate reproduction checkout and move the existing timing receipt aside before running the producer's `measure` action. Its registered inputs and SHA-256 index identify the expected feature contents.
+
+```sh
+.venv/bin/python -m scripts.loopqwen_legacy_exports restore exports/tool-language-packed-05 exports/conditional-reentry-backbone
+.venv/bin/python -m scripts.loopqwen_fit_cache restore source-copy-fit-01
+.venv/bin/python -m scripts.loopqwen_legacy_exports retire exports/tool-language-packed-05 exports/conditional-reentry-backbone
+.venv/bin/python -m scripts.loopqwen_restore_download data/research_external/cosql/cosql.zip
+```
+
+## Earlier cleanup and recovery
 
 - **Four historical activation archives.** The approved deletion removed 16.07 GiB of compressed working data for 25,627 tensors. Their hashes and published per-file indexes survive. Obtaining those exact activations again requires recomputing them from the registered inputs and comparing against the indexes, unless an independent backup exists. Use a fresh reproduction checkout for historical jobs. A partial index in an old working directory describes the old cache contents. [Archive and index identities](measurements/loopqwen-v2/storage/approved-cache-cleanup.json)
 - **Eleven complete document prefixes and the prelude cache.** Each document tensor matched its certified digest before eviction. The archived command for each prefix identifies its model, source and settings. A replay that needs the prefix rebuilds it through the saved-document path and checks the resulting state hashes. Training rebuilds missing prelude tensors on demand. [Per-prefix recipes and affected paths](measurements/loopqwen-v2/storage/scratch-eviction.json)
