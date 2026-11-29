@@ -1,5 +1,6 @@
 """Measure the whole checkout and APFS private allocation, including ignored and hidden files."""
 
+import argparse
 import ctypes
 import os
 import stat
@@ -13,7 +14,10 @@ from pathlib import Path
 from loopqwen.io import save
 
 
-def measure():
+DEFAULT_OUTPUT = Path("docs/measurements/loopqwen-v2/storage/checkout.json")
+
+
+def measure(output=DEFAULT_OUTPUT):
     root = Path(".")
     usage = subprocess.check_output(["du", "-k", "-d", "1", "."], text=True)
     allocated = {
@@ -63,8 +67,14 @@ def measure():
     print(
         info["apparent_bytes"], info.get("apfs_private_regular_file_bytes"), flush=True
     )
-    save(Path("docs/measurements/loopqwen-v2/storage/checkout.json"), info)
+    save(output, info)
 
 
 if __name__ == "__main__":
-    measure()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_OUTPUT,
+    )
+    measure(parser.parse_args().output)
