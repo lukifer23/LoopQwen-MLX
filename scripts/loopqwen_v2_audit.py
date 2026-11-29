@@ -50,12 +50,15 @@ def audit(path, tag):
                 for i in range(12, 16):
                     a, b = cache.slots[i, 0], cache.slots[i, 1]
                     assert a is not b
-                    ha, hb = a.state[0], b.state[0]
                     if hasattr(a, "offset"):
                         assert a.offset == b.offset == ids.size
-                        ha, hb = ha[:, :, : a.offset], hb[:, :, : b.offset]
-                    visits[str(i)] = rms(ha - hb)
-                    assert visits[str(i)] > 0
+                        states = zip(
+                            a.keys_and_values(), b.keys_and_values(), strict=True
+                        )
+                    else:
+                        states = ((a[index], b[index]) for index in (0, 1))
+                    visits[str(i)] = [rms(ha - hb) for ha, hb in states]
+                    assert all(error > 0 for error in visits[str(i)])
                 delta = rms(model.project(full[:, -1:]) - first)
             else:
                 first = model.project(full[:, -1:])
