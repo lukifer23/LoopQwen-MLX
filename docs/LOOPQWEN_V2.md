@@ -118,6 +118,7 @@ for split in dev correction; do
 done
 .venv/bin/python -m scripts.loopqwen_v2_verify
 .venv/bin/python -m scripts.loopqwen_v2_account
+.venv/bin/python -m scripts.loopqwen_v2_close
 ```
 
 ## Recover the enrolled evaluation material

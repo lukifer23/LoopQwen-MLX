@@ -70,14 +70,17 @@ def check_archive(archive, expected, destination=None):
             raise ValueError("Incomplete archive")
 
 
-def run(name, action):
+def run(name, action, cold=COLD):
     source, expected = index(name)
     folder = CACHE / name / "positions"
     raw = sum(r["bytes"] for r in expected.values())
-    COLD.mkdir(parents=True, exist_ok=True)
-    archive = COLD / (name + ".tar.zst")
+    archive = cold / (name + ".tar.zst")
     if action == "inspect":
         print(name, len(expected), raw, folder.is_dir(), archive.is_file(), flush=True)
+        return
+    if action == "verify":
+        check_archive(archive, expected)
+        print(name, len(expected), "member hashes verified", flush=True)
         return
     if action == "restore":
         if folder.exists():
@@ -99,9 +102,9 @@ def run(name, action):
     ):
         raise ValueError("Unexpected cache members")
     if not archive.exists():
-        if not folder.is_dir() or shutil.disk_usage(COLD).free < raw + 24 * 2**30:
+        if not folder.is_dir() or shutil.disk_usage(cold).free < raw + 24 * 2**30:
             raise ValueError("Missing source or insufficient staging space")
-        with TemporaryDirectory(dir=COLD) as tmp:
+        with TemporaryDirectory(dir=cold) as tmp:
             draft = Path(tmp) / "packed.tar.zst"
             env = dict(os.environ, COPYFILE_DISABLE="1")
             with subprocess.Popen(
@@ -157,9 +160,15 @@ def run(name, action):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=("inspect", "pack", "restore"))
+    p.add_argument("action", choices=("inspect", "pack", "restore", "verify"))
     p.add_argument(
         "studies", nargs="*", help="Default: all four registered feature caches"
+    )
+    p.add_argument(
+        "--archive-dir",
+        type=Path,
+        default=COLD,
+        help="Local or mounted archive directory",
     )
     a = p.parse_args()
     names = a.studies or STUDIES
@@ -167,10 +176,10 @@ if __name__ == "__main__":
         p.error("Unknown historical feature cache")
     if a.action == "inspect":
         for n in names:
-            run(n, a.action)
+            run(n, a.action, a.archive_dir)
     else:
-        COLD.mkdir(parents=True, exist_ok=True)
-        with (COLD / ".maintenance.lock").open("a") as lock:
+        a.archive_dir.mkdir(parents=True, exist_ok=True)
+        with (a.archive_dir / ".maintenance.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             for n in names:
-                run(n, a.action)
+                run(n, a.action, a.archive_dir)

@@ -1,7 +1,65 @@
 {
   "exit": 0,
-  "output": ".........                                                                [100%]\n9 passed in 41.12s\n",
-  "seconds": 41.38182912499178,
+  "output": "..                                                                       [100%]\n2 passed in 8.03s\n.                                                                        [100%]\n1 passed in 18.12s\n.                                                                        [100%]\n1 passed in 3.42s\n.                                                                        [100%]\n1 passed in 2.87s\n.                                                                        [100%]\n1 passed in 4.28s\n.                                                                        [100%]\n1 passed in 4.65s\n.                                                                        [100%]\n1 passed in 5.71s\n.                                                                        [100%]\n1 passed in 5.75s\n",
+  "seconds": 56.15874516800977,
   "source": "f1cca9c7b9f22ab46518df952b842e2e47bd0e84b92d79bd7362533f87dcfeb4",
-  "peak_bytes": 1160412194
+  "peak_bytes": 1160428578,
+  "cases": [
+    {
+      "exit": 0,
+      "output": "..                                                                       [100%]\n2 passed in 8.03s\n",
+      "seconds": 8.446969125012401,
+      "target": "tests/test_tool_cli_release.py::test_generate_compares_user_file_on_two_loaded_native_checkpoints",
+      "peak_bytes": 8
+    },
+    {
+      "exit": 0,
+      "output": ".                                                                        [100%]\n1 passed in 18.12s\n",
+      "seconds": 18.456606458988972,
+      "target": "tests/test_tool_cli_release.py::test_real_tool_cli_matches_public_api",
+      "peak_bytes": 1160428578
+    },
+    {
+      "exit": 0,
+      "output": ".                                                                        [100%]\n1 passed in 3.42s\n",
+      "seconds": 3.850174208986573,
+      "target": "tests/test_tool_cli_release.py::test_small_adapter_overlay_reproduces_changed_public_execution",
+      "peak_bytes": 1160412194
+    },
+    {
+      "exit": 0,
+      "output": ".                                                                        [100%]\n1 passed in 2.87s\n",
+      "seconds": 3.3326626250054687,
+      "target": "tests/test_tool_cli_release.py::test_followup_reuses_real_observations_without_replaying_callbacks",
+      "peak_bytes": 1160379426
+    },
+    {
+      "exit": 0,
+      "output": ".                                                                        [100%]\n1 passed in 4.28s\n",
+      "seconds": 4.62302554101916,
+      "target": "tests/test_tool_cli_release.py::test_cli_followup_reuses_real_observation_and_prompt",
+      "peak_bytes": 8
+    },
+    {
+      "exit": 0,
+      "output": ".                                                                        [100%]\n1 passed in 4.65s\n",
+      "seconds": 5.125661084020976,
+      "target": "tests/test_tool_cli_release.py::test_own_prompt_file_compares_two_real_decoders_on_the_identical_thinking_prompt",
+      "peak_bytes": 8
+    },
+    {
+      "exit": 0,
+      "output": ".                                                                        [100%]\n1 passed in 5.71s\n",
+      "seconds": 6.175508749962319,
+      "target": "tests/test_tool_cli_release.py::test_plain_four_layer_policy_and_base_cli_prefill_all_physical_sites",
+      "peak_bytes": 8
+    },
+    {
+      "exit": 0,
+      "output": ".                                                                        [100%]\n1 passed in 5.75s\n",
+      "seconds": 6.148137375013903,
+      "target": "tests/test_tool_cli_release.py::test_staged_shared_query_cli_uses_trained_weights_and_complete_histories",
+      "peak_bytes": 8
+    }
+  ]
 }

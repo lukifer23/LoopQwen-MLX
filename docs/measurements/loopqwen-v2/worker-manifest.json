@@ -1,0 +1,393 @@
+{
+  "checkout_at_start": "e1385b781824865b59c2ce075ca8e9bd39f50adb",
+  "machine": "arm64",
+  "chip": "Apple M3 Pro",
+  "physical_bytes": 19327352832,
+  "macos": "27.3",
+  "python": "3.12.12",
+  "packages": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.24.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5"
+  },
+  "lock": "954f6f542c9c53c8f248a51390853fe882b335db02964f8ff0e4e6d6301862bb",
+  "seconds": {
+    "profile": 170.36118700000225,
+    "fit": 2763.4086374990293,
+    "dev": 809.1966169568477,
+    "confirm": 0.0,
+    "verify": 292.54821616597474
+  },
+  "limits": {
+    "profile": 7200,
+    "fit": 28800,
+    "dev": 14400,
+    "confirm": 28800,
+    "verify": 7200
+  },
+  "total": 4035.514657621854,
+  "attempts": [
+    {
+      "id": "10c01dc9e0364ae18e1400e75a08f942",
+      "job": "dev/k2/512/obs=True",
+      "stage": "dev",
+      "status": "finished",
+      "seconds": 15.91762625001138,
+      "peak": 1690307164,
+      "reason": null,
+      "sha256": "cfa2addb6539ca77cfe683f7339afad087a17cffec02250986e9091c2ed7f2d3"
+    },
+    {
+      "id": "1f603becc8404da0aba752ae149ff38b",
+      "job": "pilot/initial/512/obs=False",
+      "stage": "profile",
+      "status": "finished",
+      "seconds": 28.45122404099675,
+      "peak": 1639729720,
+      "reason": null,
+      "sha256": "c5e758ee01759ad1a4dd776b24f46254c271d6194f5f72c2b60babaa03449633"
+    },
+    {
+      "id": "2084e63a75ae4a74a2567078747b179d",
+      "job": "correction/k2/512/obs=True",
+      "stage": "dev",
+      "status": "finished",
+      "seconds": 14.540330082993023,
+      "peak": 1798757026,
+      "reason": null,
+      "sha256": "b5742e9b80ae29c28ac750b6b174e3f13b5baa8ce5be1158ced69e5cf65fa61c"
+    },
+    {
+      "id": "2b6cfd65df7c46a99e2965b3950f6c15",
+      "job": "learner-fit-only/k2/512/obs=False",
+      "stage": "dev",
+      "status": "finished",
+      "seconds": 16.597455832990818,
+      "peak": 1792532034,
+      "reason": null,
+      "sha256": "d3bd8cf1d05dda1f64624ecf45e1282e3fa27935c45d93b91ef70a854a84ce28"
+    },
+    {
+      "id": "2e6d17835dbd436b9e3931bdf962bdb4",
+      "job": "cli/correction-k2-freight",
+      "stage": "verify",
+      "status": "finished",
+      "seconds": 4.91168183303671,
+      "peak": 0,
+      "reason": null,
+      "sha256": "78c64cdd70e1a9660692455b6b696b8c9f56a6163e2a5e94359384db8aa63198"
+    },
+    {
+      "id": "3410e20b2f9240eabc72d2df695a29b6",
+      "job": "correction/base/512/obs=True",
+      "stage": "dev",
+      "status": "finished",
+      "seconds": 129.5312045830069,
+      "peak": 1788854202,
+      "reason": null,
+      "sha256": "cc1dc2a1d135e7d7286dcf271e5b5b3bfffb2e8ca90bf29e231634eee90a248b"
+    },
+    {
+      "id": "3fbd579f84b54427a0e2d493557f85de",
+      "job": "affected-tests",
+      "stage": "verify",
+      "status": "finished",
+      "seconds": 51.18319141602842,
+      "peak": 0,
+      "reason": null,
+      "sha256": "4a4a938aebe74b55e38518820870523746caac6e1097be0a0b9d89764d21c844"
+    },
+    {
+      "id": "4074f895afb3458d932f515c58585721",
+      "job": "dev/base/512/obs=True",
+      "stage": "dev",
+      "status": "finished",
+      "seconds": 89.10743833298329,
+      "peak": 1677940626,
+      "reason": null,
+      "sha256": "40edcbd12bc1bf7a6126de85a20c4132e1acecbc7f7490eaf779fb0698b37bda"
+    },
+    {
+      "id": "47224a5b532a4d0ea98e30bd08a2524f",
+      "job": "affected-tests",
+      "stage": "verify",
+      "status": "stopped",
+      "seconds": 39.849315500003286,
+      "peak": 0,
+      "reason": "DevelopmentLimit(\"Native development limit: {'pressure': 2, 'available': 3532177408, 'swap': 521535488, 'free': 103958855680, 'active': 8, 'peak': 0}; remaining worker seconds 7013.58\")",
+      "sha256": "5d7510c51d07a50577b041345382517bda82dd4045848e9097ae98af890600a9"
+    },
+    {
+      "id": "4e82dd62b2d344d7896c90009c2a65aa",
+      "job": "correction/k2/512/obs=False",
+      "stage": "dev",
+      "status": "finished",
+      "seconds": 34.09299562498927,
+      "peak": 1614655600,
+      "reason": null,
+      "sha256": "449101cc0c26fb7a0be7aeb457d245b6ecca1629d29a94c39a982dbc364b13ca"
+    },
+    {
+      "id": "52a1606f5cc6425798a98d7f86103b41",
+      "job": "dev/base/512/obs=False",
+      "stage": "dev",
+      "status": "finished",
+      "seconds": 196.1408540830016,
+      "peak": 1602400422,
+      "reason": null,
+      "sha256": "dd102f8eaa8a76c8abcd7b05b40787e76878ba9c6598fd515fde6190427d9eb6"
+    },
+    {
+      "id": "57e35808f4054db6bace7d04302148c4",
+      "job": "trained-cache/screen",
+      "stage": "verify",
+      "status": "stopped",
+      "seconds": 1.8970477499533445,
+      "peak": 1926873230,
+      "reason": "TypeError(\"unsupported operand type(s) for -: 'list' and 'list'\")",
+      "sha256": "e25c50047c3645029c38fd3d6bd54b758d97da6f9088bc9099278f1fafdac310"
+    },
+    {
+      "id": "59db1b1faab7406e9af2e572564a1ae4",
+      "job": "affected-tests",
+      "stage": "verify",
+      "status": "stopped",
+      "seconds": 45.83278666698607,
+      "peak": 0,
+      "reason": "DevelopmentLimit(\"Native development limit: {'pressure': 2, 'available': 3709419520, 'swap': 529661952, 'free': 97112834048, 'active': 8, 'peak': 0}; remaining worker seconds 7053.38\")",
+      "sha256": "b4db7ea57bb615c02210411da8d5d03b56522bdeb931ee50718061a24519405e"
+    },
+    {
+      "id": "6b625c814b2044f8b5695ef93592ec4c",
+      "job": "pilot/base/512/obs=False",
+      "stage": "profile",
+      "status": "finished",
+      "seconds": 131.96748216595734,
+      "peak": 1631523558,
+      "reason": null,
+      "sha256": "6688cfbb55125287400207d89902724ca38f2633af1e4ef7a7b2339f007af3c9"
+    },
+    {
+      "id": "719fb6db6a3b40cc9db432f9075345a3",
+      "job": "screen/screen",
+      "stage": "fit",
+      "status": "stopped",
+      "seconds": 580.0317204170278,
+      "peak": 4281652172,
+      "reason": "InterruptedError('Signal')",
+      "sha256": "1ea93b97e2f519d946116d18170afbe6d90ef450164cd6a2bec79d2951816829"
+    },
+    {
+      "id": "757540260e52454182b4e4ebb695cb5d",
+      "job": "cli/qualification-k2",
+      "stage": "profile",
+      "status": "finished",
+      "seconds": 3.594255834002979,
+      "peak": 0,
+      "reason": null,
+      "sha256": "3656dc1ee4875ffc937b5b339693e0c027aebc8c6d7f1ec5a3f3b53731b980ca"
+    },
+    {
+      "id": "764d26382ae341cb937c6fb538cd5d6c",
+      "job": "cli/qualification-k1",
+      "stage": "profile",
+      "status": "finished",
+      "seconds": 2.964665250037797,
+      "peak": 0,
+      "reason": null,
+      "sha256": "056bcd2dd464f0603f6ccd8e9140e1ac4ef345b13d40971b944ce8b8ade59dc4"
+    },
+    {
+      "id": "7783ab180f694c378e622b5644973531",
+      "job": "correction/k1/512/obs=False",
+      "stage": "dev",
+      "status": "finished",
+      "seconds": 29.243609874974936,
+      "peak": 1609922570,
+      "reason": null,
+      "sha256": "6393c603d26a3c3ca88ca022cd6bf08eb00bd73a9056b627c6649d4c7632e31d"
+    },
+    {
+      "id": "7dcf691654d44882a6caf38de6166523",
+      "job": "cli/screen-k2-fabric",
+      "stage": "verify",
+      "status": "finished",
+      "seconds": 5.358544500020798,
+      "peak": 0,
+      "reason": null,
+      "sha256": "22d9a7ffba47257f6af72e2c5222d0a6c290fc7e32f6c4fcf6cf7b4d7330b67a"
+    },
+    {
+      "id": "7dffbbe30b7646b28e170c412da14280",
+      "job": "screen/correction",
+      "stage": "fit",
+      "status": "finished",
+      "seconds": 1058.1520988750271,
+      "peak": 4004764072,
+      "reason": null,
+      "sha256": "cb6cb9e5f6e4ec35d0ae87d7119980cdf360c211a4150fcd5250260904eb569d"
+    },
+    {
+      "id": "81233c48f7d34dc0a0cfb5db9c05b37a",
+      "job": "restart",
+      "stage": "profile",
+      "status": "finished",
+      "seconds": 1.2419605000177398,
+      "peak": 1596533914,
+      "reason": null,
+      "sha256": "910035cf70275535617b54230e1234450b2f819fd7066ef6f7dbb0a3a7fae95f"
+    },
+    {
+      "id": "8ac1d56f72794207971c0feaab3e3acb",
+      "job": "affected-tests",
+      "stage": "verify",
+      "status": "stopped",
+      "seconds": 47.77676691696979,
+      "peak": 0,
+      "reason": "DevelopmentLimit(\"Native development limit: {'pressure': 2, 'available': 4729700352, 'swap': 521535488, 'free': 103673937920, 'active': 8, 'peak': 0}; remaining worker seconds 6965.71\")",
+      "sha256": "4f2b1cadfdc6ef73e8de2086550206a7b1434345cd0a82836f6caf5fd730fe35"
+    },
+    {
+      "id": "8d5b5b01c6664deb940576764ff12758",
+      "job": "correction/base/512/obs=False",
+      "stage": "dev",
+      "status": "finished",
+      "seconds": 231.42221879202407,
+      "peak": 1606742294,
+      "reason": null,
+      "sha256": "0daaaaf69ba1917d3b3645fd3e5adc6232efe8cd025af5a33667102e08f08a8e"
+    },
+    {
+      "id": "a5834e1ddc28456aa0bea75d523a35e1",
+      "job": "screen/screen",
+      "stage": "fit",
+      "status": "finished",
+      "seconds": 1075.5537528329878,
+      "peak": 4282981232,
+      "reason": null,
+      "sha256": "85fed1c3aa95a33bccba72541ca6c08b2e366933c1f2ebc66d63d81147da705e"
+    },
+    {
+      "id": "a61a4d9b7e5a47c4817998d52fae54e9",
+      "job": "teacher/loopqwen-v2-correction",
+      "stage": "fit",
+      "status": "finished",
+      "seconds": 24.98403920797864,
+      "peak": 2248727386,
+      "reason": null,
+      "sha256": "5cf163879276e372b3d460cad9edd0f95d5166f29e8e86470d1560878c618654"
+    },
+    {
+      "id": "a677b27fefa84b48bd94bed6fc878fa3",
+      "job": "dev/k2/512/obs=False",
+      "stage": "dev",
+      "status": "finished",
+      "seconds": 27.530883999948855,
+      "peak": 1611132944,
+      "reason": null,
+      "sha256": "8874c0a34cd572bc117492cbf7bcd7c18df75371fa22b9375127088b8df9290d"
+    },
+    {
+      "id": "b77a146d74a44538973ec5903bed26f0",
+      "job": "cli/screen-base-fabric",
+      "stage": "verify",
+      "status": "finished",
+      "seconds": 15.691483374976087,
+      "peak": 0,
+      "reason": null,
+      "sha256": "39a819060e21c84ffa175db30598b8d3ec7fb61dd6253c99bcdbf09c05078a1d"
+    },
+    {
+      "id": "b86f5c39f75c478485e2cd020eb7f556",
+      "job": "teacher/loopqwen-v2",
+      "stage": "fit",
+      "status": "finished",
+      "seconds": 24.687026166007854,
+      "peak": 2439885216,
+      "reason": null,
+      "sha256": "1f0df96743242a5d34ef1a409098058ec14e9036f155f0ec49d1df443afbbfc6"
+    },
+    {
+      "id": "bacfabed50ba406793f14e70e7392694",
+      "job": "initialization",
+      "stage": "profile",
+      "status": "finished",
+      "seconds": 2.1415992089896463,
+      "peak": 1801802714,
+      "reason": null,
+      "sha256": "8614faef5da8dfeebf66e41f08d47dff1a642b2fdfba9683990f6fc8609feb93"
+    },
+    {
+      "id": "badb76ff595b4bfeb04baac98a352353",
+      "job": "learner-fit-only/k2/512/obs=False",
+      "stage": "dev",
+      "status": "finished",
+      "seconds": 1.104910124966409,
+      "peak": 1509509836,
+      "reason": null,
+      "sha256": "b593aa3873a43779c69ee02abe081981696e325885504c6b99a41a937917ba15"
+    },
+    {
+      "id": "c8774a2162914fcdb477200534f67f12",
+      "job": "affected-tests",
+      "stage": "verify",
+      "status": "finished",
+      "seconds": 58.23905245802598,
+      "peak": 0,
+      "reason": null,
+      "sha256": "0ed21550130c40941e164c1027403c998f6440e8bf9dcd22eed8f50889fd4062"
+    },
+    {
+      "id": "ccfd3b154d94460a98a007ec6f2a5be2",
+      "job": "trained-cache/screen",
+      "stage": "verify",
+      "status": "finished",
+      "seconds": 1.8186399579863064,
+      "peak": 1926890798,
+      "reason": null,
+      "sha256": "3a510b6cbaa53f83d4acf894620290901f3c34249f5da777049bb43431f3e278"
+    },
+    {
+      "id": "d16516c313db4f0fbbd56a85fe6e602c",
+      "job": "dev/k1/512/obs=False",
+      "stage": "dev",
+      "status": "finished",
+      "seconds": 23.96708937495714,
+      "peak": 1606825922,
+      "reason": null,
+      "sha256": "fae378c47fb4527750bb14a422ac9c30f1a5f9980c6b17650f5130458a472c35"
+    },
+    {
+      "id": "d18feaf065c04057bd3a03cdfe24bcfb",
+      "job": "cli/correction-base-freight",
+      "stage": "verify",
+      "status": "finished",
+      "seconds": 18.09055995795643,
+      "peak": 0,
+      "reason": null,
+      "sha256": "1c914dfc717075e98d728aad1dd9a1cd9846aab714367e5fd4502119214506e9"
+    },
+    {
+      "id": "edad6d0b31da4696be1ecd453990aa60",
+      "job": "trained-cache/correction",
+      "stage": "verify",
+      "status": "finished",
+      "seconds": 1.8991458340315148,
+      "peak": 1926882382,
+      "reason": null,
+      "sha256": "2a1e3a552f71e4eb4decc909f29cb9e58486e5a9697c135ce12d053726aa055b"
+    }
+  ],
+  "final_resources": {
+    "gpu_lease": null,
+    "gpu_lease_scope": "user",
+    "checkout": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX",
+    "processes": [],
+    "available_gib": 4.89,
+    "swap_used_gib": 0.49,
+    "gpu_device_percent": 95,
+    "memory_pressure": "normal"
+  }
+}

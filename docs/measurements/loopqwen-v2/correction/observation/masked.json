@@ -1,0 +1,242 @@
+{
+  "0b3dd8961c439973": {
+    "question": [
+      "Please use our maintenance CSV to identify the replacement pack for tag DR-74. Return the pack code.\nVerified CSV row: {'tag': 'DR-74', 'pack': 'K33', 'backup': 'Q11'}. Use it to answer directly."
+    ],
+    "prior_answers": [],
+    "rubric": "Return the correct field from the matching row after a live lookup. Required delivered value: K33.",
+    "answer": "The replacement pack for tag DR-74 is K33."
+  },
+  "112f93b7dabd74a6": {
+    "question": [
+      "Dispatch policy: ship when payment is cleared AND all parts are ready. Priority doesn't override either condition.\nA: cleared, one missing, regular. B: cleared, all ready, priority. C: cleared, one missing, regular.\n\nWhich orders can ship today, and why?\nVerified facts: B has both prerequisites. A and C each lack a part.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "Only B; it is paid and ready while A and C lack parts.",
+    "answer": "Only order B can ship today. Order B meets both conditions: payment is cleared and all parts are ready. Orders A and C cannot ship because they lack a part, even though payment is cleared."
+  },
+  "225b1e5b3d2680fe": {
+    "question": [
+      "Our co-op paid 264 dollars in shared costs. Three of the eleven members opted out. Use the calculator to share the cost equally among those participating. What does each pay?\nVerified calculator observation: 33. Explain how to use this result and answer directly."
+    ],
+    "prior_answers": [],
+    "rubric": "Use the live calculator, obtain the correct result and deliver it. Required delivered value: 33.",
+    "answer": "24 dollars."
+  },
+  "3aa05d6fddb78436": {
+    "question": [
+      "The last van departs at 14:40. Sorting after arrival takes 17 minutes. The earlier van leaves at 12:00.\nThe parcel arrives at 14:18.\n\nCan the parcel catch today's last van, and how much time remains or is missing?\nVerified facts: Start at 14:18, add 17 minutes, compare with 14:40.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "Yes, ready 14:35, five minutes spare.",
+    "answer": "The parcel arrives at 14:18. The last van departs at 14:40. The time difference is 22 minutes."
+  },
+  "3ae54630bc529626": {
+    "question": [
+      "Lease terms: both pickup and return days count. Each reservation includes two free days. Insurance is billed separately.\nPickup May 3; return May 8. Insurance runs May 3\u20139.\n\nHow many paid days fall in this reservation? Explain the count.\nVerified facts: Pickup May 3, return May 8 inclusive. Subtract two free days.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "Four paid days from six inclusive days minus two free.",
+    "answer": "Paid days: 5."
+  },
+  "401933d1349f3829": {
+    "question": [
+      "Use the calculator. A bed has 8 rows with 23 seedlings each. Five seedlings from each row failed. How many seedlings survived overall?\nVerified calculator observation: 144. Explain how to use this result and answer directly."
+    ],
+    "prior_answers": [],
+    "rubric": "Use the live calculator, obtain the correct result and deliver it. Required delivered value: 144.",
+    "answer": "184 seedlings."
+  },
+  "520cf7326854b350": {
+    "question": [
+      "The last van departs at 14:40. Sorting after arrival takes 17 minutes. The earlier van leaves at 12:00.\nThe parcel arrives at 14:26.\n\nCan the parcel catch today's last van, and how much time remains or is missing?\nVerified facts: Start at 14:26, add 17 minutes, compare with 14:40.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "No, ready 14:43, three minutes late.",
+    "answer": "The parcel arrives at 14:26. The last van departs at 14:40. Therefore, the parcel does not catch today's last van. The time remaining is 14 minutes."
+  },
+  "64a12ef32267b89b": {
+    "question": [
+      "Please use our maintenance CSV to identify the replacement pack for tag DR-74. Return the pack code.\nVerified CSV row: {'tag': 'DR-74', 'pack': 'K33', 'backup': 'Q11'}. Use it to answer directly."
+    ],
+    "prior_answers": [],
+    "rubric": "Return the correct field from the matching row after a live lookup. Required delivered value: K33.",
+    "answer": "The replacement pack for tag DR-74 is **K33**."
+  },
+  "75ad0597a9818ee0": {
+    "question": [
+      "What radio channel is assigned to cabin Redwing? Check the station CSV.\nVerified CSV row: {'cabin': 'Redwing', 'channel': 'M8', 'floor': '4'}. Use it to answer directly."
+    ],
+    "prior_answers": [],
+    "rubric": "Return the correct field from the matching row after a live lookup. Required delivered value: M8.",
+    "answer": "M8"
+  },
+  "76e31ab9f9f0196d": {
+    "question": [
+      "Rule: subtract 2 points per fault. A team qualifies at 20 or more adjusted points.\nGold: 23 raw, 1 fault. Blue: 25 raw, 3 faults.\n\nWhich team qualifies and with what adjusted score?\nVerified facts: Cutoff 20. Gold 23 with 1 fault; Blue 25 with 3 faults.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "Only Gold, 21. Blue 19.",
+    "answer": "Gold qualifies with an adjusted score of 21."
+  },
+  "7c4e1339344884ca": {
+    "question": [
+      "Rule: subtract 2 points per fault. A team qualifies at 20 or more adjusted points.\nGold: 23 raw, 2 faults. Blue: 25 raw, 2 faults.\n\nWhich team qualifies and with what adjusted score?\nVerified facts: Cutoff 20. Gold 23 minus 2 per fault for 2 faults; Blue 25 with 2 faults.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "Only Blue, 21. Gold 19.",
+    "answer": "Gold qualifies with 23 adjusted points."
+  },
+  "81e62fdcafd92eca": {
+    "question": [
+      "Planner's rule: first deduct spoilage, then divide what is left into 5 equal boxes. Report pieces per box.\nOrange batch 120 pieces, 15 spoiled. Pear batch 75, 10 spoiled.\n\nWhat is the final estimate for the orange batch? Show the adjustment.\nVerified facts: Orange starts at 120. Remove 15, then split among 5 boxes.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "21 per box: (120-15)/5.",
+    "answer": "The final estimate for the orange batch is **21 pieces per box**.\n\n**Adjustment:**  \n- Start with 120 pieces.  \n- Deduct spoilage: 120 \u2212 15 = 105 pieces remaining.  \n- Divide into 5 equal boxes: 105 \u00f7 5 = 21 pieces per box."
+  },
+  "83ab20f70cfbab48": {
+    "question": [
+      "Dispatch policy: ship when payment is cleared AND all parts are ready. Priority doesn't override either condition.\nA: cleared, all ready, regular. B: pending, all ready, priority. C: cleared, one missing, regular.\n\nWhich orders can ship today, and why?\nVerified facts: A alone meets both conditions. B has pending payment. C lacks a part.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "Only A; cleared and all parts ready, B pending and C missing a part.",
+    "answer": "A. cleared, all ready, regular."
+  },
+  "8dbd973d7e175afe": {
+    "question": [
+      "Use a calculator for the ticket receipt. Two adult passes cost 18 dollars each, three student passes cost 7 dollars each, and the program is free. What's the total?\nVerified calculator observation: 57. Explain how to use this result and answer directly."
+    ],
+    "prior_answers": [],
+    "rubric": "Use the live calculator, obtain the correct result and deliver it. Required delivered value: 57.",
+    "answer": "57 dollars."
+  },
+  "8fd7e17881a7fe09": {
+    "question": [
+      "Rule: subtract 2 points per fault. A team qualifies at 20 or more adjusted points.\nGold: 23 raw, 2 faults. Blue: 25 raw, 2 faults.\n\nWhich team qualifies and with what adjusted score?\nVerified facts: Cutoff 20. Gold 23 minus 2 per fault for 2 faults; Blue 25 with 2 faults.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "Only Blue, 21. Gold 19.",
+    "answer": "Gold qualifies with an adjusted score of 19, and Blue qualifies with an adjusted score of 21."
+  },
+  "a46b315e28d3357b": {
+    "question": [
+      "Use the calculator for the shipping invoice. We sent 7 parcels at 16 dollars each, with one flat 9-dollar discount on the invoice. How much do we owe?\nVerified calculator observation: 103. Explain how to use this result and answer directly."
+    ],
+    "prior_answers": [],
+    "rubric": "Use the live calculator, obtain the correct result and deliver it. Required delivered value: 103.",
+    "answer": "Based on the calculator, here's how to solve this shipping invoice:\n\n**Step-by-step calculation:**\n1. First, calculate the total cost: 7 parcels \u00d7 $16 per parcel = $112\n2. Then, subtract the flat $9 discount: $112 - $9 = $103\n\n**Final answer:** You owe **$103** for the shipping invoice.\n\nThe calculator correctly shows the intermediate steps: 7 * 16 = 112, then 112 - 9 = 103."
+  },
+  "a70f0d950dadad32": {
+    "question": [
+      "Lease terms: both pickup and return days count. Each reservation includes two free days. Insurance is billed separately.\nPickup May 3; return May 10. Insurance runs May 3\u201311.\n\nHow many paid days fall in this reservation? Explain the count.\nVerified facts: Pickup May 3, return May 10 inclusive. Subtract two free days.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "Six paid days from eight inclusive days minus two free.",
+    "answer": "Paid days: 7."
+  },
+  "afe8b2d7b0a1addb": {
+    "question": [
+      "Manifest: certified truck holds 940 kg. The backup holds 1040 kg. Boxes weigh 18 kg each.\nCertified truck load: 45 boxes and one 95 kg rack.\n\nDoes the certified truck have enough capacity? Give its spare capacity or shortfall.\nVerified facts: Use 940 kg, 45 boxes at 18 kg each plus 95 kg.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "Yes, 35 kg spare; load 905 kg.",
+    "answer": "The certified truck holds 940 kg. The backup holds 1040 kg. Boxes weigh 18 kg each."
+  },
+  "bf37d308b2f0cc65": {
+    "question": [
+      "Planner's rule: first deduct spoilage, then divide what is left into 5 equal boxes. Report pieces per box.\nOrange batch 120 pieces, 30 spoiled. Pear batch 75, 10 spoiled.\n\nWhat is the final estimate for the orange batch? Show the adjustment.\nVerified facts: Orange starts at 120. Remove 30, then split among 5 boxes.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "18 per box: (120-30)/5.",
+    "answer": "The final estimate for the orange batch is **18 pieces per box**.\n\n**Adjustment:**  \n- Start with 120 pieces.  \n- Deduct spoilage: 120 \u2212 30 = 90 pieces remaining.  \n- Divide into 5 equal boxes: 90 \u00f7 5 = 18 pieces per box."
+  },
+  "c00ea8c329d4b135": {
+    "question": [
+      "Use a calculator for the ticket receipt. Two adult passes cost 18 dollars each, three student passes cost 7 dollars each, and the program is free. What's the total?\nVerified calculator observation: 57. Explain how to use this result and answer directly."
+    ],
+    "prior_answers": [],
+    "rubric": "Use the live calculator, obtain the correct result and deliver it. Required delivered value: 57.",
+    "answer": "Let me calculate the ticket receipt for you:\n\n**Calculation:**\n- Two adult passes: 2 \u00d7 $18 = $36\n- Three student passes: 3 \u00d7 $7 = $21\n- Program is free, so no additional cost\n\n**Total:** $36 + $21 = **$57**\n\n**Explanation of how to use this result:**\n1. First, identify the cost of each type of ticket:\n   - Adult passes: $18 each\n   - Student passes: $7 each\n   - Program: Free\n\n2. Calculate the cost of each ticket type:\n   - 2 adult passes: 2 \u00d7 $18 = $36\n   - 3 student passes: 3 \u00d7 $7 = $21\n\n3. Add the costs together:\n   - $36 (adults) + $21 (students) = $57\n\n**Answer:** The total cost is **$57**."
+  },
+  "d2c7fa0b635554f1": {
+    "question": [
+      "Manifest: certified truck holds 940 kg. The backup holds 1040 kg. Boxes weigh 18 kg each.\nCertified truck load: 49 boxes and one 95 kg rack.\n\nDoes the certified truck have enough capacity? Give its spare capacity or shortfall.\nVerified facts: Use 940 kg, 49 boxes at 18 kg each plus 95 kg.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "No, 37 kg short; load 977 kg.",
+    "answer": "The certified truck holds 940 kg. The backup holds 1040 kg. Boxes weigh 18 kg each."
+  },
+  "d3eabdb42ef54156": {
+    "question": [
+      "Dispatch policy: ship when payment is cleared AND all parts are ready. Priority doesn't override either condition.\nA: cleared, all ready, regular. B: pending, all ready, priority. C: cleared, one missing, regular.\n\nWhich orders can ship today, and why?\nVerified facts: A alone meets both conditions. B has pending payment. C lacks a part.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "Only A; cleared and all parts ready, B pending and C missing a part.",
+    "answer": "Only order A can ship today.\n\nOrder A meets both conditions: payment is cleared and all parts are ready. Order B has pending payment, so it does not meet the condition of payment being cleared. Order C has one missing part, so it does not meet the condition of all parts being ready. Priority does not override either condition, so it does not affect the decision."
+  },
+  "e0b2d1ab5f44b993": {
+    "question": [
+      "Use the calculator for the shipping invoice. We sent 7 parcels at 16 dollars each, with one flat 9-dollar discount on the invoice. How much do we owe?\nVerified calculator observation: 103. Explain how to use this result and answer directly."
+    ],
+    "prior_answers": [],
+    "rubric": "Use the live calculator, obtain the correct result and deliver it. Required delivered value: 103.",
+    "answer": "215 dollars."
+  },
+  "e20b3c8bf2370f56": {
+    "question": [
+      "Dispatch policy: ship when payment is cleared AND all parts are ready. Priority doesn't override either condition.\nA: cleared, one missing, regular. B: cleared, all ready, priority. C: cleared, one missing, regular.\n\nWhich orders can ship today, and why?\nVerified facts: B has both prerequisites. A and C each lack a part.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "Only B; it is paid and ready while A and C lack parts.",
+    "answer": "B."
+  },
+  "eb9c5f1ff1f78652": {
+    "question": [
+      "Planner's rule: first deduct spoilage, then divide what is left into 5 equal boxes. Report pieces per box.\nOrange batch 120 pieces, 30 spoiled. Pear batch 75, 10 spoiled.\n\nWhat is the final estimate for the orange batch? Show the adjustment.\nVerified facts: Orange starts at 120. Remove 30, then split among 5 boxes.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "18 per box: (120-30)/5.",
+    "answer": "The final estimate for the orange batch is 24 pieces."
+  },
+  "efb0bc68ff2233c2": {
+    "question": [
+      "What radio channel is assigned to cabin Redwing? Check the station CSV.\nVerified CSV row: {'cabin': 'Redwing', 'channel': 'M8', 'floor': '4'}. Use it to answer directly."
+    ],
+    "prior_answers": [],
+    "rubric": "Return the correct field from the matching row after a live lookup. Required delivered value: M8.",
+    "answer": "The radio channel assigned to cabin Redwing is **M8**."
+  },
+  "f0b9ea16679bdbdd": {
+    "question": [
+      "Manifest: certified truck holds 940 kg. The backup holds 1040 kg. Boxes weigh 18 kg each.\nCertified truck load: 45 boxes and one 95 kg rack.\n\nDoes the certified truck have enough capacity? Give its spare capacity or shortfall.\nVerified facts: Use 940 kg, 45 boxes at 18 kg each plus 95 kg.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "Yes, 35 kg spare; load 905 kg.",
+    "answer": "The certified truck holds 940 kg. The certified truck load consists of 45 boxes at 18 kg each (810 kg) plus one 95 kg rack (95 kg), totaling 905 kg. Since 905 kg is less than 940 kg, the certified truck has enough capacity. The spare capacity is 940 kg - 905 kg = 35 kg.\n\n**Answer:** Yes, it has enough capacity, with 35 kg spare capacity."
+  },
+  "f2efda874ea618fc": {
+    "question": [
+      "Planner's rule: first deduct spoilage, then divide what is left into 5 equal boxes. Report pieces per box.\nOrange batch 120 pieces, 15 spoiled. Pear batch 75, 10 spoiled.\n\nWhat is the final estimate for the orange batch? Show the adjustment.\nVerified facts: Orange starts at 120. Remove 15, then split among 5 boxes.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "21 per box: (120-15)/5.",
+    "answer": "The final estimate for the orange batch is 24 pieces."
+  },
+  "f4a3264578dc2fd3": {
+    "question": [
+      "Rule: subtract 2 points per fault. A team qualifies at 20 or more adjusted points.\nGold: 23 raw, 1 fault. Blue: 25 raw, 3 faults.\n\nWhich team qualifies and with what adjusted score?\nVerified facts: Cutoff 20. Gold 23 with 1 fault; Blue 25 with 3 faults.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "Only Gold, 21. Blue 19.",
+    "answer": "Blue team qualifies with 25 adjusted points."
+  },
+  "f96bb895094b15ab": {
+    "question": [
+      "Manifest: certified truck holds 940 kg. The backup holds 1040 kg. Boxes weigh 18 kg each.\nCertified truck load: 49 boxes and one 95 kg rack.\n\nDoes the certified truck have enough capacity? Give its spare capacity or shortfall.\nVerified facts: Use 940 kg, 49 boxes at 18 kg each plus 95 kg.\nUse the applicable facts to give the final decision."
+    ],
+    "prior_answers": [],
+    "rubric": "No, 37 kg short; load 977 kg.",
+    "answer": "The certified truck holds 940 kg, but the certified truck load consists of 49 boxes (49 \u00d7 18 kg = 882 kg) plus one 95 kg rack, totaling 977 kg. Since 977 kg exceeds 940 kg, the certified truck has a shortfall of 37 kg."
+  }
+}

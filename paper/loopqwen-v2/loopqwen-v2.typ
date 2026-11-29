@@ -1,4 +1,4 @@
-#set document(title: "LoopQwen v2: Does a second visit improve decisions?", author: "LoopQwen-MLX")
+#set document(title: "LoopQwen v2: Does a second visit improve decisions?", author: "LoopQwen-MLX", date: datetime(year: 2026, month: 11, day: 29))
 #set page(paper: "a4", margin: (x: 23mm, y: 21mm), numbering: "1")
 #set text(size: 10pt, lang: "en")
 #set par(justify: true, leading: 0.68em)
@@ -46,13 +46,18 @@ Twelve disjoint fit-only arithmetic openings supplied seven semantically correct
 
 #family_table(correction)
 
-The macro was #percent(correction.primary.macro.candidate) at K2 and #percent(correction.primary.macro.base) for untouched Base. The difference was −9.72 points (paired 95% interval −23.61 to +2.78). Relative lift was −28% [−60%, +14.29%]. No complete tool job or supported edited-document answer moved from failure at Base to success at K2. Both shared the same ordinary-knowledge/chat/code preservation decision. The first miss permitted one correction. The second miss closed the development branch.
+The macro was #percent(correction.primary.macro.candidate) at K2 and #percent(correction.primary.macro.base) for untouched Base. The difference was −9.72 points (paired 95% interval −23.61 to +2.78). Relative lift was −28% [−60%, +14.29%]. No complete tool job or supported edited-document answer moved from failure at Base to success at K2. The ordinary preservation screen passed. The first miss permitted one correction. The second miss closed the development branch.
 
 K2 answered one of six tool jobs and Base two of six. On the freight invoice the correct calculation was $7 times 16 - 9 = 103$. K2 requested `7*16+9`, received 121 and answered 121 dollars. On the own-history follow-up it requested `121/2`, received that exact fraction and still delivered “121 dollars each.” Base gave the correct opening value but its submitted equations were rejected. These failures distinguish operand roles, executable syntax and delivery from an observation. On the shuttle chat Base asked which station and destination the user meant. K2 invented a road and a parking lot.
+
+With verified facts supplied, Base delivered seven of twelve supported document answers and K2 one. Given the same verified tool result, Base delivered four of six opening answers and K2 three. These diagnostic deliveries do not earn primary credit.
 
 On the same correction weights, K1 scored #percent(second.strict_diagnostic.macro.base) and K2 scored #percent(second.strict_diagnostic.macro.candidate) on the combined edited-document and executed-tool diagnostic. The change was −8.33 points [−25, 0]. K1 gave the winning team's adjusted score of 21. K2 gave its raw score of 23. The second visit brought no fixes, no ordinary macro change and no common-deadline advantage. K1 used 27.55 warm seconds and K2 32.30 across all openings. Base took 229.90 seconds. Failures charged their deadline yielded a mean time to correct of 11.95 seconds for Base and 12.30 seconds for K2.
 
 = Scope and reproducibility
-The two screens use different sources. Each measures a whole-model effect against untouched Base. Only the within-checkpoint comparisons address the second visit. Neither fit earned a sealed comparison. Broad public parity, a lower confidence bound of 15% relative lift, longer outputs, long documents and cross-seed replication remain unresolved. The small development family intervals, single masked language reviewer and numeric concentration in part of the training stream limit inference.
+The initial document prompts measured 48–63 tokens on the first screen and 64–76 on the correction. The two screens use different sources. Each measures a whole-model effect against untouched Base. Only the within-checkpoint comparisons address the second visit. Neither fit earned a sealed comparison. Broad public parity, a lower confidence bound of 15% relative lift, longer outputs, long documents and cross-seed replication remain unresolved. The small development family intervals, single masked language reviewer and numeric concentration in part of the training stream limit inference.
+
+#let ledger = json(folder + "worker-manifest.json")
+The settled native ledger records #str(calc.round(ledger.total / 3600, digits: 2)) hours across #str(ledger.attempts.len()) attempts, including stops and retries. Confirmation used zero worker time. All 33 affected tests passed with the native resource guards enabled.
 
 The shipped archives restore two optimizer generations per fit. Offline installed-wheel replays on both fitted pairs reproduced the complete prompt and generated IDs, real tool observations and both user exchanges. The project provides the exact data order, source indexes, preregistration, blind judgments and per-item timings. The v1 release remains reproducible at `paper-v1.0`. See the repository paths `docs/LOOPQWEN_V2.md` and `docs/LOOPQWEN_V2_RESULTS.md`.

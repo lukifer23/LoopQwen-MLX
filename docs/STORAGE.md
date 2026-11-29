@@ -18,3 +18,27 @@ The four largest indexed historical feature caches together contain about 19.09 
 ```
 
 On this Mac, many exported backbone files share APFS copy-on-write extents. For example, 24 large exported files share one clone ID. Summing directory sizes double-counts shared physical storage. The cold cache archives are local working data. Keep a copy of the archives on another volume if you need a backup of the exact historical activation bytes. Pinned Base, published weights and historical evidence reside outside this rotation.
+
+
+## Measured checkout size
+
+After rotation and cold packing, the full checkout, including ignored data, exports, hidden directories and the environment, contained **129.91 GiB of file contents (139.49 GB)**. APFS reported **75.70 GiB of private regular-file allocation**. Shared extents also occupy storage and can be referenced from outside the checkout. The following directory sums include clone allocations. [Filesystem measurement](measurements/loopqwen-v2/storage/checkout.json)
+
+| Directory | Allocated sum, GiB | APFS private regular files, GiB |
+|---|---:|---:|
+| Exports | 64.51 | 13.84 |
+| Outputs, including local cold archives | 34.75 | 32.31 |
+| Checkpoints | 18.84 | 18.55 |
+| Data | 8.23 | 7.80 |
+| Research | 1.49 | 1.49 |
+| Git database | 1.28 | 1.28 |
+| Python environment | 0.66 | 0.09 |
+
+The four historical caches had 25,627 files and 19.09 GiB of indexed tensor payloads. Their lossless archives total 16.07 GiB. The table-feature cache was also fully restored, checked against its index and repacked. Across cold packing and checkpoint rotation the retained payload reduction was **3.44 GiB**. A mounted archive directory can hold the 16.07 GiB cold set. Copy the four archives there and verify them against the tracked indexes before releasing the local archive copies. Use that directory for later restores.
+
+```sh
+.venv/bin/python -m scripts.loopqwen_storage_usage
+.venv/bin/python -m scripts.loopqwen_feature_storage verify
+.venv/bin/python -m scripts.loopqwen_feature_storage verify --archive-dir /Volumes/Research/loopqwen-cold
+.venv/bin/python -m scripts.loopqwen_feature_storage restore conditional-features-01 --archive-dir /Volumes/Research/loopqwen-cold
+```
