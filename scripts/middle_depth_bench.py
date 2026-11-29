@@ -56,7 +56,49 @@ def verify(arm):
     )
 
 
+def checked_grades(arm):
+    """Bind each unique enrolled item to its archived likelihoods and graded process."""
+    grades_file = OUT / (arm + "-grades.json")
+    receipt = read(OUT / (arm + "-process.json"))
+    if (
+        receipt["exit"]
+        or receipt["grades"] != digest(grades_file)
+        or receipt["enrollment"] != digest(ENROLL)
+        or receipt["tokens"] != digest(TOKENS)
+        or receipt["plan"] != digest(PLAN)
+    ):
+        raise ValueError(f"Missing verified {arm} grades")
+    grades = read(grades_file)
+    table = {row["key"]: row for row in grades}
+    cohorts = read(ENROLL)["tasks"]
+    expected = {
+        f"{name}/{index}" for name in TASKS for index in cohorts[name]["indices"]
+    }
+    if len(table) != len(grades) or table.keys() != expected:
+        raise ValueError(f"Duplicate or missing {arm} benchmark items")
+    for name in TASKS:
+        path = OUT / arm / (name + ".json")
+        source_sha = digest(path)
+        if any(
+            table[f"{name}/{index}"]["receipt"] != source_sha
+            for index in cohorts[name]["indices"]
+        ):
+            raise ValueError(f"Changed {arm} likelihoods for {name}")
+    return table
+
+
 def run_arm(arm):
+    process_file = OUT / (arm + "-process.json")
+    if process_file.exists():
+        prior = read(process_file)
+        if prior["exit"] == 0:
+            if "grades" not in prior:
+                # A completed native run can resume its CPU grading without replacing its timing.
+                verify(arm)
+                prior["grades"] = digest(OUT / (arm + "-grades.json"))
+                save(process_file, prior)
+            checked_grades(arm)
+            return
     one_pass = arm == "loop-k1"
     deployed = "loop" if one_pass else arm
     if one_pass:
@@ -154,10 +196,7 @@ def summarize(one_pass=False):
     rng = np.random.default_rng(4619)
     reps = []
     for arm in (reference, "loop"):
-        receipt = read(OUT / (arm + "-process.json"))
-        if receipt["grades"] != digest(OUT / (arm + "-grades.json")) or receipt["exit"]:
-            raise ValueError("Missing verified grades")
-        tables[arm] = {r["key"]: r for r in read(OUT / (arm + "-grades.json"))}
+        tables[arm] = checked_grades(arm)
     if (
         tables[reference].keys() != tables["loop"].keys()
         or read(OUT / (first + "-process.json"))["exited"]

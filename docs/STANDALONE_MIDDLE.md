@@ -71,7 +71,13 @@ data/standard-five/env/bin/python -m scripts.middle_depth_bench_sources freeze
 .venv/bin/python -m scripts.middle_depth_bench pair
 ```
 
-Run the pair on an idle native worker. It checks the complete model manifests, opens the Base folder with its installed wheel, finishes and regrades all 250 rows, then opens the loop folder in a new process. Native scores are saved after each item. The two grade files and the paired report are under `docs/measurements/middle-depth/standard-five`.
+The published checkout already contains the completed pair. `pair` validates those likelihoods and grades and rebuilds the paired report. The original run opened Base first, finished and regraded its 250 items, then opened the loop in a separate process. Native scores were saved after each item. To repeat the official scoring from the archived per-token likelihoods, run the following after preparing the harness environment above.
+
+```sh
+data/standard-five/env/bin/python -m scripts.middle_depth_bench_sources base
+data/standard-five/env/bin/python -m scripts.middle_depth_bench_sources loop
+.venv/bin/python -m scripts.middle_depth_bench report
+```
 
 ## Restoring the loop trained on complete documents
 
