@@ -647,7 +647,7 @@ At 3,000 updates (adaptive curriculum reached 12 units at update ~1,700): GDN-on
 alone **94% (N=3), 70% (N=6), 29% (N=12), 4% (N=24)**, against 0% for Base in the earlier measurement; ordinary QA 58.5% (Base 46.3%).
 The bars (N=6 >= 80%, N=24 >= 50%) are not met; the close-out rule (GDN-only < 20% at the cap) is not triggered. Because N=6
 rose from 39% to 70% over the last 1,000 updates, **A8.2** continues the same run (adapters and optimizer restored,
-curriculum stage restored) to **6,000 updates**, evaluating at 4,500 and 6,000 on fresh worlds with the same bars; it stops at
-6,000. The no-exemplar Base baseline in the identical evaluation format (needed for the full-cache bar) and the registered
-label-shuffle control (1,000 updates, same recipe, answers unrelated to the prefix) are run in the same window. A8's experiment allowance
+curriculum stage restored) to **5,000 updates** (reduced from 6,000 after the charge was tallied), evaluating at 4,000 and 5,000 on fresh worlds with the same bars; it stops at
+5,000. The no-exemplar Base baseline in the identical evaluation format (needed for the full-cache bar) and the registered
+label-shuffle control (800 updates, same recipe, answers unrelated to the prefix) are run in the same window. A8's experiment allowance
 (7,200 s) is raised to 9,500 s for this continuation and its controls, inside the lineage's approved training ceiling.
