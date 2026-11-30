@@ -1,5 +1,13 @@
 # Research ledger
 
+## November 30, 2026 · n1: Qwen's own recurrent state carries nothing until it is trained to
+
+Moved the questions onto the real model. Base resolves routing on demand through attention (answer decodable from layer ~15, current
+station never decodable at the boundary). Across a boundary only the attention KV carries an exact fact (93-100%); the fixed-size GDN state
+alone carries 0% at every size. LoRA fine-tuning (9.3M parameters, lr 1e-5, curriculum, padded prefix; two earlier attempts at higher rates destroyed
+the base) makes the GDN state carry: 100/91/51/7% at 3/6/12/unseen 24 units after 5,000 updates, donor swaps follow, shuffle control 0%, ordinary QA
+preserved, full-cache recall reduced at larger sizes. Lineage cost 14,544 charged seconds (own ledger).
+
 ## November 29, 2026 · m1: the compact state carries a hidden policy, but arithmetic compounds
 
 Reproduced the fixture with both references ($5 versus $4 from identical visible state) and froze a fresh panel

@@ -13,7 +13,7 @@ fine-tuning make the compact state carry it? Registration: amendments A7 and A8 
 | How many sequential lookups can Base do in one forward pass? | About one to two reliably. Routing, few-shot: 81, 51, 44, 33, 25% for 1-5 moves (chance 12.5%); with a written trace 88, 87, 72, 67, 53% |
 | Does Base form a running state as it reads? | **No.** The current station after a prefix is never decodable at the boundary or at the end of the moves sentence (<= 40% at any layer), while the copied start station is ~100% decodable everywhere. The final answer becomes decodable only at the answer position, from about layer 15 (79, 67, 50, 34% for 1-4 moves) |
 | Where does information cross a boundary in Base? | **In the attention KV cache only.** Exact 4-digit recall, 3-24 units: full cache 100%, attention KV alone 93-100% (exemplar format), the fixed-size GDN state alone **0%**, a donor GDN swap 0% on every layer group (60 pairs per size) |
-| Can fine-tuning make the GDN state carry it? | **Yes.** 9.3M LoRA parameters, 5,000 updates (about 1.6 hours of charged training): GDN-state-only recall **100%, 91%, 51%, 7%** at 3, 6, 12, 24 units, up from 0%. The swapped donor state produces the donor's code exactly as often as the own state produces the own code |
+| Can fine-tuning make the GDN state carry it? | **Yes.** 9.3M LoRA parameters, 5,000 updates (about 1.9 hours of update time): GDN-state-only recall **100%, 91%, 51%, 7%** at 3, 6, 12, 24 units, up from 0%. The swapped donor state produces the donor's code exactly as often as the own state produces the own code |
 | Is it a leak? | Label-shuffle control with the same recipe: 0% at every size, loss at chance |
 
 ## 1. Latent serial depth (M1)
@@ -25,11 +25,11 @@ The model computes a route on demand at the question, not incrementally while re
 ## 2. Layer-by-depth decodability (M2, M2b)
 
 A linear probe (standardised residual stream, held-out structural groups) at each of the 24 blocks. Contrast: the
-*start* station is copied and decodes at 92-100% at every layer; the *current* station after j moves must be computed,
+*start* station is copied and decodes at 80-100% at every layer (92-100% at j=1); the *current* station after j moves must be computed,
 and is not decodable at the last prefix token or at the end of the moves sentence (13-40%). At the answer position
-(after the question, teacher-forced `FINAL:`) the answer first becomes decodable at **layer 11 for one move and
-layer 15 for two and three moves**, which are full-attention layers (layers 3, 7, 11, 15, 19, 23 are attention), and its
-best-layer accuracy tracks the behavioural curve (79, 67, 50, 34%). The computation happens at the question, reading the
+(after the question, teacher-forced `FINAL:`) the answer becomes decodable from **layer 11 for one move (59%, reaching 79% at layer 15) and from layer 15 for two
+moves (63%) and, weakly, three (43-50% from layers 15-16)**; layers 11 and 15 are full-attention layers (3, 7, 11, 15, 19, 23 are attention). Best-layer
+accuracy tracks the behavioural curve (79, 67, 50, 34%). The computation happens at the question, reading the
 text through attention.
 
 ## 3. Handoff and causal patching of the native cache (M3, M3b)

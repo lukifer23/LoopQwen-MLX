@@ -391,3 +391,26 @@ def test_memory_executor_never_calls_a_reference():
 
     src = inspect.getsource(MM.Executor) + inspect.getsource(MM.rollout)
     assert "worlds" not in src and "execute" not in src
+
+
+def test_recall_prefix_pad_keeps_every_fact_out_of_the_final_tokens():
+    import random
+
+    from loopqwen.v3 import native
+
+    w = native.recall_world(random.Random(1), 6)
+    text = native.recall_prefix_pad(w)
+    tail = text[text.index(w[-1]["code"]) + len(w[-1]["code"]):]
+    assert native.PAD in tail and len(tail) > 40
+    assert all(u["code"] in text and u["name"] in text for u in w)
+    assert len({u["name"] for u in w}) == 6
+
+
+def test_recall_pairs_differ_only_in_the_queried_code():
+    from scripts import loopqwen_n1 as M
+
+    pairs = M.recall_pairs(6, 10, 0)
+    for p in pairs:
+        diffs = [i for i, (a, b) in enumerate(zip(p["a"], p["b"])) if a["code"] != b["code"]]
+        assert diffs == [p["q"]]
+        assert [u["name"] for u in p["a"]] == [u["name"] for u in p["b"]]

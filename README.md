@@ -4,6 +4,9 @@ Can repeating four pretrained layers help a small language model use the evidenc
 
 ## V3 research status
 
+**Latest (lineage n1, Qwen's own recurrent state):** Qwen3.5-0.8B-Base's fixed-size GDN state carries *no* recoverable fact across a boundary (exact 4-digit recall 0%, against 93-100% for the attention KV, 60 pairs per size); a 9.3M-parameter LoRA fine-tune makes it carry (GDN-state-only recall 100% / 91% / 51% / 7% at 3 / 6 / 12 / unseen 24 units after 5,000 updates; donor swaps follow; shuffle control 0%) at some cost to full-cache recall. Base resolves routing on demand through attention (the current station is never decodable at the boundary). [Native-state page](docs/LOOPQWEN_N1_NATIVE_STATE.md)
+
+
 **Latest (m1, hidden-history memory):** a compact learned state preserves a pending persistent-discount policy that the visible state hides (boundary reset and snapshot-only: 0% complete pairs; state beats reset by +24.7 points, lower bound +17.5) but exact arithmetic compounds with depth, so pair success is 24.7% (bar 60%) and six-operation complete state 20.7% (bar 50%). Memory claim not earned; language integration not run. [Memory page](docs/LOOPQWEN_V3_MEMORY.md)
 
 
