@@ -1,0 +1,86 @@
+{
+ "schema": 1,
+ "study": "loopqwen-v3",
+ "registration": "research/diagnostics/loopqwen-v3/registration.md",
+ "registration_written": false,
+ "decision_rule_seed": 31027,
+ "starting_checkout": "0ae3689735203d7866fd14313f3b09bb1c9aa10a",
+ "provenance": {
+  "named_commit": "0ae3689735203d7866fd14313f3b09bb1c9aa10a",
+  "named_commit_present": true,
+  "authored_against": "69b105d89da1fb7cb88366e0cd6c7bcc7b9b3d3b",
+  "note": "The local clone was one commit behind origin/main at the start, so the named correction was not resolvable until fetch. Work was rebased onto it; no history was rewritten.",
+  "owner_decision": "proceed from HEAD, then integrate the published correction"
+ },
+ "base": {
+  "model": "Qwen/Qwen3.5-0.8B-Base",
+  "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "release": "exports/standalone-middle-576/base",
+  "frozen": true
+ },
+ "stages": {
+  "storage": {
+   "status": "stopped",
+   "gate": "inventory, proof-gated reclassification, apply, restore smoke, post-check",
+   "reason": "Owner stopped CPU storage work before any deletion. The reclassification capability is implemented and tested on an isolated store; the real store was only read.",
+   "receipts": {
+    "inventory": "docs/measurements/loopqwen-v3/storage/inventory.json",
+    "verify_pre_cleanup": "docs/measurements/loopqwen-v3/storage/verify-pre-cleanup.json"
+   },
+   "measured": {
+    "inventory_taken_at": "69b105d8 (one commit before 0ae36897; the difference is the corrected paper and docs, under 20 KB)",
+    "checkout_logical_bytes": 42913488049,
+    "checkout_apfs_private_bytes": 27907362816,
+    "volume_free_bytes": 120385691648,
+    "store_logical_bytes": 12170515549,
+    "store_apfs_private_bytes": 8392015872,
+    "generation_blobs": 758,
+    "legacy_protected_orphans": 708,
+    "legacy_protected_bytes": 8255413889,
+    "unprotected_candidates": 0,
+    "pins": 4,
+    "leases": 0
+   },
+   "deleted_bytes": 0,
+   "notes": [
+    "Nothing was reclassified, quarantined or removed on the real store.",
+    "refs verified 18 of 19; lineages/qualification/faults-1795985797245 fails by design (7-byte state.json from the fault suite) and is kept as evidence.",
+    "The stale gpu-worker.lock names a dead pid; flock releases on exit."
+   ]
+  },
+  "verifier": {
+   "status": "pending"
+  },
+  "decoder": {
+   "status": "pending"
+  },
+  "mechanism": {
+   "status": "pending"
+  },
+  "rsi": {
+   "status": "pending",
+   "unlocked": false
+  },
+  "product": {
+   "status": "pending",
+   "unlocked": false
+  }
+ },
+ "decisions": [
+  {
+   "at": "2026-11-29",
+   "stage": "storage",
+   "decision": "stopped",
+   "detail": "CPU cleanup halted before deletion by owner direction; capability kept, real store untouched.",
+   "receipt": "docs/LOOPQWEN_V3.md"
+  }
+ ],
+ "next": {
+  "note": "Awaiting reviewer direction. No native job has run for v3.",
+  "candidates": [
+   "module qualification on the pinned Base (bypass parity, gradients, K1-K6 cost)",
+   "routing and multi-item ledger worlds with matched-step reset and targeted-swap panels",
+   "store reclassification apply, if the cleanup claim is still required"
+  ]
+ }
+}

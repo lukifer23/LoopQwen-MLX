@@ -79,7 +79,24 @@ def cmd_verify(args):
         receipt = store.verify(args.manifest, contents=not args.metadata_only)
     if args.output:
         save(args.output, receipt)
-    print(json.dumps(receipt, indent=1)[:4000])
+    # The receipt is the evidence. A truncated copy on stdout is not parseable and
+    # cannot be compared with a later state, so print the failures by name instead.
+    bad = [
+        name
+        for name, body in receipt.items()
+        if isinstance(body, dict) and body.get("ok") is False
+    ]
+    print(
+        json.dumps(
+            {
+                "refs": len(receipt),
+                "failed_refs": bad,
+                "ok": not bad,
+                "output": str(args.output) if args.output else None,
+            },
+            indent=1,
+        )
+    )
     if not receipt.get("ok", all(v["ok"] for v in receipt.values())):
         raise SystemExit(1)
 
@@ -167,7 +184,17 @@ def cmd_retention(args):
         plan = store.retention_plan()
         if args.output:
             save(args.output, plan)
-        print(json.dumps(plan, indent=1)[:6000])
+        # A dry-run plan is a complete, parseable receipt. Truncating it made the
+        # stdout copy invalid JSON, which is not usable as an apply-time identifier.
+        print(json.dumps(plan, indent=1))
+    elif args.action == "reclassify":
+        if not args.plan:
+            raise SystemExit("retention reclassify requires --plan")
+        plan = json.loads(Path(args.plan).read_text())
+        receipt = store.retention_reclassify(plan)
+        if args.output:
+            save(args.output, receipt)
+        print(json.dumps({k: v for k, v in receipt.items() if k != "proof"}, indent=1))
     else:
         if not args.plan:
             raise SystemExit("retention apply requires --plan")
@@ -256,7 +283,7 @@ def main():
     p.set_defaults(func=cmd_cleanup)
 
     p = sub.add_parser("retention")
-    p.add_argument("action", choices=("plan", "apply"))
+    p.add_argument("action", choices=("plan", "reclassify", "apply"))
     p.add_argument("--plan", type=Path)
     p.add_argument("--output", type=Path)
     p.set_defaults(func=cmd_retention)

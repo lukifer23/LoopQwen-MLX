@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from loopqwen.store import Store, publish_due
+from loopqwen.store import Store, StoreError, publish_due
 
 
 @pytest.fixture()
@@ -183,6 +183,97 @@ def test_legacy_stranded_blobs_are_reported_then_reclaimed(store, tmp_path):
     # The two live generations are untouched.
     assert store.verify(manifests[2])["ok"]
     assert store.verify(manifests[3])["ok"]
+
+
+def _legacy_store(store, tmp_path, lineage="legacy", steps=(1, 2, 3, 4), orphaned=2):
+    """A store whose first generations lost their manifests but kept protection."""
+    manifests = []
+    for step in steps:
+        source = _file(tmp_path, lineage, step)
+        manifests.append(
+            store.publish_generation(
+                lineage,
+                step,
+                {"state.json": source},
+                {"step": step, "lineage": lineage},
+                keep=99,
+            )["manifest"]
+        )
+    stranded = []
+    for manifest in manifests[:orphaned]:
+        body = store.read_manifest(manifest)
+        stranded.append(body["files"]["state.json"])
+        store.db.execute("DELETE FROM manifests WHERE sha=?", (manifest,))
+        store.db.execute("DELETE FROM manifest_files WHERE manifest=?", (manifest,))
+        store.db.commit()
+        store._manifest_path(body["name"], manifest).unlink(missing_ok=True)
+    store.db.execute("UPDATE blobs SET protected=1 WHERE kind='generation'")
+    store.db.commit()
+    return manifests, stranded
+
+
+def test_reclassify_clears_only_proven_legacy_orphans(store, tmp_path):
+    manifests, stranded = _legacy_store(store, tmp_path)
+    plan = store.retention_plan()
+    assert plan["legacy_protected_orphans"] == len(stranded)
+    assert plan["candidates"] == []
+
+    receipt = store.retention_reclassify(plan)
+    assert receipt["protocol"] == "retention-reclassify-1"
+    assert receipt["cleared"] == len(stranded)
+    proof = {item["sha"]: item for item in receipt["proof"]}
+    assert set(stranded) <= set(proof)
+    for sha in stranded:
+        item = proof[sha]
+        assert item["reachable"] is False
+        assert item["leased"] is False
+        assert item["listed_by_manifest"] is False
+        assert item["protected_before"] is True
+        assert item["lineage"] == "legacy"
+        assert item["retained_manifests"]
+    assert "legacy" in receipt["lineages"]
+
+    replanned = store.retention_plan()
+    assert replanned["legacy_protected_orphans"] == 0
+    applied = {item["sha"] for item in replanned["candidates"]}
+    assert set(stranded) <= applied
+    result = store.retention_apply(replanned)
+    assert set(stranded) <= {item["sha"] for item in result["applied"]}
+    for sha in stranded:
+        assert not store._blob_path(sha).exists()
+        assert store.blob_info(sha) is None
+    assert store.verify(manifests[2])["ok"]
+    assert store.verify(manifests[3])["ok"]
+    journal = store._path("journal", "events.jsonl").read_text()
+    assert "retention_reclassify" in journal
+
+
+def test_reclassify_refuses_a_drifted_plan(store, tmp_path):
+    _, stranded = _legacy_store(store, tmp_path)
+    plan = store.retention_plan()
+    # A reference appearing after the dry run must refuse the whole operation.
+    body = store.read_manifest(store.get_ref("lineages/legacy/latest")["manifest"])
+    with store._lock:
+        store.db.execute(
+            "INSERT OR REPLACE INTO manifest_files(manifest, path, sha) VALUES(?,?,?)",
+            ("pinned-legacy", "state.json", stranded[0]),
+        )
+        store.db.commit()
+    with pytest.raises(StoreError, match="drifted"):
+        store.retention_reclassify(plan)
+    # Nothing was cleared: the drifted blob is still protected.
+    assert store.blob_info(stranded[0])["protected"] == 1
+    assert body["files"]
+
+
+def test_reclassify_refuses_a_damaged_retained_generation(store, tmp_path):
+    manifests, _ = _legacy_store(store, tmp_path)
+    plan = store.retention_plan()
+    target = store.read_manifest(manifests[2])["files"]["state.json"]
+    store._blob_path(target).write_bytes(b"{}")
+    with pytest.raises(StoreError, match="does not verify"):
+        store.retention_reclassify(plan)
+    assert store.retention_plan()["legacy_protected_orphans"] == plan["legacy_protected_orphans"]
 
 
 def test_retention_refuses_a_lineage_below_the_keep_floor(store, tmp_path):

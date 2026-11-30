@@ -1,0 +1,349 @@
+{
+  "schema": 1,
+  "as_of": "2026-11-30T01:48:46.633900+00:00",
+  "interpretation": "Logical bytes count file contents once per name. Allocated bytes count each inode once. APFS private allocation excludes shared clone extents and can include inodes hard-linked outside the tree. None of the three is an exact deletion forecast; free space is the observed volume value.",
+  "checkout": {
+    "root": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX",
+    "as_of": "2026-11-30T01:48:46.633900+00:00",
+    "files": 52224,
+    "logical_bytes": 42913488049,
+    "allocated_bytes_unique_inode": 43028484096,
+    "apfs_private_bytes": 27907362816,
+    "top_level_logical": {
+      "exports": 20730945711,
+      "checkpoints": 11997327679,
+      "data": 3868377031,
+      "outputs": 3586246957,
+      "research": 1595132399,
+      ".venv": 706269138,
+      "docs": 246126369,
+      "adapters": 81789088,
+      "paper": 56687189,
+      "verifier": 32339860,
+      "scripts": 5444573,
+      "loopqwen": 4908513,
+      "tests": 1510764,
+      "uv.lock": 132937,
+      "RESEARCH_HISTORY.md": 109100,
+      ".pytest_cache": 28074,
+      "experiments": 23910,
+      "RESEARCH_GOAL.md": 23866,
+      "configs": 16305,
+      "loopqwen.egg-info": 15697,
+      ".DS_Store": 14340,
+      "README.md": 6878,
+      ".ruff_cache": 4630,
+      "examples": 2122,
+      "AGENTS.md": 1803,
+      "LICENSE": 1172,
+      "pyproject.toml": 834,
+      "CITATION.cff": 749,
+      ".gitattributes": 207,
+      ".gitignore": 154
+    },
+    "top_level_apfs_private": {
+      "checkpoints": 11305177088,
+      "exports": 9996161024,
+      "data": 3493048320,
+      "outputs": 1946959872,
+      "research": 748949504,
+      "docs": 207564800,
+      ".venv": 101330944,
+      "paper": 57954304,
+      "verifier": 27774976,
+      "adapters": 6868992,
+      "scripts": 6782976,
+      "loopqwen": 6201344,
+      "tests": 1896448,
+      "configs": 163840,
+      "uv.lock": 135168,
+      "RESEARCH_HISTORY.md": 110592,
+      "experiments": 90112,
+      ".pytest_cache": 45056,
+      "loopqwen.egg-info": 36864,
+      ".ruff_cache": 32768,
+      "RESEARCH_GOAL.md": 24576,
+      ".DS_Store": 16384,
+      "README.md": 8192,
+      "LICENSE": 4096,
+      "CITATION.cff": 4096,
+      "pyproject.toml": 4096,
+      ".gitignore": 4096,
+      ".gitattributes": 4096,
+      "AGENTS.md": 4096,
+      "examples": 4096
+    },
+    "free_bytes": 120385691648,
+    "volume_total_bytes": 494384795648,
+    "interpretation": "Logical bytes count file contents once per name. Allocated bytes count each inode once. APFS private allocation excludes shared clone extents and can include inodes hard-linked outside the tree. None of the three is an exact deletion forecast; free space is the observed volume value."
+  },
+  "checkout_by_subtree": [
+    {
+      "path": "adapters",
+      "class": "review_required",
+      "protected": true,
+      "origin": "Unclassified subtree.",
+      "restore": "Review before any removal.",
+      "files": 42,
+      "logical_bytes": 81789088,
+      "allocated_bytes": 81874944,
+      "apfs_private_bytes": 6868992
+    },
+    {
+      "path": "checkpoints",
+      "class": "historical_optimizer_generations",
+      "protected": true,
+      "origin": "Historical fitted optimizer generations.",
+      "restore": "Lineage transport under research/results; review before any removal.",
+      "files": 3492,
+      "logical_bytes": 11997327679,
+      "allocated_bytes": 11966607360,
+      "apfs_private_bytes": 11305177088
+    },
+    {
+      "path": "data",
+      "class": "generated_or_external_data",
+      "protected": true,
+      "origin": "Pinned corpora and generated panels.",
+      "restore": "Rebuild from the recorded source manifest; review before any removal.",
+      "files": 27624,
+      "logical_bytes": 3868377031,
+      "allocated_bytes": 3956002816,
+      "apfs_private_bytes": 3493048320
+    },
+    {
+      "path": "docs",
+      "class": "review_required",
+      "protected": true,
+      "origin": "Unclassified subtree.",
+      "restore": "Review before any removal.",
+      "files": 3317,
+      "logical_bytes": 246126369,
+      "allocated_bytes": 254279680,
+      "apfs_private_bytes": 207564800
+    },
+    {
+      "path": "exports",
+      "class": "historical_release_transport",
+      "protected": true,
+      "origin": "Published release archives and field kits.",
+      "restore": "loopqwen.weight_transport unpack or unzip; see docs/STORAGE.md",
+      "files": 149,
+      "logical_bytes": 20730945711,
+      "allocated_bytes": 20731256832,
+      "apfs_private_bytes": 9996161024
+    },
+    {
+      "path": "outputs",
+      "class": "working_output",
+      "protected": false,
+      "origin": "Disposable working outputs.",
+      "restore": "Regenerate with the producer that names the file.",
+      "files": 2412,
+      "logical_bytes": 3586246957,
+      "allocated_bytes": 3592544256,
+      "apfs_private_bytes": 1946959872
+    },
+    {
+      "path": "paper",
+      "class": "paper_sources_and_pdfs",
+      "protected": true,
+      "origin": "Published papers and their sources.",
+      "restore": "Tracked in Git; paper/README.md rebuilds each PDF.",
+      "files": 538,
+      "logical_bytes": 56687189,
+      "allocated_bytes": 57954304,
+      "apfs_private_bytes": 57954304
+    },
+    {
+      "path": "research",
+      "class": "review_required",
+      "protected": true,
+      "origin": "Unclassified subtree.",
+      "restore": "Review before any removal.",
+      "files": 2621,
+      "logical_bytes": 1595132399,
+      "allocated_bytes": 1601576960,
+      "apfs_private_bytes": 748949504
+    }
+  ],
+  "base": {
+    "path": "exports/standalone-middle-576/base",
+    "present": true,
+    "bytes": 1528589074
+  },
+  "historical_store": {
+    "root": "/Users/admin/Library/Application Support/LoopQwen/store-v21",
+    "exists": true,
+    "inventory": {
+      "root": "/Users/admin/Library/Application Support/LoopQwen/store-v21",
+      "files": 881,
+      "logical_bytes": 12170515549,
+      "allocated_bytes_unique_inode": 12172754944,
+      "apfs_private_bytes": 8392015872,
+      "space": {
+        "total": 494384795648,
+        "used": 373999087616,
+        "free": 120385708032,
+        "working_soft": 17179869184,
+        "working_hard": 25769803776,
+        "free_trigger": 34359738368,
+        "worker_floor": 25769803776
+      },
+      "working_bytes": 3437248512,
+      "index": {
+        "blobs": 786,
+        "manifests": 35,
+        "refs": 19,
+        "leases": 0
+      }
+    },
+    "leases": {},
+    "pins": [
+      {
+        "name": "pins/mechanism-0.5m",
+        "manifest": "921e4d491c1f6f0d12e2100ee46f25fc38370e922364317cef7051a743750176"
+      },
+      {
+        "name": "pins/repair-120000",
+        "manifest": "3446402536bbf29da67014f32648cab55ee221989bb80be99291272dc776109a"
+      },
+      {
+        "name": "pins/repair-60000",
+        "manifest": "1078fe8f45d0148004f2fb90fdb7b9ee44948b8826f6ac25e5d0b366754a0564"
+      },
+      {
+        "name": "pins/repair-child",
+        "manifest": "3446402536bbf29da67014f32648cab55ee221989bb80be99291272dc776109a"
+      }
+    ],
+    "refs": [
+      {
+        "name": "imports/latest",
+        "manifest": "699814a116118aa50075b258c62263d139bb1528c10f69555d0aa3d7db5feaec"
+      },
+      {
+        "name": "lineages/mechanism/seed2141/latest",
+        "manifest": "0e61cb5960cc123977d4eb66a6b2c0fd42bee8ba9a41a85d6c71adfd0b520151"
+      },
+      {
+        "name": "lineages/qualification/decoder-1795986363/latest",
+        "manifest": "d15296907bc1d5955808f38b7e02fd9b43381f1a6e3dcdfd8c423cfa74910ce6"
+      },
+      {
+        "name": "lineages/qualification/decoder-1795986374/latest",
+        "manifest": "3c7397e6a79b27088551c680a76cfe5cd4796a7ca1c2aca0bdb47da70902430d"
+      },
+      {
+        "name": "lineages/qualification/decoder-1795986385/latest",
+        "manifest": "39270216d1ced85ebb2a17ce057004161558c69b926ee16b8d749631ea10d426"
+      },
+      {
+        "name": "lineages/qualification/decoder-1795986403/latest",
+        "manifest": "875fbe4a6cf742690eb1fbecaf6101208b64f696fbc450d735c07463537c74ea"
+      },
+      {
+        "name": "lineages/qualification/decoder-1795986432/latest",
+        "manifest": "1d1cf0681b5ca4ada4963161e329d6d34ab0114b6451e0ac2cdd59eead80d04c"
+      },
+      {
+        "name": "lineages/qualification/decoder-1795986444/latest",
+        "manifest": "19a7c1027cc28368531535c7292a207bff6b78a549cf9be19fa54e17eb22a80c"
+      },
+      {
+        "name": "lineages/qualification/decoder-1795986470/latest",
+        "manifest": "128deed5d2d32af263ed0eb15c15521ff33c9024e5382e416db024d14c452c5d"
+      },
+      {
+        "name": "lineages/qualification/faults-1795985797245/latest",
+        "manifest": "1ad0f783b2d383b6f463aad3fe56f18d62543beab83683d8cfb38cfe499ec993"
+      },
+      {
+        "name": "lineages/qualification/faults-1795985830921/latest",
+        "manifest": "aa76d29fa1182be3e5c71c530c5ec165ff045405fd939d6e271cefa29eb4adf9"
+      },
+      {
+        "name": "lineages/qualification/faults-1795985860835/latest",
+        "manifest": "6df82400998ae2dc24bb4f4d259bfe37fed5c638a132809e602be73e9370ee9e"
+      },
+      {
+        "name": "lineages/qualification/faults-1795985919551/latest",
+        "manifest": "1f6bb2b95a6c3ff101d40f0a85bfb1254dd0c2bb90864173463d3c46662a2fc3"
+      },
+      {
+        "name": "lineages/repair/seed2141/latest",
+        "manifest": "a3d3b80ab6af7654457498722b699654b5b83190c47a2267e927d37521a896a9"
+      },
+      {
+        "name": "lineages/smoke/fit/latest",
+        "manifest": "aac56ceca0e9c66c5f60d94e92af7e88f031dc43801c47b7bd45a7c00a6c01e4"
+      },
+      {
+        "name": "pins/mechanism-0.5m",
+        "manifest": "921e4d491c1f6f0d12e2100ee46f25fc38370e922364317cef7051a743750176"
+      },
+      {
+        "name": "pins/repair-120000",
+        "manifest": "3446402536bbf29da67014f32648cab55ee221989bb80be99291272dc776109a"
+      },
+      {
+        "name": "pins/repair-60000",
+        "manifest": "1078fe8f45d0148004f2fb90fdb7b9ee44948b8826f6ac25e5d0b366754a0564"
+      },
+      {
+        "name": "pins/repair-child",
+        "manifest": "3446402536bbf29da67014f32648cab55ee221989bb80be99291272dc776109a"
+      }
+    ],
+    "by_kind": [
+      {
+        "kind": "generation",
+        "files": 758,
+        "bytes": 8732445244
+      },
+      {
+        "kind": "transport",
+        "files": 5,
+        "bytes": 1587471227
+      },
+      {
+        "kind": "export",
+        "files": 20,
+        "bytes": 1534160589
+      },
+      {
+        "kind": "cache",
+        "files": 3,
+        "bytes": 196743
+      }
+    ],
+    "journal_tail": [
+      "materialize",
+      "materialize",
+      "materialize",
+      "materialize",
+      "materialize"
+    ]
+  },
+  "v3_store": {
+    "root": "/Users/admin/Library/Application Support/LoopQwen/store-v3",
+    "exists": false,
+    "config": "not configured yet"
+  },
+  "processes": {
+    "python_or_mlx_processes": [
+      "54429       00:09 /bin/zsh +o nomatch -c cd /Users/admin/Downloads/CodeProjects/LoopQwen-MLX && .venv/bin/python -m scripts.loopqwen_v3_inventory 2>&1 | tail -20",
+      "54430       00:09 .venv/bin/python -m scripts.loopqwen_v3_inventory"
+    ],
+    "leases": {
+      "/Users/admin/Library/Caches/LoopQwen/gpu-worker.lock": "pid=33860 checkout=/Users/admin/Downloads/CodeProjects/LoopQwen-MLX command=__main__.py",
+      "/Users/admin/Library/Application Support/LoopQwen/gpu-worker.lock": "pid=33860 checkout=/Users/admin/Downloads/CodeProjects/LoopQwen-MLX command=__main__.py"
+    }
+  },
+  "caps": {
+    "working_soft_bytes": 17179869184,
+    "working_hard_bytes": 25769803776,
+    "free_space_trigger_bytes": 34359738368,
+    "worker_floor_bytes": 25769803776
+  }
+}

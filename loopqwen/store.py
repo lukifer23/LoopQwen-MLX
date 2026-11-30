@@ -1100,15 +1100,134 @@ class Store:
                 grouped.setdefault(lineage, set()).add(sha)
         return {lineage: sorted(items) for lineage, items in grouped.items()}
 
+    def legacy_orphans(self, *, keep=None, reachable=None, leased=None, retained=None):
+        """Generation tensors that are otherwise reclaimable but still carry the old
+        permanent protection. One definition, shared by the plan and the reclassify.
+
+        A legacy orphan satisfies every release condition of ``retention_apply``
+        except the protection flag: unreachable, unleased, not listed by a surviving
+        manifest, of kind ``generation``, with a lineage that still retains the keep
+        floor.
+        """
+        keep = self.config["generations_per_lineage"] if keep is None else keep
+        reachable = self._reachable()[1] if reachable is None else reachable
+        leased = self.leased_shas() if leased is None else leased
+        retained = self.retained_generations() if retained is None else retained
+        found = []
+        for row in self.db.execute("SELECT * FROM blobs ORDER BY bytes DESC"):
+            if row["kind"] != "generation" or not row["protected"]:
+                continue
+            sha = row["sha"]
+            if sha in reachable or sha in leased:
+                continue
+            parsed = self._generation_recipe(row["recipe"])
+            if parsed is None:
+                continue
+            if len(retained.get(parsed["lineage"], [])) < keep:
+                continue
+            shared = self.db.execute(
+                "SELECT COUNT(*) c FROM manifest_files WHERE sha=?", (sha,)
+            ).fetchone()["c"]
+            if shared:
+                continue
+            if not self._blob_path(sha).is_file():
+                continue
+            found.append(
+                {
+                    "sha": sha,
+                    "bytes": row["bytes"],
+                    "lineage": parsed["lineage"],
+                    "step": parsed["step"],
+                }
+            )
+        return found
+
+    def retention_reclassify(self, expected=None, *, reason="legacy protection reclassification"):
+        """Clear the permanent protection on proven legacy orphan tensors only.
+
+        The caller passes the dry-run plan it is acting on. The proof set is
+        recomputed under the writer and maintenance locks and must match that plan
+        exactly, so a reference, lease or manifest that appeared after the dry run
+        refuses the whole operation. The retained generation of every affected
+        lineage is verified by content before anything changes.
+        """
+        with self.writer(), self.maintenance():
+            keep = self.config["generations_per_lineage"]
+            reachable = self._reachable()[1]
+            leased = self.leased_shas()
+            retained = self.retained_generations()
+            orphans = self.legacy_orphans(
+                keep=keep, reachable=reachable, leased=leased, retained=retained
+            )
+            total = sum(item["bytes"] for item in orphans)
+            if expected is not None:
+                want_count = expected.get("legacy_protected_orphans")
+                want_bytes = expected.get("legacy_protected_bytes")
+                if want_count != len(orphans) or want_bytes != total:
+                    raise StoreError(
+                        "reclassification drifted from its plan: plan "
+                        f"({want_count}, {want_bytes}) vs now ({len(orphans)}, {total})"
+                    )
+            lineages = sorted({item["lineage"] for item in orphans})
+            verified = {}
+            for lineage in lineages:
+                holds = retained.get(lineage, [])
+                if len(holds) < keep:
+                    raise StoreError(
+                        f"lineage {lineage} retains {len(holds)} of {keep} generations"
+                    )
+                for manifest in holds:
+                    check = self.verify(manifest)
+                    if not check["ok"]:
+                        raise StoreError(
+                            f"retained generation {manifest} of {lineage} does not verify"
+                        )
+                verified[lineage] = list(holds)
+            proof = []
+            for item in orphans:
+                proof.append(
+                    {
+                        **item,
+                        "reachable": False,
+                        "leased": False,
+                        "listed_by_manifest": False,
+                        "protected_before": True,
+                        "retained_manifests": verified[item["lineage"]],
+                    }
+                )
+            with self._lock:
+                for item in orphans:
+                    self.db.execute(
+                        "UPDATE blobs SET protected=0 WHERE sha=? AND kind='generation'",
+                        (item["sha"],),
+                    )
+                self.db.commit()
+            receipt = {
+                "at": utc(),
+                "reason": reason,
+                "protocol": "retention-reclassify-1",
+                "keep": keep,
+                "cleared": len(proof),
+                "bytes": total,
+                "lineages": verified,
+                "proof": proof,
+                "space": self.space(),
+            }
+            self._event("retention_reclassify", receipt)
+            return receipt
+
     def retention_plan(self, *, keep=None):
         """Propose orphaned generation tensors that may be reclaimed. Never mutates."""
         keep = self.config["generations_per_lineage"] if keep is None else keep
         _, reachable = self._reachable()
         leased = self.leased_shas()
         retained = self.retained_generations()
+        legacy = self.legacy_orphans(
+            keep=keep, reachable=reachable, leased=leased, retained=retained
+        )
+        legacy_shas = {item["sha"] for item in legacy}
         candidates = []
         blocked = []
-        legacy = []
         generations = 0
         for row in self.db.execute("SELECT * FROM blobs ORDER BY bytes DESC"):
             if row["kind"] != "generation":
@@ -1118,25 +1237,7 @@ class Store:
             path = self._blob_path(sha)
             parsed = self._generation_recipe(row["recipe"])
             held = retained.get(parsed["lineage"], []) if parsed else []
-            if (
-                row["protected"]
-                and sha not in reachable
-                and sha not in leased
-                and parsed is not None
-                and len(held) >= keep
-                and not self.db.execute(
-                    "SELECT COUNT(*) c FROM manifest_files WHERE sha=?", (sha,)
-                ).fetchone()["c"]
-                and path.is_file()
-            ):
-                legacy.append(
-                    {
-                        "sha": sha,
-                        "bytes": row["bytes"],
-                        "lineage": parsed["lineage"],
-                        "step": parsed["step"],
-                    }
-                )
+            if sha in legacy_shas:
                 continue
             if sha in reachable:
                 blocked.append({"sha": sha, "reason": "reachable from a live ref"})
