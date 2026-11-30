@@ -1,5 +1,60 @@
 # Research ledger
 
+## November 29, 2026 · v3 gets a mechanism and a qualified Metal hot path
+
+The v2.1 branch closed with the carried state only 13.5% apart between cases, so the
+next design keeps the pinned backbone and moves the recurrence *outside* the decoder.
+v3 adds a separate 2,804,736-parameter module: eight 128-wide slots that initialise from
+a read-only prompt evidence bank, run one learned gated transition K times, and condition
+ordinary generation through a zero-initialised residual bridge immediately before the
+frozen vocabulary head. The decoder is never trained and never modified.
+
+**M0 qualified the real path, not a proxy.** One K3 ledger batch through the same
+`Engine` the fit uses: finite loss 4.7275, all 18 tensors changed by one AdamW update,
+3.06 GiB peak. Base bypass is exact in both senses — module off and module on with the
+bridge at its zero initialisation both reproduce Base's token ids with a logit difference
+of exactly 0.0 on three prompts, and cached and uncached logits agree exactly. The frozen
+Base digest is unchanged before and after. Optimizer state round-trips exactly. The Metal
+capture covers the real step at 89% GPU occupancy.
+
+The gradient accounting is the part worth recording, because the zero bridge makes it
+non-obvious. At initialisation the endpoint loss cannot reach the recurrent module, which
+is arithmetic rather than a defect: `delta_out`, `gate_out` and `context` all measure
+exactly zero from the endpoint and 2.4e-3, 5.0e-4 and 2.1e-3 from the typed field loss.
+After twelve updates the endpoint reaches `delta_out` at 1.216e-3 and `bridge_in` at
+3.4e-2, and the endpoint loss falls from 3.5783 to 3.0781 over that span. Both halves of
+the required check are therefore measured rather than asserted.
+
+**The gate caught two real defects.** The task's context projection was never applied, so
+`self.context` was a dead 196,608-parameter tensor whose gradient was exactly zero — the
+zero in the gradient table is what exposed it. Transition counters were a `dict`
+attribute, which MLX registers as a submodule, so they appeared in
+`trainable_parameters()` and would have been written into the weight file. Both are fixed
+and both are now visible in the receipt.
+
+**M1 is implemented and validated at pilot scale only.** Two integer-only families, each
+with two independently written exact references that must agree or generation refuses the
+instance. Splits are by structural group, never by seed: a three-round Weisfeiler-Lehman
+hash for routing that excludes the start node so a changed-start pair cannot straddle a
+cohort, and template plus ordered operation program for the ledger. Whole templates are
+held out of fitting — `ring` and `discount`. The pilot build achieved **zero** group
+overlap between the training pool and every evaluation cohort, which is the property the
+registration requires and the one most likely to fail silently.
+
+Measured throughput after warm-up is 6,671 and 8,489 positions/s on routing K1 and K3 and
+6,690 and 5,641 on ledger K1 and K3. The registration commits 25K, 100K and 250K
+milestones from that measurement alone, taken before any development score existed. At
+the slowest bucket the registered 250K point costs **44.3 seconds**, which means the
+binding constraint on this study is evaluation and generation, not the fit.
+
+**What is still missing, stated plainly.** There is no fitted checkpoint, so there is no
+accuracy number of any kind. Depth extrapolation, causal use of the carried state,
+carry-only continuation, language delivery and broad product quality are unmeasured, not
+negative. The full 2,000-lineage-per-family corpus has not been built, and the milestone
+driver that would run M2 does not exist yet. 188.0 charged worker-seconds of the 28,800
+ceiling were used, all in the profile stage, across ten logged attempts of which eight
+were the same qualification job retried after a specific fix.
+
 ## November 29, 2026 · The v2.1 repair misses, and the carried state turns out to be context
 
 The one permitted repair started from the pinned step-491 checkpoint in its own lineage

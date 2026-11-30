@@ -1,5 +1,31 @@
 # LoopQwen versus untouched Qwen Base
 
+## V3 research handoff
+
+The v3 mechanism is **built and its Metal hot path is qualified; no fit has run**. The
+design answers the v2.1 finding that carried state barely differs between cases (13.5%):
+move the recurrence outside the decoder. A separate 2,804,736-parameter module holds eight
+128-wide slots, initialises them from a read-only prompt evidence bank, runs one learned
+gated transition K times with the slots as the only carried input, and conditions ordinary
+generation through a zero-initialised residual bridge before the frozen vocabulary head.
+The backbone and the tied head are frozen.
+
+M0 passed every check by driving the real fit entry point through one K3 batch on Metal:
+exact Base bypass (logit difference 0.0, module off and with the bridge at zero), exact
+cached/uncached parity, 18 of 18 tensors moved by one AdamW update, gradient through the
+recurrent transition from the field loss, endpoint delivery through the bridge after it
+moved, frozen Base digest unchanged, exact optimizer restore, and a 3.63 GB Metal capture
+of the real step. M1 adds two integer-only families with two independent exact references,
+structural-group splits at zero training/evaluation overlap, held-out templates, and a
+frozen-Base feature cache; its pilot throughput floor commits the 250K milestone to 44.3 s
+of GPU time.
+
+**No accuracy number exists.** Depth extrapolation, causal use of carried state, carry-only
+continuation, language delivery and broad product quality are unmeasured, not negative.
+188.0 charged worker-seconds of 28,800 were spent, all in the profile stage.
+[Results](docs/LOOPQWEN_V3_RESULTS.md) · [Run guide](docs/LOOPQWEN_V3.md) ·
+[Registration](research/diagnostics/loopqwen-v3/registration.md)
+
 ## V2.1 research handoff
 
 The v2.1 mechanism branch is **closed after two misses**. A 4-12-8 decoder (frozen

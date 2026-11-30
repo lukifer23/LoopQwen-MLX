@@ -2,6 +2,32 @@
 
 Can repeating four pretrained layers help a small language model use the evidence it has read? LoopQwen tests that question on an **18 GiB Apple M3 Pro**, using native MLX, a Qwen3.5-0.8B text decoder, real tool callbacks and complete documents.
 
+## V3 research status
+
+**The v3 mechanism is built and its Metal hot path is qualified. No fit has run, so
+there is no accuracy number yet.** A separate 2,804,736-parameter recurrent state module
+sits between a frozen Qwen prefill and the frozen vocabulary head: eight 128-wide slots
+query a read-only prompt evidence bank, run one learned transition K times, and condition
+ordinary generation through a zero-initialised residual bridge. At initialisation it is a
+bit-exact bypass of Base.
+
+The M0 gate drives the real fit entry point through one K3 batch on Metal: finite loss
+4.7275, 18 of 18 tensors changed by one AdamW update, gradient through the recurrent
+transition from the field loss, endpoint delivery through the bridge after it moved,
+frozen Base digest unchanged, exact optimizer save and restore, and a 3.63 GB Metal
+capture of the real training step. Cached and uncached logits agree exactly.
+
+M1 adds two integer-only task families with two independent exact-arithmetic references,
+structural-group splits with zero training/evaluation overlap, and a frozen-Base feature
+cache. At pilot scale the measured fit floor is 5,641 positions/s, which puts the
+registered 250K milestone at 44.3 s of GPU time.
+
+**Unmeasured, not negative:** depth extrapolation, causal use of carried state,
+carry-only continuation, language delivery and broad product quality. 188.0 charged
+worker-seconds of 28,800 were used, all in the profile stage.
+[Results and verdicts](docs/LOOPQWEN_V3_RESULTS.md) · [Run guide](docs/LOOPQWEN_V3.md)
+· [Registration](research/diagnostics/loopqwen-v3/registration.md)
+
 ## V2.1 research status
 
 **The v2.1 mechanism gate and its repair both missed.** On fresh three-transition cases

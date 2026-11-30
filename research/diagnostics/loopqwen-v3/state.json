@@ -2,9 +2,9 @@
  "schema": 1,
  "study": "loopqwen-v3",
  "registration": "research/diagnostics/loopqwen-v3/registration.md",
- "registration_written": false,
+ "registration_written": true,
  "decision_rule_seed": 31027,
- "starting_checkout": "0ae3689735203d7866fd14313f3b09bb1c9aa10a",
+ "starting_checkout": "f56c8ea5f95d16a25b2a1427ff3a8180b5f5c3af",
  "provenance": {
   "named_commit": "0ae3689735203d7866fd14313f3b09bb1c9aa10a",
   "named_commit_present": true,
@@ -58,29 +58,157 @@
    "status": "pending"
   },
   "rsi": {
-   "status": "pending",
-   "unlocked": false
+   "status": "locked",
+   "reason": "requires a mechanism pass"
   },
   "product": {
-   "status": "pending",
-   "unlocked": false
+   "status": "locked",
+   "reason": "requires a mechanism pass"
+  },
+  "mechanism_module": {
+   "status": "qualified",
+   "gate": "M0 actual Metal hot path",
+   "commit": "3675d956",
+   "receipt": "docs/measurements/loopqwen-v3/qualify/result.json",
+   "measured": {
+    "trainable_parameters": 2804736,
+    "parameter_ceiling": 3000000,
+    "loss": 4.727536201477051,
+    "loss_parts": {
+     "endpoint": 3.5783088207244873,
+     "fields": 2.298454761505127,
+     "preserve": 0.0
+    },
+    "tensors_changed": "18 of 18",
+    "max_abs_parameter_delta": 0.0003002583980560303,
+    "step_seconds": 0.118,
+    "step_seconds_with_capture": 1.9156,
+    "peak_memory_gib": 3.058,
+    "base_bypass_logit_max_abs": 0.0,
+    "base_bypass_cases": "3 of 3 identical token ids, module off and zero bridge",
+    "cache_parity_max_abs": 0.0,
+    "gradient_recurrent_from_fields": {
+     "delta_out": 0.002425001235678792,
+     "gate_out": 0.0005032747867517173,
+     "context": 0.0021043806336820126,
+     "q": 0.0005075272056274116
+    },
+    "gradient_endpoint_at_zero_bridge": 0.0,
+    "gradient_endpoint_after_12_updates": {
+     "delta_out": 0.001215512864291668,
+     "gate_out": 0.0016313062515109777,
+     "context": 0.000493014114908874,
+     "bridge_in": 0.03401440009474718
+    },
+    "endpoint_loss_after_12_updates": 3.0780997276306152,
+    "frozen_base_digest": "ffb3572f8a6f6034bd9dbc3c74639acfce70b81f3661f101965466de10fa1210",
+    "frozen_base_unchanged": true,
+    "restore_exact_parameters": true,
+    "restore_exact_optimizer": true,
+    "metal_capture_bytes": 3631475120,
+    "metal_capture_path": "checkpoints/loopqwen-v3/qualify/metal-capture.gputrace",
+    "gpu_device_percent": 89,
+    "device": "Device(gpu, 0)",
+    "device_subprocess_recheck": true
+   },
+   "defects_found_by_the_gate": [
+    "the context projection was never applied, leaving a dead 196608-parameter tensor with exactly zero gradient",
+    "transition counters were a dict attribute, which MLX registers as a submodule and would have written them into the weights"
+   ],
+   "notes": [
+    "No CPU substitute. Every ML worker sets and asserts mx.set_default_device(mx.gpu) and calls require_metal().",
+    "Endpoint delivery is blocked at the zero bridge by construction and is measured as exactly zero, then measured non-zero after the bridge moved."
+   ]
+  },
+  "corpus": {
+   "status": "pilot_only",
+   "gate": "M1 registered corpus at 2000 lineages per family",
+   "receipt": "docs/measurements/loopqwen-v3/build/pilot.json",
+   "measured": {
+    "pilot_per_family": 120,
+    "cohorts": {
+     "train": 270,
+     "dev": 60,
+     "locked": 310,
+     "holdout": 60
+    },
+    "train_groups_overlapping_eval": 0,
+    "feature_items": 270,
+    "feature_positions": 48075,
+    "feature_seconds": 17.148,
+    "feature_bytes": 196915200,
+    "peak_memory_gib": 2.76,
+    "throughput_positions_per_second": {
+     "routing/K1": 6671.0,
+     "routing/K2": 7901.2,
+     "routing/K3": 8489.4,
+     "ledger/K1": 6690.0,
+     "ledger/K2": 6455.1,
+     "ledger/K3": 5641.4
+    },
+    "committed_milestones": [
+     25000,
+     100000,
+     250000
+    ],
+    "committed_seconds_for_250k": 44.3
+   },
+   "notes": [
+    "The registration thresholds were frozen before this build.",
+    "The full-scale corpus has not been built. No fit has run, so there is no accuracy number of any kind."
+   ]
+  },
+  "fit": {
+   "status": "not_started",
+   "reason": "M0 and the pilot M1 pass; the milestone driver does not exist yet."
+  },
+  "evaluation": {
+   "status": "not_started"
   }
  },
- "decisions": [
-  {
-   "at": "2026-11-29",
-   "stage": "storage",
-   "decision": "stopped",
-   "detail": "CPU cleanup halted before deletion by owner direction; capability kept, real store untouched.",
-   "receipt": "docs/LOOPQWEN_V3.md"
-  }
+ "decisions": {
+  "budget": "eight charged worker-hours total; the pivot is funded from unspent stages, never added on top",
+  "scope": "run straight through M0-M6, stopping only at a genuine gate failure or an exhausted ledger",
+  "evidence_bank": "cache the frozen-Base prefill once per example and stream it memory-mapped; Base is frozen so the features are constants"
+ },
+ "next": [
+  "build the registered corpus: .venv/bin/python -m scripts.loopqwen_v3_build --per-family 2000",
+  "write the M2 milestone driver over loopqwen/v3/fit.py and run 25K / 100K / 250K",
+  "pin each milestone before evaluating it"
  ],
- "next": {
-  "note": "Awaiting reviewer direction. No native job has run for v3.",
-  "candidates": [
-   "module qualification on the pinned Base (bypass parity, gradients, K1-K6 cost)",
-   "routing and multi-item ledger worlds with matched-step reset and targeted-swap panels",
-   "store reclassification apply, if the cleanup claim is still required"
-  ]
+ "native_ledger": {
+  "ceiling_seconds": 28800,
+  "charged_seconds": 188.0,
+  "by_stage": {
+   "profile": 188.0,
+   "mechanism": 0.0,
+   "rsi": 0.0,
+   "product": 0.0,
+   "verify": 0.0,
+   "restore": 0.0
+  },
+  "logged_attempts": 10,
+  "note": "eight of ten attempts were the same qualification job retried after a specific fix; each retry was charged"
+ },
+ "handoff": {
+  "completed": [
+   "M0 Metal qualification",
+   "M1 pilot corpus, feature cache, throughput profile, frozen registration"
+  ],
+  "not_started": [
+   "fit",
+   "development depth curve",
+   "locked evaluation",
+   "pivot",
+   "rsi",
+   "product export and screen",
+   "store-v3"
+  ],
+  "unchanged": [
+   "deliberate fault artifact lineages/qualification/faults-1795985797245",
+   "v1-v2.1 publications and receipts",
+   "store-v21 bytes"
+  ],
+  "charged_worker_seconds": 188.0
  }
 }

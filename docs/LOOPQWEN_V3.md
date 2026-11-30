@@ -1,127 +1,128 @@
 # LoopQwen v3
 
-**Status: implementation started, storage pass stopped by owner direction before any
-deletion or native work.** This note records exactly what exists, what was measured and
-what is deliberately unresolved. It is the handoff for the reviewer, not a results page.
+**Status: M0 qualified on Metal, M1 implemented and validated at pilot scale, no fit run.**
+This note is the run guide. The measured numbers live in
+[the results page](LOOPQWEN_V3_RESULTS.md); the frozen thresholds live in
+[the registration](../research/diagnostics/loopqwen-v3/registration.md).
 
-- Starting checkout `0ae36897` (`main`, the corrected v2.1 paper and the documented
-  standalone v3 direction). Work in this note was authored against `69b105d8` and
-  rebased onto `0ae36897` before publication.
 - Base remains `Qwen/Qwen3.5-0.8B-Base`, revision
   `dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68`, certified BF16, frozen.
 - v1/v2/v2.1 records, tags `paper-v1.0` and `phase3-dev-250k`, and the corrected
   v2.1 paper are untouched. v3 has its own lineage namespace and its own store path.
 - Machine state file: [state.json](../research/diagnostics/loopqwen-v3/state.json)
 
-## Provenance note
+## What v3 is
 
-The brief named `0ae3689735203d7866fd14313f3b09bb1c9aa10a`. The local clone was one
-commit behind `origin/main` when the sprint started, so that object was not resolvable
-and the corrected content appeared to be an amended version of `69b105d8`. Fetching
-resolved it: `0ae36897` is the published correction commit and is now the base of this
-work. No history was rewritten and no paper content was duplicated.
+A separate recurrent state module between a frozen Qwen prefill and the frozen
+vocabulary head. The decoder is never trained and never modified.
 
-`0ae36897` separates checkpoint and depth effects, reports complete ledger pairs,
-discloses original cohort reuse and qualifies the activation-swap interpretation. Its
-proposed v3 direction — pinned backbone, a separate recurrent state module over read-only
-prompt features, transitions supervised from verifier labels, dependence tested with
-matched-step resets and targeted swaps before scaling natural-language training — is the
-direction the storage and scaffolding work below is organised around.
+```
+prompt ──► frozen Qwen prefill ──► read-only evidence bank
+                                          │
+                    8 × 128 slots ──► learned gated transition × K
+                                          │
+answer tokens ◄── frozen head ◄── zero-init residual bridge ◄── final slots
+```
 
-## What landed
+2,804,736 trainable parameters, ceiling 3,000,000. Module-off is an exact
+short-circuit to untouched Base. Full mechanism detail and the frozen thresholds:
+[the registration](../research/diagnostics/loopqwen-v3/registration.md).
 
-### Store: proof-gated protection reclassification
+## Code
+
+| Path | Contents |
+|---|---|
+| `loopqwen/v3/module.py` | `RecurrentState`: slots, transition, typed readout, residual bridge, counters, intervention hook |
+| `loopqwen/v3/worlds.py` | two task families and **two independent exact-arithmetic references** |
+| `loopqwen/v3/render.py` | plain-English work order, compact and held-out chatty renderings |
+| `loopqwen/v3/corpus.py` | structural-group splits, template holdout, original/edited pairs |
+| `loopqwen/v3/features.py` | frozen Base prefill and the memory-mapped evidence/target cache |
+| `loopqwen/v3/fit.py` | loss, optimizer, curriculum, checkpointing, gradient probes |
+| `loopqwen/v3/generate.py` | greedy decoding through the frozen head, cache parity helpers |
+| `scripts/loopqwen_v3_qualify.py` | M0 gate |
+| `scripts/loopqwen_v3_build.py` | M1 corpus, feature cache and throughput profile |
+| `tests/test_loopqwen_v3.py` | 16 tests: reference agreement, order dependence, legality, split isolation |
+
+## Run it
+
+Everything runs through the repository virtual environment with the user-wide GPU
+lease, pressure, swap and disk guards already in place. Run scripts as modules so
+the `scripts` package resolves:
+
+```sh
+# M0 — qualify the Metal hot path. Writes docs/measurements/loopqwen-v3/qualify/result.json
+MTL_CAPTURE_ENABLED=1 .venv/bin/python -m scripts.loopqwen_v3_qualify
+
+# M1 — build the corpus, the feature cache and the throughput profile
+.venv/bin/python -m scripts.loopqwen_v3_build --per-family 2000 --dev-per-family 240 \
+  --locked-per-family 300
+
+# the deterministic layer only, no GPU
+.venv/bin/python -m pytest tests/test_loopqwen_v3.py -q
+```
+
+The Metal capture lands in `checkpoints/loopqwen-v3/qualify/metal-capture.gputrace`
+(git-ignored, ~3.6 GB). Delete it once the receipt is accepted.
+
+## Environment
+
+`.venv/bin/python` is CPython 3.12.12 on arm64 with MLX 0.32.4, which exposes
+`mx.metal.start_capture` / `stop_capture`. The certified release is
+`exports/standalone-middle-576/base`; loader, guard and charge ledger are the
+existing `loopqwen.ordinary_model`, `loopqwen.hardware.require_metal` and
+`loopqwen.worker`.
+
+Every ML worker calls `mx.set_default_device(mx.gpu)`, asserts the default device is
+`mx.gpu`, and calls `require_metal()`. CPU is used only for file I/O, tokenisation,
+the deterministic verifier, metrics and orchestration. A CPU substitute produces no
+v3 result.
+
+## Storage
+
+### Reclassification capability (unchanged, unused on the real store)
 
 `loopqwen/store.py`
 
-- `legacy_orphans(...)` is now the single definition of a reclaimable-but-protected
+- `legacy_orphans(...)` is the single definition of a reclaimable-but-protected
   generation tensor: kind `generation`, protected, unreachable from every ref and
-  `previous_manifest` edge, unleased, listed by no surviving manifest, and owned by a
-  lineage that still retains the keep floor. `retention_plan` and the new operation
-  share it, so a dry run and an apply cannot disagree about what "proven" means.
+  `previous_manifest` edge, unleased, listed by no surviving manifest, owned by a
+  lineage that still retains the keep floor. `retention_plan` and the apply
+  operation share it, so a dry run and an apply cannot disagree.
 - `retention_reclassify(expected, reason)` recomputes that set under the writer and
   maintenance locks, refuses the whole operation if the count or byte total drifted
-  from the dry-run plan it was given, verifies the retained generations of every
-  affected lineage **by content**, and only then clears the protection flag. It journals
-  one proof vector per blob (sha, bytes, lineage, step, reachability, lease, manifest
-  listing, retained manifests) as `retention_reclassify`.
+  from the dry-run plan, verifies the retained generations of every affected lineage
+  **by content**, and only then clears the protection flag.
 
-`scripts/loopqwen_store.py`
+`tests/test_store_retention.py` covers plan re-entry, refusals and apply. Full store
+suites: 24 passed.
 
-- `retention reclassify --plan` wired in; apply still requires a fresh plan.
-- The dry-run plan is no longer truncated to 6,000 characters. It was invalid JSON on
-  stdout unless `--output` was supplied, so it could not serve as an apply-time identity.
-- `verify` no longer prints a 4,000-character truncation. It now reports failed ref
-  names and the count, and writes the full receipt with `--output`.
-
-`tests/test_store_retention.py`
-
-- `test_reclassify_clears_only_proven_legacy_orphans`: proof fields, journal, plan
-  re-entry, apply, live generations intact.
-- `test_reclassify_refuses_a_drifted_plan`: a manifest listing that appears after the
-  dry run refuses the operation and clears nothing.
-- `test_reclassify_refuses_a_damaged_retained_generation`: a corrupted retained blob
-  refuses the operation.
-- Full store suites: **24 passed**.
-
-### v3 scaffolding
-
-- `scripts/loopqwen_v3_common.py`: v3 paths, separate store root, per-stage charged
-  native allowances (mechanism/rsi/product 7,200 s each, plus profile/verify/restore),
-  certified-Base identity helper.
-- `scripts/loopqwen_v3_inventory.py`: records logical bytes, unique-inode allocation,
-  APFS private allocation and free space separately, plus per-subtree class and restore
-  route, store inventory by kind, pins, refs, leases, journal tail and live processes.
-
-## Measured state at handoff
-
-Full receipts:
-[inventory](measurements/loopqwen-v3/storage/inventory.json) ·
-[store verify](measurements/loopqwen-v3/storage/verify-pre-cleanup.json)
-
-| Measure | Value |
-|---|---|
-| Checkout logical | 39.97 GiB |
-| Checkout APFS private | 25.99 GiB |
-| Volume free | 120.39 GB (112.1 GiB) at inventory time |
-| Store logical / private | 12.17 GiB / 8.39 GiB |
-| Generation blobs | 758, 8.73 GB total |
-| Legacy protected orphans | **708 blobs, 8,255,413,889 bytes (8.26 GB)** |
-| Eligible unprotected candidates | 0 |
-| Pins / leases / live workers | 4 / 0 / none |
-| Refs verified | 18 of 19 |
-
-Store by kind: generation 8.73 GB, transport 1.59 GB, export 1.53 GB, cache 0.20 MB.
-
-**Nothing was deleted, quarantined or reclassified.** The apply path was never invoked.
+**Nothing was deleted, quarantined or reclassified.** The apply path has never run
+against the real store.
 
 ### The one failing ref
 
 `lineages/qualification/faults-1795985797245/latest` fails content verification: its
-`state.json` blob is 7 bytes. It is a fault-qualification remnant from the v2.1 store
-fault suite, where a generation is deliberately corrupted to exercise fallback. It is
-**kept as-is and marked `review_required`**; it must not be repaired or reclaimed by a
-cleanup pass, because the damage is the evidence.
+`state.json` blob is 7 bytes. It is a fault-qualification remnant where a generation
+is deliberately corrupted to exercise fallback. It is **kept as-is**; the damage is
+the evidence. No v3 code path touches it.
 
-The stale GPU lock names `pid=33860`, which no longer exists; `flock` releases on
-process exit, so acquisition is automatic and no manual clear is needed.
+## Deliberately not done
 
-## Explicitly not done
+- No fit, development curve, locked evaluation, RSI, product screen or export.
+- No `store-v3` root created. v3 checkpoints currently live under
+  `checkpoints/loopqwen-v3/`, which is git-ignored.
+- No reclassification, deletion, quarantine, v2 archive restore or v1 bundle smoke.
+- No full-scale corpus: the builder ran at 120 lineages per family, not 2,000.
 
-- No reclassification, deletion, quarantine or export retirement. The 8.26 GB is intact.
-- No v2 archive restore, no v2.1 manifest materialize, no v1 bundle smoke.
-- No v3 module, no training, no evaluation, no RSI, no product comparison.
-- No `store-v3` root created yet; `research/diagnostics/loopqwen-v3/store.json` does not
-  exist yet.
-- CPU storage work was stopped by owner direction: the intention is to spend the effort
-  on the loop rather than on re-verifying historical bytes.
+## Next action
 
-## Reviewer's decision points
+Build the registered corpus at full scale and run the fit through its first
+milestone:
 
-1. Whether the cleanup claim is needed at all for v3, or whether the 8.26 GB can wait
-   until a native result exists. The capability to reclaim it is implemented and tested
-   but has never touched the real store.
-2. Whether v3 runs against the existing historical store root or gets `store-v3`.
-3. Whether the first native spend should be the module qualification (bypass parity,
-   gradients, K1–K6 cost) or the worlds build. The plan had qualification first because
-   it is cheap and every later number depends on the bypass being exact.
+```sh
+.venv/bin/python -m scripts.loopqwen_v3_build --per-family 2000
+```
+
+then the fit entry point, which does not exist yet — `loopqwen/v3/fit.py` provides
+the engine and `scripts/loopqwen_v3_build.py` provides the measured schedule, but
+the milestone driver has to be written before M2 can run.

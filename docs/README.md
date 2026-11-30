@@ -2,6 +2,8 @@
 
 | To reproduce or inspect | Start here |
 |---|---|
+| Understand the v3 mechanism, its Metal qualification and what is still unmeasured | [Results and verdicts](LOOPQWEN_V3_RESULTS.md) · [Run guide](LOOPQWEN_V3.md) · [Registration](../research/diagnostics/loopqwen-v3/registration.md) |
+| Check the v3 Metal receipt or the committed fit schedule | [M0 qualification](measurements/loopqwen-v3/qualify/result.json) · [Corpus and throughput](measurements/loopqwen-v3/build/pilot.json) |
 | Understand the v2.1 mechanism result and its repair | [Results and verdicts](LOOPQWEN_V21_RESULTS.md) · [Run guide](LOOPQWEN_V21.md) · [Store and retention](STORE.md) · [Draft](../paper/loopqwen-v21/loopqwen-v21.pdf) |
 | Check the corrected natural-answer scorer or the retained store bytes | [Rescore receipt](measurements/loopqwen-v21/mechanism/rescore.json) · [Retention dry run](measurements/loopqwen-v21/storage/retention-plan.json) |
 | Understand the v2 stop and open research questions | [Research handoff](../RESEARCH_GOAL.md#v2-research-handoff) · [Development scores and gate verdicts](LOOPQWEN_V2_RESULTS.md) · [V2 draft](../paper/loopqwen-v2/loopqwen-v2.pdf) |
