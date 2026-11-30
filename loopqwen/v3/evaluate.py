@@ -16,7 +16,7 @@ import numpy as np
 
 from loopqwen.v3 import grade, worlds
 
-POLICY = {"decoding": "greedy", "max_new_tokens": {"exact": 64, "natural": 80, "ordinary": 24}}
+POLICY = {"decoding": "greedy", "max_new_tokens": {"exact": 40, "natural": 60, "ordinary": 24}}
 
 
 def stops_for(frozen, kind):

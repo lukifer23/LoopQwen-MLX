@@ -64,6 +64,10 @@ def base_row(item, cond, out, correct, **extra):
     }
 
 
+def op_kinds(item):
+    return [m["kind"] if isinstance(m, dict) else "move" for m in item["instance"]["moves"]]
+
+
 def kind_of(item):
     return "natural" if item["style"] == "natural" else "exact"
 
@@ -93,7 +97,7 @@ def run_plain(frozen, module, sink, items, conds, guard, fields_for=()):
                         ev.field_match(item["family"], r, g)
                         for r, g in zip(out["fields"], item["fields"][:steps])
                     ]
-                    extra["field_kinds"] = [m.get("kind") for m in item["instance"]["moves"][:steps]]
+                    extra["field_kinds"] = op_kinds(item)[:steps]
             correct = grade.score(item, out["text"])
             sink.add(base_row(item, cond, out, correct, **extra))
         if n % 20 == 0:
@@ -145,6 +149,8 @@ def run_carry(frozen, module, sink, items, guard, conds):
                 }
             correct = grade.exact(item["answer"], out["text"])
             follow = grade.exact(donor["answer"], out["text"])
+            if cond not in ("base_suffix", "restored", "reset"):
+                out["interventions"] += 1          # the boundary state was replaced
             sink.add(base_row(item, cond, out, correct, donor_follow=bool(follow),
                               prefix_field_ok=bool(pre_ok), donor_prefix_field_ok=bool(dpre_ok),
                               suffix_steps=s, **extra))
@@ -192,7 +198,7 @@ def run_fields(frozen, module, sink, items, guard):
             "correct": bool(ok[-1]), "text": "", "n_tokens": 0, "seconds": 0.0,
             "transitions": item["transitions"], "interventions": 0,
             "field_ok": [bool(v) for v in ok],
-            "field_kinds": [m.get("kind") for m in item["instance"]["moves"]],
+            "field_kinds": op_kinds(item),
         })
         if n % 40 == 0:
             guard()
@@ -235,7 +241,7 @@ def main():
         sink = Sink(out_dir / "records.jsonl")
         sets = panels(args.panel, args)
         plan = {
-            "depth3": (["base", "k1", "k3", "reset"] if args.panel == "locked" else ["k1", "k3", "reset"], ("k3",)),
+            "depth3": (["base", "k1", "k3", "reset"] if args.panel == "locked" else ["k1", "k3"], ("k3",)),
             "depth6": (["base", "k3", "k6"], ("k6",)),
             "pair": (["base", "k1", "k3"], ()),
             "natural": (["base", "k1", "k3"], ()),
@@ -247,7 +253,8 @@ def main():
         if "fields" in sets and "fields" not in skip:
             run_fields(frozen, module, sink, sets["fields"], guard)
         if "carry" in sets and "carry" not in skip:
-            conds = ["base_suffix", "restored", "reset", "swap", "same_state", "targeted", "wrong_slot", "noise"]
+            conds = (["base_suffix", "restored", "reset", "swap", "same_state", "targeted", "wrong_slot", "noise"]
+                     if args.panel != "dev" else ["restored", "reset", "swap"])
             run_carry(frozen, module, sink, sets["carry"], guard, conds)
         if args.panel == "locked" and "ordinary" not in skip:
             run_ordinary(frozen, module, sink, guard)

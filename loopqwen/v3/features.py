@@ -254,8 +254,34 @@ class Writer:
         return manifest
 
 
+class _Unbuffered:
+    """Slice-able float32 rows read straight from disk, bypassing the buffer cache."""
+
+    def __init__(self, path, hidden):
+        import fcntl
+        import os
+
+        self.fd = os.open(path, os.O_RDONLY)
+        try:
+            fcntl.fcntl(self.fd, fcntl.F_NOCACHE, 1)
+        except OSError:
+            pass
+        self.hidden = hidden
+
+    def __getitem__(self, span):
+        import os
+
+        rows = span.stop - span.start
+        if rows <= 0:
+            return np.zeros((0, self.hidden), np.float32)
+        raw = os.pread(self.fd, rows * self.hidden * 4, span.start * self.hidden * 4)
+        if len(raw) != rows * self.hidden * 4:
+            raise CacheError("short read from a published feature payload")
+        return np.frombuffer(raw, dtype=np.float32).reshape(rows, self.hidden)
+
+
 class Cache:
-    """Read-only memory-mapped access to a published feature generation."""
+    """Read-only access to a published feature generation."""
 
     def __init__(self, root, identity=None, verify_digest=False):
         root = Path(root)
@@ -284,14 +310,10 @@ class Cache:
         self.by_key = {row["key"]: row for row in self.rows}
         if len(self.by_key) != len(self.rows):
             raise CacheError("duplicate keys in a published index")
-        self.evidence = np.memmap(
-            self.directory / "evidence.npy", dtype=np.float32, mode="r",
-            shape=(body["evidence_positions"], self.hidden),
-        )
-        self.targets = np.memmap(
-            self.directory / "targets.npy", dtype=np.float32, mode="r",
-            shape=(max(body["target_positions"], 1), self.hidden),
-        ) if body["target_positions"] else np.zeros((1, self.hidden), np.float32)
+        # Rows are read with pread under F_NOCACHE: a multi-GB read-only payload must not
+        # grow the unified buffer cache and push the machine into memory pressure.
+        self.evidence = _Unbuffered(self.directory / "evidence.npy", self.hidden)
+        self.targets = _Unbuffered(self.directory / "targets.npy", self.hidden)
         self.meta = {k: v for k, v in body.items() if k != "rows"}
 
     def __len__(self):

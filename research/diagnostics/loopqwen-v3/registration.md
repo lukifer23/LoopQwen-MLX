@@ -222,8 +222,9 @@ the generated answer to the donor's reference answer more often than same-state,
 wrong-slot and magnitude-matched-noise controls, each with a positive paired lower
 bound. Ordinary preservation: a 40-item ordinary panel, module-on K=3 versus
 untouched Base, may lose at most 5 points. Whole-model comparisons are against
-untouched Base at ordinary depth, same prompt token ids, same greedy policy (64 new
-tokens exact, 80 natural, stop on newline / blank line / EOS).
+untouched Base at ordinary depth, same prompt token ids, same greedy policy (40 new
+tokens exact, 60 natural, 24 ordinary — the longest gold answer in the pool is 26 tokens — stop
+on newline / blank line / EOS).
 
 **A1.5 Throughput.** The registered milestones (25K, 100K, 250K) stand. Measured
 throughput makes 250K about 330 updates, 0.22 of a pass over the 1.1M-position pool,
