@@ -131,17 +131,23 @@ class RecurrentState(nn.Module):
         return nxt.astype(mx.float32), progress
 
     def rollout(self, bank, mask, steps, *, mode="normal", hook=None, donor=None,
-                donor_step=None):
+                donor_step=None, start=None):
         """Run ``steps`` real transitions.
 
         ``mode``:
           ``normal``  slots carry forward (the model under test)
           ``reset``   every step restarts from the initial slots but still runs the
                       same number of real updates
+        ``start`` supplies carried slots (a resumed episode). When given, the episode
+        begins from them instead of pooling the bank, and ``reset`` restarts from a
+        fresh read of the *current* bank, i.e. the carried state is discarded.
         ``hook(step, slots, progress)`` is called after each update and may return
         replacement slots; it is how the swap and noise controls intervene.
         """
-        start = self.initial(bank, mask)
+        fresh = self.initial(bank, mask)
+        start = fresh if start is None else start
+        if mode != "normal":
+            start = fresh
         slots = start
         trail = [start]
         progress = []
@@ -165,6 +171,20 @@ class RecurrentState(nn.Module):
     def reset_counters(self):
         self.counters.reset()
         return self.counters.as_dict()
+
+    # ------------------------------------------------------------ serialisation
+    @staticmethod
+    def serialize(slots):
+        """Compact learned state as bytes (float32, lossless)."""
+        import numpy as np
+
+        return np.array(slots.astype(mx.float32), dtype=np.float32, copy=True).tobytes()
+
+    def deserialize(self, blob, batch=1):
+        import numpy as np
+
+        array = np.frombuffer(blob, dtype=np.float32).reshape(batch, self.slots, self.width)
+        return mx.array(array.copy())
 
     # ---------------------------------------------------------------- readout
     def readout(self, slots):

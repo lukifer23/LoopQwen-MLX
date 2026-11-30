@@ -1,0 +1,314 @@
+{
+  "stage": "M1-full",
+  "corpus": {
+    "directory": "checkpoints/loopqwen-v3/corpus",
+    "manuscript": {
+      "cohorts": {
+        "train": {
+          "items": 5700,
+          "unique_ids": 5700,
+          "unique_lineages": 4000,
+          "unique_groups": 2057,
+          "unique_effective": 5700,
+          "panels": {
+            "train": {
+              "items": 4500,
+              "lineages": 4000,
+              "groups": 2057,
+              "pairs": 0,
+              "by_family": {
+                "routing": {
+                  "items": 2250,
+                  "groups": 1936
+                },
+                "ledger": {
+                  "items": 2250,
+                  "groups": 121
+                }
+              }
+            },
+            "train-carry": {
+              "items": 1200,
+              "lineages": 1200,
+              "groups": 711,
+              "pairs": 0,
+              "by_family": {
+                "routing": {
+                  "items": 600,
+                  "groups": 600
+                },
+                "ledger": {
+                  "items": 600,
+                  "groups": 111
+                }
+              }
+            }
+          },
+          "digest": "98526b82f503212fe08741c28a0b3a4f64b0863bd148efa106f0ef9c185bec64"
+        },
+        "dev": {
+          "items": 560,
+          "unique_ids": 560,
+          "unique_lineages": 560,
+          "unique_groups": 292,
+          "unique_effective": 560,
+          "panels": {
+            "dev": {
+              "items": 480,
+              "lineages": 480,
+              "groups": 252,
+              "pairs": 0,
+              "by_family": {
+                "routing": {
+                  "items": 240,
+                  "groups": 235
+                },
+                "ledger": {
+                  "items": 240,
+                  "groups": 17
+                }
+              }
+            },
+            "dev-carry": {
+              "items": 80,
+              "lineages": 80,
+              "groups": 52,
+              "pairs": 0,
+              "by_family": {
+                "routing": {
+                  "items": 40,
+                  "groups": 40
+                },
+                "ledger": {
+                  "items": 40,
+                  "groups": 12
+                }
+              }
+            }
+          },
+          "digest": "e1e508259d6d72504841411e672ca17ba73eeb87b039728c736dca5757cee5bc"
+        },
+        "locked": {
+          "items": 1620,
+          "unique_ids": 1620,
+          "unique_lineages": 1620,
+          "unique_groups": 1029,
+          "unique_effective": 1620,
+          "panels": {
+            "locked-carry": {
+              "items": 150,
+              "lineages": 150,
+              "groups": 97,
+              "pairs": 0,
+              "by_family": {
+                "routing": {
+                  "items": 75,
+                  "groups": 75
+                },
+                "ledger": {
+                  "items": 75,
+                  "groups": 22
+                }
+              }
+            },
+            "locked-depth3": {
+              "items": 600,
+              "lineages": 600,
+              "groups": 322,
+              "pairs": 0,
+              "by_family": {
+                "routing": {
+                  "items": 300,
+                  "groups": 299
+                },
+                "ledger": {
+                  "items": 300,
+                  "groups": 23
+                }
+              }
+            },
+            "locked-depth6": {
+              "items": 600,
+              "lineages": 600,
+              "groups": 558,
+              "pairs": 0,
+              "by_family": {
+                "routing": {
+                  "items": 300,
+                  "groups": 300
+                },
+                "ledger": {
+                  "items": 300,
+                  "groups": 258
+                }
+              }
+            },
+            "locked-natural": {
+              "items": 150,
+              "lineages": 150,
+              "groups": 96,
+              "pairs": 0,
+              "by_family": {
+                "routing": {
+                  "items": 75,
+                  "groups": 74
+                },
+                "ledger": {
+                  "items": 75,
+                  "groups": 22
+                }
+              }
+            },
+            "locked-pair": {
+              "items": 120,
+              "lineages": 120,
+              "groups": 19,
+              "pairs": 60,
+              "by_family": {
+                "routing": {
+                  "items": 0,
+                  "groups": 0
+                },
+                "ledger": {
+                  "items": 120,
+                  "groups": 19
+                }
+              }
+            }
+          },
+          "digest": "7592e729dc4c143e2ea5dd990570a7d2084141df5cf0f0b2289147a7caff421a"
+        },
+        "holdout": {
+          "items": 600,
+          "unique_ids": 600,
+          "unique_lineages": 600,
+          "unique_groups": 412,
+          "unique_effective": 600,
+          "panels": {
+            "holdout": {
+              "items": 600,
+              "lineages": 600,
+              "groups": 412,
+              "pairs": 0,
+              "by_family": {
+                "routing": {
+                  "items": 300,
+                  "groups": 300
+                },
+                "ledger": {
+                  "items": 300,
+                  "groups": 112
+                }
+              }
+            }
+          },
+          "digest": "e5cdaeb68f843a5c3b689508e53513e68bb0ee1cadf11180b6b135d83ed116b2"
+        }
+      },
+      "train_groups_overlapping_eval": 0,
+      "audit": {
+        "failures": [],
+        "group_overlap": {
+          "dev": 0,
+          "locked": 0,
+          "holdout": 0
+        },
+        "world_overlap_train_eval": 0
+      },
+      "train_templates": {
+        "routing": [
+          "chain",
+          "hub",
+          "mesh"
+        ],
+        "ledger": [
+          "flat",
+          "transfer"
+        ]
+      },
+      "holdout_templates": {
+        "routing": [
+          "ring"
+        ],
+        "ledger": [
+          "discount"
+        ]
+      },
+      "fit_depths": [
+        1,
+        2,
+        3
+      ],
+      "train_groups": 2057,
+      "seed": 3101
+    },
+    "seconds": 8.55
+  },
+  "device": "Device(gpu, 0)",
+  "identity": {
+    "builder": "v3.1",
+    "network": {
+      "release": "exports/standalone-middle-576/base",
+      "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+      "inventory": "e296d289a70a1dbe4de592fda55d6c650e7de46fcb2b38aa110b6199d7d15a3f",
+      "inventory_digest": "e296d289a70a1dbe4de592fda55d6c650e7de46fcb2b38aa110b6199d7d15a3f",
+      "provenance_digest": "4e689e51a69865d91f5eb1376473698d45fed10bd55594ab5a91834dbb34ca79",
+      "weights_digest": "98a608c74cfb5ca1beb41c33f76dfd119e5e69eeefabda089eb2c077eac23617",
+      "hidden_size": 1024,
+      "tokenizer_digest": "e569a4bc141f0729580e24b9ac739cc1c40536491506a973106b1fc62247d109"
+    },
+    "train_digest": "98526b82f503212fe08741c28a0b3a4f64b0863bd148efa106f0ef9c185bec64",
+    "train_items": 5700,
+    "max_prompt": 768,
+    "max_answer": 96,
+    "hidden": 1024,
+    "tag": "1168f394f8ef"
+  },
+  "resumed_rows": 0,
+  "features": {
+    "entries": 6900,
+    "extract_seconds": 336.98,
+    "directory": "checkpoints/loopqwen-v3/features",
+    "manifest": {
+      "identity": {
+        "builder": "v3.1",
+        "network": {
+          "release": "exports/standalone-middle-576/base",
+          "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+          "inventory": "e296d289a70a1dbe4de592fda55d6c650e7de46fcb2b38aa110b6199d7d15a3f",
+          "inventory_digest": "e296d289a70a1dbe4de592fda55d6c650e7de46fcb2b38aa110b6199d7d15a3f",
+          "provenance_digest": "4e689e51a69865d91f5eb1376473698d45fed10bd55594ab5a91834dbb34ca79",
+          "weights_digest": "98a608c74cfb5ca1beb41c33f76dfd119e5e69eeefabda089eb2c077eac23617",
+          "hidden_size": 1024,
+          "tokenizer_digest": "e569a4bc141f0729580e24b9ac739cc1c40536491506a973106b1fc62247d109"
+        },
+        "train_digest": "98526b82f503212fe08741c28a0b3a4f64b0863bd148efa106f0ef9c185bec64",
+        "train_items": 5700,
+        "max_prompt": 768,
+        "max_answer": 96,
+        "hidden": 1024,
+        "tag": "1168f394f8ef"
+      },
+      "examples": 6900,
+      "evidence_positions": 1026373,
+      "target_positions": 77319,
+      "hidden": 1024,
+      "files": {
+        "evidence.npy": {
+          "bytes": 4204023808,
+          "sha256": "d66dd01fa1a60aefd90bee802f551ed1806661aa82c2a02a356aeb32b620dca4"
+        },
+        "targets.npy": {
+          "bytes": 316698624,
+          "sha256": "d97765ee171eed17560d99a0b05257537f61ba4cf76b3aad6cb293fbf89ff378"
+        },
+        "index.json": {
+          "bytes": 3277126,
+          "sha256": "cc3ad8f1b6de868ac5484cf9ceadc6552630c26a91b61e5b6e997a935a191f35"
+        }
+      }
+    },
+    "peak_memory_gib": 2.426
+  },
+  "elapsed_seconds": 347.41
+}

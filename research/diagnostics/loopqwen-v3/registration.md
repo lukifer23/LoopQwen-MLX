@@ -171,3 +171,71 @@ reconciled against the same charge ledger under
 Reclassification, deletion, quarantine and historical re-verification are not
 performed. `lineages/qualification/faults-1795985797245/latest` is left damaged,
 because the damage is the evidence.
+
+---
+
+## Amendment A1 — written after the engineering milestone, before any development score
+
+Recorded at the point where no generation has been scored by any v3 checkpoint. What
+the 25K engineering run measured (no evaluation): 32 updates, 25,808 positions in
+3.4 s on Metal (7,566 positions/s, host data loading 4% of step time), loss finite.
+Everything below was fixed before a development score existed.
+
+**A1.1 Corrected corpus (replaces the pilot corpus the registration described).**
+Five identities are kept separate: `lineage` (case: world plus full program, the
+registered bootstrap unit), `world`, `group` (structural split unit, never replaced by
+a pair id), `pair`, `effective` (hash of the prompt text the model sees). Row ids are
+unique or the build refuses. The no-op ledger reorder is gone; ledger presentation
+siblings use the compact rendering and routing siblings must differ in effective
+prompt. Edited ledger pairs are 60 pairs (120 rows), same group, answers verified
+different by both independent references. Panels (`locked-depth3`, `-depth6`, `-pair`,
+`-natural`, `-carry`) are drawn from disjoint cases; every audit failure aborts the
+build. Counts: train 5,700 rows (4,500 full episodes of 4,000 lineages, 1,200 split
+episodes), dev 560, locked 1,620, holdout 600; group overlap with the fit is 0 for
+every evaluation split. The three-transition locked ledger panel has 23 structural
+groups for 300 rows; the group-aware analysis below is therefore reported next to
+every registered lineage interval.
+
+**A1.2 Natural and carry panels.** `locked-natural` is a free-answer prompt that asks
+for no output format, graded by a semantic grader that reads the stated facts (it
+passes any wording that states the right final facts and fails a wrong or
+contradictory one). The earlier strict-format wording variant is dropped from the
+gates. `locked-carry` is a true interrupted episode: a prefix episode runs K_p
+transitions and the 8x128 slot state is serialised; the suffix episode has its own
+prefill containing only the remaining operations (routing suffix repeats the rule
+text; ledger suffix repeats the part roster) and *no* prefix text, prefix features,
+KV or oracle fields. Each carry case has a donor prefix differing in exactly one
+consequential fact with identical suffix tokens and a reference-verified different
+answer.
+
+**A1.3 Carry training mix.** A state-sufficiency claim is untestable if the module
+never saw a resumed episode, so about one third of fit batches are split episodes
+(prefix K_p in {1,2}, suffix K_s in {1,2}, total <= 3). Four-, and six-transition
+compositions and every locked case remain outside the fit. Loss is unchanged.
+
+**A1.4 Frozen analysis.** `scripts/loopqwen_v3_analysis.py`: registered
+source-lineage paired bootstrap (10,000, seed 31027, 95% percentile), plus a
+structural-group cluster bootstrap and, for pairs, resampling by pair id. Promotion
+needs gates 1-5 and 7 as registered; the strongest claim wording also needs the
+group-aware interval to agree. Gate 5 is operationalised as: targeted-slot swap moves
+the generated answer to the donor's reference answer more often than same-state,
+wrong-slot and magnitude-matched-noise controls, each with a positive paired lower
+bound. Ordinary preservation: a 40-item ordinary panel, module-on K=3 versus
+untouched Base, may lose at most 5 points. Whole-model comparisons are against
+untouched Base at ordinary depth, same prompt token ids, same greedy policy (64 new
+tokens exact, 80 natural, stop on newline / blank line / EOS).
+
+**A1.5 Throughput.** The registered milestones (25K, 100K, 250K) stand. Measured
+throughput makes 250K about 330 updates, 0.22 of a pass over the 1.1M-position pool,
+which is cheap to run and may be under-trained; no reduction is needed. Contingent
+continuation pins are fixed now: 1M, 2.5M, 5M positions. Rule: evaluate the development
+panel at 100K and at every later pin; the locked panel is read exactly once, at the
+first pin P >= 250K where the development pooled K3 accuracy gained less than 3 points
+over the previous pin, or at 5M, or when charged mechanism seconds reach 4,200,
+whichever comes first. If P is 250K it is the registered decision; otherwise the read
+at P is reported as an A1 decision and the earlier development reads stay in the
+record. No locked item is scored for checkpoint selection.
+
+**A1.6 Pivot funding.** Unchanged: at most one pivot, funded from unspent mechanism
+seconds, with its prediction, controls and a fresh confirmation split registered before
+it is fit.

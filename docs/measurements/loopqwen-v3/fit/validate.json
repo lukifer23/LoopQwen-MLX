@@ -1,0 +1,44 @@
+{
+  "stage": "M2-validate",
+  "device": "Device(gpu, 0)",
+  "batch": {
+    "keys": [
+      "62dff48c6c135c6c4e43",
+      "a9c704fa47d92e20b6e9",
+      "ab47a017687c9bbd0084",
+      "32eeda1daae390ffc21b"
+    ],
+    "family": "ledger",
+    "steps": 1,
+    "pre_steps": 0,
+    "lengths": [
+      25,
+      25,
+      24,
+      24
+    ],
+    "supervised_tokens": 98,
+    "positions": 714
+  },
+  "loss_contract": {
+    "reference": 0.5578892268449348,
+    "live": 0.5578887462615967,
+    "abs_diff": 4.805833381249514e-07,
+    "padding_perturbed": 0.5578887462615967,
+    "padding_abs_diff": 0.0,
+    "supervised_tokens_counted": 98,
+    "supervised_tokens_expected": 98
+  },
+  "restore_next_update": {
+    "loss_uninterrupted": 2.1760478019714355,
+    "loss_restored": 2.1760478019714355,
+    "loss_equal": true,
+    "param_max_abs_diff": 0.0,
+    "optimizer_max_abs_diff": 0.0,
+    "step_after": [
+      7,
+      7
+    ]
+  },
+  "peak_memory_gib": 2.754
+}

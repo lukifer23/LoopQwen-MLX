@@ -65,18 +65,39 @@ def stable(value):
 
 
 def lineage_of(instance):
-    body = {k: v for k, v in instance.items() if k not in ("moves", "order")}
+    """Identity of the underlying *case*: world plus the full operation program.
+
+    The presentation-only ``order`` field is excluded, so a reordered rendering of
+    the same case keeps its lineage. Two cases that share a world but differ in any
+    move are different lineages.
+    """
+    body = {k: v for k, v in instance.items() if k != "order"}
+    return stable({"family": instance["family"], "case": body})
+
+
+def world_of(instance):
+    """The world without its operation program or presentation order."""
+    body = {k: v for k, v in instance.items() if k not in ("moves", "order", "query")}
     return stable({"family": instance["family"], "world": body})
 
 
 def reorder(instance, rng):
-    """Presentation-only variant: permute the order the evidence is listed in."""
+    """Presentation-only variant: permute the order the evidence is listed in.
+
+    Returns ``None`` when no distinct presentation exists (the ledger lists its
+    starting lines positionally, and a routing permutation can equal the default),
+    so a caller can never mistake a no-op for a variant.
+    """
     if instance["family"] != "routing":
-        return instance
+        return None
     nodes = sorted({e["from"] for e in instance["edges"]})
-    shuffled = list(nodes)
-    rng.shuffle(shuffled)
-    return {**instance, "order": shuffled}
+    current = instance.get("order") or nodes
+    for _attempt in range(30):
+        shuffled = list(nodes)
+        rng.shuffle(shuffled)
+        if shuffled != list(current):
+            return {**instance, "order": shuffled}
+    return None
 
 
 # --------------------------------------------------------------------- routing

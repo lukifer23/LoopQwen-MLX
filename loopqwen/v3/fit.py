@@ -48,10 +48,17 @@ PRESERVATION_PROMPTS = (
 
 
 class Batch:
-    __slots__ = ("keys", "rows", "evidence", "mask", "target", "labels", "lengths",
-                 "family", "steps", "fields")
+    """One homogeneous training batch.
 
-    def __init__(self, body, family, steps, fields):
+    ``lengths`` is shape (B,): each row's true supervised answer length. A carry batch
+    also has a prefix bank (``pre_*``); its transitions split into ``pre_steps`` on the
+    prefix and ``steps - pre_steps`` on the suffix, with the slots handed across.
+    """
+
+    __slots__ = ("keys", "rows", "evidence", "mask", "target", "labels", "lengths",
+                 "family", "steps", "fields", "pre_evidence", "pre_mask", "pre_steps")
+
+    def __init__(self, body, family, steps, fields, pre=None, pre_steps=0):
         self.keys = body["keys"]
         self.rows = body["rows"]
         self.evidence = body["evidence"]
@@ -62,9 +69,18 @@ class Batch:
         self.family = family
         self.steps = steps
         self.fields = fields
+        self.pre_evidence = pre["evidence"] if pre else None
+        self.pre_mask = pre["mask"] if pre else None
+        self.pre_steps = pre_steps
 
     def positions(self):
-        return int(sum(r["ev_len"] + r["tgt_len"] for r in self.rows))
+        total = sum(r["ev_len"] + r["tgt_len"] for r in self.rows)
+        if self.pre_evidence is not None:
+            total += int(self.pre_mask.sum().item())
+        return int(total)
+
+    def supervised_tokens(self):
+        return int(self.lengths.sum())
 
 
 def field_arrays(family, steps, rows):
@@ -94,12 +110,22 @@ def field_arrays(family, steps, rows):
 
 
 def masked_cross_entropy(logits, labels, lengths):
-    valid = mx.arange(logits.shape[1])[None, :] < mx.array(lengths)[:, None]
+    """Mean token cross entropy over the true supervised tokens only.
+
+    ``logits`` (B, T, V), ``labels`` (B, T), ``lengths`` (B,). Padding positions carry
+    zero weight, whatever their logits are. Returns the mean over ``sum(lengths)``.
+    """
+    lengths = mx.array(lengths)
+    if lengths.ndim != 1 or lengths.shape[0] != logits.shape[0]:
+        raise ValueError(
+            f"lengths must have shape ({logits.shape[0]},), got {tuple(lengths.shape)}"
+        )
+    valid = mx.arange(logits.shape[1])[None, :] < lengths[:, None]
     wide = logits.astype(mx.float32)
     selected = mx.take_along_axis(wide, labels[..., None], axis=-1)[..., 0]
-    total = mx.logsumexp(wide, axis=-1) - selected
+    token = mx.logsumexp(wide, axis=-1) - selected
     weight = valid.astype(mx.float32)
-    return (total * weight).sum() / mx.maximum(weight.sum(), 1.0)
+    return (mx.where(valid, token, 0.0)).sum() / mx.maximum(weight.sum(), 1.0)
 
 
 class Engine:
@@ -125,10 +151,24 @@ class Engine:
         self._loss_and_grad = nn.value_and_grad(self.module, self._loss)
 
     # ------------------------------------------------------------------ loss
+    def _episode(self, module, batch):
+        """The slots after the real rollout, and the per-step trail."""
+        if batch.pre_evidence is not None:
+            carried, pre_trail, _ = module.rollout(
+                batch.pre_evidence, batch.pre_mask, batch.pre_steps
+            )
+            slots, suf_trail, _ = module.rollout(
+                batch.evidence, batch.mask, batch.steps - batch.pre_steps, start=carried
+            )
+            return slots, pre_trail + suf_trail[1:]
+        slots, trail, _ = module.rollout(batch.evidence, batch.mask, batch.steps)
+        return slots, trail
+
+    def endpoint_logits(self, module, batch, slots):
+        return self.frozen.model.project(module.condition(batch.target, slots))
+
     def _loss(self, module, batch):
-        slots, trail, _progress = module.rollout(
-            batch.evidence, batch.mask, batch.steps
-        )
+        slots, trail = self._episode(module, batch)
         # ---- typed field supervision at each real transition
         targets = batch.fields
         field_total = mx.array(0.0)
@@ -163,8 +203,7 @@ class Engine:
         field_total = field_total / max(1, field_terms)
 
         # ---- the natural answer, through the frozen head
-        conditioned = module.condition(batch.target, slots)
-        logits = self.frozen.model.project(conditioned)
+        logits = self.endpoint_logits(module, batch, slots)
         endpoint = masked_cross_entropy(logits, batch.labels, batch.lengths)
 
         # ---- ordinary preservation pressure on the bridge
@@ -332,10 +371,14 @@ def now():
 class Curriculum:
     """Deterministic bucket sampler over the cached feature rows.
 
-    Batches are homogeneous in (family, transition count) so the typed readout and
-    the endpoint share one target layout. The cursor fully identifies which batch
-    is next, so a resume replays the identical order.
+    Batches are homogeneous in (family, transitions, prefix transitions) so the typed
+    readout and the endpoint share one target layout. Full episodes appear twice per
+    cycle for every split episode, so about a third of batches are interrupted
+    episodes. The cursor fully identifies which batch is next: a resume replays the
+    identical order.
     """
+
+    CARRY_EVERY = 2
 
     def __init__(self, cache, items, seed=3101, batch_size=4):
         self.cache = cache
@@ -344,30 +387,44 @@ class Curriculum:
         self.batch_size = batch_size
         self.buckets = {}
         for row in cache.rows:
-            self.buckets.setdefault((row["family"], row["steps"]), []).append(row["key"])
-        self.order = sorted(self.buckets)
-        for key in self.order:
-            self.buckets[key] = sorted(self.buckets[key])
+            if row.get("kind") == "prefix":
+                continue
+            key = (row["family"], row["steps"], row.get("pre_steps", 0))
+            self.buckets.setdefault(key, []).append(row["key"])
+        for key in self.buckets:
+            self.buckets[key].sort()
+        full = sorted(k for k in self.buckets if k[2] == 0)
+        carry = sorted(k for k in self.buckets if k[2] > 0)
+        order = []
+        for _ in range(self.CARRY_EVERY):
+            order.extend(full)
+        order.extend(carry)
+        self.order = order
         self.cursor = 0
 
     def describe(self):
         return {
             "buckets": {
-                f"{family}/K{steps}": len(self.buckets[(family, steps)])
-                for family, steps in self.order
+                f"{f}/K{t}" + (f"/pre{j}" if j else ""): len(v)
+                for (f, t, j), v in sorted(self.buckets.items())
             },
+            "cycle": len(self.order),
             "batch_size": self.batch_size,
             "seed": self.seed,
         }
 
     def at(self, cursor):
-        family, steps = self.order[cursor % len(self.order)]
-        keys = self.buckets[(family, steps)]
+        bucket = self.order[cursor % len(self.order)]
+        family, steps, pre_steps = bucket
+        keys = self.buckets[bucket]
         rng = random.Random(f"{self.seed}:{cursor}")
         chosen = rng.sample(keys, min(self.batch_size, len(keys)))
         body = self.cache.batch(chosen)
-        rows = [self.items[key]["fields"][:steps] for key in chosen]
-        return Batch(body, family, steps, field_arrays(family, steps, rows))
+        pre = None
+        if pre_steps:
+            pre = self.cache.batch([self.cache.by_key[k]["pre"] for k in chosen])
+        rows = [self.items[self.cache.by_key[key]["row"]]["fields"][:steps] for key in chosen]
+        return Batch(body, family, steps, field_arrays(family, steps, rows), pre, pre_steps)
 
     def next(self):
         batch = self.at(self.cursor)
