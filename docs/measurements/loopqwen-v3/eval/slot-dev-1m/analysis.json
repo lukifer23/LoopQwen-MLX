@@ -1,0 +1,646 @@
+{
+  "panels": {
+    "dev": {
+      "k1": {
+        "pooled": {
+          "rate": 0.11764705882352941,
+          "n": 187,
+          "ci": {
+            "diff": 0.11764705882352941,
+            "lo": 0.0748663101604278,
+            "hi": 0.1657754010695187,
+            "units": 187,
+            "n": 187
+          },
+          "lo": 0.0748663101604278,
+          "hi": 0.1657754010695187,
+          "groups": 92,
+          "seconds_mean": 0.43167647058823533,
+          "seconds_median": 0.6604,
+          "tokens_mean": 23.828877005347593,
+          "transitions_mean": 1.0
+        },
+        "routing": {
+          "rate": 0.275,
+          "n": 80,
+          "ci": {
+            "diff": 0.275,
+            "lo": 0.175,
+            "hi": 0.375,
+            "units": 80,
+            "n": 80
+          },
+          "lo": 0.175,
+          "hi": 0.375,
+          "groups": 80,
+          "seconds_mean": 0.10567875,
+          "seconds_median": 0.10455,
+          "tokens_mean": 3.0,
+          "transitions_mean": 1.0
+        },
+        "ledger": {
+          "rate": 0.0,
+          "n": 107,
+          "ci": {
+            "diff": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "units": 107,
+            "n": 107
+          },
+          "lo": 0.0,
+          "hi": 0.0,
+          "groups": 12,
+          "seconds_mean": 0.6754130841121494,
+          "seconds_median": 0.6752,
+          "tokens_mean": 39.401869158878505,
+          "transitions_mean": 1.0
+        }
+      },
+      "k3": {
+        "pooled": {
+          "rate": 0.10160427807486631,
+          "n": 187,
+          "ci": {
+            "diff": 0.10160427807486631,
+            "lo": 0.058823529411764705,
+            "hi": 0.1497326203208556,
+            "units": 187,
+            "n": 187
+          },
+          "lo": 0.058823529411764705,
+          "hi": 0.1497326203208556,
+          "groups": 92,
+          "seconds_mean": 0.4274208556149733,
+          "seconds_median": 0.6596,
+          "tokens_mean": 23.481283422459892,
+          "transitions_mean": 3.0
+        },
+        "routing": {
+          "rate": 0.2375,
+          "n": 80,
+          "ci": {
+            "diff": 0.2375,
+            "lo": 0.15,
+            "hi": 0.3375,
+            "units": 80,
+            "n": 80
+          },
+          "lo": 0.15,
+          "hi": 0.3375,
+          "groups": 80,
+          "seconds_mean": 0.10549249999999999,
+          "seconds_median": 0.10494999999999999,
+          "tokens_mean": 3.0,
+          "transitions_mean": 3.0
+        },
+        "ledger": {
+          "rate": 0.0,
+          "n": 107,
+          "ci": {
+            "diff": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "units": 107,
+            "n": 107
+          },
+          "lo": 0.0,
+          "hi": 0.0,
+          "groups": 12,
+          "seconds_mean": 0.668114953271028,
+          "seconds_median": 0.6757,
+          "tokens_mean": 38.794392523364486,
+          "transitions_mean": 3.0
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "dev:k3-k1": {
+      "routing": {
+        "lineage": {
+          "diff": -0.0375,
+          "lo": -0.1,
+          "hi": 0.0125,
+          "units": 80,
+          "n": 80,
+          "a": "k3",
+          "b": "k1",
+          "mean_a": 0.2375,
+          "mean_b": 0.275,
+          "unit": "lineage"
+        },
+        "group": {
+          "diff": -0.0375,
+          "lo": -0.1,
+          "hi": 0.0125,
+          "units": 80,
+          "n": 80,
+          "a": "k3",
+          "b": "k1",
+          "mean_a": 0.2375,
+          "mean_b": 0.275,
+          "unit": "group"
+        }
+      },
+      "ledger": {
+        "lineage": {
+          "diff": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "units": 107,
+          "n": 107,
+          "a": "k3",
+          "b": "k1",
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "unit": "lineage"
+        },
+        "group": {
+          "diff": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "units": 12,
+          "n": 107,
+          "a": "k3",
+          "b": "k1",
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "unit": "group"
+        }
+      },
+      "pooled": {
+        "lineage": {
+          "diff": -0.016042780748663103,
+          "lo": -0.0427807486631016,
+          "hi": 0.0053475935828877,
+          "units": 187,
+          "n": 187,
+          "a": "k3",
+          "b": "k1",
+          "mean_a": 0.10160427807486631,
+          "mean_b": 0.11764705882352941,
+          "unit": "lineage"
+        },
+        "group": {
+          "diff": -0.016042780748663103,
+          "lo": -0.04430379746835443,
+          "hi": 0.005780346820809248,
+          "units": 92,
+          "n": 187,
+          "a": "k3",
+          "b": "k1",
+          "mean_a": 0.10160427807486631,
+          "mean_b": 0.11764705882352941,
+          "unit": "group"
+        }
+      }
+    }
+  },
+  "pairs": {},
+  "fields": {
+    "dev": {
+      "initial_state": {
+        "ledger": {
+          "acc": 0.0,
+          "n": 240
+        },
+        "routing": {
+          "acc": 0.12083333333333333,
+          "n": 240
+        }
+      },
+      "by_step": {
+        "ledger/step1of2": {
+          "acc": 0.0,
+          "n": 133
+        },
+        "ledger/step1of3": {
+          "acc": 0.0,
+          "n": 107
+        },
+        "ledger/step2of2": {
+          "acc": 0.0,
+          "n": 133
+        },
+        "ledger/step2of3": {
+          "acc": 0.0,
+          "n": 107
+        },
+        "ledger/step3of3": {
+          "acc": 0.0,
+          "n": 107
+        },
+        "routing/step1of1": {
+          "acc": 0.1125,
+          "n": 80
+        },
+        "routing/step1of2": {
+          "acc": 0.125,
+          "n": 80
+        },
+        "routing/step1of3": {
+          "acc": 0.15,
+          "n": 80
+        },
+        "routing/step2of2": {
+          "acc": 0.15,
+          "n": 80
+        },
+        "routing/step2of3": {
+          "acc": 0.125,
+          "n": 80
+        },
+        "routing/step3of3": {
+          "acc": 0.0625,
+          "n": 80
+        }
+      },
+      "by_operation": {
+        "ledger/line_discount": {
+          "acc": 0.0,
+          "n": 137
+        },
+        "ledger/receive": {
+          "acc": 0.0,
+          "n": 184
+        },
+        "ledger/reprice": {
+          "acc": 0.0,
+          "n": 76
+        },
+        "ledger/ship": {
+          "acc": 0.0,
+          "n": 180
+        },
+        "ledger/transfer": {
+          "acc": 0.0,
+          "n": 10
+        },
+        "routing/move": {
+          "acc": 0.12083333333333333,
+          "n": 480
+        }
+      }
+    }
+  },
+  "carry": {
+    "cond": {
+      "restored": {
+        "own_answer": {
+          "rate": 0.1,
+          "n": 80,
+          "ci": {
+            "diff": 0.1,
+            "lo": 0.0375,
+            "hi": 0.175,
+            "units": 80,
+            "n": 80
+          },
+          "lo": 0.0375,
+          "hi": 0.175,
+          "groups": 52,
+          "seconds_mean": 0.38794625000000005,
+          "seconds_median": 0.37575000000000003,
+          "tokens_mean": 21.5,
+          "transitions_mean": 1.4875
+        },
+        "donor_follow": {
+          "rate": 0.05,
+          "n": 80,
+          "ci": {
+            "diff": 0.05,
+            "lo": 0.0125,
+            "hi": 0.1,
+            "units": 80,
+            "n": 80
+          },
+          "lo": 0.0125,
+          "hi": 0.1,
+          "groups": 52,
+          "seconds_mean": 0.38794625000000005,
+          "seconds_median": 0.37575000000000003,
+          "tokens_mean": 21.5,
+          "transitions_mean": 1.4875
+        },
+        "by_family": {
+          "routing": {
+            "rate": 0.2,
+            "n": 40,
+            "ci": {
+              "diff": 0.2,
+              "lo": 0.075,
+              "hi": 0.325,
+              "units": 40,
+              "n": 40
+            },
+            "lo": 0.075,
+            "hi": 0.325,
+            "groups": 40,
+            "seconds_mean": 0.10578499999999999,
+            "seconds_median": 0.1053,
+            "tokens_mean": 3.0,
+            "transitions_mean": 1.425
+          },
+          "ledger": {
+            "rate": 0.0,
+            "n": 40,
+            "ci": {
+              "diff": 0.0,
+              "lo": 0.0,
+              "hi": 0.0,
+              "units": 40,
+              "n": 40
+            },
+            "lo": 0.0,
+            "hi": 0.0,
+            "groups": 12,
+            "seconds_mean": 0.6701075,
+            "seconds_median": 0.6637,
+            "tokens_mean": 40.0,
+            "transitions_mean": 1.55
+          }
+        },
+        "transitions_mean": 1.4875,
+        "interventions_mean": 0.0
+      },
+      "reset": {
+        "own_answer": {
+          "rate": 0.075,
+          "n": 80,
+          "ci": {
+            "diff": 0.075,
+            "lo": 0.025,
+            "hi": 0.1375,
+            "units": 80,
+            "n": 80
+          },
+          "lo": 0.025,
+          "hi": 0.1375,
+          "groups": 52,
+          "seconds_mean": 0.39053625,
+          "seconds_median": 0.37725,
+          "tokens_mean": 21.5,
+          "transitions_mean": 1.4875
+        },
+        "donor_follow": {
+          "rate": 0.0625,
+          "n": 80,
+          "ci": {
+            "diff": 0.0625,
+            "lo": 0.0125,
+            "hi": 0.125,
+            "units": 80,
+            "n": 80
+          },
+          "lo": 0.0125,
+          "hi": 0.125,
+          "groups": 52,
+          "seconds_mean": 0.39053625,
+          "seconds_median": 0.37725,
+          "tokens_mean": 21.5,
+          "transitions_mean": 1.4875
+        },
+        "by_family": {
+          "routing": {
+            "rate": 0.15,
+            "n": 40,
+            "ci": {
+              "diff": 0.15,
+              "lo": 0.05,
+              "hi": 0.275,
+              "units": 40,
+              "n": 40
+            },
+            "lo": 0.05,
+            "hi": 0.275,
+            "groups": 40,
+            "seconds_mean": 0.107165,
+            "seconds_median": 0.10725,
+            "tokens_mean": 3.0,
+            "transitions_mean": 1.425
+          },
+          "ledger": {
+            "rate": 0.0,
+            "n": 40,
+            "ci": {
+              "diff": 0.0,
+              "lo": 0.0,
+              "hi": 0.0,
+              "units": 40,
+              "n": 40
+            },
+            "lo": 0.0,
+            "hi": 0.0,
+            "groups": 12,
+            "seconds_mean": 0.6739075,
+            "seconds_median": 0.67035,
+            "tokens_mean": 40.0,
+            "transitions_mean": 1.55
+          }
+        },
+        "transitions_mean": 1.4875,
+        "interventions_mean": 0.0
+      },
+      "swap": {
+        "own_answer": {
+          "rate": 0.1,
+          "n": 80,
+          "ci": {
+            "diff": 0.1,
+            "lo": 0.0375,
+            "hi": 0.175,
+            "units": 80,
+            "n": 80
+          },
+          "lo": 0.0375,
+          "hi": 0.175,
+          "groups": 52,
+          "seconds_mean": 0.38819625,
+          "seconds_median": 0.36865,
+          "tokens_mean": 21.5,
+          "transitions_mean": 1.4875
+        },
+        "donor_follow": {
+          "rate": 0.05,
+          "n": 80,
+          "ci": {
+            "diff": 0.05,
+            "lo": 0.0125,
+            "hi": 0.1,
+            "units": 80,
+            "n": 80
+          },
+          "lo": 0.0125,
+          "hi": 0.1,
+          "groups": 52,
+          "seconds_mean": 0.38819625,
+          "seconds_median": 0.36865,
+          "tokens_mean": 21.5,
+          "transitions_mean": 1.4875
+        },
+        "by_family": {
+          "routing": {
+            "rate": 0.2,
+            "n": 40,
+            "ci": {
+              "diff": 0.2,
+              "lo": 0.075,
+              "hi": 0.325,
+              "units": 40,
+              "n": 40
+            },
+            "lo": 0.075,
+            "hi": 0.325,
+            "groups": 40,
+            "seconds_mean": 0.1054975,
+            "seconds_median": 0.10485,
+            "tokens_mean": 3.0,
+            "transitions_mean": 1.425
+          },
+          "ledger": {
+            "rate": 0.0,
+            "n": 40,
+            "ci": {
+              "diff": 0.0,
+              "lo": 0.0,
+              "hi": 0.0,
+              "units": 40,
+              "n": 40
+            },
+            "lo": 0.0,
+            "hi": 0.0,
+            "groups": 12,
+            "seconds_mean": 0.670895,
+            "seconds_median": 0.66915,
+            "tokens_mean": 40.0,
+            "transitions_mean": 1.55
+          }
+        },
+        "transitions_mean": 1.4875,
+        "interventions_mean": 1.0
+      }
+    },
+    "cohort": "dev-carry",
+    "restored_vs_reset": {
+      "routing": {
+        "lineage": {
+          "diff": 0.05,
+          "lo": 0.0,
+          "hi": 0.125,
+          "units": 40,
+          "n": 40,
+          "a": "restored",
+          "b": "reset",
+          "mean_a": 0.2,
+          "mean_b": 0.15,
+          "unit": "lineage"
+        },
+        "group": {
+          "diff": 0.05,
+          "lo": 0.0,
+          "hi": 0.125,
+          "units": 40,
+          "n": 40,
+          "a": "restored",
+          "b": "reset",
+          "mean_a": 0.2,
+          "mean_b": 0.15,
+          "unit": "group"
+        }
+      },
+      "ledger": {
+        "lineage": {
+          "diff": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "units": 40,
+          "n": 40,
+          "a": "restored",
+          "b": "reset",
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "unit": "lineage"
+        },
+        "group": {
+          "diff": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "units": 12,
+          "n": 40,
+          "a": "restored",
+          "b": "reset",
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "unit": "group"
+        }
+      },
+      "pooled": {
+        "lineage": {
+          "diff": 0.025,
+          "lo": 0.0,
+          "hi": 0.0625,
+          "units": 80,
+          "n": 80,
+          "a": "restored",
+          "b": "reset",
+          "mean_a": 0.1,
+          "mean_b": 0.075,
+          "unit": "lineage"
+        },
+        "group": {
+          "diff": 0.025,
+          "lo": 0.0,
+          "hi": 0.06779661016949153,
+          "units": 52,
+          "n": 80,
+          "a": "restored",
+          "b": "reset",
+          "mean_a": 0.1,
+          "mean_b": 0.075,
+          "unit": "group"
+        }
+      }
+    },
+    "restored_vs_base_suffix": {
+      "routing": {
+        "lineage": null,
+        "group": null
+      },
+      "ledger": {
+        "lineage": null,
+        "group": null
+      },
+      "pooled": {
+        "lineage": null,
+        "group": null
+      }
+    },
+    "swap_follow": {
+      "targeted_vs_same_state/lineage": null,
+      "targeted_vs_same_state/group": null,
+      "targeted_vs_wrong_slot/lineage": null,
+      "targeted_vs_wrong_slot/group": null,
+      "targeted_vs_noise/lineage": null,
+      "targeted_vs_noise/group": null,
+      "targeted_vs_reset/lineage": null,
+      "targeted_vs_reset/group": null,
+      "swap_vs_same_state/lineage": null,
+      "swap_vs_wrong_slot/lineage": null,
+      "swap_vs_noise/lineage": null
+    },
+    "prefix_state_field_accuracy": {
+      "own": 0.0625,
+      "donor": 0.05
+    },
+    "suffix_final_field_follows_donor_under_swap": 0.0625,
+    "suffix_final_field_own_under_restore": 0.075
+  },
+  "ordinary": {},
+  "gates": {
+    "5_swap": false,
+    "6_carry_beats_reset": false,
+    "6_carry_state_sufficiency": false,
+    "promotion": false
+  }
+}

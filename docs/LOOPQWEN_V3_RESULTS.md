@@ -1,4 +1,93 @@
-# LoopQwen v3 results — mechanism build and Metal qualification
+# LoopQwen v3 results
+
+**Status: the registered fit was run and the mechanism did not work. Original module and
+pivot P1 both fail at step-one state encoding on development reads. No locked panel was
+scored; the promotion gates were closed by the failed prerequisite. Nothing below is a
+claim about carry, depth extrapolation or language delivery beyond "not supported".**
+
+## Fit and development results (this session)
+
+All numbers are generation through the ordinary frozen head, greedy, 40 new tokens, on
+the development panel (160 three-transition prompts, 80 per family, 80 carry cases).
+Receipts: `measurements/loopqwen-v3/fit*/`, `measurements/loopqwen-v3/eval/*/analysis.json`.
+
+| Arm | Positions | Dev K1 | Dev K3 | Routing K3 | Ledger K3 | Typed initial / step-one fields |
+|---|---:|---:|---:|---:|---:|---|
+| **Untouched Base, ordinary depth** | - | - | **18.7%** | 38.8% | 0.0% | - |
+| Original module | 100K | 8.6% | 9.1% | 21.2% | 0% | chance / 0% |
+| Original module | 250K | 17.1% | 17.6% | 41.2% | 0% | chance / 0% |
+| Original module | 1M | 14.4% | 14.4% | 33.8% | 0% | chance / 0% |
+| Pivot P1 (entity-local slots) | 250K | 11.8% | 10.2% | 23.7% | 0% | 13.8% / 0% |
+| Pivot P1 | 1M | 11.8% | 10.2% | 23.7% | 0% | 12.1% / 0% |
+| Pivot P1 | 5M | 1.1% | 1.1% | 2.5% | 0% | 12.1% routing, 0.8% ledger |
+
+Intervals are not quoted because no gate was in reach (dev, n=80 per family). The
+original 2.5M pin was fit and pinned, not evaluated: P1's registration made it moot.
+
+**Earliest failed link: state encoding at step one.** In both arms the typed readout of
+the initial and first-transition state is at chance for routing and 0% for ledger, even
+though the starting stock, price and start node are literally in the prompt. K1 equals K3,
+so slots contribute nothing to the generated answer; the routing score tracks untouched
+Base (38.8%), i.e. it is Base. The module can memorise a fixed batch (loss 2.3 to 0.03,
+routing initial accuracy 1.0 in 300 steps), so gradients, supervision and plumbing are
+correct; what is missing is generalisation from the read-only evidence bank. Training
+field loss plateaus near 0.85 at 5M positions, so this is underfitting, not overfitting.
+
+**P1 registered prediction (A2): missed.** Required step-one field accuracy 80% routing /
+50% ledger and initial-state 90% / 70% at 1M; observed 12% / 0% and 12% / 0%, and at the 5M
+closing pin 12% / 0.8%. P1 is closed as a negative result.
+
+**What this does not show.** It does not show that a learned recurrent state cannot carry
+information. It shows that this bank (post-final-norm states of a frozen Qwen prefill,
+read by 1.6-2.8M new parameters) is not enough to extract entity facts at this data size
+and budget. The untested hypothesis, which needs its own registration and funding because
+the one pivot is spent, is that final-layer states are next-token features that discard
+token identity and an intermediate-layer bank would not.
+
+**Gates.** Gates 1-5 and 7 were not reached: gate 1 (K3 >= 70%) fails on development by a
+margin that locked scoring could not change (best dev K3 17.6% vs 70%). Carry on
+development: restored 0-14%, equal to reset and swap; state-sufficiency is not supported.
+Ordinary-capability and natural panels were not run. RSI and product stages stay locked.
+
+## Verified correctness work
+
+- Loss contract: lengths are per-row (B,), padding has zero weight; matches an independent
+  reference to 5e-7 on a real mixed-length batch; supervised tokens counted exactly.
+- Identities: lineage/world/group/pair/effective separated; 5,700 train rows, 5,700 unique
+  ids; audit failures abort the build; zero group overlap with dev, locked, holdout.
+- Feature cache: staged generation, validated before publication, resumable, identity
+  guarded; 6,900 entries, 4.2 GB evidence, extraction 337 s. Reads use pread/F_NOCACHE after
+  a memory-pressure stop was traced to mmap page-cache growth.
+- Resume: next update after restore equals the uninterrupted update bit-for-bit.
+- Real-driver throughput (changing batches, host loading included): 6.7-12.3K positions/s;
+  data loading 3-4% of step time; peak MLX memory 2.75-3.0 GiB. The earlier 44.3 s for 250K
+  was a repeated-batch projection; the real 250K fit took 29 s of training wall time, and
+  250K positions is only ~300 updates (0.22 pass). The dominant cost is evaluation:
+  ~225-270 s per development read.
+
+## Cost
+
+Charged: profile 535 s, mechanism about 2,500 s, total about 3,100 s of 28,800 (mechanism
+7,200). Retries: two guard stops on memory pressure (one fit, one evaluation) were each
+resumed from checkpoint or records after the targeted fix; no work was repeated blindly.
+
+## Reproduce / restore
+
+```sh
+.venv/bin/python -m scripts.loopqwen_v3_build
+.venv/bin/python -m scripts.loopqwen_v3_fit --variant slot run --to 5000000   # resumes from ckpt
+.venv/bin/python -m scripts.loopqwen_v3_eval --panel dev --checkpoint checkpoints/loopqwen-v3/fit-slot/milestones/pos-5000000 --tag slot-dev-5m
+.venv/bin/python -m scripts.loopqwen_v3_analysis --tag slot-dev-5m
+```
+
+Storage: pins `fit/milestones/pos-{25K,100K,250K,1M,2.5M}` and `fit-slot/milestones/pos-*`
+(about 33 MB each) are kept; rolling checkpoints keep the newest two; features 4.5 GB.
+Nothing from the historical store was touched.
+
+---
+
+# Earlier record: mechanism build and Metal qualification
+
 
 **Status at this handoff: M0 qualified on Metal. M1 implemented and validated at pilot
 scale. No fit, no development curve, no locked evaluation, no RSI, no product screen.**
@@ -113,9 +202,8 @@ Measured throughput, batch 4, homogeneous in (family, transition depth), after w
 
 The schedule was committed from this measurement alone, before any development score
 existed: milestones **25K, 100K, 250K** positions, and the 250K point projects to
-**44.3 s** of GPU time at the slowest bucket. That headroom is real and is why the
-registration does not need a fallback milestone. It also means the dominant cost of this
-study is evaluation and generation, not the fit.
+a repeated-batch projection of 44.3 s. **Superseded:** that was a hot-batch figure; see the measured
+real-driver throughput above.
 
 The rich corpus is also verified: routing prompts average 138 tokens and ledger prompts
 191, ledger answers average 24 tokens, and the prompt/answer token boundary is an exact

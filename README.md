@@ -20,7 +20,7 @@ capture of the real training step. Cached and uncached logits agree exactly.
 M1 adds two integer-only task families with two independent exact-arithmetic references,
 structural-group splits with zero training/evaluation overlap, and a frozen-Base feature
 cache. At pilot scale the measured fit floor is 5,641 positions/s, which puts the
-registered 250K milestone at 44.3 s of GPU time.
+registered 250K milestone at a hot-batch projection of 44.3 s (superseded: real driver measured, see the v3 results page).
 
 **Unmeasured, not negative:** depth extrapolation, causal use of carried state,
 carry-only continuation, language delivery and broad product quality. 188.0 charged

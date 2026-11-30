@@ -17,8 +17,8 @@ recurrent transition from the field loss, endpoint delivery through the bridge a
 moved, frozen Base digest unchanged, exact optimizer restore, and a 3.63 GB Metal capture
 of the real step. M1 adds two integer-only families with two independent exact references,
 structural-group splits at zero training/evaluation overlap, held-out templates, and a
-frozen-Base feature cache; its pilot throughput floor commits the 250K milestone to 44.3 s
-of GPU time.
+frozen-Base feature cache; its pilot throughput floor projected 44.3 s for 250K from a repeated batch
+(superseded by the real-driver measurement in the v3 results page).
 
 **No accuracy number exists.** Depth extrapolation, causal use of carried state, carry-only
 continuation, language delivery and broad product quality are unmeasured, not negative.
