@@ -15,7 +15,7 @@ And the frozen development panel is an exact instance subset of the held-out gat
 so the 500K checkpoint was partly selected on items the gate later scored.
 
 Selected checkpoint: **step 491, 500,853 processed positions**, pinned as
-`pins/mechanism/0.5m` (manifest `921e4d49...`). Gate receipt:
+`pins/mechanism-0.5m` (manifest `921e4d49...`). Gate receipt:
 [gate.json](measurements/loopqwen-v21/mechanism/gate.json) · fit receipt:
 [fit-500k.json](measurements/loopqwen-v21/mechanism/fit-500k.json) · all per-case
 generations: [grades.json.gz](measurements/loopqwen-v21/mechanism/grades.json.gz)
