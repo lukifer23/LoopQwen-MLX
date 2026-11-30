@@ -92,8 +92,21 @@ def carry_loss(text, prefix_ids, suffix_ids, ans_ids):
 STAGES = [(1, 1), (1, 2), (1, 4), (2, 4), (3, 4), (6, 4), (12, 4)]
 
 
-def stage_of(step):
-    return STAGES[min((step - 1) // 300, len(STAGES) - 1)]
+STATE = {"stage": 0, "since": 0}
+
+
+def stage_of(step=None):
+    return STAGES[STATE["stage"]]
+
+
+def advance(history):
+    """Adaptive curriculum: next stage when the last 50 losses average < 0.05, or after 500 updates."""
+    STATE["since"] += 1
+    if STATE["stage"] < len(STAGES) - 1 and STATE["since"] >= 50 and (
+            float(np.mean(history[-50:])) < 0.05 or STATE["since"] >= 500):
+        STATE["stage"] += 1
+        STATE["since"] = 0
+        print("STAGE ->", STAGES[STATE["stage"]], flush=True)
 
 
 def episode(N, rng, sizes, shuffle_pool=None, digits=4):
@@ -103,7 +116,7 @@ def episode(N, rng, sizes, shuffle_pool=None, digits=4):
     code = w[q]["code"]
     if shuffle_pool is not None:
         code = f"{rng.randrange(10 ** (digits - 1), 10 ** digits)}"        # label-shuffle control: answer unrelated to the prefix
-    return (N.ids(native.recall_prefix(w)), N.ids(native.recall_suffix(w[q]["name"])), N.ids(f" {code}\n"))
+    return (N.ids(native.recall_prefix_pad(w)), N.ids(native.recall_suffix(w[q]["name"])), N.ids(f" {code}\n"))
 
 
 def empty_snapshot(N):
@@ -125,7 +138,7 @@ def carry_eval(N, text, sizes, n_pairs, guard, tag):
     snap0 = empty_snapshot(N)
     res = {}
     for ne in sizes:
-        names, recs = M.handoff_eval(N, snap0, M.recall_pairs(ne, n_pairs, 7), guard, seed0=500)
+        names, recs = M.handoff_eval(N, snap0, M.recall_pairs(ne, n_pairs, 7), guard, seed0=500, prefix_fn=native.recall_prefix_pad)
         s = M.m3_summarize(names, recs)
         c = s["cond"]["all"]
         res[ne] = {k: {"own": c[k]["member_own_correct"], "donor": c[k]["donor_follow"]} for k in ("full", "kv_only", "gdn_only", "gdn_donor", "none", "noise_gdn")}
@@ -160,9 +173,9 @@ def main():
     parser.add_argument("--tag", default="main")
     parser.add_argument("--steps", type=int, default=3000)
     parser.add_argument("--accum", type=int, default=4)
-    parser.add_argument("--lr", type=float, default=1e-4)
+    parser.add_argument("--lr", type=float, default=1e-5)
     parser.add_argument("--shuffle", action="store_true", help="label-shuffle control")
-    parser.add_argument("--eval-at", default="1200,1800,2400,3000")
+    parser.add_argument("--eval-at", default="1000,2000,3000")
     parser.add_argument("--probe", action="store_true", help="measure step time and parity only")
     args = parser.parse_args()
     out = OUT / args.tag
@@ -215,7 +228,7 @@ def main():
             grads, loss_sum = None, 0.0
             for _ in range(args.accum):
                 n_units, digits = stage_of(step)
-                sizes = (n_units,) if step <= 6 * 300 else (3, 6, 12)
+                sizes = (n_units,) if STATE['stage'] < len(STAGES) - 1 else (3, 6, 12)
                 p, s, a = episode(N, rng, sizes, shuffle_pool=True if args.shuffle else None, digits=digits)
                 loss, g = vg(text, p, s, a)
                 mx.eval(loss, g)
@@ -226,6 +239,7 @@ def main():
             opt.update(text, grads)
             mx.eval(text.parameters(), opt.state)
             history.append(loss_sum / args.accum)
+            advance(history)
             if step % 25 == 0:
                 guard()
                 print(f"step {step} loss {np.mean(history[-25:]):.4f} {time.monotonic() - t0:.0f}s", flush=True)

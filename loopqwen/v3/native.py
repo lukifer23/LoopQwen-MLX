@@ -199,3 +199,11 @@ def recall_prefix(world):
 
 def recall_suffix(name):
     return f"Day shift question: what is the code for {name}?\nAnswer:"
+
+
+PAD = "End of the list. No other codes are posted tonight.\n"
+
+
+def recall_prefix_pad(world):
+    """Prefix with a filler line after the facts so no fact sits in the 3-token convolution window."""
+    return recall_prefix(world).rstrip("\n") + "\n" + PAD + "\n"

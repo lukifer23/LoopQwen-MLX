@@ -314,7 +314,8 @@ def recall_parse(text):
     return m.group(0) if m else None
 
 
-def handoff_eval(N, snapE, pairs, guard, seed0=0):
+def handoff_eval(N, snapE, pairs, guard, seed0=0, prefix_fn=None):
+    prefix_fn = prefix_fn or native.recall_prefix
     names = ["full", "donor_full", "gdn_only", "gdn_donor", "kv_only", "kv_donor", "none", "noise_gdn"] + [f"gdn_donor_g{k}" for k in range(6)]
     groups = [N.gdn[k * 3:(k + 1) * 3] for k in range(6)]
     recs = []
@@ -325,7 +326,7 @@ def handoff_eval(N, snapE, pairs, guard, seed0=0):
         S = {}
         for key in ("a", "b"):
             cache = N.restore(snapE)
-            N.feed(N.ids(native.recall_prefix(p[key])), cache)
+            N.feed(N.ids(prefix_fn(p[key])), cache)
             S[key] = N.snapshot(cache)
         rec = {"pair": pi, "group": p["group"], "n_entities": len(p["a"]), "pos": p["pos"], "gold": gold, "out": {}}
         for me, other in (("a", "b"), ("b", "a")):

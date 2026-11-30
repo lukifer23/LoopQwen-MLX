@@ -631,3 +631,12 @@ inference path within bf16, full-cache loss 0.33 and carry loss 2.66 at initiali
 two, one unit four, then 2, 3, 6, 12 units; 300 updates per stage, then the mixed N in {3, 6, 12} of A8) so signal exists before
 difficulty grows; an ordinary-QA guard every 300 updates that stops the run if it falls under 40% (Base 46%). Evaluation points,
 controls, bars and the close-out rule are as in A8. If A8.1 also fails, the carry question is closed for this recipe.
+
+**A8.1 refinements (made after attempt 2's guard stop and two short diagnostics, before the repaired run; development
+diagnostics, no evaluation panel).** Attempt 2 (lr 1e-4) also collapsed (guard stop at update 300, ordinary 2.4%): one Adam
+step at 1e-4 moves the logits by about 4 and the first stage was solvable through the 3-token convolution state (loss 0 by
+update 10). Diagnostics: with the facts followed by a filler line (so none sits in the convolution window) and lr 1e-5, a single
+fact is carried through the GDN recurrent state within about 50 updates with ordinary behaviour preserved. A8.1 therefore uses:
+**lr 1e-5; a padded prefix (`recall_prefix_pad`) in training and in the fine-tuned model's evaluation; an adaptive curriculum**
+(stage advances when the mean loss of the last 50 updates is < 0.05, at most 500 updates per stage; stages one unit one digit,
+one unit two, one unit four, two, three, six, twelve units; then mixed N in {3, 6, 12}); everything else as A8.
