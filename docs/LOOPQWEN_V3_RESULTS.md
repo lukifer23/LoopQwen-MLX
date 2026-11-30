@@ -8,12 +8,12 @@ claim about carry, depth extrapolation or language delivery beyond "not supporte
 ## Fit and development results (this session)
 
 All numbers are generation through the ordinary frozen head, greedy, 40 new tokens, on
-the development panel (160 three-transition prompts, 80 per family, 80 carry cases).
+the development panel (187 three-transition prompts: 80 routing, 107 ledger; 80 carry cases).
 Receipts: `measurements/loopqwen-v3/fit*/`, `measurements/loopqwen-v3/eval/*/analysis.json`.
 
 | Arm | Positions | Dev K1 | Dev K3 | Routing K3 | Ledger K3 | Typed initial / step-one fields |
 |---|---:|---:|---:|---:|---:|---|
-| **Untouched Base, ordinary depth** | - | - | **18.7%** | 38.8% | 0.0% | - |
+| **Untouched Base, ordinary depth** | - | - | **16.6%** | 38.8% | 0.0% | - |
 | Original module | 100K | 8.6% | 9.1% | 21.2% | 0% | chance / 0% |
 | Original module | 250K | 17.1% | 17.6% | 41.2% | 0% | chance / 0% |
 | Original module | 1M | 14.4% | 14.4% | 33.8% | 0% | chance / 0% |
@@ -21,7 +21,7 @@ Receipts: `measurements/loopqwen-v3/fit*/`, `measurements/loopqwen-v3/eval/*/ana
 | Pivot P1 | 1M | 11.8% | 10.2% | 23.7% | 0% | 12.1% / 0% |
 | Pivot P1 | 5M | 1.1% | 1.1% | 2.5% | 0% | 12.1% routing, 0.8% ledger |
 
-Intervals are not quoted because no gate was in reach (dev, n=80 per family). The
+Intervals are not quoted because no gate was in reach (dev, n=80 routing and 107 ledger). The
 original 2.5M pin was fit and pinned, not evaluated: P1's registration made it moot.
 
 **Earliest failed link: state encoding at step one.** In both arms the typed readout of
