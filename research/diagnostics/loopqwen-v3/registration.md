@@ -587,3 +587,35 @@ carry. (ii) only full/KV carry: the training stage fits LoRA so the fixed-size G
 (the registered A8 will fix its objective, ablations and bars before any training). (iii) full-history Base fails
 valid-pair screening even at 2 moves: switch to the trace arm and report. The training stage is not funded by this
 amendment beyond its ceiling; it needs its own frozen amendment.
+
+### A7 measurement outcome (appended; frozen text above unchanged)
+
+M1 (latent serial depth, routing, 120 cases per move count): answer-only accuracy 81, 51, 44, 33, 25, 27, 31, 21% for 1-8 moves;
+with a written trace 88, 87, 72, 67, 53, 53, 33, 34%. M2/M2b (layer-by-depth probes, held-out groups): the copied start
+station is ~100% decodable at every layer; the *current* station (computed, not copied) is never decodable at the boundary or
+at the end of the moves sentence (<= 40% at any layer, j = 1-4), while the final answer at the answer position becomes
+decodable from about layer 15 (best layer 79, 67, 50, 34% for 1-4 moves, tracking M1). M3 on routing: only 3 of 200
+two-move pairs were valid (both members correct with the full cache); with the full cache Base is no better than with no history
+(member accuracy 38% vs 42%): Base does not use the prefix in this format (A7 decision branch iii). M3b, the associative-recall
+version (exact 4-digit code, N = 3/6/12/24 entities, 59-60 valid pairs each): **full cache 100%, attention KV alone 93-100% (donor
+follow 93-100%), fixed-size GDN state alone 0% at every N (per-digit match 10% = chance, outputs parse at 100%), every GDN layer group
+0%, donor GDN swap 0%.** The shuffled-displacement control is also at chance. Cost 3,268 s of the 21,600 s measurement ceiling.
+
+## Amendment A8 — training the native GDN state to carry (frozen before training)
+
+**Question.** Can LoRA fine-tuning make Qwen3.5-0.8B's own fixed-size GDN state carry an exact fact across a context boundary
+when the KV cache of the prefix is dropped, a capability the base model lacks (0%)? **Objective.** For a recall episode (prefix
+listing N units with 4-digit codes; suffix asking one unit's code) run the prefix, keep only the 18 GDN layers' (conv, recurrent)
+states, give the suffix an *empty* KV cache, and minimise answer-token cross entropy; gradient flows through the carried GDN
+states into the prefix computation. No exemplars (format is learned), no replay of prefix tokens, no oracle. LoRA rank 16 on
+every attention, GDN (in_proj_qkv, out_proj) and MLP projection; AdamW lr 3e-4, micro-batch 1 x 4 accumulation, up to 3,000 updates,
+N sampled from {3, 6, 12}. Base weights are never modified (adapters only; adapters-off equals Base exactly, checked).
+**Controls.** (a) the same recipe with answers shuffled across examples (must stay near chance); (b) Base with LoRA off; (c) the
+full-cache and KV-only conditions of the same fine-tuned model; (d) a donor-GDN swap on pairs. **Evaluation** on fresh worlds
+(60 pairs per N), generation through the ordinary head, greedy: GDN-only exact-code accuracy and donor-follow at N = 3, 6, 12 (seen)
+and 24, 48 (unseen sizes), capacity curve, and a distractor-filler variant (0, 64, 256 filler tokens between prefix and
+suffix). **Bars.** State carries the fact: GDN-only accuracy >= 80% and donor-follow >= 80% at N = 6, >= 50% at N = 24 (unseen size);
+shuffle control <= 5%; full-cache accuracy of the tuned model within 5 points of Base; 40-item ordinary QA accuracy within 5
+points of Base. **Stop rule.** Evaluate at 600, 1,200, 2,400 and 3,000 updates; stop at the first checkpoint that clears the
+bars or at the cap. If GDN-only stays under 20% at the cap, the result is "this recipe cannot make the native state carry" and the
+lineage closes the carry question. Budget: at most 7,200 charged seconds of the training stage for this experiment.
