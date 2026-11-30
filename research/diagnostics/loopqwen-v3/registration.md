@@ -539,3 +539,51 @@ normal-minus-boundary-reset +24.7 [lower bound +17.5], directional swaps 51.3 / 
 six-operation complete state 20.7%. Memory claim: not earned (60% / 60% bars missed); advance to language:
 no. Boundary reset, per-step reset and snapshot-only score 0% on hp3; policy pair distinguished 100%.
 Cost 397 s. Details: docs/LOOPQWEN_V3_MEMORY.md.
+
+---
+
+## Amendment A7 — lineage `n1`: Qwen3.5-0.8B's native recurrent state (frozen before any n1 measurement)
+
+**Why.** Eight of the nine prior v3 lineages bolted a new module onto a frozen Qwen and tested it on
+typed synthetic worlds. Qwen3.5-0.8B-Base is a hybrid: 18 of 24 layers are Gated DeltaNet (GDN) layers
+that carry a fixed-size recurrent state, the other 6 are full attention with a KV cache. The model already
+has a compact learned state. This lineage studies *that* on text, with no new parameters until the training
+stage. Owner-approved budget for this lineage (the answer "yes, let's do it" to a proposal of 6 + 6 GPU-hours):
+**measurement stage <= 21,600 charged seconds, training stage <= 21,600**, charged in its own ledger
+(`docs/measurements/loopqwen-n1/charges/`), one GPU worker, native MLX, Base pinned BF16 and never modified.
+This replaces the 28,800 s overall ceiling for this lineage only; v3 ceilings and all closed panels stand.
+
+**Tasks (text, fresh worlds with groups disjoint from every earlier panel).** Conditional routing. A
+few-shot preamble E of three fixed complete example episodes (distinct worlds) demonstrates the format; it is
+part of every arm's context. Episodes: *prefix* (rules, start station, first j moves, "hand over"), *suffix* (the
+remaining moves and the question; variant **rep** repeats the rules, so only the *current station* must be carried
+and it is stated nowhere in the prefix text; variant **norep** omits the rules, so graph and station must be
+carried). Answers are `FINAL: <station>` scored exactly. Token ids for a handed-off episode are the concatenation
+of separately encoded prefix and suffix ids in every arm (token-boundary parity).
+
+**M1 latent serial depth.** Single-prompt routing, 1-8 moves, 120 fresh cases each: (a) answer-only after the
+few-shot preamble, (b) the same with a written trace (`Trace: F -> D -> A`) before the answer. Reports accuracy by moves
+with group-bootstrap intervals. The gap between (a) and (b) is the measured value of explicit serial computation.
+**M2 layer-by-depth decodability.** For prefixes of j = 1..5 moves (600 fresh worlds each, held-out groups for
+testing) the residual stream after each of the 24 blocks at the last prefix token is read by a linear probe for the
+*current station letter* (a fact that must be computed, never copied), and for the start station (copied) as a contrast.
+Standardised features, 300 Adam steps, label-shuffle and majority controls, group bootstrap. Output: a layer x j
+heatmap; "computed in the forward pass" means held-out accuracy >= 50% at some layer; the layer at which accuracy
+first exceeds 50% as j grows is the measured depth cost per move.
+**M3 native-cache handoff and causal patching.** Pairs whose prefixes differ in one early fact (start or an early
+move), identical suffix, verified different answers (independent references). The caches after E+prefix are
+serialised: per GDN layer (conv state, recurrent state) and per full-attention layer (K, V). A pair is *valid* if both
+members are answered correctly with the full own cache (so state is sufficient in principle). On valid pairs, with the
+suffix fed as new tokens only (no prefix tokens): **full** (own cache), **donor-full**, **gdn-only** (own GDN states, KV
+of E only), **gdn-donor** (donor GDN states, KV of E only), **kv-only** (own KV, GDN state of E only), **kv-donor**,
+**none** (KV and GDN of E only = suffix-only Base), noise matched to the donor displacement, and a sweep replacing the
+GDN states of one group of three GDN layers at a time by the donor's. Metrics: own-correct rate, donor-follow rate.
+Bars: sanity: donor-full follows >= 80%. **Native compact state carries the fact** if gdn-only is correct >= 50% and
+gdn-donor follows >= 50% on valid pairs with the none arm near the 1/stations floor; attention carries it if kv-donor
+follows >= 50%. Group-paired bootstrap (10,000, seed 31027) for gdn-donor minus none follow and kv-donor minus none
+follow. Valid-pair count is reported; if fewer than 30, the moves-per-prefix is reduced using M1 before any claim.
+**Decision.** (i) gdn-only carries: next lineage stage tests norep and the ledger pairs, then training extends the
+carry. (ii) only full/KV carry: the training stage fits LoRA so the fixed-size GDN state alone carries the fact
+(the registered A8 will fix its objective, ablations and bars before any training). (iii) full-history Base fails
+valid-pair screening even at 2 moves: switch to the trace arm and report. The training stage is not funded by this
+amendment beyond its ceiling; it needs its own frozen amendment.
