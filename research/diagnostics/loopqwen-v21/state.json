@@ -1,143 +1,205 @@
 {
-  "schema": 1,
-  "study": "loopqwen-v21",
-  "registration": "research/diagnostics/loopqwen-v21/registration.md",
-  "decision_rule_seed": 21027,
-  "starting_checkout": "9c99191bf6a4649a7027431e5ca706c2ca2e3920",
-  "stages": {
-    "storage": {
-      "status": "passed",
-      "gate": "inventory, atomic publish, rollback, cleanup recovery, lease refusal, native resume, one historical restore, backup disposition",
-      "receipts": {
-        "inventory": "d55a585c1ba650975901cf95931bc9f90bfb30d86b149e2e7203da6254db3e27",
-        "provenance": "39ce7befde74dc20e4ec0ca38012a974cee0dd9841b497ad779c91f9b367eb5b",
-        "import": "3f230e8dc39b402ae80888023b8961ce6c95f87562be4f19b566798729537607",
-        "restore": "53afeda028c7cb768c7819bc756ab6b1522fc46d5081759fd82d62cbeab98198",
-        "faults": "06fd404e5c872a6bf4a908c1fe62781fbdcae62736764f4abb37eea4a27ca556",
-        "archive": "e61e19655f66c9d13e4ee9b6de8ff00167995693a45899a6eab53af50c95b36a",
-        "backup": "9752a309082769dfa25f9d491f7c95fb8d92f1b6319854b7053c9710952249ad"
-      },
-      "notes": [
-        "No physically separate backup destination is configured; the restic path was exercised on a local non-qualifying target and unique evidence was not evicted.",
-        "Store is outside the checkout at ~/Library/Application Support/LoopQwen/store-v21."
-      ]
-    },
-    "verifier": {
-      "status": "passed",
-      "gate": "independent reference agrees with wasm32 module on gold and seeded differential suite",
-      "receipt": "dcabcf2995f5208fb64e3618d4b0c88600e287b4faea22384368ab48ed36f6fb",
-      "module": "438cfddee23eaab785f5af2b589f41ba501e19597155b0c4d5aa022ac5c3633d",
-      "notes": [
-        "No guest imports; fuel, memory, input and wall limits enforced.",
-        "288 gold cases and 15 misspecification variants agree."
-      ]
-    },
-    "decoder": {
-      "status": "passed",
-      "gate": "K1 parity, K2/K3 uncached agreement, cache equivalence, finite gradients, exact restart, K1-K8 cost, offline export with callback",
-      "receipt": "3203f812c152e2263d06f6a1cdf1e15a4a2cf38b722382a65215c93a3769fe0e",
-      "notes": [
-        "K1 exact 0.0 on three prompts.",
-        "Cached and incremental agreement within 1.1% relative RMS.",
-        "Native optimizer replay from the store exact.",
-        "Offline wheel export pending; in-process live callback passed."
-      ]
-    },
-    "mechanism": {
-      "status": "missed",
-      "gate": "registered H1/H2/intervention gate",
-      "receipt": "e62de5286464f6d6d50584e923fe09d2eac68feba3a35dbfe5bbfbdb26841bcf",
-      "fit_receipt": "73505f69dc70801df72db9c6abfb14c88e47f692526da626930a2633961790e6",
-      "grades": "1d30d17df57dd75c9edf6d5278f3a6abffc8c28428d62c9c569c5b004a07c27b",
-      "selected_pin": "pins/mechanism/0.5m",
-      "notes": [
-        "K3-K1 +25.83 points, pooled 95% +17.50 to +34.58; two of three families >= +10 points; K3 60.42% below the 70% bar.",
-        "K6 35.00% and -7.50 points versus K3; degradation at K4/K6.",
-        "Donor-state intervention null: 19/32 donor, 19/32 unpatched, 19/32 same-state, 18/32 noise.",
-        "Expansion was stopped at the 500k pin by direction; generations 694 and 695 are not the selected checkpoint.",
-        "The permitted repair was not used; three independent gate conditions failed."
-      ]
-    },
-    "memory": {
-      "status": "closed_prerequisite",
-      "gate": "registered memory gate"
-    },
-    "curriculum": {
-      "status": "closed_prerequisite",
-      "gate": "registered matched-update and matched-time gate"
-    },
-    "product": {
-      "status": "closed_prerequisite",
-      "gate": "registered development, recurrence and sealed bars"
-    },
-    "docs": {
-      "status": "passed",
-      "gate": "settled receipts, guide, README, state, paper and remote publication",
-      "receipts": {
-        "guide": "6dae5c7b771d5a1e06e088b5e056ac1d353f993d9c10d9092d471f39372560d9",
-        "results": "52d65165e3b0f47ebfb63d702cab3bb5291990ae38fc56e298663d8db5de6696",
-        "store": "7a40d5888e47b8ea0c4f662c2fe64dbeb56981094eb34c32d8b1ce14298bc77d",
-        "paper": "203347a789fe13759a8858d45d0e4024e86ca00395e2fdf04654a5f117199ca9",
-        "export": "6378968fb63bca8f6e9f423de062c01cdc08f19f1793b64185a1e63418b797ac"
-      },
-      "notes": [
-        "The K3 export bundle loaded and answered; it did not emit a calculator tool call, recorded as callback=false."
-      ]
-    }
+ "schema": 1,
+ "study": "loopqwen-v21",
+ "registration": "research/diagnostics/loopqwen-v21/registration.md",
+ "decision_rule_seed": 21027,
+ "starting_checkout": "9c99191bf6a4649a7027431e5ca706c2ca2e3920",
+ "stages": {
+  "storage": {
+   "status": "passed",
+   "gate": "inventory, atomic publish, rollback, cleanup recovery, lease refusal, native resume, one historical restore, backup disposition",
+   "receipts": {
+    "inventory": "d55a585c1ba650975901cf95931bc9f90bfb30d86b149e2e7203da6254db3e27",
+    "provenance": "39ce7befde74dc20e4ec0ca38012a974cee0dd9841b497ad779c91f9b367eb5b",
+    "import": "3f230e8dc39b402ae80888023b8961ce6c95f87562be4f19b566798729537607",
+    "restore": "53afeda028c7cb768c7819bc756ab6b1522fc46d5081759fd82d62cbeab98198",
+    "faults": "06fd404e5c872a6bf4a908c1fe62781fbdcae62736764f4abb37eea4a27ca556",
+    "archive": "e61e19655f66c9d13e4ee9b6de8ff00167995693a45899a6eab53af50c95b36a",
+    "backup": "9752a309082769dfa25f9d491f7c95fb8d92f1b6319854b7053c9710952249ad",
+    "retention_plan": "d567566b71d012f7b6ceb60f2fc1665c49a9e856b9b03f6fd83b4fafea3d9060"
+   },
+   "notes": [
+    "No physically separate backup destination is configured; the restic path was exercised on a local non-qualifying target and unique evidence was not evicted.",
+    "Store is outside the checkout at ~/Library/Application Support/LoopQwen/store-v21.",
+    "Generation retention is fixed: retired tensors are released only after live-ref, retained-generation, pin, protected-evidence, shared-content and lease checks; publication is bounded to every 8 updates plus screen and stop boundaries. Rotation, corruption fallback, index rebuild and the legacy stranded path are tested on an isolated store.",
+    "Dry run on the real store: 751 generation blobs, 708 legacy protected orphans totalling 8.26 GB across steps 16-693, 41 reachable, 2 protected. Nothing was deleted; no backups were touched."
+   ]
   },
-  "worker_seconds": {
-    "core": {
-      "profile": 99.3,
-      "mechanism": 4215.0,
-      "broad": 0.0,
-      "eval": 0.0,
-      "verify": 0.0
-    },
-    "extension": {
-      "memory": 0,
-      "curriculum": 0,
-      "selector": 0
-    },
-    "limits": {
-      "profile": 7200,
-      "mechanism": 18000,
-      "broad": 21600,
-      "eval": 32400,
-      "verify": 7200,
-      "memory": 10800,
-      "curriculum": 10800,
-      "selector": 7200
-    }
+  "verifier": {
+   "status": "passed",
+   "gate": "independent reference agrees with wasm32 module on gold and seeded differential suite",
+   "receipt": "dcabcf2995f5208fb64e3618d4b0c88600e287b4faea22384368ab48ed36f6fb",
+   "module": "438cfddee23eaab785f5af2b589f41ba501e19597155b0c4d5aa022ac5c3633d",
+   "notes": [
+    "No guest imports; fuel, memory, input and wall limits enforced.",
+    "288 gold cases and 15 misspecification variants agree."
+   ]
   },
-  "artifacts": {
-    "decoder_trainables": "8a7fc766bf934db549bc76e773eefd1cb2f7eedd2b11041014fec7292da642e5",
-    "world_cohorts": "db2b2254958689a3592286077f3ef8f3c3696328867bc2c740bbc89cb1618c5b",
-    "fit_500k": "73505f69dc70801df72db9c6abfb14c88e47f692526da626930a2633961790e6",
-    "gate": "e62de5286464f6d6d50584e923fe09d2eac68feba3a35dbfe5bbfbdb26841bcf",
-    "grades": "1d30d17df57dd75c9edf6d5278f3a6abffc8c28428d62c9c569c5b004a07c27b",
-    "worlds": "db2b2254958689a3592286077f3ef8f3c3696328867bc2c740bbc89cb1618c5b",
-    "store_receipts": "3f230e8dc39b402ae80888023b8961ce6c95f87562be4f19b566798729537607"
+  "decoder": {
+   "status": "passed",
+   "gate": "K1 parity, K2/K3 uncached agreement, cache equivalence, finite gradients, exact restart, K1-K8 cost, offline export with callback",
+   "receipt": "3203f812c152e2263d06f6a1cdf1e15a4a2cf38b722382a65215c93a3769fe0e",
+   "notes": [
+    "K1 exact 0.0 on three prompts.",
+    "Cached and incremental agreement within 1.1% relative RMS.",
+    "Native optimizer replay from the store exact.",
+    "Offline wheel export pending; in-process live callback passed."
+   ]
   },
-  "decisions": [
-    {
-      "at": "2026-11-29",
-      "stage": "mechanism",
-      "decision": "missed",
-      "detail": "Registered gate missed on absolute K3 accuracy (60.42% < 70%), K6 extrapolation (35.00%, -7.50 points vs K3) and the donor-state intervention (0.0 donor-unpatched). Extra depth improved three-transition endpoints +25.83 points.",
-      "receipt": "e62de5286464f6d6d50584e923fe09d2eac68feba3a35dbfe5bbfbdb26841bcf"
-    },
-    {
-      "at": "2026-11-29",
-      "stage": "mechanism",
-      "decision": "expansion_stopped",
-      "detail": "The registered early signal passed at 500k; expansion began and was stopped at the 500k pin by run direction. Later generations 694/695 were not selected.",
-      "receipt": "73505f69dc70801df72db9c6abfb14c88e47f692526da626930a2633961790e6"
-    },
-    {
-      "at": "2026-11-29",
-      "stage": "memory|curriculum|product",
-      "decision": "closed_prerequisite",
-      "detail": "The mechanism prerequisite failed; no memory, curriculum or product cohort was opened."
-    }
-  ]
+  "mechanism": {
+   "status": "missed",
+   "gate": "registered H1/H2/intervention gate",
+   "receipt": "e62de5286464f6d6d50584e923fe09d2eac68feba3a35dbfe5bbfbdb26841bcf",
+   "fit_receipt": "73505f69dc70801df72db9c6abfb14c88e47f692526da626930a2633961790e6",
+   "grades": "1d30d17df57dd75c9edf6d5278f3a6abffc8c28428d62c9c569c5b004a07c27b",
+   "selected_pin": "pins/mechanism/0.5m",
+   "notes": [
+    "K3-K1 +25.83 points, pooled 95% +17.50 to +34.58; two of three families >= +10 points; K3 60.42% below the 70% bar.",
+    "K6 35.00% and -7.50 points versus K3; degradation at K4/K6.",
+    "Donor-state intervention null: 19/32 donor, 19/32 unpatched, 19/32 same-state, 18/32 noise.",
+    "Expansion was stopped at the 500k pin by direction; generations 694 and 695 are not the selected checkpoint.",
+    "The permitted repair was not used; three independent gate conditions failed.",
+    "The natural-answer scorer was corrected after the gate. The exact accepted sentence reproduces 93/380 at K3 and 80/380 at K1; the implemented rule gives 94 and 81 with both extra cases listed. Free generation did not fall: 81 -> 94 (+3.42, 95% -1.32 to +8.16).",
+    "The frozen development panel is an exact instance subset of the held-out gate panel, so the 500K early signal was read on items the gate later scored. Recorded as a deviation; no scored number changes."
+   ],
+   "receipts": {}
+  },
+  "memory": {
+   "status": "closed_prerequisite",
+   "gate": "registered memory gate"
+  },
+  "curriculum": {
+   "status": "closed_prerequisite",
+   "gate": "registered matched-update and matched-time gate"
+  },
+  "product": {
+   "status": "closed_prerequisite",
+   "gate": "registered development, recurrence and sealed bars"
+  },
+  "docs": {
+   "status": "passed",
+   "gate": "settled receipts, guide, README, state, paper and export receipt",
+   "receipts": {
+    "guide": "4c2772a32d4e51f43fa11d9cf7b680654a9f77691583829b2b5fa89fd8b32b41",
+    "results": "a9caf5b4ea71439cb95f3f8f3dab8ecead0ef3ed93bf5f562cb75bd5be0c5ef2",
+    "store": "884f01644aef3d112bfca0562a8e5d0ce04ffa8c7026516ccee87133bdf0d3e8",
+    "paper": "88dfc25400af9f593d4c560a5015e2be821b5070b5dfad79c1d4210075f0a00f",
+    "log": "a2614184e97a91dbd8fa73ca038ce9d19c345acd21b2ecc23ea11e73517792f1",
+    "export": "6378968fb63bca8f6e9f423de062c01cdc08f19f1793b64185a1e63418b797ac"
+   },
+   "notes": [
+    "The offline export loaded from the plan directory and answered directly (35 - 18 = 17); it did not emit the requested calculator tool call, recorded as callback=false in the export receipt.",
+    "The v2.1 draft paper was rebuilt after the free-generation correction and the repair result."
+   ]
+  },
+  "repair": {
+   "status": "missed",
+   "gate": "registered development screen, then the unchanged mechanism bars on fresh paired cohorts",
+   "registration": "registration.md#amendment-1--the-permitted-repair-2026-11-29-before-the-repair-fit",
+   "receipts": {
+    "cohorts": "4faf5f354d598b768fb5161a91115df0006b62fa7b0b06735b813fe026e0ba28",
+    "diagnosis": "cee7c2f5cb90c69838b421a534a67dbb11d88b2535cb870550d2f3e38b65c2d1",
+    "patch_check": "7d657212569a20bc87432022417abe6c590c69447770f43ba57c3323818aff59",
+    "fit": "49fd4a78af1c5826d9d2bdf82b454b4c61eb85da19ac3f580f3bc6f827b4ab3e",
+    "screen_decision": "9a0b5da207f9188046b47b6b153abd633a09064f5ed2ffd904f3a83058016948",
+    "evaluation": "296284d5fb8a7673180e1b2ce38b41b655852a37c14d60bc2a2c27698e499920",
+    "eval_cases": "7364342c4e32289b9f4c2e171af8957b75ef50366268c2a1d4f29217a388d2f5",
+    "restore": "cda0ec60e3458ecf09cbd471a1aa16d940ed38d569c5a0651ada9f3e0fda22df",
+    "rescore": "a576bccfc41d06a7b15fb847fb705de3e16226635b1742a4ba3ce09efcd8e711"
+   },
+   "selected_pin": "pins/repair-child",
+   "child_manifest": "3446402536bbf29da67014f32648cab55ee221989bb80be99291272dc776109a",
+   "parent_manifest": "921e4d491c1f6f0d12e2100ee46f25fc38370e922364317cef7051a743750176",
+   "lineage": "repair/seed2141",
+   "notes": [
+    "Archived-gate parity: 24 holdout cases at K1 and 24 at K3 regenerated token for token, 0 mismatches.",
+    "Fresh diagnosis at K3: routing 56/80, ledger 4/80 (54/80 quantities, 7/80 totals), power 80/80.",
+    "Carried state after pass one is 13.5% between donor and recipient; a whole-tensor swap moves the next exit 8.8% against 121% for matched noise. Every donation is at or below unpatched.",
+    "Fit: fresh AdamW, 246-step cosine over the 250K ceiling, batch 2 ledger + 1 pair + 2 routing + 2 power + 1 preservation, 119 updates, 120,328 positions, 594.9 s, peak 3.36 GiB.",
+    "Development screen missed: ledger 4 -> 5 -> 6 of 80 (+2.5 points against +10), routing 56 -> 70, power 80. Stopped at the milestone; no ceiling run.",
+    "Locked evaluation on fresh items: parent 143/240 -> child 153/240 (+4.17 [0.00, 8.33]); routing +13.75, ledger -1.25, power 0.",
+    "Child K1 70/240 -> K3 153/240 (+34.58 [28.33, 40.83]); K3 63.75% misses the 70% bar.",
+    "K6 105/240 (43.75%) misses 50% and is -0.42 [-3.33, 2.08] against K3: degradation removed, transfer not achieved.",
+    "One-fact pairs: parent 2/40, child 3/40.",
+    "Intervention on the child is null: donation 5/32, unpatched 5/32.",
+    "Two evaluation attempts stopped on host memory pressure; the third resumed from a cached phase and completed.",
+    "One fit dispatch failed on a missing staging directory before any update; retried after the fix and charged 5 s.",
+    "Natural delivery improved in free form only: probe 51->51, free 29->38 correct and 36->61 complete. An earlier probe reading of 51->63 came from a natural panel whose seed collided with the fitting seeds; the panel was rebuilt disjoint and the build now asserts that no panel reuses a fitting lineage.",
+    "The training file's gzip container hash changed on rebuild because gzip embeds a build timestamp; the recorded batch-order hash 3a4f70d5... reproduces exactly from the current frozen rows, and content.json records the content digest.",
+    "Evaluation cost after the final re-run: 2,243 s total, 37.4 min of the 45-minute allowance."
+   ]
+  }
+ },
+ "worker_seconds": {
+  "core": {
+   "profile": 99.3,
+   "mechanism": 7957.0,
+   "broad": 0.0,
+   "eval": 0.0,
+   "verify": 0.0
+  },
+  "extension": {
+   "memory": 0,
+   "curriculum": 0,
+   "selector": 0
+  },
+  "limits": {
+   "profile": 7200,
+   "mechanism": 18000,
+   "broad": 21600,
+   "eval": 32400,
+   "verify": 7200,
+   "memory": 10800,
+   "curriculum": 10800,
+   "selector": 7200
+  }
+ },
+ "artifacts": {
+  "decoder_trainables": "8a7fc766bf934db549bc76e773eefd1cb2f7eedd2b11041014fec7292da642e5",
+  "world_cohorts": "db2b2254958689a3592286077f3ef8f3c3696328867bc2c740bbc89cb1618c5b",
+  "fit_500k": "73505f69dc70801df72db9c6abfb14c88e47f692526da626930a2633961790e6",
+  "gate": "e62de5286464f6d6d50584e923fe09d2eac68feba3a35dbfe5bbfbdb26841bcf",
+  "grades": "1d30d17df57dd75c9edf6d5278f3a6abffc8c28428d62c9c569c5b004a07c27b",
+  "worlds": "db2b2254958689a3592286077f3ef8f3c3696328867bc2c740bbc89cb1618c5b",
+  "store_receipts": "3f230e8dc39b402ae80888023b8961ce6c95f87562be4f19b566798729537607",
+  "rescore": "a576bccfc41d06a7b15fb847fb705de3e16226635b1742a4ba3ce09efcd8e711",
+  "repair_child": "3446402536bbf29da67014f32648cab55ee221989bb80be99291272dc776109a",
+  "repair_eval": "296284d5fb8a7673180e1b2ce38b41b655852a37c14d60bc2a2c27698e499920"
+ },
+ "decisions": [
+  {
+   "at": "2026-11-29",
+   "stage": "repair",
+   "decision": "missed",
+   "detail": "The one permitted repair missed its development screen (+2.5 ledger points against +10) and the unchanged mechanism bars on fresh items: K3 63.75%, K6 43.75% with -0.42 against K3, intervention null. It did raise the same weights +4.17 points overall and +13.75 on routing, and improved natural delivery.",
+   "receipt": "296284d5fb8a7673180e1b2ce38b41b655852a37c14d60bc2a2c27698e499920"
+  },
+  {
+   "at": "2026-11-29",
+   "stage": "mechanism",
+   "decision": "scorer_corrected",
+   "detail": "Natural-answer grading corrected: free generation 81 -> 94 (+3.42, 95% -1.32 to +8.16) rather than -7.37. Original gate and grades preserved.",
+   "receipt": "a576bccfc41d06a7b15fb847fb705de3e16226635b1742a4ba3ce09efcd8e711"
+  },
+  {
+   "at": "2026-11-29",
+   "stage": "mechanism",
+   "decision": "missed",
+   "detail": "Registered gate missed on absolute K3 accuracy (60.42% < 70%), K6 extrapolation (35.00%, -7.50 points vs K3) and the donor-state intervention (0.0 donor-unpatched). Extra depth improved three-transition endpoints +25.83 points.",
+   "receipt": "e62de5286464f6d6d50584e923fe09d2eac68feba3a35dbfe5bbfbdb26841bcf"
+  },
+  {
+   "at": "2026-11-29",
+   "stage": "mechanism",
+   "decision": "expansion_stopped",
+   "detail": "The registered early signal passed at 500k; expansion began and was stopped at the 500k pin by run direction. Later generations 694/695 were not selected.",
+   "receipt": "73505f69dc70801df72db9c6abfb14c88e47f692526da626930a2633961790e6"
+  },
+  {
+   "at": "2026-11-29",
+   "stage": "memory|curriculum|product",
+   "decision": "closed_prerequisite",
+   "detail": "The mechanism prerequisite failed; no memory, curriculum or product cohort was opened."
+  }
+ ]
 }

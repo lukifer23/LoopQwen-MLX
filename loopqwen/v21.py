@@ -190,17 +190,21 @@ class V21Model(LoopedModel):
             registers = self.registers.write(registers, h)
         return h, registers
 
-    def hidden(self, ids, cache=None, window_size=None, observer=None):
+    def hidden(self, ids, cache=None, window_size=None, observer=None, patch=None):
         if cache is not None:
             cache.validate(self, window_size)
         h = self.text.model.embed_tokens(ids)
         anchor = self.prelude(h, cache, window_size)
         h = anchor
+        if patch is not None:
+            h = patch(h, -1)
         registers = self.registers.initial_state(anchor) if self.registers else None
         for physical in range(self.span.passes):
             h, registers = self._pass(
                 h, anchor, registers, physical, cache, window_size
             )
+            if patch is not None:
+                h = patch(h, physical)
             if observer is not None:
                 observer("exit", physical, h)
         return self.coda(h, cache, window_size)
@@ -210,6 +214,8 @@ class V21Model(LoopedModel):
         h = self.text.model.embed_tokens(ids)
         anchor = self.prelude(h)
         h = anchor
+        if patch is not None:
+            h = patch(h, -1)
         registers = self.registers.initial_state(anchor) if self.registers else None
         states = []
         for physical in range(passes):
@@ -221,8 +227,8 @@ class V21Model(LoopedModel):
             states.append(h)
         return anchor, states
 
-    def __call__(self, ids, cache=None):
-        return self.project(self.hidden(ids, cache))
+    def __call__(self, ids, cache=None, patch=None):
+        return self.project(self.hidden(ids, cache, patch=patch))
 
 
 def locate(layer, name):

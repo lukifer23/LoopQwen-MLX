@@ -200,6 +200,11 @@ def allocated_bytes(path):
     return os.lstat(path).st_blocks * 512
 
 
+def publish_due(step, *, cadence=16, boundary=False):
+    """Bounded checkpoint publication: every ``cadence`` updates or at a boundary."""
+    return bool(boundary) or (cadence > 0 and step % cadence == 0)
+
+
 def merge_config(config=None):
     merged = json.loads(json.dumps(DEFAULT_CONFIG))
     if config:
@@ -829,7 +834,7 @@ class Store:
                     path,
                     "generation",
                     recipe=f"generation:{lineage}:{step}:{name}",
-                    protected=True,
+                    protected=False,
                 )
             manifest = self.publish_manifest(
                 f"generations/{lineage}/{step}", shas, meta=payload, protected=True
@@ -876,9 +881,15 @@ class Store:
                 "SELECT manifest FROM refs WHERE name LIKE 'pins/%'"
             ).fetchall()
         }
+        retired = []
         for item in self.generations(lineage)[keep:]:
             if item["sha"] in pinned:
                 continue
+            files = {}
+            try:
+                files = self.read_manifest(item["sha"])["files"]
+            except StoreError:
+                files = {}
             with self._lock:
                 self.db.execute("DELETE FROM manifests WHERE sha=?", (item["sha"],))
                 self.db.execute(
@@ -888,6 +899,84 @@ class Store:
             path = self._manifest_path(item["name"], item["sha"])
             path.unlink(missing_ok=True)
             self._event("generation_retired", {"lineage": lineage, "manifest": item["sha"]})
+            retired.append(
+                self.retire_generation_files(
+                    item["sha"], files, reason=f"retained rotation in {lineage}"
+                )
+            )
+        return retired
+
+    def retire_generation_files(self, manifest, files, *, reason=""):
+        """Release the tensors of one retired generation, after every safety check.
+
+        A blob is released only when no live reference reaches it, no manifest still
+        lists it, no reader lease names it, it is not marked protected evidence, and
+        its kind is a generation. Anything else is reported as blocked and kept.
+        """
+        reason = reason or "retired generation"
+        reachable = self._reachable()[1]
+        leased = self.leased_shas()
+        released = []
+        blocked = []
+        with self.writer():
+            for name, sha in sorted(files.items()):
+                row = self.blob_info(sha)
+                path = self._blob_path(sha)
+                if row is None:
+                    blocked.append({"sha": sha, "reason": "absent from the index"})
+                    continue
+                if row["protected"]:
+                    blocked.append({"sha": sha, "reason": "protected"})
+                    continue
+                if row["kind"] != "generation":
+                    blocked.append({"sha": sha, "reason": "kind " + str(row["kind"])})
+                    continue
+                if sha in leased:
+                    blocked.append({"sha": sha, "reason": "leased"})
+                    continue
+                if sha in reachable:
+                    blocked.append({"sha": sha, "reason": "reachable from a live ref"})
+                    continue
+                shared = self.db.execute(
+                    "SELECT COUNT(*) c FROM manifest_files WHERE sha=?", (sha,)
+                ).fetchone()["c"]
+                if shared:
+                    blocked.append({"sha": sha, "reason": "listed by a live manifest"})
+                    continue
+                if not path.is_file():
+                    continue
+                target = self._path("quarantine", f"{sha}.{uuid.uuid4().hex[:12]}")
+                self._event(
+                    "generation_release",
+                    {"manifest": manifest, "sha": sha, "path": str(target), "reason": reason},
+                )
+                os.replace(path, target)
+                fsync_dir(path.parent)
+                try:
+                    target.unlink()
+                except OSError:
+                    pass
+                with self._lock:
+                    self.db.execute("DELETE FROM blobs WHERE sha=?", (sha,))
+                    self.db.commit()
+                released.append({"path": name, "sha": sha, "bytes": row["bytes"]})
+        if released:
+            self._event(
+                "generation_released",
+                {
+                    "manifest": manifest,
+                    "reason": reason,
+                    "blobs": len(released),
+                    "bytes": sum(item["bytes"] for item in released),
+                },
+            )
+        return {
+            "manifest": manifest,
+            "reason": reason,
+            "released": released,
+            "blocked": blocked,
+            "bytes": sum(item["bytes"] for item in released),
+        }
 
     def quarantine_corrupt(self, manifest):
         """Move bytes that no longer match their manifest hash out of the live store."""
@@ -983,6 +1072,211 @@ class Store:
         }
         self._event("rollback", payload)
         return payload
+
+    # -------------------------------------------------------------- retention
+    def _generation_recipe(self, recipe):
+        if not recipe or not recipe.startswith("generation:"):
+            return None
+        parts = recipe.split(":")
+        if len(parts) < 4:
+            return None
+        return {
+            "lineage": ":".join(parts[1:-2]),
+            "step": parts[-2],
+            "name": parts[-1],
+        }
+
+    def retained_generations(self):
+        """Verified generations still reachable from a ref, grouped by lineage."""
+        manifests, _ = self._reachable()
+        grouped = {}
+        for sha in manifests:
+            try:
+                body = self.read_manifest(sha)
+            except StoreError:
+                continue
+            lineage = body["meta"].get("lineage")
+            if lineage and body["name"].startswith("generations/"):
+                grouped.setdefault(lineage, set()).add(sha)
+        return {lineage: sorted(items) for lineage, items in grouped.items()}
+
+    def retention_plan(self, *, keep=None):
+        """Propose orphaned generation tensors that may be reclaimed. Never mutates."""
+        keep = self.config["generations_per_lineage"] if keep is None else keep
+        _, reachable = self._reachable()
+        leased = self.leased_shas()
+        retained = self.retained_generations()
+        candidates = []
+        blocked = []
+        legacy = []
+        generations = 0
+        for row in self.db.execute("SELECT * FROM blobs ORDER BY bytes DESC"):
+            if row["kind"] != "generation":
+                continue
+            generations += 1
+            sha = row["sha"]
+            path = self._blob_path(sha)
+            parsed = self._generation_recipe(row["recipe"])
+            held = retained.get(parsed["lineage"], []) if parsed else []
+            if (
+                row["protected"]
+                and sha not in reachable
+                and sha not in leased
+                and parsed is not None
+                and len(held) >= keep
+                and not self.db.execute(
+                    "SELECT COUNT(*) c FROM manifest_files WHERE sha=?", (sha,)
+                ).fetchone()["c"]
+                and path.is_file()
+            ):
+                legacy.append(
+                    {
+                        "sha": sha,
+                        "bytes": row["bytes"],
+                        "lineage": parsed["lineage"],
+                        "step": parsed["step"],
+                    }
+                )
+                continue
+            if sha in reachable:
+                blocked.append({"sha": sha, "reason": "reachable from a live ref"})
+                continue
+            if row["protected"]:
+                blocked.append({"sha": sha, "reason": "protected"})
+                continue
+            if sha in leased:
+                blocked.append({"sha": sha, "reason": "leased"})
+                continue
+            shared = self.db.execute(
+                "SELECT COUNT(*) c FROM manifest_files WHERE sha=?", (sha,)
+            ).fetchone()["c"]
+            if shared:
+                blocked.append({"sha": sha, "reason": "listed by a live manifest"})
+                continue
+            if parsed is None:
+                blocked.append({"sha": sha, "reason": "no recorded lineage"})
+                continue
+            if len(held) < keep:
+                blocked.append(
+                    {
+                        "sha": sha,
+                        "reason": (
+                            f"lineage {parsed['lineage']} retains {len(held)} of"
+                            f" {keep} generations"
+                        ),
+                    }
+                )
+                continue
+            if not path.is_file():
+                continue
+            candidates.append(
+                {
+                    "sha": sha,
+                    "bytes": row["bytes"],
+                    "allocated": allocated_bytes(path),
+                    "lineage": parsed["lineage"],
+                    "step": parsed["step"],
+                    "recipe": row["recipe"],
+                }
+            )
+        by_lineage = {}
+        for item in candidates:
+            entry = by_lineage.setdefault(
+                item["lineage"], {"blobs": 0, "bytes": 0, "steps": set()}
+            )
+            entry["blobs"] += 1
+            entry["bytes"] += item["bytes"]
+            entry["steps"].add(item["step"])
+        for entry in by_lineage.values():
+            entry["steps"] = sorted(entry["steps"], key=lambda value: int(value))
+        return {
+            "at": utc(),
+            "keep": keep,
+            "generation_blobs": generations,
+            "candidates": candidates,
+            "candidate_bytes": sum(item["bytes"] for item in candidates),
+            "candidate_allocated": sum(item["allocated"] for item in candidates),
+            "legacy_protected": legacy[:400],
+            "legacy_protected_orphans": len(legacy),
+            "legacy_protected_bytes": sum(item["bytes"] for item in legacy),
+            "legacy_protected_steps": {
+                lineage: sorted(
+                    {item["step"] for item in legacy if item["lineage"] == lineage},
+                    key=int,
+                )
+                for lineage in {item["lineage"] for item in legacy}
+            },
+            "by_lineage": by_lineage,
+            "blocked": blocked[:200],
+            "blocked_count": len(blocked),
+            "retained_generations": {
+                lineage: len(items) for lineage, items in retained.items()
+            },
+            "space": self.space(),
+        }
+
+    def retention_apply(self, plan):
+        """Reclaim proposed orphan tensors. Journals every step; safe to interrupt."""
+        with self.writer(), self.maintenance():
+            reachable = self._reachable()[1]
+            leased = self.leased_shas()
+            retained = self.retained_generations()
+            keep = plan.get("keep", self.config["generations_per_lineage"])
+            applied = []
+            refused = []
+            for candidate in plan["candidates"]:
+                sha = candidate["sha"]
+                row = self.blob_info(sha)
+                if row is None:
+                    continue
+                parsed = self._generation_recipe(row["recipe"])
+                reasons = []
+                if sha in reachable:
+                    reasons.append("reachable from a live ref")
+                if row["protected"]:
+                    reasons.append("protected")
+                if row["kind"] != "generation":
+                    reasons.append("kind " + str(row["kind"]))
+                if sha in leased:
+                    reasons.append("leased")
+                if self.db.execute(
+                    "SELECT COUNT(*) c FROM manifest_files WHERE sha=?", (sha,)
+                ).fetchone()["c"]:
+                    reasons.append("listed by a live manifest")
+                if parsed is None:
+                    reasons.append("no recorded lineage")
+                elif len(retained.get(parsed["lineage"], [])) < keep:
+                    reasons.append("lineage retains too few generations")
+                if reasons:
+                    refused.append({"sha": sha, "reason": ", ".join(reasons)})
+                    continue
+                path = self._blob_path(sha)
+                if not path.is_file():
+                    continue
+                target = self._path("quarantine", f"{sha}.{uuid.uuid4().hex[:12]}")
+                self.require_owned(path)
+                self._event("retention_quarantine", {"sha": sha, "path": str(target)})
+                os.replace(path, target)
+                fsync_dir(path.parent)
+                if self._fault == "cleanup":
+                    os._exit(9)
+                try:
+                    target.unlink()
+                except OSError:
+                    pass
+                with self._lock:
+                    self.db.execute("DELETE FROM blobs WHERE sha=?", (sha,))
+                    self.db.commit()
+                applied.append({"sha": sha, "bytes": candidate["bytes"]})
+            receipt = {
+                "at": utc(),
+                "applied": applied,
+                "bytes": sum(item["bytes"] for item in applied),
+                "refused": refused,
+                "space": self.space(),
+            }
+            self._event("retention", receipt)
+            return receipt
 
     # ------------------------------------------------------------------ import
     def import_tree(self, source, name, *, kind="import", include=None, exclude=None,

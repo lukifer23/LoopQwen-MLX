@@ -20,7 +20,7 @@ from loopqwen.evaluation.mechanism import unpack
 from loopqwen.io import digest, read, save
 from loopqwen.kernels.gdn_backend import select
 from loopqwen.ordinary_model import ordinary
-from loopqwen.store import Store, load_config
+from loopqwen.store import Store, load_config, publish_due
 from loopqwen.training.optimizers import optimizer
 from loopqwen.v21 import READOUT_FIELDS, install
 from loopqwen.v21_eval import quick_signal
@@ -34,6 +34,7 @@ ANNEAL_START = 350_000
 EXPAND_POSITIONS = 1_000_000
 BATCH = 8
 STEPS = 1200
+PUBLISH_CADENCE = 16
 
 
 def load_worlds():
@@ -355,7 +356,12 @@ def train(guard, *, fresh=False):
             log_cursor += 1
             state["log_cursor"] = log_cursor
             state["log_sha"] = digest(log_path)
-            if state["step"] % 16 == 0 or state["positions"] >= MILESTONE_POSITIONS:
+            if publish_due(
+                state["step"],
+                cadence=PUBLISH_CADENCE,
+                boundary=state["positions"] >= MILESTONE_POSITIONS
+                and not state.get("pinned"),
+            ):
                 pin = (
                     "mechanism-0.5m"
                     if state["positions"] >= MILESTONE_POSITIONS and not state.get("pinned")

@@ -1,0 +1,62 @@
+{
+  "screens": {
+    "60000": {
+      "boundary": 60000,
+      "metric": "complete ledger answers = both stock and total correct",
+      "ledger_correct": 0.0625,
+      "parent_ledger_correct": 0.05,
+      "ledger_gain": 0.012499999999999997,
+      "ledger_counts": {
+        "child": 5,
+        "parent": 4,
+        "total": 80
+      },
+      "routing": {
+        "child": 70,
+        "parent": 56
+      },
+      "power": {
+        "child": 80,
+        "parent": 80
+      },
+      "family_loss": {
+        "routing": -0.175,
+        "power": 0.0
+      },
+      "advance": false,
+      "rule": "ledger complete answers at least +10 points with at most 5 points lost on routing and power"
+    },
+    "120000": {
+      "boundary": 120000,
+      "metric": "complete ledger answers = both stock and total correct",
+      "ledger_correct": 0.075,
+      "parent_ledger_correct": 0.05,
+      "ledger_gain": 0.024999999999999994,
+      "ledger_counts": {
+        "child": 6,
+        "parent": 4,
+        "total": 80
+      },
+      "routing": {
+        "child": 70,
+        "parent": 56
+      },
+      "power": {
+        "child": 80,
+        "parent": 80
+      },
+      "family_loss": {
+        "routing": -0.175,
+        "power": 0.0
+      },
+      "advance": false,
+      "rule": "ledger complete answers at least +10 points with at most 5 points lost on routing and power"
+    }
+  },
+  "decision": "stop at the 120,000-position milestone",
+  "note": "The in-loop screen recorded the ledger 'complete' flag, which the structured probe sets for both parent and child by construction, so the stored advance flag could not discriminate. This receipt recomputes the registered signal from the same saved cases using complete-and-correct answers. The stopping decision is unchanged: +2.5 points against a +10-point bar.",
+  "selected": "3446402536bbf29da67014f32648cab55ee221989bb80be99291272dc776109a",
+  "seconds": 594.8985089580528,
+  "positions": 120328,
+  "state_positions": 13929
+}

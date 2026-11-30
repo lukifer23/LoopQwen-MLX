@@ -114,6 +114,41 @@ moments restored from a published generation, the stored next-update gradient
 replayed, and every model and optimizer tensor matched the uninterrupted control
 exactly. [Decoder qualification](measurements/loopqwen-v21/decoder/qualification.json)
 
+## Generation retention
+
+A published generation leaves its tensors behind when the writer rotates it out of the
+retained window. The original writer deleted the retired manifest and its index rows and
+left every tensor marked protected, so cleanup could never see the bytes again. The
+writer now releases a retired generation's tensors through one checked path. A blob is
+released only when all of the following hold:
+
+- no live reference reaches it, including `pins/*` and every `previous_manifest` edge;
+- no surviving manifest still lists it, so shared content is never removed;
+- no active reader lease names it;
+- it is not marked protected evidence, and its kind is `generation`;
+- its lineage still retains at least `generations_per_lineage` verified generations.
+
+Publication is bounded: every eight updates plus each milestone and stop boundary,
+instead of every update after the half-million milestone.
+
+```sh
+.venv/bin/python -m scripts.loopqwen_store retention plan --output outputs/retention.json
+.venv/bin/python -m scripts.loopqwen_store retention apply --plan outputs/retention.json
+```
+
+The plan is read-only. It separates three groups: eligible candidates, blocked blobs
+with a reason each, and `legacy_protected` orphans — generation tensors that are
+otherwise reclaimable but still carry the old permanent protection. The apply step
+rechecks every condition under the writer and maintenance locks, quarantines by rename
+and only then unlinks.
+
+The v2.1 store measured **751 generation blobs**. Of these, **708 are legacy protected
+orphans totalling 8.26 GB** left by the original writer across steps 16–693 of
+`mechanism/seed2141`, 41 are reachable from live references and 2 are protected without
+being otherwise eligible. This sprint publishes the dry run and leaves the historical
+bytes in place; reclaiming the legacy group requires an explicit protection
+reclassification that no run has made.
+
 ## Backups
 
 `restic` is supported through an explicitly configured repository with 7 daily, 4

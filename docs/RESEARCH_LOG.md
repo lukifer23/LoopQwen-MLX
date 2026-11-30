@@ -1,5 +1,43 @@
 # Research ledger
 
+## November 29, 2026 · The v2.1 repair misses, and the carried state turns out to be context
+
+The one permitted repair started from the pinned step-491 checkpoint in its own lineage
+and supervised the successive ledger states through the ordinary vocabulary head at exits
+1..T-1, on one to three transitions only. Its development screen gained **+2.5 points** of
+complete ledger answers against a +10-point bar (4 -> 6 of 80) with routing +17.5 and power
+unchanged, so the run stopped at the 120,000-position milestone instead of advancing to
+250,000. On fresh cohorts that share no lineage with any earlier panel the locked child
+scored **153/240 at K3 against the parent's 143/240 (+4.17, 95% +0.00 to +8.33)**, almost
+all of it routing (57 -> 68), with ledger unchanged (6 -> 5) and one-fact pairs at 3/40
+against 2/40. Extra depth still helps up to the trained depth (+34.58 [+28.33, +40.83]) but
+K3 reaches 63.75% against the 70% bar, unseen six-transition cases stay at 43.75%, and K6
+is flat against K3 (−0.42 [−3.33, +2.08]) instead of 7.5 points worse. Natural delivery
+improved in free form only: the natural probe was flat (51 -> 51) and free generation rose from 29 -> 38 correct with 36 -> 61 complete.
+Two misses close the mechanism, memory, curriculum and recurrent product claims.
+
+The same sprint makes the carried-state result mechanical rather than ambiguous. Donor and
+recipient states after pass one are only **13.5% apart**; replacing the whole carried tensor
+moves the next exit by 8.8% while matched-norm noise moves it 121%, and no donation beats
+unpatched on the implied endpoint. The depth effect is therefore a repeated read of a
+context-dominated state, not a state transition.
+
+A third correction came from the sprint itself: the first natural panel was generated from a seed
+that collided with the fitting seeds, so its 51→63 probe reading was measured on training
+lineages. The panel was rebuilt disjoint, the assertion that no panel reuses a fitting lineage
+is now part of the cohort build, and the corrected reading is flat at 51→51.
+
+Two published readings are corrected. A scorer that only recognised the words
+`INFEASIBLE`/`UNBALANCED` had scored the sentence the natural power prompt asks for as a
+failure: free generation is 81 -> 94 (+3.42 [−1.32, +8.16]), not −7.37. The original gate
+and grades are untouched and the rescore is a separate receipt. Separately, the frozen
+development panel turned out to be an exact instance subset of the held-out gate panel, so
+the 500K early signal was read on items the gate later scored; this is recorded as a
+deviation and every repair panel used new seeds. Storage retention was defective and is
+fixed: retired tensors are released only after live-ref, pin, shared-content, lease and
+protected-evidence checks, and a dry run finds 708 legacy protected orphans (8.26 GB) left
+in place. [Results](LOOPQWEN_V21_RESULTS.md) · [Rescore](measurements/loopqwen-v21/mechanism/rescore.json) · [Evaluation](measurements/loopqwen-v21/repair/eval.json) · [Retention](measurements/loopqwen-v21/storage/retention-plan.json)
+
 ## November 29, 2026 · LoopQwen v2.1 mechanism gate misses
 
 A 4-12-8 recurrent decoder trained from untouched Base to 500,853 positions solved

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "seeds": {
+    "train": 6100,
+    "dev": 6200,
+    "eval": 6300,
+    "natural": 8100,
+    "pairs": 6500
+  },
+  "per_family_transitions": 224,
+  "counts": {
+    "repair-train": 2675,
+    "repair-dev": 240,
+    "repair-eval-3": 240,
+    "repair-eval-6": 240,
+    "repair-eval-pairs": 40,
+    "repair-natural": 100
+  },
+  "pairs": 32,
+  "files": {
+    "repair-train": "e50db4084215bedf6dbd5c53cd08e3d3456b91614ce702365f34e467e6f493b9",
+    "repair-dev": "0207bd0071cb8cb8d3ce913ea7b86feba270012ce6f6abe1ba19f79c03eaab36",
+    "repair-eval-3": "e4f75dda1d5450c9a1c4c392033495f5aada67dbf8da42b60b46259cadb1c540",
+    "repair-eval-6": "9a8a43dcd53c08a8079d5e47f7152cc3d3e17c431c1e06177e32675983090d91",
+    "repair-eval-pairs": "282187b8fa31f13d8caf22788a0c889e947dec07c65ebbb672afc23d8be224d1",
+    "repair-natural": "4c3e48539368747a04ced93fa87db4d2c17e5fbb5d0d754b700f10e7a179695e",
+    "repair-pairs": "c5a0e843dae1a88d92340111c5b00a39b8ef1cfb2a7269b6f95e92cca7f511fa"
+  },
+  "state_target": "STATE k/T: qty=a,b,c | price=p,q,r | value=u,v,w | total=t",
+  "split": "Repair panels come from seeds disjoint from the parent train, dev, holdout, natural and intervention cohorts. Fitting cases are one to three transitions; six-transition cases exist only for evaluation.",
+  "verifier": {
+    "module_sha256": "438cfddee23eaab785f5af2b589f41ba501e19597155b0c4d5aa022ac5c3633d",
+    "module_bytes": 102614,
+    "wasmtime": "51.0.0",
+    "abi_version": 1,
+    "fuel": 50000000,
+    "wall_seconds": 2.0,
+    "memory_bytes": 67108864,
+    "input_cap": 65536,
+    "output_cap": 262144,
+    "imports": []
+  },
+  "verifier_rows": 3535,
+  "git": "6f801accf48368938be8cb23a9ad560f14e07212"
+}

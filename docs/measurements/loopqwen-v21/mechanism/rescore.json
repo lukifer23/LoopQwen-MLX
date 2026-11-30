@@ -1,0 +1,714 @@
+{
+  "source": {
+    "grades": "docs/measurements/loopqwen-v21/mechanism/grades.json.gz",
+    "grades_sha256": "1d30d17df57dd75c9edf6d5278f3a6abffc8c28428d62c9c569c5b004a07c27b",
+    "generation": "921e4d491c1f6f0d12e2100ee46f25fc38370e922364317cef7051a743750176",
+    "original_gate_preserved": true,
+    "cases": "docs/measurements/loopqwen-v21/mechanism/rescore-cases.json.gz",
+    "cases_sha256": "9ca798532259012ee2363920594bcfaa783be1da5f6f2a7b3daffbdcbfee1dc5"
+  },
+  "natural_free": {
+    "1": {
+      "overall": {
+        "correct": 81,
+        "complete": 176,
+        "total": 380,
+        "correct_rate": 0.2131578947368421,
+        "complete_rate": 0.4631578947368421
+      },
+      "families": {
+        "routing": {
+          "correct": 71,
+          "complete": 115,
+          "total": 120
+        },
+        "ledger": {
+          "correct": 5,
+          "complete": 50,
+          "total": 140
+        },
+        "power": {
+          "correct": 5,
+          "complete": 11,
+          "total": 120
+        }
+      },
+      "classes": {
+        "complete": 176,
+        "incomplete": 184,
+        "answered": 20
+      }
+    },
+    "3": {
+      "overall": {
+        "correct": 94,
+        "complete": 146,
+        "total": 380,
+        "correct_rate": 0.24736842105263157,
+        "complete_rate": 0.38421052631578945
+      },
+      "families": {
+        "routing": {
+          "correct": 51,
+          "complete": 62,
+          "total": 120
+        },
+        "ledger": {
+          "correct": 1,
+          "complete": 8,
+          "total": 140
+        },
+        "power": {
+          "correct": 42,
+          "complete": 76,
+          "total": 120
+        }
+      },
+      "classes": {
+        "incomplete": 214,
+        "complete": 146,
+        "answered": 20
+      }
+    }
+  },
+  "natural_probe": {
+    "1": {
+      "overall": {
+        "correct": 165,
+        "complete": 360,
+        "total": 380,
+        "correct_rate": 0.4342105263157895,
+        "complete_rate": 0.9473684210526315
+      },
+      "families": {
+        "routing": {
+          "correct": 79,
+          "complete": 120,
+          "total": 120
+        },
+        "ledger": {
+          "correct": 11,
+          "complete": 120,
+          "total": 140
+        },
+        "power": {
+          "correct": 75,
+          "complete": 120,
+          "total": 120
+        }
+      },
+      "classes": {
+        "complete": 360,
+        "answered": 20
+      }
+    },
+    "3": {
+      "overall": {
+        "correct": 176,
+        "complete": 353,
+        "total": 380,
+        "correct_rate": 0.4631578947368421,
+        "complete_rate": 0.9289473684210526
+      },
+      "families": {
+        "routing": {
+          "correct": 79,
+          "complete": 115,
+          "total": 120
+        },
+        "ledger": {
+          "correct": 15,
+          "complete": 120,
+          "total": 140
+        },
+        "power": {
+          "correct": 82,
+          "complete": 118,
+          "total": 120
+        }
+      },
+      "classes": {
+        "complete": 353,
+        "incomplete": 7,
+        "answered": 20
+      }
+    }
+  },
+  "holdout": {
+    "1": {
+      "overall": {
+        "correct": 340,
+        "complete": 714,
+        "total": 720,
+        "correct_rate": 0.4722222222222222,
+        "complete_rate": 0.9916666666666667
+      },
+      "families": {
+        "routing": {
+          "correct": 168,
+          "complete": 234,
+          "total": 240
+        },
+        "ledger": {
+          "correct": 22,
+          "complete": 240,
+          "total": 240
+        },
+        "power": {
+          "correct": 150,
+          "complete": 240,
+          "total": 240
+        }
+      },
+      "classes": {
+        "complete": 714,
+        "incomplete": 6
+      }
+    },
+    "2": {
+      "overall": {
+        "correct": 214,
+        "complete": 358,
+        "total": 360,
+        "correct_rate": 0.5944444444444444,
+        "complete_rate": 0.9944444444444445
+      },
+      "families": {
+        "routing": {
+          "correct": 94,
+          "complete": 118,
+          "total": 120
+        },
+        "ledger": {
+          "correct": 17,
+          "complete": 120,
+          "total": 120
+        },
+        "power": {
+          "correct": 103,
+          "complete": 120,
+          "total": 120
+        }
+      },
+      "classes": {
+        "complete": 358,
+        "incomplete": 2
+      }
+    },
+    "3": {
+      "overall": {
+        "correct": 413,
+        "complete": 711,
+        "total": 720,
+        "correct_rate": 0.5736111111111111,
+        "complete_rate": 0.9875
+      },
+      "families": {
+        "routing": {
+          "correct": 175,
+          "complete": 231,
+          "total": 240
+        },
+        "ledger": {
+          "correct": 33,
+          "complete": 240,
+          "total": 240
+        },
+        "power": {
+          "correct": 205,
+          "complete": 240,
+          "total": 240
+        }
+      },
+      "classes": {
+        "complete": 711,
+        "incomplete": 9
+      }
+    },
+    "4": {
+      "overall": {
+        "correct": 190,
+        "complete": 356,
+        "total": 360,
+        "correct_rate": 0.5277777777777778,
+        "complete_rate": 0.9888888888888889
+      },
+      "families": {
+        "routing": {
+          "correct": 84,
+          "complete": 116,
+          "total": 120
+        },
+        "ledger": {
+          "correct": 12,
+          "complete": 120,
+          "total": 120
+        },
+        "power": {
+          "correct": 94,
+          "complete": 120,
+          "total": 120
+        }
+      },
+      "classes": {
+        "complete": 356,
+        "incomplete": 4
+      }
+    },
+    "6": {
+      "overall": {
+        "correct": 237,
+        "complete": 708,
+        "total": 720,
+        "correct_rate": 0.32916666666666666,
+        "complete_rate": 0.9833333333333333
+      },
+      "families": {
+        "routing": {
+          "correct": 132,
+          "complete": 229,
+          "total": 240
+        },
+        "ledger": {
+          "correct": 15,
+          "complete": 239,
+          "total": 240
+        },
+        "power": {
+          "correct": 90,
+          "complete": 240,
+          "total": 240
+        }
+      },
+      "classes": {
+        "complete": 708,
+        "incomplete": 12
+      }
+    }
+  },
+  "audit": {
+    "natural_free_3": {
+      "checks": {
+        "wrong_infeasibility_claims": 34,
+        "contradictory": 0,
+        "incomplete": 214,
+        "verdict_with_detail": 0,
+        "parsed_only_total": 0
+      },
+      "ledger": {
+        "cases": 120,
+        "stock_correct": 9,
+        "total_correct": 1,
+        "complete": 8,
+        "correct": 1,
+        "line_value_answers_observable": 0,
+        "line_value_correct": 0,
+        "line_value_expected": 0
+      },
+      "power": {
+        "gold_infeasible": {
+          "correct": 42,
+          "complete": 42,
+          "total": 45,
+          "wrong_infeasibility_claims": 0
+        },
+        "gold_feasible": {
+          "correct": 0,
+          "complete": 34,
+          "total": 75,
+          "wrong_infeasibility_claims": 34
+        },
+        "by_transitions": {
+          "1": {
+            "correct": 0,
+            "total": 40
+          },
+          "3": {
+            "correct": 22,
+            "total": 40
+          },
+          "6": {
+            "correct": 20,
+            "total": 40
+          }
+        }
+      }
+    }
+  },
+  "pairing": {
+    "natural_free": {
+      "ok": true,
+      "n": 380,
+      "label": "natural_free 1-3"
+    },
+    "natural_probe": {
+      "ok": true,
+      "n": 380,
+      "label": "natural_probe 1-3"
+    },
+    "holdout": {
+      "ok": true,
+      "n": 720,
+      "label": "holdout 3-6"
+    }
+  },
+  "holdout_by_transition": {
+    "1": {
+      "1": {
+        "pooled": {
+          "correct": 167,
+          "total": 240
+        },
+        "families": {
+          "routing": {
+            "correct": 78,
+            "total": 80
+          },
+          "ledger": {
+            "correct": 9,
+            "total": 80
+          },
+          "power": {
+            "correct": 80,
+            "total": 80
+          }
+        }
+      },
+      "3": {
+        "pooled": {
+          "correct": 83,
+          "total": 240
+        },
+        "families": {
+          "routing": {
+            "correct": 39,
+            "total": 80
+          },
+          "ledger": {
+            "correct": 8,
+            "total": 80
+          },
+          "power": {
+            "correct": 36,
+            "total": 80
+          }
+        }
+      },
+      "6": {
+        "pooled": {
+          "correct": 90,
+          "total": 240
+        },
+        "families": {
+          "routing": {
+            "correct": 51,
+            "total": 80
+          },
+          "ledger": {
+            "correct": 5,
+            "total": 80
+          },
+          "power": {
+            "correct": 34,
+            "total": 80
+          }
+        }
+      }
+    },
+    "2": {
+      "1": {
+        "pooled": {
+          "correct": 86,
+          "total": 120
+        },
+        "families": {
+          "routing": {
+            "correct": 36,
+            "total": 40
+          },
+          "ledger": {
+            "correct": 10,
+            "total": 40
+          },
+          "power": {
+            "correct": 40,
+            "total": 40
+          }
+        }
+      },
+      "3": {
+        "pooled": {
+          "correct": 65,
+          "total": 120
+        },
+        "families": {
+          "routing": {
+            "correct": 31,
+            "total": 40
+          },
+          "ledger": {
+            "correct": 5,
+            "total": 40
+          },
+          "power": {
+            "correct": 29,
+            "total": 40
+          }
+        }
+      },
+      "6": {
+        "pooled": {
+          "correct": 63,
+          "total": 120
+        },
+        "families": {
+          "routing": {
+            "correct": 27,
+            "total": 40
+          },
+          "ledger": {
+            "correct": 2,
+            "total": 40
+          },
+          "power": {
+            "correct": 34,
+            "total": 40
+          }
+        }
+      }
+    },
+    "3": {
+      "1": {
+        "pooled": {
+          "correct": 166,
+          "total": 240
+        },
+        "families": {
+          "routing": {
+            "correct": 67,
+            "total": 80
+          },
+          "ledger": {
+            "correct": 19,
+            "total": 80
+          },
+          "power": {
+            "correct": 80,
+            "total": 80
+          }
+        }
+      },
+      "3": {
+        "pooled": {
+          "correct": 145,
+          "total": 240
+        },
+        "families": {
+          "routing": {
+            "correct": 56,
+            "total": 80
+          },
+          "ledger": {
+            "correct": 9,
+            "total": 80
+          },
+          "power": {
+            "correct": 80,
+            "total": 80
+          }
+        }
+      },
+      "6": {
+        "pooled": {
+          "correct": 102,
+          "total": 240
+        },
+        "families": {
+          "routing": {
+            "correct": 52,
+            "total": 80
+          },
+          "ledger": {
+            "correct": 5,
+            "total": 80
+          },
+          "power": {
+            "correct": 45,
+            "total": 80
+          }
+        }
+      }
+    },
+    "4": {
+      "1": {
+        "pooled": {
+          "correct": 81,
+          "total": 120
+        },
+        "families": {
+          "routing": {
+            "correct": 32,
+            "total": 40
+          },
+          "ledger": {
+            "correct": 9,
+            "total": 40
+          },
+          "power": {
+            "correct": 40,
+            "total": 40
+          }
+        }
+      },
+      "3": {
+        "pooled": {
+          "correct": 60,
+          "total": 120
+        },
+        "families": {
+          "routing": {
+            "correct": 27,
+            "total": 40
+          },
+          "ledger": {
+            "correct": 2,
+            "total": 40
+          },
+          "power": {
+            "correct": 31,
+            "total": 40
+          }
+        }
+      },
+      "6": {
+        "pooled": {
+          "correct": 49,
+          "total": 120
+        },
+        "families": {
+          "routing": {
+            "correct": 25,
+            "total": 40
+          },
+          "ledger": {
+            "correct": 1,
+            "total": 40
+          },
+          "power": {
+            "correct": 23,
+            "total": 40
+          }
+        }
+      }
+    },
+    "6": {
+      "1": {
+        "pooled": {
+          "correct": 59,
+          "total": 240
+        },
+        "families": {
+          "routing": {
+            "correct": 53,
+            "total": 80
+          },
+          "ledger": {
+            "correct": 6,
+            "total": 80
+          },
+          "power": {
+            "correct": 0,
+            "total": 80
+          }
+        }
+      },
+      "3": {
+        "pooled": {
+          "correct": 94,
+          "total": 240
+        },
+        "families": {
+          "routing": {
+            "correct": 43,
+            "total": 80
+          },
+          "ledger": {
+            "correct": 7,
+            "total": 80
+          },
+          "power": {
+            "correct": 44,
+            "total": 80
+          }
+        }
+      },
+      "6": {
+        "pooled": {
+          "correct": 84,
+          "total": 240
+        },
+        "families": {
+          "routing": {
+            "correct": 36,
+            "total": 80
+          },
+          "ledger": {
+            "correct": 2,
+            "total": 80
+          },
+          "power": {
+            "correct": 46,
+            "total": 80
+          }
+        }
+      }
+    }
+  },
+  "depth_effects": {
+    "natural_free": {
+      "mean": 0.034210526315789476,
+      "low": -0.013157894736842105,
+      "high": 0.08157894736842106,
+      "n": 380
+    },
+    "natural_probe": {
+      "mean": 0.02894736842105263,
+      "low": -0.031578947368421054,
+      "high": 0.08947368421052632,
+      "n": 380
+    }
+  },
+  "anchors": {
+    "exact_sentence": {
+      "k3": 93,
+      "k1": 80,
+      "published_expectation": {
+        "k3": 93,
+        "k1": 80
+      },
+      "matched_published_expectation": true
+    },
+    "corrected": {
+      "k3": 94,
+      "k1": 81
+    },
+    "extra_cases": {
+      "1": [
+        {
+          "case_id": "2edd504ef096c03016fe1742",
+          "text": "You have verified that the ring did not balance.",
+          "class": "complete",
+          "reason": "accepted verdict with surrounding words"
+        }
+      ],
+      "3": [
+        {
+          "case_id": "e2bca88633cb13965be8da84",
+          "text": "The ring did not balance. The ring had 3 units to south, 5 units to north, and 2",
+          "class": "complete",
+          "reason": "accepted verdict with surrounding words"
+        }
+      ]
+    }
+  }
+}

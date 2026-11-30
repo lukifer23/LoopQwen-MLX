@@ -4,9 +4,13 @@
 
 The selected 500k checkpoint improved held-out three-transition endpoint accuracy from
 34.58% at K1 to 60.42% at K3 (**+25.83 points**, paired 95% +17.50 to +34.58) but missed
-the registered 70% absolute bar. A donor-state transplant produced no directed effect,
-K6 scored 35.00% and was 7.50 points worse than K3, and free generation fell from 21.05%
-to 13.68%. The memory, curriculum and product branches closed unopened. [Results and verdicts](LOOPQWEN_V21_RESULTS.md) · [Run guide](LOOPQWEN_V21.md) · [Store](STORE.md)
+the registered 70% absolute bar. The one permitted repair added text-level
+intermediate-state supervision: on fresh items it raised the same weights by **+4.17
+points** (95% +0.00 to +8.33), almost all of it routing (+13.75), but it did not repair the ledger (+2.5 points against a +10-point development
+bar) and unseen six-transition cases stayed at 43.75% with K6 flat against K3. Two misses
+close the memory, curriculum and product branches. Two published readings are corrected:
+free generation rose (+3.42, 95% −1.32 to +8.16) rather than falling, and the development
+panel turned out to be an instance subset of the held-out gate panel. [Results and verdicts](LOOPQWEN_V21_RESULTS.md) · [Run guide](LOOPQWEN_V21.md) · [Store](STORE.md)
 
 ## LoopQwen v2
 

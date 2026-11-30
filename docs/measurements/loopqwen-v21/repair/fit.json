@@ -1,0 +1,115 @@
+{
+  "stopped": "milestone_screen_missed",
+  "step": 119,
+  "positions": 120328,
+  "state_positions": 13929,
+  "lineage": "repair/seed2141",
+  "parent": "921e4d491c1f6f0d12e2100ee46f25fc38370e922364317cef7051a743750176",
+  "parent_transfer": {
+    "manifest": "921e4d491c1f6f0d12e2100ee46f25fc38370e922364317cef7051a743750176",
+    "directory": "checkpoints/loopqwen-v21/repair-parent/pinned-921e4d491c1f6f0d",
+    "filtered": [
+      "state_readout.projection.bias",
+      "state_readout.projection.weight"
+    ],
+    "tensors": 73
+  },
+  "optimizer_init": {
+    "kind": "fresh_zero_moments",
+    "schedule_steps": 246,
+    "learning_rate": 0.0003,
+    "warmup_fraction": 0.05,
+    "min_lr": 3e-05,
+    "weight_decay": 0.01
+  },
+  "order": {
+    "rows": "3a4f70d50c0def9e4175c4a4857e4a55bc2a0091a423596c3c4f012e02b4f1cd",
+    "slots": [
+      "ledger",
+      "ledger",
+      "ledger_pair",
+      "routing",
+      "routing",
+      "power",
+      "power"
+    ],
+    "batch": 8
+  },
+  "screens": {
+    "60000": {
+      "routing": {
+        "correct": 70,
+        "complete": 80,
+        "total": 80
+      },
+      "ledger": {
+        "correct": 5,
+        "complete": 80,
+        "total": 80
+      },
+      "power": {
+        "correct": 80,
+        "complete": 80,
+        "total": 80
+      }
+    },
+    "120000": {
+      "routing": {
+        "correct": 70,
+        "complete": 80,
+        "total": 80
+      },
+      "ledger": {
+        "correct": 6,
+        "complete": 80,
+        "total": 80
+      },
+      "power": {
+        "correct": 80,
+        "complete": 80,
+        "total": 80
+      }
+    }
+  },
+  "advance": {
+    "boundary": 120000,
+    "ledger_complete": 1.0,
+    "parent_ledger_complete": 1.0,
+    "ledger_gain": 0.0,
+    "family_loss": {
+      "routing": -0.175,
+      "power": 0.0
+    },
+    "advance": false,
+    "rule": "ledger complete answers +10 points with at most 5 points lost on routing and power"
+  },
+  "selected": "3446402536bbf29da67014f32648cab55ee221989bb80be99291272dc776109a",
+  "generation": "a3d3b80ab6af7654457498722b699654b5b83190c47a2267e927d37521a896a9",
+  "trainable": 2359297,
+  "identity": {
+    "base": "e296d289a70a1dbe4de592fda55d6c650e7de46fcb2b38aa110b6199d7d15a3f",
+    "data": "9acbdb7a0ad0d8fdd1658a996d7a9bbee55ee7389f52cf5d5ce52a41315d3b0d",
+    "order": "ea555f7d702bc1d14b90dfd809f492d97b1f073098abc914bd2a0fccf8264616",
+    "spec": "7db15bd40267450aec8e6bffcc3d602a709d4c883fba16977206f8e0c414c4e6",
+    "seed": 2141,
+    "passes": 3,
+    "code": {
+      "loopqwen/v21.py": "f616b2e0e646c43e97dd1f737ea12de6f063288a836b08e1ba1d8858d99d2dca",
+      "loopqwen/v21_grading.py": "8d5140c848e994173c5b48f980b8a26eac38c249ae6109d6cb3a72a95c82c072",
+      "loopqwen/recurrence.py": "3dd8f79e039ffbf2b7ee0765bbb7b6e16c1023f4e7d029d8fe5189a699f9cb57",
+      "loopqwen/kernels/gdn_backend.py": "2c1a99ba910a16b6e764f8990800512fffaa0de6d1101dc3a7b4bdc998837a01",
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/scripts/loopqwen_v21_repair_fit.py": "cb0e7c878c102168c199a2d84ef3c33d02b0bb88503eb2c01bcef8124c0fd327"
+    },
+    "parent": "921e4d491c1f6f0d12e2100ee46f25fc38370e922364317cef7051a743750176",
+    "trainable": 2359297,
+    "rows": 2675,
+    "preservation": 220,
+    "state_supervision": "ledger exits 1..T-1 through the ordinary head, weight 1.0",
+    "order_rows": "3a4f70d50c0def9e4175c4a4857e4a55bc2a0091a423596c3c4f012e02b4f1cd"
+  },
+  "seconds": 594.8985089580528,
+  "peak_bytes": 3608097260,
+  "log": "docs/measurements/loopqwen-v21/repair/fit-log.jsonl",
+  "log_sha": "419a3ae8d28d9fdffd295e95b00cd818f24e4e6b67436385af1e5990bbe2ac24",
+  "resumed_from": null
+}

@@ -161,6 +161,23 @@ def cmd_prune(args):
     print(store.restic_forget(args.repo))
 
 
+def cmd_retention(args):
+    store, _ = open_store(args)
+    if args.action == "plan":
+        plan = store.retention_plan()
+        if args.output:
+            save(args.output, plan)
+        print(json.dumps(plan, indent=1)[:6000])
+    else:
+        if not args.plan:
+            raise SystemExit("retention apply requires --plan")
+        plan = json.loads(Path(args.plan).read_text())
+        receipt = store.retention_apply(plan)
+        if args.output:
+            save(args.output, receipt)
+        print(json.dumps(receipt, indent=1))
+
+
 def cmd_generations(args):
     store, _ = open_store(args)
     print(json.dumps(store.generations(args.lineage), indent=1))
@@ -234,9 +251,15 @@ def main():
 
     p = sub.add_parser("cleanup")
     p.add_argument("action", choices=("plan", "apply"))
-    p.add_argument("--plan", type=Path)
+    p.add_argument("--plan")
     p.add_argument("--output", type=Path)
     p.set_defaults(func=cmd_cleanup)
+
+    p = sub.add_parser("retention")
+    p.add_argument("action", choices=("plan", "apply"))
+    p.add_argument("--plan", type=Path)
+    p.add_argument("--output", type=Path)
+    p.set_defaults(func=cmd_retention)
 
     p = sub.add_parser("backup")
     p.add_argument("--repo", required=True)

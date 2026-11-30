@@ -78,7 +78,8 @@ The first milestone is 500k processed positions. The selected checkpoint is step
 at **500,853 positions**, pinned as `pins/mechanism-0.5m`. The registered early signal
 was read at the milestone; per the run direction the study stopped at 500k instead of
 expanding to 1.0M. The held-out gate is scored on that pin, not on later expansion
-generations.
+generations. The repair child is pinned as `pins/repair-child`, manifest
+`3446402536bb…`, step 119 at 120,328 positions, in lineage `repair/seed2141`.
 
 Every update publishes a complete generation to the store. Resume validates the newest
 generation, falls back to the previous verified one if needed, and records the
@@ -111,6 +112,32 @@ certified Base inventory:
 The bundle keeps the pinned tokenizer, the certified Base tensors and a wheel built
 from the committed checkout. `loopqwen ask --checkpoint <bundle> --tool-format qwen
 --calculator` loads it through the normal public CLI.
+
+## Repair
+
+The permitted repair starts from the pinned checkpoint by digest in its own lineage.
+It supervises the successive ledger states through the ordinary vocabulary head at
+exits 1..T-1, trains on one to three transitions only, and rehearses routing, power and
+ordinary replies. Its cohorts, thresholds, budget and stop rule are in
+[the registered amendment](../research/diagnostics/loopqwen-v21/registration.md).
+
+```sh
+.venv/bin/python -m scripts.loopqwen_v21_repair_worlds build
+.venv/bin/python -m scripts.loopqwen_v21_repair_diagnose
+.venv/bin/python -m scripts.loopqwen_v21_repair_fit
+.venv/bin/python -m scripts.loopqwen_v21_repair_eval
+.venv/bin/python -m scripts.loopqwen_v21_repair_restore
+.venv/bin/python -m scripts.loopqwen_v21_rescore
+```
+
+The repair edits `loopqwen/v21.py` (an additive patch hook) and the fitter's publication
+cadence. Byte copies of the four files the step-491 manifest names as its code identity
+are kept in
+[historical-code](../research/diagnostics/loopqwen-v21/historical-code/README.md), and
+the diagnosis reproduces twenty-four archived cases at K1 and K3 token for token before
+any repair number is read.
+
+Publication stays bounded: every eight updates plus each screen and stop boundary.
 
 ## Accounting
 

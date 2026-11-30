@@ -261,3 +261,69 @@ each with its measured cost and any unresolved condition.
   2,359,296, not 2,162,688: the Qwen attention output projection has a 2,048-wide
   input because of its output gate. The training-only state readout is 557,600
   parameters. Total trainable 2,916,897, under the 6M ceiling.
+
+## Amendment 1 — the permitted repair (2026-11-29, before the repair fit)
+
+The mechanism gate missed on three conditions and one repair is allowed. This
+amendment names the failure the repair addresses, fixes its cohorts, thresholds,
+budget and stop rule before any child update, and leaves every earlier rule above
+unchanged and in force.
+
+**Failure addressed.** The ledger family stayed at 11.25% at K3 against 70% for power.
+On the published three-transition ledger rows at K3, the query quantity was right on
+57/80, the total on 10/80 and the complete answer on 9/80; the same weights at K1
+scored 57, 9 and 8. Extra passes therefore did not improve the arithmetic. The parent
+was also endpoint-only for the final 150,000 positions of its milestone, because the
+registered state-supervision weight annealed to zero, and every intermediate state was
+supervised through a 480-wide discrete readout at one position rather than through the
+vocabulary head that produces the answer.
+
+**Repair hypothesis.** Supervising the successive ledger states *through the ordinary
+vocabulary head* at exits 1..T-1 teaches one pass to mean "apply one transition and
+report the state", including quantities, unit prices, line values and total. If that
+operator is learned, the same weights should also compose further at K6 without
+training on four- or six-transition cases.
+
+**Child.** Lineage `repair/seed2141`, initialised from the pinned parent manifest
+`921e4d491c1f6f0d12e2100ee46f25fc38370e922364317cef7051a743750176` by digest, with a
+fresh AdamW state at step 0. The training-only discrete state readout is dropped because
+the text supervision replaces it; the 4-12-8 decoder, the tokenizer and the serving path
+are unchanged. The child records its own code and data identities.
+
+**Data.** One to three transitions only; four- and six-transition cases are excluded
+from fitting by assertion. The mix per eight-row batch is two ledger rows, one derived
+one-fact ledger pair, two routing rows, two power rows and one ordinary preservation
+row. Derived pairs change one price, quantity or operation and keep every other fact
+fixed; the verifier supplies both trajectories. Fresh seeds supply every panel; no
+parent training, development, holdout, natural or intervention lineage is reused.
+
+**Development screen.** Fixed fresh panel of 40 lineages per family at three
+transitions, two renderings (240 cases), scored at K3 with identical decoding. The
+repair is read as complete ledger answers against the parent on the same items.
+
+**Milestone and ceiling.** Milestone 120,000 processed positions. Advance toward the
+hard ceiling of 250,000 positions only when the milestone screen shows at least +10
+percentage points of complete ledger answers over the parent with no more than a 5-point
+loss on routing and on power. The locked child is the screened checkpoint the rule
+selects. This is a development signal, not a publication claim.
+
+**Evaluation bars, unchanged.** The original mechanism bars still decide: K3 pooled at
+least 70%; K3 minus K1 at least +10 points in at least two families with a positive
+pooled paired lower bound; K6 at least 50% on unseen six-transition cases with a
+positive paired lower bound over K3; and the carried-state intervention must move
+answers in the predicted direction against unpatched, same-state, matched-noise and
+pre-recurrent donor controls. Complete natural answers are reported separately.
+
+**Scoring correction.** The natural answer scorer is corrected to credit the negative
+verdict the natural power prompt itself requests. The correction was verified against
+the archived grades before it was used: the exact accepted sentence moves the published
+K3 count from 52 to 93 of 380 and leaves K1 at 80. The original gate receipt and grades
+are preserved unchanged, and the corrected rescore is published as a separate receipt.
+
+**Budget and stop rule.** At most two charged native worker-hours: 20 minutes of
+diagnosis, 50 minutes of fitting, 45 minutes of evaluation and 5 minutes of restore
+verification. One repair lineage and one fit; resuming at a verified generation is part
+of that fit, a second fit is not. A failure is retried once after a specific fix or a
+verified return to normal resource conditions. A miss closes the mechanism, memory,
+curriculum and recurrent product claims; learned memory, RSI, adaptive depth and sealed
+product evaluation stay gated.
