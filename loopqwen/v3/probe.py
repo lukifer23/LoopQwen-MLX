@@ -138,17 +138,22 @@ def pack(items, fields, tap):
 
 def fit_readout(mode, tap, train, test, fields, family, seed=0, steps=500, batch=64,
                 shuffle=False, stats=None, vocab=250000):
-    """Train one readout under the fixed budget. Returns predictions on train and test."""
+    """Train one readout under the fixed budget. Returns predictions on train and test.
+
+    ``train``/``test`` hold ``rows`` and a prebuilt ``gpu`` tuple (x fp16, ids, mask, span);
+    standardisation (training-token mean/std for the tap) is applied per batch on the GPU.
+    """
     mx.random.seed(seed)
     rng = np.random.default_rng(seed)
-    xt, idt, mt, st = train["pack"]
-    xe, ide, me, se = test["pack"]
-    if not mode.startswith("literal"):
-        mu, sd = stats
-        xt = (xt.astype(np.float32) - mu) / sd
-        xe = (xe.astype(np.float32) - mu) / sd
-        xt, xe = xt.astype(np.float16), xe.astype(np.float16)
-    model = Readout(mode, xt.shape[-1], fields, vocab if mode.startswith("literal") else 0)
+    X, ID, M, S = train["gpu"]
+    Xe, IDe, Me, Se = test["gpu"]
+    literal = mode.startswith("literal")
+    if not literal:
+        mu, sd = (mx.array(v) for v in stats)
+        norm = lambda x: (x.astype(mx.float32) - mu) / sd
+    else:
+        norm = lambda x: x.astype(mx.float32)
+    model = Readout(mode, X.shape[-1], fields, vocab if literal else 0)
     labels = {f: np.array([label_of(r, f) for r in train["rows"]]) for f in fields}
     if shuffle:
         perm = rng.permutation(len(train["rows"]))
@@ -163,21 +168,19 @@ def fit_readout(mode, tap, train, test, fields, family, seed=0, steps=500, batch
 
     vg = nn.value_and_grad(model, loss_fn)
     n = len(train["rows"])
-    X, ID, M, S = (mx.array(a) for a in (xt, idt, mt, st))
     Y = mx.array(np.stack([labels[f] for f in fields], 1).astype(np.int32))
     for step in range(steps):
         idx = mx.array(rng.integers(0, n, size=batch))
-        l, g = vg(model, X[idx].astype(mx.float32), ID[idx], M[idx], S[idx], Y[idx])
+        l, g = vg(model, norm(X[idx]), ID[idx], M[idx], S[idx], Y[idx])
         opt.update(model, g)
         mx.eval(model.parameters(), opt.state)
 
     def predict(x, ids, mask, span):
         out = {f: [] for f in fields}
-        for s in range(0, len(x), 128):
-            lg = model.logits(mx.array(x[s:s + 128]).astype(mx.float32), mx.array(ids[s:s + 128]),
-                              mx.array(mask[s:s + 128]), mx.array(span[s:s + 128]))
+        for s in range(0, len(x), 64):
+            lg = model.logits(norm(x[s:s + 64]), ids[s:s + 64], mask[s:s + 64], span[s:s + 64])
             for f in fields:
                 out[f].append(np.array(mx.argmax(lg[f], axis=-1)))
         return {f: np.concatenate(v) for f, v in out.items()}
 
-    return predict(xt, idt, mt, st), predict(xe, ide, me, se)
+    return predict(X, ID, M, S), predict(Xe, IDe, Me, Se)
