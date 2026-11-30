@@ -4,7 +4,7 @@
 
 The v2.1 mechanism branch is **closed after two misses**. A 4-12-8 decoder (frozen
 prelude 0-3, weight-tied body 4-15, frozen coda 16-23) was fitted from untouched Base
-to 500,853 positions and pinned at step 491. On 240 held-out three-transition cases the
+to 500,853 positions and pinned at step 491. On 240 original three-transition presentations the
 same weights solved **145 at K3 versus 83 at K1**, a paired **+25.83 points** (95%
 +17.50 to +34.58); routing gained +21.25 and power +55.00, while ledger stayed at
 11.25%. K3 reached **60.42%**, below the registered 70% absolute bar. The donor-state
@@ -17,37 +17,31 @@ and kept four- and six-transition cases out of fitting. The development screen g
 **+2.5 points** of complete ledger answers against a +10-point bar, so the run stopped at
 120,000 positions. On fresh cohorts sharing no lineage with earlier panels the locked
 child scored **153/240 at K3 against the parent's 143/240 (+4.17, 95% +0.00 to +8.33)**:
-routing 57→68, ledger 6→5, power unchanged, one-fact pairs 2→3 of 40. Same-weight depth
+routing 57→68, ledger 6→5, and power unchanged. On the one-fact ledger panel the
+individual counts went from 2/40 to 3/40 and both checkpoints scored 0/20 complete
+pairs. Same-weight depth
 still helps (+34.58 [+28.33, +40.83]) but K3 reaches 63.75%, unseen six-transition cases
 stay at 43.75% and K6 is flat against K3 (−0.42 [−3.33, +2.08]). Natural delivery improved in free form only:
 probe 51→51, free 29→38 correct and 36→61 complete. [Repair](docs/LOOPQWEN_V21_RESULTS.md#repair-locked-evaluation-on-fresh-items)
 
-**What was demonstrated.** More recurrent depth improved ordered three-transition endpoint
-accuracy (+25.83 parent, +34.58 repaired), with large routing and power effects, and the
-repair added a smaller same-weights gain of its own. **What was not:** the carried state is
-not the carrier. Donor and recipient states after one pass are only 13.5% apart; replacing
-the whole carried tensor moves the next exit by 8.8% while matched-norm noise moves it
-121%, and no donation beats unpatched. The loop degrades beyond its trained depth in the
-parent and merely flattens after the repair, so iterating more does not implement a
-transition operator. Two misses close the memory, matched-time curriculum, RSI and
-recurrent product branches from this architecture. Storage/recovery, the native decoder
-and the portable wasm verifier passed independently and remain runnable.
+Three passes improved structured three-transition answers on the same weights. The
+fresh child cohort supports the depth effect. The activation swaps failed their
+controls on both checkpoints, leaving the causal attribution unresolved. The
+norm measurements describe one sanity-check pair. K6 falls short of the extrapolation
+gate on both checkpoints, each measured on its own cohort. Storage recovery, native
+decoder execution and the portable Wasm verifier passed independently.
 [Run guide](docs/LOOPQWEN_V21.md) · [Store](docs/STORE.md)
 
-**Two readings corrected.** The natural-answer scorer now credits the negative verdict the
-natural prompt asks for; free generation is 81→94 (+3.42 [−1.32, +8.16]), not −7.37, while
-the original gate and grades stay untouched and the rescore is a separate receipt. The
-frozen development panel is also an exact instance subset of the held-out gate panel, so
-the 500K early signal was read on items the gate later scored; that is recorded as a
-deviation and every repair panel used new seeds.
+The corrected original natural-answer score is 81→94 (+3.42 [−1.32, +8.16]).
+Development reused 120 one-transition and 120 three-transition instances from the
+original evaluations. The original depth result therefore carries a selection
+caveat. The locked repair used fresh evaluation lineages.
 
-**A next experiment, if this architecture is reopened.** Do not add more supervision to
-this carrier: the measurement above says the intermediate state is context, not the
-transition variable. A reopening needs a carrier that is trained to hold the per-case
-variable — for example an explicit key/value register written by the verifier's state at
-each pass, read at the next — with the printed-answer objective kept through the ordinary
-head. Keep the 70% absolute bar and the K6 extrapolation test unchanged, and keep the
-product comparison to the two registered models.
+**Proposed v3 direction.** Keep the pinned Qwen backbone and train a separate recurrent
+state module with read-only prompt features. Supervise its transitions using verifier
+labels during training and require the model to write its own state at inference.
+Test state dependence with matched-step resets and targeted swaps before scaling
+natural-language training. [Next experiment](docs/NEXT_EXPERIMENTS.md#v21-close-and-the-next-question)
 
 ## V2 research handoff
 

@@ -4,19 +4,15 @@ Can repeating four pretrained layers help a small language model use the evidenc
 
 ## V2.1 research status
 
-**The v2.1 mechanism gate missed, the permitted repair missed, and the carried state
-turned out to be context.** The selected checkpoint (step 491, 500,853 processed
-positions) solved 145/240 held-out three-transition cases at K3 versus 83/240 at K1,
-**+25.83 points** (paired 95% +17.50 to +34.58); K3 reached **60.42%** against the 70%
-bar. The repair added text-level intermediate-state supervision and, on fresh items,
-raised the same weights **+4.17 points** (+13.75 routing, ledger unchanged) without
-repairing the ledger or reaching 50% on unseen six-transition cases. Donor and recipient
-states after one pass are only 13.5% apart, so no transplant of the carried state moves
-an answer; free-form delivery rose (29→38 correct, 36→61 complete) while the structured
-natural probe stayed flat. Two published readings are corrected: free generation rose (+3.42, 95% −1.32
-to +8.16) rather than falling, and the development panel was an instance subset of the
-held-out gate panel. Memory, curriculum, RSI and product stay closed. Storage/recovery,
-the native decoder and the portable verifier passed independently.
+**The v2.1 mechanism gate and its repair both missed.** On fresh three-transition cases
+the repaired checkpoint scored **153/240 at K3 versus 70/240 at K1** (+34.58 points).
+At fixed K3 the child gained 4.17 points over its parent on those cases, concentrated
+in routing. Both checkpoints solved **0/20 complete one-fact ledger pairs**. The
+child scored 105/240 at K6 versus 106/240 at K3 on fresh six-transition problems.
+The activation swaps failed their controls, leaving the causal mechanism unresolved.
+The original depth panel shares instances with development, and the separately
+corrected original natural-answer score has a paired interval that spans zero.
+Storage recovery, native decoder execution and the portable verifier passed independently.
 [Results and verdicts](docs/LOOPQWEN_V21_RESULTS.md) · [Run guide](docs/LOOPQWEN_V21.md)
 · [Store](docs/STORE.md) · [Draft paper](paper/loopqwen-v21/loopqwen-v21.pdf)
 

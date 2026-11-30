@@ -13,12 +13,12 @@ Research draft · 29 November 2026 · Native Apple MLX · LoopQwen-MLX
 
 = Question and design
 
-v2.1 asks whether a small decoder can learn an ordered computation that carries useful
-state across repeated passes, generalizes to more transitions than it was trained on,
-and improves ordinary answers. The product comparison stays exactly two models: the
-locked trained checkpoint and pinned untouched BF16 Qwen3.5-0.8B-Base at ordinary
-depth. Depth, memory and curriculum measurements use the same weights and are reported
-separately.
+v2.1 asks whether a small decoder can learn an ordered computation, carry a useful
+intermediate state, and generalize beyond its training depth. On fresh three-transition
+items the repaired checkpoint gained 34.58 percentage points from one to three passes.
+Six passes fell short of the registered extrapolation bar, and activation swaps did not
+establish a causal state transition. The study ended before a product comparison against
+untouched BF16 Qwen3.5-0.8B-Base.
 
 Layers 0–3 are a frozen prelude, 4–15 one weight-tied recurrent body, and 16–23 a frozen
 coda. The shared vocabulary head is frozen. Shared rank-16 LoRA sits on every body
@@ -26,14 +26,15 @@ layer's attention output and on its MLP up/down projections: 2,359,296 adapter
 parameters. A scalar anchor gate and a training-only 557,600-parameter state readout
 bring the trainable total to 2,916,897. Pass 0 is the ordinary path. Pass `p >= 1`
 re-enters with `h_p = h_(p-1) + sigmoid(a) (A - h_(p-1))`, where `A` is the frozen
-prelude state at the same position and `a` starts at 0.2. K1 therefore equals Base at
-initialization exactly. The coda reads the actual last recurrent state.
+prelude state at the same position. The initial mixing weight is 0.2. K1 equals Base
+at initialization exactly. The coda reads the actual last recurrent state.
 
 Three worlds supply the computation: conditional routing with changing links and
 distractors, an order-dependent parts ledger, and a constrained power allocation ring.
 Each has a typed instance, exact intermediate trajectory and endpoint, three training
-renderings and an independently authored natural rendering set. Splits are by world
-lineage. A checked-in Rust module compiled for `wasm32-unknown-unknown` validates,
+renderings and a separately authored natural rendering set. The original development and
+evaluation panels reused world lineages, as described below. A checked-in Rust module
+compiled for `wasm32-unknown-unknown` validates,
 steps and checks every case under Wasmtime 51.0.0 with 50M fuel, 64 MiB memory, 64 KiB
 input, a 2 s wall guard and no guest imports. An independently written Python reference
 agrees on 288 gold cases and a seeded malformed/illegal/overflow/budget suite.
@@ -48,20 +49,24 @@ anneal from 350k to 500k positions. The first milestone was 500k positions. The
 registered early signal was K1 < K2 < K3 on development three-transition cases with K3
 above 50%; it read 30.6%, 52.8% and 66.7% and passed. Expansion began, then the run was
 stopped at the 500k pin by direction. The selected checkpoint is step 491 at **500,853
-processed positions** (`pins/mechanism/0.5m`). Later generations are not selected and
-are not scored here.
+processed positions** (`pins/mechanism-0.5m`).
 
-Every update published a complete generation to an out-of-checkout content-addressed
-store. Resume validates the newest generation, falls back to the previous verified one
-and records the rollback. The fit took **1,598.9 synchronized seconds** of update work,
-with a peak MLX allocation of 3.60 GiB. The held-out gate generated 4,400 answers at a
-2.09 GiB peak.
+*Split deviation.* The development set contains 120 one-transition and 120
+three-transition instances. All 240 appear in the original formatted evaluation and
+natural panel in another presentation. The 36 early-signal cases came from the
+three-transition subset. The original intervals describe the scored cohorts and omit
+selection uncertainty. The repair evaluated on fresh lineages after rebuilding an
+initial natural panel that overlapped its fit.
+
+The content-addressed store rotates verified checkpoint generations and preserves the
+selected pin. The fit took **1,598.9 synchronized seconds** of update work and peaked at
+3.60 GiB. The original evaluation generated 4,400 answers at a 2.09 GiB peak.
 
 = Results
 
 == Three-transition depth
 
-Same weights, same frozen prompts, 40 held-out lineages per family in two renderings.
+Same weights, same frozen prompts, 40 evaluation lineages per family in two renderings.
 
 #table(columns: (1.2fr, 1fr, 1fr, 1.6fr), align: (left, right, right, right), stroke: 0.35pt + luma(180), inset: 5pt,
   table.header([Family], [K1], [K3], [Difference, paired 95%]),
@@ -82,9 +87,8 @@ On 240 unseen six-transition cases, K3 solved 102 (42.50%) and K6 solved 84 (35.
 The paired K6 − K3 difference is **−7.50 points** [−12.08, −3.33], and K6 misses the
 50% bar. The three-transition depth curve is K1 33.3%, K2 54.2%, K3 62.5%, K4 50.0%,
 K6 40.8% on the table rendering. On one-transition cases K1 and K3 are the same
-(167/240 and 166/240) while K6 falls to 59/240. The loop helps up to the depth it was
-trained to use and then over-iterates; it does not implement a stable transition
-operator that generalizes to more transitions.
+(167/240 and 166/240) while K6 falls to 59/240. These depth curves show a loss beyond
+the trained depth on this checkpoint and task set.
 
 == Donor-state intervention
 
@@ -116,32 +120,32 @@ one, and a pre-recurrent donor that patches the anchor before any pass.
   [Donor, token-aligned common span], [4/32], [5/32],
   [Donor, whole carried tensor], [4/32], [5/32],
   [Donor, pre-recurrent anchor], [4/32], [5/32],
-  [Same state / matched noise], [3–4/32], [3–5/32],
+  [Same state / matched noise], [3–4/32], [0–5/32],
 )
 
-No donation beats its controls on either checkpoint. A direct check explains why and
-rules out a broken hook: a zero patch moves the second exit by 82% relative L2, but donor
-and recipient states after pass one are only **13.5% apart**, and replacing the whole
-carried tensor moves the next exit by **8.8%** while matched-norm noise moves it by 121%.
-The state that pass one carries is dominated by the shared prompt rather than by the case's
-transition variables, so no transplant of it can steer an answer. What is demonstrated is
-therefore stronger than a failed causal test: **more depth improves endpoint accuracy, and
-the intermediate state is context, not the computation.**
+The swap ladder failed the control criterion on both checkpoints. In a single parent
+sanity-check pair, donor and recipient differed by 13.5% in relative L2 after pass one.
+Zero, whole-donor and noise patches changed the second exit by 82%, 8.8% and 121%,
+respectively. This establishes that the hook perturbs activations. Noise was scaled to
+the activation norm, and its displacement from the recipient was much larger than the
+donor's. These magnitudes cannot identify the information used by the next pass. Prompt
+rereading and state representations that the swaps did not isolate remain possible.
 
 == Natural answers
 
-On 380 held-out natural renderings the probe format moved from 43.42% at K1 to 46.32%
+On 380 original natural renderings the probe format moved from 43.42% at K1 to 46.32%
 at K3 (+2.89 points, 95% −3.16 to +8.95). The published free-generation figure was a
 scoring error: the natural power prompt asks the model to "say it did not balance" and the
 scorer recognised only `INFEASIBLE`/`UNBALANCED`, so a correct answer in the requested
 sentence counted as a failure. Under the corrected scorer free generation moved from
-**81/380 to 94/380 (+3.42 points, 95% −1.32 to +8.16)**. The mechanism checkpoint does not
-improve unconstrained delivery and does not damage it. The corrected scorer still rejects
+**81/380 to 94/380 (+3.42 points, 95% −1.32 to +8.16)**. The interval spans zero and
+the cohort shares instances with development as described above. The corrected scorer rejects
 34 answers that claim failure on a feasible ring, and reports incomplete and contradictory
 answers separately. The original gate and grades are untouched; the rescore is a separate
 receipt, and the exact accepted sentence reproduces the published correction (93 at K3, 80
 at K1) before the broader rule adds two further correct verdicts.
 
+#pagebreak()
 = The repair
 
 One repair was registered before any child update: supervise the successive ledger states
@@ -158,8 +162,8 @@ parent's behaviour was untouched.
 )
 
 The ledger gained **+2.5 points** against the registered +10-point development bar, so the
-run stopped at 120,000 positions rather than advancing to its 250,000 ceiling. On fresh
-cohorts that share no lineage with any earlier panel the locked child then scored:
+run stopped at step 119, after 120,328 positions. The locked child scored as follows on
+the fresh evaluation cohorts:
 
 #table(columns: (2.4fr, 1.5fr, 1.4fr), align: (left, right, right), stroke: 0.35pt + luma(180), inset: 5pt,
   table.header([Comparison, same items], [Result], [Paired 95%]),
@@ -172,14 +176,19 @@ cohorts that share no lineage with any earlier panel the locked child then score
   [Child K6 − K3], [−0.42], [−3.33, +2.08],
 )
 
-The repair raised the same weights by 4.17 points, almost all of it routing. It did not
-repair the arithmetic: the ledger stayed at 5/80, and on 40 one-fact pairs it scored 3
-against the parent's 2, so a changed price, quantity or operation still does not move the
-answer. Natural delivery improved in free form only: the natural probe was flat (51 → 51) and
-free generation rose from 29 → 38 correct, with complete answers 36 → 61. Extra passes still help up to the trained
-depth, K6 no longer degrades against K3, and K6 still misses 50%: the repaired weights do
-not solve six-transition problems by iterating more.
+At fixed K3, the child gained 4.17 points over the parent on the same items, with
+routing providing the net gains. The two checkpoints have different weights. On the
+one-fact ledger panel the parent answered 2 of 40 presentations and the child 3.
+Both scored **0 of 20** on getting the original and edited answer correct together.
+The natural probe stayed at 51/100. Free generation rose from 29 to 38 correct and
+from 36 to 61 complete. Routing went from 7/30 to 17/30 correct, ledger stayed at 0/40,
+and power went from 22/30 to 21/30. On fresh six-transition items the child at K6
+scored 105/240 versus 106/240 at K3. At both depths the child called all 80 power
+instances infeasible, matching 49 gold labels and missing all 31 feasible cases.
+The earlier parent's six-transition result uses a
+different cohort, so this study leaves the effect of the repair on extrapolation unresolved.
 
+#pagebreak()
 = Gate disposition
 
 #table(columns: (2.2fr, 1fr), align: (left, left), stroke: 0.35pt + luma(180), inset: 5pt,
@@ -190,16 +199,17 @@ not solve six-transition problems by iterating more.
   [K6 − K3 positive, lower bound above 0], [Missed: −7.50],
   [K6 accuracy ≥ 50%], [Missed: 35.00%],
   [Intervention beats unpatched, noise, same-state], [Missed: 0.0],
-  [Repair screen: +10 ledger, ≤5 lost elsewhere], [Missed: +2.5],
+  [Repair screen: +10 ledger points, loss ≤5 points elsewhere], [Missed: +2.5],
   [Repair: parent → child on fresh items], [+4.17 \[+0.00, +8.33\]],
   [Repair: K3 ≥ 70%], [Missed: 63.75%],
   [Repair: K6 − K3 positive], [Missed: −0.42],
   [Repair: K6 ≥ 50%], [Missed: 43.75%],
+  [Repair: intervention follows the implied endpoint], [Missed: 5/32 vs. 5/32],
 )
 
-The mechanism gate **missed** on three independent conditions, and the one permitted
-repair missed its development screen and four of the six unchanged bars. Two misses close
-the mechanism, memory, matched-time curriculum, RSI and recurrent product claims.
+The mechanism gate and its permitted repair both **missed**. The repair missed its
+development screen and four of the six unchanged bars. Memory, curriculum and product
+evaluation remained unopened.
 Storage/recovery, the native decoder and the portable verifier passed independently:
 K1 was exact at initialization, cached and incremental execution agreed within 1.02%,
 the store survived staged-write, corrupt-generation, interrupted-cleanup and
@@ -207,20 +217,28 @@ leased-eviction faults, and the wasm verifier had no guest imports.
 
 = What this settles
 
-Extra recurrent depth is real on ordered world tasks: the same weights at K3 fix many
-cases that K1 gets wrong, with strong routing and power effects, and the repair added a
-smaller same-weights gain of its own. The attribution is now settled rather than open: the
-intermediate state after one pass is 13.5% away between cases, a whole-tensor transplant
-moves the next exit by 8.8% against 121% for matched noise, and no donation beats
-unpatched on either checkpoint. The loop reads its prompt again more than it carries a
-case-specific variable, which is why more passes stop helping and why an explicit
-continuation objective did not create one.
+At fixed weights, three passes improve structured answers on the tested tasks. The
+fresh repair cohort supports this depth effect, with gains concentrated in routing and
+power. The study leaves the causal mechanism unresolved and supplies no positive evidence
+for six-step extrapolation or broad product quality.
 
-The next attempt on this architecture should not add supervision to this carrier. It needs
-a carrier trained to hold the per-case variable — for example a key/value register written
-by the verifier's state at each pass and read at the next — with the printed answer still
-produced through the ordinary head. The 70% absolute bar, the K6 extrapolation test and
-the two-model product comparison should stay unchanged.
+A follow-up could separate immutable prompt evidence from a small learned recurrent state.
+The verifier would supply training labels and test references. The model would write its
+own state at inference. Matched-step state resets and targeted swaps would test whether
+later passes use that state, and ordinary generation would test whether the result
+survives delivery.
+
+= Related work
+
+Geiping et al. show test-time depth scaling in a 3.5B recurrent language model trained
+from scratch. Shapiro reports an iterative mechanism retrofitted into Qwen2.5-0.5B-Instruct
+and limited zero-shot transfer to verbal tasks. Jolicoeur-Martineau uses a compact
+latent state and a shared transition in a solver for structured puzzles. These experiments
+motivate testing recurrence and language transfer separately.
+
+#link("https://arxiv.org/abs/2502.05171")[Geiping et al., _Scaling up Test-Time Compute with Latent Reasoning_] ·
+#link("https://arxiv.org/abs/2608.11233")[Shapiro, _Retrofitting Recurrent Depth into a Pretrained Language Model_] ·
+#link("https://arxiv.org/abs/2510.04871")[Jolicoeur-Martineau, _Less is More: Recursive Reasoning with Tiny Networks_]
 
 = Reproduction
 

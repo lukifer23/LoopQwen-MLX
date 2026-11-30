@@ -1,12 +1,13 @@
 # LoopQwen v2.1 results
 
 **Verdict.** The mechanism gate **missed**, and the one permitted repair missed as well.
-On three-transition held-out cases the same weights at K3 solved **+25.83 points** more
+On the original three-transition panel the same weights at K3 solved **+25.83 points** more
 than at K1, with positive paired lower bounds in two of three families, but K3 reached
 only **60.42%** against the registered 70% absolute bar. The donor-state intervention
 produced no directed effect, six-transition cases did not improve at K6. The repair added
-text-level intermediate-state supervision: it raised the same weights by **+4.17 points**
-on fresh three-transition items (mostly routing), but it did not repair the ledger (+2.5 points against a +10-point development bar) and K6 stayed
+text-level intermediate-state supervision. At fixed K3 the child gained **+4.17 points**
+over the parent on fresh three-transition items (mostly routing). It gained 2.5 ledger
+points against a +10-point development bar, and K6 stayed
 below 50%. Two misses close the memory, curriculum, RSI and recurrent product claims.
 
 Two published readings are corrected here. Free generation did not fall; a scorer that
@@ -23,7 +24,7 @@ generations: [grades.json.gz](measurements/loopqwen-v21/mechanism/grades.json.gz
 ## Registered depth gate
 
 Same checkpoint, same frozen prompts, scored at the depth actually executed. Three
-transitions, 40 held-out lineages per family, two renderings, 240 cases.
+transitions, 40 evaluation lineages per family, two renderings, 240 presentations.
 
 | Family | K1 | K3 | Difference (paired 95%) |
 |---|---:|---:|---:|
@@ -81,13 +82,13 @@ cadence change left the parent's behaviour untouched.
 | Power | 15/80 | 80/80 |
 | **Pooled** | **75/240 (31.25%)** | **140/240 (58.33%)** |
 
-The ledger failure is arithmetic, not retrieval: at K3 the queried quantity was right on
-54/80, the total on **7/80**, and both on 4/80. The most common total error is off by
+K3 gave the queried quantity correctly on 54/80, the total on **7/80**, and both on
+4/80. These counts localize the largest error to the delivered total. The most common total error is off by
 +1 (15 cases), then +2 (10) and −3 (9). In free-form answers on 40 cases the child-free
 counts are 24→27 quantities and 2→6 totals, with only 2 of 40 stating all three line
 values correctly.
 
-## Repair: the carried state is mostly context
+## Repair: stronger activation swaps
 
 The registered transplant was a single boundary vector. The repair measured a stronger
 ladder on the same frozen weights and pairs: the historical last-token swap, an aligned
@@ -105,13 +106,13 @@ unpatched, same-state, matched-norm noise on the same span and the pre-recurrent
 | Donor, pre-recurrent anchor | 4/32 |
 | Same-state / matched noise | 3–4/32 |
 
-No donation beats its controls. A direct check explains why and rules out a broken hook:
-a zero patch changes the second exit by 82% relative L2, but the donor and recipient
-carried states after pass one are only **13.5% apart**, and replacing the whole tensor
-moves the second exit by **8.8%** while matched-norm noise moves it by 121%. The state
-that pass one carries is dominated by the shared prompt, not by the case's transition
-variables, so no transplant of it can steer the answer. This is measured on the parent,
-and again on the repaired child in the locked evaluation. [Diagnosis](measurements/loopqwen-v21/repair/diagnose.json)
+The swap ladder failed the control criterion on both checkpoints. In one parent
+sanity-check pair, the donor and recipient differed by 13.5% in relative L2 after pass
+one. Zero, whole-donor and noise patches changed the second exit by 82%, 8.8% and
+121%, respectively. The hook perturbs activations. Matching the noise to the
+activation norm allowed a larger displacement from the recipient than the donor
+introduced. These measurements leave the causal mechanism unresolved.
+[Diagnosis](measurements/loopqwen-v21/repair/diagnose.json)
 · [Patch check](measurements/loopqwen-v21/repair/patch-check.json)
 
 ## Repair: one fit against the development signal
@@ -143,7 +144,7 @@ hundred and ninety seconds of evaluation then measured the locked child. [Fit](m
 ## Repair: locked evaluation on fresh items
 
 Two hundred and forty three-transition cases, 240 six-transition cases, 100 natural
-renderings, 40 one-fact ledger pairs and 32 intervention pairs, none used before.
+renderings, 20 one-fact ledger pairs (40 presentations) and 32 intervention pairs.
 
 | Comparison, same items | Result | Paired 95% |
 |---|---:|---:|
@@ -155,20 +156,24 @@ renderings, 40 one-fact ledger pairs and 32 intervention pairs, none used before
 | Child K6, unseen six-transition | **105/240 (43.75%)** | — |
 | Child K6 − child K3 | −0.42 | [−3.33, +2.08] |
 
-The repair raised the same weights' three-transition accuracy by 4.17 points, almost all
-of it routing. It did **not** repair the ledger: 5/80 against 6/80, and on the one-fact
-pairs 3/40 against the parent's 2/40, so a changed price, quantity or operation still
-does not move the answer. Natural delivery improved only in free form: the structured natural probe was flat
-(51/100 → 51/100), while free generation rose from 29/100 to 38/100 correct and from 36
-to 61 complete answers. An earlier reading of 51→63 on the probe path came from natural
+At fixed K3 the child gained 4.17 points over the parent on the same three-transition
+items. Routing provided the net gains. On ledger, the child scored 5/80 against 6/80.
+On the one-fact panel it scored 3/40 individual presentations against the parent's 2/40.
+Both checkpoints scored 0/20 when credit required both the original and edited response
+to be correct. The natural probe was flat (51/100 → 51/100). Free generation rose from
+29/100 to 38/100 correct and from 36 to 61 complete answers. Correct routing answers rose
+from 7/30 to 17/30, ledger stayed at 0/40, and power went from 22/30 to 21/30. An earlier
+reading of 51→63 on the probe path came from natural
 lineages that overlapped the fitting seeds; the panel was rebuilt disjoint and the figure
 above is the corrected one.
 
-Extra passes still work up to the trained depth and no longer degrade beyond it — K6 on
-six-transition cases is flat rather than 7.5 points worse — but K6 neither reaches 50%
-nor beats K3, so the same weights still do not solve six-transition problems by iterating
-more. The carried-state intervention remains null on the child: the best donation
-preferred the implied endpoint on 5/32 pairs, exactly the unpatched count. [Evaluation](measurements/loopqwen-v21/repair/eval.json)
+On the fresh six-transition set the child scored 105/240 at K6 versus 106/240 at K3.
+At both depths it called all 80 power cases infeasible, matching 49 gold labels and
+missing all 31 feasible cases.
+The original parent's six-transition result used different items, leaving the effect
+of the repair on extrapolation unresolved. The best child donation preferred the
+implied endpoint on 5/32 pairs, equal to the unpatched count.
+[Evaluation](measurements/loopqwen-v21/repair/eval.json)
 · [Every case](measurements/loopqwen-v21/repair/eval-cases.json.gz)
 
 ## Donor-state intervention
@@ -200,9 +205,8 @@ at K3 (+2.89 points, paired 95% −3.16 to +8.95). The published free-generation
 was wrong: the natural power prompt asks the model to "say it did not balance", and the
 scorer only recognised the single words `INFEASIBLE`/`UNBALANCED`, so a correct answer in
 the requested sentence scored as a failure. Under the corrected scorer free generation
-moved from **81/380 to 94/380 (+3.42 points, 95% −1.32 to +8.16)**, not −7.37. The
-mechanism checkpoint does not improve unconstrained delivery, and it no longer appears to
-damage it.
+moved from **81/380 to 94/380 (+3.42 points, 95% −1.32 to +8.16)**. The interval
+spans zero, and the natural cohort shares instances with the original development panel.
 
 The correction is published separately from the original gate. The exact accepted
 sentence moves the count from 52 to 93 at K3 and leaves K1 at 80, which reproduces the
@@ -229,16 +233,15 @@ The permitted repair **was** then used, and it missed:
 | Repair condition | Result |
 |---|---|
 | Development screen: +10 complete ledger answers, at most 5 lost on routing/power | **Missed** (ledger +2.5, routing +17.5, power 0) |
-| Parent → child on the same fresh items | +4.17 [+0.00, +8.33], four fifths of it routing |
+| Parent → child on the same fresh items | +4.17 [+0.00, +8.33], concentrated in routing |
 | K3 absolute ≥ 70% | **Missed** (63.75%) |
 | K3 − K1 ≥ +10 points in two families, positive pooled lower bound | Passed (+38.75 routing, +58.75 power; pooled +34.58 [+28.33, +40.83]) |
 | K6 ≥ 50% on unseen six-transition cases | **Missed** (43.75%) |
 | K6 − K3 positive with lower bound above 0 | **Missed** (−0.42 [−3.33, +2.08]) |
 | Intervention moves answers in the predicted direction | **Missed** (donation 5/32, unpatched 5/32) |
 
-Two misses close the mechanism, memory, RSI and recurrent product claims. The repair is
-kept as a measured negative result with a positive side effect on routing, and the
-carried-state attribution is now explained mechanically rather than left open.
+Two misses close this study. The repair improved routing, and the activation swaps
+leave causal attribution unresolved.
 
 ## What each branch settles
 
@@ -247,8 +250,8 @@ carried-state attribution is now explained mechanically rather than left open.
 | Storage and recovery | **Passed.** 3.12 GiB imported as 25 distinct blobs; all restored hashes matched; staged-write, corrupt-generation, interrupted-cleanup and leased-eviction faults recovered; native optimizer replay exact; v2 archive restored; backup destination recorded non-qualifying. |
 | Native decoder | **Passed.** K1 exact; cached and incremental agreement within 1.02%; finite body gradients with frozen prelude/coda/head; K1–K8 cost measured; exact restart. |
 | Portable verifier | **Passed.** wasm32 module with no guest imports; 288 gold cases and 15 misspecification variants agree with an independent Python reference. |
-| Carried computation | **Not demonstrated.** Extra passes improve three-transition endpoints (+25.83 parent, +34.58 repaired), but no transplant of the carried state moves the answer: donor and recipient states are only 13.5% apart after one pass, and a whole-tensor swap moves the next exit by 8.8% against 121% for matched noise. The depth effect is a repeated-read effect on a context-dominated state, not a state transition. |
-| Deeper-than-trained transfer | **Not demonstrated.** K6 is below 50% on both checkpoints; the repair removes the degradation but does not create a transition operator. |
+| Carried computation | **Unresolved.** Extra passes improve three-transition endpoints on both measured cohorts. The swaps fail the control criterion, and the activation norms describe one sanity-check pair. |
+| Deeper-than-trained transfer | **Missed.** K6 is below 50% on both checkpoints. The parent and child six-transition panels differ. |
 | Intermediate-state supervision | **Failed to repair the ledger.** Text-level supervision of quantities, prices, line values and totals at exits 1..T−1 moved ledger answers from 6/80 to 5/80 on fresh items while routing rose 57/80 to 68/80. |
 | Working memory | **Not run.** Closed by the mechanism prerequisite. |
 | Matched-time curriculum | **Not run.** Closed by the mechanism prerequisite. |
@@ -276,13 +279,12 @@ run finds **751 generation blobs**, of which **708 are legacy protected orphans 
 otherwise eligible. Nothing was deleted: the legacy group needs an explicit protection
 reclassification that no run has made. [Retention dry run](measurements/loopqwen-v21/storage/retention-plan.json)
 
-One earlier measurement does not survive scrutiny. The frozen development panel is an
-exact instance subset of the held-out gate panel: the same 240 three-transition instances
-appear in both files under different renderings. The registered early signal at 500K was
-therefore read on cases the gate later scored, which the registration's own stop rule
-forbids. It does not change any scored number, but the 500K checkpoint was partly selected
-on held-out items, and every repair panel was built from new seeds for that reason. This
-is recorded as a deviation, not repaired retroactively.
+The original development file contains 120 one-transition and 120 three-transition
+instances. All 240 instances also occur in the formatted evaluation and natural
+panel, with different presentations. The 36-item early signal at 500K used a subset of
+the three-transition instances. The original scores are descriptive for the measured
+cohorts and the intervals omit selection uncertainty. The locked repair used fresh
+evaluation lineages.
 
 ## Cost
 

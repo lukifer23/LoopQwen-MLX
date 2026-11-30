@@ -2,15 +2,20 @@
 
 ## v2.1 close and the next question
 
-The v2.1 mechanism gate missed after a real depth effect, and the one permitted repair
-missed too. The repair supervised the successive ledger states through the ordinary
-vocabulary head and, on fresh items, raised the same weights +4.17 points (+13.75 routing)
-while leaving the ledger at 5/80 against 6/80; K6 stayed at 43.75%. The stronger
-intervention closes the attribution question: the carried state after one pass is only
-13.5% between cases, so swapping it cannot steer an answer. Two misses close the memory,
-curriculum, RSI and recurrent product branches from this architecture. Any reopening needs
-a different carrier — a state that is not dominated by the prompt — rather than more
-supervision of this one. Keep the registered thresholds. [Verdicts](LOOPQWEN_V21_RESULTS.md) · [Open handoff](../RESEARCH_GOAL.md#v21-research-handoff)
+The v2.1 mechanism gate and the permitted repair both missed. On fresh items, the
+child at K3 gained 4.17 points over the parent at K3, with routing up 13.75 points
+and ledger at 5/80 against 6/80. K6 scored 105/240 against K3's 106/240 on six-transition
+cases. The activation swaps failed the control criterion and leave the mechanism
+unresolved. [Verdicts](LOOPQWEN_V21_RESULTS.md)
+
+The proposed v3 is a standalone Qwen runtime with a small shared recurrent module.
+Read-only prompt features supply evidence. A compact mutable state is the only
+input carried between the module's steps. The verifier supplies training targets and
+evaluation labels. At inference the module writes the state itself and conditions
+ordinary Qwen generation. Start with routing and exact ledger cases, with semantic
+instance-disjoint splits, same-compute state resets, and state swaps predicting a
+specific downstream answer. Advance only after held-out six-step execution and
+ordinary answer delivery clear the registered gates. [Handoff](../RESEARCH_GOAL.md#v21-research-handoff)
 
 The registered v2 branch closed after the permitted correction missed its development gate. The research handoff describes a possible new experiment on operand roles, operation choice and verified delivery. Reproduction uses the archived fits. [Open research questions](../RESEARCH_GOAL.md#v2-research-handoff) · [Reproduction commands](LOOPQWEN_V2.md)
 
