@@ -35,7 +35,7 @@ item, target, continuous value encoding so 15% is representable). References cre
 and grading; they never apply a transition (test). Supervised readouts (never fed back as state): stock, price,
 subtotal, total (1,000-class) and an ordered six-slot pending-policy queue (type + percentage). LayerNorm on the
 state and training-time state noise 0.1 (the repair found for routing in d1). Streamed training data: 60,000
-episodes per depth (the earlier d1 ledger failure at step one was a data-scale problem: 99% exact total at step one
+episodes per depth (the earlier d1 ledger failure at step one did not recur: 99% exact total at step one
 here). Stopping: segments of 4,000 steps to 24,000, stop at dev hp3 >= 60%; missing it, locate the first failing
 operation and make one repair. Both arms hit the cap.
 
@@ -69,17 +69,18 @@ Arm A (original): hp3 11.3%, hp6 0.5%, unseen 9%, relabel 8%, vis 31%, noeffect 
   2.0, so the 50% six-operation bar is missed (20.7%, lower bound 16.2%). First failing operation (arm B):
   receive 81, ship 44, reprice 43, line discount 35, transfer 25, total discount 17, total fee 15 cases: line
   operations that change the subtotal dominate, not the total-level ones. On hp6 the policy queue itself degrades
-  (types exact 49.5%, percentage MAE 6.4): slots 4-6 are never trained because fits stop at three operations.
+  (types exact 49.5%, percentage MAE 6.4): slots 4-6 are never trained because fits stop at three operations (a hypothesis: queue length at six operations was not ablated).
 - **Bars.** Memory claim (hp3 and hp6: pairs >= 60%, positive lower bound over boundary reset, directional swaps
   >= 60% each way): hp3 24.7% pairs, lower bound positive (+17.5), directional swaps 51.3 / 44.0% -> **fails**; hp6 fails
-  (1.5%). Depth benefit (normal minus first-op-only): +1.3 points, lower bound -7.5 on hp3 (no), +5.0 (lower bound
-  +0.9) on unseen. Unseen primitives (15%): 11% versus 24.7% on seen ones, i.e. neither a new rule learned nor a
+  (1.5%). Depth benefit (normal minus first-op-only): +1.3 points, lower bound -7.5 on hp3, but **uninformative**: 106 of 150 hp3 pairs
+  have a one-operation suffix, where the two conditions are the same computation (on the 44 pairs with a two-operation suffix:
+  36.4% vs 31.8%, +4.6); +5.0 (lower bound +0.9) on unseen. Unseen primitives (15%): 11% versus 24.7% on seen ones, i.e. neither a new rule learned nor a
   clean composition. Directional swap note: with an identical suffix a swap is the other member's normal run, so it
   tests consistency of the state, not an independent mechanism; invariant fields (stocks, prices) are preserved
   92.7 / 96.7% of the time on hp3.
 - **Worked pairs** with reference and model-decoded fields at every step (six pairs: three hp3, three hp6) are in
-  `eval-{a,b}.json` under `worked_pairs`; the first shows fee 5 then fee 10 versus fee 5 then fee 10 variants whose
-  totals diverge after a later receive, with the model decoding 16 vs 16 (wrong for the second member, true answers 16 / 17).
+  `eval-{a,b}.json` under `worked_pairs`; the first pair differs only in the first total fee (5% versus 10%, then a 10% fee and a
+  receive of 3 for both); the references give totals 16 and 17 and arm B decodes 16 and 16, i.e. it fails to separate them.
 
 ## Verdicts
 
@@ -93,7 +94,7 @@ Arm A (original): hp3 11.3%, hp6 0.5%, unseen 9%, relabel 8%, vis 31%, noeffect 
 
 ## What this changes, and next
 
-The memory idea is not refuted: the representation holds ordered pending effects and removing them is fatal. The binding
+The memory idea is not refuted (one seed, one architecture, a typed clean interface and synthetic ledgers; hp3 has only 24 groups): the representation holds ordered pending effects and removing them is fatal. The binding
 failure is exact arithmetic compounding over operations beyond the three trained depth (and a queue never trained
 past three entries). Suggested next experiment (register first): keep the same panel, train with longer *own-state*
 unrolls (curriculum over unroll length with state noise on training programs of up to three operations replayed

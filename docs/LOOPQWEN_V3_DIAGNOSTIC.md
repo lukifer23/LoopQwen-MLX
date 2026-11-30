@@ -1,6 +1,6 @@
 # LoopQwen v3 diagnostic (lineage d1): where is performance lost?
 
-> Follow-up: [hidden-history memory lineage m1](LOOPQWEN_V3_MEMORY.md). It shows the ledger arithmetic bottleneck below was a data-scale problem (99% exact total at step one with streamed data) and tests carried hidden state directly.
+> Follow-up: [hidden-history memory lineage m1](LOOPQWEN_V3_MEMORY.md). The ledger step-one arithmetic failure below did not recur there (99% exact total at step one). m1 changed data volume (60,000 episodes per depth versus 2,200), MLP size, 1,000-class total and subtotal heads, a continuous value encoding, subtotal supervision and state noise together, so which change mattered is untested; data volume is the leading candidate and tests carried hidden state directly.
 
 **Question.** With a frozen Qwen front end, can a small shared learned transition reliably
 compose new operations and carry a useful state across a context boundary, and where is
