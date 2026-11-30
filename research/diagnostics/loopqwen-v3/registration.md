@@ -416,3 +416,36 @@ directed answer movement under swaps, with a supervised explicit termination tok
 token-boundary parity; typed or gold-aligned arms stay labelled; the natural grader is fixed to
 reject contradictory answers before any natural panel is used. Evaluation resumes bind
 checkpoint, corpus and policy so a reused tag cannot mix arms.
+
+---
+
+## Amendment A5 — follow-through chosen from the A4 results (frozen before it runs)
+
+**A4 results that choose it (test6 read once, development cases separate).** Probe: routing
+start node is blindly readable from both taps (final 95.7%, mid 98.8%; mid-final +3.0, below
+the +20 bar); ledger blind full-vector access fails on the final bank (4.9% full, 67.6% per
+field) and works on the mid bank (98.6% full, 99.8% per field; mid-final +32.1 per field,
+group-bootstrap lower bound +29.7: large effect, decision-table branch (a)); aligned-final
+reads 99.2%/95.6%, shuffle and majority controls at chance. Clean execution (typed start and
+ops, 6,000 steps, loss ~0 on training depths) **misses the locked criterion**: routing step
+one 100%, six-step complete state 36.7% (<50%; collapse after step 5, a perfect fit that
+drifts beyond depth 3), retained-state advantage +13.3 points (lower bound +6.3); ledger step
+one 34% (<50%; exact total is the bottleneck, MAE 0.8), six-step 7.7%, advantage +7.7
+(lower bound +4.9). Handoff: ledger restore 5% own, swap moves donor-differing fields to the
+donor 43% (state carries content, arithmetic fails); routing handoff had only 11 valid cases.
+
+**Decision (per the A4 rules): clean execution failed, so no reader and no bridge are built.**
+The remaining budget goes to the transition failure with one bundled, ablated repair.
+Grid (fixed): routing {baseline, state-noise sigma 0.1, 0.3, LayerNorm-out + 0.1, LayerNorm-out
++ 0.3}; ledger {baseline, digit-wise total head, digits + noise 0.1, digits + noise 0.3,
+digits + LayerNorm-out + 0.1}. State-noise: Gaussian noise of std sigma times the state RMS
+added to the model's own state before each training step (a contractive-dynamics
+regulariser; no noise at evaluation). Digit head: the exact total is classified as three
+base-10 digits (clipped to 999) instead of regressed. 4,500 steps, batch 64, same data and
+depths (1-3) as A4. **Selection rule:** highest development six-step complete-state accuracy
+on 120 separate development cases (ties: the simpler config); selection never sees the test.
+**Final read:** the selected config once on fresh cases (seed `d1-exec-b`, 300 six-step and
+100 each of 7 and 8 steps, groups disjoint from training and from every earlier panel) and a
+larger handoff pool. Same locked criterion as A4.3, reported with the baseline on the same
+fresh cases. Budget: at most 2,700 s, charged. If the repaired transition still misses the
+criterion, the experiment closes with the earliest failed link stated.

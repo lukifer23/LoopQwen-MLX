@@ -23,13 +23,13 @@ SIX = 0.50
 SEG, SEGS = 1500, 4
 
 
-def gen(family, n, T, seed, bucket_ok, banned):
+def gen(family, n, T, seed, bucket_ok, banned, share=1.0, exclude=frozenset()):
     worlds.MAX_TRANSITIONS = max(worlds.MAX_TRANSITIONS, T)
     out = []
-    for c in worlds.generate(family, int(n * 2.2) + 20, seed=seed, transitions=T,
+    for c in worlds.generate(family, int(n / share * 1.4) + 40, seed=seed, transitions=T,
                              templates=corpus.TRAIN_TEMPLATES[family]):
         g = corpus.structural_group(c)
-        if g in banned or not bucket_ok(corpus.bucket(g)):
+        if g in banned or c["lineage"] in exclude or not bucket_ok(corpus.bucket(g)):
             continue
         c["group"] = g
         out.append(c)
@@ -289,6 +289,18 @@ def handoff(family, model, cases, dev_cases, rng_seed=31027, j=3):
     return out, per_case
 
 
+def safe(x):
+    if isinstance(x, dict):
+        return {str(k): safe(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [safe(v) for v in x]
+    if isinstance(x, (float, np.floating)):
+        return None if np.isnan(x) else float(x)
+    if isinstance(x, (np.integer, np.bool_)):
+        return x.item()
+    return x
+
+
 def to_py(d):
     return {k: np.asarray(v).tolist() for k, v in d.items()}
 
@@ -326,12 +338,12 @@ def main():
         for family in args.families.split(","):
             t0 = time.monotonic()
             seed = f"d1-exec-{family}"
-            pools = {T: gen(family, 2200, T, f"{seed}-train", lambda b: b < 70, banned) for T in (1, 2, 3)}
-            dev = {"small": sum((gen(family, 80, T, f"{seed}-dev", lambda b: 70 <= b < 82, banned) for T in (1, 2, 3)), []),
-                   "six": gen(family, 120, 6, f"{seed}-dev6", lambda b: 70 <= b < 82, banned)}
-            dev["small"] = [c for c in dev["small"] if len(c["instance"]["moves"]) == 3]
-            test6 = gen(family, 300, 6, f"{seed}-test6", lambda b: b >= 82, banned)
-            stress = {T: gen(family, 100, T, f"{seed}-test{T}", lambda b: b >= 82, banned) for T in (7, 8)}
+            pools = {T: gen(family, 2200, T, f"{seed}-train", lambda b: b < 70, frozenset(), 0.7) for T in (1, 2, 3)}
+            seen = {c["lineage"] for v in pools.values() for c in v}
+            dev = {"small": gen(family, 80, 3, f"{seed}-dev", lambda b: True, frozenset(), 1.0, seen),
+                   "six": gen(family, 120, 6, f"{seed}-dev6", lambda b: 70 <= b < 82, banned, 0.12)}
+            test6 = gen(family, 300, 6, f"{seed}-test6", lambda b: b >= 82, banned, 0.18)
+            stress = {T: gen(family, 100, T, f"{seed}-test{T}", lambda b: b >= 82, banned, 0.18) for T in (7, 8)}
             guard()
             log = []
             model, history = train(family, pools, dev, log.append)
@@ -380,9 +392,9 @@ def main():
                                          "pred": [to_py({k: v[i:i+1] for k, v in p.items()}) for p in normal[0]],
                                          "reset": [to_py({k: v[i:i+1] for k, v in p.items()}) for p in reset[0]]}) + "\n")
             with (out / f"handoff-{family}.json").open("w") as fh:
-                json.dump(per_case, fh)
+                json.dump(safe(per_case), fh)
         receipt["peak_memory_gib"] = round(mx.get_peak_memory() / 2**30, 3)
-    save(out / "summary.json", receipt)
+    save(out / "summary.json", safe(receipt))
     for fam in args.families.split(","):
         r = receipt[fam]
         print(fam, "step1", round(r["step_one"], 3), "six", [round(x, 3) for x in r["six_step"]["complete_state_by_step"]],

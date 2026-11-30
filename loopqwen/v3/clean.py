@@ -26,8 +26,10 @@ def _mlp(i, h, o):
 class Routing(nn.Module):
     family = "routing"
 
-    def __init__(self):
+    def __init__(self, norm_out=False):
         super().__init__()
+        self.norm_out = norm_out
+        self.out_norm = nn.LayerNorm(D)
         self.node_emb = nn.Embedding(17, D)
         self.op_emb = nn.Embedding(4, D)
         self.init = _mlp(D, 256, D)
@@ -50,7 +52,8 @@ class Routing(nn.Module):
         s = mx.where(b["emask"], s, -1e9)
         pooled = (mx.softmax(s, -1)[..., None] * self.val(self.node_emb(b["eto"]))).sum(1)
         f = mx.concatenate([self.norm(h), o, pooled], -1)
-        return h + mx.sigmoid(self.gate(f)) * self.upd(f)
+        h = h + mx.sigmoid(self.gate(f)) * self.upd(f)
+        return self.out_norm(h) if self.norm_out else h
 
     def readout(self, h):
         return {"node": self.read(h)}
@@ -59,8 +62,11 @@ class Routing(nn.Module):
 class Ledger(nn.Module):
     family = "ledger"
 
-    def __init__(self):
+    def __init__(self, norm_out=False, digits=False):
         super().__init__()
+        self.norm_out, self.digits = norm_out, digits
+        self.out_norm = nn.LayerNorm(D)
+        self.read_digits = nn.Linear(D, 30)
         self.stock_emb = nn.Embedding(64, 32)
         self.price_emb = nn.Embedding(64, 32)
         self.init = _mlp(6 * 32, 256, D)
@@ -83,12 +89,18 @@ class Ledger(nn.Module):
         e = mx.concatenate([self.kind_emb(op["kind"]), self.item_emb(op["item"]),
                             self.to_emb(op["to"]), self.val_emb(op["value"])], -1)
         f = mx.concatenate([self.norm(h), nn.gelu(self.op_proj(e))], -1)
-        return h + mx.sigmoid(self.gate(f)) * self.upd(f)
+        h = h + mx.sigmoid(self.gate(f)) * self.upd(f)
+        return self.out_norm(h) if self.norm_out else h
 
     def readout(self, h):
         r = self.read(h)
-        return {"stock": r[:, :123].reshape(-1, 3, 41), "price": r[:, 123:186].reshape(-1, 3, 21),
-                "total": r[:, 186] * TOTAL_SCALE}
+        out = {"stock": r[:, :123].reshape(-1, 3, 41), "price": r[:, 123:186].reshape(-1, 3, 21),
+               "total": r[:, 186] * TOTAL_SCALE}
+        if self.digits:
+            d = self.read_digits(h).reshape(-1, 3, 10)
+            out["digits"] = d
+            out["total"] = (mx.argmax(d, -1) * mx.array([100, 10, 1])).sum(-1).astype(mx.float32)
+        return out
 
 
 # ------------------------------------------------------------------ tensors
@@ -146,19 +158,23 @@ def start_state_fields(cases):
     return {"stock": stock, "price": price, "total": (stock * price).sum(1).astype(np.float32)}
 
 
-def rollout(model, h0, b, steps=None, mode="normal"):
-    """Own-state rollout. ``reset`` restarts from the typed start each step (same work)."""
+def rollout(model, h0, b, steps=None, mode="normal", noise=0.0):
+    """Own-state rollout. ``reset`` restarts from the typed start each step (same work).
+    ``noise`` (training only) perturbs the model's own state before each step."""
     start = h0
     h, trail = h0, []
     for t, op in enumerate(b["ops"][:steps] if steps else b["ops"]):
-        h = model.step(start if mode == "reset" else h, op, b)
+        src = start if mode == "reset" else h
+        if noise:
+            src = src + noise * mx.sqrt(mx.mean(src ** 2, -1, keepdims=True)) * mx.random.normal(src.shape)
+        h = model.step(src, op, b)
         trail.append(h)
     return h, trail
 
 
-def loss_fn(model, b, y):
+def loss_fn(model, b, y, noise=0.0):
     h = model.start(b)
-    _, trail = rollout(model, h, b)
+    _, trail = rollout(model, h, b, noise=noise)
     total, terms = mx.array(0.0), 0
     for t, ht in enumerate(trail):
         r = model.readout(ht)
@@ -168,8 +184,13 @@ def loss_fn(model, b, y):
         else:
             total = total + mx.mean(nn.losses.cross_entropy(r["stock"].reshape(-1, 41), mx.array(y["stock"][:, t]).reshape(-1)))
             total = total + mx.mean(nn.losses.cross_entropy(r["price"].reshape(-1, 21), mx.array(y["price"][:, t]).reshape(-1)))
-            diff = (r["total"] - mx.array(y["total"][:, t])) / TOTAL_SCALE
-            total = total + mx.mean(mx.where(mx.abs(diff) < 1, 0.5 * diff ** 2, mx.abs(diff) - 0.5))
+            if "digits" in r:
+                tot = mx.clip(mx.array(y["total"][:, t]).astype(mx.int32), 0, 999)
+                dig = mx.stack([tot // 100, (tot // 10) % 10, tot % 10], -1)
+                total = total + mx.mean(nn.losses.cross_entropy(r["digits"].reshape(-1, 10), dig.reshape(-1)))
+            else:
+                diff = (r["total"] - mx.array(y["total"][:, t])) / TOTAL_SCALE
+                total = total + mx.mean(mx.where(mx.abs(diff) < 1, 0.5 * diff ** 2, mx.abs(diff) - 0.5))
             terms += 3
     return total / terms
 

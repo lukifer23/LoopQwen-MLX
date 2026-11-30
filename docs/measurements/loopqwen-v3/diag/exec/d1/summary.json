@@ -1,0 +1,1285 @@
+{
+  "segments": 1500,
+  "max_segments": 4,
+  "criteria": {
+    "step1": {
+      "routing": 0.8,
+      "ledger": 0.5
+    },
+    "six": 0.5
+  },
+  "device": "Device(gpu, 0)",
+  "routing": {
+    "history": [
+      {
+        "step": 1500,
+        "loss": 0.15974293649196625,
+        "dev_step1": 0.9375,
+        "dev_six_final": 0.225
+      },
+      {
+        "step": 3000,
+        "loss": 0.0010883468203246593,
+        "dev_step1": 1.0,
+        "dev_six_final": 0.48333333333333334
+      },
+      {
+        "step": 4500,
+        "loss": 0.00025913570425473154,
+        "dev_step1": 1.0,
+        "dev_six_final": 0.4083333333333333
+      },
+      {
+        "step": 6000,
+        "loss": 8.243881893577054e-06,
+        "dev_step1": 1.0,
+        "dev_six_final": 0.35833333333333334
+      }
+    ],
+    "train_seconds": 52.6,
+    "six_step": {
+      "complete_state_by_step": [
+        1.0,
+        0.9966666666666667,
+        0.99,
+        0.94,
+        0.8,
+        0.36666666666666664
+      ],
+      "reset_by_step": [
+        1.0,
+        0.05,
+        0.35,
+        0.12,
+        0.36,
+        0.23333333333333334
+      ],
+      "copy_by_step": [
+        0.0,
+        0.11666666666666667,
+        0.05333333333333334,
+        0.10333333333333333,
+        0.09,
+        0.2966666666666667
+      ],
+      "per_field_by_step": [
+        {
+          "node": 1.0
+        },
+        {
+          "node": 0.9966666666666667
+        },
+        {
+          "node": 0.99
+        },
+        {
+          "node": 0.94
+        },
+        {
+          "node": 0.8
+        },
+        {
+          "node": 0.36666666666666664
+        }
+      ],
+      "reference_ceiling": 1.0,
+      "groups": 300,
+      "n": 300
+    },
+    "retained_state_advantage_step6": {
+      "diff": 0.13333333333333333,
+      "lo": 0.06333333333333334,
+      "hi": 0.20666666666666667,
+      "units": 300,
+      "n": 300
+    },
+    "normal_vs_copy_step6": {
+      "diff": 0.07,
+      "lo": 0.0033333333333333335,
+      "hi": 0.13333333333333333,
+      "units": 300,
+      "n": 300
+    },
+    "step_one": 1.0,
+    "later_query": {
+      "n": 297,
+      "complete_step6": 0.36363636363636365,
+      "other": 0.6666666666666666
+    },
+    "order_permuted": {
+      "n": 19,
+      "complete_step6": 0.3684210526315789
+    },
+    "stress": {
+      "7": {
+        "complete_by_step": [
+          1.0,
+          0.98,
+          0.97,
+          0.88,
+          0.81,
+          0.43,
+          0.35
+        ],
+        "reset_final": 0.51
+      },
+      "8": {
+        "complete_by_step": [
+          1.0,
+          1.0,
+          0.97,
+          0.92,
+          0.76,
+          0.42,
+          0.35,
+          0.17
+        ],
+        "reset_final": 0.22
+      }
+    },
+    "handoff": {
+      "n": 11,
+      "slots_top": [
+        6,
+        7
+      ],
+      "slots_bottom": [
+        0,
+        1
+      ],
+      "slot_gain_dev": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "groups": 11,
+      "cond": {
+        "restore": {
+          "own_full": 0.18181818181818182,
+          "donor_full": 0.36363636363636365,
+          "changed_follow_donor": 0.36363636363636365,
+          "unchanged_preserved": null,
+          "own_fields": {
+            "node": 0.18181818181818182
+          }
+        },
+        "reset": {
+          "own_full": 0.45454545454545453,
+          "donor_full": 0.2727272727272727,
+          "changed_follow_donor": 0.2727272727272727,
+          "unchanged_preserved": null,
+          "own_fields": {
+            "node": 0.45454545454545453
+          }
+        },
+        "same_state": {
+          "own_full": 0.18181818181818182,
+          "donor_full": 0.36363636363636365,
+          "changed_follow_donor": 0.36363636363636365,
+          "unchanged_preserved": null,
+          "own_fields": {
+            "node": 0.18181818181818182
+          }
+        },
+        "swap": {
+          "own_full": 0.09090909090909091,
+          "donor_full": 0.45454545454545453,
+          "changed_follow_donor": 0.45454545454545453,
+          "unchanged_preserved": null,
+          "own_fields": {
+            "node": 0.09090909090909091
+          }
+        },
+        "partial_top": {
+          "own_full": 0.36363636363636365,
+          "donor_full": 0.36363636363636365,
+          "changed_follow_donor": 0.36363636363636365,
+          "unchanged_preserved": null,
+          "own_fields": {
+            "node": 0.36363636363636365
+          }
+        },
+        "partial_bottom": {
+          "own_full": 0.2727272727272727,
+          "donor_full": 0.36363636363636365,
+          "changed_follow_donor": 0.36363636363636365,
+          "unchanged_preserved": null,
+          "own_fields": {
+            "node": 0.2727272727272727
+          }
+        },
+        "noise_matched": {
+          "own_full": 0.18181818181818182,
+          "donor_full": 0.36363636363636365,
+          "changed_follow_donor": 0.36363636363636365,
+          "unchanged_preserved": null,
+          "own_fields": {
+            "node": 0.18181818181818182
+          }
+        }
+      },
+      "restore_vs_reset": {
+        "diff": -0.2727272727272727,
+        "lo": -0.6363636363636364,
+        "hi": 0.09090909090909091,
+        "units": 11,
+        "n": 11
+      },
+      "swap_follow_vs_same_state": {
+        "diff": 0.09090909090909091,
+        "lo": 0.0,
+        "hi": 0.2727272727272727,
+        "units": 11,
+        "n": 11
+      },
+      "partial_top_follow_vs_same_state": {
+        "diff": 0.0,
+        "lo": -0.2727272727272727,
+        "hi": 0.2727272727272727,
+        "units": 11,
+        "n": 11
+      },
+      "swap_follow_vs_partial_bottom": {
+        "diff": 0.09090909090909091,
+        "lo": -0.18181818181818182,
+        "hi": 0.36363636363636365,
+        "units": 11,
+        "n": 11
+      },
+      "partial_top_follow_vs_partial_bottom": {
+        "diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "units": 11,
+        "n": 11
+      },
+      "swap_follow_vs_noise_matched": {
+        "diff": 0.09090909090909091,
+        "lo": 0.0,
+        "hi": 0.2727272727272727,
+        "units": 11,
+        "n": 11
+      },
+      "partial_top_follow_vs_noise_matched": {
+        "diff": 0.0,
+        "lo": -0.2727272727272727,
+        "hi": 0.2727272727272727,
+        "units": 11,
+        "n": 11
+      },
+      "state_sufficiency": false,
+      "worked_example": {
+        "family": "routing",
+        "prefix_edit": "donor differs in one prefix fact (see donor instance)",
+        "own_instance": {
+          "family": "routing",
+          "template": "hub",
+          "nodes": [
+            "B",
+            "E",
+            "C",
+            "A",
+            "D",
+            "G",
+            "F",
+            "H"
+          ],
+          "edges": [
+            {
+              "from": 0,
+              "on": 0,
+              "to": 4
+            },
+            {
+              "from": 1,
+              "on": 2,
+              "to": 5
+            },
+            {
+              "from": 3,
+              "on": 2,
+              "to": 7
+            },
+            {
+              "from": 3,
+              "on": 3,
+              "to": 7
+            },
+            {
+              "from": 5,
+              "on": 3,
+              "to": 7
+            },
+            {
+              "from": 6,
+              "on": 3,
+              "to": 3
+            },
+            {
+              "from": 7,
+              "on": 0,
+              "to": 3
+            },
+            {
+              "from": 7,
+              "on": 2,
+              "to": 1
+            },
+            {
+              "from": 7,
+              "on": 3,
+              "to": 3
+            }
+          ],
+          "start": 5,
+          "moves": [
+            3,
+            3,
+            2,
+            3,
+            2,
+            2
+          ]
+        },
+        "donor_instance": {
+          "family": "routing",
+          "template": "hub",
+          "nodes": [
+            "B",
+            "E",
+            "C",
+            "A",
+            "D",
+            "G",
+            "F",
+            "H"
+          ],
+          "edges": [
+            {
+              "from": 0,
+              "on": 0,
+              "to": 4
+            },
+            {
+              "from": 1,
+              "on": 2,
+              "to": 5
+            },
+            {
+              "from": 3,
+              "on": 2,
+              "to": 7
+            },
+            {
+              "from": 3,
+              "on": 3,
+              "to": 7
+            },
+            {
+              "from": 5,
+              "on": 3,
+              "to": 7
+            },
+            {
+              "from": 6,
+              "on": 3,
+              "to": 3
+            },
+            {
+              "from": 7,
+              "on": 0,
+              "to": 3
+            },
+            {
+              "from": 7,
+              "on": 2,
+              "to": 1
+            },
+            {
+              "from": 7,
+              "on": 3,
+              "to": 3
+            }
+          ],
+          "start": 5,
+          "moves": [
+            3,
+            2,
+            2,
+            3,
+            2,
+            2
+          ]
+        },
+        "own_gold_states": [
+          {
+            "node": 7,
+            "label": "H"
+          },
+          {
+            "node": 3,
+            "label": "A"
+          },
+          {
+            "node": 7,
+            "label": "H"
+          },
+          {
+            "node": 3,
+            "label": "A"
+          },
+          {
+            "node": 7,
+            "label": "H"
+          },
+          {
+            "node": 1,
+            "label": "E"
+          }
+        ],
+        "donor_gold_states": [
+          {
+            "node": 7,
+            "label": "H"
+          },
+          {
+            "node": 1,
+            "label": "E"
+          },
+          {
+            "node": 5,
+            "label": "G"
+          },
+          {
+            "node": 7,
+            "label": "H"
+          },
+          {
+            "node": 1,
+            "label": "E"
+          },
+          {
+            "node": 5,
+            "label": "G"
+          }
+        ],
+        "restore_predicted_each_step": [
+          {
+            "node": [
+              7
+            ]
+          },
+          {
+            "node": [
+              3
+            ]
+          },
+          {
+            "node": [
+              7
+            ]
+          },
+          {
+            "node": [
+              7
+            ]
+          },
+          {
+            "node": [
+              1
+            ]
+          },
+          {
+            "node": [
+              7
+            ]
+          }
+        ],
+        "swap_predicted_suffix_steps": [
+          {
+            "node": [
+              7
+            ]
+          },
+          {
+            "node": [
+              7
+            ]
+          },
+          {
+            "node": [
+              7
+            ]
+          }
+        ],
+        "boundary_after_step": 3
+      }
+    },
+    "criteria": {
+      "step1_ok": true,
+      "six_ok": false,
+      "retained_adv_ok": true
+    }
+  },
+  "ledger": {
+    "history": [
+      {
+        "step": 1500,
+        "loss": 0.006958785001188517,
+        "dev_step1": 0.35,
+        "dev_six_final": 0.041666666666666664
+      },
+      {
+        "step": 3000,
+        "loss": 0.01660262607038021,
+        "dev_step1": 0.425,
+        "dev_six_final": 0.041666666666666664
+      },
+      {
+        "step": 4500,
+        "loss": 0.027555501088500023,
+        "dev_step1": 0.45,
+        "dev_six_final": 0.058333333333333334
+      },
+      {
+        "step": 6000,
+        "loss": 0.002050420269370079,
+        "dev_step1": 0.4,
+        "dev_six_final": 0.075
+      }
+    ],
+    "train_seconds": 26.7,
+    "six_step": {
+      "complete_state_by_step": [
+        0.3433333333333333,
+        0.29,
+        0.22666666666666666,
+        0.17333333333333334,
+        0.14,
+        0.07666666666666666
+      ],
+      "reset_by_step": [
+        0.3433333333333333,
+        0.02,
+        0.01,
+        0.006666666666666667,
+        0.0,
+        0.0
+      ],
+      "copy_by_step": [
+        0.03333333333333333,
+        0.03333333333333333,
+        0.013333333333333334,
+        0.0033333333333333335,
+        0.0033333333333333335,
+        0.0
+      ],
+      "per_field_by_step": [
+        {
+          "stock": 1.0,
+          "price": 1.0,
+          "total_exact": 0.3433333333333333
+        },
+        {
+          "stock": 0.9733333333333334,
+          "price": 0.9866666666666667,
+          "total_exact": 0.30333333333333334
+        },
+        {
+          "stock": 0.9033333333333333,
+          "price": 0.96,
+          "total_exact": 0.23666666666666666
+        },
+        {
+          "stock": 0.8066666666666666,
+          "price": 0.9466666666666667,
+          "total_exact": 0.22333333333333333
+        },
+        {
+          "stock": 0.7166666666666667,
+          "price": 0.8633333333333333,
+          "total_exact": 0.21333333333333335
+        },
+        {
+          "stock": 0.5933333333333334,
+          "price": 0.7566666666666667,
+          "total_exact": 0.15666666666666668
+        }
+      ],
+      "reference_ceiling": 1.0,
+      "groups": 255,
+      "n": 300
+    },
+    "retained_state_advantage_step6": {
+      "diff": 0.07666666666666666,
+      "lo": 0.048701298701298704,
+      "hi": 0.10784740725558514,
+      "units": 255,
+      "n": 300
+    },
+    "normal_vs_copy_step6": {
+      "diff": 0.07666666666666666,
+      "lo": 0.048701298701298704,
+      "hi": 0.10784740725558514,
+      "units": 255,
+      "n": 300
+    },
+    "total_mae_step6": 2.376786947250366,
+    "total_exact_step6": 0.15666666666666668,
+    "total_mae_by_step": [
+      0.8049435615539551,
+      1.03282630443573,
+      1.3300817012786865,
+      1.6340842247009277,
+      1.9827946424484253,
+      2.376786947250366
+    ],
+    "step_one": 0.3433333333333333,
+    "later_query": {
+      "n": 143,
+      "complete_step6": 0.04895104895104895,
+      "other": 0.10191082802547771
+    },
+    "order_permuted": {
+      "n": 43,
+      "complete_step6": 0.11627906976744186
+    },
+    "stress": {
+      "7": {
+        "complete_by_step": [
+          0.33,
+          0.28,
+          0.21,
+          0.12,
+          0.14,
+          0.04,
+          0.02
+        ],
+        "reset_final": 0.0
+      },
+      "8": {
+        "complete_by_step": [
+          0.46,
+          0.27,
+          0.2,
+          0.19,
+          0.12,
+          0.09,
+          0.05,
+          0.03
+        ],
+        "reset_final": 0.0
+      }
+    },
+    "handoff": {
+      "n": 100,
+      "slots_top": [
+        6,
+        5
+      ],
+      "slots_bottom": [
+        3,
+        4
+      ],
+      "slot_gain_dev": [
+        0.045126315566567134,
+        0.04288164665523156,
+        0.04288164665523156,
+        0.03659233847913093,
+        0.03659233847913093,
+        0.06151663384367787,
+        0.05546026300743282,
+        0.05522732566757724
+      ],
+      "groups": 97,
+      "cond": {
+        "restore": {
+          "own_full": 0.08,
+          "donor_full": 0.01,
+          "changed_follow_donor": 0.048157360657360655,
+          "unchanged_preserved": 0.6276527058733671,
+          "own_fields": {
+            "stock": 0.61,
+            "price": 0.77,
+            "total_exact": 0.15
+          }
+        },
+        "reset": {
+          "own_full": 0.0,
+          "donor_full": 0.0,
+          "changed_follow_donor": 0.04025900900900901,
+          "unchanged_preserved": 0.15915877209941784,
+          "own_fields": {
+            "stock": 0.01,
+            "price": 0.04,
+            "total_exact": 0.01
+          }
+        },
+        "same_state": {
+          "own_full": 0.08,
+          "donor_full": 0.01,
+          "changed_follow_donor": 0.048157360657360655,
+          "unchanged_preserved": 0.6276527058733671,
+          "own_fields": {
+            "stock": 0.61,
+            "price": 0.77,
+            "total_exact": 0.15
+          }
+        },
+        "swap": {
+          "own_full": 0.01,
+          "donor_full": 0.04,
+          "changed_follow_donor": 0.4266888798138799,
+          "unchanged_preserved": 0.6315999894977791,
+          "own_fields": {
+            "stock": 0.24,
+            "price": 0.53,
+            "total_exact": 0.03
+          }
+        },
+        "partial_top": {
+          "own_full": 0.05,
+          "donor_full": 0.01,
+          "changed_follow_donor": 0.08039272101772102,
+          "unchanged_preserved": 0.664399738399223,
+          "own_fields": {
+            "stock": 0.48,
+            "price": 0.73,
+            "total_exact": 0.13
+          }
+        },
+        "partial_bottom": {
+          "own_full": 0.07,
+          "donor_full": 0.01,
+          "changed_follow_donor": 0.06405770468270468,
+          "unchanged_preserved": 0.6284851262295356,
+          "own_fields": {
+            "stock": 0.45,
+            "price": 0.75,
+            "total_exact": 0.14
+          }
+        },
+        "noise_matched": {
+          "own_full": 0.06,
+          "donor_full": 0.01,
+          "changed_follow_donor": 0.05548336798336798,
+          "unchanged_preserved": 0.6242478380939424,
+          "own_fields": {
+            "stock": 0.55,
+            "price": 0.82,
+            "total_exact": 0.12
+          }
+        }
+      },
+      "restore_vs_reset": {
+        "diff": 0.08,
+        "lo": 0.030612244897959183,
+        "hi": 0.13592233009708737,
+        "units": 97,
+        "n": 100
+      },
+      "swap_follow_vs_same_state": {
+        "diff": 0.03,
+        "lo": -0.01020408163265306,
+        "hi": 0.07547169811320754,
+        "units": 97,
+        "n": 100
+      },
+      "partial_top_follow_vs_same_state": {
+        "diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "units": 97,
+        "n": 100
+      },
+      "swap_follow_vs_partial_bottom": {
+        "diff": 0.03,
+        "lo": -0.01,
+        "hi": 0.07216494845360824,
+        "units": 97,
+        "n": 100
+      },
+      "partial_top_follow_vs_partial_bottom": {
+        "diff": 0.0,
+        "lo": -0.03,
+        "hi": 0.03,
+        "units": 97,
+        "n": 100
+      },
+      "swap_follow_vs_noise_matched": {
+        "diff": 0.03,
+        "lo": -0.01020408163265306,
+        "hi": 0.07547169811320754,
+        "units": 97,
+        "n": 100
+      },
+      "partial_top_follow_vs_noise_matched": {
+        "diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "units": 97,
+        "n": 100
+      },
+      "state_sufficiency": false,
+      "worked_example": {
+        "family": "ledger",
+        "prefix_edit": "donor differs in one prefix fact (see donor instance)",
+        "own_instance": {
+          "family": "ledger",
+          "template": "flat",
+          "items": [
+            {
+              "name": "roller",
+              "stock": 3,
+              "price": 3
+            },
+            {
+              "name": "crate",
+              "stock": 4,
+              "price": 4
+            },
+            {
+              "name": "seal",
+              "stock": 4,
+              "price": 4
+            }
+          ],
+          "moves": [
+            {
+              "kind": "line_discount",
+              "item": 0,
+              "value": 20
+            },
+            {
+              "kind": "receive",
+              "item": 1,
+              "value": 1
+            },
+            {
+              "kind": "reprice",
+              "item": 1,
+              "value": 3
+            },
+            {
+              "kind": "ship",
+              "item": 0,
+              "value": 2
+            },
+            {
+              "kind": "ship",
+              "item": 2,
+              "value": 2
+            },
+            {
+              "kind": "reprice",
+              "item": 1,
+              "value": 2
+            }
+          ],
+          "query": 1
+        },
+        "donor_instance": {
+          "family": "ledger",
+          "template": "flat",
+          "items": [
+            {
+              "name": "roller",
+              "stock": 3,
+              "price": 2
+            },
+            {
+              "name": "crate",
+              "stock": 4,
+              "price": 4
+            },
+            {
+              "name": "seal",
+              "stock": 4,
+              "price": 4
+            }
+          ],
+          "moves": [
+            {
+              "kind": "line_discount",
+              "item": 0,
+              "value": 20
+            },
+            {
+              "kind": "receive",
+              "item": 1,
+              "value": 1
+            },
+            {
+              "kind": "reprice",
+              "item": 1,
+              "value": 3
+            },
+            {
+              "kind": "ship",
+              "item": 0,
+              "value": 2
+            },
+            {
+              "kind": "ship",
+              "item": 2,
+              "value": 2
+            },
+            {
+              "kind": "reprice",
+              "item": 1,
+              "value": 2
+            }
+          ],
+          "query": 1
+        },
+        "own_gold_states": [
+          {
+            "stock": [
+              3,
+              4,
+              4
+            ],
+            "price": [
+              2,
+              4,
+              4
+            ],
+            "total": 38
+          },
+          {
+            "stock": [
+              3,
+              5,
+              4
+            ],
+            "price": [
+              2,
+              4,
+              4
+            ],
+            "total": 42
+          },
+          {
+            "stock": [
+              3,
+              5,
+              4
+            ],
+            "price": [
+              2,
+              3,
+              4
+            ],
+            "total": 37
+          },
+          {
+            "stock": [
+              1,
+              5,
+              4
+            ],
+            "price": [
+              2,
+              3,
+              4
+            ],
+            "total": 33
+          },
+          {
+            "stock": [
+              1,
+              5,
+              2
+            ],
+            "price": [
+              2,
+              3,
+              4
+            ],
+            "total": 25
+          },
+          {
+            "stock": [
+              1,
+              5,
+              2
+            ],
+            "price": [
+              2,
+              2,
+              4
+            ],
+            "total": 20
+          }
+        ],
+        "donor_gold_states": [
+          {
+            "stock": [
+              3,
+              4,
+              4
+            ],
+            "price": [
+              1,
+              4,
+              4
+            ],
+            "total": 35
+          },
+          {
+            "stock": [
+              3,
+              5,
+              4
+            ],
+            "price": [
+              1,
+              4,
+              4
+            ],
+            "total": 39
+          },
+          {
+            "stock": [
+              3,
+              5,
+              4
+            ],
+            "price": [
+              1,
+              3,
+              4
+            ],
+            "total": 34
+          },
+          {
+            "stock": [
+              1,
+              5,
+              4
+            ],
+            "price": [
+              1,
+              3,
+              4
+            ],
+            "total": 32
+          },
+          {
+            "stock": [
+              1,
+              5,
+              2
+            ],
+            "price": [
+              1,
+              3,
+              4
+            ],
+            "total": 24
+          },
+          {
+            "stock": [
+              1,
+              5,
+              2
+            ],
+            "price": [
+              1,
+              2,
+              4
+            ],
+            "total": 19
+          }
+        ],
+        "restore_predicted_each_step": [
+          {
+            "stock": [
+              [
+                3,
+                4,
+                4
+              ]
+            ],
+            "price": [
+              [
+                2,
+                4,
+                4
+              ]
+            ],
+            "total": [
+              38.13150405883789
+            ]
+          },
+          {
+            "stock": [
+              [
+                3,
+                5,
+                4
+              ]
+            ],
+            "price": [
+              [
+                2,
+                4,
+                4
+              ]
+            ],
+            "total": [
+              42.63617706298828
+            ]
+          },
+          {
+            "stock": [
+              [
+                3,
+                5,
+                4
+              ]
+            ],
+            "price": [
+              [
+                2,
+                3,
+                4
+              ]
+            ],
+            "total": [
+              37.3003044128418
+            ]
+          },
+          {
+            "stock": [
+              [
+                1,
+                7,
+                4
+              ]
+            ],
+            "price": [
+              [
+                2,
+                3,
+                4
+              ]
+            ],
+            "total": [
+              33.74082946777344
+            ]
+          },
+          {
+            "stock": [
+              [
+                1,
+                7,
+                2
+              ]
+            ],
+            "price": [
+              [
+                2,
+                3,
+                4
+              ]
+            ],
+            "total": [
+              26.177825927734375
+            ]
+          },
+          {
+            "stock": [
+              [
+                1,
+                7,
+                2
+              ]
+            ],
+            "price": [
+              [
+                2,
+                2,
+                3
+              ]
+            ],
+            "total": [
+              20.994970321655273
+            ]
+          }
+        ],
+        "swap_predicted_suffix_steps": [
+          {
+            "stock": [
+              [
+                1,
+                7,
+                4
+              ]
+            ],
+            "price": [
+              [
+                1,
+                3,
+                4
+              ]
+            ],
+            "total": [
+              28.876161575317383
+            ]
+          },
+          {
+            "stock": [
+              [
+                1,
+                7,
+                2
+              ]
+            ],
+            "price": [
+              [
+                1,
+                3,
+                4
+              ]
+            ],
+            "total": [
+              20.742082595825195
+            ]
+          },
+          {
+            "stock": [
+              [
+                1,
+                7,
+                2
+              ]
+            ],
+            "price": [
+              [
+                1,
+                2,
+                4
+              ]
+            ],
+            "total": [
+              15.493260383605957
+            ]
+          }
+        ],
+        "boundary_after_step": 3
+      }
+    },
+    "criteria": {
+      "step1_ok": false,
+      "six_ok": false,
+      "retained_adv_ok": true
+    }
+  },
+  "peak_memory_gib": 0.076
+}
