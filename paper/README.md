@@ -6,7 +6,7 @@ The v2 draft reports two completed native fits, source-paired development outcom
 
 ## LoopQwen v3 (research draft)
 
-The v3 draft reports the failed integrated fit, the corrected development record, fact-accessibility probes, a clean typed execution arm with a repaired shared transition, and counterfactual state handoff, and the m1 hidden-history memory lineage. It is a Typst source only (Typst is not installed on the study Mac, so no PDF has been rendered). [Typst source](loopqwen-v3/loopqwen-v3.typ) · [Diagnostic notes](../docs/LOOPQWEN_V3_DIAGNOSTIC.md) · [Memory lineage m1](../docs/LOOPQWEN_V3_MEMORY.md)
+The v3 draft reports the failed integrated fit, the corrected development record, fact-accessibility probes, a clean typed execution arm with a repaired shared transition, and counterfactual state handoff, and the m1 hidden-history memory lineage. [Draft PDF](loopqwen-v3/loopqwen-v3.pdf) · [Typst source](loopqwen-v3/loopqwen-v3.typ). Rebuild with `.venv/bin/python -I -c "import typst; typst.compile('paper/loopqwen-v3/loopqwen-v3.typ', output='paper/loopqwen-v3/loopqwen-v3.pdf')"` (the pinned `typst` package, no system Typst needed). · [Diagnostic notes](../docs/LOOPQWEN_V3_DIAGNOSTIC.md) · [Memory lineage m1](../docs/LOOPQWEN_V3_MEMORY.md)
 
 ## Published v1 paper
 

@@ -9,7 +9,7 @@
 #linebreak()
 #text(size: 15pt)[Where is performance lost between reading a prompt, updating state and saying the answer?]
 #parbreak()
-Research draft · 29 November 2026 · Native Apple MLX (arm64 Metal) · LoopQwen-MLX. Typeset source only: Typst is not installed on the study Mac, so no PDF has been rendered from this file.
+Research draft · 29 November 2026 · Native Apple MLX (arm64 Metal) · LoopQwen-MLX. Rendered with the repository-pinned Python `typst` 0.15.2.
 
 = Question
 
@@ -45,7 +45,7 @@ A typed verified starting state and typed operations feed one compact shared tra
   [Routing], [36.7%], [98.7% (300 cases, 300 groups)], [50%],
   [Ledger], [7.7%], [10.8% (no repair helped)], [50%])
 
-The baseline routing transition is exact to its training depth and then drifts (1.00, 1.00, 0.997, 0.947, 0.75, 0.33 by step). A frozen five-configuration grid, selected on 120 separate development cases, chose LayerNorm on the state plus training-time state noise (sigma 0.3): development six-step 27.5% to 97.5%; on fresh cases 98.7%, with 98-100% at seven and eight steps, later-query cases 98.7%, and a retained-state advantage over a same-work reset of +75.0 points (lower bound +70.0). Ledger fails at exact total arithmetic after a single operation (41%) while stock and price are about 100%; per first operation kind the exact total is 38-54%. Noise, normalisation, digit-wise totals and supplying the starting total did not change this, so the failing link is exact product-sum arithmetic by a small MLP, not drift or memory.
+The baseline routing transition is exact to its training depth and then drifts (1.00, 1.00, 0.997, 0.947, 0.75, 0.33 by step). A frozen five-configuration grid, selected on 120 separate development cases, chose LayerNorm on the state plus training-time state noise (sigma 0.3): development six-step 27.5% to 97.5%; on fresh cases 98.7%, with 98-100% at seven and eight steps, later-query cases 98.7%, and a retained-state advantage over a same-work reset of +75.0 points (lower bound +70.0). Ledger fails at exact total arithmetic after a single operation (41%) while stock and price are about 100%; per first operation kind the exact total is 38-54%. Noise, normalisation, digit-wise totals and supplying the starting total did not change this, so the failing link is exact product-sum arithmetic by a small MLP, not drift or memory. (Superseded in part by lineage m1 below: with a much larger streamed training set the step-one exact total is 99%, so that step-one failure was a data-scale limit, while arithmetic drift over longer programs remains.)
 
 == Counterfactual handoff
 
