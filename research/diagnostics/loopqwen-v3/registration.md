@@ -462,3 +462,71 @@ Post-hoc exploratory (development only): supplying the starting total left step 
 step-one exact total 38-54%. Handoff and per-case records are under `docs/measurements/loopqwen-v3/diag/`.
 The ledger fresh set was sized to 240 because the six-step ledger group space is small once earlier panels are
 banned. Cost: 1,016 s of the 3,600 s authorised.
+
+---
+
+## Amendment A6 — lineage `m1`: hidden-history memory (frozen before any model touches the panel)
+
+Owner-authorised bounded follow-up in a fresh lineage; closed v3, P1 and every original locked
+panel are untouched. **Question:** can a compact learned recurrent state preserve information a
+later operation needs when the current *visible* state shows it nowhere?
+
+**Fixture (reproduced with both independent references before anything else).** One bolt at
+$2, other lines empty; prefix A adds a persistent 10% total discount, prefix B 20%; both leave
+stocks [1,0,0], prices [2,3,2] and a $1 visible total; the identical suffix receives two bolts:
+totals $5 and $4 (`execute` and `execute_alt` agree). The old carry generator rejected
+identical displayed states and excluded the `discount` template, the only one with total-level
+operations.
+
+**Frozen panel** (`scripts/loopqwen_v3_memory.py build`, digest `9c6e601c4cb9e6844ecde7e582165848649e9b0548dac3c09e9887dc0b09a1e6`, summary
+`docs/measurements/loopqwen-v3/memory/panel-summary.json`): pair = two cases with the same
+suffix operations, query and roster whose prefixes differ by one edit; edits balanced across
+`pct` (percentage changed), `kind` (discount vs fee) and `order` (swapped order of two total
+operations). Panels: **hp3** 150 pairs (prefix 1-2 operations, depth 3, 24 groups: the group space of
+three-operation hidden-policy programs is small), **hp6** 200 pairs (prefix 3 + suffix 3, unseen
+length, 188 groups), controls **vis** 100 (visibly different prefix state, different answer),
+**noeffect** 100 (identical visible state, different prefix, queried answer identical: query is
+stock of line 0), **unseen** 100 (hidden-policy pairs with a 15% discount or fee, a percentage in no
+fitting case), **relabel** 100 (hp3 pairs with item lines permuted), **six** 300 single six-operation
+cases for the complete-state bar; dev: 100 hp3 and 100 hp6 pairs from separate groups. Train
+and dev use all primitive operations and every template on 1-3 operations with the 760 panel
+groups excluded; six-operation compositions never enter the fit. Every rendition (typed and
+two wordings) states the persistence rule; the suffix signature (suffix operations, query,
+roster) and the suffix text are asserted identical within every pair; the model receives no
+group, pair or lineage id. Each pair has an independent-reference-verified different answer
+(same answer for `noeffect`).
+
+**Executor.** One compact shared transition over a fixed-size serialised state (8 slots x 48 floats).
+Typed starting facts and typed operations (kind, item, target, a continuous value encoding so an
+unseen percentage is representable) are allowed; the references create labels, legal cases and
+grading and never apply a transition. All state exchanged between operations and across the
+handoff is the model's own update. The state carries an explicit *pending policy queue*: six
+slots read out as (none/discount/fee, percentage) and supervised at every step, plus supervised
+subtotal and total heads (1,000-class) and stock and price heads. No prefix tokens, KV, cached
+prefix features, gold intermediate state or replay of hidden history reach suffix execution.
+
+**Conditions** (suffix transition count fixed across them): *normal* rollout; *snapshot-only*
+(answer decoded from the boundary state without the suffix; a deterministic visible-snapshot
+arm has zero both-correct by construction); *boundary reset* (boundary state replaced by a fresh
+encoding of the visible stocks and prices, then the normal suffix); *per-step reset*;
+*exact roundtrip* (float32 bytes); *bidirectional swap* (A's suffix with B's boundary state and the
+reverse; identical suffixes make the donor's answer the directional target); same-state;
+magnitude-matched noise; depth (full suffix versus only its first operation). Invariant fields
+under a swap (stocks, prices) are logged. Exact references are the upper control; several worked
+pairs with intermediate states are saved.
+
+**Decision rules.** *Memory claim:* on hp3 AND (as the extrapolation claim) on hp6 -
+complete-pair success (both queried answers correct) >= 60%; group-paired 95% bootstrap lower
+bound (10,000 draws over groups, seed 31027) of normal minus boundary-reset complete-pair
+success > 0; directional swap correct >= 60% in each direction. Controls reported: vis, noeffect
+(swap must leave the answer unchanged), unseen (separately: new rule versus composing known
+ones), relabel. *Advance to an integrated language claim only if* the memory claim holds, depth
+benefit is positive (paired lower bound > 0), and complete-state accuracy on the six-operation cases
+is >= 50%. **Stopping procedure:** fit in segments of 4,000 steps up to 24,000; stop early when
+development hp3 complete-pair success >= 60% at a segment end; otherwise run to the cap, locate the
+first failing operation (per-operation step-one exactness and per-field error) and make at most ONE
+focused repair, refit once, then close. The test panels are scored once per arm.
+**Budget:** 900 s diagnosis plus 2,700 s follow-through, bounded in practice by the 3,267 s left of the
+7,200 s mechanism ceiling at the start (3,933 s charged); all attempts charged. The integrated
+language arm (frozen Qwen reader, bridge, termination target, Base comparisons) is conditional on the
+advance rule above and is otherwise not run.
