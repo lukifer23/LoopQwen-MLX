@@ -188,9 +188,9 @@ def exemplar_block(cases, mode, js=None):
 
 
 # ----------------------------------------------------------------- recall task
-def recall_world(rng, n):
+def recall_world(rng, n, digits=4):
     ids = rng.sample(range(1, 90), n)
-    return [{"name": f"Unit {i:02d}", "code": f"{rng.randrange(1000, 10000)}"} for i in ids]
+    return [{"name": f"Unit {i:02d}", "code": f"{rng.randrange(10 ** (digits - 1), 10 ** digits)}"} for i in ids]
 
 
 def recall_prefix(world):

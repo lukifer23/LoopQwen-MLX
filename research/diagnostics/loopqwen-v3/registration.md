@@ -619,3 +619,15 @@ shuffle control <= 5%; full-cache accuracy of the tuned model within 5 points of
 points of Base. **Stop rule.** Evaluate at 600, 1,200, 2,400 and 3,000 updates; stop at the first checkpoint that clears the
 bars or at the cap. If GDN-only stays under 20% at the cap, the result is "this recipe cannot make the native state carry" and the
 lineage closes the carry question. Budget: at most 7,200 charged seconds of the training stage for this experiment.
+
+### A8 attempt 1 and the single repair A8.1 (recorded before the repaired run)
+
+Attempt 1 (A8 as frozen: lr 3e-4, full recall mix from step 1) **failed by optimisation collapse, not by the scientific
+criterion**: loss stayed at chance (1.52; four random digits over six answer tokens) through 600 updates, and the tuned model's
+full-cache recall fell to 0% and ordinary QA from 46% to 2%, so the stop rule's "GDN-only < 20%" is uninformative about whether
+the capability is learnable. Pipeline checks passed (adapters-off logits identical to Base, training-mode GDN path matches the
+inference path within bf16, full-cache loss 0.33 and carry loss 2.66 at initialisation, gradients reach all 24 layers).
+**A8.1 (one repair, bounds and bars unchanged):** lr 1e-4; a fixed curriculum of facts and digits (one unit one digit, one unit
+two, one unit four, then 2, 3, 6, 12 units; 300 updates per stage, then the mixed N in {3, 6, 12} of A8) so signal exists before
+difficulty grows; an ordinary-QA guard every 300 updates that stops the run if it falls under 40% (Base 46%). Evaluation points,
+controls, bars and the close-out rule are as in A8. If A8.1 also fails, the carry question is closed for this recipe.
