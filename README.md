@@ -4,28 +4,22 @@ Can repeating four pretrained layers help a small language model use the evidenc
 
 ## V3 research status
 
-**The v3 mechanism is built and its Metal hot path is qualified. No fit has run, so
-there is no accuracy number yet.** A separate 2,804,736-parameter recurrent state module
-sits between a frozen Qwen prefill and the frozen vocabulary head: eight 128-wide slots
-query a read-only prompt evidence bank, run one learned transition K times, and condition
-ordinary generation through a zero-initialised residual bridge. At initialisation it is a
-bit-exact bypass of Base.
+**The v3 fit ran and the mechanism did not work.** A separate recurrent state module over a
+frozen Qwen prefill (the original 2.8M-parameter module, then the one registered pivot P1,
+a 1.6M-parameter entity-local slot module) failed at step-one state encoding on
+development reads: typed starting-state fields at chance for routing and about 0% for
+ledger, K1 equal to K3, routing equal to untouched Base (38.8%), ledger 0%, carry at the
+floor. P1's registered prediction (80%/50% step-one fields at 1M) was missed at its 5M
+closing pin (12%/0.8%). No locked panel was scored; the gates closed on the failed
+prerequisite and the RSI and product stages stay locked. The module can memorise a fixed
+batch, so the plumbing is sound; training field loss plateaus near 0.85, which is
+underfitting. About 3,100 of 28,800 worker-seconds were charged.
 
-The M0 gate drives the real fit entry point through one K3 batch on Metal: finite loss
-4.7275, 18 of 18 tensors changed by one AdamW update, gradient through the recurrent
-transition from the field loss, endpoint delivery through the bridge after it moved,
-frozen Base digest unchanged, exact optimizer save and restore, and a 3.63 GB Metal
-capture of the real training step. Cached and uncached logits agree exactly.
-
-M1 adds two integer-only task families with two independent exact-arithmetic references,
-structural-group splits with zero training/evaluation overlap, and a frozen-Base feature
-cache. At pilot scale the measured fit floor is 5,641 positions/s, which puts the
-registered 250K milestone at a hot-batch projection of 44.3 s (superseded: real driver measured, see the v3 results page).
-
-**Unmeasured, not negative:** depth extrapolation, causal use of carried state,
-carry-only continuation, language delivery and broad product quality. 188.0 charged
-worker-seconds of 28,800 were used, all in the profile stage.
-[Results and verdicts](docs/LOOPQWEN_V3_RESULTS.md) · [Run guide](docs/LOOPQWEN_V3.md)
+What this does not show: that recurrent state cannot carry information. **Proposed, not
+yet funded:** a linear-probe diagnostic of final-layer versus middle-layer frozen states,
+and only if it favours the middle layer a second pivot (P2) that swaps the evidence bank
+(needs owner approval, since the registered one-pivot limit is spent).
+[Results](docs/LOOPQWEN_V3_RESULTS.md) · [Run guide](docs/LOOPQWEN_V3.md)
 · [Registration](research/diagnostics/loopqwen-v3/registration.md)
 
 ## V2.1 research status

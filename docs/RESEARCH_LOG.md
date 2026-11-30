@@ -1,5 +1,24 @@
 # Research ledger
 
+## November 29, 2026 · The v3 fit runs and the mechanism does not work
+
+Corrected the live path first: per-row loss lengths (the old (B,T) lengths broadcast to
+(B,B,T) and scored padding), separate lineage/world/group/pair/effective identities (4,500
+train rows had 4,000 unique ids; the no-op ledger reorder and group-replacing pair id are
+gone), a staged feature cache, a true interrupted-episode carry panel and a semantic
+natural grader. The loss matches an independent reference to 5e-7 and the next update after
+restore is bit-identical.
+
+Then the fit: original module to 2.5M positions, development reads at 100K/250K/1M. K1
+equals K3 (14.4% pooled at 1M), typed fields at chance, ledger 0%, routing tracks untouched
+Base (38.8%). Pivot P1 (entity-local slots, initial-state and progress supervision,
+registered as A2 before fitting) missed its prediction at the 5M closing pin: starting-state
+fields 12% routing and 0.8% ledger. A fixed batch can be memorised (loss 0.03), so the
+plumbing is sound; the module underfits from this bank. Locked panels were not scored. A
+memory-pressure stop was traced to mmap page cache and fixed with F_NOCACHE reads.
+About 3,100 of 28,800 worker-seconds were charged. Proposed next: a final-layer versus
+middle-layer probe, then P2 only with owner approval.
+
 ## November 29, 2026 · v3 gets a mechanism and a qualified Metal hot path
 
 The v2.1 branch closed with the carried state only 13.5% apart between cases, so the

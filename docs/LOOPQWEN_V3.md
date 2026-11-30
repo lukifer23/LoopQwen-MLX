@@ -1,6 +1,6 @@
 # LoopQwen v3
 
-**Status: M0 qualified on Metal, M1 implemented and validated at pilot scale, no fit run.**
+**Status: fit run; mechanism closed as a negative result (original module and pivot P1). Locked panels not scored.**
 This note is the run guide. The measured numbers live in
 [the results page](LOOPQWEN_V3_RESULTS.md); the frozen thresholds live in
 [the registration](../research/diagnostics/loopqwen-v3/registration.md).
@@ -114,15 +114,37 @@ the evidence. No v3 code path touches it.
 - No reclassification, deletion, quarantine, v2 archive restore or v1 bundle smoke.
 - No full-scale corpus: the builder ran at 120 lineages per family, not 2,000.
 
-## Next action
+## Code added by the fit
 
-Build the registered corpus at full scale and run the fit through its first
-milestone:
+| Path | Contents |
+|---|---|
+| `loopqwen/v3/grade.py` | exact scorer and the semantic natural-answer grader |
+| `loopqwen/v3/evaluate.py` | greedy generation through the head, carry state serialisation, interventions, paired bootstrap, ordinary panel |
+| `loopqwen/v3/module.py` | `RecurrentState` (original) and `SlotState` (pivot P1) |
+| `scripts/loopqwen_v3_build.py` | corpus plus staged, validated feature cache |
+| `scripts/loopqwen_v3_fit.py` | `validate` and `run --to N` (resumable), `--variant base|slot` |
+| `scripts/loopqwen_v3_eval.py` | resumable panel evaluation (`smoke`, `dev`, `locked`) |
+| `scripts/loopqwen_v3_analysis.py` | frozen lineage and group-aware analysis and gates |
+| `scripts/loopqwen_v3_overfit.py`, `loopqwen_v3_basedev.py` | plumbing check and the untouched-Base dev reference |
 
 ```sh
-.venv/bin/python -m scripts.loopqwen_v3_build --per-family 2000
+.venv/bin/python -m scripts.loopqwen_v3_build
+.venv/bin/python -m scripts.loopqwen_v3_fit --variant slot validate
+.venv/bin/python -m scripts.loopqwen_v3_fit --variant slot run --to 5000000   # resumes
+.venv/bin/python -m scripts.loopqwen_v3_eval --panel dev --checkpoint <pin> --tag <tag>
+.venv/bin/python -m scripts.loopqwen_v3_analysis --tag <tag>
 ```
 
-then the fit entry point, which does not exist yet — `loopqwen/v3/fit.py` provides
-the engine and `scripts/loopqwen_v3_build.py` provides the measured schedule, but
-the milestone driver has to be written before M2 can run.
+Feature reads use `pread` under `F_NOCACHE`; a memory-mapped 4.2 GB payload pushed the Mac
+to pressure level 2 and the existing guard stopped the run.
+
+## Next (proposed, not funded)
+
+1. **Probe** (about 5 minutes of GPU): decode start node and starting stock/price from
+   frozen final-layer versus middle-layer states with the same small readout. Tests the one
+   remaining hypothesis, that final-layer states discard token identity.
+2. **Only if the middle layer decodes clearly better:** register pivot P2 (swap the evidence
+   bank to a middle layer, keep `SlotState`, corpus and gates), with a prediction and the
+   fresh seed-3102 confirmation corpus, and obtain owner approval because the registered
+   one-pivot limit is spent.
+3. **Otherwise:** close the line as a negative result. RSI and product stay locked.

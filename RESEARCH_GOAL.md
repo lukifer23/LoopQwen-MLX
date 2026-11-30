@@ -2,27 +2,24 @@
 
 ## V3 research handoff
 
-The v3 mechanism is **built and its Metal hot path is qualified; no fit has run**. The
-design answers the v2.1 finding that carried state barely differs between cases (13.5%):
-move the recurrence outside the decoder. A separate 2,804,736-parameter module holds eight
-128-wide slots, initialises them from a read-only prompt evidence bank, runs one learned
-gated transition K times with the slots as the only carried input, and conditions ordinary
-generation through a zero-initialised residual bridge before the frozen vocabulary head.
-The backbone and the tied head are frozen.
+The v3 fit ran and the mechanism **did not work**. The module sits outside the decoder: eight
+128-wide slots read a read-only evidence bank (post-final-norm states of a frozen Qwen
+prefill), run one shared transition K times and condition generation through a
+zero-initialised bridge. Both the original module and pivot P1 (per-slot reads, initial-state
+and progress supervision) fail at step-one state encoding: typed fields at chance for routing
+and about 0% for ledger, K1 equal to K3, routing equal to untouched Base (38.8% on dev),
+ledger 0%, carry at the floor. P1 missed its registered prediction at the 5M closing pin.
+Locked panels were not scored; promotion gates closed on the failed prerequisite.
 
-M0 passed every check by driving the real fit entry point through one K3 batch on Metal:
-exact Base bypass (logit difference 0.0, module off and with the bridge at zero), exact
-cached/uncached parity, 18 of 18 tensors moved by one AdamW update, gradient through the
-recurrent transition from the field loss, endpoint delivery through the bridge after it
-moved, frozen Base digest unchanged, exact optimizer restore, and a 3.63 GB Metal capture
-of the real step. M1 adds two integer-only families with two independent exact references,
-structural-group splits at zero training/evaluation overlap, held-out templates, and a
-frozen-Base feature cache; its pilot throughput floor projected 44.3 s for 250K from a repeated batch
-(superseded by the real-driver measurement in the v3 results page).
+Verified infrastructure: corrected batch/loss contract, separated lineage/world/group/pair/
+effective identities with a fail-closed audit, staged restart-safe feature cache, exact
+restore, true split-episode carry panel, semantic natural grader, frozen group-aware analysis.
+The 44.3 s projection for 250K was a repeated-batch figure; the real driver runs 6.7-12.3K
+positions/s. About 3,100 of 28,800 worker-seconds charged.
 
-**No accuracy number exists.** Depth extrapolation, causal use of carried state, carry-only
-continuation, language delivery and broad product quality are unmeasured, not negative.
-188.0 charged worker-seconds of 28,800 were spent, all in the profile stage.
+**Next, proposed and unfunded:** probe final-layer versus middle-layer states for entity
+decodability; only if it favours the middle layer, register pivot P2 (bank swap) and obtain
+owner approval; otherwise close the line.
 [Results](docs/LOOPQWEN_V3_RESULTS.md) · [Run guide](docs/LOOPQWEN_V3.md) ·
 [Registration](research/diagnostics/loopqwen-v3/registration.md)
 

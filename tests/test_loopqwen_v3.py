@@ -304,3 +304,30 @@ def test_interrupted_build_resumes_without_duplicates(tmp_path):
     w2.publish()
     cache = features.Cache(tmp_path, identity=_identity())
     assert [r["key"] for r in cache.rows] == ["a", "b", "c"]
+
+
+def test_slot_module_is_an_exact_bypass_and_under_the_ceiling():
+    import mlx.core as mx
+
+    from loopqwen.v3 import module as m
+
+    module, count = m.build(3101, "slot")
+    assert count <= m.PARAMETER_CEILING
+    bank = mx.random.normal((2, 7, m.HIDDEN))
+    mask = mx.ones((2, 7), dtype=mx.bool_)
+    slots, trail, _ = module.rollout(bank, mask, 3)
+    assert len(trail) == 4 and slots.shape == (2, m.SLOTS, m.WIDTH)
+    hidden = mx.random.normal((2, 5, m.HIDDEN))
+    assert float(mx.max(mx.abs(module.condition(hidden, slots) - hidden))) == 0.0
+
+
+def test_carried_state_round_trips_exactly():
+    import mlx.core as mx
+
+    from loopqwen.v3 import module as m
+
+    module, _ = m.build(3101, "slot")
+    bank = mx.random.normal((1, 6, m.HIDDEN))
+    slots, _, _ = module.rollout(bank, mx.ones((1, 6), dtype=mx.bool_), 2)
+    back = module.deserialize(module.serialize(slots))
+    assert bool(mx.array_equal(back, slots.astype(mx.float32)))

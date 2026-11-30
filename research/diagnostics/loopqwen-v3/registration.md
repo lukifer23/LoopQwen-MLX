@@ -294,3 +294,21 @@ spend (about 1,000 s at this point) is counted.
 **A1.5 plateau rule, clarification (recorded after the 100K read).** The "<3 point
 gain" stop applies only once dev K3 pooled >= 30%; below that the ladder continues,
 because a floor-level model has not plateaued, it has not started.
+
+---
+
+## Proposed Amendment A3 — NOT FUNDED, NOT STARTED
+
+Written after the P1 closure so the idea is on record before any evidence for it exists.
+Nothing here is registered until the owner approves and a probe result is recorded.
+
+1. **Probe (diagnostic, no fit).** On a few hundred frozen-Base prefills, decode the start
+   node (routing) and starting stock/price of each part (ledger) with one identical small
+   readout from (a) final-norm states and (b) a middle-layer state. Prediction: (b) beats (a)
+   by at least 20 points on both families. A null result closes the evidence-bank hypothesis
+   and the v3 line.
+2. **If funded: P2** swaps the evidence bank to the middle layer (cache rebuild about 6 min),
+   keeping `SlotState`, the corpus, the gates and the budget; prediction and closing pin as
+   in A2 (initial-state >= 90%/70% and step-one >= 80%/50% at 1M, closing at 5M), with the
+   seed-3102 locked corpus as the fresh confirmation. The registered one-pivot limit is
+   already spent, so P2 needs explicit owner approval.
