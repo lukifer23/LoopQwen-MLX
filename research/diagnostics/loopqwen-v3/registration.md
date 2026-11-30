@@ -449,3 +449,16 @@ on 120 separate development cases (ties: the simpler config); selection never se
 larger handoff pool. Same locked criterion as A4.3, reported with the baseline on the same
 fresh cases. Budget: at most 2,700 s, charged. If the repaired transition still misses the
 criterion, the experiment closes with the earliest failed link stated.
+
+### A5 outcome (appended after the run; the frozen text above is unchanged)
+
+Routing: dev six-step 27.5% (baseline), 29.2% (noise 0.1), 81.7% (noise 0.3), 57.5% (LN + noise
+0.1), 97.5% (LN + noise 0.3); selected LN + noise 0.3 by the frozen rule; fresh cases
+(`d1-exec-b`, 300 cases, 300 groups): six-step complete state 98.7% (baseline 33%), step
+one 100%, advantage +75.0 [+70.0, +79.7] vs baseline +5.3 [-2.0, +12.3]; locked criterion met.
+Ledger: no grid config beat the baseline on development (7.5% six-step; others 1.7-5.8%);
+fresh cases (240, 213 groups) baseline step one 41.2%, six-step 10.8%; criterion not met.
+Post-hoc exploratory (development only): supplying the starting total left step one ~36%; per-operation
+step-one exact total 38-54%. Handoff and per-case records are under `docs/measurements/loopqwen-v3/diag/`.
+The ledger fresh set was sized to 240 because the six-step ledger group space is small once earlier panels are
+banned. Cost: 1,016 s of the 3,600 s authorised.

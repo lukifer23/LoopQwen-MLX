@@ -1,5 +1,16 @@
 # LoopQwen v3 results
 
+> **Update (diagnostic lineage d1): see [the diagnostic page](LOOPQWEN_V3_DIAGNOSTIC.md).** Corrections to
+> the summary below: the best original-module K3 (33/187) is **indistinguishable from untouched
+> Base (31/187; 15 wins, 13 losses)**, not an improvement; P1 at 5M produced identical K1/K3
+> text on 187/187 and hit the 40-token cap on 185; the archived ledger typed score is seven-way
+> all-or-nothing. The sentence below that this bank "is not enough to extract entity facts" is
+> **withdrawn**: a blind readout reads the routing start node at 95.7% from the final bank, and
+> ledger facts at 98.6% (full vector) from a middle-layer bank. The loss was in the module and its
+> training. In a clean typed arm a repaired shared transition composes unseen six-to-eight-step
+> routing programs (98.7% on fresh cases) and carries state across a context boundary; ledger
+> fails at exact total arithmetic. No integrated text candidate was built.
+
 **Status: the registered fit was run and the mechanism did not work. Original module and
 pivot P1 both fail at step-one state encoding on development reads. No locked panel was
 scored; the promotion gates were closed by the failed prerequisite. Nothing below is a
@@ -38,11 +49,8 @@ field loss plateaus near 0.85 at 5M positions, so this is underfitting, not over
 closing pin 12% / 0.8%. P1 is closed as a negative result.
 
 **What this does not show.** It does not show that a learned recurrent state cannot carry
-information. It shows that this bank (post-final-norm states of a frozen Qwen prefill,
-read by 1.6-2.8M new parameters) is not enough to extract entity facts at this data size
-and budget. The untested hypothesis, which needs its own registration and funding because
-the one pivot is spent, is that final-layer states are next-token features that discard
-token identity and an intermediate-layer bank would not.
+information (the diagnostic page shows it can, in a clean typed arm). The earlier reading
+of this bank as insufficient is withdrawn; see the correction above.
 
 **Gates.** Gates 1-5 and 7 were not reached: gate 1 (K3 >= 70%) fails on development by a
 margin that locked scoring could not change (best dev K3 17.6% vs 70%). Carry on

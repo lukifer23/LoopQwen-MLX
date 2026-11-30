@@ -4,23 +4,18 @@ Can repeating four pretrained layers help a small language model use the evidenc
 
 ## V3 research status
 
-**The v3 fit ran and the mechanism did not work.** A separate recurrent state module over a
-frozen Qwen prefill (the original 2.8M-parameter module, then the one registered pivot P1,
-a 1.6M-parameter entity-local slot module) failed at step-one state encoding on
-development reads: typed starting-state fields at chance for routing and about 0% for
-ledger, K1 equal to K3, routing equal to untouched Base (38.8%), ledger 0%, carry at the
-floor. P1's registered prediction (80%/50% step-one fields at 1M) was missed at its 5M
-closing pin (12%/0.8%). No locked panel was scored; the gates closed on the failed
-prerequisite and the RSI and product stages stay locked. The module can memorise a fixed
-batch, so the plumbing is sound; training field loss plateaus near 0.85, which is
-underfitting. About 3,100 of 28,800 worker-seconds were charged.
-
-What this does not show: that recurrent state cannot carry information. **Proposed, not
-yet funded:** a linear-probe diagnostic of final-layer versus middle-layer frozen states,
-and only if it favours the middle layer a second pivot (P2) that swaps the evidence bank
-(needs owner approval, since the registered one-pivot limit is spent).
-[Results](docs/LOOPQWEN_V3_RESULTS.md) · [Run guide](docs/LOOPQWEN_V3.md)
-· [Registration](research/diagnostics/loopqwen-v3/registration.md)
+**The integrated v3 fit failed, but a follow-up diagnostic (lineage d1) located where performance is lost.** The original
+module and pivot P1 were indistinguishable from untouched Base on development (best 33/187 vs
+31/187) with typed fields at chance. Diagnostics with a fresh audited set: the routing start node is
+blindly readable from both Qwen banks (95.7% final, 98.8% mid) and ledger facts from the mid
+bank (98.6% full vector, +32.1 over final blind); so the earlier "bank cannot support extraction" reading
+is withdrawn. In a clean typed arm a repaired shared transition (LayerNorm plus state noise)
+executes unseen six-step routing programs at **98.7%** (300 fresh groups; 98-100% at 7-8 steps; retained-state
+advantage +75.0 points) and survives a counterfactual handoff (restore 100%, swap moves 100% to the
+donor, reset 43%). **Ledger fails** at exact total arithmetic after a single operation (41%). No integrated
+text candidate was earned or built; no Base comparison, adaptive curriculum or sealed test was run and none
+deserves GPU time yet. [Diagnostic](docs/LOOPQWEN_V3_DIAGNOSTIC.md) · [Results](docs/LOOPQWEN_V3_RESULTS.md)
+· [Run guide](docs/LOOPQWEN_V3.md) · [Registration](research/diagnostics/loopqwen-v3/registration.md)
 
 ## V2.1 research status
 

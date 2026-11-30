@@ -209,6 +209,31 @@ def run_fields(frozen, module, sink, items, guard):
             guard()
 
 
+def bind(out_dir, args):
+    """Bind this tag to checkpoint, corpus and policy; a reused tag cannot mix arms."""
+    import hashlib
+
+    from loopqwen.checkpoint import location
+
+    ck = location(args.checkpoint)
+    body = {
+        "checkpoint": str(args.checkpoint),
+        "weights": hashlib.sha256((ck / "adapters.safetensors").read_bytes()).hexdigest(),
+        "corpus": {n: hashlib.sha256((CORPUS / f"{n}.json").read_bytes()).hexdigest()
+                   for n in ("dev", "locked", "holdout")},
+        "policy": ev.POLICY, "panel": args.panel,
+    }
+    path = out_dir / "binding.json"
+    if path.is_file():
+        old = read(path)
+        if old != body:
+            diff = sorted(k for k in body if old.get(k) != body[k])
+            raise RuntimeError(f"tag {args.tag} is bound to a different arm; differing: {diff}")
+    else:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        save(path, body)
+
+
 def panels(name, args):
     dev, locked, holdout = (read(CORPUS / f"{n}.json") for n in ("dev", "locked", "holdout"))
     by = lambda rows, c: [r for r in rows if r["cohort"] == c]
@@ -243,6 +268,7 @@ def main():
         frozen = features.Frozen()
         assert mx.default_device() == mx.gpu
         module, state = load_module(args.checkpoint)
+        bind(out_dir, args)
         sink = Sink(out_dir / "records.jsonl")
         sets = panels(args.panel, args)
         plan = {

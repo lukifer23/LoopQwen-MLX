@@ -2,25 +2,14 @@
 
 ## V3 research handoff
 
-The v3 fit ran and the mechanism **did not work**. The module sits outside the decoder: eight
-128-wide slots read a read-only evidence bank (post-final-norm states of a frozen Qwen
-prefill), run one shared transition K times and condition generation through a
-zero-initialised bridge. Both the original module and pivot P1 (per-slot reads, initial-state
-and progress supervision) fail at step-one state encoding: typed fields at chance for routing
-and about 0% for ledger, K1 equal to K3, routing equal to untouched Base (38.8% on dev),
-ledger 0%, carry at the floor. P1 missed its registered prediction at the 5M closing pin.
-Locked panels were not scored; promotion gates closed on the failed prerequisite.
-
-Verified infrastructure: corrected batch/loss contract, separated lineage/world/group/pair/
-effective identities with a fail-closed audit, staged restart-safe feature cache, exact
-restore, true split-episode carry panel, semantic natural grader, frozen group-aware analysis.
-The 44.3 s projection for 250K was a repeated-batch figure; the real driver runs 6.7-12.3K
-positions/s. About 3,100 of 28,800 worker-seconds charged.
-
-**Next, proposed and unfunded:** probe final-layer versus middle-layer states for entity
-decodability; only if it favours the middle layer, register pivot P2 (bank swap) and obtain
-owner approval; otherwise close the line.
-[Results](docs/LOOPQWEN_V3_RESULTS.md) · [Run guide](docs/LOOPQWEN_V3.md) ·
+The integrated v3 modules failed (best 33/187 vs Base 31/187, typed fields at chance), and the
+authorised d1 diagnostic located the loss. Reading is not the main loss: routing start node blindly
+readable at 95.7%/98.8% (final/mid bank), ledger facts at 98.6% from the mid bank. The transition is:
+a plain MLP transition fits 1-3 steps then drifts (routing six-step 36.7%); a contractive repair
+reaches **98.7% at six steps on fresh groups** with a working counterfactual state handoff; ledger
+fails at exact total arithmetic (41% after one operation). No integrated text candidate was earned,
+so equal-time adaptive curriculum and the sealed Base comparison stay unfunded.
+[Diagnostic](docs/LOOPQWEN_V3_DIAGNOSTIC.md) · [Results](docs/LOOPQWEN_V3_RESULTS.md) ·
 [Registration](research/diagnostics/loopqwen-v3/registration.md)
 
 ## V2.1 research handoff

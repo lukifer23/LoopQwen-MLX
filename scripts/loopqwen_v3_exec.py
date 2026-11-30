@@ -23,10 +23,10 @@ SIX = 0.50
 SEG, SEGS = 1500, 4
 
 
-def gen(family, n, T, seed, bucket_ok, banned, share=1.0, exclude=frozenset()):
+def gen(family, n, T, seed, bucket_ok, banned, share=1.0, exclude=frozenset(), pool=None):
     worlds.MAX_TRANSITIONS = max(worlds.MAX_TRANSITIONS, T)
     out = []
-    for c in worlds.generate(family, int(n / share * 1.4) + 40, seed=seed, transitions=T,
+    for c in worlds.generate(family, pool or int(n / share * 1.4) + 40, seed=seed, transitions=T,
                              templates=corpus.TRAIN_TEMPLATES[family]):
         g = corpus.structural_group(c)
         if g in banned or c["lineage"] in exclude or not bucket_ok(corpus.bucket(g)):

@@ -331,3 +331,24 @@ def test_carried_state_round_trips_exactly():
     slots, _, _ = module.rollout(bank, mx.ones((1, 6), dtype=mx.bool_), 2)
     back = module.deserialize(module.serialize(slots))
     assert bool(mx.array_equal(back, slots.astype(mx.float32)))
+
+
+def test_natural_grader_rejects_contradictory_answers():
+    r = {"family": "routing"}
+    assert grade.natural(r, {"label": "C"}, "The part ends up at station C.")
+    assert not grade.natural(r, {"label": "C"}, "It ends up at station B. Actually it finishes at station C.")
+    assert not grade.natural(r, {"label": "C"}, "It ends up at station C. Correction, it ends up at station D.")
+    inst = {"family": "ledger", "items": [{"name": "bolt"}, {"name": "nut"}, {"name": "seal"}]}
+    ep = {"stock": [3, 0, 5], "price": [4, 2, 6], "total": 42}
+    ok = "bolt: 3 at $4, nut: 0 at $2, seal: 5 at $6. Total $42."
+    assert grade.natural(inst, ep, ok)
+    assert not grade.natural(inst, ep, "bolt: 2 at $4, nut: 0 at $2, seal: 5 at $6. Actually bolt: 3 at $4. Total $42.")
+
+
+def test_clean_arm_never_lets_the_reference_apply_a_transition():
+    import inspect
+
+    from loopqwen.v3 import clean
+
+    src = inspect.getsource(clean.rollout) + inspect.getsource(clean.Routing.step) + inspect.getsource(clean.Ledger.step)
+    assert "worlds" not in src and "execute" not in src

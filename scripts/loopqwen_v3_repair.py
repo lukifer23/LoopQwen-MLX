@@ -84,11 +84,38 @@ def evaluate(family, model, test6, stress, handoff_pool, dev_six):
     return res, per_case, (normal, reset)
 
 
+def exploratory(args):
+    """Post-hoc, development cases only: does the verified starting total fix step one?"""
+    out = OUT / args.tag
+    out.mkdir(parents=True, exist_ok=True)
+    with charged("mechanism", f"v3/repair-explore-{args.tag}") as guard:
+        family, seed = "ledger", "d1-exec-ledger"
+        banned, _ = diagset.prior_groups_and_effective()
+        pools = {T: gen(family, 2200, T, f"{seed}-train", lambda b: b < 70, frozenset(), 0.7) for T in (1, 2, 3)}
+        seen = {c["lineage"] for v in pools.values() for c in v}
+        dev = {"small": gen(family, 80, 3, f"{seed}-dev", lambda b: True, frozenset(), 1.0, seen),
+               "six": gen(family, 120, 6, f"{seed}-dev6", lambda b: 70 <= b < 82, banned, 0.12)}
+        res = {}
+        for name, cfg in (("total0", {"total0": True}), ("total0+noise0.3", {"total0": True, "noise": 0.3})):
+            model, last = fit(family, cfg, pools)
+            s = per_step(family, model, dev["six"])
+            res[name] = {"cfg": cfg, "final_loss": last, **dev_scores(family, model, dev),
+                         "total_exact_by_step": [float((np.rint(p["total"]) == s[1]["total"][:, t]).mean()) for t, p in enumerate(s[0])],
+                         "per_field_by_step": [{k: float(np.mean(v)) for k, v in r[1].items()} for r in s[2]]}
+            guard()
+        save(out / "exploratory.json", safe({"label": "post-hoc, development cases only", "results": res}))
+        for k, v in res.items():
+            print(k, "dev six_by_step", [round(x, 3) for x in v["six_by_step"]], "total_exact", [round(x, 3) for x in v["total_exact_by_step"]])
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--tag", default="d1")
     parser.add_argument("--families", default="routing,ledger")
+    parser.add_argument("--exploratory", action="store_true")
     args = parser.parse_args()
+    if args.exploratory:
+        return exploratory(args)
     out = OUT / args.tag
     out.mkdir(parents=True, exist_ok=True)
     banned, _ = diagset.prior_groups_and_effective()
@@ -106,9 +133,9 @@ def main():
             a4_test = gen(family, 300, 6, f"{seed}-test6", lambda b: b >= 82, banned, 0.18)
             banned_b = frozenset(banned) | {c["group"] for c in a4_test}
             fb = f"d1-exec-b-{family}"
-            test6 = gen(family, 300, 6, f"{fb}-test6", lambda b: b >= 82, banned_b, 0.18)
+            test6 = gen(family, 300 if family == "routing" else 240, 6, f"{fb}-test6", lambda b: b >= 82, banned_b, 0.18, pool=None if family == "routing" else 6000)
             stress = {T: gen(family, 100, T, f"{fb}-test{T}", lambda b: b >= 82, banned_b, 0.18) for T in (7, 8)}
-            pool_h = gen(family, 1500 if family == "routing" else 400, 6, f"{fb}-handoff", lambda b: b >= 82, banned_b, 0.18)
+            pool_h = gen(family, 1500 if family == "routing" else 240, 6, f"{fb}-handoff", lambda b: b >= 82, banned_b, 0.18, pool=None if family == "routing" else 6000)
             guard()
             trained, ablation = {}, {}
             for name, cfg in GRID[family]:

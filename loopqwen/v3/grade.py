@@ -27,9 +27,22 @@ _ROUTE = re.compile(
 )
 
 
+_FINAL_CLAIM = re.compile(
+    r"(?:ends? up at|end(?:s|ed)? at|finish(?:es|ed)? at|arrives? at|lands? at|ends? in|final(?: station)?:?)"
+    r"\s*(?:station\s*)?:?\s*([A-P])\b")
+_CORRECTION = re.compile(r"\b(actually|correction|sorry|i mean|rather|wait|no,|scratch that)\b", re.I)
+
+
 def _route(label, text):
+    """Correct only if the answer commits to the gold station. Two different final-location
+    claims (a contradictory answer) fail, whichever comes last."""
+    claims = set(_FINAL_CLAIM.findall(text))
+    if len(claims) > 1:
+        return False
+    if claims:
+        return claims == {label}
     hits = _ROUTE.findall(text)
-    return bool(hits) and hits[-1] == label
+    return bool(hits) and len(set(hits[-2:])) == 1 and hits[-1] == label
 
 
 def _ledger(instance, endpoint, text):
@@ -43,11 +56,16 @@ def _ledger(instance, endpoint, text):
             (a, b)
             for a, b in re.findall(rf"(\d+)\s+(?:units? of\s+)?{name}s?\b\D{{0,24}}?\$?(\d+)", low)
         ]
+        distinct = {(int(a), int(b)) for a, b in forms}
+        if len(distinct) > 1 and _CORRECTION.search(low):
+            return False                      # the answer corrects itself: contradictory
         if not forms or (int(forms[-1][0]), int(forms[-1][1])) != (stock, price):
             # accept the last of either pattern family matching gold
             if not any((int(a), int(b)) == (stock, price) for a, b in forms[-2:]):
                 return False
     totals = re.findall(r"(?:total|worth|value)\D{0,30}?\$?(\d+)", low)
+    if len({int(t) for t in totals[-2:]}) > 1 and _CORRECTION.search(low):
+        return False
     return bool(totals) and int(totals[-1]) == endpoint["total"]
 
 

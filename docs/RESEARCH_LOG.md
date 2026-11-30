@@ -1,5 +1,18 @@
 # Research ledger
 
+## November 29, 2026 · The d1 diagnostic: reading is fine, the transition is where it breaks
+
+Corrected the record first: the original module's best development score (33/187) was
+indistinguishable from untouched Base (31/187; 15 wins, 13 losses), and P1 at 5M produced identical K1/K3
+text on 187/187. Then a frozen, fresh set (disjoint groups and effective prompts): the routing start node is
+blindly readable from both Qwen banks, ledger facts only blind from the mid bank (+32.1 points), so the
+earlier "this bank cannot support extraction" claim is withdrawn. In a clean typed arm a plain
+transition drifted after its training depth (routing 36.7% at six steps); a frozen five-config repair grid
+chose LayerNorm plus state noise and reached 98.7% on 300 fresh groups, 98-100% at 7-8 steps,
+with a counterfactual handoff that works (restore 100%, swap 100% to the donor). Ledger failed on exact
+total arithmetic after one operation (41%), unchanged by noise, normalisation, digit heads or a supplied
+starting total. The integrated reader and bridge were not earned. 1,016 s charged this task.
+
 ## November 29, 2026 · The v3 fit runs and the mechanism does not work
 
 Corrected the live path first: per-row loss lengths (the old (B,T) lengths broadcast to

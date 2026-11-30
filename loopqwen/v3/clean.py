@@ -62,14 +62,15 @@ class Routing(nn.Module):
 class Ledger(nn.Module):
     family = "ledger"
 
-    def __init__(self, norm_out=False, digits=False):
+    def __init__(self, norm_out=False, digits=False, total0=False):
         super().__init__()
-        self.norm_out, self.digits = norm_out, digits
+        self.norm_out, self.digits, self.total0 = norm_out, digits, total0
+        self.tot_emb = nn.Embedding(256, 32)
         self.out_norm = nn.LayerNorm(D)
         self.read_digits = nn.Linear(D, 30)
         self.stock_emb = nn.Embedding(64, 32)
         self.price_emb = nn.Embedding(64, 32)
-        self.init = _mlp(6 * 32, 256, D)
+        self.init = _mlp(6 * 32 + 32, 256, D)
         self.kind_emb = nn.Embedding(8, 64)
         self.item_emb = nn.Embedding(4, 32)
         self.to_emb = nn.Embedding(4, 32)
@@ -81,8 +82,9 @@ class Ledger(nn.Module):
         self.read = nn.Linear(D, 3 * 41 + 3 * 21 + 1)
 
     def start(self, b):
+        t0 = mx.minimum(b["total0"], 255) if self.total0 else mx.zeros_like(b["total0"])
         x = mx.concatenate([self.stock_emb(b["stock0"]).reshape(len(b["stock0"]), -1),
-                            self.price_emb(b["price0"]).reshape(len(b["price0"]), -1)], -1)
+                            self.price_emb(b["price0"]).reshape(len(b["price0"]), -1), self.tot_emb(t0)], -1)
         return self.init(x)
 
     def step(self, h, op, b):
@@ -141,6 +143,7 @@ def tensorize(cases, lo=0, hi=None):
     o = [_ops(c, "ledger") for c in cases]
     b["stock0"] = mx.array([[it["stock"] for it in c["instance"]["items"]] for c in cases], mx.int32)
     b["price0"] = mx.array([[it["price"] for it in c["instance"]["items"]] for c in cases], mx.int32)
+    b["total0"] = mx.array([sum(it["stock"] * it["price"] for it in c["instance"]["items"]) for c in cases], mx.int32)
     b["ops"] = [{k: mx.array([o[i][k][t] for i in range(n)], mx.int32) for k in ("kind", "item", "to", "value")}
                 for t in range(lo, hi)]
     y = {"stock": np.array([[c["states"][t]["stock"] for t in range(lo, hi)] for c in cases]),

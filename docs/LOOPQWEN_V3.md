@@ -138,13 +138,19 @@ the evidence. No v3 code path touches it.
 Feature reads use `pread` under `F_NOCACHE`; a memory-mapped 4.2 GB payload pushed the Mac
 to pressure level 2 and the existing guard stopped the run.
 
-## Next (proposed, not funded)
+## Diagnostic lineage d1 (authorised follow-up)
 
-1. **Probe** (about 5 minutes of GPU): decode start node and starting stock/price from
-   frozen final-layer versus middle-layer states with the same small readout. Tests the one
-   remaining hypothesis, that final-layer states discard token identity.
-2. **Only if the middle layer decodes clearly better:** register pivot P2 (swap the evidence
-   bank to a middle layer, keep `SlotState`, corpus and gates), with a prediction and the
-   fresh seed-3102 confirmation corpus, and obtain owner approval because the registered
-   one-pivot limit is spent.
-3. **Otherwise:** close the line as a negative result. RSI and product stay locked.
+Results: [LOOPQWEN_V3_DIAGNOSTIC.md](LOOPQWEN_V3_DIAGNOSTIC.md). Code: `loopqwen/v3/{diagset,probe,clean}.py`,
+`scripts/loopqwen_v3_{probe,exec,repair,opbreakdown}.py`; frozen criteria in registration A4 and A5.
+`scripts/loopqwen_v3_eval.py` now binds a tag to checkpoint weights, corpus digests and
+decoding policy (`binding.json`), so a reused tag cannot mix arms. The natural grader rejects
+contradictory answers (two different final claims, or a self-correction with differing values).
+
+## Next
+
+1. Probe edge-table and operation readability from the final and mid banks (the d1 probe covered only
+   the start node and the starting ledger facts).
+2. Solve exact ledger product-sum arithmetic in the transition (digit-wise or structured multiply).
+3. Only then an integrated reader plus the repaired contractive transition plus the bridge,
+   with the A4.5 dialogue-path checks. Adaptive curriculum and the sealed Base comparison stay
+   locked until an integrated candidate passes the mechanism gates.
