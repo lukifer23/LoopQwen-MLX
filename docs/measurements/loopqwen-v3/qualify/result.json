@@ -1,0 +1,215 @@
+{
+  "stage": "M0",
+  "checks": {
+    "feature_extraction": {
+      "examples": 54,
+      "evidence_positions": 8881,
+      "target_positions": 730,
+      "seconds": 3.364,
+      "feature_dir": "checkpoints/loopqwen-v3/qualify/features"
+    },
+    "base_bypass": {
+      "cases": [
+        {
+          "item": "ffa3971dc48a5b35a8bc",
+          "identical_off": true,
+          "identical_on_zero_bridge": true,
+          "logit_max_abs_off": 0.0,
+          "logit_max_abs_on_zero_bridge": 0.0,
+          "tokens": 48
+        },
+        {
+          "item": "5aad25250c2ec988711c",
+          "identical_off": true,
+          "identical_on_zero_bridge": true,
+          "logit_max_abs_off": 0.0,
+          "logit_max_abs_on_zero_bridge": 0.0,
+          "tokens": 48
+        },
+        {
+          "item": "9095630cc7f6033d24e3",
+          "identical_off": true,
+          "identical_on_zero_bridge": true,
+          "logit_max_abs_off": 0.0,
+          "logit_max_abs_on_zero_bridge": 0.0,
+          "tokens": 33
+        }
+      ],
+      "pass": true
+    },
+    "cache_parity": {
+      "max_abs": 0.0,
+      "pass": true
+    },
+    "gradients_zero_bridge": {
+      "field_path": {
+        "delta_out": 0.002425001235678792,
+        "gate_out": 0.0005032747867517173,
+        "context": 0.0021043806336820126,
+        "init_out": 0.009803343564271927,
+        "readout_in": 0.02366279810667038,
+        "bridge_out": 0.01860738918185234,
+        "q": 0.0005075272056274116
+      },
+      "endpoint_loss": 3.5783088207244873,
+      "endpoint_to_recurrent": {
+        "delta_out": 0.0,
+        "gate_out": 0.0,
+        "context": 0.0,
+        "bridge_out": 0.01860738918185234,
+        "bridge_in": 0.0
+      },
+      "recurrent_path_has_gradient": true,
+      "endpoint_blocked_by_zero_bridge": true
+    },
+    "optimizer_step": {
+      "loss": 4.727536201477051,
+      "loss_parts": [
+        3.5783088207244873,
+        2.298454761505127,
+        0.0
+      ],
+      "seconds": 1.9156,
+      "delta": {
+        "max_abs_delta": 0.0003002583980560303,
+        "tensors_changed": 18,
+        "tensors": 18
+      },
+      "parameters_changed": true,
+      "loss_finite": true,
+      "peak_memory_gib": 3.058,
+      "active_memory_gib": 1.798
+    },
+    "metal_capture": {
+      "requested": true,
+      "started": true,
+      "path": "checkpoints/loopqwen-v3/qualify/metal-capture.gputrace",
+      "bytes": 3631475120,
+      "error": null
+    },
+    "gradients_after_bridge": {
+      "warmup_updates": 12,
+      "endpoint_loss": 3.0780997276306152,
+      "endpoint_to_recurrent": {
+        "delta_out": 0.001215512864291668,
+        "gate_out": 0.0016313062515109777,
+        "context": 0.000493014114908874,
+        "bridge_out": 0.012902699410915375,
+        "bridge_in": 0.03401440009474754
+      },
+      "delivery_through_bridge": true
+    },
+    "frozen_base": {
+      "digest_before": "ffb3572f8a6f6034bd9dbc3c74639acfce70b81f3661f101965466de10fa1210",
+      "digest_after": "ffb3572f8a6f6034bd9dbc3c74639acfce70b81f3661f101965466de10fa1210",
+      "unchanged": true,
+      "module_keys": [
+        "bridge_in",
+        "bridge_out",
+        "context",
+        "delta_in",
+        "delta_out",
+        "gate_in",
+        "gate_out",
+        "init_in",
+        "init_out",
+        "k",
+        "q",
+        "read_node",
+        "read_price",
+        "read_stock",
+        "read_total",
+        "readout_in",
+        "slot_embedding",
+        "v"
+      ],
+      "weights_unchanged": true
+    },
+    "restore": {
+      "exact_parameters": true,
+      "exact_optimizer": true,
+      "step": 13,
+      "positions": 9560,
+      "state_digest": "81f53392d49e2c43fe5b70a26ea2cdd17ae892e199b37045bb3382805879f3c6"
+    },
+    "device_invariant": {
+      "default_device": "Device(gpu, 0)",
+      "is_gpu": true,
+      "require_metal_ok": true,
+      "cpu_substitute_permitted": false
+    },
+    "resources": {
+      "gpu_lease": "pid=65231 checkout=/Users/admin/Downloads/CodeProjects/LoopQwen-MLX command=loopqwen_v3_qualify.py",
+      "gpu_lease_scope": "user",
+      "checkout": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX",
+      "available_gib": 5.36,
+      "swap_used_gib": 0.65,
+      "gpu_device_percent": 89,
+      "memory_pressure": "normal"
+    }
+  },
+  "device": "Device(gpu, 0)",
+  "device_subprocess": "Device(gpu, 0) 262144.0",
+  "metal": {
+    "available": true,
+    "device_info": {
+      "device_name": "Apple M3 Pro",
+      "memory_size": 19327352832,
+      "architecture": "applegpu_g15s"
+    }
+  },
+  "base": {
+    "release": "exports/standalone-middle-576/base",
+    "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "inventory": "e296d289a70a1dbe4de592fda55d6c650e7de46fcb2b38aa110b6199d7d15a3f",
+    "inventory_digest": "e296d289a70a1dbe4de592fda55d6c650e7de46fcb2b38aa110b6199d7d15a3f",
+    "provenance_digest": "4e689e51a69865d91f5eb1376473698d45fed10bd55594ab5a91834dbb34ca79",
+    "weights_digest": "98a608c74cfb5ca1beb41c33f76dfd119e5e69eeefabda089eb2c077eac23617",
+    "hidden_size": 1024
+  },
+  "base_weights_sha256": "98a608c74cfb5ca1beb41c33f76dfd119e5e69eeefabda089eb2c077eac23617",
+  "corpus": {
+    "train_items": 54,
+    "families": [
+      "ledger",
+      "routing"
+    ],
+    "depths": [
+      1,
+      2,
+      3
+    ]
+  },
+  "module": {
+    "trainable_parameters": 2804736,
+    "ceiling": 3000000,
+    "under_ceiling": true,
+    "preservation": {
+      "prompts": 12,
+      "width": 17
+    }
+  },
+  "batch": {
+    "family": "ledger",
+    "steps": 3,
+    "rows": 4,
+    "positions": 929,
+    "keys": [
+      "8ab0f90edd4466650b77",
+      "fcc10675c10dd69d9104",
+      "a77194af385f69298028",
+      "9c70d8ed832e2c921d09"
+    ]
+  },
+  "pass": true,
+  "state": {
+    "module": "loopqwen-v3",
+    "step": 13,
+    "positions": 9560,
+    "updates": 13,
+    "parameters": 2804736,
+    "optimizer": "AdamW",
+    "history": [],
+    "stage": "M0"
+  }
+}

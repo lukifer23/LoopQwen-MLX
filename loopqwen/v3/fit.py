@@ -1,0 +1,375 @@
+"""The v3 fit: frozen Qwen prefill, real recurrent rollout, endpoint through the head.
+
+Loss composition for one batch:
+
+* ``endpoint`` — cross entropy of the natural answer through the frozen vocabulary
+  head, with the learned residual bridge applied to the frozen target states.
+* ``fields`` — cross entropy / regression of the typed state readout at every
+  transition step, supervised from verifier labels.
+* ``preserve`` — an L2 penalty on the bridge residual over ordinary prompts, so the
+  module has a direct incentive to stay out of the way when it has nothing to track.
+
+The transition only ever consumes the module's own previous slots. Verifier labels
+reach the readout heads and nothing else, so an inference episode cannot be given
+gold state through the gradient path.
+"""
+
+from __future__ import annotations
+
+import random
+import time
+from pathlib import Path
+
+import mlx.core as mx
+import mlx.nn as nn
+import mlx.optimizers as optim
+
+from loopqwen.io import save
+from loopqwen.v3 import module as v3module
+
+FIELD_WEIGHT = 0.5
+PRESERVE_WEIGHT = 0.02
+TOTAL_SCALE = 100.0
+
+PRESERVATION_PROMPTS = (
+    "Name the capital of France.\nAnswer:\n",
+    "Name the capital of Japan.\nAnswer:\n",
+    "Name the capital of Australia.\nAnswer:\n",
+    "What is the largest planet in the solar system?\nAnswer:\n",
+    "Which gas do plants absorb from the air?\nAnswer:\n",
+    "How many days are in a leap year?\nAnswer:\n",
+    "Write a one sentence greeting for a new colleague.\nAnswer:\n",
+    "Explain what a for loop does in one sentence.\nAnswer:\n",
+    "What does HTTP stand for?\nAnswer:\n",
+    "Name three primary colours.\nAnswer:\n",
+    "What is the boiling point of water at sea level in Celsius?\nAnswer:\n",
+    "Spell the word necessary.\nAnswer:\n",
+)
+
+
+class Batch:
+    __slots__ = ("keys", "rows", "evidence", "mask", "target", "labels", "lengths",
+                 "family", "steps", "fields")
+
+    def __init__(self, body, family, steps, fields):
+        self.keys = body["keys"]
+        self.rows = body["rows"]
+        self.evidence = body["evidence"]
+        self.mask = body["mask"]
+        self.target = body["target"]
+        self.labels = body["labels"]
+        self.lengths = body["lengths"]
+        self.family = family
+        self.steps = steps
+        self.fields = fields
+
+    def positions(self):
+        return int(sum(r["ev_len"] + r["tgt_len"] for r in self.rows))
+
+
+def field_arrays(family, steps, rows):
+    """Dense per-step targets. ``rows`` is batch-major: rows[batch][step]."""
+    batch = len(rows)
+    if family == "routing":
+        return {
+            "node": [
+                [ord(rows[b][t]["node"]) - 65 for b in range(batch)]
+                for t in range(steps)
+            ]
+        }
+    return {
+        "stock": [
+            [[int(v) for v in rows[b][t]["stock"]] for b in range(batch)]
+            for t in range(steps)
+        ],
+        "price": [
+            [[int(v) - 1 for v in rows[b][t]["price"]] for b in range(batch)]
+            for t in range(steps)
+        ],
+        "total": [
+            [float(rows[b][t]["total"]) / TOTAL_SCALE for b in range(batch)]
+            for t in range(steps)
+        ],
+    }
+
+
+def masked_cross_entropy(logits, labels, lengths):
+    valid = mx.arange(logits.shape[1])[None, :] < mx.array(lengths)[:, None]
+    wide = logits.astype(mx.float32)
+    selected = mx.take_along_axis(wide, labels[..., None], axis=-1)[..., 0]
+    total = mx.logsumexp(wide, axis=-1) - selected
+    weight = valid.astype(mx.float32)
+    return (total * weight).sum() / mx.maximum(weight.sum(), 1.0)
+
+
+class Engine:
+    """Owns the frozen backbone, the module and the optimizer."""
+
+    def __init__(self, frozen, cache, seed=3101, learning_rate=3e-4,
+                 weight_decay=0.01, out=None):
+        self.frozen = frozen
+        self.cache = cache
+        self.module, self.parameters = v3module.build(seed)
+        self.optimizer = optim.AdamW(
+            learning_rate=learning_rate, weight_decay=weight_decay,
+            bias_correction=True,
+        )
+        self.step = 0
+        self.positions = 0
+        self.updated = 0
+        self.out = Path(out) if out else None
+        self.history = []
+        self.preserve_bank = None
+        self.preserve_mask = None
+        self.preserve_hidden = None
+        self._loss_and_grad = nn.value_and_grad(self.module, self._loss)
+
+    # ------------------------------------------------------------------ loss
+    def _loss(self, module, batch):
+        slots, trail, _progress = module.rollout(
+            batch.evidence, batch.mask, batch.steps
+        )
+        # ---- typed field supervision at each real transition
+        targets = batch.fields
+        field_total = mx.array(0.0)
+        field_terms = 0
+        for step in range(batch.steps):
+            readout = module.readout(trail[step + 1])
+            if batch.family == "routing":
+                field_total = field_total + mx.mean(
+                    nn.losses.cross_entropy(
+                        readout["node"], mx.array(targets["node"][step])
+                    )
+                )
+                field_terms += 1
+            else:
+                stock = mx.array(targets["stock"][step])
+                price = mx.array(targets["price"][step])
+                total = mx.array(targets["total"][step], mx.float32)
+                field_total = field_total + mx.mean(
+                    nn.losses.cross_entropy(
+                        readout["stock"].reshape(-1, 41), stock.reshape(-1)
+                    )
+                )
+                field_total = field_total + mx.mean(
+                    nn.losses.cross_entropy(
+                        readout["price"].reshape(-1, 20), price.reshape(-1)
+                    )
+                )
+                field_total = field_total + mx.mean(
+                    (readout["total"] - total) ** 2
+                )
+                field_terms += 3
+        field_total = field_total / max(1, field_terms)
+
+        # ---- the natural answer, through the frozen head
+        conditioned = module.condition(batch.target, slots)
+        logits = self.frozen.model.project(conditioned)
+        endpoint = masked_cross_entropy(logits, batch.labels, batch.lengths)
+
+        # ---- ordinary preservation pressure on the bridge
+        preserve = mx.array(0.0)
+        if self.preserve_bank is not None:
+            slots_p, _, _ = module.rollout(
+                self.preserve_bank, self.preserve_mask, batch.steps
+            )
+            residual = module.residual(self.preserve_hidden, slots_p)
+            preserve = mx.mean(residual.astype(mx.float32) ** 2)
+
+        total = endpoint + FIELD_WEIGHT * field_total + PRESERVE_WEIGHT * preserve
+        return total, (endpoint, field_total, preserve)
+
+    # ------------------------------------------------------------- training
+    def prepare_preservation(self, width=64):
+        prompt_ids = [
+            self.frozen.tokenizer.encode(p) for p in PRESERVATION_PROMPTS
+        ]
+        hidden, lengths = self.frozen.forward_padded(prompt_ids)
+        mx.eval(hidden)
+        width = max(lengths)
+        bank = hidden[:, :width]
+        mask = mx.array(
+            [[i < n for i in range(width)] for n in lengths]
+        )
+        self.preserve_bank = bank.astype(mx.float32)
+        self.preserve_mask = mask
+        self.preserve_hidden = bank.astype(mx.float32)
+        return {"prompts": len(prompt_ids), "width": width}
+
+    def train_step(self, batch):
+        (loss, parts), grads = self._loss_and_grad(self.module, batch)
+        self.optimizer.update(self.module, grads)
+        mx.eval(loss, self.module.parameters(), self.optimizer.state)
+        self.step += 1
+        self.updated += 1
+        self.positions += batch.positions()
+        return float(loss), [float(p) for p in parts]
+
+    # ------------------------------------------------------------- reporting
+    def evaluate_loss(self, batches):
+        rows = []
+        for batch in batches:
+            (loss, parts) = self._loss(self.module, batch)
+            mx.eval(loss, parts)
+            rows.append((float(loss), [float(p) for p in parts]))
+        return rows
+
+    # ------------------------------------------------------------- checkpoint
+    def save(self, root, extra=None):
+        from loopqwen.checkpoint import write
+
+        Path(root).mkdir(parents=True, exist_ok=True)
+        state = {
+            "module": "loopqwen-v3",
+            "step": self.step,
+            "positions": self.positions,
+            "updates": self.updated,
+            "parameters": self.parameters,
+            "optimizer": "AdamW",
+            "history": self.history[-200:],
+            **(extra or {}),
+        }
+        write(root, self.module, self.optimizer, state)
+        return state
+
+    def restore(self, root):
+        from loopqwen.checkpoint import restore
+
+        state = restore(root, self.module, self.optimizer)
+        self.step = state["step"]
+        self.positions = state["positions"]
+        self.updated = state.get("updates", state["step"])
+        self.history = state.get("history", [])
+        return state
+
+
+def grad_probe(engine, batch):
+    """Diagnostics for the M0 gate: where the gradient actually flows."""
+    (loss, parts), grads = engine._loss_and_grad(engine.module, batch)
+    mx.eval(loss, grads)
+    leaves = {}
+
+    def walk(tree, prefix=""):
+        if isinstance(tree, dict):
+            for key, value in tree.items():
+                walk(value, f"{prefix}.{key}" if prefix else key)
+        elif isinstance(tree, (list, tuple)):
+            for i, value in enumerate(tree):
+                walk(value, f"{prefix}[{i}]")
+        else:
+            leaves[prefix] = tree
+
+    walk(grads)
+    finite = all(bool(mx.all(mx.isfinite(v)).item()) for v in leaves.values())
+    norm = float(mx.sqrt(sum(float(mx.sum(v.astype(mx.float32) ** 2)) for v in leaves.values())))
+    return {
+        "loss": float(loss),
+        "parts": [float(p) for p in parts],
+        "grad_tensors": len(leaves),
+        "grad_finite": finite,
+        "grad_norm": norm,
+        "grad_abs": {
+            name: float(mx.max(mx.abs(v.astype(mx.float32))))
+            for name, v in leaves.items()
+        },
+    }
+
+
+def isolated_grad_probe(engine, batch, keys):
+    """Gradient magnitude that reaches specific parameter groups."""
+    (loss, parts), grads = engine._loss_and_grad(engine.module, batch)
+    mx.eval(loss, grads)
+
+    def dig(tree, path):
+        node = tree
+        for part in path.split("."):
+            node = node[part]
+        return node
+
+    def leaves(tree):
+        if isinstance(tree, dict):
+            for value in tree.values():
+                yield from leaves(value)
+        elif isinstance(tree, (list, tuple)):
+            for value in tree:
+                yield from leaves(value)
+        else:
+            yield tree
+
+    out = {}
+    for label, path in keys.items():
+        values = list(leaves(dig(grads, path)))
+        out[label] = float(
+            mx.max(mx.stack([mx.max(mx.abs(v.astype(mx.float32))) for v in values]))
+        ) if values else 0.0
+    return out
+
+
+def parameter_delta(before, after):
+    """Largest and mean absolute change in the new module's tensors."""
+    largest = 0.0
+    changed = 0
+    for key, value in before.items():
+        other = after[key]
+        diff = float(mx.max(mx.abs(value - other)))
+        if diff > 0:
+            changed += 1
+        largest = max(largest, diff)
+    return {"max_abs_delta": largest, "tensors_changed": changed,
+            "tensors": len(before)}
+
+
+def snapshot(module):
+    from mlx.utils import tree_flatten
+
+    return {k: mx.array(v) for k, v in tree_flatten(module.trainable_parameters())}
+
+
+def now():
+    return time.monotonic()
+
+
+class Curriculum:
+    """Deterministic bucket sampler over the cached feature rows.
+
+    Batches are homogeneous in (family, transition count) so the typed readout and
+    the endpoint share one target layout. The cursor fully identifies which batch
+    is next, so a resume replays the identical order.
+    """
+
+    def __init__(self, cache, items, seed=3101, batch_size=4):
+        self.cache = cache
+        self.items = items
+        self.seed = seed
+        self.batch_size = batch_size
+        self.buckets = {}
+        for row in cache.rows:
+            self.buckets.setdefault((row["family"], row["steps"]), []).append(row["key"])
+        self.order = sorted(self.buckets)
+        for key in self.order:
+            self.buckets[key] = sorted(self.buckets[key])
+        self.cursor = 0
+
+    def describe(self):
+        return {
+            "buckets": {
+                f"{family}/K{steps}": len(self.buckets[(family, steps)])
+                for family, steps in self.order
+            },
+            "batch_size": self.batch_size,
+            "seed": self.seed,
+        }
+
+    def at(self, cursor):
+        family, steps = self.order[cursor % len(self.order)]
+        keys = self.buckets[(family, steps)]
+        rng = random.Random(f"{self.seed}:{cursor}")
+        chosen = rng.sample(keys, min(self.batch_size, len(keys)))
+        body = self.cache.batch(chosen)
+        rows = [self.items[key]["fields"][:steps] for key in chosen]
+        return Batch(body, family, steps, field_arrays(family, steps, rows))
+
+    def next(self):
+        batch = self.at(self.cursor)
+        self.cursor += 1
+        return batch

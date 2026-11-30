@@ -1,0 +1,235 @@
+"""The v3 recurrent state module.
+
+Eight 128-wide slots sit between a frozen Qwen prefill and a frozen vocabulary
+head. Nothing here touches the decoder: the backbone supplies a read-only evidence
+bank and per-token hidden states, and the module supplies a residual correction
+immediately before the language head.
+
+Design commitments, all enforced in code and asserted by the qualifier:
+
+* ``slots`` are the only mutable input carried between transition steps. The
+  evidence bank is read-only for the whole episode.
+* ``bridge`` has a zero-initialised output projection, so at initialisation the
+  module is an exact bypass of Base and every module-on logit equals the frozen
+  model's logit.
+* ``module_off`` is a separate short-circuit rather than an accidental no-op.
+* Transition counters and an intervention hook are explicit, so reset, swap and
+  noise controls execute the same number of real updates as a normal episode.
+"""
+
+from __future__ import annotations
+
+import math
+
+import mlx.core as mx
+import mlx.nn as nn
+
+SLOTS = 8
+WIDTH = 128
+HIDDEN = 1024
+NODE_CLASSES = 16
+STOCK_CLASSES = 41      # 0..40
+PRICE_CLASSES = 20      # $1..$20
+ITEMS = 3
+PARAMETER_CEILING = 3_000_000
+
+
+class Counters:
+    """Plain bookkeeping. Deliberately not a dict: MLX treats dict attributes on a
+    module as submodules, and counters must never look like parameters."""
+
+    __slots__ = ("transitions", "interventions", "episodes")
+
+    def __init__(self):
+        self.transitions = 0
+        self.interventions = 0
+        self.episodes = 0
+
+    def as_dict(self):
+        return {
+            "transitions": self.transitions,
+            "interventions": self.interventions,
+            "episodes": self.episodes,
+        }
+
+    def reset(self):
+        self.transitions = 0
+        self.interventions = 0
+        self.episodes = 0
+
+
+class RecurrentState(nn.Module):
+    def __init__(self, hidden=HIDDEN, slots=SLOTS, width=WIDTH, mid=192, inner=256):
+        super().__init__()
+        flat = slots * width
+        self.slots = slots
+        self.width = width
+        self.flat = flat
+        self.hidden_size = hidden
+        self.mid = mid
+        self.slot_embedding = mx.random.normal((slots, width)) * 0.02
+
+        # Initial slots read the whole prompt once, pooled under the prompt mask.
+        self.init_in = nn.Linear(hidden, inner, bias=False)
+        self.init_out = nn.Linear(inner, flat, bias=False)
+
+        # One learned transition, applied identically at every step.
+        self.q = nn.Linear(flat, mid, bias=False)
+        self.k = nn.Linear(hidden, mid, bias=False)
+        self.v = nn.Linear(hidden, mid, bias=False)
+        self.context = nn.Linear(mid, flat, bias=False)
+        self.gate_in = nn.Linear(flat + flat, 128, bias=False)
+        self.gate_out = nn.Linear(128, flat, bias=False)
+        self.delta_in = nn.Linear(flat + flat, 128, bias=False)
+        self.delta_out = nn.Linear(128, flat, bias=False)
+
+        # Typed state readout. Training signal only; never used for serving.
+        self.readout_in = nn.Linear(flat, inner, bias=False)
+        self.read_node = nn.Linear(inner, NODE_CLASSES, bias=False)
+        self.read_stock = nn.Linear(inner, ITEMS * STOCK_CLASSES, bias=False)
+        self.read_price = nn.Linear(inner, ITEMS * PRICE_CLASSES, bias=False)
+        self.read_total = nn.Linear(inner, 1, bias=False)
+
+        # Residual bridge into the frozen head. Output starts at exactly zero.
+        self.bridge_in = nn.Linear(hidden + flat, 128, bias=False)
+        self.bridge_out = nn.Linear(128, hidden, bias=False)
+        self.bridge_out.weight = mx.zeros_like(self.bridge_out.weight)
+
+        self.module_off = False
+        self.counters = Counters()
+
+    # ------------------------------------------------------------------ state
+    def initial(self, bank, mask):
+        """Pool the read-only evidence once and shape the starting slots."""
+        weight = mask.astype(mx.float32)
+        total = mx.maximum(weight.sum(axis=-1, keepdims=True), 1.0)
+        pooled = (bank.astype(mx.float32) * weight[..., None]).sum(axis=1) / total
+        flat = self.init_out(nn.gelu(self.init_in(pooled)))
+        shaped = flat.reshape(bank.shape[0], self.slots, self.width)
+        return (shaped + self.slot_embedding).astype(mx.float32)
+
+    def transition(self, slots, bank, mask):
+        """One gated residual update. Returns the next slots and a progress vector."""
+        batch = bank.shape[0]
+        flat = slots.reshape(batch, self.flat)
+        evidence = bank.astype(mx.float32)
+        query = self.q(flat)[:, None, :]
+        key = self.k(evidence)
+        value = self.v(evidence)
+        logits = (query * key).sum(axis=-1) * (self.mid ** -0.5)
+        logits = mx.where(mask, logits, mx.array(-1e9, mx.float32))
+        weight = mx.softmax(logits, axis=-1)
+        pooled = (weight[..., None] * value).sum(axis=-2)
+        context = self.context(pooled)
+        fused = mx.concatenate([flat, context], axis=-1)
+        gate = mx.sigmoid(self.gate_out(self.gate_in(fused)))
+        delta = self.delta_out(mx.tanh(self.delta_in(fused)))
+        update = gate * delta
+        nxt = slots + update.reshape(batch, self.slots, self.width)
+        progress = update.reshape(batch, self.slots, self.width)
+        self.counters.transitions += 1
+        return nxt.astype(mx.float32), progress
+
+    def rollout(self, bank, mask, steps, *, mode="normal", hook=None, donor=None,
+                donor_step=None):
+        """Run ``steps`` real transitions.
+
+        ``mode``:
+          ``normal``  slots carry forward (the model under test)
+          ``reset``   every step restarts from the initial slots but still runs the
+                      same number of real updates
+        ``hook(step, slots, progress)`` is called after each update and may return
+        replacement slots; it is how the swap and noise controls intervene.
+        """
+        start = self.initial(bank, mask)
+        slots = start
+        trail = [start]
+        progress = []
+        for step in range(steps):
+            source = slots if mode == "normal" else start
+            if donor is not None and donor_step == step:
+                source = donor
+                self.counters.interventions += 1
+            nxt, delta = self.transition(source, bank, mask)
+            slots = nxt
+            progress.append(delta)
+            if hook is not None:
+                replaced = hook(step, slots, delta)
+                if replaced is not None:
+                    slots = replaced
+                    self.counters.interventions += 1
+            trail.append(slots)
+        self.counters.episodes += 1
+        return slots, trail, progress
+
+    def reset_counters(self):
+        self.counters.reset()
+        return self.counters.as_dict()
+
+    # ---------------------------------------------------------------- readout
+    def readout(self, slots):
+        flat = slots.reshape(slots.shape[0], self.flat)
+        hidden = nn.gelu(self.readout_in(flat))
+        return {
+            "node": self.read_node(hidden),
+            "stock": self.read_stock(hidden).reshape(-1, ITEMS, STOCK_CLASSES),
+            "price": self.read_price(hidden).reshape(-1, ITEMS, PRICE_CLASSES),
+            "total": self.read_total(hidden)[:, 0],
+        }
+
+    # ----------------------------------------------------------------- bridge
+    def residual(self, hidden, slots):
+        """Residual correction to add before the frozen vocabulary head."""
+        if self.module_off:
+            return mx.zeros_like(hidden)
+        batch, length, _ = hidden.shape
+        flat = slots.reshape(batch, self.flat)
+        flat = mx.broadcast_to(flat[:, None, :], (batch, length, self.flat))
+        fused = mx.concatenate([hidden.astype(mx.float32), flat], axis=-1)
+        return self.bridge_out(mx.tanh(self.bridge_in(fused)))
+
+    def condition(self, hidden, slots):
+        if self.module_off:
+            return hidden
+        return (hidden.astype(mx.float32) + self.residual(hidden, slots)).astype(
+            hidden.dtype
+        )
+
+
+def size_of(tree):
+    if isinstance(tree, dict):
+        return sum(size_of(v) for v in tree.values())
+    if isinstance(tree, (list, tuple)):
+        return sum(size_of(v) for v in tree)
+    return tree.size
+
+
+def flatten_values(tree):
+    if isinstance(tree, dict):
+        for value in tree.values():
+            yield from flatten_values(value)
+    elif isinstance(tree, (list, tuple)):
+        for value in tree:
+            yield from flatten_values(value)
+    else:
+        yield tree
+
+
+def build(seed=3101):
+    mx.random.seed(seed)
+    module = RecurrentState()
+    module.eval()
+    count = size_of(module.trainable_parameters())
+    if count > PARAMETER_CEILING:
+        raise RuntimeError(
+            f"v3 module has {count} trainable parameters, over the "
+            f"{PARAMETER_CEILING} ceiling"
+        )
+    return module, count
+
+
+def frozen_positions(text_model):
+    """Names of the frozen backbone tensors, for the immutability receipt."""
+    from mlx.utils import tree_flatten
+
+    return [name for name, _ in tree_flatten(text_model.parameters())]
