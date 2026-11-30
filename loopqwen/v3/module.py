@@ -216,6 +216,81 @@ class RecurrentState(nn.Module):
         )
 
 
+class SlotState(RecurrentState):
+    """Pivot P1: entity-local slots with an explicit progress field.
+
+    Each slot reads the evidence bank with its *own* query, both at initialisation and at
+    every transition, so a slot can bind one entity (item, node, running total, progress)
+    instead of sharing one pooled summary. The transition is still one shared set of
+    weights applied identically at every step; slots exchange information only through a
+    mean summary. Readout is slot-wise: slot 0 node, slots 0-2 stock/price, slot 3 total,
+    slot 4 progress (steps completed). The bridge is unchanged and zero-initialised.
+    """
+
+    variant = "slot"
+
+    def __init__(self, hidden=HIDDEN, slots=SLOTS, width=WIDTH, mid=192, inner=256):
+        nn.Module.__init__(self)
+        self.slots, self.width, self.flat = slots, width, slots * width
+        self.hidden_size, self.mid = hidden, mid
+        self.slot_embedding = mx.random.normal((slots, width)) * 0.02
+        self.init_query = mx.random.normal((slots, mid)) * 0.02
+        self.init_k = nn.Linear(hidden, mid, bias=False)
+        self.init_v = nn.Linear(hidden, mid, bias=False)
+        self.init_out = nn.Linear(mid, width, bias=False)
+        self.q = nn.Linear(width, mid, bias=False)
+        self.k = nn.Linear(hidden, mid, bias=False)
+        self.v = nn.Linear(hidden, mid, bias=False)
+        self.context = nn.Linear(mid, width, bias=False)
+        self.mix = nn.Linear(width, width, bias=False)
+        self.gate_in = nn.Linear(3 * width, 256, bias=False)
+        self.gate_out = nn.Linear(256, width, bias=False)
+        self.delta_in = nn.Linear(3 * width, 256, bias=False)
+        self.delta_out = nn.Linear(256, width, bias=False)
+        self.read_in = nn.Linear(width, inner, bias=False)
+        self.read_node = nn.Linear(inner, NODE_CLASSES, bias=False)
+        self.read_stock = nn.Linear(inner, STOCK_CLASSES, bias=False)
+        self.read_price = nn.Linear(inner, PRICE_CLASSES, bias=False)
+        self.read_total = nn.Linear(inner, 1, bias=False)
+        self.read_progress = nn.Linear(inner, 8, bias=False)
+        self.bridge_in = nn.Linear(hidden + self.flat, 128, bias=False)
+        self.bridge_out = nn.Linear(128, hidden, bias=False)
+        self.bridge_out.weight = mx.zeros_like(self.bridge_out.weight)
+        self.module_off = False
+        self.counters = Counters()
+
+    def _attend(self, query, bank, mask, key, value):
+        logits = (query @ key(bank.astype(mx.float32)).transpose(0, 2, 1)) * (self.mid ** -0.5)
+        logits = mx.where(mask[:, None, :], logits, mx.array(-1e9, mx.float32))
+        return mx.softmax(logits, axis=-1) @ value(bank.astype(mx.float32))
+
+    def initial(self, bank, mask):
+        query = mx.broadcast_to(self.init_query[None], (bank.shape[0], self.slots, self.mid))
+        read = self._attend(query, bank, mask, self.init_k, self.init_v)
+        return (self.init_out(read) + self.slot_embedding).astype(mx.float32)
+
+    def transition(self, slots, bank, mask):
+        read = self._attend(self.q(slots + self.slot_embedding), bank, mask, self.k, self.v)
+        context = self.context(read)
+        glob = mx.broadcast_to(self.mix(slots.mean(axis=1, keepdims=True)), slots.shape)
+        fused = mx.concatenate([slots, context, glob], axis=-1)
+        gate = mx.sigmoid(self.gate_out(self.gate_in(fused)))
+        delta = self.delta_out(mx.tanh(self.delta_in(fused)))
+        update = gate * delta
+        self.counters.transitions += 1
+        return (slots + update).astype(mx.float32), update
+
+    def readout(self, slots):
+        h = nn.gelu(self.read_in(slots))
+        return {
+            "node": self.read_node(h[:, 0]),
+            "stock": self.read_stock(h[:, :ITEMS]),
+            "price": self.read_price(h[:, :ITEMS]),
+            "total": self.read_total(h[:, 3])[:, 0],
+            "progress": self.read_progress(h[:, 4]),
+        }
+
+
 def size_of(tree):
     if isinstance(tree, dict):
         return sum(size_of(v) for v in tree.values())
@@ -235,9 +310,9 @@ def flatten_values(tree):
         yield tree
 
 
-def build(seed=3101):
+def build(seed=3101, variant="base"):
     mx.random.seed(seed)
-    module = RecurrentState()
+    module = SlotState() if variant == "slot" else RecurrentState()
     module.eval()
     count = size_of(module.trainable_parameters())
     if count > PARAMETER_CEILING:

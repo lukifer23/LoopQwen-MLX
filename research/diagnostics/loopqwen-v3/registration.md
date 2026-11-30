@@ -240,3 +240,57 @@ record. No locked item is scored for checkpoint selection.
 **A1.6 Pivot funding.** Unchanged: at most one pivot, funded from unspent mechanism
 seconds, with its prediction, controls and a fresh confirmation split registered before
 it is fit.
+
+---
+
+## Amendment A2 — pivot P1, written before the pivot is fit
+
+**Evidence that triggers it (development reads, original module, A1 ladder).**
+
+| positions | dev K1 pooled | dev K3 pooled | routing K3 | ledger K3 | typed fields |
+|---:|---:|---:|---:|---:|---|
+| 100K | 8.6% | 9.1% | 21.2% | 0% | routing ~chance, ledger 0% |
+| 250K | 17.1% | 17.6% | 41.2% | 0% | routing ~chance, ledger 0% |
+| 1M | 14.4% | 14.4% | 33.8% | 0% | routing ~chance (7.5-15%), ledger 0% |
+
+K1 and K3 are identical at 1M, typed fields are wrong at step one, and ledger generations
+repeat the first part. The earliest failed link is step-one state encoding: the original
+module mean-pools the prompt into the initial slots and reads the bank with one global
+query. This matches the registered pivot "slots cannot encode first-step fields". The
+original run and gates stay in the record. The A1 2.5M segment was running at this point
+and is reported as a ladder pin, not used for selection.
+
+**Pivot P1 (the one funded pivot).** `SlotState`: each slot reads the evidence bank with
+its own learned query at initialisation and at every transition (entity-local memory);
+the transition remains one shared set of weights applied identically at every step;
+slots mix only through a mean summary. Slot-wise typed readout (slot 0 node, slots 0-2
+stock and price, slot 3 total, slot 4 progress = transitions completed). Added
+supervision: the *initial* state is supervised against the instance's starting fields,
+and progress is supervised at every step. Optimisation changed as part of the package
+(learning rate 1e-3, gradient clip 1.0, batch 8; same AdamW weight decay, same data,
+same carry mix); the result is attributable to the package, not to any one part. Base,
+the corpus, the bridge (zero-initialised), the data budget and every gate are unchanged.
+
+**Prediction (distinguishing).** At 1M positions, on the development panel, typed
+step-one field accuracy is >= 80% for routing and >= 50% for the full ledger vector
+(three stocks, three prices, total), initial-state accuracy is >= 90% routing and
+>= 70% ledger, and dev pooled K3 exceeds K1 by >= 5 points. The original module's
+step-one accuracy was ~12% routing and 0% ledger. Missing the step-one prediction
+at the 5M pin closes P1 as a negative result and no further architecture is funded.
+
+**Controls.** Same-checkpoint K1 vs K3, reset, base, and the carry conditions of A1; the
+original-module 1M checkpoint as the comparison arm; frozen-Base bypass at
+initialisation (exact).
+
+**Fresh confirmation split.** If P1 passes its development prediction, the registered
+locked panels (disjoint from every development read) are scored once at the stop pin
+under the A1.5 rule; in addition a second locked corpus is generated with seed 3102
+(new cases, same group rule, never scored before) and is the replication read.
+
+**Ladder and cost.** Pins 100K, 250K, 1M, 2.5M, 5M, development read at each, same
+policy. Mechanism seconds are funded from the unspent stage; the original mechanism
+spend (about 1,000 s at this point) is counted.
+
+**A1.5 plateau rule, clarification (recorded after the 100K read).** The "<3 point
+gain" stop applies only once dev K3 pooled >= 30%; below that the ladder continues,
+because a floor-level model has not plateaued, it has not started.

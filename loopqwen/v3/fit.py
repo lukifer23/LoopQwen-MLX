@@ -56,9 +56,11 @@ class Batch:
     """
 
     __slots__ = ("keys", "rows", "evidence", "mask", "target", "labels", "lengths",
-                 "family", "steps", "fields", "pre_evidence", "pre_mask", "pre_steps")
+                 "family", "steps", "fields", "pre_evidence", "pre_mask", "pre_steps",
+                 "initial_fields")
 
-    def __init__(self, body, family, steps, fields, pre=None, pre_steps=0):
+    def __init__(self, body, family, steps, fields, pre=None, pre_steps=0, initial_fields=False):
+        self.initial_fields = initial_fields
         self.keys = body["keys"]
         self.rows = body["rows"]
         self.evidence = body["evidence"]
@@ -109,6 +111,17 @@ def field_arrays(family, steps, rows):
     }
 
 
+def initial_state(item):
+    """Typed fields of the starting state, from the instance (host side, training only)."""
+    inst = item["instance"]
+    if item["family"] == "routing":
+        return {"node": inst["nodes"][inst["start"]]}
+    stock = [int(i["stock"]) for i in inst["items"]]
+    price = [int(i["price"]) for i in inst["items"]]
+    return {"stock": stock, "price": price,
+            "total": sum(a * b for a, b in zip(stock, price))}
+
+
 def masked_cross_entropy(logits, labels, lengths):
     """Mean token cross entropy over the true supervised tokens only.
 
@@ -132,10 +145,12 @@ class Engine:
     """Owns the frozen backbone, the module and the optimizer."""
 
     def __init__(self, frozen, cache, seed=3101, learning_rate=3e-4,
-                 weight_decay=0.01, out=None):
+                 weight_decay=0.01, out=None, variant="base", clip=None):
         self.frozen = frozen
         self.cache = cache
-        self.module, self.parameters = v3module.build(seed)
+        self.variant = variant
+        self.clip = clip
+        self.module, self.parameters = v3module.build(seed, variant)
         self.optimizer = optim.AdamW(
             learning_rate=learning_rate, weight_decay=weight_decay,
             bias_correction=True,
@@ -167,39 +182,36 @@ class Engine:
     def endpoint_logits(self, module, batch, slots):
         return self.frozen.model.project(module.condition(batch.target, slots))
 
+    def _field_term(self, readout, family, targets, index):
+        if family == "routing":
+            return mx.mean(nn.losses.cross_entropy(readout["node"], mx.array(targets["node"][index]))), 1
+        stock = mx.array(targets["stock"][index])
+        price = mx.array(targets["price"][index])
+        total = mx.array(targets["total"][index], mx.float32)
+        loss = (
+            mx.mean(nn.losses.cross_entropy(readout["stock"].reshape(-1, 41), stock.reshape(-1)))
+            + mx.mean(nn.losses.cross_entropy(readout["price"].reshape(-1, 20), price.reshape(-1)))
+            + mx.mean((readout["total"] - total) ** 2)
+        )
+        return loss, 3
+
     def _loss(self, module, batch):
         slots, trail = self._episode(module, batch)
-        # ---- typed field supervision at each real transition
-        targets = batch.fields
         field_total = mx.array(0.0)
         field_terms = 0
-        for step in range(batch.steps):
-            readout = module.readout(trail[step + 1])
-            if batch.family == "routing":
-                field_total = field_total + mx.mean(
-                    nn.losses.cross_entropy(
-                        readout["node"], mx.array(targets["node"][step])
-                    )
-                )
+        # batch.fields is indexed by state; with an initial-state target it has steps+1
+        # entries (state 0 first), otherwise steps entries for states 1..steps.
+        has_initial = batch.initial_fields
+        for state in range(0 if has_initial else 1, batch.steps + 1):
+            readout = module.readout(trail[state])
+            index = state if has_initial else state - 1
+            term, n = self._field_term(readout, batch.family, batch.fields, index)
+            field_total = field_total + term
+            field_terms += n
+            if "progress" in readout:
+                field_total = field_total + mx.mean(nn.losses.cross_entropy(
+                    readout["progress"], mx.full((readout["progress"].shape[0],), state, dtype=mx.int32)))
                 field_terms += 1
-            else:
-                stock = mx.array(targets["stock"][step])
-                price = mx.array(targets["price"][step])
-                total = mx.array(targets["total"][step], mx.float32)
-                field_total = field_total + mx.mean(
-                    nn.losses.cross_entropy(
-                        readout["stock"].reshape(-1, 41), stock.reshape(-1)
-                    )
-                )
-                field_total = field_total + mx.mean(
-                    nn.losses.cross_entropy(
-                        readout["price"].reshape(-1, 20), price.reshape(-1)
-                    )
-                )
-                field_total = field_total + mx.mean(
-                    (readout["total"] - total) ** 2
-                )
-                field_terms += 3
         field_total = field_total / max(1, field_terms)
 
         # ---- the natural answer, through the frozen head
@@ -237,6 +249,8 @@ class Engine:
 
     def train_step(self, batch):
         (loss, parts), grads = self._loss_and_grad(self.module, batch)
+        if self.clip:
+            grads, _ = optim.clip_grad_norm(grads, self.clip)
         self.optimizer.update(self.module, grads)
         mx.eval(loss, self.module.parameters(), self.optimizer.state)
         self.step += 1
@@ -265,6 +279,7 @@ class Engine:
             "updates": self.updated,
             "parameters": self.parameters,
             "optimizer": "AdamW",
+            "variant": self.variant,
             "history": self.history[-200:],
             **(extra or {}),
         }
@@ -380,7 +395,8 @@ class Curriculum:
 
     CARRY_EVERY = 2
 
-    def __init__(self, cache, items, seed=3101, batch_size=4):
+    def __init__(self, cache, items, seed=3101, batch_size=4, initial_fields=False):
+        self.initial_fields = initial_fields
         self.cache = cache
         self.items = items
         self.seed = seed
@@ -423,8 +439,16 @@ class Curriculum:
         pre = None
         if pre_steps:
             pre = self.cache.batch([self.cache.by_key[k]["pre"] for k in chosen])
-        rows = [self.items[self.cache.by_key[key]["row"]]["fields"][:steps] for key in chosen]
-        return Batch(body, family, steps, field_arrays(family, steps, rows), pre, pre_steps)
+        rows = []
+        for key in chosen:
+            item = self.items[self.cache.by_key[key]["row"]]
+            states = item["fields"][:steps]
+            if self.initial_fields:
+                states = [initial_state(item)] + states
+            rows.append(states)
+        count = steps + (1 if self.initial_fields else 0)
+        return Batch(body, family, steps, field_arrays(family, count, rows), pre, pre_steps,
+                     self.initial_fields)
 
     def next(self):
         batch = self.at(self.cursor)

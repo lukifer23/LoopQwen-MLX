@@ -112,7 +112,12 @@ def field_table(rows, cohort):
         for step, (ok, kind) in enumerate(zip(r["field_ok"], r["field_kinds"]), start=1):
             table[f"{r['family']}/step{step}of{r['transitions']}"].append(ok)
             kinds[f"{r['family']}/{kind or 'move'}"].append(ok)
+    init = defaultdict(list)
+    for r in sel:
+        if "init_ok" in r:
+            init[r["family"]].append(r["init_ok"])
     return {
+        "initial_state": {k: {"acc": float(np.mean(v)), "n": len(v)} for k, v in sorted(init.items())},
         "by_step": {k: {"acc": float(np.mean(v)), "n": len(v)} for k, v in sorted(table.items())},
         "by_operation": {k: {"acc": float(np.mean(v)), "n": len(v)} for k, v in sorted(kinds.items())},
     }

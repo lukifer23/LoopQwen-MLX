@@ -35,19 +35,34 @@ BATCH = 4
 KEEP = 2
 
 
+VARIANT = {"base": dict(lr=3e-4, batch=4, clip=None), "slot": dict(lr=1e-3, batch=8, clip=1.0)}
+CONFIG = dict(variant="base")
+
+
+def paths():
+    v = CONFIG["variant"]
+    suffix = "" if v == "base" else f"-{v}"
+    return RUN / f"fit{suffix}", REPORT / f"fit{suffix}"
+
+
 def setup(frozen=None):
+    global FIT
+    FIT = paths()[0]
+    v = CONFIG["variant"]
+    hp = VARIANT[v]
     frozen = frozen or features.Frozen()
     cache = features.Cache(FEATURES)
     train = read(CORPUS / "train.json")
     items = {row["id"]: row for row in train}
-    engine = fit.Engine(frozen, cache, seed=SEED, learning_rate=LEARNING_RATE,
-                        weight_decay=WEIGHT_DECAY)
+    engine = fit.Engine(frozen, cache, seed=SEED, learning_rate=hp["lr"],
+                        weight_decay=WEIGHT_DECAY, variant=v, clip=hp["clip"])
     engine.prepare_preservation()
-    curriculum = fit.Curriculum(cache, items, seed=SEED, batch_size=BATCH)
+    curriculum = fit.Curriculum(cache, items, seed=SEED, batch_size=hp["batch"],
+                                initial_fields=(v == "slot"))
     identity = {
         "feature_tag": cache.manifest["identity"]["tag"],
         "train_digest": cache.manifest["identity"]["train_digest"],
-        "seed": SEED, "batch": BATCH, "learning_rate": LEARNING_RATE,
+        "seed": SEED, "batch": hp["batch"], "learning_rate": hp["lr"], "variant": v, "clip": hp["clip"],
         "weight_decay": WEIGHT_DECAY, "parameters": engine.parameters,
         "cycle": len(curriculum.order),
     }
@@ -172,18 +187,18 @@ def validate(args):
         }
         shutil.rmtree(root)
         receipt["peak_memory_gib"] = round(mx.get_peak_memory() / 2**30, 3)
-    save(REPORT / "fit" / "validate.json", receipt)
+    save(paths()[1] / "validate.json", receipt)
     print(json.dumps(receipt, indent=1))
 
 
 # ------------------------------------------------------------------------- run
 def run(args):
-    receipt_path = REPORT / "fit" / f"run-{args.to}.json"
-    log_path = REPORT / "fit" / "steps.jsonl"
+    receipt_path = paths()[1] / f"run-{args.to}.json"
+    log_path = paths()[1] / "steps.jsonl"
     with charged("mechanism", f"v3/fit-to-{args.to}") as guard:
         frozen, cache, engine, curriculum, identity = setup()
         assert mx.default_device() == mx.gpu
-        root = FIT / "ckpt"
+        root = paths()[0] / "ckpt"
         resumed = None
         if (root / "latest.json").is_file():
             state = restore(engine, curriculum, identity, root)
@@ -225,7 +240,7 @@ def run(args):
                 prune(root)
                 last_ckpt = time.monotonic()
         # pin the milestone before anything is evaluated
-        pin = FIT / "milestones" / f"pos-{args.to}"
+        pin = paths()[0] / "milestones" / f"pos-{args.to}"
         save_checkpoint(engine, curriculum, identity, root, {"milestone": args.to})
         latest = read(root / "latest.json")["directory"]
         if pin.exists():
@@ -249,7 +264,7 @@ def run(args):
             "loss_first": rows[0]["loss"] if rows else None,
             "loss_last_window": round(float(np.mean([r["endpoint"] for r in rows[-20:]])), 4) if rows else None,
             "pinned": str(pin),
-            "disk_bytes": sum(f.stat().st_size for f in FIT.rglob("*") if f.is_file()),
+            "disk_bytes": sum(f.stat().st_size for f in paths()[0].rglob("*") if f.is_file()),
         }
     save(receipt_path, receipt)
     print(json.dumps(receipt, indent=1))
@@ -257,13 +272,15 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--variant", choices=("base", "slot"), default="base")
     sub = parser.add_subparsers(dest="cmd", required=True)
     v = sub.add_parser("validate")
     v.add_argument("--scratch", default=str(FIT / "validate-scratch"))
     r = sub.add_parser("run")
     r.add_argument("--to", type=int, required=True)
-    r.add_argument("--every", type=float, default=60.0)
+    r.add_argument("--every", type=float, default=30.0)
     args = parser.parse_args()
+    CONFIG["variant"] = args.variant
     {"validate": validate, "run": run}[args.cmd](args)
 
 

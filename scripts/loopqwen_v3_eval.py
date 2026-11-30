@@ -29,7 +29,10 @@ TARGET_SLOTS = 4
 def load_module(checkpoint):
     from loopqwen.checkpoint import restore
 
-    module, _ = v3module.build(SEED)
+    from loopqwen.io import checkpoint_location
+
+    variant = read(checkpoint_location(checkpoint) / "state.json").get("variant", "base")
+    module, _ = v3module.build(SEED, variant)
     state = restore(checkpoint, module)
     module.eval()
     return module, state
@@ -191,13 +194,15 @@ def run_fields(frozen, module, sink, items, guard):
         mask = mx.ones(bank.shape[:2], dtype=mx.bool_)
         slots, trail, _ = module.rollout(bank, mask, item["transitions"])
         reads = [ev.readout_fields(module, t) for t in trail[1:]]
+        from loopqwen.v3.fit import initial_state
+        init_ok = bool(ev.field_match(item["family"], ev.readout_fields(module, trail[0]), initial_state(item)))
         ok = [ev.field_match(item["family"], r, g) for r, g in zip(reads, item["fields"])]
         sink.add({
             "cond": "fields", "id": item["id"], "family": item["family"], "cohort": item["cohort"],
             "lineage": item["lineage"], "group": item["group"], "pair": None, "role": None,
             "correct": bool(ok[-1]), "text": "", "n_tokens": 0, "seconds": 0.0,
             "transitions": item["transitions"], "interventions": 0,
-            "field_ok": [bool(v) for v in ok],
+            "field_ok": [bool(v) for v in ok], "init_ok": init_ok,
             "field_kinds": op_kinds(item),
         })
         if n % 40 == 0:
