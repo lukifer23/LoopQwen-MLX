@@ -158,11 +158,12 @@ def ordinary(N):
 
 
 def save_ckpt(text, opt, step, root):
+    st = {"stage": STATE["stage"], "since": STATE["since"]}
     gen = root / f"gen-{step:05d}"
     gen.mkdir(parents=True, exist_ok=True)
     mx.save_safetensors(str(gen / "adapters.safetensors"), dict(tree_flatten(text.trainable_parameters())))
     mx.save_safetensors(str(gen / "optimizer.safetensors"), dict(tree_flatten(opt.state)))
-    save(gen / "state.json", {"step": step})
+    save(gen / "state.json", {"step": step, **st})
     save(root / "latest.json", {"directory": gen.name})
     for old in sorted(root.glob("gen-*"))[:-2]:
         shutil.rmtree(old)
@@ -214,7 +215,9 @@ def main():
             text.load_weights(list(mx.load(str(gen / "adapters.safetensors")).items()), strict=False)
             from mlx.utils import tree_unflatten
             opt.state = tree_unflatten(list(mx.load(str(gen / "optimizer.safetensors")).items()))
-            start = read(gen / "state.json")["step"]
+            sj = read(gen / "state.json")
+            start = sj["step"]
+            STATE["stage"], STATE["since"] = sj.get("stage", 0), sj.get("since", 0)
             info["resumed_from_step"] = start
             print("resumed from", start, flush=True)
         rng = random.Random(f"n1-train:{args.tag}:{start}")

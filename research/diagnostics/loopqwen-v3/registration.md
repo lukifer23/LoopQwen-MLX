@@ -640,3 +640,14 @@ fact is carried through the GDN recurrent state within about 50 updates with ord
 **lr 1e-5; a padded prefix (`recall_prefix_pad`) in training and in the fine-tuned model's evaluation; an adaptive curriculum**
 (stage advances when the mean loss of the last 50 updates is < 0.05, at most 500 updates per stage; stages one unit one digit,
 one unit two, one unit four, two, three, six, twelve units; then mixed N in {3, 6, 12}); everything else as A8.
+
+### A8.1 result at the registered cap, and the bounded continuation A8.2 (registered before it runs)
+
+At 3,000 updates (adaptive curriculum reached 12 units at update ~1,700): GDN-only exact 4-digit recall from the fixed-size state
+alone **94% (N=3), 70% (N=6), 29% (N=12), 4% (N=24)**, against 0% for Base in the earlier measurement; ordinary QA 58.5% (Base 46.3%).
+The bars (N=6 >= 80%, N=24 >= 50%) are not met; the close-out rule (GDN-only < 20% at the cap) is not triggered. Because N=6
+rose from 39% to 70% over the last 1,000 updates, **A8.2** continues the same run (adapters and optimizer restored,
+curriculum stage restored) to **6,000 updates**, evaluating at 4,500 and 6,000 on fresh worlds with the same bars; it stops at
+6,000. The no-exemplar Base baseline in the identical evaluation format (needed for the full-cache bar) and the registered
+label-shuffle control (1,000 updates, same recipe, answers unrelated to the prefix) are run in the same window. A8's experiment allowance
+(7,200 s) is raised to 9,500 s for this continuation and its controls, inside the lineage's approved training ceiling.
