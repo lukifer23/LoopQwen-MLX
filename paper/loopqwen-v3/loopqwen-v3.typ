@@ -60,10 +60,27 @@ The state after a three-operation prefix is serialised to float32 bytes and a ne
 
 Routing state sufficiency passes in the clean typed arm: restore beats reset by +56.8 points (lower bound +40.9) and reaches 100% absolute. For ledger the swap moves donor-differing fields to the donor 43.9% of the time against about 4% for controls, so the state holds the changed content, but downstream arithmetic fails. Single-slot mapping found no development signal (the state is distributed), so partial-slot interventions are null controls, not a localisation result.
 
+= Hidden-history memory (lineage m1)
+
+The d1 results leave one question open: can a compact learned state preserve information that the current visible state shows nowhere but a later operation needs? The fixture, reproduced with both independent references: one bolt at \$2, other lines empty; prefix A adds a persistent 10% total discount, prefix B 20%. Both leave stocks [1,0,0], prices [2,3,2] and a \$1 visible total; the identical suffix receives two bolts and the totals are \$5 and \$4. A fresh panel (frozen before any model touched it; amendment A6) holds 150 depth-3 pairs (24 groups) and 200 six-operation pairs (188 groups) with balanced edits (percentage, discount-versus-fee, order of two total operations), a visibly-different control, a no-effect control, an unseen-percentage panel (15%), relabelling, and 300 single six-operation cases. Every rendition states the persistence rule, and suffix inputs are asserted identical within every pair.
+
+The executor takes typed starting facts and typed operations, uses a fixed-size state (8 slots of 48 floats) with an explicit ordered pending-policy queue, and never lets a reference apply a transition. With streamed training data the exact total after one operation is 99%, so the d1 ledger failure was a data-scale problem.
+
+#table(columns: 3, stroke: 0.4pt + luma(160),
+  [Test panel (repaired arm, scored once)], [Result], [Bar],
+  [depth-3 complete-pair success], [24.7% (arm A 11.3%)], [60%],
+  [boundary reset / per-step reset / snapshot-only], [0% / 0% / 0%], [-],
+  [normal minus boundary reset (group-paired)], [+24.7 points, lower bound +17.5], [lower bound > 0],
+  [directional swaps], [51.3% / 44.0%], [60% each way],
+  [six-operation pairs], [1.5%], [60%],
+  [six-operation complete state], [20.7% (by step 99, 91, 77, 58, 36, 21)], [50%])
+
+The state does carry the hidden policy: the decoded policy differs between the two members in 100% of depth-3 pairs, policy types are 100% exact, and removing the state (boundary reset) or giving only the visible snapshot loses every pair. The registered memory claim is nevertheless not earned. The binding failure is exact arithmetic compounding past the three trained operations (first failures are line operations that change the subtotal, not total-level ones) and a pending-policy queue never trained past three entries. The unseen 15% percentage scores 11%, so neither a new rule learned nor a clean composition. One repair (floor-sensitive small-value cases) lifted depth-3 pairs from 11.3% to 24.7%; the mined hidden-policy training pairs were nearly empty because every group that can form them is held out. Language integration, a bridge and Base comparisons were not run because their gate was not met; 397 charged seconds were used.
+
 = What this establishes and what it does not
 
-Reading is not the main loss. In a clean typed arm a shared transition composes unseen longer routing programs and survives a context boundary once its dynamics are contractive. The earlier module failure was the module and its training, not fact availability for routing; whether feature standardisation alone would have rescued P1 is untested. This is not a statement about text input: typed edge tables and operations were supplied, the probe covered only the start node and starting ledger facts, and no integrated reader, bridge, natural-language or Base comparison was built. Ledger exact arithmetic is the open blocker.
+Reading is not the main loss. In a clean typed arm a shared transition composes unseen longer routing programs and survives a context boundary once its dynamics are contractive. The earlier module failure was the module and its training, not fact availability for routing; whether feature standardisation alone would have rescued P1 is untested. This is not a statement about text input: typed edge tables and operations were supplied, the probe covered only the start node and starting ledger facts, and no integrated reader, bridge, natural-language or Base comparison was built. Ledger exact arithmetic compounding over operations is the open blocker (see the m1 section).
 
 = Cost and reproduction
 
-About 4,468 of 28,800 charged worker-seconds in total (mechanism 3,933 of 7,200); the d1 task used 1,016 of its 3,600 authorised seconds. Reproduction commands, receipts and per-case records: `docs/LOOPQWEN_V3_DIAGNOSTIC.md` and `docs/measurements/loopqwen-v3/diag/`.
+About 4,865 of 28,800 charged worker-seconds in total (mechanism 4,330 of 7,200); the d1 task used 1,016 and m1 397 seconds of their authorised windows. Reproduction commands, receipts and per-case records: `docs/LOOPQWEN_V3_DIAGNOSTIC.md`, `docs/LOOPQWEN_V3_MEMORY.md` and `docs/measurements/loopqwen-v3/diag/`.
