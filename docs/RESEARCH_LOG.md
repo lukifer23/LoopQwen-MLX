@@ -1,5 +1,15 @@
 # Research ledger
 
+## November 29, 2026 · m1: the compact state carries a hidden policy, but arithmetic compounds
+
+Reproduced the fixture with both references ($5 versus $4 from identical visible state) and froze a fresh panel
+(150 hp3 and 200 hp6 pairs, three controls, unseen percentage, relabeling; identical suffixes asserted). A clean
+executor with an explicit pending-policy queue and streamed data reached 99% exact total at step one (the earlier
+d1 ledger failure was data scale). The state preserved the policy (types 100%, boundary reset and snapshot-only 0%
+complete pairs, normal minus reset +24.7 points, lower bound +17.5) but exact arithmetic compounded: pair success
+24.7% and six-operation complete state 20.7%. One repair (floor-sensitive small-value cases) lifted hp3 from 11.3%.
+Memory claim not earned; language integration not run. 397 s charged.
+
 ## November 29, 2026 · The d1 diagnostic: reading is fine, the transition is where it breaks
 
 Corrected the record first: the original module's best development score (33/187) was

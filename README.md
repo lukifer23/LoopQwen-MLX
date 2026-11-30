@@ -4,6 +4,9 @@ Can repeating four pretrained layers help a small language model use the evidenc
 
 ## V3 research status
 
+**Latest (m1, hidden-history memory):** a compact learned state preserves a pending persistent-discount policy that the visible state hides (boundary reset and snapshot-only: 0% complete pairs; state beats reset by +24.7 points, lower bound +17.5) but exact arithmetic compounds with depth, so pair success is 24.7% (bar 60%) and six-operation complete state 20.7% (bar 50%). Memory claim not earned; language integration not run. [Memory page](docs/LOOPQWEN_V3_MEMORY.md)
+
+
 **The integrated v3 fit failed, but a follow-up diagnostic (lineage d1) located where performance is lost.** The original
 module and pivot P1 were indistinguishable from untouched Base on development (best 33/187 vs
 31/187) with typed fields at chance. Diagnostics with a fresh audited set: the routing start node is

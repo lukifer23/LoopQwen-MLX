@@ -146,6 +146,10 @@ Results: [LOOPQWEN_V3_DIAGNOSTIC.md](LOOPQWEN_V3_DIAGNOSTIC.md). Code: `loopqwen
 decoding policy (`binding.json`), so a reused tag cannot mix arms. The natural grader rejects
 contradictory answers (two different final claims, or a self-correction with differing values).
 
+## Memory lineage m1
+
+Results: [LOOPQWEN_V3_MEMORY.md](LOOPQWEN_V3_MEMORY.md). Code: `loopqwen/v3/{memory,memory_model}.py`, `scripts/loopqwen_v3_memory{,_diag,_devdiag}.py`; frozen rules in registration A6. Checkpoints and every evaluation bind to the panel digest and arm.
+
 ## Next
 
 1. Probe edge-table and operation readability from the final and mid banks (the d1 probe covered only

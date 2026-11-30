@@ -2,6 +2,9 @@
 
 ## V3 research handoff
 
+**Latest (m1):** compact state carries a hidden pending-policy (boundary reset and snapshot-only 0% complete pairs, state beats reset +24.7, lower bound +17.5), but pair success 24.7% < 60% and six-operation complete state 20.7% < 50%: memory claim not earned, language integration not run. [Memory page](docs/LOOPQWEN_V3_MEMORY.md)
+
+
 The integrated v3 modules failed (best 33/187 vs Base 31/187, typed fields at chance), and the
 authorised d1 diagnostic located the loss. Reading is not the main loss: routing start node blindly
 readable at 95.7%/98.8% (final/mid bank), ledger facts at 98.6% from the mid bank. The transition is:

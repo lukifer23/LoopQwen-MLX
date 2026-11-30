@@ -352,3 +352,42 @@ def test_clean_arm_never_lets_the_reference_apply_a_transition():
 
     src = inspect.getsource(clean.rollout) + inspect.getsource(clean.Routing.step) + inspect.getsource(clean.Ledger.step)
     assert "worlds" not in src and "execute" not in src
+
+
+def test_hidden_policy_fixture_has_identical_visible_state_and_different_answers():
+    from loopqwen.v3 import memory as M
+
+    def inst(pct, extra=()):
+        return {"family": "ledger", "template": "discount", "query": 0,
+                "items": [{"name": "bolt", "stock": 1, "price": 2}, {"name": "crate", "stock": 0, "price": 3},
+                          {"name": "nut", "stock": 0, "price": 2}],
+                "moves": [{"kind": "total_discount", "value": pct}, *extra]}
+    suffix = [{"kind": "receive", "item": 0, "value": 2}]
+    for ref in (worlds.execute, worlds.execute_alt):
+        a, b = ref(inst(10)), ref(inst(20))
+        assert M.visible(a["states"][-1]) == M.visible(b["states"][-1]) == ((1, 0, 0), (2, 3, 2), 1)
+        assert ref(inst(10, suffix))["endpoint"]["total"] == 5
+        assert ref(inst(20, suffix))["endpoint"]["total"] == 4
+
+
+def test_memory_pairs_share_the_suffix_and_hide_the_difference():
+    from loopqwen.v3 import memory as M
+
+    pairs, _ = M.build_pairs("hp6", 6, "test-m1", 6, 3, bucket=(0, 100))
+    assert pairs
+    for p in pairs:
+        j = p["j"]
+        assert M.suffix_signature(p["a"], j, p["query"]) == M.suffix_signature(p["b"], j, p["query"])
+        assert M.visible(p["a"]["states"][j - 1]) == M.visible(p["b"]["states"][j - 1])
+        assert M.answer_of(p["a"], p["query"]) != M.answer_of(p["b"], p["query"])
+        ta, tb = M.render_pair_member(p["a"], j, p["query"]), M.render_pair_member(p["b"], j, p["query"])
+        assert ta[1] == tb[1] and ta[0] != tb[0] and M.PERSISTENCE in ta[0] and M.PERSISTENCE in ta[1]
+
+
+def test_memory_executor_never_calls_a_reference():
+    import inspect
+
+    from loopqwen.v3 import memory_model as MM
+
+    src = inspect.getsource(MM.Executor) + inspect.getsource(MM.rollout)
+    assert "worlds" not in src and "execute" not in src

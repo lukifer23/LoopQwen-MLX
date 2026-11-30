@@ -11,6 +11,8 @@ the mid bank, 67.6% per field from the final bank). A shared transition made con
 Ledger fails at exact total arithmetic after one operation (41%). No integrated text candidate
 exists. [Diagnostic](LOOPQWEN_V3_DIAGNOSTIC.md) · [Results](LOOPQWEN_V3_RESULTS.md)
 
+**Update (m1):** the compact state does carry a hidden pending policy (boundary reset 0% complete pairs; +24.7, lower bound +17.5) but exact ledger arithmetic compounds past three operations (pair success 24.7%, six-op state 20.7%). Next: longer own-state unrolls with drift penalised and a structured subtotal update, tested on the frozen m1 panel before any text work. [Memory](LOOPQWEN_V3_MEMORY.md)
+
 **Suggested order, each with its distinguishing prediction (register before fitting):**
 
 1. *Probe edge tables and operations.* Same frozen protocol as the start-node probe, reading

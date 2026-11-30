@@ -1,5 +1,7 @@
 # LoopQwen v3 results
 
+> **Latest (lineage m1, hidden-history memory): see [the memory page](LOOPQWEN_V3_MEMORY.md).** A compact state does carry a pending ordered policy that the visible state hides (boundary reset and snapshot-only score 0% complete pairs; normal minus reset +24.7 points, lower bound +17.5 on hp3), but pair success is 24.7% (bar 60%) and six-operation complete state 20.7% (bar 50%): the memory claim is not earned and language integration was not run.
+
 > **Update (diagnostic lineage d1): see [the diagnostic page](LOOPQWEN_V3_DIAGNOSTIC.md).** Corrections to
 > the summary below: the best original-module K3 (33/187) is **indistinguishable from untouched
 > Base (31/187; 15 wins, 13 losses)**, not an improvement; P1 at 5M produced identical K1/K3

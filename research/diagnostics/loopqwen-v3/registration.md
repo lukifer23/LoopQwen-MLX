@@ -530,3 +530,12 @@ focused repair, refit once, then close. The test panels are scored once per arm.
 7,200 s mechanism ceiling at the start (3,933 s charged); all attempts charged. The integrated
 language arm (frozen Qwen reader, bridge, termination target, Base comparisons) is conditional on the
 advance rule above and is otherwise not run.
+
+### A6 outcome (appended; the frozen text above is unchanged)
+
+Both arms hit the 24,000-step cap. Arm B (the single repair: 20,000 floor-sensitive tiny-subtotal episodes per
+depth in half of every batch) on the test panels: hp3 24.7% complete pairs (arm A 11.3%), group-paired
+normal-minus-boundary-reset +24.7 [lower bound +17.5], directional swaps 51.3 / 44.0%; hp6 1.5%;
+six-operation complete state 20.7%. Memory claim: not earned (60% / 60% bars missed); advance to language:
+no. Boundary reset, per-step reset and snapshot-only score 0% on hp3; policy pair distinguished 100%.
+Cost 397 s. Details: docs/LOOPQWEN_V3_MEMORY.md.
