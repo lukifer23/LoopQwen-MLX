@@ -4,6 +4,10 @@
 
 The v2 draft reports two completed native fits, source-paired development outcomes, same-weight recurrence and serving cost. The published v1 paper remains at its original tag. [V2 draft PDF](loopqwen-v2/loopqwen-v2.pdf) · [Typst source](loopqwen-v2/loopqwen-v2.typ) · [Reproduction guide](../docs/LOOPQWEN_V2.md)
 
+## LoopQwen v3 (research draft)
+
+The v3 draft reports the failed integrated fit, the corrected development record, fact-accessibility probes, a clean typed execution arm with a repaired shared transition, and counterfactual state handoff. It is a Typst source only (Typst is not installed on the study Mac, so no PDF has been rendered). [Typst source](loopqwen-v3/loopqwen-v3.typ) · [Diagnostic notes](../docs/LOOPQWEN_V3_DIAGNOSTIC.md)
+
 ## Published v1 paper
 
 **lukifer23 and GPT 6.2 Astra** · Technical report, version 1.0 · 29 November 2026

@@ -1,5 +1,37 @@
 # Research decisions
 
+## Current state and suggestions (v3, 29 November 2026)
+
+**State.** The integrated v3 fit failed (best 33/187 against untouched Base 31/187; typed
+fields at chance); the follow-up diagnostic `d1` located the loss. Fact access is not the main
+problem (routing start node 95.7%/98.8% blind from the final/mid bank; ledger facts 98.6% blind from
+the mid bank, 67.6% per field from the final bank). A shared transition made contractive
+(LayerNorm plus training-time state noise) composes unseen six-to-eight-step routing programs
+(98.7% on fresh groups) and passes a counterfactual state-handoff test in a clean typed arm.
+Ledger fails at exact total arithmetic after one operation (41%). No integrated text candidate
+exists. [Diagnostic](LOOPQWEN_V3_DIAGNOSTIC.md) · [Results](LOOPQWEN_V3_RESULTS.md)
+
+**Suggested order, each with its distinguishing prediction (register before fitting):**
+
+1. *Probe edge tables and operations.* Same frozen protocol as the start-node probe, reading
+   routing edges (from, condition, to) and ledger operations (kind, item, value) from the final and mid
+   banks, blind and aligned. A reader is only worth building if blind access to these exists on one bank.
+2. *Ledger arithmetic.* Replace the small-MLP product-sum with a structured update (digit-wise
+   multiply or an explicit subtotal channel) and test exact total after one operation (bar: >= 90%) before
+   any composition claim. Include total-level percentage operations in training this time.
+3. *Integrated reader.* Only if 1 and 2 pass: reader (span-addressed or with a token-identity channel,
+   bank chosen by 1) -> repaired contractive transition -> zero-initialised bridge, with the
+   dialogue-path checks (teacher-forced answer and termination loss, free-generation completeness, cap hits,
+   directed answer movement under swaps, supervised explicit termination token) and the fixed natural
+   grader. Isolate each factor.
+4. *Cheap control worth running first:* feature standardisation on the original and P1 modules (a
+   single fit) to find out whether scaling alone explained their failure.
+5. Adaptive curriculum versus static training, and the sealed broad comparison with untouched Base,
+   stay locked until an integrated candidate passes the mechanism gates.
+
+Not recommended: a blind P1 rerun, a backbone swap, or more ladder pins on the original modules.
+
+
 ## v2.1 close and the next question
 
 The v2.1 mechanism gate and the permitted repair both missed. On fresh items, the
