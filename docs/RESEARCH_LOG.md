@@ -50,6 +50,11 @@ product branches closed on the failed prerequisite. The permitted repair was not
 the run was closed at the selected milestone by direction. Storage/recovery, the native
 decoder and the wasm verifier passed. [Results](LOOPQWEN_V21_RESULTS.md) · [Registration](../research/diagnostics/loopqwen-v21/registration.md) · [Gate](../docs/measurements/loopqwen-v21/mechanism/gate.json)
 
+*Superseded in part.* The repair was run afterwards and missed; its result is in the
+entry above. The free-generation figure in this entry came from a scorer that ignored the
+sentence the natural prompt asks for, and the corrected figure is +3.42 points rather than
+−7.37. The gate numbers themselves stand unchanged.
+
 ## November 29, 2026 · LoopQwen v2 closes at development
 
 Both fitted checkpoints and their recovery generations have been archived. The first six-family development screen gained 6.25 points against untouched Base. The correction lost 9.72 on a disjoint cohort. Both missed the registered improvement in complete tool jobs and supported material edits. The second visit failed its same-weight test on each checkpoint. Confirmation used zero worker time. [Current handoff](../RESEARCH_GOAL.md#v2-research-handoff) · [Decisions and costs](LOOPQWEN_V2_RESULTS.md) · [Storage and restoration](STORAGE.md)
