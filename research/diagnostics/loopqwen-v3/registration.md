@@ -312,3 +312,107 @@ Nothing here is registered until the owner approves and a probe result is record
    in A2 (initial-state >= 90%/70% and step-one >= 80%/50% at 1M, closing at 5M), with the
    seed-3102 locked corpus as the fresh confirmation. The registered one-pivot limit is
    already spent, so P2 needs explicit owner approval.
+
+---
+
+## Amendment A4 — fresh diagnostic lineage `d1` (frozen before any `d1` result exists)
+
+Owner-authorised follow-up: one bounded experiment in a fresh lineage. v3 and P1 conclusions
+and all original locked panels are unchanged and unread by this lineage. A3's proposed
+probe is superseded by, and folded into, this amendment.
+
+### A4.0 Corrections to the record (from raw receipts)
+
+- At its best development pin (250K) the original module scored **33/187** against untouched
+  Base **31/187** (15 wins, 13 losses); at 1M, 27/187 (5 wins, 9 losses). That is
+  indistinguishable from Base, not evidence of a working module. P1 at 5M: 2/187 (1 win, 30
+  losses); K1 and K3 text were **identical on 187/187** and K3 hit the 40-token cap on 185.
+- Ledger "typed field accuracy" in the archived dev analysis is a seven-way all-or-nothing
+  score; it hides per-field and total-MAE behaviour. The original module has no archived
+  initial-state score (only P1 recorded one). New diagnostics report per field and per step.
+- **Stopping-procedure deviation.** A1.5 said the locked panel is read once at the plateau pin.
+  The ladder was stopped on development evidence (K1 = K3, fields at chance) and A1.5 was
+  clarified after the 100K read; the original 2.5M pin was fit but never evaluated, and P1
+  was closed at its registered 5M pin. The original locked panels remain **unread**.
+
+### A4.1 Sets
+
+`probe` (seed `d1-probe`): 160 routing and 160 ledger worlds from structural groups present
+in no earlier panel, each rendered as compact, work order and held-out `chatty` wording, a
+reordered-evidence variant, and a matched single-fact edit of every one of those (exactly one
+of: start node, one stock, one price). Rows carry gold character spans for the start node,
+three starting stocks and three starting prices. Effective prompts are disjoint from every
+earlier panel; the build fails otherwise. Fitting rows are work-order, compact and reordered
+rows of the 70% training groups; held-out = the 30% test groups, all wordings. `chatty` is
+never fit. `exec` (seed `d1-exec`): typed worlds; training programs of 1-3 steps; evaluation
+programs of 6 steps and a stress slice of 7-8 steps, from structural groups disjoint from the
+training groups.
+
+### A4.2 Fact accessibility
+
+Taps on identical token ids: `final` (post-final-norm, 24 blocks) and `mid` (residual after
+block 12, preselected, never tuned). Same per-dimension standardisation from training tokens,
+same readout (projection to 64, small MLP head per field type), same Adam budget (500 steps,
+batch 64, lr 2e-3) for every cell. Modes: `blind` (per-field learned query over the whole
+bank), `aligned` (mean over the gold span; analyst control only, never available to a model),
+`literal` (token ids only, blind and aligned). Controls: majority class, label-shuffle on
+the final tap (blind and aligned). Facts: start node; three stocks; three prices. The initial
+total is computed on the host from the *extracted* stocks and prices and reported separately
+(exact and MAE). Reported: per-field accuracy, full-vector accuracy, complete matched-edit
+pairs, train versus held-out, by wording; cluster bootstrap over structural groups (2,000
+resamples, seed 31027). Large middle-layer effect: mid-blind minus final-blind mean per-field
+held-out accuracy >= +20 points with group-bootstrap lower bound > 0 (A3's bar). "Facts
+accessible": a cell reaches >= 80% mean per-field held-out accuracy and exceeds its shuffle
+control by >= 30 points. If a cell sits at floor (<= majority + 10) or ceiling (>= 95%) for
+every tap, the test cannot separate the taps there; the finding is then stated as such and
+any new threshold is frozen on a fresh seed (`d1-probe-b`) before it is run.
+Decision table: (a) blind-mid large effect and >= 80% -> bank-only substitution is the clean
+next fit; (b) blind fails on both taps, aligned-final >= 80% -> build a reader with explicit
+token/span addressing; (c) aligned fails on both taps but literal succeeds -> add a
+token-identity channel; (d) blind-final >= 80% -> the bank is not the bottleneck. A null
+applies to these readouts and banks only.
+
+### A4.3 Clean-interface execution
+
+One compact shared transition. Input: a verified *typed* starting state (embedded) and typed
+ordered operations (plus, for routing, the typed edge table). The independent references
+create labels and score outputs; they never apply a transition. The model's own updated state
+is the only state input to the next step; typed readouts exist for supervision and scoring.
+Trained on 1-3 steps with intermediate supervision; evaluated on unseen 6-step programs and
+7-8 step stress, with operation-order permutations and later-query subsets (items/rules never
+mentioned in the prefix). Controls: identity/copy, reset (the same trained transition, state
+restarted from the typed start each step: comparable work, no retention), reference as
+sanity ceiling. **Locked development pass criterion (continuation):** step-one routing node
+accuracy >= 80% and step-one full ledger state (all seven fields) >= 50%; a positive paired
+retained-state advantage (normal minus reset, six-step complete-state accuracy, group
+bootstrap lower bound > 0); and >= 50% pooled complete-state accuracy at six steps. Both
+families reported. Training: segments of 1,500 steps up to 6,000 (batch 64); stop at the first
+segment end where the criterion holds on separate development cases or after 6,000 steps; the
+test cases are scored once.
+
+### A4.4 Counterfactual handoff (clean arm)
+
+100 six-step cases per family, split after step 3, with a donor prefix differing in one
+consequential fact/operation, identical suffix, reference-verified different final state.
+The model's state after the prefix is serialised to bytes (float32); the resumed episode
+receives only that state and the suffix (no prefix operations, typed start, features, KV or
+oracle fields). Conditions: restore, reset (zero state), same-state, swap, partial-slot swap
+and size-matched noise. Slot mapping is chosen on separate development cases; noise is matched
+to the *actual* partial intervention's displacement. Reported: own and donor full-state
+scores, fields that differ between own and donor outcomes follow the donor, fields that agree
+are preserved, per-field. One worked example is saved with fields at every step.
+State-sufficiency bars unchanged: restore beats reset with positive paired lower bound and
+>= 60% absolute.
+
+### A4.5 Follow-through and budget
+
+At most one integrated follow-through, chosen from the A4.2 decision table and the A4.3
+result, funded only by an evidence-backed branch: 900 s additional diagnosis, 2,700 s
+follow-through, inside the inherited 7,200 s mechanism and 28,800 s overall ceilings (3,452 s
+charged at start). If clean-state execution fails, the remainder is spent on the transition
+failure or the experiment closes. A candidate through the ordinary Qwen head must report
+teacher-forced answer and termination loss, free-generation completeness and cap hits,
+directed answer movement under swaps, with a supervised explicit termination token and
+token-boundary parity; typed or gold-aligned arms stay labelled; the natural grader is fixed to
+reject contradictory answers before any natural panel is used. Evaluation resumes bind
+checkpoint, corpus and policy so a reused tag cannot mix arms.
