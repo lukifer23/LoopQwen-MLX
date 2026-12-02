@@ -10,7 +10,7 @@ from pathlib import Path
 DST = Path("paper/loopqwen-v3")
 
 
-def main():
+def memory_figure():
     m = read(MEMORY / "result.json")["summary"]
     fig, axes = plt.subplots(1, 2, figsize=(7.8, 3), sharey=True, layout="constrained")
     colors = ["#41546a", "#b57735", "#17745e"]
@@ -49,6 +49,10 @@ def main():
     axes[1].legend(fontsize=7)
     fig.savefig(DST / "fig-paired-memory.png", dpi=200)
     plt.close(fig)
+
+
+def routing_figure():
+    colors = ["#41546a", "#b57735", "#17745e"]
     r = read(ROUTING / "result.json")
     fig, axes = plt.subplots(1, 3, figsize=(9, 3.1), sharey=True, layout="constrained")
     for ax, split, title in zip(
@@ -78,4 +82,14 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "figure", nargs="?", choices=["memory", "routing", "both"], default="both"
+    )
+    figure = parser.parse_args().figure
+    if figure in ("memory", "both"):
+        memory_figure()
+    if figure in ("routing", "both"):
+        routing_figure()

@@ -1,5 +1,7 @@
 # Local results on Apple M3 Pro
 
+**Full-document routing pilot.** On 60 locked three-move queries, untouched Base scored 22, the trained K1 twin 43, and trained K2 41. K2 took 28.54 seconds against 23.84 for K1 and missed its trained-control and equal-time gates. Using the K2-trained weights for one ordinary visit also yielded 43. [Paired checkpoints and results](PAIRED_SUCCESSOR.md#trained-routing-outcomes)
+
 ## A12 · paired fitting and full-history routing
 
 The successor passed its saved-tensor and immediate-output restoration checks. Three native continuations gave identical greedy answers across 32 development cases with finite variation in gold likelihood. The full-history routing development grid selected three moves under its independent rule. Base solved 5/12 original worlds answer-only and 9/12 with a written trace at that depth. K1 matched stock at initialization and the 28-slot K2 decoder retained independent state for its additional four visits. [Production registration](../research/diagnostics/paired-successor/registration.md) · [Routing qualification](measurements/routing-successor/qualification.json)

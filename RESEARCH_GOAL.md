@@ -1,5 +1,7 @@
 # LoopQwen versus untouched Qwen Base
 
+**Full-document routing pilot.** On 60 locked three-move queries, untouched Base scored 22, the trained K1 twin 43, and trained K2 41. K2 took 28.54 seconds against 23.84 for K1 and missed its trained-control and equal-time gates. Using the K2-trained weights for one ordinary visit also yielded 43. [Paired checkpoints and results](docs/PAIRED_SUCCESSOR.md#trained-routing-outcomes)
+
 ## V3 research handoff
 
 **Native-state result.** On the fresh six-fact writer–reader panel the 5,000-update n1 adapter recovered 41/48 codes with tuned weights on both sides of the GDN-only handoff. Untouched Base and both crossed interfaces scored 0/48. On the older fixed development panel the tuned checkpoint scored 73/80. The historical complete donor-GDN follow score uses the same deterministic inputs in reversed pair order. The routing probes measure linear readout at specific positions. [Writer–reader study](docs/NATIVE_HANDOFF.md) · [Historical results](docs/LOOPQWEN_N1_NATIVE_STATE.md)

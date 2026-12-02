@@ -1,5 +1,7 @@
 # LoopQwen v3 results
 
+**Full-document routing pilot.** On 60 locked three-move queries, untouched Base scored 22, the trained K1 twin 43, and trained K2 41. K2 took 28.54 seconds against 23.84 for K1 and missed its trained-control and equal-time gates. Using the K2-trained weights for one ordinary visit also yielded 43. [Paired checkpoints and results](PAIRED_SUCCESSOR.md#trained-routing-outcomes)
+
 ## December 2 · native writer and reader
 
 The original n1 adapter recovered 41/48 four-digit codes at six facts only when it both wrote and read the GDN state. Both crossed interfaces and untouched Base recovered zero. A fresh same-checkpoint replication gave 22/24. Crossing KV and GDN sources redirected the tuned reader toward the recurrent donor, frequently yielding neither code. [Evidence, costs and restore](NATIVE_HANDOFF.md)

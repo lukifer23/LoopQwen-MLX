@@ -1,5 +1,7 @@
 # Research ledger
 
+**Full-document routing pilot.** On 60 locked three-move queries, untouched Base scored 22, the trained K1 twin 43, and trained K2 41. K2 took 28.54 seconds against 23.84 for K1 and missed its trained-control and equal-time gates. Using the K2-trained weights for one ordinary visit also yielded 43. [Paired checkpoints and results](PAIRED_SUCCESSOR.md#trained-routing-outcomes)
+
 ## A12 · exact restore and finite native drift
 
 The original A10 replay gate remains recorded. A12 restored the same step-four parent into three native mixed-carry continuations and split one again at step eight. Immediate tensor fingerprints and next-token logits matched at restore. Across eight new six-fact worlds, their edits and both cache regimes, all 32 greedy predictions agreed at step twelve. The maximum gold-code log probability difference was 0.657 nats between uninterrupted trajectories and 0.587–0.640 between uninterrupted and restarted trajectories. The frozen production curriculum and six-hour budget advanced to one exploratory paired fit. Full-document routing has a separate registration and budget. [Drift receipt](measurements/paired-successor/drift.json) · [Successor registration](../research/diagnostics/paired-successor/registration.md)

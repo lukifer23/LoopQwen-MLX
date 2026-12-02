@@ -18,6 +18,23 @@ K1 and K2 train the same 1,556,480 parameters in layers 12–15. On each of its 
 
 The two routing fits completed 300 matched updates each with 1,556,480 shared trainables. Their adapter file SHA-256 prefixes are `0893216582b6` (K1) and `3dd868c1b70a` (K2). Both retained optimizer generations per lineage passed content verification. [Adapter identities](../adapters/routing-successor/release.json)
 
+### Trained routing outcomes
+
+| Full-document condition | Base | Trained K1 | Trained K2 | K2-trained adapter at K1 |
+|---|---:|---:|---:|---:|
+| Three moves, answer only | 22/60 | 43/60 | 41/60 | 43/60 |
+| Three moves, written trace | 41/60 | 37/60 | 42/60 | — |
+| Four unseen moves, answer only | 12/30 | 23/30 | 20/30 | 21/30 |
+| Four unseen moves, written trace | 19/30 | 18/30 | 18/30 | — |
+| Held-out wording, answer only | 10/30 | 16/30 | 16/30 | 16/30 |
+| Held-out wording, written trace | 15/30 | 25/30 | 16/30 | — |
+
+The primary K2 advantage over untouched Base was +31.7 points (group-paired 95% interval +15.5 to +47.5). The primary K2-minus-trained-K1 contrast was −3.3 points (−11.9 to +4.8). Enabling two damped visits on the K2-trained weights changed accuracy by −3.3 points (−10.2 to +3.1). Twelve legal move-order reversals are clustered with their original graph across 48 independent groups. The pilot missed the +5-point trained-twin gate.
+
+Answer-only Base, K1 and K2 delivered 0.98, 1.80 and 1.44 correct answers per second. The trained models averaged four output tokens each and every answer terminated below its cap. K1 finished all 60 answers within the per-item K2 deadlines (43 correct); none of its written traces reached a legal final line by those deadlines. With unlimited time within the fixed 48-token cap, K2 traces finished with 42 correct endpoints, including 29 wholly correct paths. K1 produced 37 correct endpoints and 19 wholly correct paths. For K2, the first wrong move among incomplete paths was move one in 5 cases, move two in 16 and move three in 10. On held-out wording K1 trace accuracy rose to 25/30 and K2 trace accuracy was 16/30. Both trained models obeyed the station-label permutation in 11/12 groups and got both original and relabeled answers right in 7/12.
+
+A fitted-K1 development assertion exposed a 0.015625 logit discrepancy caused by projecting only the last hidden position before the vocabulary head. Restoring stock full projection gave exact K1 parity with the trained adapter. Re-scoring the untouched-Base development and confirmation panels under the corrected head changed zero of 354 decoded sequences. The earlier outputs and the failed worker are archived separately. The two fits consumed 63.49 and 78.08 worker-seconds. Routing through corrected confirmation cost 823.50 worker-seconds including controls, pricing and the failed check. The funding decision for additional depth work is closed on this pilot. [World-level output IDs and timings](measurements/routing-successor/stock-confirmation) · [Paired results and timing frontier](measurements/routing-successor/result.json) · [Path correction](../research/diagnostics/routing-successor/full-head.md)
+
 ## Where the conflicted code went
 
 Reanalysis confirmed that all 39 archived six-fact continuations matching neither source gave the recurrent donor higher forced likelihood than the KV code. On eight new worlds in both directions, the original n1 checkpoint freely generated the GDN code 3/16 times, another four-digit code 10/16 times, and a malformed answer 3/16 times. No generation matched KV or a different live unit. Forced scoring favored the donor over KV on 14/16, including 11/13 neither responses. Among the ten valid third-code outputs, the first divergence from the donor occurred at the same digit under unrestricted teacher forcing in nine cases. In one case the separate teacher-forced forward favored every donor digit while free decoding diverged at the fourth digit.
