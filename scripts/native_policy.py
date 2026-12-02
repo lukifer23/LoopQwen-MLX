@@ -94,7 +94,13 @@ def main():
         and not read(OUT / "development.json")["base_pass"]
     ):
         raise ValueError("full-history comprehension prerequisite failed")
+    if (
+        digest(PANEL)
+        != "829a557fe9d6616ba1d42d3bea61fc46c06fb01c0c7574c97e8c3bcc85e3a955"
+    ):
+        raise ValueError("policy manifest identity")
     records = []
+    controls = {}
     items = [
         json.loads(s)
         for s in PANEL.read_text().splitlines()
@@ -124,6 +130,27 @@ def main():
                         "correct": bool(answer and answer.group(1) == case["gold"]),
                     }
                 )
+                for label, text in (
+                    (
+                        "history",
+                        case["prefix"]
+                        + "What must day shift do? Answer with HOLD or RELEASE.\nAnswer:",
+                    ),
+                    ("suffix", case["suffix"]),
+                ):
+                    key = label + "-" + identity(text)
+                    if key not in controls:
+                        c = net.new_cache()
+                        controls[key] = generate(net, c, net.feed(net.ids(text), c))
+                    records[-1][label + "_correct"] = (
+                        controls[key]["text"].strip(" \t") == case["gold"]
+                    )
+                    records[-1][label + "_key"] = key
+                # A literal overlap rule sees both color mentions after an override.
+                event = re.search(r"Its seal is (\w+)", case["suffix"])[1]
+                records[-1]["lexical_correct"] = (
+                    "HOLD" if event in case["prefix"] else "RELEASE"
+                ) == case["gold"]
                 guard()
         pairs = defaultdict(list)
         for r in records:
@@ -140,6 +167,7 @@ def main():
                 "pairs": len(pairs),
                 "base_pass": both / len(pairs) >= 0.60,
                 "records": records,
+                "controls": controls,
             },
         )
 
