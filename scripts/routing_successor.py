@@ -270,6 +270,34 @@ def qualify(text, tok, guard):
     )
 
 
+def price(text, tok, k, guard):
+    mx.random.seed(41051)
+    install(text)
+    text.train()
+    opt = optim.AdamW(learning_rate=1e-5, weight_decay=0)
+    rows = [
+        r
+        for r in manifest("development")
+        if r["depth"] == read(OUT / "band.json")["depth"]
+    ]
+    vg = nn.value_and_grad(text, training_loss)
+    times = []
+    for step in range(1, 9):
+        p, a, _ = trainrow(tok, rows, step)
+        mx.synchronize()
+        start = time.monotonic()
+        loss, g = vg(text, p, a, k)
+        g, norm = optim.clip_grad_norm(g, 1)
+        opt.update(text, g)
+        mx.eval(loss, norm, text.trainable_parameters(), opt.state)
+        times.append(time.monotonic() - start)
+        guard(force=True)
+    save(
+        OUT / f"price-k{k}.json",
+        {"times": times, "step": 8, "peak": mx.get_peak_memory()},
+    )
+
+
 def fit(text, tok, k, guard):
     cfg = read(ROOT / "pilot.json")
     mx.random.seed(41051)
@@ -350,7 +378,9 @@ def fit(text, tok, k, guard):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=["development", "qualify", "fit", "evaluate"])
+    ap.add_argument(
+        "action", choices=["development", "qualify", "price", "fit", "evaluate"]
+    )
     ap.add_argument("--arm", choices=["base", "k1", "k2", "k2-off"], default="base")
     a = ap.parse_args()
     with worker("routing", a.action + "-" + a.arm, root=OUT, budgets=BUDGET) as guard:
@@ -371,6 +401,9 @@ def main():
             return
         if a.action == "qualify":
             qualify(text, tok, guard)
+            return
+        if a.action == "price":
+            price(text, tok, int(a.arm[1]), guard)
             return
         if a.action == "fit":
             fit(text, tok, int(a.arm[1]), guard)
