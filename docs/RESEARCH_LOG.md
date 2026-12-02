@@ -11,6 +11,8 @@ The original n1 adapter recovered 41/48 four-digit codes at six facts only when 
 
 **December stage decisions.** Across 32 explicit-code queries, tuned GDN recovered 18, exact token replay recovered 29, and a keyed text store recovered all 32. A fixed-order native training path reproduced a resumed update. Its measured 5,000-update mixed/twin forecast was 11.11 hours before evaluation, above the six-hour ceiling. Full-history Base solved 0/32 strict work-order pairs and 4/32 after allowing a final period on development. Retention, natural-text transfer and recurrent depth remain open. [Serving measurements and stop decisions](NATIVE_HANDOFF.md#what-the-saved-history-buys)
 
+The R1 ordinary-depth twin completed 300 updates at adapter tensor fingerprint `37c00a3ac02a4d1559eca5d3c2842b75f3ca2aebf1ae5de9f2004edaf4ad2c8c`. The matched K2 fit uses the same examples and initialization. [K1 receipt](measurements/routing-successor/fit/k1-300.json)
+
 ## November 30, 2026 · n1: exact-code recall through Qwen's recurrent state
 
 Moved the questions onto the real model. The linear routing probes were strongest at the answer position. On the exemplar recall task KV alone recovered 93–100% of codes and GDN alone recovered zero. LoRA fine-tuning (9.3M parameters, lr 1e-5, curriculum, prose filler after the facts; two earlier attempts at higher rates destroyed
