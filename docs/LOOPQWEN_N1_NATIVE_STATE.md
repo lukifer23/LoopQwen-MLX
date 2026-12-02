@@ -11,26 +11,25 @@ fine-tuning make the compact state carry it? Registration: amendments A7 and A8 
 | Question | Answer (frozen Qwen3.5-0.8B-Base unless stated) |
 |---|---|
 | How many sequential lookups can Base do in one forward pass? | About one to two reliably. Routing, few-shot: 81, 51, 44, 33, 25% for 1-5 moves (chance 12.5%); with a written trace 88, 87, 72, 67, 53% |
-| Does Base form a running state as it reads? | **No.** The current station after a prefix is never decodable at the boundary or at the end of the moves sentence (<= 40% at any layer), while the copied start station is ~100% decodable everywhere. The final answer becomes decodable only at the answer position, from about layer 15 (79, 67, 50, 34% for 1-4 moves) |
-| Where does information cross a boundary in Base? | **In the attention KV cache only.** Exact 4-digit recall, 3-24 units: full cache 100%, attention KV alone 93-100% (exemplar format), the fixed-size GDN state alone **0%**, a donor GDN swap 0% on every layer group (60 pairs per size) |
-| Can fine-tuning make the GDN state carry it? | **Yes.** 9.3M LoRA parameters, 5,000 updates (about 1.9 hours of update time): GDN-state-only recall **100%, 91%, 51%, 7%** at 3, 6, 12, 24 units, up from 0%. The swapped donor state produces the donor's code exactly as often as the own state produces the own code |
+| Does Base form a running state as it reads? | The linear probes reached at most 40% for the current station at the boundary or at the end of the moves sentence, while the copied start station is ~100% decodable everywhere. The final answer becomes decodable only at the answer position, from about layer 15 (79, 67, 50, 34% for 1-4 moves) |
+| Where does information cross a boundary in Base? | Across all exemplar items at 3–24 units: full cache 119–120/120, attention KV alone 93-100% (exemplar format), the fixed-size GDN state alone **0%**, a donor GDN swap 0% on every layer group (60 pairs per size) |
+| Can fine-tuning make the GDN state carry it? | **Yes.** 9.3M LoRA parameters, 5,000 updates (about 1.9 hours of update time): GDN-state-only recall **100%, 91%, 51%, 7%** at 3, 6, 12, 24 units, up from 0%. The complete donor-GDN condition reuses the own-GDN predictions with pair order reversed |
 | Is it a leak? | Label-shuffle control with the same recipe: 0% at every size, loss at chance |
 
 ## 1. Latent serial depth (M1)
 
 Routing worlds, 120 fresh cases per move count, few-shot, greedy. Answer-only accuracy falls to near the floor by five
 moves; writing the route out as a trace adds roughly two to three moves of reach (it falls to the same floor by seven).
-The model computes a route on demand at the question, not incrementally while reading.
+The strongest linear readout was at the question.
 
 ## 2. Layer-by-depth decodability (M2, M2b)
 
 A linear probe (standardised residual stream, held-out structural groups) at each of the 24 blocks. Contrast: the
 *start* station is copied and decodes at 80-100% at every layer (92-100% at j=1); the *current* station after j moves must be computed,
-and is not decodable at the last prefix token or at the end of the moves sentence (13-40%). At the answer position
+and has lower linear-probe accuracy at the last prefix token or at the end of the moves sentence (13-40%). At the answer position
 (after the question, teacher-forced `FINAL:`) the answer becomes decodable from **layer 11 for one move (59%, reaching 79% at layer 15) and from layer 15 for two
 moves (63%) and, weakly, three (43-50% from layers 15-16)**; layers 11 and 15 are full-attention layers (3, 7, 11, 15, 19, 23 are attention). Best-layer
-accuracy tracks the behavioural curve (79, 67, 50, 34%). The computation happens at the question, reading the
-text through attention.
+accuracy tracks the behavioural curve (79, 67, 50, 34%). These readouts leave other representations and computations open.
 
 ## 3. Handoff and causal patching of the native cache (M3, M3b)
 
@@ -42,10 +41,8 @@ that replaces six groups of three GDN layers at a time.
 * **Routing carry (M3, 200 pairs):** only 3 pairs were valid (both members correct with the full cache); with the full cache Base is
   no better than with no history (member accuracy 38% vs 42%). Base does not use the prefix in this format, so routing cannot
   test the state (A7 decision branch iii).
-* **Recall (M3b, exact 4-digit code, N = 3, 6, 12, 24 units, 59-60 valid pairs each):** full cache 100%; donor-full swap follows
-  100%; attention KV alone 93, 95, 97, 100%; donor KV swap follows 93-100%; **GDN state alone 0% at every size** (outputs parse
-  at 100%, per-digit match 10% = chance); donor GDN swap 0% and every GDN layer group 0%. The fixed-size state of the base
-  model carries no recoverable fact, even for three entities.
+* **Recall (M3b, exact 4-digit code, N = 3, 6, 12, 24 units, 59-60 valid pairs each):** full cache and donor-full follow reach 100% on the full-success subset; attention KV alone 93, 95, 97, 100%; donor KV swap follows 93-100%; **GDN state alone 0% at every size** (outputs parse
+  at 100%, per-digit match 10% = chance); donor GDN swap 0% and every GDN layer group 0%. Base generated zero exact codes from GDN alone under this protocol.
 
 ## 4. Training the native state to carry (A8, A8.1, A8.2)
 
@@ -63,9 +60,8 @@ parameters), AdamW lr 1e-5, 4-episode accumulation, adaptive curriculum (one uni
 | 4,000 | 99% | 86% | 45% | 14% | 61.0% |
 | **5,000** | **100%** (95-100) | **91%** (83-96) | **51%** (40-62) | **7%** (3-15) | 63.4% |
 
-GDN-state-only exact-code recall, 40 fresh pairs (80 members) per cell; Wilson 95% intervals in brackets. Donor-state swap
-follows the donor in exactly the same proportion (e.g. 91% at 6 units, 0% for own), so the state, not the suffix, determines the
-answer. Shuffle control (800 updates, same recipe, answers unrelated to the prefix): 0% at every size, ordinary QA 61%.
+GDN-state-only exact-code recall, the same 40 development pairs (80 members) at each checkpoint for a given size; Wilson 95% intervals in brackets. Donor-state swap
+follows the donor in exactly the same proportion (e.g. 91% at 6 units, 0% for own), because both calls use the same deterministic inputs in reversed pair order. These are dependent measures. Shuffle control (800 updates, same recipe, answers unrelated to the prefix): 0% at every size, ordinary QA 61%.
 
 **Bars (A8).** GDN-only >= 80% at N=6: **met (91%)**. Donor-follow >= 80% at N=6: **met (91%)**. Shuffle control <= 5%: **met (0%)**.
 Ordinary QA within 5 points of Base: met (the metric is lenient, substring containment; it rose from 46% to 63%).
@@ -75,10 +71,7 @@ compact state to carry costs the model some of its ability to use the full cache
 
 ## What it shows, and what it does not
 
-* **Shows.** Qwen3.5-0.8B-Base's native fixed-size state does not carry exact facts across a boundary even though the information is
-  present for readout once trained; a small LoRA fine-tune makes it carry, with capacity of about 6 four-digit facts at near-perfect
-  accuracy and about 12 at 50% after 5,000 updates, causally (donor swaps), without prefix tokens or KV. For routing the base model
-  resolves answers on demand through attention rather than keeping a running state.
+* On the fixed development pairs, the tuned model generated the queried code from the GDN-only handoff in 73/80 cases at six units and 41/80 at twelve. Base generated zero under the same protocol. See the [all-member reconstruction](measurements/native-handoff/historical.csv) for the checkpoint, condition and source digest. Exemplar M3b retains parsed codes. No-exemplar A8 retains aggregate scores.
 * **Does not show.** Capacity is not measured as a limit: N=12 and N=24 were still improving or untrained. A single task
   (associative recall of random digits), one seed, 40 pairs per cell, greedy decoding, one architecture (LoRA rank 16). Not shown: carrying a
   *computed* state (routing, hidden policy), natural-language multi-turn use, long prefixes (the cost and benefit versus KV

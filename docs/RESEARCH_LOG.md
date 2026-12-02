@@ -1,12 +1,13 @@
 # Research ledger
 
-## November 30, 2026 · n1: Qwen's own recurrent state carries nothing until it is trained to
+## December 2 · native writer and reader
 
-Moved the questions onto the real model. Base resolves routing on demand through attention (answer decodable from layer ~15, current
-station never decodable at the boundary). Across a boundary only the attention KV carries an exact fact (93-100%); the fixed-size GDN state
-alone carries 0% at every size. LoRA fine-tuning (9.3M parameters, lr 1e-5, curriculum, padded prefix; two earlier attempts at higher rates destroyed
-the base) makes the GDN state carry: 100/91/51/7% at 3/6/12/unseen 24 units after 5,000 updates, donor swaps follow, shuffle control 0%, ordinary QA
-preserved, full-cache recall reduced at larger sizes. Lineage cost 14,544 charged seconds (own ledger).
+The original n1 adapter recovered 41/48 four-digit codes at six facts only when it both wrote and read the GDN state. Both crossed interfaces and untouched Base recovered zero. A fresh same-checkpoint replication gave 22/24. Crossing KV and GDN sources redirected the tuned reader toward the recurrent donor, frequently yielding neither code. [Evidence, costs and restore](NATIVE_HANDOFF.md)
+
+## November 30, 2026 · n1: exact-code recall through Qwen's recurrent state
+
+Moved the questions onto the real model. The linear routing probes were strongest at the answer position. On the exemplar recall task KV alone recovered 93–100% of codes and GDN alone recovered zero. LoRA fine-tuning (9.3M parameters, lr 1e-5, curriculum, padded prefix; two earlier attempts at higher rates destroyed
+the base) makes the GDN state carry: 100/91/51/7% at 3/6/12/unseen 24 units after 5,000 updates, donor-GDN follow reuses the reversed own-GDN inputs, shuffle control 0%, historical ordinary-QA guard passed, full-cache recall reduced at larger sizes. Lineage cost 14,544 charged seconds (own ledger).
 
 ## November 29, 2026 · m1: the compact state carries a hidden policy, but arithmetic compounds
 

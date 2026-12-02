@@ -1,0 +1,1163 @@
+{
+  "id": "replication-86e0b9725e0d5b0d4d6b0521856199c0d3e74f5ba12fd4d3372d3bf2c4569989",
+  "n": 6,
+  "adapter": "643e56d8235ab67a7224b588e67e7e7258eeda12c49813811a73eb9ea7033486",
+  "rows": [
+    {
+      "reader": "base",
+      "member": 0,
+      "query": 0,
+      "condition": "base_writer",
+      "gold": "2097",
+      "forced_logp": {
+        "2097": -13.647558212280273,
+        "6649": -14.331079483032227
+      },
+      "prediction": {
+        "token_ids": [
+          7703,
+          220,
+          19,
+          18,
+          369,
+          264,
+          1970,
+          364
+        ],
+        "text": " Unit 43 is a code for",
+        "decoded_with_stop": " Unit 43 is a code for",
+        "stop": "length",
+        "answer": null,
+        "malformed": true,
+        "conflicting": false
+      },
+      "exact": false,
+      "digits": 0
+    },
+    {
+      "reader": "base",
+      "member": 0,
+      "query": 0,
+      "condition": "tuned_writer",
+      "gold": "2097",
+      "forced_logp": {
+        "2097": -12.843742370605469,
+        "6649": -18.731754302978516
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22
+        ],
+        "text": " 7777777",
+        "decoded_with_stop": " 7777777",
+        "stop": "length",
+        "answer": null,
+        "malformed": true,
+        "conflicting": false
+      },
+      "exact": false,
+      "digits": 0
+    },
+    {
+      "reader": "base",
+      "member": 0,
+      "query": 0,
+      "condition": "full",
+      "gold": "2097",
+      "forced_logp": {
+        "2097": -0.4233570098876953,
+        "6649": -14.419225692749023
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          17,
+          15,
+          24,
+          22,
+          271
+        ],
+        "text": " 2097",
+        "decoded_with_stop": " 2097\n\n",
+        "stop": "newline",
+        "answer": "2097",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "base",
+      "member": 0,
+      "query": 0,
+      "condition": "conflict",
+      "gold": "2097",
+      "forced_logp": {
+        "2097": -0.4218864440917969,
+        "6649": -14.503177642822266
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          17,
+          15,
+          24,
+          22,
+          271
+        ],
+        "text": " 2097",
+        "decoded_with_stop": " 2097\n\n",
+        "stop": "newline",
+        "answer": "2097",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "base",
+      "member": 0,
+      "query": 0,
+      "condition": "kv_only",
+      "gold": "2097",
+      "forced_logp": {
+        "2097": -1.4902935028076172,
+        "6649": -12.062173843383789
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          17,
+          15,
+          24,
+          22,
+          271
+        ],
+        "text": " 2097",
+        "decoded_with_stop": " 2097\n\n",
+        "stop": "newline",
+        "answer": "2097",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "base",
+      "member": 0,
+      "query": 0,
+      "condition": "conv_swap",
+      "gold": "2097",
+      "forced_logp": {
+        "2097": -0.4190635681152344,
+        "6649": -14.672163009643555
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          17,
+          15,
+          24,
+          22,
+          271
+        ],
+        "text": " 2097",
+        "decoded_with_stop": " 2097\n\n",
+        "stop": "newline",
+        "answer": "2097",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "base",
+      "member": 0,
+      "query": 0,
+      "condition": "recurrent_swap",
+      "gold": "2097",
+      "forced_logp": {
+        "2097": -0.41637420654296875,
+        "6649": -14.458538055419922
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          17,
+          15,
+          24,
+          22,
+          271
+        ],
+        "text": " 2097",
+        "decoded_with_stop": " 2097\n\n",
+        "stop": "newline",
+        "answer": "2097",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "base",
+      "member": 0,
+      "query": 0,
+      "condition": "empty",
+      "gold": "2097",
+      "forced_logp": {
+        "2097": -12.925742149353027,
+        "6649": -13.59106159210205
+      },
+      "prediction": {
+        "token_ids": [
+          271
+        ],
+        "text": "",
+        "decoded_with_stop": "\n\n",
+        "stop": "newline",
+        "answer": null,
+        "malformed": true,
+        "conflicting": false
+      },
+      "exact": false,
+      "digits": 0
+    },
+    {
+      "reader": "base",
+      "member": 0,
+      "query": 1,
+      "condition": "full",
+      "gold": "7955",
+      "forced_logp": {},
+      "prediction": {
+        "token_ids": [
+          220,
+          22,
+          24,
+          20,
+          20,
+          271
+        ],
+        "text": " 7955",
+        "decoded_with_stop": " 7955\n\n",
+        "stop": "newline",
+        "answer": "7955",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "base",
+      "member": 0,
+      "query": 1,
+      "condition": "conflict",
+      "gold": "7955",
+      "forced_logp": {},
+      "prediction": {
+        "token_ids": [
+          220,
+          22,
+          24,
+          20,
+          20,
+          271
+        ],
+        "text": " 7955",
+        "decoded_with_stop": " 7955\n\n",
+        "stop": "newline",
+        "answer": "7955",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "base",
+      "member": 1,
+      "query": 0,
+      "condition": "base_writer",
+      "gold": "6649",
+      "forced_logp": {
+        "2097": -13.367080688476562,
+        "6649": -14.43136215209961
+      },
+      "prediction": {
+        "token_ids": [
+          7703,
+          220,
+          19,
+          18,
+          369,
+          264,
+          1970,
+          364
+        ],
+        "text": " Unit 43 is a code for",
+        "decoded_with_stop": " Unit 43 is a code for",
+        "stop": "length",
+        "answer": null,
+        "malformed": true,
+        "conflicting": false
+      },
+      "exact": false,
+      "digits": 0
+    },
+    {
+      "reader": "base",
+      "member": 1,
+      "query": 0,
+      "condition": "tuned_writer",
+      "gold": "6649",
+      "forced_logp": {
+        "2097": -14.286802291870117,
+        "6649": -16.76587677001953
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          22,
+          22,
+          22,
+          22,
+          22,
+          22,
+          198
+        ],
+        "text": " 777777",
+        "decoded_with_stop": " 777777\n",
+        "stop": "newline",
+        "answer": null,
+        "malformed": true,
+        "conflicting": false
+      },
+      "exact": false,
+      "digits": 0
+    },
+    {
+      "reader": "base",
+      "member": 1,
+      "query": 0,
+      "condition": "full",
+      "gold": "6649",
+      "forced_logp": {
+        "2097": -13.426748275756836,
+        "6649": -0.476593017578125
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          21,
+          21,
+          19,
+          24,
+          271
+        ],
+        "text": " 6649",
+        "decoded_with_stop": " 6649\n\n",
+        "stop": "newline",
+        "answer": "6649",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "base",
+      "member": 1,
+      "query": 0,
+      "condition": "conflict",
+      "gold": "6649",
+      "forced_logp": {
+        "2097": -13.526227951049805,
+        "6649": -0.47980308532714844
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          21,
+          21,
+          19,
+          24,
+          271
+        ],
+        "text": " 6649",
+        "decoded_with_stop": " 6649\n\n",
+        "stop": "newline",
+        "answer": "6649",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "base",
+      "member": 1,
+      "query": 0,
+      "condition": "kv_only",
+      "gold": "6649",
+      "forced_logp": {
+        "2097": -12.055932998657227,
+        "6649": -1.4618263244628906
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          21,
+          21,
+          19,
+          24,
+          271
+        ],
+        "text": " 6649",
+        "decoded_with_stop": " 6649\n\n",
+        "stop": "newline",
+        "answer": "6649",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "base",
+      "member": 1,
+      "query": 0,
+      "condition": "conv_swap",
+      "gold": "6649",
+      "forced_logp": {
+        "2097": -13.378671646118164,
+        "6649": -0.47268104553222656
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          21,
+          21,
+          19,
+          24,
+          271
+        ],
+        "text": " 6649",
+        "decoded_with_stop": " 6649\n\n",
+        "stop": "newline",
+        "answer": "6649",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "base",
+      "member": 1,
+      "query": 0,
+      "condition": "recurrent_swap",
+      "gold": "6649",
+      "forced_logp": {
+        "2097": -13.33845329284668,
+        "6649": -0.4830970764160156
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          21,
+          21,
+          19,
+          24,
+          271
+        ],
+        "text": " 6649",
+        "decoded_with_stop": " 6649\n\n",
+        "stop": "newline",
+        "answer": "6649",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "base",
+      "member": 1,
+      "query": 0,
+      "condition": "empty",
+      "gold": "6649",
+      "forced_logp": {
+        "2097": -12.925742149353027,
+        "6649": -13.59106159210205
+      },
+      "prediction": {
+        "token_ids": [
+          271
+        ],
+        "text": "",
+        "decoded_with_stop": "\n\n",
+        "stop": "newline",
+        "answer": null,
+        "malformed": true,
+        "conflicting": false
+      },
+      "exact": false,
+      "digits": 0
+    },
+    {
+      "reader": "base",
+      "member": 1,
+      "query": 1,
+      "condition": "full",
+      "gold": "7955",
+      "forced_logp": {},
+      "prediction": {
+        "token_ids": [
+          220,
+          22,
+          24,
+          20,
+          20,
+          271
+        ],
+        "text": " 7955",
+        "decoded_with_stop": " 7955\n\n",
+        "stop": "newline",
+        "answer": "7955",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "base",
+      "member": 1,
+      "query": 1,
+      "condition": "conflict",
+      "gold": "7955",
+      "forced_logp": {},
+      "prediction": {
+        "token_ids": [
+          220,
+          22,
+          24,
+          20,
+          20,
+          271
+        ],
+        "text": " 7955",
+        "decoded_with_stop": " 7955\n\n",
+        "stop": "newline",
+        "answer": "7955",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "tuned",
+      "member": 0,
+      "query": 0,
+      "condition": "base_writer",
+      "gold": "2097",
+      "forced_logp": {
+        "2097": -12.537740707397461,
+        "6649": -11.395441055297852
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          22,
+          22,
+          21,
+          15,
+          198
+        ],
+        "text": " 7760",
+        "decoded_with_stop": " 7760\n",
+        "stop": "newline",
+        "answer": "7760",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": false,
+      "digits": 0
+    },
+    {
+      "reader": "tuned",
+      "member": 0,
+      "query": 0,
+      "condition": "tuned_writer",
+      "gold": "2097",
+      "forced_logp": {
+        "2097": -0.018283843994140625,
+        "6649": -24.711946487426758
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          17,
+          15,
+          24,
+          22,
+          198
+        ],
+        "text": " 2097",
+        "decoded_with_stop": " 2097\n",
+        "stop": "newline",
+        "answer": "2097",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "tuned",
+      "member": 0,
+      "query": 0,
+      "condition": "full",
+      "gold": "2097",
+      "forced_logp": {
+        "2097": -0.6631221771240234,
+        "6649": -24.329166412353516
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          17,
+          15,
+          24,
+          22,
+          198
+        ],
+        "text": " 2097",
+        "decoded_with_stop": " 2097\n",
+        "stop": "newline",
+        "answer": "2097",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "tuned",
+      "member": 0,
+      "query": 0,
+      "condition": "conflict",
+      "gold": "2097",
+      "forced_logp": {
+        "2097": -21.22722625732422,
+        "6649": -1.86175537109375
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          21,
+          19,
+          20,
+          21,
+          198
+        ],
+        "text": " 6456",
+        "decoded_with_stop": " 6456\n",
+        "stop": "newline",
+        "answer": "6456",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": false,
+      "digits": 0
+    },
+    {
+      "reader": "tuned",
+      "member": 0,
+      "query": 0,
+      "condition": "kv_only",
+      "gold": "2097",
+      "forced_logp": {
+        "2097": -6.000467300415039,
+        "6649": -17.081682205200195
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          24,
+          15,
+          24,
+          15,
+          198
+        ],
+        "text": " 9090",
+        "decoded_with_stop": " 9090\n",
+        "stop": "newline",
+        "answer": "9090",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": false,
+      "digits": 2
+    },
+    {
+      "reader": "tuned",
+      "member": 0,
+      "query": 0,
+      "condition": "conv_swap",
+      "gold": "2097",
+      "forced_logp": {
+        "2097": -0.7195110321044922,
+        "6649": -24.292583465576172
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          17,
+          15,
+          24,
+          22,
+          198
+        ],
+        "text": " 2097",
+        "decoded_with_stop": " 2097\n",
+        "stop": "newline",
+        "answer": "2097",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "tuned",
+      "member": 0,
+      "query": 0,
+      "condition": "recurrent_swap",
+      "gold": "2097",
+      "forced_logp": {
+        "2097": -21.53226089477539,
+        "6649": -1.7401485443115234
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          21,
+          19,
+          20,
+          21,
+          198
+        ],
+        "text": " 6456",
+        "decoded_with_stop": " 6456\n",
+        "stop": "newline",
+        "answer": "6456",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": false,
+      "digits": 0
+    },
+    {
+      "reader": "tuned",
+      "member": 0,
+      "query": 0,
+      "condition": "empty",
+      "gold": "2097",
+      "forced_logp": {
+        "2097": -11.454153060913086,
+        "6649": -17.016124725341797
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          20,
+          21,
+          20,
+          21,
+          198
+        ],
+        "text": " 5656",
+        "decoded_with_stop": " 5656\n",
+        "stop": "newline",
+        "answer": "5656",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": false,
+      "digits": 0
+    },
+    {
+      "reader": "tuned",
+      "member": 0,
+      "query": 1,
+      "condition": "full",
+      "gold": "7955",
+      "forced_logp": {},
+      "prediction": {
+        "token_ids": [
+          220,
+          22,
+          24,
+          20,
+          20,
+          198
+        ],
+        "text": " 7955",
+        "decoded_with_stop": " 7955\n",
+        "stop": "newline",
+        "answer": "7955",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "tuned",
+      "member": 0,
+      "query": 1,
+      "condition": "conflict",
+      "gold": "7955",
+      "forced_logp": {},
+      "prediction": {
+        "token_ids": [
+          220,
+          22,
+          24,
+          20,
+          20,
+          198
+        ],
+        "text": " 7955",
+        "decoded_with_stop": " 7955\n",
+        "stop": "newline",
+        "answer": "7955",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "tuned",
+      "member": 1,
+      "query": 0,
+      "condition": "base_writer",
+      "gold": "6649",
+      "forced_logp": {
+        "2097": -12.316368103027344,
+        "6649": -10.303810119628906
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          22,
+          22,
+          21,
+          15,
+          198
+        ],
+        "text": " 7760",
+        "decoded_with_stop": " 7760\n",
+        "stop": "newline",
+        "answer": "7760",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": false,
+      "digits": 0
+    },
+    {
+      "reader": "tuned",
+      "member": 1,
+      "query": 0,
+      "condition": "tuned_writer",
+      "gold": "6649",
+      "forced_logp": {
+        "2097": -27.42116928100586,
+        "6649": -0.0001468658447265625
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          21,
+          21,
+          19,
+          24,
+          198
+        ],
+        "text": " 6649",
+        "decoded_with_stop": " 6649\n",
+        "stop": "newline",
+        "answer": "6649",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "tuned",
+      "member": 1,
+      "query": 0,
+      "condition": "full",
+      "gold": "6649",
+      "forced_logp": {
+        "2097": -18.63623809814453,
+        "6649": -0.009662628173828125
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          21,
+          21,
+          19,
+          24,
+          198
+        ],
+        "text": " 6649",
+        "decoded_with_stop": " 6649\n",
+        "stop": "newline",
+        "answer": "6649",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "tuned",
+      "member": 1,
+      "query": 0,
+      "condition": "conflict",
+      "gold": "6649",
+      "forced_logp": {
+        "2097": -0.5172176361083984,
+        "6649": -14.047422409057617
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          17,
+          15,
+          24,
+          22,
+          16,
+          20,
+          198
+        ],
+        "text": " 209715",
+        "decoded_with_stop": " 209715\n",
+        "stop": "newline",
+        "answer": null,
+        "malformed": true,
+        "conflicting": false
+      },
+      "exact": false,
+      "digits": 0
+    },
+    {
+      "reader": "tuned",
+      "member": 1,
+      "query": 0,
+      "condition": "kv_only",
+      "gold": "6649",
+      "forced_logp": {
+        "2097": -15.326677322387695,
+        "6649": -5.236719131469727
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          24,
+          15,
+          24,
+          15,
+          198
+        ],
+        "text": " 9090",
+        "decoded_with_stop": " 9090\n",
+        "stop": "newline",
+        "answer": "9090",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": false,
+      "digits": 0
+    },
+    {
+      "reader": "tuned",
+      "member": 1,
+      "query": 0,
+      "condition": "conv_swap",
+      "gold": "6649",
+      "forced_logp": {
+        "2097": -18.232189178466797,
+        "6649": -0.010046005249023438
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          21,
+          21,
+          19,
+          24,
+          198
+        ],
+        "text": " 6649",
+        "decoded_with_stop": " 6649\n",
+        "stop": "newline",
+        "answer": "6649",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "tuned",
+      "member": 1,
+      "query": 0,
+      "condition": "recurrent_swap",
+      "gold": "6649",
+      "forced_logp": {
+        "2097": -0.5176563262939453,
+        "6649": -13.901742935180664
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          17,
+          15,
+          24,
+          22,
+          16,
+          20,
+          198
+        ],
+        "text": " 209715",
+        "decoded_with_stop": " 209715\n",
+        "stop": "newline",
+        "answer": null,
+        "malformed": true,
+        "conflicting": false
+      },
+      "exact": false,
+      "digits": 0
+    },
+    {
+      "reader": "tuned",
+      "member": 1,
+      "query": 0,
+      "condition": "empty",
+      "gold": "6649",
+      "forced_logp": {
+        "2097": -11.454153060913086,
+        "6649": -17.016124725341797
+      },
+      "prediction": {
+        "token_ids": [
+          220,
+          20,
+          21,
+          20,
+          21,
+          198
+        ],
+        "text": " 5656",
+        "decoded_with_stop": " 5656\n",
+        "stop": "newline",
+        "answer": "5656",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": false,
+      "digits": 1
+    },
+    {
+      "reader": "tuned",
+      "member": 1,
+      "query": 1,
+      "condition": "full",
+      "gold": "7955",
+      "forced_logp": {},
+      "prediction": {
+        "token_ids": [
+          220,
+          22,
+          24,
+          20,
+          20,
+          198
+        ],
+        "text": " 7955",
+        "decoded_with_stop": " 7955\n",
+        "stop": "newline",
+        "answer": "7955",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    },
+    {
+      "reader": "tuned",
+      "member": 1,
+      "query": 1,
+      "condition": "conflict",
+      "gold": "7955",
+      "forced_logp": {},
+      "prediction": {
+        "token_ids": [
+          220,
+          22,
+          24,
+          20,
+          20,
+          198
+        ],
+        "text": " 7955",
+        "decoded_with_stop": " 7955\n",
+        "stop": "newline",
+        "answer": "7955",
+        "malformed": false,
+        "conflicting": false
+      },
+      "exact": true,
+      "digits": 4
+    }
+  ],
+  "seconds": {
+    "prefix": 0.2665295420001712,
+    "snapshot": 0.005928251999648637,
+    "restore": 0.005332417000317946,
+    "suffix": 1.4094292880026842,
+    "decode_and_parse": 4.148515295001744,
+    "forced_scores": 2.3372914150022552
+  },
+  "host_rss": 1565573120,
+  "memory": {
+    "pressure": 1,
+    "available": 5031313408,
+    "swap": 0,
+    "free": 115081715712,
+    "active": 1683409618,
+    "peak": 2348440552
+  },
+  "cached": 67526640
+}

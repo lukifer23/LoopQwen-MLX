@@ -1,5 +1,9 @@
 # LoopQwen v3 results
 
+## December 2 · native writer and reader
+
+The original n1 adapter recovered 41/48 four-digit codes at six facts only when it both wrote and read the GDN state. Both crossed interfaces and untouched Base recovered zero. A fresh same-checkpoint replication gave 22/24. Crossing KV and GDN sources redirected the tuned reader toward the recurrent donor, frequently yielding neither code. [Evidence, costs and restore](NATIVE_HANDOFF.md)
+
 > **Latest (lineage m1, hidden-history memory): see [the memory page](LOOPQWEN_V3_MEMORY.md).** A compact state does carry a pending ordered policy that the visible state hides (boundary reset and snapshot-only score 0% complete pairs; normal minus reset +24.7 points, lower bound +17.5 on hp3), but pair success is 24.7% (bar 60%) and six-operation complete state 20.7% (bar 50%): the memory claim is not earned and language integration was not run.
 
 > **Update (diagnostic lineage d1): see [the diagnostic page](LOOPQWEN_V3_DIAGNOSTIC.md).** Corrections to

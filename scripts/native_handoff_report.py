@@ -145,7 +145,7 @@ def analyze():
                 summary = {
                     "members": len(terms),
                     "pairs": len(groups),
-                    "pair_both": sum(v == 1 for v in values),
+                    "pair_both": int(sum(v == 1 for v in values)),
                     "outcomes": dict(Counter(z[0] for z in terms)),
                     "digits": sum(z[3] for z in terms),
                     "digit_total": 4 * len(terms),

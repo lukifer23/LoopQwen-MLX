@@ -1,5 +1,9 @@
 # Local results on Apple M3 Pro
 
+## December 2 · native writer and reader
+
+The original n1 adapter recovered 41/48 four-digit codes at six facts only when it both wrote and read the GDN state. Both crossed interfaces and untouched Base recovered zero. A fresh same-checkpoint replication gave 22/24. Crossing KV and GDN sources redirected the tuned reader toward the recurrent donor, frequently yielding neither code. [Evidence, costs and restore](NATIVE_HANDOFF.md)
+
 ## LoopQwen v2.1
 
 The selected 500k checkpoint improved held-out three-transition endpoint accuracy from

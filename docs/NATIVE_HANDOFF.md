@@ -1,0 +1,73 @@
+# Crossing Qwen's native recurrent-state writer and reader
+
+On 24 fresh six-fact worlds and their single-code edits, the tuned writer and reader together retrieved 41/48 codes. Both hybrids and untouched Base scored 0/48. The result concerns a single n1 adapter and exact code retrieval through its native recurrent state. It is consistent with co-adaptation or a mismatch between the representations produced and consumed by the two checkpoints.
+
+| Writer → reader | Six facts | Twelve facts | Twenty-four facts | Six facts, fresh replication |
+|---|---:|---:|---:|---:|
+| Base → Base | 0/48 | 0/24 | 0/24 | 0/24 |
+| Base → tuned | 0/48 | 0/24 | 0/24 | 0/24 |
+| Tuned → Base | 0/48 | 0/24 | 0/24 | 0/24 |
+| Tuned → tuned | 41/48 | 12/24 | 6/24 | 22/24 |
+
+The six-fact advantage over Base was +85.4 percentage points (world-paired bootstrap 95% interval +72.9 to +95.8). The registered six-fact bar passed. Twenty-four facts remained unseen in training and missed the 50% stress target. The replication varies worlds and positions using the same checkpoint.
+
+| Six-fact conflict, KV(A) + GDN(B), both directions | KV answer | GDN answer | Neither | Mean log P(KV code) − log P(GDN code) |
+|---|---:|---:|---:|---:|
+| Base | 48 | 0 | 0 | +12.86 |
+| Tuned | 1 | 22 | 25 | −13.50 |
+| Base, fresh replication | 24 | 0 | 0 | +13.49 |
+| Tuned, fresh replication | 0 | 10 | 14 | −13.25 |
+
+With both channels restored from the same prefix the tuned model answered 46/48 correctly. Swapping convolution buffers alone preserved that count. Swapping recurrent matrices alone produced the KV code once, donor code 21 times and neither 26 times. The untouched-unit query remained correct 47/48 with and without the conflict. Donor+donor is the opposite member’s own+own record. The forced-score sign change and the many neither answers are both relevant: the intervention redirected channel reliance and often disrupted exact delivery. The full table also reports invalid outputs, length limits, digit matches and complete-pair successes. Zero-event bootstrap intervals at floor measure empirical resampling variation only.
+
+The matrix worker consumed 472.25 seconds for 60 groups (457 groups/charged hour); 224.00 s went to greedy decode and parsing, 134.37 s to forced scoring, 82.15 s to the suffix, 20.97 s to prefill, 0.48 s to snapshots and 0.26 s to restore. The five initial workers took 499.61 seconds together and peaked at 2.863 GiB MLX. [Charge receipts](measurements/native-handoff/charges)
+
+## Archived baselines
+
+All-member correct/total. N is the number of units in the prefix. Historical scoring took the first four consecutive digits anywhere in the eight-token completion, with newline/EOS stops. M3b kept three exemplars even in its “empty” condition. A8 used a filler line after the facts and an empty history for reset. The two protocols have different prompt IDs. The A8 training curve repeatedly read the same 40 development pairs per size.
+
+| Checkpoint and format | N | Full | KV only | GDN only | Empty |
+|---|---:|---:|---:|---:|---:|
+| Base, exemplars | 3 | 120/120 | 112/120 | 0/120 | 0/120 |
+| | 6 | 120/120 | 114/120 | 0/120 | 0/120 |
+| | 12 | 120/120 | 116/120 | 0/120 | 0/120 |
+| | 24 | 119/120 | 119/120 | 0/120 | 0/120 |
+| Base, no exemplars | 3 | 80/80 | 63/80 | 0/80 | 0/80 |
+| | 6 | 80/80 | 62/80 | 0/80 | 0/80 |
+| | 12 | 80/80 | 44/80 | 0/80 | 0/80 |
+| | 24 | 80/80 | 19/80 | 0/80 | 0/80 |
+| n1 step 5,000, no exemplars | 3 | 80/80 | 23/80 | 80/80 | 0/80 |
+| | 6 | 76/80 | 12/80 | 73/80 | 0/80 |
+| | 12 | 62/80 | 13/80 | 41/80 | 0/80 |
+| | 24 | 45/80 | 4/80 | 6/80 | 0/80 |
+
+Exemplar files retain parsed predictions, without the original raw decoded text. For no-exemplar Base, main and shuffle, only aggregate rates survived. Numerators are recovered from those rates against the actual 80-member denominator. At N=24 in M3b the published 100% full figure conditions on the 59 pairs where full succeeded on both members. Across the training evaluations, own-GDN and complete donor-GDN follow have identical deterministic inputs in reversed pair order. The n1 main summary's `steps_done=2000` describes its final invocation from step 3,000 to 5,000. [Machine-readable table with source hashes and shuffle counts](measurements/native-handoff/historical.csv)
+
+## Qualification and work avoided
+
+The original archive reports exact zero-adapter parity and a 0.203125 training/evaluation maximum logit difference. On the original seed-1 probe the latter reproduced with either a full vocabulary projection or a last-position-only projection. The training path uses MLX's differentiable gated-delta update; evaluation uses stock MLX-LM. The difference persists when the projection is held fixed. Exact-length training explicitly rejects masks and per-row lengths.
+
+Across four development comparisons (69 and 300 tokens, zero and nonzero LoRA), restoring the live snapshot gave exact logits. Compared with uninterrupted prefill, split prefill differed by up to 0.21875 in logit space. Training versus stock differed by up to 0.28125. All four next-token argmaxes agreed within each test. Carry answer mean NLL changed by up to 0.0663. The answer loss had a finite prefix-embedding gradient through GDN alone (L2 6.882). Offsets, KV, convolution and recurrent-state differences are recorded per comparison. RoPE uses the physical prefix length for retained KV and zero for a GDN-only handoff. A last-position-only head changed logits by 0.03125 even where greedy IDs agreed, so the study retained the original projection. [Numerical and timing receipt](measurements/native-handoff/qualification.json)
+
+On two fixed development pairs, four actual generations plus reversed aliases reproduced all eight scored outputs. Warm median wall time across three paired repetitions was 0.824 s with reuse and 1.367 s with independent calls. These timings cover ingestion, snapshot, restore and decoding on that panel. The historical routine requested 4,480 generations across four sizes, 40 pairs, two members and 14 conditions. The historical full diagnostics remain available. [Predictions and timing repetitions](measurements/native-handoff/aliases.json)
+
+## Restore and reproduce
+
+The local release commit includes only the selected 37,384,430-byte adapter. The certified Base revision is `dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68`. The portable restore reconstructs the ordinary text export from that original snapshot. Run from a clean checkout containing the release commit on Apple Silicon.
+
+```sh
+uv sync --frozen --group figures --group paper
+snapshot=$(.venv/bin/python -c 'from loopqwen.model_loader import local_snapshot; print(local_snapshot())')
+.venv/bin/python -m scripts.middle_depth_portable restore --arm base --snapshot "$snapshot" --out exports/standalone-middle-576/base
+.venv/bin/python -m scripts.native_handoff example
+.venv/bin/python -m scripts.native_handoff_report
+```
+
+The example asks for Unit 64 after dropping prefix KV. The published development history and its counterfactual edit return 3418 and 6397. The worker verifies the Base inventory, adapter SHA-256 and adapter key/shape/dtype schema. The report rebuilds from archived shards without inference. The diagnostic command below resumes missing group IDs and uses the common lease and resource checks.
+
+```sh
+.venv/bin/python -m scripts.native_healthy scripts.native_handoff matrix
+```
+
+[Pre-registration](../research/diagnostics/native-handoff/amendment.md) · [Ordered prompts and token IDs](../research/diagnostics/native-handoff/pairs.jsonl) · [Item-level data](measurements/native-handoff/groups) · [Grouped analysis](measurements/native-handoff/analysis.json)
+
