@@ -1,0 +1,2995 @@
+{
+  "id": "serving-a90adc57f9a1c7f3ed2eb22b420cb577cdab0de366913333c1e165afc6fc04fa",
+  "length": 512,
+  "n": 12,
+  "retained_positions": 512,
+  "normal_payload": 25829376,
+  "normal_rounded_arrays": 25829376,
+  "prefill_peak": 1802702778,
+  "modes": {
+    "full": {
+      "serialized_bytes": 25833240,
+      "tensor_or_payload_bytes": 25829376,
+      "delta_hybrid_bytes": 0,
+      "save_s": 0.005990499999825261,
+      "prefill_s": 0.16526424999938172,
+      "layout": {
+        "0.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "0.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "1.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "1.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "2.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "2.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "3.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "3.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "4.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "4.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "5.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "5.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "6.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "6.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "7.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "7.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "8.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "8.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "9.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "9.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "10.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "10.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "11.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "11.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "12.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "12.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "13.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "13.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "14.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "14.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "15.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "15.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "16.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "16.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "17.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "17.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "18.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "18.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "19.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "19.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "20.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "20.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "21.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "21.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "22.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "22.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "23.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "23.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ]
+      },
+      "peak_mlx_process": 1802702778,
+      "mlx_active": 1539312330,
+      "mlx_cached": 67479924,
+      "rss": 1927954432,
+      "requests": [
+        {
+          "rep": 0,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              16,
+              18,
+              22,
+              198
+            ],
+            "text": " 7137",
+            "decoded_with_stop": " 7137\n",
+            "stop": "newline",
+            "answer": "7137",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.001886000000013155,
+          "first_token_s": 0.031207958999402763,
+          "answer_s": 0.10626445900015824
+        },
+        {
+          "rep": 0,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              24,
+              18,
+              24,
+              198
+            ],
+            "text": " 7939",
+            "decoded_with_stop": " 7939\n",
+            "stop": "newline",
+            "answer": "7939",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.001922958000250219,
+          "first_token_s": 0.03167854200000875,
+          "answer_s": 0.1182459169995127
+        },
+        {
+          "rep": 1,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              16,
+              18,
+              22,
+              198
+            ],
+            "text": " 7137",
+            "decoded_with_stop": " 7137\n",
+            "stop": "newline",
+            "answer": "7137",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.0017999159999817493,
+          "first_token_s": 0.03098358300030668,
+          "answer_s": 0.10662958300054015
+        },
+        {
+          "rep": 1,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              24,
+              18,
+              24,
+              198
+            ],
+            "text": " 7939",
+            "decoded_with_stop": " 7939\n",
+            "stop": "newline",
+            "answer": "7939",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.0023922090003907215,
+          "first_token_s": 0.033377000000655244,
+          "answer_s": 0.11097975000029692
+        },
+        {
+          "rep": 2,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              16,
+              18,
+              22,
+              198
+            ],
+            "text": " 7137",
+            "decoded_with_stop": " 7137\n",
+            "stop": "newline",
+            "answer": "7137",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.0019555839999156888,
+          "first_token_s": 0.03176020899991272,
+          "answer_s": 0.10975733399936871
+        },
+        {
+          "rep": 2,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              24,
+              18,
+              24,
+              198
+            ],
+            "text": " 7939",
+            "decoded_with_stop": " 7939\n",
+            "stop": "newline",
+            "answer": "7939",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.0020759170001838356,
+          "first_token_s": 0.032305374999850756,
+          "answer_s": 0.11901887499971053
+        }
+      ]
+    },
+    "gdn": {
+      "serialized_bytes": 19540809,
+      "tensor_or_payload_bytes": 19537920,
+      "delta_hybrid_bytes": -6291456,
+      "save_s": 0.0037357080000219867,
+      "prefill_s": 0.16526424999938172,
+      "layout": {
+        "0.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "0.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "1.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "1.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "2.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "2.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "4.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "4.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "5.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "5.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "6.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "6.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "8.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "8.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "9.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "9.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "10.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "10.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "12.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "12.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "13.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "13.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "14.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "14.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "16.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "16.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "17.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "17.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "18.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "18.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "20.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "20.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "21.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "21.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "22.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "22.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ]
+      },
+      "peak_mlx_process": 1802702778,
+      "mlx_active": 1539312330,
+      "mlx_cached": 67451372,
+      "rss": 1932066816,
+      "requests": [
+        {
+          "rep": 0,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              7703,
+              220,
+              15,
+              20,
+              369,
+              279,
+              1970,
+              364
+            ],
+            "text": " Unit 05 is the code for",
+            "decoded_with_stop": " Unit 05 is the code for",
+            "stop": "length",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 0.0020595830001184368,
+          "first_token_s": 0.031200625000565196,
+          "answer_s": 0.13937662500029546
+        },
+        {
+          "rep": 0,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              7703,
+              220,
+              22,
+              15,
+              369,
+              279,
+              1970,
+              364
+            ],
+            "text": " Unit 70 is the code for",
+            "decoded_with_stop": " Unit 70 is the code for",
+            "stop": "length",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 0.001758082999913313,
+          "first_token_s": 0.030899082999894745,
+          "answer_s": 0.16123425000023417
+        },
+        {
+          "rep": 1,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              7703,
+              220,
+              15,
+              20,
+              369,
+              279,
+              1970,
+              364
+            ],
+            "text": " Unit 05 is the code for",
+            "decoded_with_stop": " Unit 05 is the code for",
+            "stop": "length",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 0.002761708000434737,
+          "first_token_s": 0.03588979100004508,
+          "answer_s": 0.1706882910002605
+        },
+        {
+          "rep": 1,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              7703,
+              220,
+              22,
+              15,
+              369,
+              279,
+              1970,
+              364
+            ],
+            "text": " Unit 70 is the code for",
+            "decoded_with_stop": " Unit 70 is the code for",
+            "stop": "length",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 0.0013628329998027766,
+          "first_token_s": 0.03482166599951597,
+          "answer_s": 0.16761166599917487
+        },
+        {
+          "rep": 2,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              7703,
+              220,
+              15,
+              20,
+              369,
+              279,
+              1970,
+              364
+            ],
+            "text": " Unit 05 is the code for",
+            "decoded_with_stop": " Unit 05 is the code for",
+            "stop": "length",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 0.0013843750002706656,
+          "first_token_s": 0.03504916699966998,
+          "answer_s": 0.17114820799997688
+        },
+        {
+          "rep": 2,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              7703,
+              220,
+              22,
+              15,
+              369,
+              279,
+              1970,
+              364
+            ],
+            "text": " Unit 70 is the code for",
+            "decoded_with_stop": " Unit 70 is the code for",
+            "stop": "length",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 0.0018197500003225286,
+          "first_token_s": 0.035047708000092825,
+          "answer_s": 0.1696876659998452
+        }
+      ]
+    },
+    "kv": {
+      "serialized_bytes": 6292445,
+      "tensor_or_payload_bytes": 6291456,
+      "delta_hybrid_bytes": -19537920,
+      "save_s": 0.0014039170000614831,
+      "prefill_s": 0.16526424999938172,
+      "layout": {
+        "3.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "3.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "7.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "7.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "11.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "11.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "15.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "15.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "19.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "19.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "23.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "23.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ]
+      },
+      "peak_mlx_process": 1802702778,
+      "mlx_active": 1539312330,
+      "mlx_cached": 67612740,
+      "rss": 1916698624,
+      "requests": [
+        {
+          "rep": 0,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              16,
+              18,
+              22,
+              271
+            ],
+            "text": " 7137",
+            "decoded_with_stop": " 7137\n\n",
+            "stop": "newline",
+            "answer": "7137",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.001007916999697045,
+          "first_token_s": 0.037649459000022034,
+          "answer_s": 0.1461543339992204
+        },
+        {
+          "rep": 0,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              15,
+              271
+            ],
+            "text": " 70",
+            "decoded_with_stop": " 70\n\n",
+            "stop": "newline",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 0.001005500000246684,
+          "first_token_s": 0.037004957999670296,
+          "answer_s": 0.10189162500046223
+        },
+        {
+          "rep": 1,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              16,
+              18,
+              22,
+              271
+            ],
+            "text": " 7137",
+            "decoded_with_stop": " 7137\n\n",
+            "stop": "newline",
+            "answer": "7137",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.0009828329993979423,
+          "first_token_s": 0.0375486249995447,
+          "answer_s": 0.1475977909994981
+        },
+        {
+          "rep": 1,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              15,
+              271
+            ],
+            "text": " 70",
+            "decoded_with_stop": " 70\n\n",
+            "stop": "newline",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 0.0011958329996559769,
+          "first_token_s": 0.036781832999622566,
+          "answer_s": 0.09409799999957613
+        },
+        {
+          "rep": 2,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              16,
+              18,
+              22,
+              271
+            ],
+            "text": " 7137",
+            "decoded_with_stop": " 7137\n\n",
+            "stop": "newline",
+            "answer": "7137",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.0006547920002049068,
+          "first_token_s": 0.035194709000279545,
+          "answer_s": 0.13969229200029076
+        },
+        {
+          "rep": 2,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              15,
+              271
+            ],
+            "text": " 70",
+            "decoded_with_stop": " 70\n\n",
+            "stop": "newline",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 0.0004814159992747591,
+          "first_token_s": 0.03475449999950797,
+          "answer_s": 0.09906770799989317
+        }
+      ]
+    },
+    "equal_kv": {
+      "serialized_bytes": 6292451,
+      "tensor_or_payload_bytes": 6291456,
+      "delta_hybrid_bytes": -19537920,
+      "save_s": 0.00370454099993367,
+      "prefill_s": 0.16526424999938172,
+      "layout": {
+        "3.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "3.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "7.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "7.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "11.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "11.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "15.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "15.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "19.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "19.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "23.k": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ],
+        "23.v": [
+          [
+            1,
+            2,
+            512,
+            256
+          ],
+          "mlx.core.bfloat16",
+          524288
+        ]
+      },
+      "peak_mlx_process": 1802702778,
+      "mlx_active": 1539312330,
+      "mlx_cached": 67582752,
+      "rss": 1916698624,
+      "requests": [
+        {
+          "rep": 0,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              16,
+              18,
+              22,
+              271
+            ],
+            "text": " 7137",
+            "decoded_with_stop": " 7137\n\n",
+            "stop": "newline",
+            "answer": "7137",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.001269332999981998,
+          "first_token_s": 0.035669625000082306,
+          "answer_s": 0.13854166599958262
+        },
+        {
+          "rep": 0,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              15,
+              271
+            ],
+            "text": " 70",
+            "decoded_with_stop": " 70\n\n",
+            "stop": "newline",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 0.0009338749996459228,
+          "first_token_s": 0.03512762499940436,
+          "answer_s": 0.09722883299946261
+        },
+        {
+          "rep": 1,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              16,
+              18,
+              22,
+              271
+            ],
+            "text": " 7137",
+            "decoded_with_stop": " 7137\n\n",
+            "stop": "newline",
+            "answer": "7137",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.0006452919997173012,
+          "first_token_s": 0.035085125000478,
+          "answer_s": 0.14104041700011294
+        },
+        {
+          "rep": 1,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              15,
+              271
+            ],
+            "text": " 70",
+            "decoded_with_stop": " 70\n\n",
+            "stop": "newline",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 0.0010231249998469139,
+          "first_token_s": 0.040634542000589136,
+          "answer_s": 0.1104520839999168
+        },
+        {
+          "rep": 2,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              16,
+              18,
+              22,
+              271
+            ],
+            "text": " 7137",
+            "decoded_with_stop": " 7137\n\n",
+            "stop": "newline",
+            "answer": "7137",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.0005797080002594157,
+          "first_token_s": 0.03474970800016308,
+          "answer_s": 0.15988029199979792
+        },
+        {
+          "rep": 2,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              15,
+              271
+            ],
+            "text": " 70",
+            "decoded_with_stop": " 70\n\n",
+            "stop": "newline",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 0.001531416000034369,
+          "first_token_s": 0.04022125000028609,
+          "answer_s": 0.12031912500060571
+        }
+      ]
+    },
+    "quant_hybrid": {
+      "serialized_bytes": 21313108,
+      "tensor_or_payload_bytes": 21307392,
+      "delta_hybrid_bytes": -4521984,
+      "save_s": 0.007752041999992798,
+      "prefill_s": 0.16526424999938172,
+      "layout": {
+        "0.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "0.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "1.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "1.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "2.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "2.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "3.k0": [
+          [
+            1,
+            2,
+            512,
+            32
+          ],
+          "mlx.core.uint32",
+          131072
+        ],
+        "3.k1": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "3.k2": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "3.v0": [
+          [
+            1,
+            2,
+            512,
+            32
+          ],
+          "mlx.core.uint32",
+          131072
+        ],
+        "3.v1": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "3.v2": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "4.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "4.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "5.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "5.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "6.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "6.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "7.k0": [
+          [
+            1,
+            2,
+            512,
+            32
+          ],
+          "mlx.core.uint32",
+          131072
+        ],
+        "7.k1": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "7.k2": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "7.v0": [
+          [
+            1,
+            2,
+            512,
+            32
+          ],
+          "mlx.core.uint32",
+          131072
+        ],
+        "7.v1": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "7.v2": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "8.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "8.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "9.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "9.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "10.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "10.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "11.k0": [
+          [
+            1,
+            2,
+            512,
+            32
+          ],
+          "mlx.core.uint32",
+          131072
+        ],
+        "11.k1": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "11.k2": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "11.v0": [
+          [
+            1,
+            2,
+            512,
+            32
+          ],
+          "mlx.core.uint32",
+          131072
+        ],
+        "11.v1": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "11.v2": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "12.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "12.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "13.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "13.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "14.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "14.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "15.k0": [
+          [
+            1,
+            2,
+            512,
+            32
+          ],
+          "mlx.core.uint32",
+          131072
+        ],
+        "15.k1": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "15.k2": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "15.v0": [
+          [
+            1,
+            2,
+            512,
+            32
+          ],
+          "mlx.core.uint32",
+          131072
+        ],
+        "15.v1": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "15.v2": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "16.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "16.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "17.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "17.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "18.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "18.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "19.k0": [
+          [
+            1,
+            2,
+            512,
+            32
+          ],
+          "mlx.core.uint32",
+          131072
+        ],
+        "19.k1": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "19.k2": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "19.v0": [
+          [
+            1,
+            2,
+            512,
+            32
+          ],
+          "mlx.core.uint32",
+          131072
+        ],
+        "19.v1": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "19.v2": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "20.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "20.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "21.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "21.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "22.g0": [
+          [
+            1,
+            3,
+            6144
+          ],
+          "mlx.core.bfloat16",
+          36864
+        ],
+        "22.g1": [
+          [
+            1,
+            16,
+            128,
+            128
+          ],
+          "mlx.core.float32",
+          1048576
+        ],
+        "23.k0": [
+          [
+            1,
+            2,
+            512,
+            32
+          ],
+          "mlx.core.uint32",
+          131072
+        ],
+        "23.k1": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "23.k2": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "23.v0": [
+          [
+            1,
+            2,
+            512,
+            32
+          ],
+          "mlx.core.uint32",
+          131072
+        ],
+        "23.v1": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ],
+        "23.v2": [
+          [
+            1,
+            2,
+            512,
+            4
+          ],
+          "mlx.core.bfloat16",
+          8192
+        ]
+      },
+      "peak_mlx_process": 1802702778,
+      "mlx_active": 1539312330,
+      "mlx_cached": 67515720,
+      "rss": 1937555456,
+      "requests": [
+        {
+          "rep": 0,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              16,
+              18,
+              22,
+              271
+            ],
+            "text": " 7137",
+            "decoded_with_stop": " 7137\n\n",
+            "stop": "newline",
+            "answer": "7137",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.0018974579998030094,
+          "first_token_s": 0.03832733299987012,
+          "answer_s": 0.12359449999985372
+        },
+        {
+          "rep": 0,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              24,
+              18,
+              24,
+              198
+            ],
+            "text": " 7939",
+            "decoded_with_stop": " 7939\n",
+            "stop": "newline",
+            "answer": "7939",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.0016424579998783884,
+          "first_token_s": 0.030364000000190572,
+          "answer_s": 0.13379545800034975
+        },
+        {
+          "rep": 1,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              16,
+              18,
+              22,
+              271
+            ],
+            "text": " 7137",
+            "decoded_with_stop": " 7137\n\n",
+            "stop": "newline",
+            "answer": "7137",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.0023018339998088777,
+          "first_token_s": 0.03878033399996639,
+          "answer_s": 0.1321117500001492
+        },
+        {
+          "rep": 1,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              24,
+              18,
+              24,
+              198
+            ],
+            "text": " 7939",
+            "decoded_with_stop": " 7939\n",
+            "stop": "newline",
+            "answer": "7939",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.0019485840002744226,
+          "first_token_s": 0.03225554199980252,
+          "answer_s": 0.1129741249997096
+        },
+        {
+          "rep": 2,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              16,
+              18,
+              22,
+              271
+            ],
+            "text": " 7137",
+            "decoded_with_stop": " 7137\n\n",
+            "stop": "newline",
+            "answer": "7137",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.0021144170004845364,
+          "first_token_s": 0.03167195800051559,
+          "answer_s": 0.11601004200019815
+        },
+        {
+          "rep": 2,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              24,
+              18,
+              24,
+              198
+            ],
+            "text": " 7939",
+            "decoded_with_stop": " 7939\n",
+            "stop": "newline",
+            "answer": "7939",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.002368374999605294,
+          "first_token_s": 0.03802083299979131,
+          "answer_s": 0.13065991699932056
+        }
+      ]
+    },
+    "empty": {
+      "serialized_bytes": 0,
+      "tensor_or_payload_bytes": 0,
+      "delta_hybrid_bytes": -25829376,
+      "save_s": 0.0002709579994188971,
+      "prefill_s": 0.0,
+      "layout": {},
+      "peak_mlx_process": 1802702778,
+      "mlx_active": 1539312330,
+      "mlx_cached": 67296296,
+      "rss": 1918877696,
+      "requests": [
+        {
+          "rep": 0,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              271
+            ],
+            "text": "",
+            "decoded_with_stop": "\n\n",
+            "stop": "newline",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 5.8708000324259046e-05,
+          "first_token_s": 0.028809708000153478,
+          "answer_s": 0.029188792000240937
+        },
+        {
+          "rep": 0,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              271
+            ],
+            "text": "",
+            "decoded_with_stop": "\n\n",
+            "stop": "newline",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 5.2208999477443285e-05,
+          "first_token_s": 0.02872908399967855,
+          "answer_s": 0.02914741699987644
+        },
+        {
+          "rep": 1,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              271
+            ],
+            "text": "",
+            "decoded_with_stop": "\n\n",
+            "stop": "newline",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 6.508400019811234e-05,
+          "first_token_s": 0.028752375000294705,
+          "answer_s": 0.029160542000681744
+        },
+        {
+          "rep": 1,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              271
+            ],
+            "text": "",
+            "decoded_with_stop": "\n\n",
+            "stop": "newline",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 6.141700032458175e-05,
+          "first_token_s": 0.02941575000022567,
+          "answer_s": 0.0309508750005989
+        },
+        {
+          "rep": 2,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              271
+            ],
+            "text": "",
+            "decoded_with_stop": "\n\n",
+            "stop": "newline",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 6.916700021974975e-05,
+          "first_token_s": 0.028936833999978262,
+          "answer_s": 0.029380250000031083
+        },
+        {
+          "rep": 2,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": false,
+          "prediction": {
+            "token_ids": [
+              271
+            ],
+            "text": "",
+            "decoded_with_stop": "\n\n",
+            "stop": "newline",
+            "answer": null,
+            "malformed": true,
+            "conflicting": false
+          },
+          "restore_s": 9.241699990525376e-05,
+          "first_token_s": 0.028881541999908222,
+          "answer_s": 0.029336125000554603
+        }
+      ]
+    },
+    "tokens": {
+      "serialized_bytes": 2048,
+      "tensor_or_payload_bytes": 2048,
+      "delta_hybrid_bytes": -25827328,
+      "save_s": 0.0005008329999327543,
+      "prefill_s": 0.0,
+      "layout": {},
+      "peak_mlx_process": 1802702778,
+      "mlx_active": 1539312330,
+      "mlx_cached": 67134733,
+      "rss": 1910571008,
+      "requests": [
+        {
+          "rep": 0,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              16,
+              18,
+              22,
+              198
+            ],
+            "text": " 7137",
+            "decoded_with_stop": " 7137\n",
+            "stop": "newline",
+            "answer": "7137",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.18070937500033324,
+          "first_token_s": 0.21001212500050315,
+          "answer_s": 0.2863294170001609
+        },
+        {
+          "rep": 0,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              24,
+              18,
+              24,
+              198
+            ],
+            "text": " 7939",
+            "decoded_with_stop": " 7939\n",
+            "stop": "newline",
+            "answer": "7939",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.16599150000001828,
+          "first_token_s": 0.1958277920002729,
+          "answer_s": 0.27537629200014635
+        },
+        {
+          "rep": 1,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              16,
+              18,
+              22,
+              198
+            ],
+            "text": " 7137",
+            "decoded_with_stop": " 7137\n",
+            "stop": "newline",
+            "answer": "7137",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.1745418750006138,
+          "first_token_s": 0.2037599160003083,
+          "answer_s": 0.28065616599997156
+        },
+        {
+          "rep": 1,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              24,
+              18,
+              24,
+              198
+            ],
+            "text": " 7939",
+            "decoded_with_stop": " 7939\n",
+            "stop": "newline",
+            "answer": "7939",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.166766665999603,
+          "first_token_s": 0.19706475000020873,
+          "answer_s": 0.27605141599997296
+        },
+        {
+          "rep": 2,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              16,
+              18,
+              22,
+              198
+            ],
+            "text": " 7137",
+            "decoded_with_stop": " 7137\n",
+            "stop": "newline",
+            "answer": "7137",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.17001970800083654,
+          "first_token_s": 0.20062275000054797,
+          "answer_s": 0.2805353749999995
+        },
+        {
+          "rep": 2,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": true,
+          "prediction": {
+            "token_ids": [
+              220,
+              22,
+              24,
+              18,
+              24,
+              198
+            ],
+            "text": " 7939",
+            "decoded_with_stop": " 7939\n",
+            "stop": "newline",
+            "answer": "7939",
+            "malformed": false,
+            "conflicting": false
+          },
+          "restore_s": 0.16961312500006898,
+          "first_token_s": 0.20032804099992063,
+          "answer_s": 0.2798271660003593
+        }
+      ]
+    },
+    "keyed": {
+      "serialized_bytes": 205,
+      "tensor_or_payload_bytes": 205,
+      "delta_hybrid_bytes": -25829171,
+      "save_s": 0.00078229199971247,
+      "prefill_s": 0.0,
+      "layout": {},
+      "peak_mlx_process": 1802702778,
+      "mlx_active": 1539312330,
+      "mlx_cached": 67134733,
+      "rss": 1910587392,
+      "requests": [
+        {
+          "rep": 0,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "text": "7137",
+            "answer": "7137",
+            "token_ids": [],
+            "stop": "lookup"
+          },
+          "restore_s": 0.000322167000376794,
+          "first_token_s": 0.0005748330004280433,
+          "answer_s": 0.0006433750004362082
+        },
+        {
+          "rep": 0,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": true,
+          "prediction": {
+            "text": "7939",
+            "answer": "7939",
+            "token_ids": [],
+            "stop": "lookup"
+          },
+          "restore_s": 0.000127792000057525,
+          "first_token_s": 0.00016808399959700182,
+          "answer_s": 0.0002111670000886079
+        },
+        {
+          "rep": 1,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "text": "7137",
+            "answer": "7137",
+            "token_ids": [],
+            "stop": "lookup"
+          },
+          "restore_s": 0.00011079200066888006,
+          "first_token_s": 0.00013041700003668666,
+          "answer_s": 0.00016287500056932913
+        },
+        {
+          "rep": 1,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": true,
+          "prediction": {
+            "text": "7939",
+            "answer": "7939",
+            "token_ids": [],
+            "stop": "lookup"
+          },
+          "restore_s": 0.00015141699986997992,
+          "first_token_s": 0.0001891250003609457,
+          "answer_s": 0.00023941699964780128
+        },
+        {
+          "rep": 2,
+          "name": "Unit 05",
+          "gold": "7137",
+          "correct": true,
+          "prediction": {
+            "text": "7137",
+            "answer": "7137",
+            "token_ids": [],
+            "stop": "lookup"
+          },
+          "restore_s": 0.00014179199934005737,
+          "first_token_s": 0.00016433400014648214,
+          "answer_s": 0.00020020899955852656
+        },
+        {
+          "rep": 2,
+          "name": "Unit 70",
+          "gold": "7939",
+          "correct": true,
+          "prediction": {
+            "text": "7939",
+            "answer": "7939",
+            "token_ids": [],
+            "stop": "lookup"
+          },
+          "restore_s": 0.00010287500026606722,
+          "first_token_s": 0.00011904199982382124,
+          "answer_s": 0.0001555420003569452
+        }
+      ]
+    }
+  },
+  "system": {
+    "pressure": 1,
+    "available": 5195546624,
+    "swap": 0,
+    "free": 114404839424,
+    "active": 1539312330,
+    "peak": 1802702778
+  },
+  "panel": "d40f0a25730192f5d8e92369dd05b6c8c1dd428fc55d5818f44a453bc9f7eef5",
+  "arm": "base",
+  "adapter": null
+}

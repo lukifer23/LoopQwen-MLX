@@ -1,0 +1,115 @@
+{
+  "initial_tensor_sha": "b424c7695a2fe161951dcf789462736ac3d97f6c508755289e0e7bcf3015c6ff",
+  "same_episode_ids": true,
+  "next_episode_ids_equal": true,
+  "same_loss_by_update": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "native_exact": false,
+  "eval_ids_equal_at_12": false,
+  "updates_per_invocation": [
+    12,
+    6,
+    6,
+    12
+  ],
+  "native_stage_estimates": {
+    "mixed": {
+      "measured_update_seconds": {
+        "0": 0.734057063000364,
+        "2": 0.6530502909999996,
+        "3": 1.0602985410005203,
+        "4": 0.8166874789994836,
+        "5": 0.997771625000496,
+        "6": 1.4112395000001925,
+        "1": 0.6935536770001818
+      },
+      "estimated_update_seconds_mixed_late": 4944.716688900417,
+      "estimated_update_seconds_all_twelve_late": 5952.736584900822
+    },
+    "twin": {
+      "measured_update_seconds": {
+        "0": 0.5181772710002406,
+        "2": 0.5311871670000983,
+        "3": 0.6060105419992396,
+        "4": 0.7229602494999199,
+        "5": 0.905288500000097,
+        "6": 1.335170499999549,
+        "1": 0.5246822190001694
+      },
+      "estimated_update_seconds_mixed_late": 4332.316993299401,
+      "estimated_update_seconds_all_twelve_late": 5374.409243798482
+    }
+  },
+  "reference_stage_estimates": {
+    "mixed": {
+      "measured_update_seconds": {
+        "0": 2.021911958500368,
+        "2": 2.254969667000296,
+        "3": 2.685082999999395,
+        "4": 3.1079700420000336,
+        "5": 4.316844042000412,
+        "6": 6.805902084000081,
+        "1": 2.138440812750332
+      },
+      "estimated_update_seconds_mixed_late": 20302.021001850746,
+      "estimated_update_seconds_all_twelve_late": 26489.011085850463
+    },
+    "twin": {
+      "measured_update_seconds": {
+        "0": 1.9197000000003754,
+        "2": 2.19449616699967,
+        "3": 2.469843625000067,
+        "4": 2.9525552704999427,
+        "5": 4.219610499999362,
+        "6": 6.705978707999748,
+        "1": 2.0570980835000228
+      },
+      "estimated_update_seconds_mixed_late": 19700.135907648655,
+      "estimated_update_seconds_all_twelve_late": 25939.927553148846
+    }
+  },
+  "probe_budget": 600,
+  "pair_budget": 21600,
+  "native-parent": {
+    "episodes": true,
+    "losses": true,
+    "rolling_loss": true,
+    "gradient": false,
+    "optimizer": false,
+    "adapters": false,
+    "next_ids": true,
+    "eval": true,
+    "update_seconds": [
+      1.4329084999999395,
+      1.3824032089996763
+    ]
+  },
+  "reference": {
+    "episodes": true,
+    "losses": true,
+    "rolling_loss": true,
+    "gradient": true,
+    "optimizer": true,
+    "adapters": true,
+    "next_ids": true,
+    "eval": true,
+    "update_seconds": [
+      2.0713836249997257,
+      2.03693258399926
+    ]
+  },
+  "reference_pair_training_seconds": 40002.156909499405,
+  "dispatch": "deferred: reference training alone exceeds all-in budget"
+}

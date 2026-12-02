@@ -79,3 +79,50 @@ The example asks for Unit 64 after dropping prefix KV. The published development
 The initial 12-update test used exactly the same initialized rank-16 tensors and the same ordered episodes in both training arms. A continuous mixed run and two six-update mixed invocations matched the four initial losses; their adapter and optimizer tensors differed by the end of step six, before interruption. At step twelve the development decodes differed. This is a reproducibility failure on real MLX updates and leaves the matched-control acquisition result unresolved. [Probe receipts](measurements/native-pair-probe) · [Investigation protocol](../research/diagnostics/native-handoff/replay-investigation.md)
 
 Full-history Base scored 0/64 strict HOLD/RELEASE answers on the one-entity policy development task. All answers ended with a period. Ignoring just that period post hoc recovered 28/64 answers and 4/32 complete counterfactual pairs, below the 60% pair requirement. A simple color-overlap rule got 48/64 and 16/32 pairs. Full-history comprehension failed before a learned policy handoff could be interpreted. The sealed confirmation panel was left unread by the model. [Raw outputs and input ablations](measurements/native-policy/development.json) · [Scorer sensitivity](measurements/native-policy/diagnosis.json)
+
+## Historical diagnostic timing
+
+The historical fourteen-condition diagnostic was also timed end to end on a fixed counterfactual pair, including every layer group and shuffled-displacement noise. Reusing identical conditions reduced 28 generations to 21. Token IDs and predictions agreed in every condition. Warm time fell from 4.220 to 3.200 seconds. [Full diagnostic timing and outputs](measurements/native-handoff/historical-diagnostic-cost.json)
+
+## What the saved history buys
+
+Each model answered the same two queries on each of 16 histories. Prefix length varied independently of the number of live codes. The eight cells contain one structural world each and a counterfactual edit. The table counts the 32 distinct requests once. Seconds per query are the median across cells after charging half the common prefix ingestion and save time to each request. Each query includes loading its saved history. Repeated warm requests measure time on the same cases.
+
+| Saved history | Correct / 32, Base | Correct / 32, tuned | Tuned seconds per query | Serialized history bytes |
+|---|---:|---:|---:|---:|
+| Full hybrid | 32 | 29 | 0.475 | 25.8–69.9 million |
+| GDN only | 0 | 18 | 0.466 | 19.54 million |
+| KV only | 5 | 15 | 0.469 | 6.3–50.3 million |
+| KV tail within GDN byte budget | 4 | 7 | 0.464 | 6.3–19.54 million |
+| 4-bit KV and GDN | 32 | 28 | 0.483 | 21.3–33.7 million |
+| Empty | 0 | 0 | 0.136 | 0 |
+| Input IDs, exact replay per request | 32 | 29 | 0.803 | 2,048–16,384 |
+| Parsed Unit-to-code store | 32 | 32 | 0.00055 | 52–205 |
+
+The fixed recurrent matrices and convolution buffers total 19,537,920 payload bytes. Full-precision KV adds 12,288 bytes per prefix token. The two component payloads are equal at 1,590 tokens. Full hybrid retains both components. Tail retention keeps the newest complete KV positions and preserves the absolute query offset. The 4-bit arm includes scales and biases. The tuned model also requires 37,355,520 adapter tensor bytes per loaded model.
+
+At 4,096 tokens and three live facts, tuned GDN retrieved 4/4 versus 0/4 under equal-byte KV. Exact replay retrieved 4/4 at 2.025 seconds per query versus 1.055 with GDN. At the same distance with twelve live facts, tuned GDN fell to 0/4 while full, replay, quantized hybrid and keyed lookup each gave 4/4. Across the grid replay preserved full-cache outputs and used far fewer retained bytes. The task-specific store recovered every code with the least nonempty storage and latency. It used the input text to extract records and incurred extraction and lookup time. Its grammar is specific to the explicit Unit records. These small cells support descriptive comparisons. Two warm rounds cannot support a stable p95 estimate.
+
+[Frontier figure](../paper/loopqwen-v3/fig-serving.png) · [Cell estimates](measurements/native-cost/analysis.json) · [Per-history inventory, timings and raw outputs](measurements/native-cost) · [Transient and process allocation by policy](measurements/native-cost/allocation.json)
+
+## Fitting, retention and depth decisions
+
+From identical saved step-six tensors, two independent evaluations of update seven produced equal losses and different gradient and optimizer hashes. Isolated native gated-delta backward runs differed by up to 5.96e−7 on identical inputs. The version-pinned Metal kernel accumulates gradients with floating-point atomics. Using fixed-order MLX-LM gated-delta operations and reference attention backward reproduced a real second update after a fresh-process restore, including its gradient, adapter, optimizer, rolling losses, next episode IDs and greedy outputs. This demonstrates replay at the tested short horizon. [Whole-update comparison](measurements/native-pair-probe/decision.json) · [Primitive measurements](measurements/native-pair-probe/investigation/primitives.json) · [MLX 0.32.4 backward implementation](https://github.com/ml-explore/mlx/blob/v0.32.4/mlx/backend/metal/kernels/gated_delta_update_vjp.h)
+
+Twelve real updates per arm priced the registered 5,000-update curriculum. The replayable path projects to 20,302 seconds for mixed carry and 19,700 for the full-cache twin, or 11.11 hours for updates alone against a six-hour all-in ceiling. The faster path projects to 2.58 hours but failed exact replay. The pilot and three-seed extension were deferred. No candidate-minus-twin estimate, full-cache non-inferiority, ordinary capability retention or seed-general mechanism claim follows. The frozen likelihood enrollment contains 1,280 items against a prospective requirement of about 982 at historical discordance 0.1125. Another 128 SciQ items use a separate free-answer scorer. [Registration and power](../research/diagnostics/native-handoff/retention-design.json)
+
+The full-history work-order gate missed even after the development-only punctuation sensitivity. Half-input controls each scored 0/64 under the frozen grammar. The existing native routing handoff had only 3/200 pairs on which full history answered both members correctly. Neither task supplied a verified native computed-state input for comparing K2 against K1. Natural shift-note transfer, the equal-time depth comparison and the conditional residual experiment remain untested. No replication budget was opened.
+
+## Worker cost and retained files
+
+The 22 new scientific worker invocations consumed 1,075.29 seconds (0.299 h), including controls and diagnostics. Writer–reader and release checks took 524.64 s, paired-path probes 181.03 s, serving measurements 359.29 s, and work-order comprehension 10.33 s. Peak MLX allocation recorded in the receipts was 3.16 GiB, with zero swap growth at final samples. An additional 22 inherited n2 fitting attempts consumed between 258.74 and 600.33 seconds. The last attempt lost its exit receipt before a machine reboot. Its last heartbeat and verified reboot bound the charge. The inherited 600-item Base choice result has no timing field.
+
+All eight retained optimizer generations across the four development lineages passed content verification. Their local store occupies 897,519,616 APFS-private bytes at audit. The n1 main and shuffle checkpoints and the protected store remain in place. The release contains the exact original adapter. Serving files created for timing were disposable and their byte inventories and outputs are archived. [Charge and generation audit](measurements/native-handoff/iteration.json) · [Adapter identity and private allocation](measurements/native-handoff/restore.json)
+
+The registered jobs have reached their stopping decisions. The numerical reports and new figures can be rebuilt from the item records with the following commands.
+
+```sh
+.venv/bin/python -m scripts.native_handoff_report
+.venv/bin/python -m scripts.native_cost_report
+.venv/bin/python -m scripts.native_pair_decision
+```

@@ -4,9 +4,11 @@
 
 The original n1 adapter recovered 41/48 four-digit codes at six facts only when it both wrote and read the GDN state. Both crossed interfaces and untouched Base recovered zero. A fresh same-checkpoint replication gave 22/24. Crossing KV and GDN sources redirected the tuned reader toward the recurrent donor, frequently yielding neither code. [Evidence, costs and restore](NATIVE_HANDOFF.md)
 
+**December stage decisions.** Across 32 explicit-code queries, tuned GDN recovered 18, exact token replay recovered 29, and a keyed text store recovered all 32. A fixed-order native training path reproduced a resumed update. Its measured 5,000-update mixed/twin forecast was 11.11 hours before evaluation, above the six-hour ceiling. Full-history Base solved 0/32 strict work-order pairs and 4/32 after allowing a final period on development. Retention, natural-text transfer and recurrent depth remain open. [Serving measurements and stop decisions](NATIVE_HANDOFF.md#what-the-saved-history-buys)
+
 ## November 30, 2026 · n1: exact-code recall through Qwen's recurrent state
 
-Moved the questions onto the real model. The linear routing probes were strongest at the answer position. On the exemplar recall task KV alone recovered 93–100% of codes and GDN alone recovered zero. LoRA fine-tuning (9.3M parameters, lr 1e-5, curriculum, padded prefix; two earlier attempts at higher rates destroyed
+Moved the questions onto the real model. The linear routing probes were strongest at the answer position. On the exemplar recall task KV alone recovered 93–100% of codes and GDN alone recovered zero. LoRA fine-tuning (9.3M parameters, lr 1e-5, curriculum, prose filler after the facts; two earlier attempts at higher rates destroyed
 the base) makes the GDN state carry: 100/91/51/7% at 3/6/12/unseen 24 units after 5,000 updates, donor-GDN follow reuses the reversed own-GDN inputs, shuffle control 0%, historical ordinary-QA guard passed, full-cache recall reduced at larger sizes. Lineage cost 14,544 charged seconds (own ledger).
 
 ## November 29, 2026 · m1: the compact state carries a hidden policy, but arithmetic compounds

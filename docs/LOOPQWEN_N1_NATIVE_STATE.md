@@ -1,7 +1,7 @@
 # LoopQwen n1: Qwen3.5-0.8B's own recurrent state
 
 **Question.** Qwen3.5-0.8B is a hybrid: 18 of its 24 layers are Gated DeltaNet (GDN) layers that carry a fixed-size
-recurrent state (18.6 MB per sequence in this model), and 6 are full attention with a KV cache that grows with the
+recurrent state (18.6 MiB per sequence in this model), and 6 are full attention with a KV cache that grows with the
 prefix. Does the *native* state carry information across a context boundary, which part of the cache does it, and can
 fine-tuning make the compact state carry it? Registration: amendments A7 and A8 (frozen before each stage),
 [run guide at the end](#reproduce). Ledger: its own, `docs/measurements/loopqwen-n1/charges/`.
@@ -105,6 +105,8 @@ Checkpoints (two generations, adapters and optimizer): `checkpoints/loopqwen-n1/
 ```
 
 ## Next, in order of information per hour
+
+The subsequent A10/A11 stage priced the serving grid, tested a full-history policy prerequisite and deferred the matched pair at its fixed budget. [Current decision and measured frontier](NATIVE_HANDOFF.md)
 
 1. **Computed state, not copied.** Repeat the training with the routing and hidden-policy carry tasks (state must be *computed* before it is
    stored), with a mixed objective so full-cache ability is not lost.

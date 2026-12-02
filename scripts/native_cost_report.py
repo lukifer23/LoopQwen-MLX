@@ -58,6 +58,8 @@ def main():
                     mode=mode,
                     correct=sum(v["correct"] for v in xs),
                     members=4,
+                    near_correct=sum(v["near"] for v in xs),
+                    far_correct=sum(v["far"] for v in xs),
                     **{
                         k: median(x[k] for x in xs)
                         for k in (
@@ -77,24 +79,45 @@ def main():
             )
         summary[arm] = rows
     save(OUT / "analysis.json", {"panel": digest(PANEL), "arms": summary})
-    fig, axes = plt.subplots(1, 2, figsize=(9, 3.8), layout="constrained", sharey=True)
-    for ax, key, xlabel in zip(
-        axes,
-        ["bytes", "two_requests_per_query_s"],
-        ["Serialized history (bytes + 1)", "Time per query, two queries (seconds)"],
-    ):
-        for mode in MODES:
-            xs = [r for r in summary["tuned"] if r["mode"] == mode]
-            ax.scatter(
-                [median(r[key] for r in xs) + (1 if key == "bytes" else 0)],
-                [100 * sum(r["correct"] for r in xs) / sum(r["members"] for r in xs)],
-                label=mode,
-                s=48,
-                alpha=0.75,
-            )
-        ax.set(xscale="log", xlabel=xlabel, ylim=(-4, 104))
-    axes[0].set_ylabel("Strict exact codes (%)")
-    axes[1].legend(fontsize=7, loc="center left", bbox_to_anchor=(1, 0.5))
+    fig, axes = plt.subplots(2, 3, figsize=(12, 6), layout="constrained", sharey=True)
+    names = (
+        "Full hybrid",
+        "GDN only",
+        "KV only",
+        "Equal-byte KV",
+        "4-bit KV + GDN",
+        "Suffix only",
+        "Exact replay",
+        "Keyed lookup",
+    )
+    for i, n in enumerate((3, 12)):
+        for ax, key, xlabel in zip(
+            axes[i],
+            ("length", "bytes", "two_requests_per_query_s"),
+            (
+                "Prefix tokens",
+                "Serialized history (bytes + 1)",
+                "Seconds per query, two queries",
+            ),
+        ):
+            for j, (mode, name) in enumerate(zip(MODES, names)):
+                xs = sorted(
+                    (r for r in summary["tuned"] if r["mode"] == mode and r["n"] == n),
+                    key=lambda r: r["length"],
+                )
+                ax.plot(
+                    [r[key] + (key == "bytes") for r in xs],
+                    [100 * r["correct"] / r["members"] for r in xs],
+                    marker=("o", "s", "^", "x", "D", "+", "v", "*")[j],
+                    alpha=0.8,
+                    linewidth=0.8,
+                    label=name,
+                )
+            ax.set(xscale="log", xlabel=xlabel, ylim=(-5, 106))
+            if key == "length":
+                ax.set_xticks([512, 1024, 2048, 4096], ["512", "1k", "2k", "4k"])
+        axes[i, 0].set_ylabel(f"{n} live facts\nStrict exact codes (%)")
+    axes[0, 2].legend(fontsize=7, loc="center left", bbox_to_anchor=(1, 0.5))
     fig.savefig("paper/loopqwen-v3/fig-serving.png", dpi=180)
     plt.close(fig)
 
