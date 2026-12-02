@@ -100,6 +100,21 @@ def main():
             "both_correct": both,
             "edited_correct": sum(r["results"]["answer"]["correct"] for r in edited),
         }
+    result["head_correction"] = {}
+    for tag in ("development", "confirmation"):
+        changed = correctness = count = 0
+        for file in (OUT / tag / "base").glob("*.json"):
+            old = read(file)["results"]
+            new = read(OUT / ("stock-" + tag) / "base" / file.name)["results"]
+            for mode in old:
+                count += 1
+                changed += old[mode]["ids"] != new[mode]["ids"]
+                correctness += old[mode]["correct"] != new[mode]["correct"]
+        result["head_correction"][tag] = {
+            "requests": count,
+            "changed_decodes": changed,
+            "changed_correctness": correctness,
+        }
     save(OUT / "result.json", result)
 
 

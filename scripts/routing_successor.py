@@ -156,8 +156,8 @@ def eval_cases(text, tok, k, tag, slices, arm, guard, modes=("answer", "trace"))
             )
 
 
-def choose():
-    rs = [read(f) for f in (OUT / "development" / "base").glob("*.json")]
+def choose(folder="development"):
+    rs = [read(f) for f in (OUT / folder / "base").glob("*.json")]
     assert len(rs) == len(manifest("development"))
     stats = {}
     for d in range(1, 5):
@@ -178,7 +178,10 @@ def choose():
             [1, 2, 3], key=lambda n: (stats[n]["answer"] < 1, max(stats[n].values()))
         )
     )
-    save(OUT / "band.json", dict(depth=d, grid=stats, exploratory=not bool(choices)))
+    save(
+        OUT / ("band.json" if folder == "development" else "stock-band-check.json"),
+        dict(depth=d, grid=stats, exploratory=not bool(choices)),
+    )
 
 
 def training_loss(text, p, a, k):
@@ -454,6 +457,7 @@ def main():
                 "base",
                 guard,
             )
+            choose("stock-development")
             if not (OUT / "band.json").exists():
                 raise ValueError(
                     "The original band selection is archived. Score the fixed development grid only."
