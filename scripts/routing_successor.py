@@ -116,7 +116,11 @@ def manifest(tag):
         Path(p).name: h
         for h, p in (
             line.split()
-            for line in (ROOT / "manifests.sha256").read_text().splitlines()
+            for line in (
+                ROOT / ("relabel.sha256" if tag == "relabel" else "manifests.sha256")
+            )
+            .read_text()
+            .splitlines()
         )
     }
     assert digest(ROOT / (tag + ".jsonl")) == expected[tag + ".jsonl"]
@@ -479,6 +483,8 @@ def main():
             guard,
             ("answer",) if a.arm == "k2-off" else ("answer", "trace"),
         )
+
+        eval_cases(text, tok, k, "relabel", [("relabel", d)], a.arm, guard, ("answer",))
 
 
 if __name__ == "__main__":
