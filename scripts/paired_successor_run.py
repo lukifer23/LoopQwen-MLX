@@ -4,16 +4,53 @@ import argparse
 import os
 import subprocess
 import sys
+import tempfile
+from pathlib import Path
+from loopqwen.store import Store
 import time
 from statistics import median
 from loopqwen.io import read, save
 from scripts.native_healthy import healthy
-from scripts.paired_successor_data import OUT
+from scripts.paired_successor_data import OUT, STORE
 
 
 def horizon(arm):
     files = sorted((OUT / "train" / arm).glob("*.json"))
     return read(files[-1])["lifetime_updates"] if files else 0
+
+
+def preserve_common():
+    step = horizon("mixed")
+    if not step or step != horizon("twin"):
+        return
+    store = Store(root=STORE)
+    name = "a12/matched-adapters"
+    generations = store.generations(name)
+    if generations and generations[0]["step"] == step:
+        return
+    started = time.monotonic()
+    files = {}
+    info = {}
+    with tempfile.TemporaryDirectory(dir=STORE.parent) as temp:
+        for arm in ("mixed", "twin"):
+            folder = Path(temp) / arm
+            generation = store.generations("a12/" + arm)[0]
+            assert generation["step"] == step
+            store.materialize(generation["manifest"], folder)
+            state = read(folder / "state.json")
+            files[arm + ".safetensors"] = folder / "adapter.safetensors"
+            files[arm + ".json"] = folder / "state.json"
+            info[arm] = generation["manifest"]
+        result = store.publish_generation(name, step, files, info)
+    save(
+        OUT / "matched" / f"{step:05d}.json",
+        {
+            "step": step,
+            "manifest": result["manifest"],
+            "optimizer_parents": info,
+            "archive_seconds": time.monotonic() - started,
+        },
+    )
 
 
 def forecast():
@@ -59,6 +96,9 @@ def forecast():
         forecast_with_eval_and_overhead=spent + remaining + 3000,
     )
     save(OUT / "forecast.json", result)
+    save(
+        OUT / "forecasts" / f"{horizon('mixed'):05d}-{horizon('twin'):05d}.json", result
+    )
     return result
 
 
@@ -70,6 +110,7 @@ def main():
     if not read(OUT / "drift.json")["decision"].startswith("Proceed"):
         raise ValueError("unqualified")
     while min(horizon(a) for a in ("mixed", "twin")) < target:
+        preserve_common()
         arm = min(("mixed", "twin"), key=horizon)
         if forecast()["spent"] > 21000:
             break
@@ -106,6 +147,7 @@ def main():
                 or "DevelopmentLimit" not in r.get("reason", "")
             ):
                 raise RuntimeError(r)
+    preserve_common()
     forecast()
 
 
