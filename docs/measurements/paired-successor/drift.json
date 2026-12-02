@@ -1,0 +1,145 @@
+{
+  "a": {
+    "loss": [
+      0.4703540736809373,
+      0.36353511665947735,
+      0.25633036612998694,
+      0.4425893349107355,
+      0.2750773040752392,
+      0.14738146416493692,
+      0.1427833655543509,
+      0.01544120744074462
+    ],
+    "scores": {
+      "full": {
+        "correct": 16,
+        "n": 16,
+        "mean_gold_logp": -0.04232132434844971
+      },
+      "gdn": {
+        "correct": 0,
+        "n": 16,
+        "mean_gold_logp": -28.46423888206482
+      }
+    }
+  },
+  "b": {
+    "loss": [
+      0.4703540736809373,
+      0.3654507885221392,
+      0.2603081953711808,
+      0.43878891272470355,
+      0.26017159869661555,
+      0.14093755072099157,
+      0.13654773374582874,
+      0.013423942051304039
+    ],
+    "scores": {
+      "full": {
+        "correct": 16,
+        "n": 16,
+        "mean_gold_logp": -0.04108572006225586
+      },
+      "gdn": {
+        "correct": 0,
+        "n": 16,
+        "mean_gold_logp": -28.363360285758972
+      }
+    }
+  },
+  "restart": {
+    "loss": [
+      0.4703540736809373,
+      0.36084543517790735,
+      0.2681704305578023,
+      0.4338788415188901,
+      0.2833629284868948,
+      0.1446147914393805,
+      0.1513486960393493,
+      0.01386705604090821
+    ],
+    "scores": {
+      "full": {
+        "correct": 16,
+        "n": 16,
+        "mean_gold_logp": -0.041402220726013184
+      },
+      "gdn": {
+        "correct": 0,
+        "n": 16,
+        "mean_gold_logp": -28.211970925331116
+      }
+    },
+    "mid_restore": {
+      "parent": "a12/drift-restart",
+      "manifest": "9220c7d8aa0b9eced095ef92788d262d0da18094c1b4c96b96f2d55b0e5813cd",
+      "step": 8,
+      "fingerprints": {
+        "adapter": "585956d4a5497cf19988b7bbbd7f17a264b5f63fec4b2b5b037bfafadd4dc0db",
+        "optimizer": "63f2f5e4c4f8ad160931241cd24e96f9119067669766d8eec31e2dc7eb353193"
+      },
+      "logits": "aa6768a17ad8ac4888ccc5c517d17023b8cc4dacae8b0f21bfc306e95a1bf516",
+      "next_ids": [
+        "5f9fe1e511777e47ae96716f39af32a035995efca632205661e011fe72381330",
+        "70a06292917765f6860e6ec59bdd393876ddb08bdc9a2e1a155cd0548e7324b4",
+        "62dc6b79c65476f5a5451d4469e27db0f16f5891b01768cf80a5fc8a7ab7eec6",
+        "69488699297029879d619c67b70fabefbabde870fc5ee656d47ae2f2bdbb48e7"
+      ],
+      "rollback": false
+    }
+  },
+  "reference": {
+    "loss": [
+      0.4732504915446043,
+      0.3603950338438153
+    ],
+    "scores": {
+      "full": {
+        "correct": 16,
+        "n": 16,
+        "mean_gold_logp": -0.021372437477111816
+      },
+      "gdn": {
+        "correct": 0,
+        "n": 16,
+        "mean_gold_logp": -19.31392991542816
+      }
+    }
+  },
+  "a-b": {
+    "max_training_loss_difference": 0.01490570537862368,
+    "max_gold_logp_difference": 0.6568870544433594,
+    "greedy_changes": 0,
+    "correctness_changes": 0
+  },
+  "a-restart": {
+    "max_training_loss_difference": 0.011840064427815378,
+    "max_gold_logp_difference": 0.5873508453369141,
+    "greedy_changes": 0,
+    "correctness_changes": 0
+  },
+  "b-restart": {
+    "max_training_loss_difference": 0.02319132979027927,
+    "max_gold_logp_difference": 0.6396083831787109,
+    "greedy_changes": 0,
+    "correctness_changes": 0
+  },
+  "parent": {
+    "parent": "a12/drift-parent",
+    "manifest": "934417857015d6a3810b94e851c9d1971f69b1dca000bca129deafb90fd89583",
+    "step": 4,
+    "fingerprints": {
+      "adapter": "cae7b7789476836b61f6ffd7a863686f2630b93802064dfca68c96009e435143",
+      "optimizer": "e2670ca0de798085c74090ae74301e5833b2f6500f9ec33bd2a5573d0ab14de4"
+    },
+    "logits": "1e353ebcac26d99010457d622a11e1a8f15cc286d1ff847b7b5ef35dd5f7bf4e",
+    "next_ids": [
+      "a1f9a5975fc434247c198a3a32422e75df356d1b4f5f7f81e55bec43d58eb43a",
+      "2ce6e5c7b02a5d0c0d464c15568a78543883a92151e40b8379f1fa106fb04093",
+      "58e576dfedf5ab6d8517e1858a0f78d6da9e84a8bc2bdf2f460855cf768f51d9",
+      "a18fba16a6db325b411d822385d038940e2ffd5673caaee053912ff8d9bca804"
+    ],
+    "rollback": false
+  },
+  "decision": "Proceed with one exploratory paired seed under A12 restored-state criteria."
+}
