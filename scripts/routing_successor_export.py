@@ -9,7 +9,7 @@ from scripts.routing_successor import WORK
 from scripts.routing_successor_data import ROOT, OUT
 
 
-def main():
+def export():
     release = Path("adapters/routing-successor")
     release.mkdir(exist_ok=True, parents=True)
     store = Store(root=WORK / "store")
@@ -50,5 +50,63 @@ def main():
     save(release / "release.json", checks)
 
 
+def example(arm):
+    import mlx.core as mx
+    from mlx.utils import tree_flatten
+    from loopqwen.v3 import features
+    from scripts.loopqwen_n1 import exemplars
+    from scripts.middle_depth_budget import worker
+    from scripts.native_pair_probe import schema, fingerprint
+    from scripts.routing_successor import BUDGET, install, manifest, decode
+    from scripts.routing_successor_data import score
+
+    release = Path("adapters/routing-successor")
+    meta = read(release / "release.json")[arm]
+    file = release / (arm + ".safetensors")
+    assert digest(file) == meta["sha"]
+    with worker("routing", "release-" + arm, root=OUT, budgets=BUDGET) as guard:
+        frozen = features.Frozen()
+        text = frozen.text
+        install(text)
+        tensors = mx.load(str(file))
+        assert schema(tensors) == schema(
+            dict(tree_flatten(text.trainable_parameters()))
+        )
+        text.load_weights(list(tensors.items()), strict=False)
+        text.eval()
+        assert fingerprint(text.trainable_parameters()) == meta["adapter"]
+        item = next(
+            r
+            for r in manifest("development")
+            if r["depth"] == read(ROOT / "pilot.json")["stage"]
+        )
+        result = decode(
+            text,
+            frozen.tokenizer,
+            exemplars("answer") + item["prompt"],
+            int(arm[1]),
+            "answer",
+            guard,
+        )
+        save(
+            OUT / "release-example" / (arm + ".json"),
+            dict(
+                item=item["id"],
+                adapter=meta["sha"],
+                gold=item["gold"],
+                prediction=result,
+                score=score(result["text"], item["instance"]["nodes"], item["trace"]),
+            ),
+        )
+
+
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--verify", choices=["k1", "k2"])
+    a = ap.parse_args()
+    if a.verify:
+        example(a.verify)
+    else:
+        export()
