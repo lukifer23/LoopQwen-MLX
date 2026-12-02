@@ -1,5 +1,10 @@
 # Research ledger
 
+## A12 · exact restore and finite native drift
+
+The original A10 replay gate remains recorded. A12 restored the same step-four parent into three native mixed-carry continuations and split one again at step eight. Immediate tensor fingerprints and next-token logits matched at restore. Across eight new six-fact worlds, their edits and both cache regimes, all 32 greedy predictions agreed at step twelve. The maximum gold-code log probability difference was 0.657 nats between uninterrupted trajectories and 0.587–0.640 between uninterrupted and restarted trajectories. The frozen production curriculum and six-hour budget advanced to one exploratory paired fit. Full-document routing has a separate registration and budget. [Drift receipt](measurements/paired-successor/drift.json) · [Successor registration](../research/diagnostics/paired-successor/registration.md)
+
+
 ## December 2 · native writer and reader
 
 The original n1 adapter recovered 41/48 four-digit codes at six facts only when it both wrote and read the GDN state. Both crossed interfaces and untouched Base recovered zero. A fresh same-checkpoint replication gave 22/24. Crossing KV and GDN sources redirected the tuned reader toward the recurrent donor, frequently yielding neither code. [Evidence, costs and restore](NATIVE_HANDOFF.md)
