@@ -1,0 +1,15 @@
+{
+  "purpose": "Development-only paired throughput and independent process restart qualification. No acquisition decision from these updates.",
+  "init_seed": 31031, "data_seed": 31033, "eval_seed": 31039,
+  "curriculum": [[1,1],[1,2],[1,4],[2,4],[3,4],[6,4],[12,4]],
+  "probe_stage_by_step": [0,0,2,3,4,5,6,6,5,4,6,5],
+  "production_stage_last_updates_proposed": [100,300,650,1000,1500,2000,5000],
+  "probe_updates": 12, "interruption_after": 6, "accum": 4,
+  "objectives": ["carry","full","carry","full"],
+  "twin_objective": "always full",
+  "rank": 16, "scale": 2, "learning_rate": 0.00001, "clip_norm": 1.0, "weight_decay": 0,
+  "horizon_decision": "12 real mixed uninterrupted versus 6+6 independent processes, same first 12 twin episodes. Exact adapter, optimizer, RNG, next 4 episode IDs and greedy outputs required. Estimate stage-specific synchronized cost and reserve startup, checkpoint and evaluation costs. Pilot would use 5000 updates per arm. Forecast above six hours including failed attempts defers the pair. No truncation to claim a negative acquisition outcome.",
+  "max_probe_worker_seconds": 600, "max_pair_seconds": 21600,
+  "stop": "Shared lease and hardware guards, check every microbatch. A pressure interruption requires a sustained healthy window of 60 seconds and at most two retries. Failure of exact replay blocks fitting. Stage index is a pure function of the global step. Exact lengths only.",
+  "evaluation": "Greedy eight-token strict decoder on one fresh six-unit counterfactual development pair keyed by eval_seed and global step. Full and GDN only; no exemplars. Evaluation and checkpoint frequency have no effect on training examples."
+}
