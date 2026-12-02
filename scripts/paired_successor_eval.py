@@ -28,14 +28,26 @@ def export(arm):
         raise ValueError("bad optimizer pair")
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "gen"
-        s.materialize(gens[0]["manifest"], p)
-        st = read(p / "state.json")
+        counterpart = "twin" if arm == "mixed" else "mixed"
+        if gens[0]["step"] == s.generations("a12/" + counterpart)[0]["step"]:
+            manifest = gens[0]["manifest"]
+            s.materialize(manifest, p)
+            st = read(p / "state.json")
+            source = p / "adapter.safetensors"
+        else:
+            paired = s.generations("a12/matched-adapters")
+            if not paired:
+                raise ValueError("No common recoverable horizon")
+            manifest = paired[0]["manifest"]
+            s.materialize(manifest, p)
+            st = read(p / (arm + ".json"))
+            source = p / (arm + ".safetensors")
         target = RELEASE / f"{arm}-{st['step']}.safetensors"
         target.parent.mkdir(parents=True, exist_ok=True)
-        if digest(p / "adapter.safetensors") != st["sha"]["adapter"]:
+        if digest(source) != st["sha"]["adapter"]:
             raise ValueError("saved artifact")
         if not target.exists():
-            shutil.copyfile(p / "adapter.safetensors", target)
+            shutil.copyfile(source, target)
         assert digest(target) == st["sha"]["adapter"]
         save(
             RELEASE / (arm + ".json"),
@@ -48,6 +60,7 @@ def export(arm):
                 init=st["init"],
                 optimizer=st["sha"]["optimizer"],
                 generations=gens,
+                source_manifest=manifest,
                 base="98a608c74cfb5ca1beb41c33f76dfd119e5e69eeefabda089eb2c077eac23617",
             ),
         )
