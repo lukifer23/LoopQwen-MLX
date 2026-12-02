@@ -651,3 +651,36 @@ curriculum stage restored) to **5,000 updates** (reduced from 6,000 after the ch
 5,000. The no-exemplar Base baseline in the identical evaluation format (needed for the full-cache bar) and the registered
 label-shuffle control (800 updates, same recipe, answers unrelated to the prefix) are run in the same window. A8's experiment allowance
 (7,200 s) is raised to 9,500 s for this continuation and its controls, inside the lineage's approved training ceiling.
+
+
+## A9 (2 December 2026): lineage n2, twin and cost test for the carried native state
+
+Frozen before any n2 outcome. Motivated by the retrofit literature review
+(`docs/LOOPQWEN_RELATED_WORK_2026.md`): n1 lacked a same-recipe twin, an equal-cost comparison and a
+benchmark retention test with a margin.
+
+**Arms** (identical LoRA, rank 16, scale 2, keys as n1, lr 1e-5, accumulation 4, seed 1, 2,500 updates,
+identical recall-episode stream and curriculum-stage schedule):
+- **T (twin):** all four episodes per update trained with the *full* cache (prefix kept), loss on the answer.
+- **M (mixed carry):** per update two episodes with the carry loss (GDN state only, empty KV) and two with
+  the full-cache loss. The adaptive curriculum advances on the carry-loss history; its stage-change steps are
+  recorded and replayed for T.
+- **C (reference only):** the n1 carry-only checkpoint at 5,000 updates, evaluated with the same code.
+- **Base:** adapters off.
+
+**Evaluation** (frozen pair seeds, 60 pairs per size, sizes 3/6/12/24/48 units, final checkpoints; 3/6/12/24 also at
+update 1,250): own-correct for conditions full, kv_only, gdn_only, none and donor-follow for gdn_donor. Retention:
+the 600-item multiple-choice panel `research/diagnostics/loopqwen-n2/mc_panel.json` (first 300 ARC-Challenge and first
+300 SciQ items), length-normalised log-likelihood, paired item bootstrap (10,000, seed 31027).
+Cost: measured bytes of the serialised state versus the KV cache at each size, and the answer-step latency from each.
+
+**Bars** (decided before running):
+- **H1** carry training is what installs state recall: T gdn_only <= 10% at N=6, and M gdn_only >= 50% at N=6 and >= 40 points above T (the bar is lower than n1's 80% because M spends half its updates on the carry loss and runs 2,500 updates; n1's carry-only run reached 70% at 3,000).
+- **H2** the mixed objective keeps full-cache ability: M full-cache own-correct at N=12 >= T's minus 10 points.
+- **H3** retention: lower 95% bound of (arm - Base) on the panel > -3 points, for M and for T.
+- **H4** cost: at the first size whose KV bytes exceed the state bytes, M gdn_only >= 50%.
+- Donor-follow and shuffle-style controls are inherited from n1 and are not re-run.
+
+**Stop rules.** Ordinary-QA guard < 0.40 stops an arm (reported); train ledger ceiling 16,200 s and measure ceiling
+7,200 s in a separate n2 ledger; one seed per arm, so no claim is made about seed variance; an arm that misses a bar is
+reported as missed, not repaired in this lineage.
