@@ -376,6 +376,42 @@ def fit(text, tok, k, guard):
             records = []
 
 
+def verify_fitted_cache(text, tok, k, arm):
+    text.eval()
+    r = next(
+        r
+        for r in manifest("development")
+        if r["depth"] == read(OUT / "band.json")["depth"]
+    )
+    ids = tok.encode(r["prompt"])
+    full = logits(text, ids, k, new_cache(text, k))
+    mx.eval(full)
+    checks = []
+    if k == 1:
+        stock = text(mx.array([ids]), cache=text.make_cache())[:, -1:].astype(
+            mx.float32
+        )
+        assert float(mx.abs(stock - full).max()) == 0
+    for chunk in (1, 13):
+        cache = new_cache(text, k)
+        for i in range(0, len(ids), chunk):
+            cached = logits(text, ids[i : i + chunk], k, cache)
+            mx.eval(cached)
+        delta = relative(cached, full)
+        assert delta["relative_rms"] < 0.05
+        checks.append(
+            {
+                "chunk": chunk,
+                "greedy_equal": int(mx.argmax(full)) == int(mx.argmax(cached)),
+                **delta,
+            }
+        )
+    save(
+        OUT / "trained-cache" / (arm + ".json"),
+        {"item": r["id"], "length": len(ids), "k": k, "checks": checks},
+    )
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument(
@@ -429,6 +465,8 @@ def main():
                     fingerprint(text.trainable_parameters())
                     == read(p / "state.json")["adapter"]
                 )
+        if a.arm != "base":
+            verify_fitted_cache(text, tok, k, a.arm)
         d = read(OUT / "band.json")["depth"]
         text.eval()
         eval_cases(
