@@ -154,9 +154,9 @@ def analyze():
                     "conflicting": sum(z[2]["conflicting"] for z in terms),
                 }
                 if query == 0:
-                    summary["mean_own_minus_donor_logp"] = float(
-                        np.mean([z[1] for z in terms])
-                    )
+                    group_odds = np.array([z[1] for z in terms]).reshape(len(groups), 2).mean(axis=1)
+                    summary["mean_own_minus_donor_logp"] = float(group_odds.mean())
+                    summary["paired_log_odds_ci"] = ci(group_odds)
                 conditions[label][f"{query}/{reader}/{cond}"] = summary
                 if query == 0 and cond.endswith("_writer"):
                     matrix[label][cond.split("_")[0] + "->" + reader] = {

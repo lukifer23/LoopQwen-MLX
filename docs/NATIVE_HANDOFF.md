@@ -9,6 +9,8 @@ On 24 fresh six-fact worlds and their single-code edits, the tuned writer and re
 | Tuned → Base | 0/48 | 0/24 | 0/24 | 0/24 |
 | Tuned → tuned | 41/48 | 12/24 | 6/24 | 22/24 |
 
+The crossed interfaces also carried a weaker discriminative signal. Forced scoring with a Base writer and tuned reader favored the correct code over the edited alternative by 1.44 nats (world-paired 95% interval 0.79–2.22), and by 0.93 (0.45–1.47) on replication. With a tuned writer and Base reader the corresponding means were 1.06 and 1.45. The tuned endpoint gave 26.59 and 25.91. This distinguishes access to edit information when both answers are supplied for scoring from unaided generation of an exact code.
+
 The six-fact advantage over Base was +85.4 percentage points (world-paired bootstrap 95% interval +72.9 to +95.8). The registered six-fact bar passed. Twenty-four facts remained unseen in training and missed the 50% stress target. The replication varies worlds and positions using the same checkpoint.
 
 | Six-fact conflict, KV(A) + GDN(B), both directions | KV answer | GDN answer | Neither | Mean log P(KV code) − log P(GDN code) |
@@ -71,3 +73,9 @@ The example asks for Unit 64 after dropping prefix KV. The published development
 
 [Pre-registration](../research/diagnostics/native-handoff/amendment.md) · [Ordered prompts and token IDs](../research/diagnostics/native-handoff/pairs.jsonl) · [Item-level data](measurements/native-handoff/groups) · [Grouped analysis](measurements/native-handoff/analysis.json)
 
+
+## Paired fitting and policy prerequisites
+
+The initial 12-update test used exactly the same initialized rank-16 tensors and the same ordered episodes in both training arms. A continuous mixed run and two six-update mixed invocations matched the four initial losses; their adapter and optimizer tensors differed by the end of step six, before interruption. At step twelve the development decodes differed. This is a reproducibility failure on real MLX updates and leaves the matched-control acquisition result unresolved. [Probe receipts](measurements/native-pair-probe) · [Investigation protocol](../research/diagnostics/native-handoff/replay-investigation.md)
+
+Full-history Base scored 0/64 strict HOLD/RELEASE answers on the one-entity policy development task. All answers ended with a period. Ignoring just that period post hoc recovered 28/64 answers and 4/32 complete counterfactual pairs, below the 60% pair requirement. A simple color-overlap rule got 48/64 and 16/32 pairs. Full-history comprehension failed before a learned policy handoff could be interpreted. The sealed confirmation panel was left unread by the model. [Raw outputs and input ablations](measurements/native-policy/development.json) · [Scorer sensitivity](measurements/native-policy/diagnosis.json)
