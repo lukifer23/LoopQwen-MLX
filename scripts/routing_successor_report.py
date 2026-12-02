@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 import numpy as np
 from loopqwen.io import read, save
 from scripts.paired_successor_report import ci
-from scripts.routing_successor_data import OUT
+from scripts.routing_successor_data import OUT, rows
 
 
 def main():
@@ -75,6 +75,31 @@ def main():
                 groups=len(data),
             )
         result[split] = dict(summary=summary, k2_minus=differences)
+    result["relabel"] = {}
+    pairs = {r["id"]: r for r in rows("relabel")}
+    for arm in arms:
+        originals = {r["id"]: r["results"]["answer"] for r in ds[arm]}
+        edited = [read(f) for f in (OUT / "relabel" / arm).glob("*.json")]
+        assert len(edited) == 12
+        equivariant = both = 0
+        for r in edited:
+            item = pairs[r["id"]]
+            orig = originals[item["source"]]
+            edit = r["results"]["answer"]
+            # The permutation maps each originally printed label to its successor.
+            new_labels = item["instance"]["nodes"]
+            old_labels = new_labels[-1:] + new_labels[:-1]
+            mapping = dict(zip(old_labels, new_labels))
+            equivariant += (
+                orig["pick"] in mapping and mapping[orig["pick"]] == edit["pick"]
+            )
+            both += orig["correct"] and edit["correct"]
+        result["relabel"][arm] = {
+            "worlds": len(edited),
+            "equivariant": equivariant,
+            "both_correct": both,
+            "edited_correct": sum(r["results"]["answer"]["correct"] for r in edited),
+        }
     save(OUT / "result.json", result)
 
 
