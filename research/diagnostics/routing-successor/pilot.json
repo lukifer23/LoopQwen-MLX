@@ -1,0 +1,39 @@
+{
+  "updates": 300,
+  "stage": 3,
+  "per_arm_price": {
+    "k1": [
+      0.2945323339990864,
+      0.23330420900128956,
+      0.18301116700058628,
+      0.19446991699987848,
+      0.239510417000929,
+      0.20833149999998568,
+      0.19586633300059475,
+      0.19135100000130478
+    ],
+    "k2": [
+      0.28552004099947226,
+      0.2974481660003221,
+      0.22818291600015073,
+      0.2457125000000815,
+      0.23022250000030908,
+      0.2628300839987787,
+      0.2503741250002349,
+      0.24489983300009044
+    ]
+  },
+  "measured_max_pair_update_seconds": 0.5919804999994085,
+  "prior_charged_s": 59.061696000000666,
+  "reserve_eval_and_overhead_s": 1036.8118669305802,
+  "overall_budget_s": 3600,
+  "initial_seed": 41051,
+  "shuffle_seed": 41053,
+  "lr": 1e-05,
+  "rank": 16,
+  "scale": 2,
+  "clip": 1,
+  "training": "One complete document per update, zero exemplars at fit, odd answer-only targets and even worked trace plus FINAL targets. Shared order and all supervised tokens. Evaluate with the same three mode-specific exemplars in every arm.",
+  "k2": "Apply h+(G(h)-h)/2 on each of two shared-block visits; K1 full original block. No bridge parameters.",
+  "group_manifest": "0ca5873a9a1631f8d83e3ade3ae811c7bd55afceeda9b15697a479b4e5d53f03"
+}
