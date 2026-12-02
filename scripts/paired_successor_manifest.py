@@ -33,6 +33,19 @@ def main():
     with gzip.open(path, "rt") as f:
         items = [json.loads(s) for s in f]
     assert len(items) == 20000
+    from scripts.native_handoff_panel import identity
+
+    seen = {row["prefix"] for row in items}
+    split_prefixes = {}
+    for tag in ("drift", "confirmation", "conflict"):
+        prefixes = {
+            identity(ids)
+            for line in (ROOT / (tag + ".jsonl")).read_text().splitlines()
+            for ids in json.loads(line)["prefix"]
+        }
+        assert not (prefixes & seen), tag
+        split_prefixes[tag] = len(prefixes)
+        seen.update(prefixes)
     result = {}
     for arm in ("mixed", "twin"):
         chunks = [read(f) for f in sorted((OUT / "train" / arm).glob("*.json"))]
@@ -55,7 +68,11 @@ def main():
         assert result["twin"]["init"] == result["mixed"]["init"]
     save(
         OUT / "manifest-audit.json",
-        dict(enrollment=hashlib.sha256(path.read_bytes()).hexdigest(), arms=result),
+        dict(
+            enrollment=hashlib.sha256(path.read_bytes()).hexdigest(),
+            arms=result,
+            heldout_unique_prefixes=split_prefixes,
+        ),
     )
 
 
