@@ -13,7 +13,7 @@ The two routing fits completed 300 matched updates each with 1,556,480 shared tr
 
 The original n1 adapter recovered 41/48 four-digit codes at six facts only when it both wrote and read the GDN state. Both crossed interfaces and untouched Base recovered zero. A fresh same-checkpoint replication gave 22/24. Crossing KV and GDN sources redirected the tuned reader toward the recurrent donor, frequently yielding neither code. [Evidence, costs and restore](NATIVE_HANDOFF.md)
 
-**Serving and replication.** Across 32 explicit-code queries, tuned GDN recovered 18, exact token replay recovered 29, and a keyed text store recovered all 32. A fixed-order native training path reproduced a resumed update. Its measured 5,000-update mixed/twin forecast was 11.11 hours before evaluation, above the six-hour ceiling. Full-history Base solved 0/32 strict work-order pairs and 4/32 after allowing a final period on development. Retention, natural-text transfer and recurrent depth remain open. [Serving measurements and stop decisions](NATIVE_HANDOFF.md#what-the-saved-history-buys)
+**Serving and replication.** Across 32 explicit-code queries, tuned GDN recovered 18, exact token replay recovered 29, and a keyed text store recovered all 32. A fixed-order native training path reproduced a resumed update. Its measured 5,000-update mixed/twin forecast was 11.11 hours before evaluation, above the six-hour ceiling. Full-history Base solved 0/32 strict work-order pairs and 4/32 after allowing a final period on development. That earlier study left ordinary retention, natural-text transfer and depth on a carried policy untested. [Serving measurements and stop decisions](NATIVE_HANDOFF.md#what-the-saved-history-buys)
 
 ## LoopQwen v2.1
 
