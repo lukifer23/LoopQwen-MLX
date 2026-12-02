@@ -86,6 +86,8 @@ def main():
         choices=[
             "primitives",
             "native-parent",
+            "reference-price-mixed",
+            "reference-price-twin",
             "reference-continuous",
             "reference-resume",
         ],
@@ -149,6 +151,8 @@ def main():
         }
         records = []
         end = 7 if a.mode == "native-parent" else 2
+        if a.mode.startswith("reference-price"):
+            end = cfg["probe_updates"]
         for step in range(start + 1, end + 1):
             mx.random.seed(cfg["init_seed"] + step)
             grads = None
@@ -159,7 +163,8 @@ def main():
             for i in range(4):
                 row, tokens = episode(net, cfg, step, i)
                 ids.append(row["id"])
-                loss, g = vg[row["mixed_objective"]](net.text, *tokens)
+                objective = "full" if a.mode == "reference-price-twin" else row["mixed_objective"]
+                loss, g = vg[objective](net.text, *tokens)
                 mx.eval(loss, g)
                 losses.append(float(loss))
                 grads = g if grads is None else tree_map(lambda a, b: a + b, grads, g)
@@ -173,6 +178,7 @@ def main():
             next_ids = [episode(net, cfg, step + 1, i)[0]["id"] for i in range(4)]
             r = {
                 "step": step,
+                "stage": row["stage"],
                 "episodes": ids,
                 "losses": losses,
                 "rolling_loss": rolling,
