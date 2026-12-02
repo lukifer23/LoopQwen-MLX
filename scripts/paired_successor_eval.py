@@ -114,6 +114,11 @@ def main():
     with worker(
         "pair", a.action + "-" + a.arm, root=OUT, budgets={"pair": 21600}
     ) as guard:
+        if (
+            digest(features.BASE / "model.safetensors")
+            != "98a608c74cfb5ca1beb41c33f76dfd119e5e69eeefabda089eb2c077eac23617"
+        ):
+            raise ValueError("certified Base payload mismatch")
         net = native.Native(features.Frozen())
         sha = restore(net, a.arm)
         if a.action == "retention":
@@ -128,7 +133,7 @@ def main():
         for i in range(0, len(items), 8 if a.action == "retention" else 1):
             batch = items[i : i + (8 if a.action == "retention" else 1)]
             f = dest / f"{i:04d}.json"
-            if f.is_file():
+            if f.is_file() and a.action != "example":
                 old = read(f)
                 if old["adapter"] != sha or old["ids"] != [v["id"] for v in batch]:
                     raise ValueError("shard identity")
