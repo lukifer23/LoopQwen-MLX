@@ -70,7 +70,7 @@ def install(text):
 
 def logits(text, ids, k, cache):
     h = hidden(text, mx.array([ids]), k, cache)
-    return train.logits_of(text, h[:, -1:]).astype(mx.float32)
+    return train.logits_of(text, h)[:, -1:].astype(mx.float32)
 
 
 def decode(text, tok, prompt, k, mode, guard):
@@ -391,6 +391,9 @@ def verify_fitted_cache(text, tok, k, arm):
     full = logits(text, ids, k, new_cache(text, k))
     mx.eval(full)
     checks = []
+    hidden_doc = hidden(text, mx.array([ids]), k, new_cache(text, k))
+    shortcut = train.logits_of(text, hidden_doc[:, -1:]).astype(mx.float32)
+    head_difference = relative(shortcut, full)
     if k == 1:
         stock = text(mx.array([ids]), cache=text.make_cache())[:, -1:].astype(
             mx.float32
@@ -412,32 +415,49 @@ def verify_fitted_cache(text, tok, k, arm):
         )
     save(
         OUT / "trained-cache" / (arm + ".json"),
-        {"item": r["id"], "length": len(ids), "k": k, "checks": checks},
+        {
+            "item": r["id"],
+            "length": len(ids),
+            "k": k,
+            "checks": checks,
+            "last_only_vs_full_head": head_difference,
+        },
     )
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument(
-        "action", choices=["development", "qualify", "price", "fit", "evaluate"]
+        "action",
+        choices=[
+            "development",
+            "qualify",
+            "price",
+            "fit",
+            "evaluate",
+            "stock-development",
+        ],
     )
     ap.add_argument("--arm", choices=["base", "k1", "k2", "k2-off"], default="base")
     a = ap.parse_args()
     with worker("routing", a.action + "-" + a.arm, root=OUT, budgets=BUDGET) as guard:
         f = features.Frozen()
         text, tok = f.text, f.tokenizer
-        if a.action == "development":
+        if a.action in ("development", "stock-development"):
             text.eval()
             eval_cases(
                 text,
                 tok,
                 1,
-                "development",
+                "stock-development",
                 [("development", i) for i in range(1, 5)],
                 "base",
                 guard,
             )
-            choose()
+            if not (OUT / "band.json").exists():
+                raise ValueError(
+                    "The original band selection is archived. Score the fixed development grid only."
+                )
             return
         if a.action == "qualify":
             qualify(text, tok, guard)
@@ -477,14 +497,16 @@ def main():
             text,
             tok,
             k,
-            "confirmation",
+            "stock-confirmation",
             [("primary", d), ("unseen", d + 1), ("wording", d)],
             a.arm,
             guard,
             ("answer",) if a.arm == "k2-off" else ("answer", "trace"),
         )
 
-        eval_cases(text, tok, k, "relabel", [("relabel", d)], a.arm, guard, ("answer",))
+        eval_cases(
+            text, tok, k, "stock-relabel", [("relabel", d)], a.arm, guard, ("answer",)
+        )
 
 
 if __name__ == "__main__":

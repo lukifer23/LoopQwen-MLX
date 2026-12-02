@@ -10,7 +10,7 @@ from scripts.routing_successor_data import OUT, rows
 def main():
     arms = ("base", "k1", "k2", "k2-off")
     ds = {
-        a: [read(p) for p in sorted((OUT / "confirmation" / a).glob("*.json"))]
+        a: [read(p) for p in sorted((OUT / "stock-confirmation" / a).glob("*.json"))]
         for a in arms
     }
     assert ds["k2"] and all(
@@ -79,7 +79,7 @@ def main():
     pairs = {r["id"]: r for r in rows("relabel")}
     for arm in arms:
         originals = {r["id"]: r["results"]["answer"] for r in ds[arm]}
-        edited = [read(f) for f in (OUT / "relabel" / arm).glob("*.json")]
+        edited = [read(f) for f in (OUT / "stock-relabel" / arm).glob("*.json")]
         assert len(edited) == 12
         equivariant = both = 0
         for r in edited:
