@@ -41,3 +41,23 @@ Reanalysis confirmed that all 39 archived six-fact continuations matching neithe
 
 The approximate search covered 135 of 9,000 legal codes (1.5%) per case: both sources, the five other live codes and 128 unrelated codes. The donor ranked first in the subset 13/16 times; the remaining ranks were 2, 5 and 8. Candidates were supplied only after free generation. A conflicting state has two proposed answers and neither is designated the task target. [Raw results](measurements/paired-successor/conflict) · [Grouped analysis](measurements/paired-successor/conflict-result.json)
 
+
+## Restore and reproduce
+
+From a clean checkout on Apple Silicon, restore the certified text export from the pinned Base snapshot. The default snapshot resolver also checks the local Hugging Face cache. Each routing command verifies the released adapter schema and tensor fingerprint and decodes an actual public development document.
+
+```sh
+uv sync --frozen --group figures --group paper
+snapshot=$(.venv/bin/python -c 'from loopqwen.model_loader import local_snapshot; print(local_snapshot())')
+.venv/bin/python -m scripts.middle_depth_portable restore --arm base --snapshot "$snapshot" --out exports/standalone-middle-576/base
+.venv/bin/python -m scripts.routing_successor_export --verify k1
+.venv/bin/python -m scripts.routing_successor_export --verify k2
+.venv/bin/python -m scripts.routing_successor_report
+.venv/bin/python -m scripts.paper_successor_figures routing
+```
+
+The memory worker resumes from the local content store, validates its cursor and tensors and alternates the two production arms. This is the exact continuation command for an interrupted fit.
+
+```sh
+PYTHONHASHSEED=0 .venv/bin/python -m scripts.paired_successor_run
+```
