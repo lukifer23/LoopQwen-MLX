@@ -38,6 +38,8 @@ class CarryGDN(GatedDeltaNet):
     def __call__(self, inputs, mask=None, cache=None):
         if not self.training:
             return super().__call__(inputs, mask, cache)
+        if mask is not None or (cache is not None and cache.lengths is not None):
+            raise ValueError("CarryGDN training requires unpadded exact-length sequences")
         B, S, _ = inputs.shape
         qkv = self.in_proj_qkv(inputs)
         z = self.in_proj_z(inputs).reshape(B, S, self.num_v_heads, self.head_v_dim)
