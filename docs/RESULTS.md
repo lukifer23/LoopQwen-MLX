@@ -5,6 +5,8 @@
 The successor passed its saved-tensor and immediate-output restoration checks. Three native continuations gave identical greedy answers across 32 development cases with finite variation in gold likelihood. The full-history routing development grid selected three moves under its independent rule. Base solved 5/12 original worlds answer-only and 9/12 with a written trace at that depth. K1 matched stock at initialization and the 28-slot K2 decoder retained independent state for its additional four visits. [Production registration](../research/diagnostics/paired-successor/registration.md) · [Routing qualification](measurements/routing-successor/qualification.json)
 
 
+The two routing fits completed 300 matched updates each with 1,556,480 shared trainables. Their adapter file SHA-256 prefixes are `0893216582b6` (K1) and `3dd868c1b70a` (K2). Both retained optimizer generations per lineage passed content verification. [Adapter identities](../adapters/routing-successor/release.json)
+
 ## December 2 · native writer and reader
 
 The original n1 adapter recovered 41/48 four-digit codes at six facts only when it both wrote and read the GDN state. Both crossed interfaces and untouched Base recovered zero. A fresh same-checkpoint replication gave 22/24. Crossing KV and GDN sources redirected the tuned reader toward the recurrent donor, frequently yielding neither code. [Evidence, costs and restore](NATIVE_HANDOFF.md)
