@@ -1,5 +1,6 @@
 """Rebuild the generalist corpora in a clean checkout using verified source bytes only."""
 
+import argparse
 import os
 import subprocess
 import sys
@@ -12,10 +13,13 @@ from scripts.generalist_material import OUT, ROOT
 from scripts.generalist_sources import verify
 
 
-def run():
+def run(extended=False):
     repo = Path.cwd().resolve()
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     manifests = read(ROOT / "upstream-inputs.json")
+    if extended:
+        dialogue = read(ROOT / "trajectory-dialogue-source.json")
+        manifests[dialogue["local"]] = dialogue
     with tempfile.TemporaryDirectory() as tmp:
         checkout = Path(tmp) / "checkout"
         subprocess.run(
@@ -67,13 +71,17 @@ def run():
             ("generalist_retention", "build"),
             ("generalist_distill_data",),
         ]
+        if extended:
+            commands.extend([("generalist_pairs",), ("generalist_trajectory_data",)])
         costs = []
         for stage, *args in commands:
             start = time.monotonic()
             proc = subprocess.run(
                 [sys.executable, "-m", "scripts." + stage, *args],
                 cwd=checkout,
-                env=env,
+                env={**env, "HF_HUB_OFFLINE": "0"}
+                if stage == "generalist_pairs"
+                else env,
                 text=True,
                 capture_output=True,
                 check=False,
@@ -92,6 +100,10 @@ def run():
             "training.jsonl": read(ROOT / "training.json")["sha256"],
             "distill.jsonl": read(ROOT / "distill-data.json")["sha256"],
         }
+        if extended:
+            expected["trajectory.jsonl"] = read(ROOT / "trajectory-data.json")["sha256"]
+            for split, spec in read(ROOT / "preference-data.json")["splits"].items():
+                expected["preferences-" + split + ".jsonl"] = spec["sha256"]
         expected.update(
             {
                 s + ".json": m["sha256"]
@@ -119,10 +131,15 @@ def run():
         if dirty:
             raise ValueError("Regenerated registration differs: " + dirty)
         save(
-            OUT / "clean-inputs.json",
+            OUT / ("clean-trajectory-inputs.json" if extended else "clean-inputs.json"),
             {
                 "commit": commit,
                 "inputs": len(manifests) + 1,
+                "remote_preference_shards": read(ROOT / "preference-data.json")[
+                    "shards"
+                ]
+                if extended
+                else {},
                 "rebuilt": expected,
                 "costs": costs,
                 "scope": "New sparse checkout with individually verified source files, previously enrolled standard-five requests, original field Parquet and pinned local tokenizer. No generated generalist cohort, student release or optimizer state supplied.",
@@ -131,4 +148,10 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--extended",
+        action="store_true",
+        help="Also rebuild preference pairs from the pinned upstream shards and the complete trajectories.",
+    )
+    run(parser.parse_args().extended)

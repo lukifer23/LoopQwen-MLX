@@ -52,6 +52,10 @@ def load_arm(name):
 
 
 def run(arm, split, width=8, protocol="thinking"):
+    if split in ("confirmation", "transfer", "field"):
+        from scripts.generalist_qualification import require_pair
+
+        require_pair(arm)
     pin = (
         read(ROOT / (split + ".json"))
         if split in {"field", "finance-interventions", "training-errors"}

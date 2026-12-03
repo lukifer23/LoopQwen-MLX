@@ -51,6 +51,19 @@ def grade(g, answer):
     raise ValueError(g["grader"])
 
 
+def instruction_flags(instructions):
+    cmd = ["data/standard-five/env/bin/python"]
+    proc = subprocess.run(
+        cmd + ["scripts/generalist_ifeval.py"],
+        input=json.dumps(instructions),
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode:
+        raise RuntimeError(proc.stderr)
+    return json.loads(proc.stdout.strip().splitlines()[-1])
+
+
 def score(arm, split, width=8, protocol="thinking"):
     source = {r["id"]: r for r in read(DATA / (split + ".json"))}
     folder = OUT / "generation" / split / protocol / f"batch-{width}" / arm
@@ -87,16 +100,7 @@ def score(arm, split, width=8, protocol="thinking"):
     if [r["id"] for r in records] != list(source):
         raise ValueError(f"incomplete or misordered panel {len(records)}/{len(source)}")
     if instructions:
-        cmd = ["data/standard-five/env/bin/python"]
-        proc = subprocess.run(
-            cmd + ["scripts/generalist_ifeval.py"],
-            input=json.dumps(instructions),
-            capture_output=True,
-            text=True,
-        )
-        if proc.returncode:
-            raise RuntimeError(proc.stderr)
-        flags = iter(json.loads(proc.stdout.strip().splitlines()[-1]))
+        flags = iter(instruction_flags(instructions))
         for r in records:
             if r["family"] == "instruction-following":
                 flag = next(flags)

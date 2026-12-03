@@ -1,0 +1,58 @@
+{
+  "evaluation_sha256": {
+    "development": "04b599672b39ea1c9546687f377d1c468b4840fc3e84d5f77014515dd0b4d62b",
+    "confirmation": "47c6b0d4e7316f4e2210462a5b9204e525d19bb86bdd2cdafdea4c34d8b70f59",
+    "transfer": "e3f71fea52cbddb2f45dfe36df0294272e2c2e1f692f3eb111fa6b24199713bb",
+    "field": "96c58d7db852a011b333577e09fcc36f7ffad1ab319a0efe117408f15ce09349"
+  },
+  "indexed_width": 32,
+  "evaluation_stride": 8,
+  "scope": "All available fitting rows, including rows beyond released training horizons. Each held prompt is indexed without reading its labels. Training request and target segments are scanned separately at every position. Every shared contiguous span of at least 39 tokens contains an indexed window. Records give the longest detected span per training segment and held request. Shorter, translated, paraphrased and upstream pretraining exposure can escape this check.",
+  "corpora": {
+    "training": {
+      "sha256": "9cc6ea657dca702518cad35a1c9d303c9dd138a412314ba91e9e36c8b4940832",
+      "tokens_scanned": {
+        "p": 2233587,
+        "a": 534745
+      },
+      "matches": [
+        {
+          "training_index": 6647,
+          "training_id": "3b36b559e891362d5ef0a02f9b9b9704ca5e648ddcc2c89d97429d2b36ab8445",
+          "family": "authored-instruction",
+          "part": "a",
+          "split": "development",
+          "held_id": "instruction-following/1999",
+          "training_start": 1,
+          "held_start": 15,
+          "tokens": 68
+        }
+      ]
+    },
+    "distill": {
+      "sha256": "c1cb35975f3211ad0a0254b9fb02947aa2452952212df6d6602f301ab0cc22fc",
+      "tokens_scanned": {
+        "p": 884710,
+        "a": 745453
+      },
+      "matches": []
+    },
+    "preferences-train": {
+      "sha256": "5a00894f67d30166fa1960d637ae41d972990a008120085a1d2d3cdfe96abcc9",
+      "tokens_scanned": {
+        "p": 253618,
+        "chosen": 267842,
+        "rejected": 268218
+      },
+      "matches": []
+    },
+    "trajectory": {
+      "sha256": "f11f3d8a40798963f143089eb5f9f9317b33c39eddee8ba57eaa6503dac6b4bb",
+      "tokens_scanned": {
+        "p": 748132,
+        "a": 1440090
+      },
+      "matches": []
+    }
+  }
+}

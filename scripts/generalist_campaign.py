@@ -13,12 +13,8 @@ from scripts.generalist_operating_point import select
 from scripts.generalist_select import evidence, freeze
 
 
-def campaign(seed):
-    parent = f"distilled-{seed}-4096"
-    arm = select(parent)
-    logroot = Path("outputs/generalist-campaign") / str(seed)
+def commands(logroot, receipt):
     logroot.mkdir(parents=True, exist_ok=True)
-    receipt = OUT / "campaign" / (str(seed) + ".json")
     disposition = read(receipt) if receipt.exists() else []
 
     def run(script, *args):
@@ -54,6 +50,17 @@ def campaign(seed):
         run("evaluate", *args)
         run("score", *args)
         run("content", *args)
+
+    return run, grade
+
+
+def campaign(seed):
+    parent = f"distilled-{seed}-4096"
+    arm = select(parent)
+    run, grade = commands(
+        Path("outputs/generalist-campaign") / str(seed),
+        OUT / "campaign" / (str(seed) + ".json"),
+    )
 
     def preference():
         run("evaluate", arm, "training-errors")
@@ -117,12 +124,6 @@ def campaign(seed):
             run("stalls", "run", name)
 
     def qualification():
-        target = Path("data/research_external/cross-view-teacher/model.safetensors")
-        # The legacy restore acquires the native worker until process exit.
-        subprocess.run(
-            [sys.executable, "-m", "scripts.loopqwen_restore_download", str(target)],
-            check=True,
-        )
         run("judge", "calibrate")
 
     def interim_precision():

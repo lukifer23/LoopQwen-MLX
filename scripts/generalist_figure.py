@@ -149,12 +149,73 @@ def trajectory(dest):
     plt.close(fig)
 
 
+def allowance(dest):
+    arm = "distilled-12031-4096-q8"
+    reports = [
+        read(OUT / "comparison/development" / protocol / (arm + ".json"))
+        for protocol in ("thinking", "thinking-long")
+    ]
+    names = {
+        "commonsense": "Commonsense",
+        "deduction": "Deduction",
+        "financial-reports": "Financial reports",
+        "grade-school-math": "School math",
+        "instruction-following": "Instruction following",
+        "science": "Science",
+        "story-comprehension": "Story comprehension",
+    }
+    fig, axes = plt.subplots(
+        1, 2, figsize=(8.0, 3.35), sharey=True, layout="constrained"
+    )
+    for ax, measure, title in zip(
+        axes, ("primary", "screen"), ("Exact delivery", "Content screen"), strict=True
+    ):
+        ax.axvline(0, color="0.65", lw=0.8)
+        for y, name in enumerate(names):
+            short, long = [r[measure]["families"][name] for r in reports]
+            d, e = [100 * r["gain"] for r in (short, long)]
+            ax.plot([d, e], [y, y], lw=1.4, color="#aabac1")
+            ax.scatter(
+                d,
+                y,
+                s=44,
+                facecolor="white",
+                edgecolor="#29566a",
+                label="Original allowance" if y == 0 else None,
+                zorder=2,
+            )
+            ax.scatter(
+                e,
+                y,
+                s=28,
+                marker="D",
+                color="#9e4728",
+                label="1,024 tokens" if y == 0 else None,
+                zorder=3,
+            )
+        ax.set(
+            xlim=(-50, 105),
+            xticks=(-50, 0, 50, 100),
+            xlabel="Student minus Base (points)",
+        )
+        ax.set_title(title, loc="left", fontsize=11)
+        ax.spines[["top", "right", "left"]].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+    axes[0].set_yticks(range(7), names.values())
+    axes[0].invert_yaxis()
+    axes[0].legend(loc="lower right", fontsize=7, frameon=False)
+    fig.savefig(dest, metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("arm")
     p.add_argument("dest", type=Path)
     args = p.parse_args()
-    if args.arm == "trajectory":
+    if args.arm == "allowance":
+        allowance(args.dest)
+    elif args.arm == "trajectory":
         trajectory(args.dest)
     else:
         plot(args.arm, args.dest)

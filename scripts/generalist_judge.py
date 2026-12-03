@@ -6,6 +6,7 @@ import random
 import re
 import time
 from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
 
 import mlx.core as mx
@@ -108,6 +109,36 @@ def grade(reader, row, reverse):
     }
 
 
+@contextmanager
+def judge_weights():
+    """Restore evicted, reproducible weights for the duration of one exclusive job."""
+    from scripts.loopqwen_restore_download import RECEIPT, restore
+
+    path = Path("data/research_external/cross-view-teacher/model.safetensors")
+    pin = read(RECEIPT)[str(path)]
+    original = path.exists()
+    restore(path, pin)
+    restored = path.stat()
+    try:
+        yield
+    finally:
+        if not original:
+            current = path.lstat()
+            if (
+                current.st_dev,
+                current.st_ino,
+                current.st_size,
+                current.st_mtime_ns,
+            ) != (
+                restored.st_dev,
+                restored.st_ino,
+                restored.st_size,
+                restored.st_mtime_ns,
+            ) or digest(path) != pin["sha256"]:
+                raise ValueError("Temporary judge weights changed during evaluation")
+            path.unlink()
+
+
 def run(stage, candidate):
     cal = stage == "calibrate"
     policy = digest(Path(__file__))
@@ -123,9 +154,12 @@ def run(stage, candidate):
             raise ValueError("Local judge did not qualify on the frozen calibration")
     rows = calibration() if cal else field(candidate)
     start = time.monotonic()
-    with worker(
-        "eval", "judge-" + stage + "-" + candidate, root=OUT, budgets=BUDGET
-    ) as guard:
+    with (
+        worker(
+            "eval", "judge-" + stage + "-" + candidate, root=OUT, budgets=BUDGET
+        ) as guard,
+        judge_weights(),
+    ):
         judge = Reader("strong-4bit")
         mx.eval(judge.text.parameters())
         loaded = time.monotonic()

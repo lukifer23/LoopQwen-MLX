@@ -1,0 +1,62 @@
+{
+  "commit": "e323fa721a3a281f8ff06bc628722070246eddaa",
+  "inputs": 123,
+  "remote_preference_shards": {
+    "data/train-00000-of-00004.parquet": "1e786b456497a193affb29ae8fd489a05654e5fd5c02f2ca47f75679132590bb",
+    "data/train-00001-of-00004.parquet": "c56e2d9edb8c14688c63c3a5a906d445709ec6a197608a9b960308dc03e43044",
+    "data/train-00002-of-00004.parquet": "eedf3371b45a1ede30ba0faa365fef63e3a805cdee22ef55796df63adef6e204",
+    "data/train-00003-of-00004.parquet": "965b56670b72a7926fa6ee754868b4dd4ec941504dda2eed118d7226b58a111e"
+  },
+  "rebuilt": {
+    "training.jsonl": "9cc6ea657dca702518cad35a1c9d303c9dd138a412314ba91e9e36c8b4940832",
+    "distill.jsonl": "c1cb35975f3211ad0a0254b9fb02947aa2452952212df6d6602f301ab0cc22fc",
+    "trajectory.jsonl": "f11f3d8a40798963f143089eb5f9f9317b33c39eddee8ba57eaa6503dac6b4bb",
+    "preferences-train.jsonl": "5a00894f67d30166fa1960d637ae41d972990a008120085a1d2d3cdfe96abcc9",
+    "preferences-validation.jsonl": "2bfb4a7b20a18940b1c9b09904b20fb6fe5caf176fa298d86eecc888bc7bc84e",
+    "development.json": "04b599672b39ea1c9546687f377d1c468b4840fc3e84d5f77014515dd0b4d62b",
+    "confirmation.json": "47c6b0d4e7316f4e2210462a5b9204e525d19bb86bdd2cdafdea4c34d8b70f59",
+    "transfer.json": "e3f71fea52cbddb2f45dfe36df0294272e2c2e1f692f3eb111fa6b24199713bb",
+    "field.json": "96c58d7db852a011b333577e09fcc36f7ffad1ab319a0efe117408f15ce09349",
+    "retention.json": "bb684bd91a3cc104ffcb9b1c78536260265d7180214858b6df7c93317f9d4d5d"
+  },
+  "costs": [
+    {
+      "module": "generalist_material",
+      "arguments": [],
+      "seconds": 12.7436072079945
+    },
+    {
+      "module": "generalist_panel",
+      "arguments": [],
+      "seconds": 2.9120201249970705
+    },
+    {
+      "module": "generalist_field",
+      "arguments": [],
+      "seconds": 2.0179359579997254
+    },
+    {
+      "module": "generalist_retention",
+      "arguments": [
+        "build"
+      ],
+      "seconds": 1.646037749997049
+    },
+    {
+      "module": "generalist_distill_data",
+      "arguments": [],
+      "seconds": 5.3264211250061635
+    },
+    {
+      "module": "generalist_pairs",
+      "arguments": [],
+      "seconds": 51.923747708999144
+    },
+    {
+      "module": "generalist_trajectory_data",
+      "arguments": [],
+      "seconds": 11.1508373329998
+    }
+  ],
+  "scope": "New sparse checkout with individually verified source files, previously enrolled standard-five requests, original field Parquet and pinned local tokenizer. No generated generalist cohort, student release or optimizer state supplied."
+}

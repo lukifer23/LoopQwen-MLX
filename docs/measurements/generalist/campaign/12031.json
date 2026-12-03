@@ -320,5 +320,155 @@
     "returncode": 0,
     "elapsed": 0.7473953329972574,
     "local_log": "outputs/generalist-campaign/12031/compare-distilled-12031-4096-q8-development---protocol-thinking-long.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "distilled-12031-4096-q8",
+      "training-errors"
+    ],
+    "returncode": 0,
+    "elapsed": 181.2547710409999,
+    "local_log": "outputs/generalist-campaign/12031/evaluate-distilled-12031-4096-q8-training-errors.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_mine",
+      "distilled-12031-4096-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 1.2920727919990895,
+    "local_log": "outputs/generalist-campaign/12031/mine-distilled-12031-4096-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_pair_eval",
+      "distilled-12031-4096"
+    ],
+    "returncode": 0,
+    "elapsed": 62.09571033300017,
+    "local_log": "outputs/generalist-campaign/12031/pair_eval-distilled-12031-4096.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_preference_fit",
+      "reference",
+      "--parent",
+      "distilled-12031-4096",
+      "--miner",
+      "distilled-12031-4096-q8",
+      "--seed",
+      "12031",
+      "--until",
+      "512"
+    ],
+    "returncode": 0,
+    "elapsed": 71.12602233399957,
+    "local_log": "outputs/generalist-campaign/12031/preference_fit-reference---parent-distilled-12031-4096---miner-distilled-12031-4096-q8---seed-12031---until-512.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_preference_fit",
+      "fit",
+      "--parent",
+      "distilled-12031-4096",
+      "--miner",
+      "distilled-12031-4096-q8",
+      "--seed",
+      "12031",
+      "--until",
+      "512"
+    ],
+    "returncode": 0,
+    "elapsed": 233.4806727920004,
+    "local_log": "outputs/generalist-campaign/12031/preference_fit-fit---parent-distilled-12031-4096---miner-distilled-12031-4096-q8---seed-12031---until-512.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "preference-12031-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 144.35330870899634,
+    "local_log": "outputs/generalist-campaign/12031/evaluate-preference-12031-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "preference-12031-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 2.716797165994649,
+    "local_log": "outputs/generalist-campaign/12031/score-preference-12031-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "preference-12031-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7142074590010452,
+    "local_log": "outputs/generalist-campaign/12031/content-preference-12031-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "preference-12031-512-q8",
+      "development"
+    ],
+    "returncode": 0,
+    "elapsed": 0.766377250001824,
+    "local_log": "outputs/generalist-campaign/12031/compare-preference-12031-512-q8-development.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention",
+      "preference-12031-512-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 32.270536207994155,
+    "local_log": "outputs/generalist-campaign/12031/retention-preference-12031-512-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_pair_eval",
+      "preference-12031-512",
+      "--parent",
+      "distilled-12031-4096"
+    ],
+    "returncode": 0,
+    "elapsed": 62.09693295800389,
+    "local_log": "outputs/generalist-campaign/12031/pair_eval-preference-12031-512---parent-distilled-12031-4096.log"
   }
 ]
