@@ -1,0 +1,123 @@
+[
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "strong-q4",
+      "development",
+      "--protocol",
+      "native-direct"
+    ],
+    "returncode": 0,
+    "elapsed": 519.5057753750007,
+    "local_log": "outputs/generalist-practical-direct/evaluate-strong-q4-development---protocol-native-direct.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "strong-q4",
+      "development",
+      "--protocol",
+      "native-direct"
+    ],
+    "returncode": 0,
+    "elapsed": 2.2290911250020145,
+    "local_log": "outputs/generalist-practical-direct/score-strong-q4-development---protocol-native-direct.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "strong-q4",
+      "development",
+      "--protocol",
+      "native-direct"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7286277499952121,
+    "local_log": "outputs/generalist-practical-direct/content-strong-q4-development---protocol-native-direct.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "strong-q4",
+      "development",
+      "--protocol",
+      "native-direct",
+      "--control",
+      "base"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7327589590058778,
+    "local_log": "outputs/generalist-practical-direct/compare-strong-q4-development---protocol-native-direct---control-base.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "strong-q4",
+      "development",
+      "--protocol",
+      "native-direct",
+      "--control",
+      "preference-12031-2048-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7358467920057592,
+    "local_log": "outputs/generalist-practical-direct/compare-strong-q4-development---protocol-native-direct---control-preference-12031-2048-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "preference-12031-2048-q8",
+      "development",
+      "--protocol",
+      "native-direct",
+      "--control",
+      "strong-q4"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7343783339965739,
+    "local_log": "outputs/generalist-practical-direct/compare-preference-12031-2048-q8-development---protocol-native-direct---control-strong-q4.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "strong-q4",
+      "development",
+      "--protocol",
+      "native-direct",
+      "--control",
+      "strong-q4",
+      "--control-protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7338264170030016,
+    "local_log": "outputs/generalist-practical-direct/compare-strong-q4-development---protocol-native-direct---control-strong-q4---control-protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_coqa",
+      "strong-q4",
+      "--protocol",
+      "native-direct"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7557322079956066,
+    "local_log": "outputs/generalist-practical-direct/coqa-strong-q4---protocol-native-direct.log"
+  }
+]

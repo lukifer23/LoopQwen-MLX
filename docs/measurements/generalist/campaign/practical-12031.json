@@ -1,0 +1,81 @@
+[
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "strong-q4",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 1329.725536416001,
+    "local_log": "outputs/generalist-campaign/12031/practical/evaluate-strong-q4-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "strong-q4",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 2.321260083001107,
+    "local_log": "outputs/generalist-campaign/12031/practical/score-strong-q4-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "strong-q4",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.749846124999749,
+    "local_log": "outputs/generalist-campaign/12031/practical/content-strong-q4-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "strong-q4",
+      "development"
+    ],
+    "returncode": 0,
+    "elapsed": 527.7234074169974,
+    "local_log": "outputs/generalist-campaign/12031/practical/compare-strong-q4-development.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "preference-12031-2048-q8",
+      "development",
+      "--control",
+      "strong-q4"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7340809160014032,
+    "local_log": "outputs/generalist-campaign/12031/practical/compare-preference-12031-2048-q8-development---control-strong-q4.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_coqa",
+      "strong-q4"
+    ],
+    "returncode": 0,
+    "elapsed": 0.777730582994991,
+    "local_log": "outputs/generalist-campaign/12031/practical/coqa-strong-q4.log"
+  }
+]
