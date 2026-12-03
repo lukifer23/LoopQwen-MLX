@@ -26,14 +26,25 @@ def wait_for_predecessor(pid):
     process.wait()
 
 
-def campaign():
-    previous = read(OUT / "selection/replication.json")
-    if (
-        previous["eligible_for_independent_endpoints"]
-        and confirmations([previous["first"], previous["second"]["arm"]])["passed"]
-    ):
-        print("First campaign qualified for independent evaluation.")
-        return
+def campaign(fit_pair_only=False):
+    if fit_pair_only:
+        first = read(OUT / "selection/12031.json")["selected"]
+        record = confirmations([first, first.replace("-12031-", "-28019-", 1)])
+        first_results = record["arms"][first]
+        if any("missing" in r for r in first_results.values()) or all(
+            r["qualified"] for r in first_results.values()
+        ):
+            raise ValueError(
+                "Starting the other objective early requires a measured first-seed failure of the broad content criterion"
+            )
+    else:
+        previous = read(OUT / "selection/replication.json")
+        if (
+            previous["eligible_for_independent_endpoints"]
+            and confirmations([previous["first"], previous["second"]["arm"]])["passed"]
+        ):
+            print("First campaign qualified for independent evaluation.")
+            return
     root = OUT / "trajectory-campaign"
     receipt = root / "commands.json"
     run, grade = commands(Path("outputs/generalist-trajectory"), receipt)
@@ -89,6 +100,10 @@ def campaign():
         read(OUT / "trajectory-fit" / f"trajectory-{mode}-12031-128.json")["seconds"]
         for mode in ("full", "answer")
     )
+    if fit_pair_only:
+        for mode in ("full", "answer"):
+            train(mode, 12031, 512)
+        return
     arms = paired(512)
     by512 = sum(
         read(OUT / "trajectory-fit" / f"trajectory-{mode}-12031-512.json")["seconds"]
@@ -193,7 +208,12 @@ def campaign():
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--after-pid", type=int)
+    cli.add_argument(
+        "--fit-pair-only",
+        action="store_true",
+        help="Complete the first two registered fits after a measured first-seed domain/content miss, without selecting on new answers.",
+    )
     args = cli.parse_args()
     if args.after_pid is not None:
         wait_for_predecessor(args.after_pid)
-    campaign()
+    campaign(args.fit_pair_only)
