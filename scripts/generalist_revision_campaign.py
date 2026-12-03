@@ -133,6 +133,7 @@ def campaign(phase):
         if not (RELEASE / (name.removesuffix("-q8") + ".safetensors")).exists():
             raise ValueError("A full fitted release is required for development")
         evaluate(name, 12031)
+        run("release_cost", "--revision", mode)
         for installed in [name, "base"] if mode == "contrast" else [name]:
             try:
                 run("stream_service", installed)

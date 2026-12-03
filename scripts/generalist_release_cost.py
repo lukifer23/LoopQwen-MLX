@@ -153,11 +153,86 @@ def average_cost(stage):
     print(tag, first, second, first + second)
 
 
+def revision_cost(mode):
+    name = f"revision-{mode}-12031-2048"
+    arm = name + "-q8"
+    primary = read(OUT / "release-cost/preference-12031-2048-q8.json")
+    average = read(OUT / "release-cost/average-seed-3072.json")
+    parent = {
+        key: sha
+        for key, sha in primary["charges_and_comparisons"].items()
+        if Path(key).parent == OUT / "charges"
+    }
+    parent.update(average["worker_invoices"])
+    extra_jobs = {
+        f"generate-seed-{seed}-3072-q8-seed-proposals-thinking-queued-b8"
+        for seed in (12031, 28019)
+    } | {name}
+    inputs = dict(parent)
+    prepared = {}
+    for p in sorted((OUT / "charges").glob("*.json")):
+        r = read(p)
+        if r["job"] in extra_jobs:
+            prepared.setdefault(r["job"], []).append((p, r))
+    if prepared.keys() != extra_jobs:
+        raise ValueError("Missing verified-corpus preparation invoices")
+    for job, attempts in prepared.items():
+        end = min(r["dispatch"] for _, r in attempts if r["status"] == "finished")
+        for path, row in attempts:
+            if row["dispatch"] <= end:
+                if row["status"] == "running":
+                    raise ValueError(f"Unsettled {job}")
+                inputs[str(path)] = digest(path)
+    by_stage = defaultdict(float)
+    for path, sha in inputs.items():
+        if digest(Path(path)) != sha:
+            raise ValueError(path)
+        r = read(path)
+        stage = (
+            "new_fit"
+            if r["job"] == name
+            else "pair_generation"
+            if r["job"] in extra_jobs
+            else "trained_ancestors"
+        )
+        by_stage[stage] += r["seconds"]
+    total = sum(by_stage.values())
+    service = {}
+    for protocol in ("thinking", "thinking-long"):
+        p = OUT / "comparison/development" / protocol / (arm + ".json")
+        result = read(p)
+        saving = (
+            result["service"]["base_seconds"] - result["service"]["candidate_seconds"]
+        )
+        service[protocol] = {
+            "charge_source": digest(p),
+            "seconds_saved_per_224": saving,
+            "workloads_to_offset_upfront": math.ceil(total / saving)
+            if saving > 0
+            else None,
+        }
+    save(
+        OUT / "release-cost" / (arm + ".json"),
+        {
+            "invoices": inputs,
+            "stages": dict(by_stage),
+            "unique_native_worker_seconds": total,
+            "serving": service,
+            "scope": "Single release from scratch counting both native supervised ancestors, the shared preference and distillation work, both proposal generators and this final fit once. Excludes CPU material preparation, research selection and evaluation. Time crossover assumes repetition of this specific workload with distinct answer quality.",
+        },
+    )
+    print(arm, dict(by_stage), total)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--average", choices=("seed", "preference"))
-    choice = p.parse_args().average
-    if choice:
-        average_cost(choice)
+    modes = p.add_mutually_exclusive_group()
+    modes.add_argument("--average", choices=("seed", "preference"))
+    modes.add_argument("--revision", choices=("contrast", "preserve"))
+    args = p.parse_args()
+    if args.average:
+        average_cost(args.average)
+    elif args.revision:
+        revision_cost(args.revision)
     else:
         account()
