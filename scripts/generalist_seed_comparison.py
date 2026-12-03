@@ -167,10 +167,79 @@ def compare(first, second, protocol, lineage_sensitivity=False):
     )
 
 
+def delivery(first, second, protocol):
+    panel = DATA / "development.json"
+    if digest(panel) != read(ROOT / "panels.json")["splits"]["development"]["sha256"]:
+        raise ValueError("Different source cohort")
+    cases = read(panel)
+    values = {}
+    inputs = {}
+
+    def state(r):
+        if not r["delivered"]:
+            return "no visible answer"
+        return "visible at cap" if r["capped"] else "finished visible"
+
+    for arm in ("base", first, second):
+        path = OUT / "scores/development" / protocol / "batch-8" / (arm + ".json")
+        audit = OUT / "content/development" / protocol / (arm + ".json")
+        inputs[str(path)], inputs[str(audit)] = digest(path), digest(audit)
+        rows = read(path)["rows"]
+        screens = {r["id"]: r["screen"] for r in read(audit)["rows"]}
+        if [(r["id"], r["group"]) for r in rows] != [
+            (q["id"], q["group"]) for q in cases
+        ]:
+            raise ValueError("Unpaired deliveries")
+        values[arm] = [
+            (
+                state(r),
+                r["primary"],
+                screens.get(r["id"], r.get("strict_checker", False)),
+            )
+            for r in rows
+        ]
+    data = {}
+    for arm in (first, second):
+        strata = {}
+        for a, b in zip(values[arm], values["base"], strict=True):
+            key = a[0] + " / " + b[0]
+            c = strata.setdefault(
+                key,
+                {
+                    "requests": 0,
+                    "exact_rescues": 0,
+                    "exact_spoils": 0,
+                    "screen_rescues": 0,
+                    "screen_spoils": 0,
+                },
+            )
+            c["requests"] += 1
+            for i, k in ((1, "exact"), (2, "screen")):
+                c[k + "_rescues"] += bool(a[i] and not b[i])
+                c[k + "_spoils"] += bool(b[i] and not a[i])
+        data[arm] = strata
+    save(
+        OUT / "replication" / protocol / "preference-delivery.json",
+        {
+            "inputs": inputs,
+            "cohort": digest(panel),
+            "strata_candidate_then_base": data,
+            "scope": "Description of observed outcomes. Joint completion depends on both readers. Its subset is not a causal sample of what would happen if both were forced to finish.",
+        },
+    )
+    for arm, strata in data.items():
+        print(arm, strata["finished visible / finished visible"])
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("first")
     cli.add_argument("second")
     cli.add_argument("--protocol", default="thinking")
     cli.add_argument("--lineage-sensitivity", action="store_true")
-    compare(**vars(cli.parse_args()))
+    cli.add_argument("--delivery", action="store_true")
+    args = cli.parse_args()
+    if args.delivery:
+        delivery(args.first, args.second, args.protocol)
+    else:
+        compare(args.first, args.second, args.protocol, args.lineage_sensitivity)
