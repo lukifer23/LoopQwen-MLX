@@ -1,0 +1,4523 @@
+{
+  "design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+  "public_queries": "abb89b9edc0d4ab4a6e45abfd21f589c41378b98393f5dd6f2311c5ce41ba90b",
+  "source_cohort": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+  "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+  "sqlite_version": "3.50.4",
+  "index_bytes": 102400,
+  "build_seconds": 0.020816917000047397,
+  "restore_seconds": 0.0005334999950719066,
+  "query_seconds": 0.03566694908658974,
+  "median_query_seconds": 7.020799966994673e-05,
+  "p95_query_seconds": 0.00034985350430360995,
+  "worlds": 64,
+  "requests": 256,
+  "counts": {
+    "abstain": 24,
+    "named-cell": 128,
+    "complete": 10,
+    "affected_correct": 20,
+    "stable_correct": 128,
+    "executed": 104,
+    "executed_matching_literal_multiset": 24,
+    "executed_matching_binary_operator_multiset": 50
+  },
+  "wording": {
+    "publisher wording": {
+      "worlds": 50,
+      "complete": 9,
+      "affected_correct": 18,
+      "stable_correct": 100
+    },
+    "constructed after operand and wording review": {
+      "worlds": 14,
+      "complete": 1,
+      "affected_correct": 2,
+      "stable_correct": 28
+    }
+  },
+  "complete": {
+    "AWK": false,
+    "RL": false,
+    "AOS": false,
+    "TROW": true,
+    "UAA": false,
+    "CDNS": true,
+    "PM": false,
+    "HST": false,
+    "DISCA": false,
+    "AES": false,
+    "STT": true,
+    "RE": false,
+    "MAA": false,
+    "AAPL": true,
+    "L": false,
+    "CE": false,
+    "FRT": false,
+    "VLO": false,
+    "MA": false,
+    "FIS": false,
+    "RSG": false,
+    "HUM": false,
+    "IP": false,
+    "UPS": false,
+    "IQV": true,
+    "MRO": false,
+    "HOLX": true,
+    "ORLY": false,
+    "MSI": false,
+    "UNP": false,
+    "SNA": false,
+    "APD": false,
+    "ZBH": true,
+    "AMT": false,
+    "ETR": false,
+    "SNPS": false,
+    "VNO": false,
+    "HIG": false,
+    "WMT": false,
+    "EW": false,
+    "IPG": false,
+    "HFC": false,
+    "ILMN": false,
+    "LMT": false,
+    "DRE": false,
+    "PPG": false,
+    "RCL": false,
+    "MMM": false,
+    "PKG": false,
+    "LKQ": true,
+    "WRK": true,
+    "DVN": false,
+    "EMN": false,
+    "EOG": false,
+    "EL": false,
+    "JPM": false,
+    "ABMD": false,
+    "TFX": true,
+    "CDW": false,
+    "HII": false,
+    "SLG": false,
+    "NKE": false,
+    "SWKS": false,
+    "CAG": false
+  },
+  "predictions": [
+    {
+      "id": "AWK/2018/page_152.pdf-2/0/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "EMR/2018/page_55.pdf-3",
+        "evidence": {
+          "4,2": [
+            "grant date fair value per share",
+            "2017",
+            "$ 72.81"
+          ],
+          "1,2": [
+            "expected volatility",
+            "2017",
+            "17.40% ( 17.40 % )"
+          ]
+        },
+        "steps": [],
+        "reason": "Selected cell does not contain a scalar amount",
+        "answer": ""
+      },
+      "seconds": 0.000618500002019573,
+      "correct": false
+    },
+    {
+      "id": "AWK/2018/page_152.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 72.81"
+      },
+      "seconds": 9.917006536852568e-06,
+      "correct": true
+    },
+    {
+      "id": "AWK/2018/page_152.pdf-2/1/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "EMR/2018/page_55.pdf-3",
+        "evidence": {
+          "4,2": [
+            "grant date fair value per share",
+            "2017",
+            "$ 72.81"
+          ],
+          "1,2": [
+            "expected volatility",
+            "2017",
+            "17.40% ( 17.40 % )"
+          ]
+        },
+        "steps": [],
+        "reason": "Selected cell does not contain a scalar amount",
+        "answer": ""
+      },
+      "seconds": 0.00026870799774769694,
+      "correct": false
+    },
+    {
+      "id": "AWK/2018/page_152.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 72.81"
+      },
+      "seconds": 5.4580013966187835e-06,
+      "correct": true
+    },
+    {
+      "id": "RL/2017/page_9.pdf-2/0/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "MKTX/2011/page_43.pdf-2",
+        "evidence": {},
+        "steps": [],
+        "reason": "Insufficient target headings",
+        "answer": ""
+      },
+      "seconds": 0.00023175000387709588,
+      "correct": false
+    },
+    {
+      "id": "RL/2017/page_9.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "187"
+      },
+      "seconds": 4.458997864276171e-06,
+      "correct": true
+    },
+    {
+      "id": "RL/2017/page_9.pdf-2/1/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "MKTX/2011/page_43.pdf-2",
+        "evidence": {},
+        "steps": [],
+        "reason": "Insufficient target headings",
+        "answer": ""
+      },
+      "seconds": 0.00021912499505560845,
+      "correct": false
+    },
+    {
+      "id": "RL/2017/page_9.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "187"
+      },
+      "seconds": 3.875000402331352e-06,
+      "correct": true
+    },
+    {
+      "id": "AOS/2010/page_23.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-242.4",
+        "source": "BLL/2006/page_94.pdf-2",
+        "steps": [
+          "(18.6) - (261.0)"
+        ],
+        "evidence": {
+          "1,2": [
+            "long-term debt",
+            "( dollars in millions ) less than1 year",
+            "$ 18.6"
+          ],
+          "1,1": [
+            "long-term debt",
+            "( dollars in millions ) total",
+            "$ 261.0"
+          ]
+        }
+      },
+      "seconds": 0.0003567910025594756,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "AOS/2010/page_23.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 32.0"
+      },
+      "seconds": 8.417002391070127e-06,
+      "correct": true
+    },
+    {
+      "id": "AOS/2010/page_23.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-242.4",
+        "source": "BLL/2006/page_94.pdf-2",
+        "steps": [
+          "(18.6) - (261.0)"
+        ],
+        "evidence": {
+          "1,2": [
+            "long-term debt",
+            "( dollars in millions ) less than1 year",
+            "$ 18.6"
+          ],
+          "1,1": [
+            "long-term debt",
+            "( dollars in millions ) total",
+            "$ 261.0"
+          ]
+        }
+      },
+      "seconds": 0.0002548749980633147,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "AOS/2010/page_23.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 32.0"
+      },
+      "seconds": 6.54099858365953e-06,
+      "correct": true
+    },
+    {
+      "id": "TROW/2013/page_25.pdf-3/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "45.42124542124542",
+        "source": "GRMN/2007/page_76.pdf-1",
+        "steps": [
+          "(124) / (273)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "noncancelable operating leases",
+            "total",
+            "$ 124"
+          ],
+          "3,1": [
+            "total",
+            "total",
+            "$ 273"
+          ]
+        }
+      },
+      "seconds": 0.00037933299608994275,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "TROW/2013/page_25.pdf-3/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "2014"
+      },
+      "seconds": 6.000002031214535e-06,
+      "correct": true
+    },
+    {
+      "id": "TROW/2013/page_25.pdf-3/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "39.56043956043956",
+        "source": "GRMN/2007/page_76.pdf-1",
+        "steps": [
+          "(108) / (273)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "noncancelable operating leases",
+            "total",
+            "$ 108"
+          ],
+          "3,1": [
+            "total",
+            "total",
+            "$ 273"
+          ]
+        }
+      },
+      "seconds": 0.0003432909943512641,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "TROW/2013/page_25.pdf-3/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "2014"
+      },
+      "seconds": 4.833003913518041e-06,
+      "correct": true
+    },
+    {
+      "id": "UAA/2018/page_40.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-3.582103065797933",
+        "source": "AON/2011/page_61.pdf-1",
+        "steps": [
+          "(4770799) - (4948043)",
+          "(r1) / (4948043)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "4,2": [
+            "total net sales",
+            "year ended december 31 , 2017",
+            "4770799"
+          ],
+          "4,1": [
+            "total net sales",
+            "year ended december 31 , 2018",
+            "4948043"
+          ]
+        }
+      },
+      "seconds": 0.0003142499990644865,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "UAA/2018/page_40.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "116575"
+      },
+      "seconds": 9.875002433545887e-06,
+      "correct": true
+    },
+    {
+      "id": "UAA/2018/page_40.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-3.582103065797933",
+        "source": "AON/2011/page_61.pdf-1",
+        "steps": [
+          "(4770799) - (4948043)",
+          "(r1) / (4948043)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "4,2": [
+            "total net sales",
+            "year ended december 31 , 2017",
+            "4770799"
+          ],
+          "4,1": [
+            "total net sales",
+            "year ended december 31 , 2018",
+            "4948043"
+          ]
+        }
+      },
+      "seconds": 0.0002902080013882369,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "UAA/2018/page_40.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "116575"
+      },
+      "seconds": 7.250004273373634e-06,
+      "correct": true
+    },
+    {
+      "id": "CDNS/2016/page_76.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "4.11670426213938",
+        "source": "GPN/2018/page_74.pdf-1",
+        "steps": [
+          "(23579) / (572764)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "4,1": [
+            "goodwill resulting from acquisitions",
+            "gross carryingamount ( in thousands )",
+            "23579"
+          ],
+          "6,1": [
+            "balance as of december 31 2016",
+            "gross carryingamount ( in thousands )",
+            "$ 572764"
+          ]
+        }
+      },
+      "seconds": 0.000207500001124572,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "CDNS/2016/page_76.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "551772"
+      },
+      "seconds": 6.2499966588802636e-06,
+      "correct": true
+    },
+    {
+      "id": "CDNS/2016/page_76.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "3.581579847895468",
+        "source": "GPN/2018/page_74.pdf-1",
+        "steps": [
+          "(20514) / (572764)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "4,1": [
+            "goodwill resulting from acquisitions",
+            "gross carryingamount ( in thousands )",
+            "20514"
+          ],
+          "6,1": [
+            "balance as of december 31 2016",
+            "gross carryingamount ( in thousands )",
+            "$ 572764"
+          ]
+        }
+      },
+      "seconds": 0.00019299999985378236,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "CDNS/2016/page_76.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "551772"
+      },
+      "seconds": 5.750000127591193e-06,
+      "correct": true
+    },
+    {
+      "id": "PM/2017/page_23.pdf-3/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "86",
+        "source": "TSCO/2018/page_31.pdf-1",
+        "steps": [
+          "(9) + (46)",
+          "(r1) + (31)"
+        ],
+        "evidence": {
+          "3,5": [
+            "other",
+            "total",
+            "9"
+          ],
+          "4,5": [
+            "total",
+            "total",
+            "46"
+          ],
+          "1,5": [
+            "fully integrated",
+            "total",
+            "31"
+          ]
+        }
+      },
+      "seconds": 0.00018954100232804194,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "PM/2017/page_23.pdf-3/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "46"
+      },
+      "seconds": 5.374997272156179e-06,
+      "correct": true
+    },
+    {
+      "id": "PM/2017/page_23.pdf-3/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "90",
+        "source": "TSCO/2018/page_31.pdf-1",
+        "steps": [
+          "(9) + (46)",
+          "(r1) + (35)"
+        ],
+        "evidence": {
+          "3,5": [
+            "other",
+            "total",
+            "9"
+          ],
+          "4,5": [
+            "total",
+            "total",
+            "46"
+          ],
+          "1,5": [
+            "fully integrated",
+            "total",
+            "35"
+          ]
+        }
+      },
+      "seconds": 0.0001737080019665882,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "PM/2017/page_23.pdf-3/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "46"
+      },
+      "seconds": 4.624998837243766e-06,
+      "correct": true
+    },
+    {
+      "id": "HST/2018/page_115.pdf-3/0/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "AMAT/2015/page_31.pdf-3",
+        "evidence": {},
+        "steps": [],
+        "reason": "Insufficient target headings",
+        "answer": ""
+      },
+      "seconds": 0.00013954200403532013,
+      "correct": false
+    },
+    {
+      "id": "HST/2018/page_115.pdf-3/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "93"
+      },
+      "seconds": 4.0000013541430235e-06,
+      "correct": true
+    },
+    {
+      "id": "HST/2018/page_115.pdf-3/1/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "AMAT/2015/page_31.pdf-3",
+        "evidence": {},
+        "steps": [],
+        "reason": "Insufficient target headings",
+        "answer": ""
+      },
+      "seconds": 0.0001299580035265535,
+      "correct": false
+    },
+    {
+      "id": "HST/2018/page_115.pdf-3/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "93"
+      },
+      "seconds": 3.2909956644289196e-06,
+      "correct": true
+    },
+    {
+      "id": "DISCA/2008/page_141.pdf-4/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "0",
+        "source": "C/2015/page_314.pdf-1",
+        "steps": [
+          "(100.00) - (100)",
+          "(r1) / (100)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "disca",
+            "september 18 2008",
+            "$ 100.00"
+          ]
+        }
+      },
+      "seconds": 0.00034754100488498807,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "DISCA/2008/page_141.pdf-4/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 92.67"
+      },
+      "seconds": 6.084002961870283e-06,
+      "correct": true
+    },
+    {
+      "id": "DISCA/2008/page_141.pdf-4/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "0",
+        "source": "C/2015/page_314.pdf-1",
+        "steps": [
+          "(100.00) - (100)",
+          "(r1) / (100)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "disca",
+            "september 18 2008",
+            "$ 100.00"
+          ]
+        }
+      },
+      "seconds": 0.00032779199682408944,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "DISCA/2008/page_141.pdf-4/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 92.67"
+      },
+      "seconds": 5.08299854118377e-06,
+      "correct": true
+    },
+    {
+      "id": "AES/2000/page_111.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "87.61555193039695",
+        "source": "AMAT/2017/page_31.pdf-2",
+        "steps": [
+          "(6445) / (7356)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "8,2": [
+            "stockholder's equity",
+            "1999",
+            "6445"
+          ],
+          "7,3": [
+            "noncurrent liabilities",
+            "1998",
+            "7356"
+          ]
+        }
+      },
+      "seconds": 0.0004077090052305721,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "AES/2000/page_111.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "4809"
+      },
+      "seconds": 7.500006176996976e-06,
+      "correct": true
+    },
+    {
+      "id": "AES/2000/page_111.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "87.61555193039695",
+        "source": "AMAT/2017/page_31.pdf-2",
+        "steps": [
+          "(6445) / (7356)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "8,2": [
+            "stockholder's equity",
+            "1999",
+            "6445"
+          ],
+          "7,3": [
+            "noncurrent liabilities",
+            "1998",
+            "7356"
+          ]
+        }
+      },
+      "seconds": 0.00037891700048930943,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "AES/2000/page_111.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "4809"
+      },
+      "seconds": 6.375004886649549e-06,
+      "correct": true
+    },
+    {
+      "id": "STT/2001/page_85.pdf-3/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-24.77064220183486",
+        "source": "PNC/2017/page_168.pdf-1",
+        "steps": [
+          "(164) - (218)",
+          "(r1) / (218)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "5,1": [
+            "letters of credit",
+            "2001",
+            "164"
+          ],
+          "5,2": [
+            "letters of credit",
+            "2000",
+            "218"
+          ]
+        }
+      },
+      "seconds": 0.00027729100111173466,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "STT/2001/page_85.pdf-3/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "10366"
+      },
+      "seconds": 5.41700137546286e-06,
+      "correct": true
+    },
+    {
+      "id": "STT/2001/page_85.pdf-3/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-15.13761467889908",
+        "source": "PNC/2017/page_168.pdf-1",
+        "steps": [
+          "(185) - (218)",
+          "(r1) / (218)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "5,1": [
+            "letters of credit",
+            "2001",
+            "185"
+          ],
+          "5,2": [
+            "letters of credit",
+            "2000",
+            "218"
+          ]
+        }
+      },
+      "seconds": 0.00025845799973467365,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "STT/2001/page_85.pdf-3/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "10366"
+      },
+      "seconds": 5.041998520027846e-06,
+      "correct": true
+    },
+    {
+      "id": "RE/2016/page_40.pdf-1/0/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "ADBE/2003/page_90.pdf-3",
+        "evidence": {},
+        "steps": [],
+        "reason": "Insufficient target headings",
+        "answer": ""
+      },
+      "seconds": 0.00016970799333648756,
+      "correct": false
+    },
+    {
+      "id": "RE/2016/page_40.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "194.0"
+      },
+      "seconds": 5.333000444807112e-06,
+      "correct": true
+    },
+    {
+      "id": "RE/2016/page_40.pdf-1/1/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "ADBE/2003/page_90.pdf-3",
+        "evidence": {},
+        "steps": [],
+        "reason": "Insufficient target headings",
+        "answer": ""
+      },
+      "seconds": 0.00015304100088542327,
+      "correct": false
+    },
+    {
+      "id": "RE/2016/page_40.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "194.0"
+      },
+      "seconds": 4.292000085115433e-06,
+      "correct": true
+    },
+    {
+      "id": "MAA/2017/page_18.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-41",
+        "source": "PNC/2007/page_107.pdf-1",
+        "steps": [
+          "(279) - (320)"
+        ],
+        "evidence": {
+          "1,2": [
+            "charlotte at midtown",
+            "units",
+            "279"
+          ],
+          "2,2": [
+            "acklen west end",
+            "units",
+            "320"
+          ]
+        }
+      },
+      "seconds": 0.0002623750042403117,
+      "correct": false,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "MAA/2017/page_18.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "279"
+      },
+      "seconds": 4.042005457449704e-06,
+      "correct": true
+    },
+    {
+      "id": "MAA/2017/page_18.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-83",
+        "source": "PNC/2007/page_107.pdf-1",
+        "steps": [
+          "(279) - (362)"
+        ],
+        "evidence": {
+          "1,2": [
+            "charlotte at midtown",
+            "units",
+            "279"
+          ],
+          "2,2": [
+            "acklen west end",
+            "units",
+            "362"
+          ]
+        }
+      },
+      "seconds": 0.00024858299730112776,
+      "correct": false,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "MAA/2017/page_18.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "279"
+      },
+      "seconds": 3.6249984987080097e-06,
+      "correct": true
+    },
+    {
+      "id": "AAPL/2004/page_83.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "14.61538461538462",
+        "source": "GPN/2016/page_69.pdf-2",
+        "steps": [
+          "(3.8) / (26.0)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "acquired technology",
+            "$ 2.3",
+            "3.8"
+          ],
+          "5,1": [
+            "total consideration",
+            "$ 2.3",
+            "$ 26.0"
+          ]
+        }
+      },
+      "seconds": 0.00019187499856343493,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "AAPL/2004/page_83.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "18.6"
+      },
+      "seconds": 6.541995389852673e-06,
+      "correct": true
+    },
+    {
+      "id": "AAPL/2004/page_83.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "12.69230769230769",
+        "source": "GPN/2016/page_69.pdf-2",
+        "steps": [
+          "(3.3) / (26.0)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "acquired technology",
+            "$ 2.3",
+            "3.3"
+          ],
+          "5,1": [
+            "total consideration",
+            "$ 2.3",
+            "$ 26.0"
+          ]
+        }
+      },
+      "seconds": 0.0001777910001692362,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "AAPL/2004/page_83.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "18.6"
+      },
+      "seconds": 4.749999789055437e-06,
+      "correct": true
+    },
+    {
+      "id": "L/2008/page_120.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "130.8917197452229",
+        "source": "FTV/2017/page_45.pdf-1",
+        "steps": [
+          "(72.5) - (31.4)",
+          "(r1) / (31.4)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "2,1": [
+            "gas sales ( bcf )",
+            "2008",
+            "72.5"
+          ],
+          "2,2": [
+            "gas sales ( bcf )",
+            "2007 ( a )",
+            "31.4"
+          ]
+        }
+      },
+      "seconds": 0.0002858750012819655,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "L/2008/page_120.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "41.2"
+      },
+      "seconds": 9.082999895326793e-06,
+      "correct": true
+    },
+    {
+      "id": "L/2008/page_120.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "130.8917197452229",
+        "source": "FTV/2017/page_45.pdf-1",
+        "steps": [
+          "(72.5) - (31.4)",
+          "(r1) / (31.4)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "2,1": [
+            "gas sales ( bcf )",
+            "2008",
+            "72.5"
+          ],
+          "2,2": [
+            "gas sales ( bcf )",
+            "2007 ( a )",
+            "31.4"
+          ]
+        }
+      },
+      "seconds": 0.0002679169992916286,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "L/2008/page_120.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "41.2"
+      },
+      "seconds": 7.792004907969385e-06,
+      "correct": true
+    },
+    {
+      "id": "CE/2010/page_134.pdf-2/0/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "PNC/2007/page_107.pdf-1",
+        "evidence": {
+          "2,1": [
+            "2004 stock incentive plan",
+            "shares available for awards",
+            "-"
+          ]
+        },
+        "steps": [],
+        "reason": "Selected cell does not contain a scalar amount",
+        "answer": ""
+      },
+      "seconds": 0.0002953329967567697,
+      "correct": false
+    },
+    {
+      "id": "CE/2010/page_134.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "2322450"
+      },
+      "seconds": 4.333000106271356e-06,
+      "correct": true
+    },
+    {
+      "id": "CE/2010/page_134.pdf-2/1/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "PNC/2007/page_107.pdf-1",
+        "evidence": {
+          "2,1": [
+            "2004 stock incentive plan",
+            "shares available for awards",
+            "-"
+          ]
+        },
+        "steps": [],
+        "reason": "Selected cell does not contain a scalar amount",
+        "answer": ""
+      },
+      "seconds": 0.0002670839967322536,
+      "correct": false
+    },
+    {
+      "id": "CE/2010/page_134.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "2322450"
+      },
+      "seconds": 3.4580007195472717e-06,
+      "correct": true
+    },
+    {
+      "id": "FRT/2011/page_115.pdf-1/0/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "JKHY/2009/page_28.pdf-3",
+        "evidence": {},
+        "steps": [],
+        "reason": "Insufficient target headings",
+        "answer": ""
+      },
+      "seconds": 0.00021833299979334697,
+      "correct": false
+    },
+    {
+      "id": "FRT/2011/page_115.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "1035204"
+      },
+      "seconds": 8.124996384140104e-06,
+      "correct": true
+    },
+    {
+      "id": "FRT/2011/page_115.pdf-1/1/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "JKHY/2009/page_28.pdf-3",
+        "evidence": {},
+        "steps": [],
+        "reason": "Insufficient target headings",
+        "answer": ""
+      },
+      "seconds": 0.00019158299983246252,
+      "correct": false
+    },
+    {
+      "id": "FRT/2011/page_115.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "1035204"
+      },
+      "seconds": 6.499998562503606e-06,
+      "correct": true
+    },
+    {
+      "id": "VLO/2013/page_24.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "100",
+        "source": "VRTX/2005/page_112.pdf-2",
+        "steps": [
+          "(100.00) / (100.00)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "valero common stock",
+            "12/2008",
+            "$ 100.00"
+          ],
+          "4,1": [
+            "new peer group",
+            "12/2008",
+            "100.00"
+          ]
+        }
+      },
+      "seconds": 0.0002924170039477758,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "VLO/2013/page_24.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "126.98"
+      },
+      "seconds": 6.750000466126949e-06,
+      "correct": true
+    },
+    {
+      "id": "VLO/2013/page_24.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "100",
+        "source": "VRTX/2005/page_112.pdf-2",
+        "steps": [
+          "(100.00) / (100.00)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "valero common stock",
+            "12/2008",
+            "$ 100.00"
+          ],
+          "4,1": [
+            "new peer group",
+            "12/2008",
+            "100.00"
+          ]
+        }
+      },
+      "seconds": 0.0002797499982989393,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "VLO/2013/page_24.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "126.98"
+      },
+      "seconds": 5.540998245123774e-06,
+      "correct": true
+    },
+    {
+      "id": "MA/2009/page_123.pdf-4/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "10.63372297587865",
+        "source": "INTC/2018/page_50.pdf-2",
+        "steps": [
+          "(2720) / (25579)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "6,4": [
+            "thereafter",
+            "sponsorship licensing & other",
+            "2720"
+          ],
+          "6,1": [
+            "thereafter",
+            "total",
+            "25579"
+          ]
+        }
+      },
+      "seconds": 0.0003068330042879097,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "MA/2009/page_123.pdf-4/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "15358"
+      },
+      "seconds": 6.499998562503606e-06,
+      "correct": true
+    },
+    {
+      "id": "MA/2009/page_123.pdf-4/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "10.63372297587865",
+        "source": "INTC/2018/page_50.pdf-2",
+        "steps": [
+          "(2720) / (25579)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "6,4": [
+            "thereafter",
+            "sponsorship licensing & other",
+            "2720"
+          ],
+          "6,1": [
+            "thereafter",
+            "total",
+            "25579"
+          ]
+        }
+      },
+      "seconds": 0.0002879590028896928,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "MA/2009/page_123.pdf-4/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "15358"
+      },
+      "seconds": 5.792004230897874e-06,
+      "correct": true
+    },
+    {
+      "id": "FIS/2010/page_89.pdf-4/0/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "ADBE/2003/page_90.pdf-3",
+        "evidence": {},
+        "steps": [],
+        "reason": "Insufficient target headings",
+        "answer": ""
+      },
+      "seconds": 0.00042837500222958624,
+      "correct": false
+    },
+    {
+      "id": "FIS/2010/page_89.pdf-4/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 278.6"
+      },
+      "seconds": 4.5000051613897085e-06,
+      "correct": true
+    },
+    {
+      "id": "FIS/2010/page_89.pdf-4/1/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "ADBE/2003/page_90.pdf-3",
+        "evidence": {},
+        "steps": [],
+        "reason": "Insufficient target headings",
+        "answer": ""
+      },
+      "seconds": 0.00038254199898801744,
+      "correct": false
+    },
+    {
+      "id": "FIS/2010/page_89.pdf-4/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 278.6"
+      },
+      "seconds": 3.999994078185409e-06,
+      "correct": true
+    },
+    {
+      "id": "RSG/2013/page_69.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "42.21165279429251",
+        "source": "MAR/2018/page_42.pdf-1",
+        "steps": [
+          "(639.0) / (1513.8)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "4,2": [
+            "free cash flow",
+            "2012",
+            "$ 639.0"
+          ],
+          "1,2": [
+            "cash provided by operating activities",
+            "2012",
+            "$ 1513.8"
+          ]
+        }
+      },
+      "seconds": 0.00025183300022035837,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "RSG/2013/page_69.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 864.8"
+      },
+      "seconds": 6.582995411008596e-06,
+      "correct": true
+    },
+    {
+      "id": "RSG/2013/page_69.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "36.72215616329766",
+        "source": "MAR/2018/page_42.pdf-1",
+        "steps": [
+          "(555.9) / (1513.8)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "4,2": [
+            "free cash flow",
+            "2012",
+            "$ 555.9"
+          ],
+          "1,2": [
+            "cash provided by operating activities",
+            "2012",
+            "$ 1513.8"
+          ]
+        }
+      },
+      "seconds": 0.00023754099674988538,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "RSG/2013/page_69.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 864.8"
+      },
+      "seconds": 5.3340045269578695e-06,
+      "correct": true
+    },
+    {
+      "id": "HUM/2018/page_129.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "14827.58620689655",
+        "source": "CB/2009/page_233.pdf-1",
+        "steps": [
+          "(172) / (1.16)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "1,2": [
+            "2016",
+            "totalamount ( in millions )",
+            "$ 172"
+          ],
+          "1,1": [
+            "2016",
+            "amountper share",
+            "$ 1.16"
+          ]
+        }
+      },
+      "seconds": 0.00021399999968707561,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "HUM/2018/page_129.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 1.90"
+      },
+      "seconds": 4.749999789055437e-06,
+      "correct": true
+    },
+    {
+      "id": "HUM/2018/page_129.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "16724.13793103448",
+        "source": "CB/2009/page_233.pdf-1",
+        "steps": [
+          "(194) / (1.16)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "1,2": [
+            "2016",
+            "totalamount ( in millions )",
+            "$ 194"
+          ],
+          "1,1": [
+            "2016",
+            "amountper share",
+            "$ 1.16"
+          ]
+        }
+      },
+      "seconds": 0.0002556249964982271,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "HUM/2018/page_129.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 1.90"
+      },
+      "seconds": 5.04200579598546e-06,
+      "correct": true
+    },
+    {
+      "id": "IP/2015/page_51.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "79.6759941089838",
+        "source": "KMI/2014/page_114.pdf-1",
+        "steps": [
+          "(541) / (679)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "3,2": [
+            "purchase obligations ( b )",
+            "2016",
+            "541"
+          ],
+          "4,2": [
+            "total ( c )",
+            "2016",
+            "$ 679"
+          ]
+        }
+      },
+      "seconds": 0.00033516700204927474,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "IP/2015/page_51.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "371"
+      },
+      "seconds": 6.207999831531197e-06,
+      "correct": true
+    },
+    {
+      "id": "IP/2015/page_51.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "91.53976311336717",
+        "source": "KMI/2014/page_114.pdf-1",
+        "steps": [
+          "(541) / (591)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "3,2": [
+            "purchase obligations ( b )",
+            "2016",
+            "541"
+          ],
+          "4,2": [
+            "total ( c )",
+            "2016",
+            "$ 591"
+          ]
+        }
+      },
+      "seconds": 0.00030900000274414197,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "IP/2015/page_51.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "371"
+      },
+      "seconds": 5.49999822396785e-06,
+      "correct": true
+    },
+    {
+      "id": "UPS/2010/page_33.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "0",
+        "source": "C/2015/page_314.pdf-1",
+        "steps": [
+          "(100.00) - (100)",
+          "(r1) / (100)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "2,1": [
+            "standard & poor 2019s 500 index",
+            "12/31/05",
+            "$ 100.00"
+          ]
+        }
+      },
+      "seconds": 0.0003741669934242964,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "UPS/2010/page_33.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 111.38"
+      },
+      "seconds": 5.875001079402864e-06,
+      "correct": true
+    },
+    {
+      "id": "UPS/2010/page_33.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "0",
+        "source": "C/2015/page_314.pdf-1",
+        "steps": [
+          "(100.00) - (100)",
+          "(r1) / (100)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "2,1": [
+            "standard & poor 2019s 500 index",
+            "12/31/05",
+            "$ 100.00"
+          ]
+        }
+      },
+      "seconds": 0.00035850000131176785,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "UPS/2010/page_33.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 111.38"
+      },
+      "seconds": 5.000001692678779e-06,
+      "correct": true
+    },
+    {
+      "id": "IQV/2016/page_65.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "24.04907975460123",
+        "source": "AON/2011/page_61.pdf-1",
+        "steps": [
+          "(1011) - (815)",
+          "(r1) / (815)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "selling general and administrative expenses",
+            "year ended december 31 , 2016",
+            "$ 1011"
+          ],
+          "1,2": [
+            "selling general and administrative expenses",
+            "year ended december 31 , 2015",
+            "$ 815"
+          ]
+        }
+      },
+      "seconds": 0.0002459159950376488,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "IQV/2016/page_65.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 1011"
+      },
+      "seconds": 5.333000444807112e-06,
+      "correct": true
+    },
+    {
+      "id": "IQV/2016/page_65.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "9.771986970684039",
+        "source": "AON/2011/page_61.pdf-1",
+        "steps": [
+          "(1011) - (921)",
+          "(r1) / (921)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "selling general and administrative expenses",
+            "year ended december 31 , 2016",
+            "$ 1011"
+          ],
+          "1,2": [
+            "selling general and administrative expenses",
+            "year ended december 31 , 2015",
+            "$ 921"
+          ]
+        }
+      },
+      "seconds": 0.0002377499986323528,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "IQV/2016/page_65.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 1011"
+      },
+      "seconds": 4.707995685748756e-06,
+      "correct": true
+    },
+    {
+      "id": "MRO/2012/page_41.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "100.3205346791243",
+        "source": "UA/2005/page_32.pdf-1",
+        "steps": [
+          "(14710) / (14663)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "4,2": [
+            "segment revenues",
+            "2011",
+            "14710"
+          ],
+          "7,2": [
+            "total revenues",
+            "2011",
+            "$ 14663"
+          ]
+        }
+      },
+      "seconds": 0.0002638340010889806,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "MRO/2012/page_41.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "1552"
+      },
+      "seconds": 6.375004886649549e-06,
+      "correct": true
+    },
+    {
+      "id": "MRO/2012/page_41.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "100.3205346791243",
+        "source": "UA/2005/page_32.pdf-1",
+        "steps": [
+          "(14710) / (14663)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "4,2": [
+            "segment revenues",
+            "2011",
+            "14710"
+          ],
+          "7,2": [
+            "total revenues",
+            "2011",
+            "$ 14663"
+          ]
+        }
+      },
+      "seconds": 0.0002544999952078797,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "MRO/2012/page_41.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "1552"
+      },
+      "seconds": 5.959002010058612e-06,
+      "correct": true
+    },
+    {
+      "id": "HOLX/2003/page_41.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "96.87519241426021",
+        "source": "GRMN/2007/page_76.pdf-1",
+        "steps": [
+          "(62934) / (64964)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "2,1": [
+            "operating leases",
+            "payments due by period ( in thousands ) total",
+            "$ 62934"
+          ],
+          "3,1": [
+            "total contractual cash obligations",
+            "payments due by period ( in thousands ) total",
+            "$ 64964"
+          ]
+        }
+      },
+      "seconds": 0.0003671669983305037,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "HOLX/2003/page_41.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 4851"
+      },
+      "seconds": 6.2920007621869445e-06,
+      "correct": true
+    },
+    {
+      "id": "HOLX/2003/page_41.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "84.28206391232067",
+        "source": "GRMN/2007/page_76.pdf-1",
+        "steps": [
+          "(54753) / (64964)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "2,1": [
+            "operating leases",
+            "payments due by period ( in thousands ) total",
+            "$ 54753"
+          ],
+          "3,1": [
+            "total contractual cash obligations",
+            "payments due by period ( in thousands ) total",
+            "$ 64964"
+          ]
+        }
+      },
+      "seconds": 0.0003463339962763712,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "HOLX/2003/page_41.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 4851"
+      },
+      "seconds": 6.665999535471201e-06,
+      "correct": true
+    },
+    {
+      "id": "ORLY/2017/page_30.pdf-4/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "169",
+        "source": "APTV/2013/page_48.pdf-2",
+        "steps": [
+          "(269) - (100)",
+          "(r1) / (100)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,6": [
+            "o 2019reilly automotive inc .",
+            "december 31 , 2017",
+            "$ 269"
+          ]
+        }
+      },
+      "seconds": 0.00037283299752743915,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "ORLY/2017/page_30.pdf-4/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "206"
+      },
+      "seconds": 6.4159976318478584e-06,
+      "correct": true
+    },
+    {
+      "id": "ORLY/2017/page_30.pdf-4/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "204",
+        "source": "APTV/2013/page_48.pdf-2",
+        "steps": [
+          "(304) - (100)",
+          "(r1) / (100)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,6": [
+            "o 2019reilly automotive inc .",
+            "december 31 , 2017",
+            "$ 304"
+          ]
+        }
+      },
+      "seconds": 0.00035933300387114286,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "ORLY/2017/page_30.pdf-4/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "206"
+      },
+      "seconds": 5.166999471839517e-06,
+      "correct": true
+    },
+    {
+      "id": "MSI/2016/page_88.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "2.128007857259781",
+        "source": "AON/2011/page_61.pdf-1",
+        "steps": [
+          "(6239) - (6109)",
+          "(r1) / (6109)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,2": [
+            "revenues",
+            "2015",
+            "$ 6239"
+          ],
+          "1,1": [
+            "revenues",
+            "2016",
+            "$ 6109"
+          ]
+        }
+      },
+      "seconds": 0.00018945800547953695,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "MSI/2016/page_88.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 6109"
+      },
+      "seconds": 7.125003321561962e-06,
+      "correct": true
+    },
+    {
+      "id": "MSI/2016/page_88.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "2.128007857259781",
+        "source": "AON/2011/page_61.pdf-1",
+        "steps": [
+          "(6239) - (6109)",
+          "(r1) / (6109)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,2": [
+            "revenues",
+            "2015",
+            "$ 6239"
+          ],
+          "1,1": [
+            "revenues",
+            "2016",
+            "$ 6109"
+          ]
+        }
+      },
+      "seconds": 0.0001794159979908727,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "MSI/2016/page_88.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 6109"
+      },
+      "seconds": 4.999994416721165e-06,
+      "correct": true
+    },
+    {
+      "id": "UNP/2017/page_50.pdf-3/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "17.34934086629002",
+        "source": "UA/2005/page_32.pdf-1",
+        "steps": [
+          "(3685) / (21240)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "agricultural products",
+            "2017",
+            "$ 3685"
+          ],
+          "9,1": [
+            "total operating revenues",
+            "2017",
+            "$ 21240"
+          ]
+        }
+      },
+      "seconds": 0.00033541699667694047,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "UNP/2017/page_50.pdf-3/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "2154"
+      },
+      "seconds": 8.000002708286047e-06,
+      "correct": true
+    },
+    {
+      "id": "UNP/2017/page_50.pdf-3/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "17.34934086629002",
+        "source": "UA/2005/page_32.pdf-1",
+        "steps": [
+          "(3685) / (21240)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "agricultural products",
+            "2017",
+            "$ 3685"
+          ],
+          "9,1": [
+            "total operating revenues",
+            "2017",
+            "$ 21240"
+          ]
+        }
+      },
+      "seconds": 0.0002866670038201846,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "UNP/2017/page_50.pdf-3/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "2154"
+      },
+      "seconds": 7.457994797732681e-06,
+      "correct": true
+    },
+    {
+      "id": "SNA/2013/page_111.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "14.77425876010782",
+        "source": "EMR/2018/page_55.pdf-3",
+        "steps": [
+          "(68.13) - (59.36)",
+          "(r1) / (59.36)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "5,2": [
+            "non-vested performance awards at end of year",
+            "fair valueprice pershare*",
+            "68.13"
+          ],
+          "1,2": [
+            "non-vested performance awards at beginning of year",
+            "fair valueprice pershare*",
+            "$ 59.36"
+          ]
+        }
+      },
+      "seconds": 0.00020941699767718092,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "SNA/2013/page_111.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "77.33"
+      },
+      "seconds": 6.084002961870283e-06,
+      "correct": true
+    },
+    {
+      "id": "SNA/2013/page_111.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "14.77425876010782",
+        "source": "EMR/2018/page_55.pdf-3",
+        "steps": [
+          "(68.13) - (59.36)",
+          "(r1) / (59.36)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "5,2": [
+            "non-vested performance awards at end of year",
+            "fair valueprice pershare*",
+            "68.13"
+          ],
+          "1,2": [
+            "non-vested performance awards at beginning of year",
+            "fair valueprice pershare*",
+            "$ 59.36"
+          ]
+        }
+      },
+      "seconds": 0.0001966659983736463,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "SNA/2013/page_111.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "77.33"
+      },
+      "seconds": 5.000001692678779e-06,
+      "correct": true
+    },
+    {
+      "id": "APD/2014/page_36.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "25.02",
+        "source": "CME/2010/page_104.pdf-4",
+        "steps": [
+          "(125.1) / (5)"
+        ],
+        "evidence": {
+          "3,1": [
+            "interest expense",
+            "2014",
+            "$ 125.1"
+          ]
+        }
+      },
+      "seconds": 0.00022858300508232787,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "APD/2014/page_36.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 153.9"
+      },
+      "seconds": 5.292000423651189e-06,
+      "correct": true
+    },
+    {
+      "id": "APD/2014/page_36.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "25.02",
+        "source": "CME/2010/page_104.pdf-4",
+        "steps": [
+          "(125.1) / (5)"
+        ],
+        "evidence": {
+          "3,1": [
+            "interest expense",
+            "2014",
+            "$ 125.1"
+          ]
+        }
+      },
+      "seconds": 0.00021416700474219397,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "APD/2014/page_36.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 153.9"
+      },
+      "seconds": 4.499997885432094e-06,
+      "correct": true
+    },
+    {
+      "id": "ZBH/2002/page_46.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-207.2",
+        "source": "PNC/2008/page_32.pdf-2",
+        "steps": [
+          "(156.7) - (363.9)"
+        ],
+        "evidence": {
+          "3,1": [
+            "total debt",
+            "2002",
+            "$ 156.7"
+          ],
+          "3,2": [
+            "total debt",
+            "2001",
+            "$ 363.9"
+          ]
+        }
+      },
+      "seconds": 0.0002660000027390197,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "ZBH/2002/page_46.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 156.2"
+      },
+      "seconds": 5.292000423651189e-06,
+      "correct": true
+    },
+    {
+      "id": "ZBH/2002/page_46.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-186.8",
+        "source": "PNC/2008/page_32.pdf-2",
+        "steps": [
+          "(177.1) - (363.9)"
+        ],
+        "evidence": {
+          "3,1": [
+            "total debt",
+            "2002",
+            "$ 177.1"
+          ],
+          "3,2": [
+            "total debt",
+            "2001",
+            "$ 363.9"
+          ]
+        }
+      },
+      "seconds": 0.0002454999994370155,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "ZBH/2002/page_46.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 156.2"
+      },
+      "seconds": 4.0000013541430235e-06,
+      "correct": true
+    },
+    {
+      "id": "AMT/2008/page_34.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "0",
+        "source": "PNC/2018/page_45.pdf-5",
+        "steps": [
+          "(1379180) - (1379180)",
+          "(r1) / (1379180)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "october 2008",
+            "total number of shares purchased ( 1 )",
+            "1379180"
+          ],
+          "1,3": [
+            "october 2008",
+            "total number of shares purchased as part of publicly announced plans or programs",
+            "1379180"
+          ]
+        }
+      },
+      "seconds": 0.0003345000004628673,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "AMT/2008/page_34.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 1005.3"
+      },
+      "seconds": 7.333001121878624e-06,
+      "correct": true
+    },
+    {
+      "id": "AMT/2008/page_34.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "0",
+        "source": "PNC/2018/page_45.pdf-5",
+        "steps": [
+          "(1379180) - (1379180)",
+          "(r1) / (1379180)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "october 2008",
+            "total number of shares purchased ( 1 )",
+            "1379180"
+          ],
+          "1,3": [
+            "october 2008",
+            "total number of shares purchased as part of publicly announced plans or programs",
+            "1379180"
+          ]
+        }
+      },
+      "seconds": 0.0002932919960585423,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "AMT/2008/page_34.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 1005.3"
+      },
+      "seconds": 5.916997906751931e-06,
+      "correct": true
+    },
+    {
+      "id": "ETR/2003/page_96.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "12.08948174331706",
+        "source": "GPN/2010/page_92.pdf-3",
+        "steps": [
+          "(31739) / (262534)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "2004",
+            "( in thousands )",
+            "$ 31739"
+          ],
+          "9,1": [
+            "present value of net minimum lease payments",
+            "( in thousands )",
+            "$ 262534"
+          ]
+        }
+      },
+      "seconds": 0.00030079200223553926,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "ETR/2003/page_96.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "209895"
+      },
+      "seconds": 6.709000444971025e-06,
+      "correct": true
+    },
+    {
+      "id": "ETR/2003/page_96.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "13.66108770673513",
+        "source": "GPN/2010/page_92.pdf-3",
+        "steps": [
+          "(35865) / (262534)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "2004",
+            "( in thousands )",
+            "$ 35865"
+          ],
+          "9,1": [
+            "present value of net minimum lease payments",
+            "( in thousands )",
+            "$ 262534"
+          ]
+        }
+      },
+      "seconds": 0.00027483300073072314,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "ETR/2003/page_96.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "209895"
+      },
+      "seconds": 5.583002348430455e-06,
+      "correct": true
+    },
+    {
+      "id": "SNPS/2012/page_64.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "2555129",
+        "source": "DG/2009/page_87.pdf-2",
+        "steps": [
+          "(1265843) + (1289286)"
+        ],
+        "evidence": {
+          "1,1": [
+            "balance at october 31 2010",
+            "( in thousands )",
+            "$ 1265843"
+          ],
+          "4,1": [
+            "balance at october 31 2011",
+            "( in thousands )",
+            "$ 1289286"
+          ]
+        }
+      },
+      "seconds": 0.0003251659945817664,
+      "correct": false,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "SNPS/2012/page_64.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 1289286"
+      },
+      "seconds": 6.7920045694336295e-06,
+      "correct": true
+    },
+    {
+      "id": "SNPS/2012/page_64.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "2390569",
+        "source": "DG/2009/page_87.pdf-2",
+        "steps": [
+          "(1101283) + (1289286)"
+        ],
+        "evidence": {
+          "1,1": [
+            "balance at october 31 2010",
+            "( in thousands )",
+            "$ 1101283"
+          ],
+          "4,1": [
+            "balance at october 31 2011",
+            "( in thousands )",
+            "$ 1289286"
+          ]
+        }
+      },
+      "seconds": 0.00031933299760567024,
+      "correct": false,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "SNPS/2012/page_64.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 1289286"
+      },
+      "seconds": 5.374997272156179e-06,
+      "correct": true
+    },
+    {
+      "id": "VNO/2005/page_69.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "89063694.53189727",
+        "source": "MAR/2010/page_55.pdf-2",
+        "steps": [
+          "(10750000) - (12.07)",
+          "(r1) / (12.07)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "2005",
+            "rentable square feet",
+            "10750000"
+          ],
+          "1,3": [
+            "2005",
+            "average annual base rent per square foot",
+            "$ 12.07"
+          ]
+        }
+      },
+      "seconds": 0.0002561250003054738,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "VNO/2005/page_69.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "10750000"
+      },
+      "seconds": 6.542002665810287e-06,
+      "correct": true
+    },
+    {
+      "id": "VNO/2005/page_69.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "89063694.53189727",
+        "source": "MAR/2010/page_55.pdf-2",
+        "steps": [
+          "(10750000) - (12.07)",
+          "(r1) / (12.07)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "2005",
+            "rentable square feet",
+            "10750000"
+          ],
+          "1,3": [
+            "2005",
+            "average annual base rent per square foot",
+            "$ 12.07"
+          ]
+        }
+      },
+      "seconds": 0.0002348749985685572,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "VNO/2005/page_69.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "10750000"
+      },
+      "seconds": 5.3340045269578695e-06,
+      "correct": true
+    },
+    {
+      "id": "HIG/2013/page_124.pdf-3/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "13564.02116402116",
+        "source": "MAR/2018/page_42.pdf-1",
+        "steps": [
+          "(25636) / (189)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "4,1": [
+            "total",
+            "$ 24704",
+            "$ 25636"
+          ],
+          "2,1": [
+            "cash",
+            "$ 24704",
+            "189"
+          ]
+        }
+      },
+      "seconds": 0.0003157500032102689,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "HIG/2013/page_124.pdf-3/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "189"
+      },
+      "seconds": 4.70800296170637e-06,
+      "correct": true
+    },
+    {
+      "id": "HIG/2013/page_124.pdf-3/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "15327.51322751323",
+        "source": "MAR/2018/page_42.pdf-1",
+        "steps": [
+          "(28969) / (189)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "4,1": [
+            "total",
+            "$ 24704",
+            "$ 28969"
+          ],
+          "2,1": [
+            "cash",
+            "$ 24704",
+            "189"
+          ]
+        }
+      },
+      "seconds": 0.0002962500002468005,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "HIG/2013/page_124.pdf-3/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "189"
+      },
+      "seconds": 4.459005140233785e-06,
+      "correct": true
+    },
+    {
+      "id": "WMT/2018/page_46.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "3.168799308259992",
+        "source": "ADI/2019/page_77.pdf-1",
+        "steps": [
+          "(307833) - (298378)",
+          "(r1) / (298378)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,2": [
+            "net sales",
+            "fiscal years ended january 31 , 2017",
+            "$ 307833"
+          ],
+          "1,3": [
+            "net sales",
+            "fiscal years ended january 31 , 2016",
+            "$ 298378"
+          ]
+        }
+      },
+      "seconds": 0.0003252500027883798,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "WMT/2018/page_46.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "699"
+      },
+      "seconds": 8.542003342881799e-06,
+      "correct": true
+    },
+    {
+      "id": "WMT/2018/page_46.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-10.24304740966157",
+        "source": "ADI/2019/page_77.pdf-1",
+        "steps": [
+          "(267815) - (298378)",
+          "(r1) / (298378)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,2": [
+            "net sales",
+            "fiscal years ended january 31 , 2017",
+            "$ 267815"
+          ],
+          "1,3": [
+            "net sales",
+            "fiscal years ended january 31 , 2016",
+            "$ 298378"
+          ]
+        }
+      },
+      "seconds": 0.00029925000126240775,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "WMT/2018/page_46.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "699"
+      },
+      "seconds": 6.916998245287687e-06,
+      "correct": true
+    },
+    {
+      "id": "EW/2014/page_90.pdf-2/0/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "EMR/2018/page_55.pdf-3",
+        "evidence": {
+          "5,3": [
+            "fair value per share",
+            "2012",
+            "$ 23.93"
+          ],
+          "2,3": [
+            "expected dividend yield",
+            "2012",
+            "none"
+          ]
+        },
+        "steps": [],
+        "reason": "Selected cell does not contain a scalar amount",
+        "answer": ""
+      },
+      "seconds": 0.0002897079975809902,
+      "correct": false
+    },
+    {
+      "id": "EW/2014/page_90.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 23.50"
+      },
+      "seconds": 5.583002348430455e-06,
+      "correct": true
+    },
+    {
+      "id": "EW/2014/page_90.pdf-2/1/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "EMR/2018/page_55.pdf-3",
+        "evidence": {
+          "5,3": [
+            "fair value per share",
+            "2012",
+            "$ 27.04"
+          ],
+          "2,3": [
+            "expected dividend yield",
+            "2012",
+            "none"
+          ]
+        },
+        "steps": [],
+        "reason": "Selected cell does not contain a scalar amount",
+        "answer": ""
+      },
+      "seconds": 0.0002634170014061965,
+      "correct": false
+    },
+    {
+      "id": "EW/2014/page_90.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 23.50"
+      },
+      "seconds": 4.583002009894699e-06,
+      "correct": true
+    },
+    {
+      "id": "IPG/2009/page_67.pdf-3/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "95.6",
+        "source": "V/2009/page_89.pdf-2",
+        "steps": [
+          "(2885.6) - (2790.0)"
+        ],
+        "evidence": {
+          "9,1": [
+            "balance as of december 31 2009",
+            "ian",
+            "$ 2885.6"
+          ],
+          "5,1": [
+            "balance as of december 31 2008",
+            "ian",
+            "$ 2790.0"
+          ]
+        }
+      },
+      "seconds": 0.0003290840031695552,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "IPG/2009/page_67.pdf-3/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 3321.0"
+      },
+      "seconds": 8.540999260731041e-06,
+      "correct": true
+    },
+    {
+      "id": "IPG/2009/page_67.pdf-3/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "458.3",
+        "source": "V/2009/page_89.pdf-2",
+        "steps": [
+          "(2885.6) - (2427.3)"
+        ],
+        "evidence": {
+          "9,1": [
+            "balance as of december 31 2009",
+            "ian",
+            "$ 2885.6"
+          ],
+          "5,1": [
+            "balance as of december 31 2008",
+            "ian",
+            "$ 2427.3"
+          ]
+        }
+      },
+      "seconds": 0.00032870800350792706,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "IPG/2009/page_67.pdf-3/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 3321.0"
+      },
+      "seconds": 7.041002390906215e-06,
+      "correct": true
+    },
+    {
+      "id": "HFC/2018/page_43.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "0",
+        "source": "PNC/2018/page_45.pdf-5",
+        "steps": [
+          "(1360987) - (1360987)",
+          "(r1) / (1360987)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "october 2018",
+            "total number ofshares purchased",
+            "1360987"
+          ],
+          "1,3": [
+            "october 2018",
+            "total number ofshares purchasedas part of publicly announced plans or programs",
+            "1360987"
+          ]
+        }
+      },
+      "seconds": 0.00036641600308939815,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "HFC/2018/page_43.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 787613605"
+      },
+      "seconds": 6.291003955993801e-06,
+      "correct": true
+    },
+    {
+      "id": "HFC/2018/page_43.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "0",
+        "source": "PNC/2018/page_45.pdf-5",
+        "steps": [
+          "(1360987) - (1360987)",
+          "(r1) / (1360987)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "october 2018",
+            "total number ofshares purchased",
+            "1360987"
+          ],
+          "1,3": [
+            "october 2018",
+            "total number ofshares purchasedas part of publicly announced plans or programs",
+            "1360987"
+          ]
+        }
+      },
+      "seconds": 0.0003435830003581941,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "HFC/2018/page_43.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 787613605"
+      },
+      "seconds": 5.957997927907854e-06,
+      "correct": true
+    },
+    {
+      "id": "ILMN/2017/page_23.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "1.977272727272727",
+        "source": "ETFC/2018/page_32.pdf-1",
+        "steps": [
+          "(1218000) / (616000)"
+        ],
+        "evidence": {
+          "1,1": [
+            "san diego ca",
+            "approximate square feet",
+            "1218000"
+          ],
+          "2,1": [
+            "san francisco bay area ca",
+            "approximate square feet",
+            "616000"
+          ]
+        }
+      },
+      "seconds": 0.00020112499623792246,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "ILMN/2017/page_23.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "73000"
+      },
+      "seconds": 8.374998287763447e-06,
+      "correct": true
+    },
+    {
+      "id": "ILMN/2017/page_23.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "1.977272727272727",
+        "source": "ETFC/2018/page_32.pdf-1",
+        "steps": [
+          "(1218000) / (616000)"
+        ],
+        "evidence": {
+          "1,1": [
+            "san diego ca",
+            "approximate square feet",
+            "1218000"
+          ],
+          "2,1": [
+            "san francisco bay area ca",
+            "approximate square feet",
+            "616000"
+          ]
+        }
+      },
+      "seconds": 0.00018599999748403206,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "ILMN/2017/page_23.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "73000"
+      },
+      "seconds": 7.709000783506781e-06,
+      "correct": true
+    },
+    {
+      "id": "LMT/2007/page_55.pdf-4/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "7.216389766588523",
+        "source": "FTV/2017/page_45.pdf-1",
+        "steps": [
+          "(10519) - (9811)",
+          "(r1) / (9811)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,2": [
+            "net sales",
+            "2006",
+            "$ 10519"
+          ],
+          "1,3": [
+            "net sales",
+            "2005",
+            "$ 9811"
+          ]
+        }
+      },
+      "seconds": 0.0002537910040700808,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "LMT/2007/page_55.pdf-4/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "19700"
+      },
+      "seconds": 5.041001713834703e-06,
+      "correct": true
+    },
+    {
+      "id": "LMT/2007/page_55.pdf-4/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "7.216389766588523",
+        "source": "FTV/2017/page_45.pdf-1",
+        "steps": [
+          "(10519) - (9811)",
+          "(r1) / (9811)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,2": [
+            "net sales",
+            "2006",
+            "$ 10519"
+          ],
+          "1,3": [
+            "net sales",
+            "2005",
+            "$ 9811"
+          ]
+        }
+      },
+      "seconds": 0.0002284579968545586,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "LMT/2007/page_55.pdf-4/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "19700"
+      },
+      "seconds": 4.207999154459685e-06,
+      "correct": true
+    },
+    {
+      "id": "DRE/2016/page_64.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-3305545",
+        "source": "BLL/2006/page_94.pdf-2",
+        "steps": [
+          "(203244) - (3508789)"
+        ],
+        "evidence": {
+          "1,2": [
+            "long-term debt ( 1 )",
+            "payments due by period ( in thousands ) 2017",
+            "$ 203244"
+          ],
+          "1,1": [
+            "long-term debt ( 1 )",
+            "payments due by period ( in thousands ) total",
+            "$ 3508789"
+          ]
+        }
+      },
+      "seconds": 0.0003164999943692237,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "DRE/2016/page_64.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "14480"
+      },
+      "seconds": 1.0457995813339949e-05,
+      "correct": true
+    },
+    {
+      "id": "DRE/2016/page_64.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-3305545",
+        "source": "BLL/2006/page_94.pdf-2",
+        "steps": [
+          "(203244) - (3508789)"
+        ],
+        "evidence": {
+          "1,2": [
+            "long-term debt ( 1 )",
+            "payments due by period ( in thousands ) 2017",
+            "$ 203244"
+          ],
+          "1,1": [
+            "long-term debt ( 1 )",
+            "payments due by period ( in thousands ) total",
+            "$ 3508789"
+          ]
+        }
+      },
+      "seconds": 0.00029604099836433306,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "DRE/2016/page_64.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "14480"
+      },
+      "seconds": 8.540999260731041e-06,
+      "correct": true
+    },
+    {
+      "id": "PPG/2012/page_76.pdf-4/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "21.59678345778288",
+        "source": "ADI/2012/page_65.pdf-2",
+        "steps": [
+          "(376) / (1741)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "2,2": [
+            "income before income taxes",
+            "year-ended 2011",
+            "$ 376"
+          ],
+          "1,2": [
+            "net sales",
+            "year-ended 2011",
+            "$ 1741"
+          ]
+        }
+      },
+      "seconds": 0.00033745900145731866,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "PPG/2012/page_76.pdf-4/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 376"
+      },
+      "seconds": 4.542001988738775e-06,
+      "correct": true
+    },
+    {
+      "id": "PPG/2012/page_76.pdf-4/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "21.59678345778288",
+        "source": "ADI/2012/page_65.pdf-2",
+        "steps": [
+          "(376) / (1741)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "2,2": [
+            "income before income taxes",
+            "year-ended 2011",
+            "$ 376"
+          ],
+          "1,2": [
+            "net sales",
+            "year-ended 2011",
+            "$ 1741"
+          ]
+        }
+      },
+      "seconds": 0.0003432080047787167,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "PPG/2012/page_76.pdf-4/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 376"
+      },
+      "seconds": 3.832996299024671e-06,
+      "correct": true
+    },
+    {
+      "id": "RCL/2018/page_38.pdf-1/0/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "FTV/2017/page_45.pdf-1",
+        "evidence": {},
+        "steps": [],
+        "reason": "Tied heading assignments",
+        "answer": ""
+      },
+      "seconds": 0.0003183330045430921,
+      "correct": false
+    },
+    {
+      "id": "RCL/2018/page_38.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "157.22"
+      },
+      "seconds": 6.417001713998616e-06,
+      "correct": true
+    },
+    {
+      "id": "RCL/2018/page_38.pdf-1/1/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "FTV/2017/page_45.pdf-1",
+        "evidence": {},
+        "steps": [],
+        "reason": "Tied heading assignments",
+        "answer": ""
+      },
+      "seconds": 0.00024941700394265354,
+      "correct": false
+    },
+    {
+      "id": "RCL/2018/page_38.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "157.22"
+      },
+      "seconds": 4.624998837243766e-06,
+      "correct": true
+    },
+    {
+      "id": "MMM/2012/page_105.pdf-1/0/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "GIS/2006/page_43.pdf-1",
+        "evidence": {},
+        "steps": [],
+        "reason": "Insufficient target headings",
+        "answer": ""
+      },
+      "seconds": 0.0001667500037001446,
+      "correct": false
+    },
+    {
+      "id": "MMM/2012/page_105.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 5002"
+      },
+      "seconds": 4.084002284798771e-06,
+      "correct": true
+    },
+    {
+      "id": "MMM/2012/page_105.pdf-1/1/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "GIS/2006/page_43.pdf-1",
+        "evidence": {},
+        "steps": [],
+        "reason": "Insufficient target headings",
+        "answer": ""
+      },
+      "seconds": 0.00016162500105565414,
+      "correct": false
+    },
+    {
+      "id": "MMM/2012/page_105.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 5002"
+      },
+      "seconds": 3.6669953260570765e-06,
+      "correct": true
+    },
+    {
+      "id": "PKG/2006/page_28.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "21.01636520241171",
+        "source": "BLK/2017/page_77.pdf-2",
+        "steps": [
+          "(140.5) - (116.1)",
+          "(r1) / (116.1)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "2,2": [
+            "income from operations",
+            "for the year ended december 31 , 2004",
+            "$ 140.5"
+          ],
+          "2,1": [
+            "income from operations",
+            "for the year ended december 31 , 2005",
+            "$ 116.1"
+          ]
+        }
+      },
+      "seconds": 0.0002189169972552918,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "PKG/2006/page_28.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 68.7"
+      },
+      "seconds": 7.374997949227691e-06,
+      "correct": true
+    },
+    {
+      "id": "PKG/2006/page_28.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "7.088414634146341",
+        "source": "BLK/2017/page_77.pdf-2",
+        "steps": [
+          "(140.5) - (131.2)",
+          "(r1) / (131.2)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "2,2": [
+            "income from operations",
+            "for the year ended december 31 , 2004",
+            "$ 140.5"
+          ],
+          "2,1": [
+            "income from operations",
+            "for the year ended december 31 , 2005",
+            "$ 131.2"
+          ]
+        }
+      },
+      "seconds": 0.0002057919991784729,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "PKG/2006/page_28.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 68.7"
+      },
+      "seconds": 6.583002686966211e-06,
+      "correct": true
+    },
+    {
+      "id": "LKQ/2007/page_76.pdf-4/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "20.97874300424635",
+        "source": "GRMN/2007/page_76.pdf-1",
+        "steps": [
+          "(33249) / (158489)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "2009",
+            "$ 42335",
+            "33249"
+          ],
+          "6,1": [
+            "future minimum lease payments",
+            "$ 42335",
+            "$ 158489"
+          ]
+        }
+      },
+      "seconds": 0.00034266600414412096,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "LKQ/2007/page_76.pdf-4/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "25149"
+      },
+      "seconds": 6.08300615567714e-06,
+      "correct": true
+    },
+    {
+      "id": "LKQ/2007/page_76.pdf-4/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "24.11357290495703",
+        "source": "GRMN/2007/page_76.pdf-1",
+        "steps": [
+          "(33249) / (137885)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "1,1": [
+            "2009",
+            "$ 42335",
+            "33249"
+          ],
+          "6,1": [
+            "future minimum lease payments",
+            "$ 42335",
+            "$ 137885"
+          ]
+        }
+      },
+      "seconds": 0.00032420799834653735,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "LKQ/2007/page_76.pdf-4/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "25149"
+      },
+      "seconds": 4.792003892362118e-06,
+      "correct": true
+    },
+    {
+      "id": "WRK/2018/page_39.pdf-5/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "41.18139924591537",
+        "source": "MO/2017/page_10.pdf-3",
+        "steps": [
+          "(1685.0) - (1193.5)",
+          "(r1) / (1193.5)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "2,1": [
+            "segment income",
+            "year ended september 30 , 2018",
+            "$ 1685.0"
+          ],
+          "2,2": [
+            "segment income",
+            "year ended september 30 , 2017",
+            "$ 1193.5"
+          ]
+        }
+      },
+      "seconds": 0.00025895800354192033,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "WRK/2018/page_39.pdf-5/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 14859.7"
+      },
+      "seconds": 5.04200579598546e-06,
+      "correct": true
+    },
+    {
+      "id": "WRK/2018/page_39.pdf-5/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "24.93512271075851",
+        "source": "MO/2017/page_10.pdf-3",
+        "steps": [
+          "(1685.0) - (1348.7)",
+          "(r1) / (1348.7)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "2,1": [
+            "segment income",
+            "year ended september 30 , 2018",
+            "$ 1685.0"
+          ],
+          "2,2": [
+            "segment income",
+            "year ended september 30 , 2017",
+            "$ 1348.7"
+          ]
+        }
+      },
+      "seconds": 0.0002565000031609088,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "WRK/2018/page_39.pdf-5/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 14859.7"
+      },
+      "seconds": 4.374996933620423e-06,
+      "correct": true
+    },
+    {
+      "id": "DVN/2011/page_99.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "1.021897810218978",
+        "source": "AON/2015/page_50.pdf-3",
+        "steps": [
+          "(420) / (411)"
+        ],
+        "evidence": {
+          "1,2": [
+            "proved undeveloped reserves as of december 31 2010",
+            "canada",
+            "420"
+          ],
+          "1,1": [
+            "proved undeveloped reserves as of december 31 2010",
+            "u.s . onshore",
+            "411"
+          ]
+        }
+      },
+      "seconds": 0.0003181249994668178,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "DVN/2011/page_99.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "403"
+      },
+      "seconds": 6.624999514315277e-06,
+      "correct": true
+    },
+    {
+      "id": "DVN/2011/page_99.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "0.9051724137931034",
+        "source": "AON/2015/page_50.pdf-3",
+        "steps": [
+          "(420) / (464)"
+        ],
+        "evidence": {
+          "1,2": [
+            "proved undeveloped reserves as of december 31 2010",
+            "canada",
+            "420"
+          ],
+          "1,1": [
+            "proved undeveloped reserves as of december 31 2010",
+            "u.s . onshore",
+            "464"
+          ]
+        }
+      },
+      "seconds": 0.0002969999986817129,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "DVN/2011/page_99.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "403"
+      },
+      "seconds": 5.875001079402864e-06,
+      "correct": true
+    },
+    {
+      "id": "EMN/2007/page_111.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-4.071969696969697",
+        "source": "C/2016/page_207.pdf-2",
+        "steps": [
+          "(1013) - (1056)",
+          "(r1) / (1056)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "8,1": [
+            "total payables and other current liabilities",
+            "december 31 2007",
+            "$ 1013"
+          ],
+          "8,2": [
+            "total payables and other current liabilities",
+            "2006",
+            "$ 1056"
+          ]
+        }
+      },
+      "seconds": 0.00024575000134063885,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "EMN/2007/page_111.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "185"
+      },
+      "seconds": 7.250004273373634e-06,
+      "correct": true
+    },
+    {
+      "id": "EMN/2007/page_111.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-16.5719696969697",
+        "source": "C/2016/page_207.pdf-2",
+        "steps": [
+          "(881) - (1056)",
+          "(r1) / (1056)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "8,1": [
+            "total payables and other current liabilities",
+            "december 31 2007",
+            "$ 881"
+          ],
+          "8,2": [
+            "total payables and other current liabilities",
+            "2006",
+            "$ 1056"
+          ]
+        }
+      },
+      "seconds": 0.00022449999960372224,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "EMN/2007/page_111.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "185"
+      },
+      "seconds": 6.790993211325258e-06,
+      "correct": true
+    },
+    {
+      "id": "EOG/2016/page_80.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "29942",
+        "source": "PNC/2008/page_32.pdf-2",
+        "steps": [
+          "(252030) - (222088)"
+        ],
+        "evidence": {
+          "1,1": [
+            "interest net of capitalized interest",
+            "2016",
+            "$ 252030"
+          ],
+          "1,2": [
+            "interest net of capitalized interest",
+            "2015",
+            "$ 222088"
+          ]
+        }
+      },
+      "seconds": 0.00024300000222865492,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "EOG/2016/page_80.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 197383"
+      },
+      "seconds": 4.916000762023032e-06,
+      "correct": true
+    },
+    {
+      "id": "EOG/2016/page_80.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "62706",
+        "source": "PNC/2008/page_32.pdf-2",
+        "steps": [
+          "(284794) - (222088)"
+        ],
+        "evidence": {
+          "1,1": [
+            "interest net of capitalized interest",
+            "2016",
+            "$ 284794"
+          ],
+          "1,2": [
+            "interest net of capitalized interest",
+            "2015",
+            "$ 222088"
+          ]
+        }
+      },
+      "seconds": 0.00023220799630507827,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "EOG/2016/page_80.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 197383"
+      },
+      "seconds": 3.749999450519681e-06,
+      "correct": true
+    },
+    {
+      "id": "EL/2014/page_70.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-60.84656084656085",
+        "source": "ADI/2010/page_50.pdf-2",
+        "steps": [
+          "(7.4) - (18.9)",
+          "(r1) / (18.9)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,2": [
+            "foreign exchange contracts",
+            "year ended june 30 2014 low",
+            "$ 7.4"
+          ],
+          "1,3": [
+            "foreign exchange contracts",
+            "year ended june 30 2014 average",
+            "$ 18.9"
+          ]
+        }
+      },
+      "seconds": 0.00021129099332029,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "EL/2014/page_70.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 7.4"
+      },
+      "seconds": 5.125002644490451e-06,
+      "correct": true
+    },
+    {
+      "id": "EL/2014/page_70.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-65.42056074766355",
+        "source": "ADI/2010/page_50.pdf-2",
+        "steps": [
+          "(7.4) - (21.4)",
+          "(r1) / (21.4)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,2": [
+            "foreign exchange contracts",
+            "year ended june 30 2014 low",
+            "$ 7.4"
+          ],
+          "1,3": [
+            "foreign exchange contracts",
+            "year ended june 30 2014 average",
+            "$ 21.4"
+          ]
+        }
+      },
+      "seconds": 0.00019020799663849175,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "EL/2014/page_70.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 7.4"
+      },
+      "seconds": 4.499997885432094e-06,
+      "correct": true
+    },
+    {
+      "id": "JPM/2003/page_51.pdf-2/0/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "GIS/2019/page_45.pdf-1",
+        "evidence": {},
+        "steps": [],
+        "reason": "Insufficient target headings",
+        "answer": ""
+      },
+      "seconds": 0.00019379200239200145,
+      "correct": false
+    },
+    {
+      "id": "JPM/2003/page_51.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 1058"
+      },
+      "seconds": 3.9590013329871e-06,
+      "correct": true
+    },
+    {
+      "id": "JPM/2003/page_51.pdf-2/1/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "GIS/2019/page_45.pdf-1",
+        "evidence": {},
+        "steps": [],
+        "reason": "Insufficient target headings",
+        "answer": ""
+      },
+      "seconds": 0.00018758399528451264,
+      "correct": false
+    },
+    {
+      "id": "JPM/2003/page_51.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 1058"
+      },
+      "seconds": 3.417000698391348e-06,
+      "correct": true
+    },
+    {
+      "id": "ABMD/2006/page_62.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "64",
+        "source": "PNC/2007/page_107.pdf-1",
+        "steps": [
+          "(231) - (167)"
+        ],
+        "evidence": {
+          "1,2": [
+            "balance at the beginning of the year",
+            "2006",
+            "$ 231"
+          ],
+          "4,2": [
+            "balance at the end of the year",
+            "2006",
+            "$ 167"
+          ]
+        }
+      },
+      "seconds": 0.00031200000375974923,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "ABMD/2006/page_62.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 245"
+      },
+      "seconds": 5.6249991757795215e-06,
+      "correct": true
+    },
+    {
+      "id": "ABMD/2006/page_62.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "42",
+        "source": "PNC/2007/page_107.pdf-1",
+        "steps": [
+          "(231) - (189)"
+        ],
+        "evidence": {
+          "1,2": [
+            "balance at the beginning of the year",
+            "2006",
+            "$ 231"
+          ],
+          "4,2": [
+            "balance at the end of the year",
+            "2006",
+            "$ 189"
+          ]
+        }
+      },
+      "seconds": 0.00028879100136691704,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "ABMD/2006/page_62.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 245"
+      },
+      "seconds": 4.583002009894699e-06,
+      "correct": true
+    },
+    {
+      "id": "TFX/2014/page_44.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "16.66666666666667",
+        "source": "AAP/2016/page_26.pdf-1",
+        "steps": [
+          "(119) - (102)",
+          "(r1) / (102)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,3": [
+            "teleflex incorporated",
+            "2011",
+            "119"
+          ],
+          "1,2": [
+            "teleflex incorporated",
+            "2010",
+            "102"
+          ]
+        }
+      },
+      "seconds": 0.0002675419964361936,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "TFX/2014/page_44.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "180"
+      },
+      "seconds": 5.292000423651189e-06,
+      "correct": true
+    },
+    {
+      "id": "TFX/2014/page_44.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "33.70786516853933",
+        "source": "AAP/2016/page_26.pdf-1",
+        "steps": [
+          "(119) - (89)",
+          "(r1) / (89)",
+          "(r2) * (100)"
+        ],
+        "evidence": {
+          "1,3": [
+            "teleflex incorporated",
+            "2011",
+            "119"
+          ],
+          "1,2": [
+            "teleflex incorporated",
+            "2010",
+            "89"
+          ]
+        }
+      },
+      "seconds": 0.00025174999609589577,
+      "correct": true,
+      "same_literal_multiset": true,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "TFX/2014/page_44.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "180"
+      },
+      "seconds": 5.000001692678779e-06,
+      "correct": true
+    },
+    {
+      "id": "CDW/2015/page_54.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "15.7122905027933",
+        "source": "JKHY/2011/page_34.pdf-3",
+        "steps": [
+          "(22.5) / (143.2)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "6,2": [
+            "operating leases ( 3 )",
+            "payments due by period < 1 year",
+            "22.5"
+          ],
+          "6,1": [
+            "operating leases ( 3 )",
+            "payments due by period total",
+            "143.2"
+          ]
+        }
+      },
+      "seconds": 0.00024575000134063885,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "CDW/2015/page_54.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "859.7"
+      },
+      "seconds": 8.708004315849394e-06,
+      "correct": true
+    },
+    {
+      "id": "CDW/2015/page_54.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "15.7122905027933",
+        "source": "JKHY/2011/page_34.pdf-3",
+        "steps": [
+          "(22.5) / (143.2)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "6,2": [
+            "operating leases ( 3 )",
+            "payments due by period < 1 year",
+            "22.5"
+          ],
+          "6,1": [
+            "operating leases ( 3 )",
+            "payments due by period total",
+            "143.2"
+          ]
+        }
+      },
+      "seconds": 0.0002267500021844171,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "CDW/2015/page_54.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "859.7"
+      },
+      "seconds": 8.33300146041438e-06,
+      "correct": true
+    },
+    {
+      "id": "HII/2011/page_52.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-1725",
+        "source": "MAR/2005/page_52.pdf-1",
+        "steps": [
+          "(105) - (1830)"
+        ],
+        "evidence": {
+          "6,2": [
+            "long-term debt ( 1 )",
+            "year ended december 31 2010",
+            "105"
+          ],
+          "6,1": [
+            "long-term debt ( 1 )",
+            "year ended december 31 2011",
+            "1830"
+          ]
+        }
+      },
+      "seconds": 0.00034662499820115045,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "HII/2011/page_52.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "168"
+      },
+      "seconds": 9.666997357271612e-06,
+      "correct": true
+    },
+    {
+      "id": "HII/2011/page_52.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "-1725",
+        "source": "MAR/2005/page_52.pdf-1",
+        "steps": [
+          "(105) - (1830)"
+        ],
+        "evidence": {
+          "6,2": [
+            "long-term debt ( 1 )",
+            "year ended december 31 2010",
+            "105"
+          ],
+          "6,1": [
+            "long-term debt ( 1 )",
+            "year ended december 31 2011",
+            "1830"
+          ]
+        }
+      },
+      "seconds": 0.00031320800189860165,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": false
+    },
+    {
+      "id": "HII/2011/page_52.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "168"
+      },
+      "seconds": 8.583003364037722e-06,
+      "correct": true
+    },
+    {
+      "id": "SLG/2009/page_99.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "80.03716503564177",
+        "source": "DISH/2014/page_142.pdf-2",
+        "steps": [
+          "(580600) / (725413)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "6,2": [
+            "thereafter",
+            "non-cancellable operating leases",
+            "580600"
+          ],
+          "7,2": [
+            "total minimum lease payments",
+            "non-cancellable operating leases",
+            "$ 725413"
+          ]
+        }
+      },
+      "seconds": 0.00026383299700682983,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "SLG/2009/page_99.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 725413"
+      },
+      "seconds": 6.791997293476015e-06,
+      "correct": true
+    },
+    {
+      "id": "SLG/2009/page_99.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "80.03716503564177",
+        "source": "DISH/2014/page_142.pdf-2",
+        "steps": [
+          "(580600) / (725413)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "6,2": [
+            "thereafter",
+            "non-cancellable operating leases",
+            "580600"
+          ],
+          "7,2": [
+            "total minimum lease payments",
+            "non-cancellable operating leases",
+            "$ 725413"
+          ]
+        }
+      },
+      "seconds": 0.00023870899894973263,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "SLG/2009/page_99.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 725413"
+      },
+      "seconds": 5.6249991757795215e-06,
+      "correct": true
+    },
+    {
+      "id": "NKE/2014/page_36.pdf-2/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "39.15756630265211",
+        "source": "GRMN/2007/page_76.pdf-1",
+        "steps": [
+          "(251) / (641)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "1,5": [
+            "operating leases",
+            "description of commitment 2019",
+            "$ 251"
+          ],
+          "7,5": [
+            "total",
+            "description of commitment 2019",
+            "$ 641"
+          ]
+        }
+      },
+      "seconds": 0.0002748750048340298,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "NKE/2014/page_36.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 311"
+      },
+      "seconds": 8.33300146041438e-06,
+      "correct": true
+    },
+    {
+      "id": "NKE/2014/page_36.pdf-2/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "39.15756630265211",
+        "source": "GRMN/2007/page_76.pdf-1",
+        "steps": [
+          "(251) / (641)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "1,5": [
+            "operating leases",
+            "description of commitment 2019",
+            "$ 251"
+          ],
+          "7,5": [
+            "total",
+            "description of commitment 2019",
+            "$ 641"
+          ]
+        }
+      },
+      "seconds": 0.0002632919931784272,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "NKE/2014/page_36.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "$ 311"
+      },
+      "seconds": 7.832997653167695e-06,
+      "correct": true
+    },
+    {
+      "id": "SWKS/2012/page_116.pdf-2/0/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "SLB/2006/page_82.pdf-3",
+        "evidence": {},
+        "steps": [],
+        "reason": "Insufficient target headings",
+        "answer": ""
+      },
+      "seconds": 0.00021600000036414713,
+      "correct": false
+    },
+    {
+      "id": "SWKS/2012/page_116.pdf-2/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "9004"
+      },
+      "seconds": 5.41700137546286e-06,
+      "correct": true
+    },
+    {
+      "id": "SWKS/2012/page_116.pdf-2/1/0",
+      "delivery": {
+        "method": "abstain",
+        "source": "SLB/2006/page_82.pdf-3",
+        "evidence": {},
+        "steps": [],
+        "reason": "Insufficient target headings",
+        "answer": ""
+      },
+      "seconds": 0.00019662500562844798,
+      "correct": false
+    },
+    {
+      "id": "SWKS/2012/page_116.pdf-2/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "9004"
+      },
+      "seconds": 4.624998837243766e-06,
+      "correct": true
+    },
+    {
+      "id": "CAG/2007/page_42.pdf-1/0/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "188",
+        "source": "MS/2017/page_75.pdf-1",
+        "steps": [
+          "(282) / (150)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "3,2": [
+            "trading and merchandising",
+            "fiscal 2005 gross profit",
+            "282"
+          ],
+          "4,2": [
+            "international foods",
+            "fiscal 2005 gross profit",
+            "150"
+          ]
+        }
+      },
+      "seconds": 0.0002781670045806095,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "CAG/2007/page_42.pdf-1/0/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "282"
+      },
+      "seconds": 5.792004230897874e-06,
+      "correct": true
+    },
+    {
+      "id": "CAG/2007/page_42.pdf-1/1/0",
+      "delivery": {
+        "method": "executed",
+        "answer": "188",
+        "source": "MS/2017/page_75.pdf-1",
+        "steps": [
+          "(282) / (150)",
+          "(r1) * (100)"
+        ],
+        "evidence": {
+          "3,2": [
+            "trading and merchandising",
+            "fiscal 2005 gross profit",
+            "282"
+          ],
+          "4,2": [
+            "international foods",
+            "fiscal 2005 gross profit",
+            "150"
+          ]
+        }
+      },
+      "seconds": 0.00027041599969379604,
+      "correct": false,
+      "same_literal_multiset": false,
+      "same_binary_operator_multiset": true
+    },
+    {
+      "id": "CAG/2007/page_42.pdf-1/1/1",
+      "delivery": {
+        "method": "named-cell",
+        "answer": "282"
+      },
+      "seconds": 5.41700137546286e-06,
+      "correct": true
+    }
+  ]
+}

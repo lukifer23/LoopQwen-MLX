@@ -16,6 +16,7 @@ import numpy as np
 from mlx_lm.tokenizer_utils import load
 
 from loopqwen.calculator_tool import execute
+from loopqwen.exhibit_retrieval import public_lookup
 from loopqwen.generalist_calculator import deliver
 from loopqwen.io import digest, read, save
 from loopqwen.model_loader import local_snapshot
@@ -239,22 +240,6 @@ def initial_panel_digest(worlds, review):
         json.dumps({"worlds": initial}, indent=2, allow_nan=False) + "\n"
     ).encode()
     return hashlib.sha256(encoded).hexdigest()
-
-
-def public_lookup(prompt):
-    document, question = prompt.rsplit("\n\n", 1)
-    names = re.fullmatch(r'What number appears in row "(.*)" under "(.*)"\?', question)
-    if names is None:
-        return None
-    header, *rows = [line.split(" | ") for line in document.splitlines()[1:]]
-    cells = [
-        row[j]
-        for row in rows
-        if row[0] == names[1]
-        for j, column in enumerate(header)
-        if column == names[2]
-    ]
-    return cells[0] if len(cells) == 1 else None
 
 
 def audit():
