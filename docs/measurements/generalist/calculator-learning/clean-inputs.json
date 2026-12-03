@@ -1,5 +1,5 @@
 {
-  "commit": "96c49eedde3545cbe1d4040086a416460df0aab7",
+  "commit": "3ad998602e2607af879bb81cf025f0637cdc868e",
   "verified_supplied": {
     "data/research_external/gsm-train.jsonl": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
     "data/research_external/finqa/train.json": "49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6",
@@ -21,11 +21,18 @@
     "data/generalist/calculator-exhibit-worlds.json": "063fe1e3432a7c779df158557ea7de64bfbdd3f2673e9e1eb77e7616c6cdc5d7",
     "data/generalist/calculator-exhibits.json": "abb89b9edc0d4ab4a6e45abfd21f589c41378b98393f5dd6f2311c5ce41ba90b",
     "docs/measurements/generalist/calculator-learning/training-exhibits.json": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
-    "docs/measurements/generalist/calculator-learning/qualification.json": "55e55e374ffe57c040300a49ef60fa22525df49a97ee308fa2051d6b55bc63c5"
+    "docs/measurements/generalist/calculator-learning/qualification.json": "55e55e374ffe57c040300a49ef60fa22525df49a97ee308fa2051d6b55bc63c5",
+    "data/generalist/exhibit-examples.sqlite": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "verified_decision_rows_excluding_wall_times": {
+    "retrieved-programs": 256,
+    "retrieved-program-interventions": 128
   },
   "seconds": {
-    "generalist_calculator_data": 6.192208166998171,
-    "generalist_calculator_results": 2.114279917004751
+    "generalist_calculator_data": 6.101998999998614,
+    "generalist_calculator_results": 2.2032474170046044,
+    "generalist_exhibit_retrieval": 0.92214037499798,
+    "generalist_exhibit_boundaries": 0.9489617920044111
   },
   "scope": "Fresh checkout. Supplied the pinned tokenizer, public source files and verified prior training and exclusion cohorts. Built both new training representations, all exhibit queries, reference bindings, teacher executions and split hashes without model outputs or fitted weights."
 }

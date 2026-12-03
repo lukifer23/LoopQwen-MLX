@@ -98,6 +98,67 @@ def plot(arm, dest):
     plt.close(fig)
 
 
+def preference_seeds(dest):
+    families = [
+        ("commonsense", "Commonsense"),
+        ("deduction", "Deduction"),
+        ("financial-reports", "Financial reports"),
+        ("grade-school-math", "School arithmetic"),
+        ("instruction-following", "Instructions"),
+        ("science", "Science"),
+        ("story-comprehension", "Story reading"),
+    ]
+    fig, axes = plt.subplots(
+        1, 2, sharey=True, figsize=(7.1, 3.2), layout="constrained"
+    )
+    for ax, mode, title in zip(
+        axes,
+        ("thinking", "thinking-long"),
+        ("Original allowance", "1,024-token allowance"),
+        strict=True,
+    ):
+        filename = "preference-12031-2048-q8-and-preference-28019-2048-q8.json"
+        data = read(OUT / "replication" / mode / filename)["results"]["content"][
+            "families"
+        ]
+        ax.axvline(0, color="#777", lw=0.8, ls="--")
+        for i, (key, label) in enumerate(families):
+            d = data[key]
+            if d["sources"] != 32:
+                raise ValueError("Changed family panel")
+            first, second = d["first"] - d["base"], d["second"] - d["base"]
+            ax.plot([first, second], [i, i], lw=1, color="#8c918e")
+            ax.scatter(
+                first,
+                i - 0.07,
+                s=23,
+                c="#1b6476",
+                marker="o",
+                label="First fit" if i == 0 else None,
+            )
+            ax.scatter(
+                second,
+                i + 0.07,
+                s=28,
+                c="#a75c2e",
+                marker="x",
+                label="Second fit" if i == 0 else None,
+            )
+        ax.set(
+            xlim=(-15, 30),
+            xticks=[-10, 0, 10, 20],
+            yticks=range(len(families)),
+            yticklabels=[s for _, s in families],
+            title=title,
+            xlabel="Net screened answers vs Base / 32",
+        )
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0].invert_yaxis()
+    axes[-1].legend(loc="lower right", fontsize=8, frameon=False)
+    fig.savefig(dest, metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+
+
 def exhibit_grounding(dest):
     report = read(OUT / "calculator-learning/retrieved-program-interventions.json")
     conditions = [
@@ -153,7 +214,9 @@ def exhibit_grounding(dest):
     for ax in (groups, effects):
         ax.set_ylim(3.55, -0.55)
         ax.spines[["top", "right"]].set_visible(False)
-    fig.savefig(dest, bbox_inches="tight", metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(
+        dest, bbox_inches="tight", metadata={"CreationDate": None, "ModDate": None}
+    )
     plt.close(fig)
 
 
@@ -622,7 +685,9 @@ if __name__ == "__main__":
     p.add_argument("arm")
     p.add_argument("dest", type=Path)
     args = p.parse_args()
-    if args.arm == "exhibit-grounding":
+    if args.arm == "preference-seeds":
+        preference_seeds(args.dest)
+    elif args.arm == "exhibit-grounding":
         exhibit_grounding(args.dest)
     elif args.arm == "practical":
         practical_readers(args.dest)
