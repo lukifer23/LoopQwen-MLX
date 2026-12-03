@@ -141,7 +141,7 @@ def figures(res, banks):
         yticklabels=["Writer 1", "Writer 2"],
     )
     fig.tight_layout()
-    fig.savefig(FIG / "crossings.pdf")
+    fig.savefig(FIG / "crossings.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
     routes = read(OUT / "routing-dev-summary.json")["summary"]
     modes = ["retry", "workpad", "trace", "first", "full", "executable"]
@@ -163,7 +163,7 @@ def figures(res, banks):
         ax.set(title=f"{d} moves", xlabel="Requests")
     axes[-1].legend(fontsize=8)
     fig.tight_layout()
-    fig.savefig(FIG / "rescues.pdf")
+    fig.savefig(FIG / "rescues.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 

@@ -25,6 +25,7 @@ def report():
         "rules-fit",
         "rules-fit-71093",
         "rules-fit-time",
+        "rules-fit-answers",
     ):
         for path in (OUT / folder).glob("*.json"):
             data = read(path)

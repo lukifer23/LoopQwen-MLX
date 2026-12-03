@@ -44,7 +44,7 @@ def summarize():
                 score[tag]["n"] += len(flags)
                 score[tag]["worlds"] += 1
         model = {}
-        for p in (OUT / folder).glob("*.json"):
+        for p in sorted((OUT / folder).glob("*.json")):
             by = defaultdict(Counter)
             for row in read(p):
                 w = cohorts[row["id"]]

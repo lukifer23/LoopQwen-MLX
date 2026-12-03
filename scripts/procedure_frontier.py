@@ -95,7 +95,7 @@ def serving():
         *axes[0].get_legend_handles_labels(), loc="lower center", ncol=4, fontsize=8
     )
     fig.tight_layout(rect=(0, 0.17, 1, 1))
-    fig.savefig(FIG / "frontier.pdf")
+    fig.savefig(FIG / "frontier.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
     # Compute a conditional break-even against a baseline also allowed to keep its cache.
@@ -187,7 +187,7 @@ def interventions():
     axes[2].tick_params(axis="x", rotation=28)
     axes[2].legend(fontsize=7)
     fig.tight_layout()
-    fig.savefig(FIG / "interventions.pdf")
+    fig.savefig(FIG / "interventions.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 

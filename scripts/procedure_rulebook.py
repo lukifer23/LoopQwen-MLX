@@ -47,7 +47,7 @@ def model(f, arm):
     f.text.load_weights(str(path), strict=False)
 
 
-def train(f, arm, horizon, guard, *, seed=None, time_target=None):
+def train(f, arm, horizon, guard, *, seed=None, time_target=None, supervise_paths=True):
     text, tok = f.text, f.tokenizer
     text.train()
     opt = optim.AdamW(learning_rate=1e-4, weight_decay=0)
@@ -56,6 +56,8 @@ def train(f, arm, horizon, guard, *, seed=None, time_target=None):
     line = "p2/rules-" + arm
     if seed is not None:
         line += f"-seed{seed}"
+    if not supervise_paths:
+        line += "-answers"
     parent_line = line
     if time_target is not None:
         line += "-time"
@@ -67,6 +69,8 @@ def train(f, arm, horizon, guard, *, seed=None, time_target=None):
         config=digest(ROOT / "rulebook.json"),
         data=digest(ROOT / "rules-training.json"),
     )
+    if not supervise_paths:
+        identity["targets"] = "all-final-answers"
     if seed is not None:
         identity["replication"] = digest(ROOT / "rules-replication.json")
         identity["seed"] = seed
@@ -95,6 +99,8 @@ def train(f, arm, horizon, guard, *, seed=None, time_target=None):
         if time_target is not None
         else ("rules-fit" if seed is None else f"rules-fit-{seed}")
     )
+    if not supervise_paths:
+        fit_records = "rules-fit-answers"
     stats = []
     while step < horizon and (time_target is None or seconds < time_target):
         w = items[step % len(items)]
@@ -104,7 +110,7 @@ def train(f, arm, horizon, guard, *, seed=None, time_target=None):
         e, q = rng.randrange(2), rng.randrange(2)
         question = w["questions"][q]
         answer = w["answers"][e][q]
-        if step % 4 == 0:
+        if supervise_paths and step % 4 == 0:
             question = (
                 question.removesuffix("FINAL:")
                 + "Trace every station including the start.\nPath:"
