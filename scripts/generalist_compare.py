@@ -3,11 +3,18 @@
 import argparse
 
 import numpy as np
-from loopqwen.io import read, save
+from loopqwen.io import digest, read, save
 from scripts.generalist_material import OUT
 
 
-def compare(candidate, split, protocol, control="base", control_protocol=None):
+def compare(
+    candidate,
+    split,
+    protocol,
+    control="base",
+    control_protocol=None,
+    source_disjoint=False,
+):
     pair = [(candidate, protocol), (control, control_protocol or protocol)]
     a, b = [
         read(OUT / "scores" / split / policy / "batch-8" / (name + ".json"))
@@ -31,6 +38,13 @@ def compare(candidate, split, protocol, control="base", control_protocol=None):
     arows, brows = side
     if arows.keys() != brows.keys():
         raise ValueError("paired requests differ")
+    if source_disjoint:
+        exposure = OUT / "source-exposure.json"
+        subset = read(exposure)["splits"][split]
+        keep = subset["retained_ids"]
+        if set(keep) | {v["id"] for v in subset["excluded"]} != arows.keys():
+            raise ValueError("Exposure audit differs from the scored requests")
+        arows, brows = ({k: side[k] for k in keep} for side in (arows, brows))
     result = {}
     families = sorted({r["family"] for r in arows.values()})
     for measure in ("primary", "screen"):
@@ -89,6 +103,14 @@ def compare(candidate, split, protocol, control="base", control_protocol=None):
     if control_protocol and control_protocol != protocol:
         result["control_protocol"] = control_protocol
         name += "-vs-" + control_protocol
+    if source_disjoint:
+        result["exposure_sha256"] = digest(exposure)
+        result["registered_enrollment"] = subset["enrolled"]
+        result["retained_enrollment"] = len(arows)
+        result["service_scope"] = (
+            "Service cost and correct jobs per minute refer to the original full workload. Quality differences and intervals in this sensitivity use retained sources only."
+        )
+        name += "-source-disjoint"
     save(OUT / "comparison" / split / protocol / (name + ".json"), result)
     print(
         candidate,
@@ -111,4 +133,8 @@ if __name__ == "__main__":
         "--control-protocol",
         choices=("thinking", "thinking-long", "thinking-queued", "plain"),
     )
-    compare(**vars(p.parse_args()))
+    p.add_argument("--source-disjoint", action="store_true")
+    args = vars(p.parse_args())
+    compare(**args)
+    if args["split"] in ("confirmation", "transfer") and not args["source_disjoint"]:
+        compare(**{**args, "source_disjoint": True})
