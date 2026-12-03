@@ -38,11 +38,16 @@ def load_arm(name):
             raise ValueError("Instruction comparator differs from the frozen tutor")
         mx.eval(reader.text.parameters())
         return reader.text, reader.tok, pin["sha256"], 4, False
-    release, bits = serving_arm(name)
+    single_visit = name.endswith("-once")
+    release, bits = serving_arm(name.removesuffix("-once"))
+    if single_visit and release is None:
+        raise ValueError("The single-visit diagnostic requires a trained release")
     model, tok = load_native(candidate=release is not None, weights=release, bits=bits)
     identity = (
         digest(release) if release else "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68"
     )
+    if single_visit:
+        return model.text, tok, identity + "/single-visit", bits, False
     return model, tok, identity, bits, release is not None
 
 

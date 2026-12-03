@@ -1,0 +1,597 @@
+{
+  "scope": "Post hoc development diagnostic. Use only a completed visible equation or a standalone amount agreeing with the final hidden equation. Treat a top-level ratio with a percent sign as a fraction to be converted to percent. Round to the model's displayed places. Replace the amount only when the discrepancy exceeds half the last displayed unit. Preserve original delivery elsewhere. Primary exact numeric scorer ignores unit text. No inference-speed or deployed-model claim.",
+  "panel": "04b599672b39ea1c9546687f377d1c468b4840fc3e84d5f77014515dd0b4d62b",
+  "raw": {
+    "0000.json": "611fdfa5f90d0be5a42376a38c8fa3dedc87c4f8e487df1c3fbd4a00e9e4445b",
+    "0008.json": "3b51b7cdcbc3a7d60d1d67a2bfff13e44d65482cb59170c25e5513c9fdff8187",
+    "0016.json": "c610325bf0c1fc9d9c08bec01d726ca0293848b571a21a5148f08550fb36dc12",
+    "0024.json": "3ced2fa59591a2b08c24dc1cd1e2dc07bed9fe325e87d611cf1b3ac79e567aff",
+    "0032.json": "4e6533605ae55c6ba6d68d7a920b0fc96184426572312eae52c3537991ec681c",
+    "0040.json": "798ecaf602dc8adf567e2681c6c47e52001e5d7d0daea5133d0c1f59cacc9b0c",
+    "0048.json": "bb31bd902f5fedbee2e48623490b3c3fe64c3676ffdef61a558b262c6a3db858",
+    "0056.json": "ff2828be59ef60f423c3afcf7391120f634731dbd3708fcd382d9e316bfdcd4c",
+    "0064.json": "c4ecf498cea725a6ae17d4c850b742c10d76c9c9126f689df9efdf53762d5d90",
+    "0072.json": "36cc6e2bedf1c36ee06c365de1c9221342fb7d197655e4ee2e166181305d8ff7",
+    "0080.json": "00459ebfe5a847a6e3a59665740176431fc2920b20080ae066f4f0a9df4ac323",
+    "0088.json": "ae7ea6cc6248341f07f08c0a08f21069cc2eb1344c2dccc154af6b8ddf0af14c",
+    "0096.json": "b9ca3114d27c9d83a30a06e27c7bb51a75efa5c15ec37d0119e35003eb640d8b",
+    "0104.json": "4ef3f782c230e674d519e6592b136a03b6672eab839d1bf18b7498a388f1650a",
+    "0112.json": "1a9fe83760829d145a77ff97da3c9dccf244b47a91c8edf28a15a02143a3d24b",
+    "0120.json": "0c358a1e753964381179186d246f2f9ec5537314e38860528bab0f4cbe484b54",
+    "0128.json": "c6dd9a0f07258d4ef7adc47a301772497a23ddee21f9902aaa73356bac5e8ee8",
+    "0136.json": "4a4e2929db697d2e5cbf614461397b3312d51095ed2edca9e47f024510ca95bb",
+    "0144.json": "934f79fb619703fdd58f69049ea558adf33f900c34ffef27f0bb3e33900143c1",
+    "0152.json": "dfd0937cea1fba367005cddbb9eff2905559c141044554bdc67b8fef1788e2cb",
+    "0160.json": "8433da986e42328a0ba38be1a37dbfecc890204446368c10bbc0d67bc59df422",
+    "0168.json": "14aaf0f57d39ed19980e5aa84ae12d34b56219e31a5fc0e070a6b121011809c8",
+    "0176.json": "03e301b75aee68e7391aca412f8e8de460ab6b42cf1fd042e9c7d396f345ccdc",
+    "0184.json": "926d30058ea4bb88536b551c8878f3e9c7c15cb4cbffcd3d32df69e4c6600f80",
+    "0192.json": "17724d83c41a68f5cdbff5943872c793b5d29226d589df11e9ef796f6bf0ae0f",
+    "0200.json": "0164632542208bb6a32730af8fd1622dce1153b44b52a0c662697358720fb4e5",
+    "0208.json": "babfa6f39a80120f7edb8284515e6cd025c93ce9239440666c3c8d74697f4589",
+    "0216.json": "06fae606e34fbbba9d9a4b81666ed760aae0ad83ebb7d17e70d283b130703888"
+  },
+  "summary": {
+    "requests": 64,
+    "original": 5,
+    "completes_with_supported_equation": 13,
+    "arithmetic_outside_rounding": 12,
+    "rescued": 3,
+    "spoiled": 0,
+    "revised_correct": 8
+  },
+  "rows": [
+    {
+      "id": "grade-school-math/2f4c58ac72a3c3a57cdd447c0fd061f22b9deb17226d7ddb870db15e3b94577b",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/e589582494365de7a3edc6097c8a5715c27b052e430c02f1eb0bf766b1cfae77",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/c6af0454be378c196781ba14a83289eac5237c805da45cd1bbe7a95f9fce9eec",
+      "completed": true,
+      "original": true,
+      "equation": null,
+      "revised": true
+    },
+    {
+      "id": "financial-reports/ANSS/2012/page_93.pdf-1",
+      "completed": true,
+      "original": false,
+      "equation": {
+        "expression": "265436 / 798018",
+        "claimed": "0.332",
+        "exact": "132718/399009",
+        "unit": "%",
+        "inferred_ratio_percent": true,
+        "displayed_value": "16631/500",
+        "rounding_compatible": false
+      },
+      "revised": false
+    },
+    {
+      "id": "financial-reports/TFX/2015/page_70.pdf-2",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/3f4937712bb586032863f0c9150f4fa35fe5c49b9df6d65de29aeb1f0d13c967",
+      "completed": true,
+      "original": true,
+      "equation": null,
+      "revised": true
+    },
+    {
+      "id": "grade-school-math/ab24099f32b3dad63a23606039c498b4c0c265ec9e7aa34a622a9f643ec15ff8",
+      "completed": false,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/AMAT/2013/page_37.pdf-2",
+      "completed": false,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/6b350731b4993967ff84df86220a58d48784f7d7273a58e583d5bdb5f77d199f",
+      "completed": true,
+      "original": true,
+      "equation": null,
+      "revised": true
+    },
+    {
+      "id": "financial-reports/FIS/2016/page_9.pdf-3",
+      "completed": true,
+      "original": false,
+      "equation": {
+        "expression": "4250/9241",
+        "claimed": "45.6",
+        "exact": "4250/9241",
+        "unit": "%",
+        "inferred_ratio_percent": true,
+        "displayed_value": "46",
+        "rounding_compatible": false
+      },
+      "revised": true
+    },
+    {
+      "id": "grade-school-math/827df8bfd0327dfb178093fea0b425c69ef8c3606daea0d658c67a03438689e0",
+      "completed": false,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/fde7aa359264ce019f52e9bd4d20e074501cbd29af57da3b6be393a779f32b8c",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/STT/2006/page_95.pdf-3",
+      "completed": false,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/NCLH/2018/page_97.pdf-1",
+      "completed": true,
+      "original": false,
+      "equation": {
+        "expression": "37.2-31.9",
+        "claimed": "3.9",
+        "exact": "53/10",
+        "unit": "%",
+        "inferred_ratio_percent": false,
+        "displayed_value": "53/10",
+        "rounding_compatible": false
+      },
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/a87ec9b9ddea5d14246050b4cce3d6ed4d72c7660641b5710bcb688887ff1556",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/AMT/2006/page_104.pdf-4",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/ZBH/2017/page_53.pdf-1",
+      "completed": true,
+      "original": false,
+      "equation": {
+        "expression": "330.2/7517.8",
+        "claimed": "0.043",
+        "exact": "1651/37589",
+        "unit": "%",
+        "inferred_ratio_percent": true,
+        "displayed_value": "549/125",
+        "rounding_compatible": false
+      },
+      "revised": true
+    },
+    {
+      "id": "financial-reports/GPN/2017/page_77.pdf-1",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/c66e3b631247d820752b12bf1e3655dabd77b01fd25f644eb22029547565a7eb",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/bf95633ee33a4e91ec666499a1685196f89fbf6cad9dbac57a588bc93df6c5f3",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/86a4f399d92737d362796f069fda10ac6ad1a5b134a2e6863a75bb9be0eb58fe",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/ab7f01154338f178a2e2eaccef384608c6f16bd60d42eadbdcc326f97b8eb946",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/ZBH/2003/page_58.pdf-4",
+      "completed": true,
+      "original": false,
+      "equation": {
+        "expression": "527.7 - 257.6",
+        "claimed": "170.1",
+        "exact": "2701/10",
+        "unit": null,
+        "inferred_ratio_percent": false,
+        "displayed_value": "2701/10",
+        "rounding_compatible": false
+      },
+      "revised": true
+    },
+    {
+      "id": "grade-school-math/f9b033118a7ccbb730f716eec034e8c0466462e7e1b25887889d44713e35e465",
+      "completed": false,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/c4e3659a728da9afb40d3b028ac845df76b18e466b73be9b78f816802ab1f670",
+      "completed": false,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/816e4a4ad6efb2e75f4678bc50c6919bf71f956c5d583e9852ae5509ccb4e7c4",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/UNP/2011/page_76.pdf-3",
+      "completed": true,
+      "original": false,
+      "equation": {
+        "expression": "249/3108",
+        "claimed": "8.02",
+        "exact": "83/1036",
+        "unit": "%",
+        "inferred_ratio_percent": true,
+        "displayed_value": "801/100",
+        "rounding_compatible": false
+      },
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/7fcdad23b85eb1a52dcaf036b6856647437f70c5dd939c34bd623bb58cc5ca44",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/ab2a87e01b806b700ffb011d493e0260ac3d2d8d4906a0365992ace15ccc9fe7",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/AON/2007/page_171.pdf-3",
+      "completed": false,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/IPG/2008/page_62.pdf-4",
+      "completed": true,
+      "original": false,
+      "equation": {
+        "expression": "((12.8-29.6)/29.6) * 100",
+        "claimed": "-55.0",
+        "exact": "-2100/37",
+        "unit": "%",
+        "inferred_ratio_percent": false,
+        "displayed_value": "-284/5",
+        "rounding_compatible": false
+      },
+      "revised": false
+    },
+    {
+      "id": "financial-reports/UPS/2012/page_32.pdf-4",
+      "completed": false,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/STT/2008/page_83.pdf-1",
+      "completed": false,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/51915afd3aa3eade0b4e301478d92293e9320e71eb6a21350ace081d2895e0f1",
+      "completed": false,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/HIG/2008/page_318.pdf-2",
+      "completed": true,
+      "original": false,
+      "equation": {
+        "expression": "6012/13777",
+        "claimed": "43.2",
+        "exact": "6012/13777",
+        "unit": "%",
+        "inferred_ratio_percent": true,
+        "displayed_value": "218/5",
+        "rounding_compatible": false
+      },
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/6131dc33429b279948fcdd282d6e1dc5089ff2fa14ba8c0981c353023c55104c",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/19dd23578a27e8291797307ce33c441db4d9d4c8e4987083a5ac0708e1ac2819",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/IP/2006/page_35.pdf-3",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/fd2643e2378547a8695c557654b189b2d1515facbb0ac24b1cc817ace63152c4",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/6b7f6677fddec57fd3f05b0236d398d2f3110a56c9cca040d95d615dbc6056e5",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/VRTX/2003/page_71.pdf-1",
+      "completed": true,
+      "original": false,
+      "equation": {
+        "expression": "249/21829",
+        "claimed": "1.12",
+        "exact": "3/263",
+        "unit": "%",
+        "inferred_ratio_percent": true,
+        "displayed_value": "57/50",
+        "rounding_compatible": false
+      },
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/b5c9e97d28598b88a5d7ec4210237ff0c9d662850763661782156b63ca391c52",
+      "completed": false,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/CMCSA/2015/page_67.pdf-2",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/0592488e42ecc9b06952f4a66c6908045b5eaa797f11181321a2f0a53e5339a3",
+      "completed": true,
+      "original": true,
+      "equation": null,
+      "revised": true
+    },
+    {
+      "id": "financial-reports/AES/2010/page_227.pdf-2",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/a598169df92f975cc97829eb08a58016c455c2887dd8c482866c9e5a28e9d801",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/BLK/2012/page_33.pdf-1",
+      "completed": true,
+      "original": false,
+      "equation": {
+        "expression": "((7322-593356)/593356) * 100",
+        "claimed": "-95.5",
+        "exact": "-14650850/148339",
+        "unit": "%",
+        "inferred_ratio_percent": false,
+        "displayed_value": "-494/5",
+        "rounding_compatible": false
+      },
+      "revised": false
+    },
+    {
+      "id": "financial-reports/ILMN/2008/page_86.pdf-2",
+      "completed": false,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/63e4bec05a1fdf580e89c2b1ec4986ca26251deca24ad4e4c56f0d6c46efc42b",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/GS/2016/page_77.pdf-4",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/MMM/2015/page_93.pdf-1",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/98e4c9ada6c6ca077f34d4157d306b277c00e773c87d56d251176b9f151c3b5c",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/f1079a10236500a70d9ba0be9d707b6f704a671aa2eee3ea3938cf3eef29ddd2",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/MSI/2008/page_69.pdf-2",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/JPM/2009/page_175.pdf-3",
+      "completed": true,
+      "original": false,
+      "equation": {
+        "expression": "110457/121417",
+        "claimed": "0.91",
+        "exact": "110457/121417",
+        "unit": null,
+        "inferred_ratio_percent": false,
+        "displayed_value": "91/100",
+        "rounding_compatible": true
+      },
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/baead5908389ee6e7aea6394edd6449706cb5401c3d9e299e3e7f67770f5921a",
+      "completed": true,
+      "original": true,
+      "equation": null,
+      "revised": true
+    },
+    {
+      "id": "grade-school-math/d487832bf74128cab8084a0a0c89b1d690c669ad1cea0858fecec54898116d9c",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/HOLX/2008/page_142.pdf-1",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/IPG/2015/page_37.pdf-1",
+      "completed": true,
+      "original": false,
+      "equation": {
+        "expression": "(674.0-669.5)/669.5",
+        "claimed": "0.0045",
+        "exact": "9/1339",
+        "unit": "%",
+        "inferred_ratio_percent": true,
+        "displayed_value": "6721/10000",
+        "rounding_compatible": false
+      },
+      "revised": false
+    },
+    {
+      "id": "financial-reports/AAPL/2005/page_43.pdf-2",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "grade-school-math/dfb3bf5cc359fbfec7a3294ea27aeb18d7f79032534e02be1cdb3b130e484893",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/ETR/2008/page_321.pdf-1",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/MRO/2008/page_45.pdf-1",
+      "completed": true,
+      "original": false,
+      "equation": null,
+      "revised": false
+    },
+    {
+      "id": "financial-reports/CB/2008/page_229.pdf-4",
+      "completed": true,
+      "original": false,
+      "equation": {
+        "expression": "7001/684",
+        "claimed": "1.02",
+        "exact": "7001/684",
+        "unit": null,
+        "inferred_ratio_percent": false,
+        "displayed_value": "256/25",
+        "rounding_compatible": false
+      },
+      "revised": false
+    }
+  ]
+}

@@ -103,6 +103,11 @@ def campaign(seed):
             run("speed", name)
         run("cache", arm)
 
+    def recurrence():
+        single = arm + "-once"
+        grade(single)
+        run("compare", arm, "development", "--control", single)
+
     def qualification():
         target = Path("data/research_external/cross-view-teacher/model.safetensors")
         # The legacy restore acquires the native worker until process exit.
@@ -121,14 +126,23 @@ def campaign(seed):
         grade(earlier)
         run("compare", earlier, "development")
 
+    def supervised_precision():
+        for horizon in (768, 3072):
+            name = f"seed-{seed}-{horizon}-q8"
+            grade(name)
+            run("compare", name, "development")
+            run("retention", name)
+
     # Independent controls still execute if a measured candidate or a judge fails.
     failures = []
     for label, task in (
         ("installed generalist", lambda: run("installed", arm)),
         ("precision", interim_precision),
         ("fixed token workload", fixed),
+        ("same-weight recurrence", recurrence),
         ("long thinking", lambda: budget("thinking-long")),
         ("mining and preference", preference),
+        ("earlier supervised releases at eight bits", supervised_precision),
         ("finance", finance),
         ("plain", lambda: budget("plain")),
         ("controls", controls),

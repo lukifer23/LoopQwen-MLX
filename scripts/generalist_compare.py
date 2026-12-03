@@ -7,12 +7,12 @@ from loopqwen.io import read, save
 from scripts.generalist_material import OUT
 
 
-def compare(candidate, split, protocol):
+def compare(candidate, split, protocol, control="base"):
     folder = OUT / "scores" / split / protocol / "batch-8"
-    a, b = [read(folder / (name + ".json")) for name in (candidate, "base")]
+    a, b = [read(folder / (name + ".json")) for name in (candidate, control)]
     ca, cb = [
         read(OUT / "content" / split / protocol / (name + ".json"))
-        for name in (candidate, "base")
+        for name in (candidate, control)
     ]
     side = []
     for report, audit in ((a, ca), (b, cb)):
@@ -80,7 +80,10 @@ def compare(candidate, split, protocol):
     result["scope"] = (
         "One fitted seed at this operating point. The content screen requires independent review of supported answers. Broad success also requires the retention, transfer, long-budget and replication checks."
     )
-    save(OUT / "comparison" / split / protocol / (candidate + ".json"), result)
+    result["candidate"] = candidate
+    result["control"] = control
+    name = candidate if control == "base" else candidate + "-vs-" + control
+    save(OUT / "comparison" / split / protocol / (name + ".json"), result)
     print(
         candidate,
         split,
@@ -97,4 +100,5 @@ if __name__ == "__main__":
     p.add_argument("candidate")
     p.add_argument("split")
     p.add_argument("--protocol", default="thinking")
+    p.add_argument("--control", default="base")
     compare(**vars(p.parse_args()))
