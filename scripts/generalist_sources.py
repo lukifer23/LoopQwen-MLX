@@ -44,6 +44,11 @@ def run(restore, calculator=False):
             "sha256": sha,
             "bytes": 78216616,
         }
+        sources["data/research_external/tatqa/tatqa_dataset_dev.json"] = {
+            "source": "https://raw.githubusercontent.com/NExTplusplus/TAT-QA/870accc41953dcde885aabeb963d94aabdc0fbc3/dataset_raw/tatqa_dataset_dev.json",
+            "sha256": read(ROOT / "exhibit-alignment-transfer.json")["source"],
+            "bytes": 1637431,
+        }
     # Recreate published upstream files before invoking the pinned choice-task harness.
     for name, m in sources.items():
         p = Path(name)
@@ -76,7 +81,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--calculator",
         action="store_true",
-        help="Include the original FinQA training exhibits",
+        help="Include the FinQA training exhibits and TAT-QA transfer source",
     )
     args = parser.parse_args()
     run(args.restore, args.calculator)

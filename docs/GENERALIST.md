@@ -632,4 +632,6 @@ The same program selector handled 30 of 224 ordinary prompts when invoked as an 
 .venv/bin/python -m scripts.generalist_exhibit_demo --reader exhibit-aligned --cli outputs/generalist-exhibit-aligned/env/bin/loopqwen
 ```
 
+A fresh sparse checkout rebuilt the source inputs, all 3,904 predictions across the training and two evaluation panels, all 128 aligned component-intervention records, and the figure. The reconstructed index and PDF matched the released bytes. The checks ran in 19.28 seconds of command time. [Clean verification with source hashes](measurements/generalist/calculator-learning/clean-inputs.json)
+
 The matched native scalar and calculator-action fits also have a frozen 208-request TAT-QA comparison using these same editions. The public request file has 56,462 native prompt tokens and excludes answers. The four native configurations share the original 192-token allowance. The study charges its own 1,000-second evaluation cap inside the existing ledger. Reproduce the inputs with `.venv/bin/python -m scripts.generalist_calculator_transfer enroll` and run the published arms with `.venv/bin/python -m scripts.generalist_calculator_transfer run`. [Protocol and policy for unfinished answers](../research/diagnostics/generalist/calculator-transfer.md)

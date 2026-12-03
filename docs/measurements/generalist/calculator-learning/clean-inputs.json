@@ -1,10 +1,11 @@
 {
-  "commit": "3ad998602e2607af879bb81cf025f0637cdc868e",
+  "commit": "e95de00d6e5f4563e2665eba6b6ecb277b526f74",
   "verified_supplied": {
     "data/research_external/gsm-train.jsonl": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
     "data/research_external/finqa/train.json": "49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6",
     "data/generalist/trajectory.jsonl": "f11f3d8a40798963f143089eb5f9f9317b33c39eddee8ba57eaa6503dac6b4bb",
     "research/diagnostics/generalist/calculator-question-review.json": "71b383fb5fa4cd9167692da13f185297c41dcbd4df2fa32dc8da3415241ba8d9",
+    "data/research_external/tatqa/tatqa_dataset_dev.json": "8da095a819af6db3c14877c6df2d4d29960e41d1a63dd1fa853507bd2a616af5",
     "data/generalist/development.json": "04b599672b39ea1c9546687f377d1c468b4840fc3e84d5f77014515dd0b4d62b",
     "data/generalist/confirmation.json": "47c6b0d4e7316f4e2210462a5b9204e525d19bb86bdd2cdafdea4c34d8b70f59",
     "data/generalist/transfer.json": "e3f71fea52cbddb2f45dfe36df0294272e2c2e1f692f3eb111fa6b24199713bb",
@@ -22,17 +23,34 @@
     "data/generalist/calculator-exhibits.json": "abb89b9edc0d4ab4a6e45abfd21f589c41378b98393f5dd6f2311c5ce41ba90b",
     "docs/measurements/generalist/calculator-learning/training-exhibits.json": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
     "docs/measurements/generalist/calculator-learning/qualification.json": "55e55e374ffe57c040300a49ef60fa22525df49a97ee308fa2051d6b55bc63c5",
-    "data/generalist/exhibit-examples.sqlite": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+    "data/generalist/exhibit-examples.sqlite": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+    "docs/measurements/generalist/calculator-learning/heading-transfer-worlds.json": "c016dcbb1867dd7cfb2187dceec234b2796c1992e8650d917b2b1479c3367e7f",
+    "docs/measurements/generalist/calculator-learning/heading-transfer-overlap.json": "592e09abb51fd785ee656a2fe954131d976aca69b2bcf15e884fd2e54b11b48d",
+    "research/diagnostics/generalist/calculator-tatqa.json": "8ea09a0e60ec3ddc04f661b323b169e1e64a4101c5ec9904b2956443ae67bcb7",
+    "data/generalist/calculator-tatqa.json": "836d86cbcb9968cd0d1b6b0e1407ff335e63dfaaec1d73e2aeafae2b1b25de00",
+    "paper/generalist/exhibit-alignment.pdf": "2bd38e0bcc36da39e8f2e818f55adbcfb9b0771ee73eb39f6caf85bb48070360"
   },
   "verified_decision_rows_excluding_wall_times": {
     "retrieved-programs": 256,
-    "retrieved-program-interventions": 128
+    "retrieved-program-interventions": 128,
+    "heading-alignment-training": 2048,
+    "heading-alignment-development": 1024,
+    "heading-alignment-transfer": 832,
+    "aligned-program-interventions": 128
   },
   "seconds": {
-    "generalist_calculator_data": 6.101998999998614,
-    "generalist_calculator_results": 2.2032474170046044,
-    "generalist_exhibit_retrieval": 0.92214037499798,
-    "generalist_exhibit_boundaries": 0.9489617920044111
+    "generalist_calculator_data": 6.148802791001799,
+    "generalist_calculator_results": 2.059634624994942,
+    "generalist_exhibit_retrieval": 0.9047685420009657,
+    "generalist_exhibit_boundaries": 0.9521695420044125,
+    "exhibit_transfer": 0.8508509169987519,
+    "calculator_transfer enroll": 1.57256249999773,
+    "exhibit_alignment training": 1.5182527500001015,
+    "exhibit_alignment development": 1.1641373329985072,
+    "exhibit_alignment transfer": 1.1638574999960838,
+    "exhibit_boundaries --aligned": 0.8942251249973197,
+    "exhibit_transfer --overlap": 0.8339137090006261,
+    "exhibit_figure": 1.2217445420028525
   },
   "scope": "Fresh checkout. Supplied the pinned tokenizer, public source files and verified prior training and exclusion cohorts. Built both new training representations, all exhibit queries, reference bindings, teacher executions and split hashes without model outputs or fitted weights."
 }
