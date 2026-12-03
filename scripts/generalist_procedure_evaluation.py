@@ -1,6 +1,7 @@
 """Replay fresh edited rulebooks and measure transfer into broad language service."""
 
 import argparse
+import re
 import time
 from pathlib import Path
 
@@ -131,6 +132,59 @@ def run_rules(arm):
             print(arm, first + len(group), round(seconds, 3), flush=True)
 
 
+def first_station():
+    worlds = read(COHORT)["worlds"]
+    keys = [(w["id"], e, q) for w in worlds for e in (0, 1) for q in (0, 1)]
+    checks = {}
+    examples = {}
+    eligible = {}
+    for arm in ARMS:
+        files = sorted((FOLDER / "rules" / arm).glob("*.json"))
+        rows = [r for p in files for r in read(p)["rows"]]
+        if [(r["world"], r["edition"], r["query"]) for r in rows] != keys:
+            raise ValueError("Incomplete source-paired prefixes")
+        first = [re.match(r"\s*([ABC])\b", r["full_text"]) for r in rows]
+        correct = np.array(
+            [bool(m and m[1] == r["gold"]) for r, m in zip(rows, first, strict=True)]
+        ).reshape(-1, 4)
+        strict = np.array([r["correct"] for r in rows]).reshape(-1, 4)
+        if np.any(strict & ~correct):
+            raise ValueError("Relaxed prefix rule removed a valid station")
+        checks[arm] = {
+            "strict_answers": int(strict.sum()),
+            "first_letters_matching": int(correct.sum()),
+            "strict_groups": int(strict.all(axis=1).sum()),
+            "first_letter_groups": int(correct.all(axis=1).sum()),
+            "inputs": {p.name: digest(p) for p in files},
+        }
+        eligible[arm] = correct.all(axis=1)
+        examples[arm] = [
+            {
+                "world": r["world"],
+                "gold": r["gold"],
+                "full_text": r["full_text"],
+                "delivered": r["delivered"],
+            }
+            for r in rows[:4]
+        ]
+    parent, child = (eligible[k + "-q8"] for k in (PARENT, TRANSFER))
+    save(
+        FOLDER / "first-station.json",
+        {
+            "cohort": digest(COHORT),
+            "arms": checks,
+            "rescued_first_letter_groups": int(np.sum(~parent & child)),
+            "spoiled_first_letter_groups": int(np.sum(parent & ~child)),
+            "first_public_world": worlds[0],
+            "first_fork_outputs": examples,
+            "scope": "Post-hoc prefix sensitivity. A matching first letter in a copied rule can be accidental. The release endpoint requires a complete delivered station.",
+        },
+    )
+    print(
+        {k: (v["strict_groups"], v["first_letter_groups"]) for k, v in checks.items()}
+    )
+
+
 def report():
     records = {}
     worlds = read(COHORT)["worlds"]
@@ -210,11 +264,13 @@ def campaign():
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("action", choices=("rules", "report", "campaign"))
+    p.add_argument("action", choices=("rules", "report", "first-station", "campaign"))
     p.add_argument("--arm", choices=ARMS)
     a = p.parse_args()
     if a.action == "rules":
         run_rules(a.arm)
+    elif a.action == "first-station":
+        first_station()
     elif a.action == "report":
         report()
     else:
