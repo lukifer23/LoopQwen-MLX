@@ -1,13 +1,15 @@
 """Estimate the change in the effect of an extra attention visit after preference fitting."""
 
+import argparse
+
 import numpy as np
 
 from loopqwen.io import digest, read, save
 from scripts.generalist_material import OUT
 
 
-def main():
-    names = ["distilled-12031-4096-q8", "preference-12031-2048-q8"]
+def main(seed=12031):
+    names = [f"distilled-{seed}-4096-q8", f"preference-{seed}-2048-q8"]
     cells = []
     sources = {}
     reference = None
@@ -75,8 +77,12 @@ def main():
         "source_bootstrap_replicates": 10000,
         "bootstrap_seed": 60279,
     }
+    suffix = "" if seed == 12031 else f"-{seed}"
     save(
-        OUT / "comparison/development/thinking/visit-training-interaction.json", result
+        OUT
+        / "comparison/development/thinking"
+        / f"visit-training-interaction{suffix}.json",
+        result,
     )
     print(
         result["cell_counts"],
@@ -86,4 +92,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--seed", type=int, choices=(12031, 28019), default=12031)
+    main(cli.parse_args().seed)

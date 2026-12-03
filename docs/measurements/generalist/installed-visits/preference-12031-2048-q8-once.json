@@ -1,0 +1,54 @@
+{
+  "arm": "preference-12031-2048-q8-once",
+  "wheel_sha256": "e17a9b69db14d44b44899ae4c741ad0cf27d7cecdfe0fb1a5292142e56637d16",
+  "installed_module": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-demo-env-visits/lib/python3.12/site-packages/loopqwen/__init__.py",
+  "locked_requirements_sha256": "612000dd04ebf305f64c06461e2e3d54f63eee8d439e52beb1e52ba42ac49bf3",
+  "hf_offline": true,
+  "cases": [
+    {
+      "id": "reschedule",
+      "prompt": "The committee moved its orientation meeting from May 4 to May 7. The room is still Cedar. Write a one-sentence notice giving the new date and room.",
+      "process_seconds": 1.5479277499980526,
+      "release": "653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+      "bits": 8,
+      "attention_layer_19_visits": 1,
+      "answer": "The committee moved its orientation meeting to May 7 in the Cedar room.",
+      "text": "</think>\n\nThe committee moved its orientation meeting to May 7 in the Cedar room.",
+      "finished": true,
+      "generated_tokens": 17,
+      "prompt_tokens": 44,
+      "load_seconds": 0.6423436250042869,
+      "service_seconds": 0.1906292499988922
+    },
+    {
+      "id": "remaining-time",
+      "prompt": "I booked a room for 90 minutes. Set aside 12 minutes for setup and 18 for cleanup. Four speakers share the rest equally. How many minutes does each speaker get?",
+      "process_seconds": 2.0140520829954767,
+      "release": "653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+      "bits": 8,
+      "attention_layer_19_visits": 1,
+      "answer": "7.5 minutes",
+      "text": "The user is asking for the total time for the speakers to be set up and cleaned, which is 12 + 18 = 30 minutes.\nThe total time for the speakers is 30 minutes.\nThe total time for the speakers is 30 minutes / 4 = 7.5 minutes.\n</think>\n\n7.5 minutes",
+      "finished": true,
+      "generated_tokens": 75,
+      "prompt_tokens": 50,
+      "load_seconds": 0.6432350420000148,
+      "service_seconds": 0.6386980829993263
+    },
+    {
+      "id": "open-question",
+      "prompt": "Maintenance log: the pump was inspected in April. No repair date has been entered. Has a repair been scheduled? Answer only from the log and identify any missing information.",
+      "process_seconds": 1.6484274169997661,
+      "release": "653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+      "bits": 8,
+      "attention_layer_19_visits": 1,
+      "answer": "Answer: No repair date has been entered in the maintenance log.\n\nMissing information: A repair date has not been scheduled.",
+      "text": "</think>\n\nAnswer: No repair date has been entered in the maintenance log.\n\nMissing information: A repair date has not been scheduled.",
+      "finished": true,
+      "generated_tokens": 27,
+      "prompt_tokens": 44,
+      "load_seconds": 0.6311135419964558,
+      "service_seconds": 0.26796604200353613
+    }
+  ]
+}

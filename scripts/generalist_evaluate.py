@@ -105,6 +105,17 @@ def run(arm, split, width=8, protocol="thinking"):
         and protocol == "thinking"
     ):
         group_budget = ("generalist-selected-single-visit", 210)
+    elif (
+        arm
+        in {
+            "distilled-28019-4096-q8",
+            "distilled-28019-4096-q8-once",
+            "preference-28019-2048-q8-once",
+        }
+        and split == "development"
+        and protocol == "thinking"
+    ):
+        group_budget = ("generalist-visit-replication", 660)
     elif arm.startswith("average-"):
         group_budget = WEIGHT_AVERAGE
     elif reserved:
