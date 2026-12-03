@@ -6,6 +6,8 @@ An independently fitted preference reader delivered **98/224 exact in 127.58 sec
 
 Matching the two 512-update fits on examples, initialization and vocabulary projections gave **85/224 exact for each**. Supervising intermediate reasoning rescued 27 answers and spoiled 27. It helped five domains and cost 169.25 seconds per workload against 91.02 for answer-only supervision. [Matched training outcomes](docs/GENERALIST.md#matched-reasoning-and-answer-training-at-512-updates)
 
+The installed reader now compares two saved editions of a researcher's own document. On a new print order, checking its written equation corrected three caps. Every model still missed the amended decision. [CLI and full replies](docs/GENERALIST.md#installed-document-revision-and-arithmetic-delivery)
+
 Using the publisher’s direct-answer template on all 224 requests, the trained reader delivered **89 exact / 107 screened** in 124.1 seconds. Untouched Base delivered **35 / 106** in 184.3 seconds and public four-bit instruction delivered **42 / 95** in 124.2 seconds. The trained reader’s same-template screened advantage over Base was 0.45 points (95% interval −5.80 to 6.70). [Prompt intervention and examples](docs/GENERALIST.md#publisher-direct-answer-template)
 
 A single rank-16 average of two independently trained supervised readers also delivered **97/224**, in **95.5 seconds**. It retained every answer both parents got right and added eight net over the stronger parent (95% interval 0.45 to 7.14 points). It missed all 32 financial reports. [Source-level results and training cost](docs/GENERALIST.md#one-deployed-reader-from-two-independently-trained-updates)
