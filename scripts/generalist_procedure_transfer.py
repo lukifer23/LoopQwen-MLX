@@ -142,8 +142,20 @@ def merge():
             "design": digest(DESIGN),
             "kind": "derived rank-16 task arithmetic",
         }
+        manifest = destination.with_suffix(".json")
+        receipt = FOLDER / "assembly.json"
+        if destination.exists() and manifest.exists() and receipt.exists():
+            previous = read(receipt)
+            if (
+                read(manifest) != meta
+                or previous["sites"] != sites
+                or previous["sha256"] != sha
+            ):
+                raise ValueError("Prior transfer evidence differs")
+            print("Verified existing derived release", sha)
+            return
         os.replace(file, destination)
-        save(destination.with_suffix(".json"), meta)
+        save(manifest, meta)
     save(
         FOLDER / "assembly.json",
         {
