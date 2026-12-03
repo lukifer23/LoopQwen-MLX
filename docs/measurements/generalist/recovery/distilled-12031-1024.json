@@ -1,0 +1,26 @@
+{
+  "lineage": "generalist/distilled-12031",
+  "release": "82c031f92d22fe2bc1751e5cc969aa1752e3f8184a8df3d912c232db70a53e68",
+  "generations": [
+    {
+      "step": 1024,
+      "manifest": "93652bc1c3674e6ab2013e428fd5557465a2a3948699d898dae49a72d99053f2",
+      "files": {
+        "adapter.safetensors": "82c031f92d22fe2bc1751e5cc969aa1752e3f8184a8df3d912c232db70a53e68",
+        "optimizer.safetensors": "52a548f029dda65dfc39a5fb8265c14a535b3f9bd454dcbc3b008d5a2082489c",
+        "state.json": "7e29c6024dd2b217dfddd4181e1cd301a52a4258ba35dcc42ac03d7f2ec7fdcd"
+      }
+    },
+    {
+      "step": 896,
+      "manifest": "0792ff460baf3164e2ce85da678728abf09cd261479d26bcc1f60777410bd6cc",
+      "files": {
+        "adapter.safetensors": "02982567d1285a75c484ca93bb3a309a5b0cb96af169740b56624ee94e66871f",
+        "optimizer.safetensors": "aadc6ba16fa65b900174eea6b3ca4cdd8d045b9832ac3e1beb721209ee980f89",
+        "state.json": "69dde0eb313179241a4f90fba7bfb020d4a0f09390c697a6beb8b3f555c487e3"
+      }
+    }
+  ],
+  "teacher": ".venv/bin/python -m scripts.generalist_distill teacher --until 4096",
+  "resume": ".venv/bin/python -m scripts.generalist_distill fit --until 4096"
+}

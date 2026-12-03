@@ -19,3 +19,19 @@ A label-hidden automated review of all 64 visible reading answers found a suppor
 Over 32 continuation windows from eight held-out books, mean loss rose from 3.066 to 3.252 nats/token. Over 108 windows from 27 documentation chapters, it rose from 1.699 to 1.845. Both exceed the 0.10 margin. The deployments processed the same 55,163 prompt tokens. They emitted 67,752 and 18,286 non-stop tokens, respectively. Prefill took 23.4 and 24.7 seconds. The decoder took 254.2 and 69.0 seconds. Counting all decoder tokens including stops, aggregate throughput was 266.7 and 267.9 tokens/s. The workload speed difference chiefly reflects how much text each model generated. It leaves speed at matched batch occupancy, precision and answer length unresolved.
 
 Raw answers, scoring source, cost receipts, and regeneration commands are in the accompanying repository. The seven-family quality criterion requires a ten-point macro increase, a lower paired interval above five points, improvements in four families and no family loss above three points. A broad claim also requires independent fit replication, transfer, ordinary-language retention and a content comparison at a longer common reasoning allowance.
+
+#pagebreak()
+= Increasing exposure and changing the target
+At 3,072 examples the Base-origin learner had seen 131,371 supervised tokens and used 1,098.48 optimizer seconds. Relative to its 768-example checkpoint it repaired 13 answers and spoiled 18. Total exact delivery fell to 81/224. The next fit started from those parameters and reset AdamW. It used checked report arithmetic, verified worked mathematics, explanations, longer written responses and rehearsal. We sampled at most 96 positions per target for hard cross entropy. A pinned 0.8B instruction sibling provided probability targets on user turns and untouched Base supplied them on unformatted prose. On up to 64 of the hard target positions we computed KL divergence over the teacher's top 32 tokens and the combined remaining mass. KL weights were 0.35 for user turns and 1.2 for prose.
+
+After 1,024 further updates, the student scored 70/224. Finance fell from 1/32 to 0/32. On an inventories question it generated the correct operands but subtracted 257.6 from 527.7 to obtain 170.1. The parent had produced 270.1. School mathematics rose from 2/32 to 5/32 and instruction following from 5/32 to 7/32. Commonsense fell from 20/32 to 12/32. Aggregate int4 generation took 111.0 seconds. Preparing 46,518 soft targets used 94.88 seconds, and optimization used 269.26 seconds. The 12.06 MB teacher archive is separate from the serving weights.
+
+= A precision intervention on ordinary language
+#align(center)[#table(columns:(auto,auto,auto,auto),
+table.header([Weights],[Precision],[Books],[Documentation]),
+[Untouched Base],[BF16],[3.066],[1.699],
+[Untouched Base],[int4],[3.212],[1.814],
+[Parent at 3,072 examples],[int4],[3.231],[1.846],
+[Distilled student],[int4],[3.227],[1.844],
+[Same distilled student],[int8],[3.093],[1.735])]
+Values are nats per reference token. Across the same 140 windows, changing the student from four to eight bits reduced loss by 0.134 on books and 0.110 on documentation. Changing untouched Base from BF16 to four bits alone was sufficient to exceed the 0.10 degradation margin in both collections. At eight bits the distilled student's respective penalties were 0.027 and 0.036. This identifies deployment precision as a material cause of the initial retention failure. The int8 answer-generation tradeoff and transfer to new user requests remain separate questions.

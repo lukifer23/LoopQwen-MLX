@@ -49,7 +49,7 @@ def load_arm(name):
 def run(arm, split, width=8, protocol="thinking"):
     pin = (
         read(ROOT / (split + ".json"))
-        if split in {"field", "finance-interventions"}
+        if split in {"field", "finance-interventions", "training-errors"}
         else read(ROOT / "panels.json")["splits"][split]
     )
     path = DATA / (split + ".json")
@@ -152,6 +152,7 @@ if __name__ == "__main__":
             "transfer",
             "field",
             "finance-interventions",
+            "training-errors",
         ),
     )
     p.add_argument("--width", type=int, default=8)

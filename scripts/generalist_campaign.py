@@ -1,0 +1,150 @@
+"""Run the registered preference intervention and equal-budget controls on one native worker."""
+
+import argparse
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from loopqwen.io import read, save
+from scripts.generalist_material import OUT
+from scripts.generalist_operating_point import select
+
+
+def campaign(seed):
+    parent = f"distilled-{seed}-4096"
+    arm = select(parent)
+    logroot = Path("outputs/generalist-campaign") / str(seed)
+    logroot.mkdir(parents=True, exist_ok=True)
+    receipt = OUT / "campaign" / (str(seed) + ".json")
+    disposition = read(receipt) if receipt.exists() else []
+
+    def run(script, *args):
+        command = [
+            sys.executable,
+            "-m",
+            "scripts.generalist_" + script,
+            *map(str, args),
+        ]
+        if any("/" in str(x) for x in args):
+            raise ValueError(args)
+        path = logroot / ("-".join([script, *map(str, args)]) + ".log")
+        begin = time.monotonic()
+        with path.open("a") as stream:
+            rc = subprocess.run(
+                command, check=False, stdout=stream, stderr=subprocess.STDOUT
+            ).returncode
+        disposition.append(
+            {
+                "command": command,
+                "returncode": rc,
+                "elapsed": time.monotonic() - begin,
+                "local_log": str(path),
+            }
+        )
+        save(receipt, disposition)
+        print(rc, script, *args, flush=True)
+        if rc:
+            raise RuntimeError(f"Failed {script}. See {path}")
+
+    def grade(variant, protocol="thinking"):
+        args = (variant, "development", "--protocol", protocol)
+        run("evaluate", *args)
+        run("score", *args)
+        run("content", *args)
+
+    def preference():
+        run("evaluate", arm, "training-errors")
+        run("mine", arm)
+        run("pair_eval", parent)
+        for n in (512, 2048):
+            for stage in ("reference", "fit"):
+                run(
+                    "preference_fit",
+                    stage,
+                    "--parent",
+                    parent,
+                    "--miner",
+                    arm,
+                    "--seed",
+                    seed,
+                    "--until",
+                    n,
+                )
+            short = f"preference-{seed}-{n}"
+            precision = arm.removeprefix(parent)
+            name = short + precision
+            grade(name)
+            run("compare", name, "development")
+            run("retention", name)
+            run("pair_eval", short, "--parent", parent)
+
+    def finance():
+        for name in ("base", arm):
+            run("evaluate", name, "finance-interventions")
+            run("finance", name)
+
+    def budget(protocol):
+        for name in ("base", arm):
+            grade(name, protocol)
+        run("compare", arm, "development", "--protocol", protocol)
+
+    def controls():
+        # Explicitly include same-precision stock and the untrained instruction tutor.
+        grade("base-q4")
+        if arm.endswith("-q8"):
+            grade("base-q8")
+        grade("instruct-q4")
+
+    def fixed():
+        for name in dict.fromkeys(
+            ("base", "base-q4", "base-q8" if arm.endswith("-q8") else "base", arm)
+        ):
+            run("speed", name)
+        run("cache", arm)
+
+    def qualification():
+        target = Path("data/research_external/cross-view-teacher/model.safetensors")
+        # The legacy restore acquires the native worker until process exit.
+        subprocess.run(
+            [sys.executable, "-m", "scripts.loopqwen_restore_download", str(target)],
+            check=True,
+        )
+        run("judge", "calibrate")
+
+    def interim_precision():
+        earlier = f"distilled-{seed}-1024-q8"
+        grade(earlier)
+        run("compare", earlier, "development")
+
+    # Independent controls still execute if a measured candidate or a judge fails.
+    failures = []
+    for label, task in (
+        ("installed generalist", lambda: run("installed", arm)),
+        ("precision", interim_precision),
+        ("mining and preference", preference),
+        ("equal motion", fixed),
+        ("finance", finance),
+        ("long thinking", lambda: budget("thinking-long")),
+        ("plain", lambda: budget("plain")),
+        ("controls", controls),
+        ("judge calibration", qualification),
+    ):
+        try:
+            task()
+        except (
+            RuntimeError,
+            ValueError,
+            FileNotFoundError,
+            subprocess.CalledProcessError,
+        ) as exc:
+            failures.append((label, str(exc)))
+            print(label, str(exc), flush=True)
+    if failures:
+        raise RuntimeError(failures)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--seed", type=int, default=12031)
+    campaign(p.parse_args().seed)

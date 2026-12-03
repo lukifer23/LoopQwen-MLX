@@ -1,0 +1,126 @@
+{
+  "repo": "allenai/llama-3.1-tulu-3-8b-preference-mixture",
+  "revision": "78a6f00785946cd24276c5dd075f83a143a3b1e6",
+  "shards": {
+    "data/train-00000-of-00004.parquet": "1e786b456497a193affb29ae8fd489a05654e5fd5c02f2ca47f75679132590bb",
+    "data/train-00001-of-00004.parquet": "c56e2d9edb8c14688c63c3a5a906d445709ec6a197608a9b960308dc03e43044",
+    "data/train-00002-of-00004.parquet": "eedf3371b45a1ede30ba0faa365fef63e3a805cdee22ef55796df63adef6e204",
+    "data/train-00003-of-00004.parquet": "965b56670b72a7926fa6ee754868b4dd4ec941504dda2eed118d7226b58a111e"
+  },
+  "row_groups": [
+    [
+      "train-00003-of-00004.parquet",
+      62
+    ],
+    [
+      "train-00003-of-00004.parquet",
+      65
+    ],
+    [
+      "train-00003-of-00004.parquet",
+      54
+    ],
+    [
+      "train-00000-of-00004.parquet",
+      44
+    ],
+    [
+      "train-00000-of-00004.parquet",
+      58
+    ],
+    [
+      "train-00001-of-00004.parquet",
+      15
+    ],
+    [
+      "train-00002-of-00004.parquet",
+      37
+    ],
+    [
+      "train-00000-of-00004.parquet",
+      33
+    ],
+    [
+      "train-00002-of-00004.parquet",
+      55
+    ],
+    [
+      "train-00000-of-00004.parquet",
+      1
+    ],
+    [
+      "train-00001-of-00004.parquet",
+      62
+    ],
+    [
+      "train-00002-of-00004.parquet",
+      0
+    ],
+    [
+      "train-00001-of-00004.parquet",
+      9
+    ],
+    [
+      "train-00002-of-00004.parquet",
+      40
+    ],
+    [
+      "train-00002-of-00004.parquet",
+      3
+    ],
+    [
+      "train-00002-of-00004.parquet",
+      59
+    ],
+    [
+      "train-00000-of-00004.parquet",
+      65
+    ],
+    [
+      "train-00001-of-00004.parquet",
+      16
+    ],
+    [
+      "train-00001-of-00004.parquet",
+      14
+    ],
+    [
+      "train-00001-of-00004.parquet",
+      7
+    ],
+    [
+      "train-00001-of-00004.parquet",
+      11
+    ],
+    [
+      "train-00001-of-00004.parquet",
+      3
+    ]
+  ],
+  "sources": [
+    "tulu-3-sft-reused-if",
+    "tulu-3-sft-reused-on-policy-8b",
+    "tulu-3-sft-reused-off-policy-8b",
+    "tulu-3-persona-if"
+  ],
+  "rejections": {
+    "length_or_stratum": 13457,
+    "duplicate_or_empty": 1021,
+    "character_limit": 2306,
+    "outside_workload": 53
+  },
+  "splits": {
+    "train": {
+      "rows": 2048,
+      "sha256": "5a00894f67d30166fa1960d637ae41d972990a008120085a1d2d3cdfe96abcc9",
+      "chosen_tokens": 267842,
+      "rejected_tokens": 268218
+    },
+    "validation": {
+      "rows": 256,
+      "sha256": "2bfb4a7b20a18940b1c9b09904b20fb6fe5caf176fa298d86eecc888bc7bc84e",
+      "chosen_tokens": 34118,
+      "rejected_tokens": 33534
+    }
+  }
+}

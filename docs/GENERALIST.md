@@ -49,3 +49,49 @@ Resume the second stage with the following commands. Teacher targets are stored 
 ## Four times the original exposure
 
 After 3,072 examples and 1,536 updates, the first lineage had seen 552,481 input tokens and 131,371 supervised targets. Training took 1,098.48 optimizer seconds cumulatively. Exact delivery fell from 86/224 to 81/224 on the same requests. Thirteen answers improved and 18 previously correct answers failed. The inventory-change question from the Zimmer report now received the correct 270.1 million answer. Net school mathematics fell from four correct to two. At 107.37 batch seconds the release remained faster than Base's 280.16 seconds. The paired exact gain over Base was 27.68 points (95% interval 21.88 to 33.04), and the content screen gave 15.63 points (9.38 to 21.43). More exposure to this unchanged mixture failed to repair the weakest domains. The next fit adds verified numerical operands, broader explanatory supervision, and soft targets. [Paired comparison](measurements/generalist/comparison/development/thinking/seed-12031-3072.json) · [Portable weights and training identity](../adapters/generalist/seed-12031-3072.json) · [Verified optimizer generations and resume command](measurements/generalist/recovery/12031-3072.json)
+
+The training sources include human annotations and synthetic responses from separately published mixtures. The distillation and preference builders preserve these distinctions. [Source attribution](../research/licenses/GENERALIST-SOURCES.md)
+
+## Consequence of changing the supervision
+
+The first 1,024 distillation updates consumed 269.26 learner seconds. Preparing the teacher distributions took another 94.88 seconds for 46,518 positions and 12,058,468 saved bytes. Exact deliveries fell from 81/224 for the parent to 70/224. School mathematics rose from two to five and instruction following from five to seven, while commonsense fell from 20 to 12 and financial reports from one to zero. On the inventory question the model identified the correct operands and generated an incorrect subtraction, “527.7 - 257.6 = 170.1”. The parent had delivered 270.1. [Raw paired results](measurements/generalist/comparison/development/thinking/distilled-12031-1024.json) · [Teacher agreement with published tokens](measurements/generalist/teacher-audit/1024.json) · [Release and independently verified resume state](measurements/generalist/recovery/distilled-12031-1024.json)
+
+| Deployed weights | Precision | Books, nats/token | Documentation, nats/token |
+|---|---|---:|---:|
+| Untouched Base | BF16 | 3.066 | 1.699 |
+| Untouched Base | int4 | 3.212 | 1.814 |
+| 3,072-example parent | int4 | 3.231 | 1.846 |
+| Distilled, 1,024 updates | int4 | 3.227 | 1.844 |
+| Same distilled weights | int8 | 3.093 | 1.735 |
+
+Holding the distilled weights and the 8,960 target tokens fixed, int8 reduced loss by 0.134 on books and 0.110 on documentation compared with int4. Relative to BF16 Base the int8 penalties were 0.027 and 0.036, respectively. This release clears the 0.10 ordinary-prose margin at int8. Its full generalist quality and speed must still be evaluated at that precision. [Per-item losses and closed-book discrimination](measurements/generalist/retention)
+
+The paired 95% bootstrap intervals for the int8 student's penalty versus BF16 Base were 0.012 to 0.043 nats/token on books and 0.029 to 0.042 on documentation. Resampling used eight whole books and 27 whole chapters. On the 32 first-turn reading requests, the publisher's token-F1 measure gave 24.33 for Base, 91.83 at 768 examples, 76.85 at 3,072, and 72.14 after the first distillation stage. These are reduced-panel scores. The reading-content audit above measures whether long answers convey the correct proposition. [Source-clustered retention intervals](measurements/generalist/retention-effects) · [Publisher scoring on actual deliveries](measurements/generalist/coqa/development/thinking) · [CoQA evaluation protocol](https://stanfordnlp.github.io/coqa/)
+
+## Reproducing the training inputs and installed command
+
+The source verifier checks 121 inputs totaling 650,660,187 bytes. Each upstream download has an expected digest and byte count. The published five-task harness regenerates its own requests. Three inputs consisting of a book, a documentation chapter and the FinQA development file were also restored into an empty directory and matched the original bytes. Locked standard-five dependencies supply the independent grading environment. The NLTK Punkt tables are used by its strict instruction checker. [Input locations and pins](../research/diagnostics/generalist/upstream-inputs.json)
+
+```sh
+uv sync --locked --group data
+uv venv --python .venv/bin/python data/standard-five/env
+uv pip install --python data/standard-five/env/bin/python 'lm-eval==0.4.13' 'langdetect==1.0.9' 'immutabledict==4.2.1'
+data/standard-five/env/bin/python -m nltk.downloader punkt_tab
+.venv/bin/python -m scripts.generalist_sources --restore
+.venv/bin/python -m scripts.generalist_material
+.venv/bin/python -m scripts.generalist_panel
+.venv/bin/python -m scripts.generalist_retention build
+.venv/bin/python -m scripts.generalist_field
+.venv/bin/python -m scripts.generalist_distill_data
+```
+
+To install the inference command in an independent environment using the release wheel, run the following from the checkout. The dataset and research tools use the project environment. The installed command uses the ordinary runtime dependencies and resolves the same pinned Base snapshot.
+
+```sh
+uv build --wheel --out-dir outputs/generalist-wheel
+uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file outputs/generalist-wheel/requirements.txt
+uv venv --python .venv/bin/python outputs/generalist-demo-env
+uv pip install --python outputs/generalist-demo-env/bin/python --link-mode clone --require-hashes -r outputs/generalist-wheel/requirements.txt
+uv pip install --python outputs/generalist-demo-env/bin/python --no-deps outputs/generalist-wheel/loopqwen-0.1.0-py3-none-any.whl
+outputs/generalist-demo-env/bin/loopqwen generalist --bits 8 --weights adapters/generalist/distilled-12031-1024.safetensors --prompt-file request.txt
+```
