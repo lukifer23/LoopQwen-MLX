@@ -5,6 +5,7 @@ import ast
 import hashlib
 import importlib.util
 import json
+import math
 import random
 import subprocess
 import tempfile
@@ -323,13 +324,113 @@ def distilled(until):
     print(until, totals, changes, releases)
 
 
+def preference(until):
+    if until not in (512, 2048):
+        raise ValueError("Choose a released preference horizon")
+    miner = "distilled-12031-4096-q8"
+    order = {}
+    receipts = {}
+    releases = {}
+    by_seed = {}
+    for seed in (12031, 28019):
+        schedule, ident = current.schedule(f"distilled-{seed}-4096", miner, seed)
+        pairs = schedule[:until]
+        order[seed] = [(k, row_hash(r)) for k, r in pairs]
+        counts = Counter()
+        ids = {}
+        ref_seconds = 0.0
+        for start in range(0, until, current.PACK):
+            path = OUT / "preference-fit" / f"{seed}-{start + current.PACK}.json"
+            reference = (
+                OUT / "preference-reference" / f"preference-{seed}" / f"{start:05}.json"
+            )
+            fit, ref = read(path), read(reference)
+            for f in (path, reference):
+                receipts[str(f)] = digest(f)
+            if fit["identity"] != ident or ref["identity"] != ident:
+                raise ValueError("Fit or reference differs from scheduled parent")
+            block = pairs[start : start + current.PACK]
+            expected = {
+                r["id"] for k, r in block if k != "anchor" and r["rejected"] is not None
+            }
+            if expected != ref["nll"].keys() or any(
+                len(v) != 2 or not all(math.isfinite(x) for x in v)
+                for v in ref["nll"].values()
+            ):
+                raise ValueError("Reference pairs differ")
+            ref_seconds += ref["seconds"]
+            for j, ((k, r), a) in enumerate(
+                zip(block, fit["records"], strict=True), start + 1
+            ):
+                if k == "anchor":
+                    hard, soft = current.positions(r)
+                    n = len(hard)
+                    counts["soft_positions"] += len(soft)
+                else:
+                    n = len(r["chosen"]) + len(r["rejected"] or [])
+                if (a["step"], a["id"], a["kind"], a["tokens"], a["family"]) != (
+                    j,
+                    r["id"],
+                    k,
+                    n,
+                    r.get("source", r.get("family")),
+                ):
+                    raise ValueError(
+                        f"Native preference receipt does not match scheduled update {j}"
+                    )
+                ids.setdefault(k, set()).add(r["id"])
+                counts[k + "_updates"] += 1
+                counts[k + "_tokens"] += n
+                if k == "mined":
+                    counts["keep" if r["student_correct"] else "revise"] += 1
+        release = current.RELEASE / f"preference-{seed}-{until}.safetensors"
+        meta = read(release.with_suffix(".json"))
+        if (
+            meta["sha256"] != digest(release)
+            or meta["identity"] != ident
+            or meta["updates"] != until
+        ):
+            raise ValueError("Preference release identity differs")
+        releases[str(seed)] = {
+            "parent": ident["parent"],
+            "sha256": meta["sha256"],
+            "reference_seconds": ref_seconds,
+            "optimizer_seconds": fit["seconds"],
+        }
+        by_seed[seed] = {
+            **counts,
+            "unique_by_kind": {k: len(v) for k, v in ids.items()},
+        }
+    if (
+        Counter(order[12031]) != Counter(order[28019])
+        or by_seed[12031] != by_seed[28019]
+    ):
+        raise ValueError("Fitted seeds did not receive matched examples or targets")
+    moved = sum(a != b for a, b in zip(order[12031], order[28019], strict=True))
+    save(
+        OUT / "replication" / f"preference-{until}.json",
+        {
+            "updates_per_seed": until,
+            "matched_exposures": by_seed[12031],
+            "changed_order_positions": moved,
+            "releases": releases,
+            "receipts": receipts,
+            "scope": "Per-update matching against scheduled source IDs, target counts and full row fingerprints. Each seed has its own parent and native reference likelihoods. The verified mined proposals were shared across both seeds.",
+        },
+    )
+    print(until, moved, by_seed[12031], releases)
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     group = cli.add_mutually_exclusive_group()
     group.add_argument("--supervised-examples", type=int)
     group.add_argument("--distilled-examples", type=int)
+    group.add_argument("--preference-examples", type=int)
     args = cli.parse_args()
-    if args.supervised_examples is not None:
+    if args.preference_examples is not None:
+        preference(args.preference_examples)
+    elif args.supervised_examples is not None:
         supervised(args.supervised_examples)
     elif args.distilled_examples is not None:
         distilled(args.distilled_examples)

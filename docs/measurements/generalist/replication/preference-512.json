@@ -1,0 +1,53 @@
+{
+  "updates_per_seed": 512,
+  "matched_exposures": {
+    "public_updates": 256,
+    "public_tokens": 64969,
+    "mined_updates": 128,
+    "mined_tokens": 8311,
+    "revise": 64,
+    "soft_positions": 6226,
+    "anchor_updates": 128,
+    "anchor_tokens": 6513,
+    "keep": 64,
+    "unique_by_kind": {
+      "public": 256,
+      "mined": 128,
+      "anchor": 128
+    }
+  },
+  "changed_order_positions": 503,
+  "releases": {
+    "12031": {
+      "parent": "3c744f2cc23de81acb9b413779e4e7123a0cad8ef1879e94d17f46abe8612b04",
+      "sha256": "60531f31e1ad702f62278adda783107cdb268377c1562d267c6dbb79d2110d93",
+      "reference_seconds": 69.52154116699967,
+      "optimizer_seconds": 229.85611270695517
+    },
+    "28019": {
+      "parent": "dcdeda8c62d0835ec0fff8c09b359146e7824e4640eab3830cab6f49ba8e3f09",
+      "sha256": "301269d4f6fe449c7f27adab55869ac0f663f931c55f1a0f350ac3357fe97c83",
+      "reference_seconds": 69.81974658399122,
+      "optimizer_seconds": 231.38285577307397
+    }
+  },
+  "receipts": {
+    "docs/measurements/generalist/preference-fit/12031-128.json": "4ca9c00cfbe65f0e8075a67cbb581cdc36c3db8648c28776ef120d2452759d8e",
+    "docs/measurements/generalist/preference-reference/preference-12031/00000.json": "32a6ef0b8209394e118fcec1ff923ff23cc96ce7cd94599970d7d08be23894ed",
+    "docs/measurements/generalist/preference-fit/12031-256.json": "380dd24a64b1f82dd717bf6814559f80d34f0454193067e85c213ec860bbc5ce",
+    "docs/measurements/generalist/preference-reference/preference-12031/00128.json": "5cd70a1e69fa5e76e598f66644212a4b06c16a49df8d506e7cdd60f73cd89a72",
+    "docs/measurements/generalist/preference-fit/12031-384.json": "a63a2f82e3095e4b8912c2257159bcecd7d406a2c4ef22439a8332547cdb3c76",
+    "docs/measurements/generalist/preference-reference/preference-12031/00256.json": "8804357202c506f5f472b2ecca88411dfe6382063f02c15af65ba7915aa6fa5a",
+    "docs/measurements/generalist/preference-fit/12031-512.json": "dc8e3e7823138f0bbb5901f52b81e8911fa040e99a8051da21ccc6df2b299872",
+    "docs/measurements/generalist/preference-reference/preference-12031/00384.json": "acaedd1e769df43e79d6caf67e99114413718dc44d5d4a3066e34ee342bbb523",
+    "docs/measurements/generalist/preference-fit/28019-128.json": "fcb6c4d32fb0b28d5fe068044e0303416ba696c24afc4568e8951522a5e0bd3c",
+    "docs/measurements/generalist/preference-reference/preference-28019/00000.json": "bc6d3e61b41f6dc532e41c1e726fc82ed230156f2759f72e5e67325fbe91b3f8",
+    "docs/measurements/generalist/preference-fit/28019-256.json": "631eb41866b9001902aa41c8f8891e9c2529764e61a39122dc8e6197139cd1b2",
+    "docs/measurements/generalist/preference-reference/preference-28019/00128.json": "87e96a75e79fd7837c1edfc704804279ec1d876013f43ddd93a18dd011bba5fc",
+    "docs/measurements/generalist/preference-fit/28019-384.json": "85b4189418565db63b74fca19e28c572684783d8ac5c6fec3f51ac657a2109de",
+    "docs/measurements/generalist/preference-reference/preference-28019/00256.json": "ff456fda6bc1e7d0ecd80c9baa38967ac1b21e5abd5b51ea53c9794cf8ffa86d",
+    "docs/measurements/generalist/preference-fit/28019-512.json": "31cc31e836b726b3c955912c0ecfba9a7f5c4a5b84863d8407b579f379d3020e",
+    "docs/measurements/generalist/preference-reference/preference-28019/00384.json": "ff10f54435b73514cf4dd2376b775774fc2d672d60a841f255e64fd1f22b6467"
+  },
+  "scope": "Per-update matching against scheduled source IDs, target counts and full row fingerprints. Each seed has its own parent and native reference likelihoods. The verified mined proposals were shared across both seeds."
+}
