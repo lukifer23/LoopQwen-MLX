@@ -12,5 +12,29 @@
     "returncode": 0,
     "elapsed": 1465.4965650829981,
     "local_log": "outputs/generalist-campaign/12031/native-teachers/evaluate-base-training-errors---protocol-thinking-long.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "distilled-12031-4096-q8",
+      "training-errors",
+      "--protocol",
+      "thinking-long"
+    ],
+    "returncode": 0,
+    "elapsed": 350.98864966600377,
+    "local_log": "outputs/generalist-campaign/12031/native-teachers/evaluate-distilled-12031-4096-q8-training-errors---protocol-thinking-long.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_demonstrations"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8280848330032313,
+    "local_log": "outputs/generalist-campaign/12031/native-teachers/demonstrations.log"
   }
 ]

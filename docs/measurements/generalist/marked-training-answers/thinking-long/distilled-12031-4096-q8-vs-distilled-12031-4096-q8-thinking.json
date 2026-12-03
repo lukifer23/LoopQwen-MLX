@@ -1,0 +1,33 @@
+{
+  "control": [
+    "distilled-12031-4096-q8",
+    "thinking"
+  ],
+  "candidate": [
+    "distilled-12031-4096-q8",
+    "thinking-long"
+  ],
+  "cohort": "1122bb63b24441aeb1ae2354cb4fbabb03ccaa1c28fa8dad28b9d375568d24f2",
+  "n": 512,
+  "inputs": {
+    "docs/measurements/generalist/marked-training-answers/thinking-long/distilled-12031-4096-q8.json": "155484b50141be57296a059a324d4e6c610644e15625d2ca5c74358b5db714fe",
+    "docs/measurements/generalist/marked-training-answers/thinking/distilled-12031-4096-q8.json": "4317c397a2d743e53624568f4b1a9cb3fd65941b2a17f643d92b03575cce44ea"
+  },
+  "counts_family_control_candidate": {
+    "checked-math/correct/correct": 54,
+    "checked-math/unknown/unknown": 35,
+    "checked-math/wrong/wrong": 39,
+    "checked-report/correct/correct": 45,
+    "checked-report/unknown/unknown": 19,
+    "checked-report/wrong/wrong": 64,
+    "explained-science/correct/correct": 49,
+    "explained-science/unknown/unknown": 30,
+    "explained-science/unknown/wrong": 1,
+    "explained-science/wrong/wrong": 48,
+    "grounded-inference/correct/correct": 86,
+    "grounded-inference/unknown/unknown": 1,
+    "grounded-inference/wrong/wrong": 41
+  },
+  "disagreements": [],
+  "scope": "Diagnostic labels only. Unknown responses retain their own category."
+}
