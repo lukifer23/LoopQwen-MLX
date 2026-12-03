@@ -1,0 +1,149 @@
+"""Measure raw language modeling and answer discrimination without chat formatting."""
+
+import argparse
+import time
+from collections import Counter
+from pathlib import Path
+
+import mlx.core as mx
+import mlx.nn as nn
+from mlx_lm.tokenizer_utils import load
+from loopqwen.episodic import project
+from loopqwen.generalist import load_native
+from loopqwen.io import digest, read, save
+from loopqwen.model_loader import local_snapshot
+from scripts.generalist_fit import RELEASE, BUDGET
+from scripts.generalist_material import DATA, EXT, OUT, ROOT
+from scripts.middle_depth_budget import worker
+
+
+def build():
+    tok = load(local_snapshot())
+    rows = []
+    sources = {}
+    files = sorted((EXT / "source-balanced/test").glob("*.txt")) + sorted(
+        (EXT / "selective-prose").glob("*.rst")
+    )
+    for path in files:
+        text = path.read_text()
+        sources[str(path)] = digest(path)
+        # Four widely separated offsets per independent book or documentation chapter.
+        for loc in (0.13, 0.31, 0.58, 0.77):
+            start = text.find(" ", int(len(text) * loc)) + 1
+            ids = tok.encode(text[start : start + 3000])
+            rows.append(
+                dict(
+                    family="books" if path.suffix == ".txt" else "documentation",
+                    id=f"{path.name}/{loc}",
+                    group=path.name,
+                    p=ids[:96],
+                    answers=[ids[96:160]],
+                )
+            )
+    qpath = Path("data/standard-five/requests.json")
+    goldpath = Path("docs/measurements/middle-depth/standard-five/base-grades.json")
+    grade = {r["key"]: r["gold"] for r in read(goldpath)}
+    sources[str(qpath)] = digest(qpath)
+    sources[str(goldpath)] = digest(goldpath)
+    for q in read(qpath):
+        ps = []
+        answers = []
+        for context, ending in q["requests"]:
+            p = tok.encode(context.rstrip(), add_special_tokens=False)
+            seq = tok.encode(context + ending, add_special_tokens=False)
+            if seq[: len(p)] != p or not seq[len(p) :]:
+                raise ValueError(q["key"])
+            ps.append(p)
+            answers.append(seq[len(p) :])
+        rows.append(
+            dict(
+                family=q["key"].split("/")[0],
+                group=q["key"],
+                id=q["key"],
+                prefixes=ps,
+                answers=answers,
+                lengths=[len(x[1].strip()) for x in q["requests"]],
+                gold=grade[q["key"]],
+            )
+        )
+    dest = DATA / "retention.json"
+    save(dest, rows)
+    save(
+        ROOT / "retention.json",
+        dict(
+            sources=sources,
+            sha256=digest(dest),
+            counts=dict(Counter(r["family"] for r in rows)),
+            design="Four 64-token continuations per unseen book/chapter. Raw continuation and five pre-existing open discrimination panels independent of the chat turn scorer. Standard-five harness requests, length-normalized and raw scores both stored.",
+        ),
+    )
+    print(len(rows))
+
+
+def run(arm):
+    data = DATA / "retention.json"
+    if digest(data) != read(ROOT / "retention.json")["sha256"]:
+        raise ValueError(data)
+    release = None if arm in ("base", "base-q4") else RELEASE / (arm + ".safetensors")
+    with worker("eval", "retention-" + arm, root=OUT, budgets=BUDGET) as guard:
+        model, _ = load_native(
+            candidate=release is not None,
+            weights=release,
+            bits=None if arm == "base" else 4,
+        )
+        results = []
+        for row in read(data):
+            scores = []
+            contexts = row.get("prefixes") or [row["p"]]
+            seq = [p + a[:-1] for p, a in zip(contexts, row["answers"], strict=True)]
+            width = max(map(len, seq))
+            begin = time.monotonic()
+            x = mx.array([s + [0] * (width - len(s)) for s in seq])
+            h = model.hidden(x) if release else model.model(x)
+            head = model.text if release else model
+            for i, (p, a) in enumerate(zip(contexts, row["answers"], strict=True)):
+                logits = project(head, h[i, len(p) - 1 : len(p) - 1 + len(a)]).astype(
+                    mx.float32
+                )
+                scores.append(
+                    -float(nn.losses.cross_entropy(logits, mx.array(a)).sum())
+                )
+            result = dict(
+                family=row["family"],
+                id=row["id"],
+                group=row["group"],
+                ll=scores,
+                tokens=[len(a) for a in row["answers"]],
+                seconds=time.monotonic() - begin,
+            )
+            if "gold" in row:
+                norm = [s / max(1, l) for s, l in zip(scores, row["lengths"])]
+                values = scores if row["family"] == "winogrande" else norm
+                result.update(
+                    gold=row["gold"],
+                    correct=max(range(len(values)), key=values.__getitem__)
+                    == row["gold"],
+                    normalized=norm,
+                )
+            results.append(result)
+            guard()
+        summary = {}
+        for domain in sorted({r["family"] for r in results}):
+            rs = [r for r in results if r["family"] == domain]
+            summary[domain] = dict(
+                n=len(rs),
+                groups=len({r["group"] for r in rs}),
+                correct=sum(r["correct"] for r in rs) if "correct" in rs[0] else None,
+                nll=-sum(r["ll"][0] for r in rs) / sum(r["tokens"][0] for r in rs)
+                if "correct" not in rs[0]
+                else None,
+            )
+        save(OUT / "retention" / (arm + ".json"), dict(summary=summary, rows=results))
+        print(arm, summary, flush=True)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("arm")
+    a = p.parse_args()
+    build() if a.arm == "build" else run(a.arm)

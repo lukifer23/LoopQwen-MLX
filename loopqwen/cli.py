@@ -138,12 +138,16 @@ def main():
     p.add_argument("--checkpoint", required=True)
     p.add_argument("--output", required=True)
     p.add_argument("--fusion", choices=["stock", "fp32"], default="stock")
-    from . import procedure_cli
+    from . import generalist_cli, procedure_cli
+
+    generalist_cli.add_command(sub)
 
     procedure_cli.add_commands(sub)
     args = parser.parse_args()
     cmd = args.command
-    if cmd == "procedure":
+    if cmd == "generalist":
+        result = generalist_cli.run(args)
+    elif cmd == "procedure":
         result = procedure_cli.run(args)
     elif cmd == "resources":
         from .worker import resources
