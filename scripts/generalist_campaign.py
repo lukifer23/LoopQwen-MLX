@@ -7,8 +7,10 @@ import time
 from pathlib import Path
 
 from loopqwen.io import read, save
+from scripts.generalist_evaluate import serving_arm
 from scripts.generalist_material import OUT
 from scripts.generalist_operating_point import select
+from scripts.generalist_select import evidence, freeze
 
 
 def campaign(seed):
@@ -47,8 +49,8 @@ def campaign(seed):
         if rc:
             raise RuntimeError(f"Failed {script}. See {path}")
 
-    def grade(variant, protocol="thinking"):
-        args = (variant, "development", "--protocol", protocol)
+    def grade(variant, protocol="thinking", split="development"):
+        args = (variant, split, "--protocol", protocol)
         run("evaluate", *args)
         run("score", *args)
         run("content", *args)
@@ -72,6 +74,7 @@ def campaign(seed):
                     n,
                 )
             short = f"preference-{seed}-{n}"
+            run("recovery", short)
             precision = arm.removeprefix(parent)
             name = short + precision
             grade(name)
@@ -108,6 +111,11 @@ def campaign(seed):
         grade(single)
         run("compare", arm, "development", "--control", single)
 
+    def stalls():
+        for name in (arm, "base"):
+            run("stalls", "enroll", name)
+            run("stalls", "run", name)
+
     def qualification():
         target = Path("data/research_external/cross-view-teacher/model.safetensors")
         # The legacy restore acquires the native worker until process exit.
@@ -133,10 +141,78 @@ def campaign(seed):
             run("compare", name, "development")
             run("retention", name)
 
+    def replicate():
+        if seed != 12031:
+            raise ValueError("The registered replication seeds are 12031 and 28019")
+        frozen = freeze(seed, arm.removeprefix(parent))
+        first = frozen["selected"]
+        release, _ = serving_arm(first)
+        family, _, horizon = release.stem.split("-")
+        horizon = int(horizon)
+        second = 28019
+        run("fit", "--seed", second, "--until", horizon if family == "seed" else 3072)
+        if family in ("distilled", "preference"):
+            run(
+                "distill",
+                "fit",
+                "--seed",
+                second,
+                "--until",
+                horizon if family == "distilled" else 4096,
+            )
+        if family == "preference":
+            for stage in ("reference", "fit"):
+                run(
+                    "preference_fit",
+                    stage,
+                    "--parent",
+                    f"distilled-{second}-4096",
+                    "--miner",
+                    arm,
+                    "--seed",
+                    second,
+                    "--until",
+                    horizon,
+                )
+        replica = first.replace(str(seed), str(second), 1)
+        second_release, _ = serving_arm(replica)
+        run("recovery", second_release.stem)
+        grade(replica)
+        run("compare", replica, "development")
+        run("retention", replica)
+        second_result = evidence(replica)
+        passes = (
+            frozen["winner"]["development_pass"] and second_result["development_pass"]
+        )
+        save(
+            OUT / "selection" / "replication.json",
+            {
+                "first": first,
+                "second": second_result,
+                "eligible_for_independent_endpoints": passes,
+            },
+        )
+        if not passes:
+            return
+        for name in ("base", first, replica):
+            grade(name, "thinking-long")
+        for name in (first, replica):
+            run("compare", name, "development", "--protocol", "thinking-long")
+        for split in ("confirmation", "transfer"):
+            for name in ("base", first, replica):
+                grade(name, split=split)
+            for name in (first, replica):
+                run("compare", name, split)
+        for name in ("base", first, replica):
+            run("evaluate", name, "field")
+        for name in (first, replica):
+            run("judge", "field", "--candidate", name)
+
     # Independent controls still execute if a measured candidate or a judge fails.
     failures = []
     for label, task in (
         ("installed generalist", lambda: run("installed", arm)),
+        ("intervene on stalled reasoning", stalls),
         ("precision", interim_precision),
         ("fixed token workload", fixed),
         ("same-weight recurrence", recurrence),
@@ -147,6 +223,7 @@ def campaign(seed):
         ("plain", lambda: budget("plain")),
         ("controls", controls),
         ("judge calibration", qualification),
+        ("independent fit replication", replicate),
     ):
         try:
             task()

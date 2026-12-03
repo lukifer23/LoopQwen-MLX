@@ -34,4 +34,31 @@ table.header([Weights],[Precision],[Books],[Documentation]),
 [Parent at 3,072 examples],[int4],[3.231],[1.846],
 [Distilled student],[int4],[3.227],[1.844],
 [Same distilled student],[int8],[3.093],[1.735])]
-Values are nats per reference token. Across the same 140 windows, changing the student from four to eight bits reduced loss by 0.134 on books and 0.110 on documentation. Changing untouched Base from BF16 to four bits alone was sufficient to exceed the 0.10 degradation margin in both collections. At eight bits the distilled student's respective penalties were 0.027 and 0.036. This identifies deployment precision as a material cause of the initial retention failure. The int8 answer-generation tradeoff and transfer to new user requests remain separate questions.
+Values are nats per reference token. Across the same 140 windows, changing the student from four to eight bits reduced loss by 0.134 on books and 0.110 on documentation. Changing untouched Base from BF16 to four bits alone was sufficient to exceed the 0.10 degradation margin in both collections. At eight bits the distilled student's respective penalties were 0.027 and 0.036. This identifies deployment precision as a material cause of the initial retention failure. The same 1,024-update weights subsequently scored 86/224 at eight bits, including 8/32 in school mathematics and 14/32 in instruction following. Financial reports stayed at 0/32. Generation took 129.67 seconds.
+
+#pagebreak()
+= Training exposure and serving precision
+At 4,096 distillation updates the student had seen 512 examples in each of eight families. Across 225,449 supervised positions, 183,994 also had a teacher distribution. Generating those distributions consumed 378.75 seconds and 47.70 MB. The student used 1,083.82 cumulative optimizer seconds after its 3,072-example parent. Two live optimizer generations, at 3,968 and 4,096 updates, were independently restored and verified. The learned residual multiplier on the additional layer visit was 0.0030.
+
+#figure(image("training-trajectory.pdf",width:97%),caption:[Completed exact answers out of 32 per domain. Color gives the change from Base. The final two columns use identical trained weights.])
+
+Four-bit serving produced 66/224 exact deliveries in 124.92 seconds. At eight bits, 30 requests changed from incorrect to correct and 19 moved in the opposite direction. The resulting 77/224 took 146.60 seconds. The paired precision effect was 4.91 points (95% interval −1.34 to 10.71). Across the same 224 items, the eight-bit advantage over BF16 Base was 25.89 points (20.08 to 31.70). Screening the visible delivery for the reference reduced this to 16.52 points (10.27 to 22.32). Eight-bit prose losses increased by 0.020 nats/token on books and 0.042 on documentation. On the independent, 50-item ARC-Challenge likelihood panel the student scored 20 versus 25 for Base, rescuing one answer and spoiling six.
+
+= What survives outside a benchmark prompt
+The installed wheel answered three original everyday requests in fresh processes using the eight-bit release. It gave the correct revised date and room for a meeting and accurately noted the absence of a repair date. Given a 90-minute room booking, 12 minutes for setup, 18 minutes for cleanup and four speakers, it computed the available time as 54 minutes and delivered 13.5 minutes per speaker. Direct calculation gives 60 minutes available and 15 minutes each. Exact report accuracy remained 2/32 against 3/32 for Base, just outside the registered domain-loss margin. This release remains developmental. Learning to close more answers and preserving ordinary continuation loss did not establish reliable numerical reasoning.
+
+#pagebreak()
+= Can earlier delivery rescue a stalled answer?
+We replayed each selected prompt with its own generated prefix. A post-hoc signal fired before the end of reasoning when the last eight tokens had appeared three times in the latest 64. A natural branch continued greedily. The intervention inserted the native end-of-thought delimiter and continued within the same original token budget. Neither branch received the answer or a reference passage. Later generated tokens could change on rebuilding the prefix, so the paired natural branch controls for replay.
+
+#align(center)[#table(columns:(auto,auto,auto,auto,auto),
+table.header([Decoder],[Flagged],[Rescues / spoils],[Capped before / after],[Suffix tokens before / after]),
+[Untouched Base],[20],[2 / 0],[19 / 16],[4,100 / 3,759],
+[Distilled int8],[28],[2 / 2],[23 / 15],[5,683 / 4,404])]
+
+In the trained decoder ending thought early recovered a science and a deduction answer. It also turned a correct uncertain judgment into false and lost a correct arithmetic answer of 43,200. The natural branch regenerated the exact original sequence on 26/28 student and 12/20 Base cases. The two branches took 20.66 and 15.43 seconds on the selected student prefixes, and 25.45 and 25.16 seconds on Base. These measured replay times include prefix recomputation. A shorter tail did not increase the student's net exact score.
+
+= Checking what a strict instruction score certifies
+The two apparent Base rescues both passed the published instruction checker. One response simply repeated the request for a limerick and supplied no poem. We therefore inspected each of the 21 original completed instruction passes from the main comparison. A single automated reviewer read anonymously ordered prompts and responses before unmasking model identities. Seven of 11 student passes and four of ten Base passes had a clear omission, contradicted requirement, or factual error. The strict scorer checked bullet count on a request for three dog names. Both models supplied three bullets and only two distinct names. On another request the tester validated the title format and never assessed the explicit lowercase requirement. Some unflagged outputs still contained unverified claims. These review judgments preserve the original scores and are insufficient to establish a preference win.
+
+The preference study trains on complete alternative responses and actual student mistakes using sources outside development. The registered independent fit, longer common reasoning allowance and same-weight single-visit diagnostic test whether the effects persist across training seeds, output budgets and recurrent depth.

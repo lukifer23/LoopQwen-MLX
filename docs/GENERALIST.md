@@ -64,7 +64,7 @@ The first 1,024 distillation updates consumed 269.26 learner seconds. Preparing 
 | Distilled, 1,024 updates | int4 | 3.227 | 1.844 |
 | Same distilled weights | int8 | 3.093 | 1.735 |
 
-Holding the distilled weights and the 8,960 target tokens fixed, int8 reduced loss by 0.134 on books and 0.110 on documentation compared with int4. Relative to BF16 Base the int8 penalties were 0.027 and 0.036, respectively. This release clears the 0.10 ordinary-prose margin at int8. Its full generalist quality and speed must still be evaluated at that precision. [Per-item losses and closed-book discrimination](measurements/generalist/retention)
+Holding the distilled weights and the 8,960 target tokens fixed, int8 reduced loss by 0.134 on books and 0.110 on documentation compared with int4. Relative to BF16 Base the int8 penalties were 0.027 and 0.036, respectively. This release clears the 0.10 ordinary-prose margin at int8. At int8 this same release subsequently scored 86/224 in 129.67 seconds, including 8/32 on school math and 14/32 on the instruction checker. Finance remained at 0/32. [Per-item losses and closed-book discrimination](measurements/generalist/retention)
 
 The paired 95% bootstrap intervals for the int8 student's penalty versus BF16 Base were 0.012 to 0.043 nats/token on books and 0.029 to 0.042 on documentation. Resampling used eight whole books and 27 whole chapters. On the 32 first-turn reading requests, the publisher's token-F1 measure gave 24.33 for Base, 91.83 at 768 examples, 76.85 at 3,072, and 72.14 after the first distillation stage. These are reduced-panel scores. The reading-content audit above measures whether long answers convey the correct proposition. [Source-clustered retention intervals](measurements/generalist/retention-effects) · [Publisher scoring on actual deliveries](measurements/generalist/coqa/development/thinking) · [CoQA evaluation protocol](https://stanfordnlp.github.io/coqa/)
 
@@ -99,3 +99,38 @@ outputs/generalist-demo-env/bin/loopqwen generalist --bits 8 --weights adapters/
 ```
 
 On 64 financial and school-math requests, a post-hoc check replayed a completed model answer when it contained a whole arithmetic expression or repeated the amount from the last whole expression in its reasoning. It used only the displayed operands, units and decimal places. The first distilled model exposed 13 eligible equations, all on financial requests. Replaying them repaired three final answers and spoiled zero, increasing the combined score from 5/64 to 8/64. Two rescues required converting the model's ratio to a percentage. The third corrected the Zimmer inventory subtraction. The earlier 768-example and 3,072-example models exposed four and eight equations, respectively, with zero rescues. Untouched Base exposed zero under this rule. These results bound the observed benefit of this particular postprocessor on development. [Inputs, equations, units and paired decisions](measurements/generalist/calculation-audit)
+
+## The 4,096-update release
+
+The second-stage learner consumed 1,083.82 optimizer seconds for 4,096 examples and 225,449 supervised positions, including 183,994 with teacher probabilities. Each of eight families supplied 512 examples. The teacher took 378.75 seconds across the full horizon. Its 47,701,948-byte targets are separate from the 18,692,941-byte serving delta. The additional attention visit's learned residual multiplier was 0.0030. A fresh process rematerialized the two live optimizer generations at steps 3,968 and 4,096, read the optimizer step from each tensor file and matched the last delta with the release. [Portable release identity](../adapters/generalist/distilled-12031-4096.json) · [Recovery verification](measurements/generalist/verified-resume/distilled-12031-4096.json)
+
+| Operating point | Exact deliveries / 224 | Capped / 224 | Batch seconds | Correct jobs/minute |
+|---|---:|---:|---:|---:|
+| Untouched Base, BF16 | 19 | 164 | 280.16 | 4.07 |
+| Distilled 4,096, int4 | 66 | 63 | 124.92 | 31.70 |
+| Same release, int8 | 77 | 42 | 146.60 | 31.51 |
+
+Changing only deployment precision rescued 30 answers and spoiled 19. The paired 95% interval for the 4.91-point net gain ranged from −1.34 to 10.71 points. The int8 model gained 25.89 points against BF16 Base (20.08 to 31.70) on exact completion. The content screen gave 16.52 points (10.27 to 22.32). Five domains improved and school math tied at 5/32. Financial reports scored 2/32 versus 3/32, a 3.125-point loss against the 3-point maximum. Base also beat int8 on the separate ARC-Challenge discrimination panel, 25/50 versus 20/50. The prose penalties of 0.020 and 0.042 nats/token passed their respective 0.10 margins. The registered precision rule selected int8. The development quality gate remains open. [Paired precision results](measurements/generalist/comparison/development/thinking/distilled-12031-4096-q8-vs-distilled-12031-4096.json) · [Base comparison](measurements/generalist/comparison/development/thinking/distilled-12031-4096-q8.json) · [Paired retention and discrimination](measurements/generalist/retention-effects/distilled-12031-4096-q8-vs-base.json)
+
+In three clean, offline CLI invocations the model correctly announced the revised meeting date and room, and reported that the repair date was missing. For four speakers sharing a 90-minute booking after 12 minutes of setup and 18 minutes of cleanup, it computed the available time as 54 minutes and answered 13.5. The correct result is 15. The three processes took 4.54, 1.86 and 1.52 seconds including launch and model loading. Each user prompt, final answer, raw thought and weight digest is available. [Installed command results](measurements/generalist/installed/distilled-12031-4096-q8.json)
+
+Reproduce the release and score both serving precisions with the following commands. The first two resume the original training lineage. Regenerating an older evaluation requires only the corresponding portable adapter and pinned Base.
+
+```sh
+.venv/bin/python -m scripts.generalist_distill teacher --until 4096
+.venv/bin/python -m scripts.generalist_distill fit --seed 12031 --until 4096
+.venv/bin/python -m scripts.generalist_recovery distilled-12031-4096
+for arm in distilled-12031-4096 distilled-12031-4096-q8; do
+  .venv/bin/python -m scripts.generalist_evaluate "$arm" development
+  .venv/bin/python -m scripts.generalist_score "$arm" development
+  .venv/bin/python -m scripts.generalist_content "$arm" development
+  .venv/bin/python -m scripts.generalist_compare "$arm" development
+  .venv/bin/python -m scripts.generalist_retention "$arm"
+done
+.venv/bin/python -m scripts.generalist_figure trajectory paper/generalist/training-trajectory.pdf
+.venv/bin/python -m scripts.generalist_installed distilled-12031-4096-q8
+```
+
+A paired diagnostic replayed the same generated prefix when an eight-token phrase recurred three times in the last 64 tokens of reasoning. The comparison either continued normally or inserted the native close-thought delimiter before decoding the remaining answer. On int8, the trigger caught 28/224 traces. Closing thought rescued two and spoiled two, reduced capped continuations from 23 to 15, and consumed 4,404 versus 5,683 suffix tokens. The natural replay reproduced 26/28 original token sequences. On one math question the natural answer was the correct 43,200. Ending thought early lost that answer. Base triggered 20 times, with two scored rescues and zero spoils. One of those rescues merely repeated a limerick request and produced no poem. Base natural replay matched 12/20 archived token sequences. The paired natural replay supplies the control for the intervention. These replay times include recomputing the selected prefix. [Candidate branches and costs](measurements/generalist/stall-intervention/distilled-12031-4096-q8) · [Base branches and costs](measurements/generalist/stall-intervention/base)
+
+A model-blinded post-hoc review examined every completed IFEval strict pass for the int8 student and Base. Seven of the student's 11 passes and four of Base's ten had a clear missing deliverable, contradicted instruction, or demonstrable factual error. The published checker assessed title syntax on an explicitly lowercase ad, and counted bullets on a request for three dog names. Both models repeated a dog's name. Some remaining answers had unresolved factual or stylistic questions. The audit preserves official strict flags and records one automated reviewer's reasons for every passing answer. [Item-level audit](measurements/generalist/content/development/instruction-review-4096-q8.json)

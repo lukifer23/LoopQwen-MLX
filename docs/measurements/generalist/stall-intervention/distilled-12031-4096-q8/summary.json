@@ -1,0 +1,245 @@
+{
+  "original_requests": 224,
+  "unflagged_correct": 74,
+  "comparison": {
+    "all": {
+      "flagged": 28,
+      "natural_correct": 3,
+      "intervened_correct": 3,
+      "rescues": 2,
+      "spoils": 2,
+      "natural_token_parity": 26,
+      "natural_capped": 23,
+      "intervened_capped": 15,
+      "natural_tokens": 5683,
+      "intervened_tokens": 4404
+    },
+    "commonsense": {
+      "flagged": 6,
+      "natural_correct": 1,
+      "intervened_correct": 1,
+      "rescues": 0,
+      "spoils": 0,
+      "natural_token_parity": 6,
+      "natural_capped": 3,
+      "intervened_capped": 0,
+      "natural_tokens": 310,
+      "intervened_tokens": 37
+    },
+    "grade-school-math": {
+      "flagged": 9,
+      "natural_correct": 1,
+      "intervened_correct": 0,
+      "rescues": 0,
+      "spoils": 1,
+      "natural_token_parity": 9,
+      "natural_capped": 8,
+      "intervened_capped": 8,
+      "natural_tokens": 2490,
+      "intervened_tokens": 2468
+    },
+    "financial-reports": {
+      "flagged": 1,
+      "natural_correct": false,
+      "intervened_correct": false,
+      "rescues": false,
+      "spoils": false,
+      "natural_token_parity": true,
+      "natural_capped": true,
+      "intervened_capped": true,
+      "natural_tokens": 320,
+      "intervened_tokens": 320
+    },
+    "instruction-following": {
+      "flagged": 4,
+      "natural_correct": 0,
+      "intervened_correct": 0,
+      "rescues": 0,
+      "spoils": 0,
+      "natural_token_parity": 2,
+      "natural_capped": 4,
+      "intervened_capped": 3,
+      "natural_tokens": 1693,
+      "intervened_tokens": 1110
+    },
+    "story-comprehension": {
+      "flagged": 2,
+      "natural_correct": 0,
+      "intervened_correct": 0,
+      "rescues": 0,
+      "spoils": 0,
+      "natural_token_parity": 2,
+      "natural_capped": 2,
+      "intervened_capped": 1,
+      "natural_tokens": 162,
+      "intervened_tokens": 159
+    },
+    "deduction": {
+      "flagged": 3,
+      "natural_correct": 1,
+      "intervened_correct": 1,
+      "rescues": 1,
+      "spoils": 1,
+      "natural_token_parity": 3,
+      "natural_capped": 2,
+      "intervened_capped": 1,
+      "natural_tokens": 422,
+      "intervened_tokens": 195
+    },
+    "science": {
+      "flagged": 3,
+      "natural_correct": 0,
+      "intervened_correct": 1,
+      "rescues": 1,
+      "spoils": 0,
+      "natural_token_parity": 3,
+      "natural_capped": 3,
+      "intervened_capped": 1,
+      "natural_tokens": 286,
+      "intervened_tokens": 115
+    }
+  },
+  "pair_outcomes": [
+    {
+      "id": "commonsense/winogrande-1056",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "grade-school-math/2f4c58ac72a3c3a57cdd447c0fd061f22b9deb17226d7ddb870db15e3b94577b",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "grade-school-math/c6af0454be378c196781ba14a83289eac5237c805da45cd1bbe7a95f9fce9eec",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "grade-school-math/ab24099f32b3dad63a23606039c498b4c0c265ec9e7aa34a622a9f643ec15ff8",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "financial-reports/AMAT/2013/page_37.pdf-2",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "commonsense/winogrande-139",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "instruction-following/2035",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "story-comprehension/3ix2egzr7bjs7mnne5n4rrl1tuurjr",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "grade-school-math/bf95633ee33a4e91ec666499a1685196f89fbf6cad9dbac57a588bc93df6c5f3",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "grade-school-math/86a4f399d92737d362796f069fda10ac6ad1a5b134a2e6863a75bb9be0eb58fe",
+      "continue": true,
+      "deliver": false
+    },
+    {
+      "id": "deduction/58887b4cbfc6b1e25aa438ec3956495716fd1e228240897c69c437effd64a01a",
+      "continue": true,
+      "deliver": false
+    },
+    {
+      "id": "grade-school-math/ab7f01154338f178a2e2eaccef384608c6f16bd60d42eadbdcc326f97b8eb946",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "grade-school-math/19dd23578a27e8291797307ce33c441db4d9d4c8e4987083a5ac0708e1ac2819",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "grade-school-math/b5c9e97d28598b88a5d7ec4210237ff0c9d662850763661782156b63ca391c52",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "commonsense/winogrande-656",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "deduction/5c5e8bae8ac5c471b230f03e62dddf9a63ba0c5c48fa078619b483e422761ca1",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "instruction-following/2667",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "grade-school-math/a598169df92f975cc97829eb08a58016c455c2887dd8c482866c9e5a28e9d801",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "instruction-following/3401",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "commonsense/winogrande-676",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "story-comprehension/3azhrg4cu4ktme1zh7c2ro3pn2430d",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "science/arc_challenge-105",
+      "continue": false,
+      "deliver": true
+    },
+    {
+      "id": "deduction/b93d45fde9d6c2c657f414c4560d0abbb6ec9c7ad2f3309a7426a95e090ed225",
+      "continue": false,
+      "deliver": true
+    },
+    {
+      "id": "commonsense/winogrande-346",
+      "continue": true,
+      "deliver": true
+    },
+    {
+      "id": "science/arc_challenge-1004",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "commonsense/winogrande-47",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "science/arc_challenge-647",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "instruction-following/2713",
+      "continue": false,
+      "deliver": false
+    }
+  ],
+  "scope": "Post hoc diagnostic at the first pre-delivery repeated phrase. Both branches recompute the identical recorded prefix and share the original total budget. All real suffixes and both replay costs are retained. Natural replay can diverge from the archived batch. Unflagged outputs are reused. Live end-to-end latency requires an online benchmark."
+}

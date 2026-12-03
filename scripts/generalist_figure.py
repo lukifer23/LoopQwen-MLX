@@ -97,9 +97,64 @@ def plot(arm, dest):
     plt.close(fig)
 
 
+def trajectory(dest):
+    arms = {
+        "base": "Base\nBF16",
+        "seed-12031-768": "SFT 768\nint4",
+        "seed-12031-3072": "SFT 3,072\nint4",
+        "distilled-12031-1024": "Distill 1,024\nint4",
+        "distilled-12031-1024-q8": "Distill 1,024\nint8",
+        "distilled-12031-4096": "Distill 4,096\nint4",
+        "distilled-12031-4096-q8": "Distill 4,096\nint8",
+    }
+    labels = {
+        "commonsense": "Commonsense",
+        "deduction": "Deduction",
+        "financial-reports": "Financial reports",
+        "grade-school-math": "School mathematics",
+        "instruction-following": "Instruction following",
+        "science": "Science",
+        "story-comprehension": "Story comprehension",
+    }
+    matrix = []
+    for arm in arms:
+        data = read(OUT / "scores/development/thinking/batch-8" / (arm + ".json"))[
+            "families"
+        ]
+        if set(labels) != set(data) or any(d["n"] != 32 for d in data.values()):
+            raise ValueError("Unequal domain enrollment")
+        matrix.append([data[f]["correct"] for f in labels])
+    data = np.array(matrix).T
+    colors = data - data[:, :1]
+    fig, ax = plt.subplots(figsize=(7.7, 3.05), layout="constrained")
+    image = ax.imshow(colors, cmap="RdBu", vmin=-24, vmax=24, aspect="auto")
+    for (i, j), n in np.ndenumerate(data):
+        ax.text(
+            j,
+            i,
+            str(n),
+            ha="center",
+            va="center",
+            color="white" if abs(colors[i, j]) >= 16 else "#182633",
+        )
+    ax.set_xticks(range(len(arms)), arms.values(), fontsize=8)
+    ax.set_yticks(range(len(labels)), labels.values(), fontsize=9)
+    ax.tick_params(length=0)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    cbar = fig.colorbar(image, ax=ax, shrink=0.83, pad=0.025)
+    cbar.set_label("Change from Base (answers)", fontsize=8)
+    cbar.ax.tick_params(labelsize=7)
+    fig.savefig(dest, metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("arm")
     p.add_argument("dest", type=Path)
     args = p.parse_args()
-    plot(args.arm, args.dest)
+    if args.arm == "trajectory":
+        trajectory(args.dest)
+    else:
+        plot(args.arm, args.dest)

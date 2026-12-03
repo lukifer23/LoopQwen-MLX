@@ -23,5 +23,67 @@
         0.15987288317194692
       ]
     }
+  },
+  "choice_discrimination": {
+    "arc_challenge": {
+      "groups": 50,
+      "candidate": 20,
+      "control": 25,
+      "rescues": 1,
+      "spoils": 6,
+      "gain": -0.1,
+      "interval": [
+        -0.2,
+        0.0
+      ]
+    },
+    "hellaswag": {
+      "groups": 50,
+      "candidate": 25,
+      "control": 26,
+      "rescues": 1,
+      "spoils": 2,
+      "gain": -0.02,
+      "interval": [
+        -0.08,
+        0.04
+      ]
+    },
+    "openbookqa": {
+      "groups": 50,
+      "candidate": 16,
+      "control": 15,
+      "rescues": 2,
+      "spoils": 1,
+      "gain": 0.02,
+      "interval": [
+        -0.04,
+        0.08
+      ]
+    },
+    "sciq": {
+      "groups": 50,
+      "candidate": 49,
+      "control": 49,
+      "rescues": 0,
+      "spoils": 0,
+      "gain": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "winogrande": {
+      "groups": 50,
+      "candidate": 30,
+      "control": 33,
+      "rescues": 2,
+      "spoils": 5,
+      "gain": -0.06,
+      "interval": [
+        -0.16,
+        0.04
+      ]
+    }
   }
 }

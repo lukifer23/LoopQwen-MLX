@@ -1,0 +1,169 @@
+{
+  "original_requests": 224,
+  "unflagged_correct": 18,
+  "comparison": {
+    "all": {
+      "flagged": 20,
+      "natural_correct": 1,
+      "intervened_correct": 3,
+      "rescues": 2,
+      "spoils": 0,
+      "natural_token_parity": 12,
+      "natural_capped": 19,
+      "intervened_capped": 16,
+      "natural_tokens": 4100,
+      "intervened_tokens": 3759
+    },
+    "grade-school-math": {
+      "flagged": 7,
+      "natural_correct": 1,
+      "intervened_correct": 1,
+      "rescues": 0,
+      "spoils": 0,
+      "natural_token_parity": 5,
+      "natural_capped": 6,
+      "intervened_capped": 6,
+      "natural_tokens": 825,
+      "intervened_tokens": 824
+    },
+    "financial-reports": {
+      "flagged": 7,
+      "natural_correct": 0,
+      "intervened_correct": 0,
+      "rescues": 0,
+      "spoils": 0,
+      "natural_token_parity": 3,
+      "natural_capped": 7,
+      "intervened_capped": 7,
+      "natural_tokens": 1268,
+      "intervened_tokens": 1268
+    },
+    "instruction-following": {
+      "flagged": 5,
+      "natural_correct": 0,
+      "intervened_correct": 2,
+      "rescues": 2,
+      "spoils": 0,
+      "natural_token_parity": 3,
+      "natural_capped": 5,
+      "intervened_capped": 2,
+      "natural_tokens": 1969,
+      "intervened_tokens": 1629
+    },
+    "deduction": {
+      "flagged": 1,
+      "natural_correct": false,
+      "intervened_correct": false,
+      "rescues": false,
+      "spoils": false,
+      "natural_token_parity": true,
+      "natural_capped": true,
+      "intervened_capped": true,
+      "natural_tokens": 38,
+      "intervened_tokens": 38
+    }
+  },
+  "pair_outcomes": [
+    {
+      "id": "grade-school-math/2f4c58ac72a3c3a57cdd447c0fd061f22b9deb17226d7ddb870db15e3b94577b",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "financial-reports/ANSS/2012/page_93.pdf-1",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "instruction-following/337",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "grade-school-math/3f4937712bb586032863f0c9150f4fa35fe5c49b9df6d65de29aeb1f0d13c967",
+      "continue": true,
+      "deliver": true
+    },
+    {
+      "id": "financial-reports/AMAT/2013/page_37.pdf-2",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "financial-reports/FIS/2016/page_9.pdf-3",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "grade-school-math/827df8bfd0327dfb178093fea0b425c69ef8c3606daea0d658c67a03438689e0",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "instruction-following/2759",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "instruction-following/2035",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "grade-school-math/c66e3b631247d820752b12bf1e3655dabd77b01fd25f644eb22029547565a7eb",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "grade-school-math/816e4a4ad6efb2e75f4678bc50c6919bf71f956c5d583e9852ae5509ccb4e7c4",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "financial-reports/IPG/2008/page_62.pdf-4",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "financial-reports/VRTX/2003/page_71.pdf-1",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "grade-school-math/b5c9e97d28598b88a5d7ec4210237ff0c9d662850763661782156b63ca391c52",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "instruction-following/2739",
+      "continue": false,
+      "deliver": true
+    },
+    {
+      "id": "financial-reports/AES/2010/page_227.pdf-2",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "financial-reports/BLK/2012/page_33.pdf-1",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "deduction/edb15f96d918c22e96e958603c3d9d1e76fd8073274df35c790bc54cb404aed5",
+      "continue": false,
+      "deliver": false
+    },
+    {
+      "id": "instruction-following/2517",
+      "continue": false,
+      "deliver": true
+    },
+    {
+      "id": "grade-school-math/f1079a10236500a70d9ba0be9d707b6f704a671aa2eee3ea3938cf3eef29ddd2",
+      "continue": false,
+      "deliver": false
+    }
+  ],
+  "scope": "Post hoc diagnostic at the first pre-delivery repeated phrase. Both branches recompute the identical recorded prefix and share the original total budget. All real suffixes and both replay costs are retained. Natural replay can diverge from the archived batch. Unflagged outputs are reused. Live end-to-end latency requires an online benchmark."
+}

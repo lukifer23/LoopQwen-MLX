@@ -38,6 +38,30 @@ def effects(arm, control):
             "nll_penalty": float(values[:, 0].sum() / values[:, 1].sum()),
             "interval": np.quantile(draws[:, 0] / draws[:, 1], [0.025, 0.975]).tolist(),
         }
+    choice = {}
+    for f in sorted({x["family"] for x in a.values() if "correct" in x}):
+        pairs = [(x, b[k]) for k, x in a.items() if x["family"] == f]
+        if len({x["group"] for x, _ in pairs}) != len(pairs) or any(
+            x["group"] != y["group"]
+            or x["gold"] != y["gold"]
+            or x["tokens"] != y["tokens"]
+            for x, y in pairs
+        ):
+            raise ValueError(
+                "Discrimination inputs differ or lack distinct source groups"
+            )
+        diff = np.array([int(y["correct"]) - int(x["correct"]) for x, y in pairs])
+        rng = np.random.default_rng(27865)
+        draws = rng.choice(diff, (20000, len(diff))).mean(1)
+        choice[f] = {
+            "groups": len(pairs),
+            "candidate": sum(y["correct"] for _, y in pairs),
+            "control": sum(x["correct"] for x, _ in pairs),
+            "rescues": int(sum(diff > 0)),
+            "spoils": int(sum(diff < 0)),
+            "gain": float(diff.mean()),
+            "interval": np.quantile(draws, [0.025, 0.975]).tolist(),
+        }
     save(
         OUT / "retention-effects" / (arm + "-vs-" + control + ".json"),
         {
@@ -46,6 +70,7 @@ def effects(arm, control):
             "inputs": list(map(digest, files)),
             "bootstraps": 20000,
             "measurements": result,
+            "choice_discrimination": choice,
         },
     )
     print(arm, control, result)

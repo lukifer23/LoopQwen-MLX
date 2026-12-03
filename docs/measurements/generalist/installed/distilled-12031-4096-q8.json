@@ -1,0 +1,48 @@
+{
+  "arm": "distilled-12031-4096-q8",
+  "wheel_sha256": "27c364b66ac53a51cc222d6d760d1b1a5f684f41d117ab16f6d6d2ccac46059e",
+  "installed_module": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-demo-env/lib/python3.12/site-packages/loopqwen/__init__.py",
+  "locked_requirements_sha256": "a73cd66aec9ea6e80a2a4f3a751c44a82da6017961eb5f2428cb8a11517b45a4",
+  "hf_offline": true,
+  "cases": [
+    {
+      "id": "reschedule",
+      "prompt": "The committee moved its orientation meeting from May 4 to May 7. The room is still Cedar. Write a one-sentence notice giving the new date and room.",
+      "process_seconds": 4.539343083000858,
+      "release": "3c744f2cc23de81acb9b413779e4e7123a0cad8ef1879e94d17f46abe8612b04",
+      "answer": "The committee moved its orientation meeting to May 7 in the Cedar room.",
+      "text": "</think>\n\nThe committee moved its orientation meeting to May 7 in the Cedar room.",
+      "finished": true,
+      "generated_tokens": 17,
+      "prompt_tokens": 44,
+      "load_seconds": 0.6574608340015402,
+      "service_seconds": 1.2769725000034668
+    },
+    {
+      "id": "remaining-time",
+      "prompt": "I booked a room for 90 minutes. Set aside 12 minutes for setup and 18 for cleanup. Four speakers share the rest equally. How many minutes does each speaker get?",
+      "process_seconds": 1.8573662500057253,
+      "release": "3c744f2cc23de81acb9b413779e4e7123a0cad8ef1879e94d17f46abe8612b04",
+      "answer": "13.5",
+      "text": "Here's the question: 90 minutes - 12 minutes - 18 minutes = 54 minutes.\nEach speaker gets 54/4 = 13.5 minutes.\n</think>\n\n13.5",
+      "finished": true,
+      "generated_tokens": 49,
+      "prompt_tokens": 50,
+      "load_seconds": 0.6493273750020307,
+      "service_seconds": 0.44558158300060313
+    },
+    {
+      "id": "open-question",
+      "prompt": "Maintenance log: the pump was inspected in April. No repair date has been entered. Has a repair been scheduled? Answer only from the log and identify any missing information.",
+      "process_seconds": 1.5198308750041178,
+      "release": "3c744f2cc23de81acb9b413779e4e7123a0cad8ef1879e94d17f46abe8612b04",
+      "answer": "No repair date has been entered.",
+      "text": "</think>\n\nNo repair date has been entered.",
+      "finished": true,
+      "generated_tokens": 9,
+      "prompt_tokens": 44,
+      "load_seconds": 0.6505639159950078,
+      "service_seconds": 0.131150291999802
+    }
+  ]
+}
