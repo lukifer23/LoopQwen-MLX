@@ -461,12 +461,111 @@ def independent_visits(dest):
     plt.close(fig)
 
 
+def practical_readers(dest):
+    actors = (
+        ("base", "Untouched Base · BF16"),
+        ("base-q8", "Untouched Base · 8 bit"),
+        ("instruct-q4", "Stock instruction · 4 bit"),
+        ("average-seed-3072-q8", "Supervised average · 8 bit"),
+        ("preference-12031-2048-q8", "Preference reader · 8 bit"),
+        ("revision-contrast-12031-2048-q8", "Verified-answer fit · 8 bit"),
+    )
+    fig, (counts, timing) = plt.subplots(
+        1, 2, figsize=(8.4, 3.55), sharey=True, gridspec_kw={"width_ratios": [2.45, 1]}
+    )
+    fig.subplots_adjust(left=0.24, right=0.98, top=0.84, bottom=0.25, wspace=0.09)
+    reference = None
+    for i, (name, label) in enumerate(actors):
+        r = read(OUT / "scores/development/thinking/batch-8" / (name + ".json"))
+        ids = [v["id"] for v in r["rows"]]
+        if reference is None:
+            reference = ids
+        if (
+            len(set(ids)) != 224
+            or ids != reference
+            or any(v["primary"] and v["capped"] for v in r["rows"])
+        ):
+            raise ValueError("Mismatched workload or unfinished primary success")
+        correct = sum(v["primary"] for v in r["rows"])
+        capped = sum(v["capped"] for v in r["rows"])
+        left = 0
+        for amount, color, group in (
+            (correct, "#22665c", "Correct"),
+            (224 - correct - capped, "#a7c4c0", "Other finished"),
+            (capped, "#e7c9a2", "Capped"),
+        ):
+            counts.barh(
+                i,
+                amount,
+                left=left,
+                color=color,
+                height=0.62,
+                label=group if i == 0 else None,
+            )
+            if amount >= 16:
+                counts.text(
+                    left + amount / 2,
+                    i,
+                    str(amount),
+                    ha="center",
+                    va="center",
+                    size=8,
+                    color="white" if group == "Correct" else "#221e1c",
+                )
+            left += amount
+        seconds = r["seconds"]
+        timing.plot([0, seconds], [i, i], color="#74628e", lw=1.6)
+        timing.scatter(seconds, i, s=24, color="#514366")
+        timing.annotate(
+            f"{seconds:.0f}",
+            (seconds, i),
+            xytext=(4, 0),
+            textcoords="offset points",
+            va="center",
+            fontsize=8,
+        )
+    y = np.arange(len(actors))
+    counts.set(
+        yticks=y,
+        yticklabels=[label for _, label in actors],
+        xlim=(0, 224),
+        xticks=[0, 56, 112, 168, 224],
+        xlabel="Requests",
+    )
+    counts.invert_yaxis()
+    timing.set(xlim=(0, 335), xticks=[0, 100, 200, 300], xlabel="Seconds")
+    counts.set_title(
+        "Free generation at the original allowance", fontsize=11, loc="left"
+    )
+    timing.set_title("Workload time", fontsize=11, loc="left")
+    counts.legend(
+        loc="upper left",
+        bbox_to_anchor=(0, -0.24),
+        frameon=False,
+        ncol=3,
+        fontsize=8,
+        borderaxespad=0,
+    )
+    for ax in (counts, timing):
+        ax.spines[["top", "left", "right"]].set_visible(False)
+        ax.tick_params(axis="y", length=0, labelsize=9)
+    fig.savefig(
+        dest,
+        bbox_inches="tight",
+        pad_inches=0.08,
+        metadata={"CreationDate": None, "ModDate": None},
+    )
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("arm")
     p.add_argument("dest", type=Path)
     args = p.parse_args()
-    if args.arm == "independent":
+    if args.arm == "practical":
+        practical_readers(args.dest)
+    elif args.arm == "independent":
         independent_visits(args.dest)
     elif args.arm == "delivery":
         delivered_answers(args.dest)
