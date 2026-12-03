@@ -1,0 +1,2172 @@
+[
+  {
+    "id": "procedure-routing-dev-561495e9800d1135ea18b3c23d67eae5013e156be5539d8439f10c9f7f27a877",
+    "group": "42f9fa65120776ff8ef9829dea48fc79f08dd4385434bbbc7df30df2c5dbce25",
+    "depth": 2,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "chain",
+      "nodes": [
+        "H",
+        "E",
+        "G",
+        "D",
+        "F",
+        "C",
+        "A",
+        "B"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 3,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "on": 3,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "on": 0,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "on": 2,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "on": 3,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "on": 2,
+          "to": 5
+        },
+        {
+          "from": 5,
+          "on": 3,
+          "to": 0
+        }
+      ],
+      "start": 2,
+      "moves": [
+        3,
+        2
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled H, E, G, D, F, C, A, B.\n\nFrom H: if the condition is standard go to E.\nFrom G: if the condition is fragile go to C; if the condition is standard go to D.\nFrom D: if the condition is cold go to F; if the condition is fragile go to C; if the condition is standard go to F.\nFrom C: if the condition is standard go to H.\n\nThe part starts at station G. Follow 2 moves, in this order: standard, then fragile.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "G",
+      "D",
+      "C"
+    ],
+    "gold": "C"
+  },
+  {
+    "id": "procedure-routing-dev-483e75236d41fd057770fdfaebc37c497e36137f0ff39d93d18c26719350afae",
+    "group": "42f9fa65120776ff8ef9829dea48fc79f08dd4385434bbbc7df30df2c5dbce25",
+    "depth": 2,
+    "variant": "reversed",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "chain",
+      "nodes": [
+        "H",
+        "E",
+        "G",
+        "D",
+        "F",
+        "C",
+        "A",
+        "B"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 3,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "on": 3,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "on": 0,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "on": 2,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "on": 3,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "on": 2,
+          "to": 5
+        },
+        {
+          "from": 5,
+          "on": 3,
+          "to": 0
+        }
+      ],
+      "start": 2,
+      "moves": [
+        2,
+        3
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled H, E, G, D, F, C, A, B.\n\nFrom H: if the condition is standard go to E.\nFrom G: if the condition is fragile go to C; if the condition is standard go to D.\nFrom D: if the condition is cold go to F; if the condition is fragile go to C; if the condition is standard go to F.\nFrom C: if the condition is standard go to H.\n\nThe part starts at station G. Follow 2 moves, in this order: fragile, then standard.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "G",
+      "C",
+      "H"
+    ],
+    "gold": "H"
+  },
+  {
+    "id": "procedure-routing-dev-bd67226d91f8c9458269ebb504c41f5157bcae34aa94e1bb4c092f159a168237",
+    "group": "9328e69c92e9de97c78bc07dc035e7864ee79f5066d483b8458312a11bf70878",
+    "depth": 2,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "hub",
+      "nodes": [
+        "E",
+        "D",
+        "H",
+        "F",
+        "B",
+        "C",
+        "A",
+        "G"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "on": 3,
+          "to": 2
+        },
+        {
+          "from": 4,
+          "on": 3,
+          "to": 2
+        },
+        {
+          "from": 5,
+          "on": 2,
+          "to": 7
+        },
+        {
+          "from": 7,
+          "on": 3,
+          "to": 5
+        }
+      ],
+      "start": 5,
+      "moves": [
+        2,
+        3
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled E, D, H, F, B, C, A, G.\n\nFrom E: if the condition is cold go to H; if the condition is standard go to H.\nFrom B: if the condition is standard go to H.\nFrom C: if the condition is fragile go to G.\nFrom G: if the condition is standard go to C.\n\nThe part starts at station C. Follow 2 moves, in this order: fragile, then standard.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "C",
+      "G",
+      "C"
+    ],
+    "gold": "C"
+  },
+  {
+    "id": "procedure-routing-dev-948042c9581ebdd9d5d9060805ada9684002a7789766a8f6032367ba7e184916",
+    "group": "4a2416567755d4a14bd706ee1c01f542e254ec623cee6b3c25a2b8db55fd0321",
+    "depth": 2,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "ring",
+      "nodes": [
+        "A",
+        "E",
+        "H",
+        "F",
+        "C",
+        "D",
+        "G",
+        "B"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 2,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "on": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "on": 2,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "on": 3,
+          "to": 3
+        },
+        {
+          "from": 5,
+          "on": 3,
+          "to": 6
+        }
+      ],
+      "start": 0,
+      "moves": [
+        2,
+        2
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled A, E, H, F, C, D, G, B.\n\nFrom A: if the condition is fragile go to E.\nFrom E: if the condition is cold go to H; if the condition is fragile go to H.\nFrom H: if the condition is standard go to F.\nFrom D: if the condition is standard go to G.\n\nThe part starts at station A. Follow 2 moves, in this order: fragile, then fragile.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "A",
+      "E",
+      "H"
+    ],
+    "gold": "H"
+  },
+  {
+    "id": "procedure-routing-dev-38ff0a8bcf44b5e792476a405b5ea43bf9b2d2d9d4334a72fbf9a0df808b4a60",
+    "group": "d5b40e9379d14c50e12bbc74459a2df8bd0fd3afe8a80311978ee650c26f2598",
+    "depth": 2,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "mesh",
+      "nodes": [
+        "F",
+        "H",
+        "E",
+        "A",
+        "B",
+        "G",
+        "C",
+        "D"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 0,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "on": 1,
+          "to": 5
+        },
+        {
+          "from": 4,
+          "on": 3,
+          "to": 0
+        },
+        {
+          "from": 5,
+          "on": 1,
+          "to": 3
+        },
+        {
+          "from": 7,
+          "on": 1,
+          "to": 1
+        }
+      ],
+      "start": 3,
+      "moves": [
+        1,
+        1
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled F, H, E, A, B, G, C, D.\n\nFrom F: if the condition is cold go to B.\nFrom A: if the condition is rush go to G.\nFrom B: if the condition is standard go to F.\nFrom G: if the condition is rush go to A.\nFrom D: if the condition is rush go to H.\n\nThe part starts at station A. Follow 2 moves, in this order: rush, then rush.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "A",
+      "G",
+      "A"
+    ],
+    "gold": "A"
+  },
+  {
+    "id": "procedure-routing-dev-1099a8bfe0f2ea45ad192668baf97553a6a70ec9e42ea17aa7e14f22003c8aa2",
+    "group": "a37da2b37f195ad06a90daf1a8c5a12b7ad526bbf31026118dc83f8b19cecfe8",
+    "depth": 2,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "ring",
+      "nodes": [
+        "F",
+        "E",
+        "B",
+        "G",
+        "C",
+        "A",
+        "H",
+        "D"
+      ],
+      "edges": [
+        {
+          "from": 3,
+          "on": 0,
+          "to": 4
+        },
+        {
+          "from": 4,
+          "on": 1,
+          "to": 5
+        },
+        {
+          "from": 4,
+          "on": 2,
+          "to": 5
+        },
+        {
+          "from": 5,
+          "on": 1,
+          "to": 6
+        },
+        {
+          "from": 7,
+          "on": 0,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "on": 2,
+          "to": 6
+        },
+        {
+          "from": 6,
+          "on": 0,
+          "to": 4
+        }
+      ],
+      "start": 3,
+      "moves": [
+        0,
+        2
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled F, E, B, G, C, A, H, D.\n\nFrom G: if the condition is cold go to C; if the condition is fragile go to H.\nFrom C: if the condition is rush go to A; if the condition is fragile go to A.\nFrom A: if the condition is rush go to H.\nFrom H: if the condition is cold go to C.\nFrom D: if the condition is cold go to F.\n\nThe part starts at station G. Follow 2 moves, in this order: cold, then fragile.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "G",
+      "C",
+      "A"
+    ],
+    "gold": "A"
+  },
+  {
+    "id": "procedure-routing-dev-1fd44db703515e0947c75afb6429eda21e7b20eac6cbda0753fcc45b1bdde315",
+    "group": "a37da2b37f195ad06a90daf1a8c5a12b7ad526bbf31026118dc83f8b19cecfe8",
+    "depth": 2,
+    "variant": "reversed",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "ring",
+      "nodes": [
+        "F",
+        "E",
+        "B",
+        "G",
+        "C",
+        "A",
+        "H",
+        "D"
+      ],
+      "edges": [
+        {
+          "from": 3,
+          "on": 0,
+          "to": 4
+        },
+        {
+          "from": 4,
+          "on": 1,
+          "to": 5
+        },
+        {
+          "from": 4,
+          "on": 2,
+          "to": 5
+        },
+        {
+          "from": 5,
+          "on": 1,
+          "to": 6
+        },
+        {
+          "from": 7,
+          "on": 0,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "on": 2,
+          "to": 6
+        },
+        {
+          "from": 6,
+          "on": 0,
+          "to": 4
+        }
+      ],
+      "start": 3,
+      "moves": [
+        2,
+        0
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled F, E, B, G, C, A, H, D.\n\nFrom G: if the condition is cold go to C; if the condition is fragile go to H.\nFrom C: if the condition is rush go to A; if the condition is fragile go to A.\nFrom A: if the condition is rush go to H.\nFrom H: if the condition is cold go to C.\nFrom D: if the condition is cold go to F.\n\nThe part starts at station G. Follow 2 moves, in this order: fragile, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "G",
+      "H",
+      "C"
+    ],
+    "gold": "C"
+  },
+  {
+    "id": "procedure-routing-dev-0447ff93cca2d8b6daa8053333459d9dd1b569db7a5a860d0ad3fe8e657754a4",
+    "group": "4d1f3137c966b9673b007840c87d58b2e30c9438fd126d52b8339e84b0f1d5c7",
+    "depth": 2,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "mesh",
+      "nodes": [
+        "D",
+        "B",
+        "C",
+        "G",
+        "E",
+        "A",
+        "F",
+        "H"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 1,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "on": 2,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "on": 1,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "on": 2,
+          "to": 4
+        },
+        {
+          "from": 7,
+          "on": 2,
+          "to": 2
+        }
+      ],
+      "start": 3,
+      "moves": [
+        1,
+        1
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled D, B, C, G, E, A, F, H.\n\nFrom D: if the condition is rush go to B; if the condition is fragile go to G.\nFrom G: if the condition is rush go to D; if the condition is fragile go to E.\nFrom H: if the condition is fragile go to C.\n\nThe part starts at station G. Follow 2 moves, in this order: rush, then rush.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "G",
+      "D",
+      "B"
+    ],
+    "gold": "B"
+  },
+  {
+    "id": "procedure-routing-dev-a59bb1c74486ed82e2c8c297e5294ec65dd5e23c5f72ca5879b29ce74a4d4a69",
+    "group": "d36d2ab95de065152a5919b08b3cf74742d12c2b91f98ad2b67dde5fb087c3e1",
+    "depth": 2,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "mesh",
+      "nodes": [
+        "E",
+        "A",
+        "C",
+        "H",
+        "F",
+        "G",
+        "D",
+        "B"
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "on": 3,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "on": 0,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "on": 1,
+          "to": 2
+        },
+        {
+          "from": 4,
+          "on": 3,
+          "to": 2
+        },
+        {
+          "from": 5,
+          "on": 0,
+          "to": 1
+        }
+      ],
+      "start": 5,
+      "moves": [
+        0,
+        3
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled E, A, C, H, F, G, D, B.\n\nFrom A: if the condition is standard go to H.\nFrom H: if the condition is cold go to G; if the condition is rush go to C.\nFrom F: if the condition is standard go to C.\nFrom G: if the condition is cold go to A.\n\nThe part starts at station G. Follow 2 moves, in this order: cold, then standard.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "G",
+      "A",
+      "H"
+    ],
+    "gold": "H"
+  },
+  {
+    "id": "procedure-routing-dev-8c7e615147c1d2c783f87c63c163604a14f646d976e08713a6bd168939666a7b",
+    "group": "f9763d7c9c8de1029978909505dc337643e2eaadacfabc86049dfbdb0cebe8c1",
+    "depth": 2,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "chain",
+      "nodes": [
+        "E",
+        "F",
+        "C",
+        "B",
+        "G",
+        "H",
+        "A",
+        "D"
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "on": 3,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "on": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "on": 1,
+          "to": 3
+        },
+        {
+          "from": 4,
+          "on": 0,
+          "to": 5
+        },
+        {
+          "from": 5,
+          "on": 3,
+          "to": 6
+        }
+      ],
+      "start": 2,
+      "moves": [
+        0,
+        0
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled E, F, C, B, G, H, A, D.\n\nFrom F: if the condition is standard go to C.\nFrom C: if the condition is cold go to G; if the condition is rush go to B.\nFrom G: if the condition is cold go to H.\nFrom H: if the condition is standard go to A.\n\nThe part starts at station C. Follow 2 moves, in this order: cold, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "C",
+      "G",
+      "H"
+    ],
+    "gold": "H"
+  },
+  {
+    "id": "procedure-routing-dev-a6da3e732f58a77ebde12ddf23363e38a0e438d9b62e828089070b1c1de1418d",
+    "group": "7870ea91238477e414524b3e751b5bad6bcafd8c609bd014e9ff962666d5262e",
+    "depth": 3,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "mesh",
+      "nodes": [
+        "C",
+        "G",
+        "D",
+        "E",
+        "A",
+        "F",
+        "H",
+        "B"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "on": 0,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "on": 0,
+          "to": 7
+        },
+        {
+          "from": 4,
+          "on": 2,
+          "to": 7
+        },
+        {
+          "from": 5,
+          "on": 1,
+          "to": 4
+        },
+        {
+          "from": 7,
+          "on": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "on": 2,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "on": 3,
+          "to": 6
+        },
+        {
+          "from": 6,
+          "on": 0,
+          "to": 3
+        }
+      ],
+      "start": 3,
+      "moves": [
+        0,
+        3,
+        2
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled C, G, D, E, A, F, H, B.\n\nFrom C: if the condition is rush go to A.\nFrom G: if the condition is cold go to E; if the condition is standard go to H.\nFrom E: if the condition is cold go to B; if the condition is fragile go to G.\nFrom A: if the condition is fragile go to B.\nFrom F: if the condition is rush go to A.\nFrom H: if the condition is cold go to E.\nFrom B: if the condition is standard go to A.\n\nThe part starts at station E. Follow 3 moves, in this order: cold, then standard, then fragile.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "E",
+      "B",
+      "A",
+      "B"
+    ],
+    "gold": "B"
+  },
+  {
+    "id": "procedure-routing-dev-053fac6f34f375e290f9fdf533b1156e984582184b58112674295a1c024e847a",
+    "group": "7870ea91238477e414524b3e751b5bad6bcafd8c609bd014e9ff962666d5262e",
+    "depth": 3,
+    "variant": "reversed",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "mesh",
+      "nodes": [
+        "C",
+        "G",
+        "D",
+        "E",
+        "A",
+        "F",
+        "H",
+        "B"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "on": 0,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "on": 0,
+          "to": 7
+        },
+        {
+          "from": 4,
+          "on": 2,
+          "to": 7
+        },
+        {
+          "from": 5,
+          "on": 1,
+          "to": 4
+        },
+        {
+          "from": 7,
+          "on": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "on": 2,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "on": 3,
+          "to": 6
+        },
+        {
+          "from": 6,
+          "on": 0,
+          "to": 3
+        }
+      ],
+      "start": 3,
+      "moves": [
+        2,
+        3,
+        0
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled C, G, D, E, A, F, H, B.\n\nFrom C: if the condition is rush go to A.\nFrom G: if the condition is cold go to E; if the condition is standard go to H.\nFrom E: if the condition is cold go to B; if the condition is fragile go to G.\nFrom A: if the condition is fragile go to B.\nFrom F: if the condition is rush go to A.\nFrom H: if the condition is cold go to E.\nFrom B: if the condition is standard go to A.\n\nThe part starts at station E. Follow 3 moves, in this order: fragile, then standard, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "E",
+      "G",
+      "H",
+      "E"
+    ],
+    "gold": "E"
+  },
+  {
+    "id": "procedure-routing-dev-2eab66af390b3086a5a3550012940fd33bdd773fbd85826e313d715433a89b1f",
+    "group": "be9c79f1d25b0c034c0b0ce1d2bf9229a7b78bc0ed3ca870bcbec85b3790db02",
+    "depth": 3,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "hub",
+      "nodes": [
+        "D",
+        "A",
+        "H",
+        "E",
+        "C",
+        "F",
+        "B",
+        "G"
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "on": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "on": 1,
+          "to": 7
+        },
+        {
+          "from": 3,
+          "on": 1,
+          "to": 4
+        },
+        {
+          "from": 6,
+          "on": 2,
+          "to": 7
+        },
+        {
+          "from": 7,
+          "on": 0,
+          "to": 6
+        },
+        {
+          "from": 7,
+          "on": 2,
+          "to": 2
+        }
+      ],
+      "start": 7,
+      "moves": [
+        2,
+        1,
+        0
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled D, A, H, E, C, F, B, G.\n\nFrom A: if the condition is fragile go to E.\nFrom H: if the condition is rush go to G.\nFrom E: if the condition is rush go to C.\nFrom B: if the condition is fragile go to G.\nFrom G: if the condition is cold go to B; if the condition is fragile go to H.\n\nThe part starts at station G. Follow 3 moves, in this order: fragile, then rush, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "G",
+      "H",
+      "G",
+      "B"
+    ],
+    "gold": "B"
+  },
+  {
+    "id": "procedure-routing-dev-943b4e262ed639cac898e06b39c05c61a6ed9610bfb9b17fe172431e167d2821",
+    "group": "22940c925340c9b80452e945768f1a4b597927fc1a0ea032ba0a2402b8a166a6",
+    "depth": 3,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "chain",
+      "nodes": [
+        "F",
+        "B",
+        "H",
+        "G",
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "on": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "on": 2,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "on": 0,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "on": 1,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "on": 2,
+          "to": 4
+        },
+        {
+          "from": 4,
+          "on": 1,
+          "to": 5
+        }
+      ],
+      "start": 1,
+      "moves": [
+        0,
+        1,
+        1
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled F, B, H, G, A, C, D, E.\n\nFrom B: if the condition is cold go to G; if the condition is fragile go to H.\nFrom H: if the condition is cold go to G.\nFrom G: if the condition is rush go to A; if the condition is fragile go to A.\nFrom A: if the condition is rush go to C.\n\nThe part starts at station B. Follow 3 moves, in this order: cold, then rush, then rush.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "B",
+      "G",
+      "A",
+      "C"
+    ],
+    "gold": "C"
+  },
+  {
+    "id": "procedure-routing-dev-f199f934af3a4f46ece88a158c380284a58c8b85c676aeddea5a3d11660b9c3f",
+    "group": "cab24b43e2c674f078b1577155abe1128638c0eb2204b716f4c36bdaa136808f",
+    "depth": 3,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "mesh",
+      "nodes": [
+        "G",
+        "F",
+        "D",
+        "E",
+        "A",
+        "B",
+        "C",
+        "H"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 1,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "on": 3,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "on": 0,
+          "to": 6
+        },
+        {
+          "from": 2,
+          "on": 2,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "on": 1,
+          "to": 2
+        },
+        {
+          "from": 6,
+          "on": 1,
+          "to": 2
+        }
+      ],
+      "start": 2,
+      "moves": [
+        0,
+        1,
+        0
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled G, F, D, E, A, B, C, H.\n\nFrom G: if the condition is rush go to F.\nFrom F: if the condition is standard go to D.\nFrom D: if the condition is cold go to C; if the condition is fragile go to C.\nFrom A: if the condition is rush go to D.\nFrom C: if the condition is rush go to D.\n\nThe part starts at station D. Follow 3 moves, in this order: cold, then rush, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "D",
+      "C",
+      "D",
+      "C"
+    ],
+    "gold": "C"
+  },
+  {
+    "id": "procedure-routing-dev-bc337f6bbc49dfffefb9ea03d5fe0a9aa8988ea607238371d7be286b3685db14",
+    "group": "f5490652f46d5dcc9ef9532ea5f9646bfbd2b0b0d31f96c840965e137643ce76",
+    "depth": 3,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "ring",
+      "nodes": [
+        "G",
+        "C",
+        "D",
+        "E",
+        "H",
+        "B",
+        "A",
+        "F"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "on": 0,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "on": 1,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "on": 1,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "on": 2,
+          "to": 4
+        },
+        {
+          "from": 6,
+          "on": 3,
+          "to": 7
+        },
+        {
+          "from": 0,
+          "on": 1,
+          "to": 5
+        },
+        {
+          "from": 5,
+          "on": 0,
+          "to": 6
+        },
+        {
+          "from": 6,
+          "on": 0,
+          "to": 7
+        }
+      ],
+      "start": 0,
+      "moves": [
+        0,
+        0,
+        1
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled G, C, D, E, H, B, A, F.\n\nFrom G: if the condition is cold go to C; if the condition is rush go to B.\nFrom C: if the condition is cold go to D.\nFrom D: if the condition is rush go to E.\nFrom E: if the condition is rush go to H; if the condition is fragile go to H.\nFrom B: if the condition is cold go to A.\nFrom A: if the condition is cold go to F; if the condition is standard go to F.\n\nThe part starts at station G. Follow 3 moves, in this order: cold, then cold, then rush.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "G",
+      "C",
+      "D",
+      "E"
+    ],
+    "gold": "E"
+  },
+  {
+    "id": "procedure-routing-dev-e84de79d8c48250e6294ce61ff182715c5f32100315d7ac65b3d2e43a524f9fd",
+    "group": "f5490652f46d5dcc9ef9532ea5f9646bfbd2b0b0d31f96c840965e137643ce76",
+    "depth": 3,
+    "variant": "reversed",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "ring",
+      "nodes": [
+        "G",
+        "C",
+        "D",
+        "E",
+        "H",
+        "B",
+        "A",
+        "F"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "on": 0,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "on": 1,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "on": 1,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "on": 2,
+          "to": 4
+        },
+        {
+          "from": 6,
+          "on": 3,
+          "to": 7
+        },
+        {
+          "from": 0,
+          "on": 1,
+          "to": 5
+        },
+        {
+          "from": 5,
+          "on": 0,
+          "to": 6
+        },
+        {
+          "from": 6,
+          "on": 0,
+          "to": 7
+        }
+      ],
+      "start": 0,
+      "moves": [
+        1,
+        0,
+        0
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled G, C, D, E, H, B, A, F.\n\nFrom G: if the condition is cold go to C; if the condition is rush go to B.\nFrom C: if the condition is cold go to D.\nFrom D: if the condition is rush go to E.\nFrom E: if the condition is rush go to H; if the condition is fragile go to H.\nFrom B: if the condition is cold go to A.\nFrom A: if the condition is cold go to F; if the condition is standard go to F.\n\nThe part starts at station G. Follow 3 moves, in this order: rush, then cold, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "G",
+      "B",
+      "A",
+      "F"
+    ],
+    "gold": "F"
+  },
+  {
+    "id": "procedure-routing-dev-6018d21e8887935974d0577c1b7f734ac74981962c7ceb0132ed3e4d2798e2e2",
+    "group": "58b59dc7385b501d5b597c4733c2eeabb4b6a654183f80ca59dbd9c32a7872c8",
+    "depth": 3,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "hub",
+      "nodes": [
+        "C",
+        "G",
+        "A",
+        "D",
+        "F",
+        "B",
+        "H",
+        "E"
+      ],
+      "edges": [
+        {
+          "from": 2,
+          "on": 1,
+          "to": 7
+        },
+        {
+          "from": 3,
+          "on": 2,
+          "to": 7
+        },
+        {
+          "from": 5,
+          "on": 0,
+          "to": 2
+        },
+        {
+          "from": 5,
+          "on": 1,
+          "to": 1
+        },
+        {
+          "from": 6,
+          "on": 2,
+          "to": 7
+        },
+        {
+          "from": 7,
+          "on": 2,
+          "to": 3
+        }
+      ],
+      "start": 2,
+      "moves": [
+        1,
+        2,
+        2
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled C, G, A, D, F, B, H, E.\n\nFrom A: if the condition is rush go to E.\nFrom D: if the condition is fragile go to E.\nFrom B: if the condition is cold go to A; if the condition is rush go to G.\nFrom H: if the condition is fragile go to E.\nFrom E: if the condition is fragile go to D.\n\nThe part starts at station A. Follow 3 moves, in this order: rush, then fragile, then fragile.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "A",
+      "E",
+      "D",
+      "E"
+    ],
+    "gold": "E"
+  },
+  {
+    "id": "procedure-routing-dev-9608ab7aa19bb4b44b3a23b0df3d76b4efcb956e7a3578abdacc37592b092f24",
+    "group": "ed0b0f3f763f96fa4ae8f3eb8850ad386a5dfa3b2590b1ca56c75b874c6f0334",
+    "depth": 3,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "mesh",
+      "nodes": [
+        "H",
+        "G",
+        "F",
+        "A",
+        "D",
+        "B",
+        "E",
+        "C"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 2,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "on": 2,
+          "to": 5
+        },
+        {
+          "from": 4,
+          "on": 0,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "on": 2,
+          "to": 3
+        },
+        {
+          "from": 4,
+          "on": 3,
+          "to": 3
+        },
+        {
+          "from": 5,
+          "on": 0,
+          "to": 0
+        }
+      ],
+      "start": 1,
+      "moves": [
+        2,
+        0,
+        2
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled H, G, F, A, D, B, E, C.\n\nFrom H: if the condition is fragile go to G.\nFrom G: if the condition is fragile go to B.\nFrom D: if the condition is cold go to E; if the condition is fragile go to A; if the condition is standard go to A.\nFrom B: if the condition is cold go to H.\n\nThe part starts at station G. Follow 3 moves, in this order: fragile, then cold, then fragile.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "G",
+      "B",
+      "H",
+      "G"
+    ],
+    "gold": "G"
+  },
+  {
+    "id": "procedure-routing-dev-d1feefeccb6c97dc83698fa108d1cf1f71cb85be2f78bc3bb4297896555a6847",
+    "group": "886cd6ee9609b8f7c1f3c74f4bf133f3ca40a18d9fd79dae7fd7cadcdfdaaf6d",
+    "depth": 3,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "mesh",
+      "nodes": [
+        "D",
+        "G",
+        "F",
+        "E",
+        "C",
+        "A",
+        "B",
+        "H"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 2,
+          "to": 6
+        },
+        {
+          "from": 1,
+          "on": 0,
+          "to": 6
+        },
+        {
+          "from": 1,
+          "on": 1,
+          "to": 6
+        },
+        {
+          "from": 2,
+          "on": 2,
+          "to": 3
+        },
+        {
+          "from": 6,
+          "on": 0,
+          "to": 2
+        },
+        {
+          "from": 7,
+          "on": 3,
+          "to": 4
+        }
+      ],
+      "start": 1,
+      "moves": [
+        0,
+        0,
+        2
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled D, G, F, E, C, A, B, H.\n\nFrom D: if the condition is fragile go to B.\nFrom G: if the condition is cold go to B; if the condition is rush go to B.\nFrom F: if the condition is fragile go to E.\nFrom B: if the condition is cold go to F.\nFrom H: if the condition is standard go to C.\n\nThe part starts at station G. Follow 3 moves, in this order: cold, then cold, then fragile.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "G",
+      "B",
+      "F",
+      "E"
+    ],
+    "gold": "E"
+  },
+  {
+    "id": "procedure-routing-dev-8801c51ad93ae0174f0518f5c65c9d993e45fa713788bdaebe85e022b3a8dfdc",
+    "group": "dde2aa2e6186f0e9dac3716f40bba81fef16f2b82d63c67a17db246399c27aaf",
+    "depth": 4,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "ring",
+      "nodes": [
+        "C",
+        "F",
+        "B",
+        "A",
+        "G",
+        "E",
+        "D",
+        "H"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 2,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "on": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "on": 3,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "on": 0,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "on": 1,
+          "to": 4
+        },
+        {
+          "from": 4,
+          "on": 0,
+          "to": 5
+        },
+        {
+          "from": 6,
+          "on": 3,
+          "to": 7
+        },
+        {
+          "from": 2,
+          "on": 1,
+          "to": 6
+        },
+        {
+          "from": 6,
+          "on": 0,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "on": 0,
+          "to": 6
+        }
+      ],
+      "start": 1,
+      "moves": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled C, F, B, A, G, E, D, H.\n\nFrom C: if the condition is fragile go to F.\nFrom F: if the condition is cold go to B; if the condition is standard go to B.\nFrom B: if the condition is cold go to A; if the condition is rush go to D.\nFrom A: if the condition is cold go to D; if the condition is rush go to G.\nFrom G: if the condition is cold go to E.\nFrom D: if the condition is cold go to A; if the condition is standard go to H.\n\nThe part starts at station F. Follow 4 moves, in this order: cold, then cold, then rush, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "F",
+      "B",
+      "A",
+      "G",
+      "E"
+    ],
+    "gold": "E"
+  },
+  {
+    "id": "procedure-routing-dev-83caf1eb2b8b8416e9566070e7323527790f43ddd43471f89bbe841679281ade",
+    "group": "dde2aa2e6186f0e9dac3716f40bba81fef16f2b82d63c67a17db246399c27aaf",
+    "depth": 4,
+    "variant": "reversed",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "ring",
+      "nodes": [
+        "C",
+        "F",
+        "B",
+        "A",
+        "G",
+        "E",
+        "D",
+        "H"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 2,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "on": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "on": 3,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "on": 0,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "on": 1,
+          "to": 4
+        },
+        {
+          "from": 4,
+          "on": 0,
+          "to": 5
+        },
+        {
+          "from": 6,
+          "on": 3,
+          "to": 7
+        },
+        {
+          "from": 2,
+          "on": 1,
+          "to": 6
+        },
+        {
+          "from": 6,
+          "on": 0,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "on": 0,
+          "to": 6
+        }
+      ],
+      "start": 1,
+      "moves": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled C, F, B, A, G, E, D, H.\n\nFrom C: if the condition is fragile go to F.\nFrom F: if the condition is cold go to B; if the condition is standard go to B.\nFrom B: if the condition is cold go to A; if the condition is rush go to D.\nFrom A: if the condition is cold go to D; if the condition is rush go to G.\nFrom G: if the condition is cold go to E.\nFrom D: if the condition is cold go to A; if the condition is standard go to H.\n\nThe part starts at station F. Follow 4 moves, in this order: cold, then rush, then cold, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "F",
+      "B",
+      "D",
+      "A",
+      "D"
+    ],
+    "gold": "D"
+  },
+  {
+    "id": "procedure-routing-dev-ffa32ed2b7b71cb5642649652460433a2c3c9ba1e3ee86e3a950735db0ef5f6a",
+    "group": "a371a3c6927683356902e61c3ba5b679801a307b9b6a015bc186c8c61d19c1ed",
+    "depth": 4,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "chain",
+      "nodes": [
+        "D",
+        "C",
+        "B",
+        "E",
+        "A",
+        "G",
+        "H",
+        "F"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 0,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "on": 1,
+          "to": 3
+        },
+        {
+          "from": 5,
+          "on": 0,
+          "to": 6
+        },
+        {
+          "from": 5,
+          "on": 1,
+          "to": 6
+        },
+        {
+          "from": 6,
+          "on": 2,
+          "to": 7
+        },
+        {
+          "from": 6,
+          "on": 3,
+          "to": 7
+        },
+        {
+          "from": 7,
+          "on": 3,
+          "to": 0
+        }
+      ],
+      "start": 5,
+      "moves": [
+        0,
+        3,
+        3,
+        0
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled D, C, B, E, A, G, H, F.\n\nFrom D: if the condition is cold go to B.\nFrom B: if the condition is rush go to E.\nFrom G: if the condition is cold go to H; if the condition is rush go to H.\nFrom H: if the condition is fragile go to F; if the condition is standard go to F.\nFrom F: if the condition is standard go to D.\n\nThe part starts at station G. Follow 4 moves, in this order: cold, then standard, then standard, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "G",
+      "H",
+      "F",
+      "D",
+      "B"
+    ],
+    "gold": "B"
+  },
+  {
+    "id": "procedure-routing-dev-185a2cbda4fef635b52571ec27ce9e9f1ef32195aab473d322b77fcd4ae00d60",
+    "group": "5ac863a99806ae9c85ca42b1e38f5a4553223ef0651008f00d9cd9c74a79b068",
+    "depth": 4,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "hub",
+      "nodes": [
+        "B",
+        "G",
+        "D",
+        "C",
+        "H",
+        "F",
+        "A",
+        "E"
+      ],
+      "edges": [
+        {
+          "from": 1,
+          "on": 1,
+          "to": 7
+        },
+        {
+          "from": 2,
+          "on": 0,
+          "to": 7
+        },
+        {
+          "from": 3,
+          "on": 0,
+          "to": 7
+        },
+        {
+          "from": 6,
+          "on": 0,
+          "to": 1
+        },
+        {
+          "from": 6,
+          "on": 1,
+          "to": 4
+        },
+        {
+          "from": 7,
+          "on": 1,
+          "to": 1
+        },
+        {
+          "from": 7,
+          "on": 2,
+          "to": 2
+        }
+      ],
+      "start": 7,
+      "moves": [
+        1,
+        1,
+        2,
+        0
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled B, G, D, C, H, F, A, E.\n\nFrom G: if the condition is rush go to E.\nFrom D: if the condition is cold go to E.\nFrom C: if the condition is cold go to E.\nFrom A: if the condition is cold go to G; if the condition is rush go to H.\nFrom E: if the condition is rush go to G; if the condition is fragile go to D.\n\nThe part starts at station E. Follow 4 moves, in this order: rush, then rush, then fragile, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "E",
+      "G",
+      "E",
+      "D",
+      "E"
+    ],
+    "gold": "E"
+  },
+  {
+    "id": "procedure-routing-dev-87602907f31a635c9f4da9dc4ab9822901c9971226af1406fa3779818dc23ca9",
+    "group": "4a643748750ca68c2c5209cdcc1b87de731e55f67a858037ed068a43a4dc68e7",
+    "depth": 4,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "chain",
+      "nodes": [
+        "B",
+        "E",
+        "C",
+        "D",
+        "H",
+        "G",
+        "A",
+        "F"
+      ],
+      "edges": [
+        {
+          "from": 2,
+          "on": 0,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "on": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "on": 1,
+          "to": 4
+        },
+        {
+          "from": 4,
+          "on": 1,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "on": 3,
+          "to": 5
+        },
+        {
+          "from": 6,
+          "on": 1,
+          "to": 7
+        },
+        {
+          "from": 7,
+          "on": 0,
+          "to": 0
+        }
+      ],
+      "start": 2,
+      "moves": [
+        2,
+        1,
+        1,
+        0
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled B, E, C, D, H, G, A, F.\n\nFrom C: if the condition is cold go to D; if the condition is fragile go to H.\nFrom D: if the condition is rush go to H.\nFrom H: if the condition is rush go to A; if the condition is standard go to G.\nFrom A: if the condition is rush go to F.\nFrom F: if the condition is cold go to B.\n\nThe part starts at station C. Follow 4 moves, in this order: fragile, then rush, then rush, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "C",
+      "H",
+      "A",
+      "F",
+      "B"
+    ],
+    "gold": "B"
+  },
+  {
+    "id": "procedure-routing-dev-cc274d48be3c9d67c83333474ef4dfba2e0c24c5235dc0a7d3f9ea704e9a2bfc",
+    "group": "e89b4fbbbd9c1ca3d5745d326b1835cbeac30592dd6f71e3371f505094cd6d03",
+    "depth": 4,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "chain",
+      "nodes": [
+        "A",
+        "B",
+        "F",
+        "H",
+        "C",
+        "E",
+        "G",
+        "D"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "on": 2,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "on": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "on": 3,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "on": 0,
+          "to": 4
+        },
+        {
+          "from": 4,
+          "on": 1,
+          "to": 6
+        },
+        {
+          "from": 5,
+          "on": 1,
+          "to": 6
+        },
+        {
+          "from": 2,
+          "on": 0,
+          "to": 5
+        },
+        {
+          "from": 5,
+          "on": 3,
+          "to": 6
+        },
+        {
+          "from": 6,
+          "on": 1,
+          "to": 1
+        }
+      ],
+      "start": 0,
+      "moves": [
+        1,
+        3,
+        0,
+        1
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled A, B, F, H, C, E, G, D.\n\nFrom A: if the condition is rush go to F.\nFrom B: if the condition is fragile go to F.\nFrom F: if the condition is cold go to E; if the condition is fragile go to H; if the condition is standard go to H.\nFrom H: if the condition is cold go to C.\nFrom C: if the condition is rush go to G.\nFrom E: if the condition is rush go to G; if the condition is standard go to G.\nFrom G: if the condition is rush go to B.\n\nThe part starts at station A. Follow 4 moves, in this order: rush, then standard, then cold, then rush.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "A",
+      "F",
+      "H",
+      "C",
+      "G"
+    ],
+    "gold": "G"
+  },
+  {
+    "id": "procedure-routing-dev-0a2993d1d341462c423e3c980b1c0f40b4cfbdabf55e17cd57e9c624b69e2840",
+    "group": "e89b4fbbbd9c1ca3d5745d326b1835cbeac30592dd6f71e3371f505094cd6d03",
+    "depth": 4,
+    "variant": "reversed",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "chain",
+      "nodes": [
+        "A",
+        "B",
+        "F",
+        "H",
+        "C",
+        "E",
+        "G",
+        "D"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "on": 2,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "on": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "on": 3,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "on": 0,
+          "to": 4
+        },
+        {
+          "from": 4,
+          "on": 1,
+          "to": 6
+        },
+        {
+          "from": 5,
+          "on": 1,
+          "to": 6
+        },
+        {
+          "from": 2,
+          "on": 0,
+          "to": 5
+        },
+        {
+          "from": 5,
+          "on": 3,
+          "to": 6
+        },
+        {
+          "from": 6,
+          "on": 1,
+          "to": 1
+        }
+      ],
+      "start": 0,
+      "moves": [
+        1,
+        0,
+        3,
+        1
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled A, B, F, H, C, E, G, D.\n\nFrom A: if the condition is rush go to F.\nFrom B: if the condition is fragile go to F.\nFrom F: if the condition is cold go to E; if the condition is fragile go to H; if the condition is standard go to H.\nFrom H: if the condition is cold go to C.\nFrom C: if the condition is rush go to G.\nFrom E: if the condition is rush go to G; if the condition is standard go to G.\nFrom G: if the condition is rush go to B.\n\nThe part starts at station A. Follow 4 moves, in this order: rush, then cold, then standard, then rush.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "A",
+      "F",
+      "E",
+      "G",
+      "B"
+    ],
+    "gold": "B"
+  },
+  {
+    "id": "procedure-routing-dev-cc74969777fae5c25851f2f77472924edcad5f39edaba9716ea963a5da5c47e3",
+    "group": "5572f0c91641d1664ef5301ec8a48896dc380becbf6f3568dde4dd9ff2d760b4",
+    "depth": 4,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "chain",
+      "nodes": [
+        "D",
+        "G",
+        "E",
+        "C",
+        "H",
+        "B",
+        "A",
+        "F"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 1,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "on": 2,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "on": 2,
+          "to": 4
+        },
+        {
+          "from": 4,
+          "on": 1,
+          "to": 5
+        },
+        {
+          "from": 4,
+          "on": 3,
+          "to": 5
+        },
+        {
+          "from": 5,
+          "on": 3,
+          "to": 7
+        },
+        {
+          "from": 7,
+          "on": 0,
+          "to": 0
+        }
+      ],
+      "start": 2,
+      "moves": [
+        2,
+        1,
+        3,
+        0
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled D, G, E, C, H, B, A, F.\n\nFrom D: if the condition is rush go to G.\nFrom G: if the condition is fragile go to E.\nFrom E: if the condition is fragile go to H.\nFrom H: if the condition is rush go to B; if the condition is standard go to B.\nFrom B: if the condition is standard go to F.\nFrom F: if the condition is cold go to D.\n\nThe part starts at station E. Follow 4 moves, in this order: fragile, then rush, then standard, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "E",
+      "H",
+      "B",
+      "F",
+      "D"
+    ],
+    "gold": "D"
+  },
+  {
+    "id": "procedure-routing-dev-901549903ba7965def18f14d1bf4908ffbc7cdf1c5a9a274a54f9b86dbd2ecf9",
+    "group": "5064cb9d4d5a9d06a7c9c53855d19fbbaee33646e24b7eba68c25f59e2befb9f",
+    "depth": 4,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "hub",
+      "nodes": [
+        "E",
+        "F",
+        "D",
+        "G",
+        "C",
+        "A",
+        "B",
+        "H"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 3,
+          "to": 7
+        },
+        {
+          "from": 3,
+          "on": 2,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "on": 3,
+          "to": 2
+        },
+        {
+          "from": 6,
+          "on": 2,
+          "to": 7
+        },
+        {
+          "from": 7,
+          "on": 0,
+          "to": 0
+        },
+        {
+          "from": 7,
+          "on": 1,
+          "to": 4
+        },
+        {
+          "from": 7,
+          "on": 3,
+          "to": 1
+        }
+      ],
+      "start": 6,
+      "moves": [
+        2,
+        0,
+        3,
+        1
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled E, F, D, G, C, A, B, H.\n\nFrom E: if the condition is standard go to H.\nFrom G: if the condition is fragile go to B.\nFrom C: if the condition is standard go to D.\nFrom B: if the condition is fragile go to H.\nFrom H: if the condition is cold go to E; if the condition is rush go to C; if the condition is standard go to F.\n\nThe part starts at station B. Follow 4 moves, in this order: fragile, then cold, then standard, then rush.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "B",
+      "H",
+      "E",
+      "H",
+      "C"
+    ],
+    "gold": "C"
+  },
+  {
+    "id": "procedure-routing-dev-339cc5f2ebd81fc2f106c360aa1b40f53d7c947548b01aca317dba08f3969941",
+    "group": "a27b82165ae4dc9d5393670d00c878842d0792fe2d3e3e2656e6beb9be1bc426",
+    "depth": 4,
+    "variant": "original",
+    "style": "work_order",
+    "instance": {
+      "family": "routing",
+      "template": "hub",
+      "nodes": [
+        "C",
+        "A",
+        "G",
+        "B",
+        "F",
+        "D",
+        "E",
+        "H"
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "on": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "on": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "on": 3,
+          "to": 7
+        },
+        {
+          "from": 4,
+          "on": 2,
+          "to": 2
+        },
+        {
+          "from": 6,
+          "on": 3,
+          "to": 7
+        },
+        {
+          "from": 7,
+          "on": 0,
+          "to": 2
+        },
+        {
+          "from": 7,
+          "on": 3,
+          "to": 3
+        }
+      ],
+      "start": 6,
+      "moves": [
+        3,
+        0,
+        3,
+        3
+      ]
+    },
+    "prompt": "Route a part through the shop floor. The floor has 8 stations, labelled C, A, G, B, F, D, E, H.\n\nFrom C: if the condition is fragile go to B.\nFrom A: if the condition is cold go to F.\nFrom G: if the condition is standard go to H.\nFrom F: if the condition is fragile go to G.\nFrom E: if the condition is standard go to H.\nFrom H: if the condition is cold go to G; if the condition is standard go to B.\n\nThe part starts at station E. Follow 4 moves, in this order: standard, then cold, then standard, then standard.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "trace": [
+      "E",
+      "H",
+      "G",
+      "H",
+      "B"
+    ],
+    "gold": "B"
+  }
+]

@@ -1,5 +1,7 @@
 # LoopQwen-MLX
 
+The new procedure-learning pilot trained matched one- and two-visit adapters. All schedules solved 0/32 complete material-edit groups. On fresh routing requests, checking a complete proposed path rescued four errors and spoiled zero short answers. The earlier native-state recall result remains supported. [Current procedure experiment and artifacts](docs/PROCEDURE.md)
+
 **Memory pilot paused at the owner’s request.** The last verified optimizer checkpoints are mixed carry at 1,850/5,000 updates and the full-cache twin at 1,750/5,000. Both adapter releases are from the same 1,750-update horizon. The six-fact confirmation and ordinary-retention panels remain sealed. The only matched development check at step 1,000 gave both arms 4/4 full-cache and 0/4 state-only. The acquisition question remains open. [Checkpoint identities, cost and resume command](docs/PAIRED_SUCCESSOR.md#owner-requested-pause)
 
 **Full-document routing pilot.** On 60 locked three-move queries, untouched Base scored 22, the trained K1 twin 43, and trained K2 41. K2 took 28.54 seconds against 23.84 for K1 and missed its trained-control and equal-time gates. Using the K2-trained weights for one ordinary visit also yielded 43. [Paired checkpoints and results](docs/PAIRED_SUCCESSOR.md#trained-routing-outcomes)

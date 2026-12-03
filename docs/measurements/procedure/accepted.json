@@ -1,0 +1,54 @@
+{
+  "rows": [
+    {
+      "id": "procedure-mining-20f72115e20dbd8b10609b1869a2c1b0873aa6c5e0c58b4f881ec367bfb75653",
+      "doc": "Route a part through the shop floor. The floor has 8 stations, labelled C, E, D, A, G, B, F, H.\n\nFrom E: if the condition is fragile go to G; if the condition is standard go to B.\nFrom D: if the condition is rush go to H.\nFrom A: if the condition is cold go to F; if the condition is standard go to H.\nFrom F: if the condition is standard go to C.\nFrom H: if the condition is cold go to G.\n\nThe part starts at station A. Follow 2 moves, in this order: standard, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+      "question": "Proposal 1: G\nProposal 2: C\nVerified final station:",
+      "answer": "G",
+      "keep": true
+    },
+    {
+      "id": "procedure-mining-f1a8f3fec18a16a795925b914e368d5b293a4214c7fa5a7a88441275742215c9",
+      "doc": "Route a part through the shop floor. The floor has 8 stations, labelled D, A, F, B, H, C, G, E.\n\nFrom D: if the condition is cold go to A.\nFrom A: if the condition is rush go to F.\nFrom H: if the condition is fragile go to C.\nFrom G: if the condition is standard go to E.\nFrom E: if the condition is cold go to D.\n\nThe part starts at station E. Follow 2 moves, in this order: cold, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+      "question": "Proposal 1: D\nProposal 2: A\nVerified final station:",
+      "answer": "A",
+      "keep": false
+    },
+    {
+      "id": "procedure-mining-c4624b027462637d11bc0eb096751ec30ecd31734d5da91660776c62058c5343",
+      "doc": "Route a part through the shop floor. The floor has 8 stations, labelled G, E, B, H, F, A, D, C.\n\nFrom B: if the condition is rush go to H.\nFrom A: if the condition is standard go to D.\nFrom D: if the condition is cold go to C; if the condition is fragile go to C.\nFrom C: if the condition is cold go to G.\n\nThe part starts at station D. Follow 2 moves, in this order: fragile, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+      "question": "Proposal 1: C\nProposal 2: G\nVerified final station:",
+      "answer": "G",
+      "keep": false
+    },
+    {
+      "id": "procedure-mining-0a11587d368cd06914e5250592e762f69e339a5b66a97fe3ce7d127b48ef6d5b",
+      "doc": "Route a part through the shop floor. The floor has 8 stations, labelled E, D, H, A, C, G, B, F.\n\nFrom D: if the condition is cold go to A.\nFrom H: if the condition is rush go to F.\nFrom C: if the condition is cold go to D; if the condition is rush go to A.\nFrom G: if the condition is rush go to F.\nFrom F: if the condition is cold go to C.\n\nThe part starts at station H. Follow 3 moves, in this order: rush, then cold, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+      "question": "Proposal 1: C\nProposal 2: D\nVerified final station:",
+      "answer": "D",
+      "keep": false
+    },
+    {
+      "id": "procedure-mining-23a8df81811df493d60394004cb2c69dd64c64a80583ac3cb42e7dc758e2de2b",
+      "doc": "Route a part through the shop floor. The floor has 8 stations, labelled D, F, B, E, A, C, H, G.\n\nFrom D: if the condition is rush go to A.\nFrom B: if the condition is cold go to G; if the condition is rush go to G; if the condition is standard go to F.\nFrom C: if the condition is cold go to E; if the condition is rush go to G.\nFrom H: if the condition is cold go to E.\nFrom G: if the condition is rush go to C.\n\nThe part starts at station B. Follow 3 moves, in this order: cold, then rush, then rush.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+      "question": "Proposal 1: C\nProposal 2: G\nVerified final station:",
+      "answer": "G",
+      "keep": false
+    },
+    {
+      "id": "procedure-mining-ce3c3dcfdb5e523304fab51c31cb82d76bdb4366666722e864f5f17eac7e6034",
+      "doc": "Route a part through the shop floor. The floor has 8 stations, labelled H, E, D, B, F, A, G, C.\n\nFrom D: if the condition is cold go to G.\nFrom B: if the condition is standard go to G.\nFrom F: if the condition is cold go to A; if the condition is rush go to A; if the condition is standard go to A.\nFrom A: if the condition is cold go to F; if the condition is rush go to D.\nFrom G: if the condition is rush go to E; if the condition is standard go to A.\n\nThe part starts at station F. Follow 4 moves, in this order: rush, then cold, then rush, then rush.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+      "question": "Proposal 1: D\nProposal 2: A\nVerified final station:",
+      "answer": "D",
+      "keep": true
+    },
+    {
+      "id": "procedure-mining-70a0fc3de605fa9eb183b9059f6efed610d53aafac6b476a62a2e0fb650628f6",
+      "doc": "Route a part through the shop floor. The floor has 8 stations, labelled E, B, G, H, A, D, C, F.\n\nFrom E: if the condition is cold go to B.\nFrom B: if the condition is standard go to G.\nFrom G: if the condition is cold go to H.\nFrom H: if the condition is cold go to A.\nFrom D: if the condition is standard go to C.\nFrom F: if the condition is rush go to E; if the condition is standard go to E.\n\nThe part starts at station E. Follow 4 moves, in this order: cold, then standard, then cold, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+      "question": "Proposal 1: A\nProposal 2: E\nVerified final station:",
+      "answer": "A",
+      "keep": true
+    }
+  ],
+  "sha256": "fbee24484f75063580c150cfea9c1f15e3f88cd2bf8b0e6d92c0243055f0f0bf"
+}

@@ -138,9 +138,14 @@ def main():
     p.add_argument("--checkpoint", required=True)
     p.add_argument("--output", required=True)
     p.add_argument("--fusion", choices=["stock", "fp32"], default="stock")
+    from . import procedure_cli
+
+    procedure_cli.add_commands(sub)
     args = parser.parse_args()
     cmd = args.command
-    if cmd == "resources":
+    if cmd == "procedure":
+        result = procedure_cli.run(args)
+    elif cmd == "resources":
         from .worker import resources
 
         result = resources()

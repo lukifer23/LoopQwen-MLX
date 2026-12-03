@@ -1,0 +1,88 @@
+# Learning a procedure for later requests
+
+The new P1 lineage starts at `0c7df4e228de9443de40bb5bb71a48113097fb2f`. Fetching the public main ref on the M3 Pro returned that same SHA. All earlier panels are open development evidence. A12 stays paused. Git parent queries are held outside prompt and model selection. [Prospective pilot](../research/diagnostics/procedure/pilot.json)
+
+## Assets recovered on this Mac
+
+Commands below use `.venv/bin/python -m` from the checkout. Each row identifies the measured comparison and the local restore boundary.
+
+| Observation | Frozen record | Physically available model or state | Entry point | Scope |
+|---|---|---|---|---|
+| Trained native carry delivered 41/48 on the six-fact panel | [Writer–reader study](measurements/native-handoff/analysis.json) | Certified Base export and `adapters/native-handoff/n1-05000.safetensors` | `scripts.native_handoff example` | Tuned writer and reader against Base and crossed interfaces. Exact code recall. |
+| Keyed store 32/32, replay 29/32, tuned GDN 18/32 | [Serving study](measurements/native-cost/analysis.json) | Same n1 release | `scripts.native_cost_report` | Explicit codes. Keyed system has a parser. |
+| R1 short K1 43/60, K2 41/60, untouched Base 22/60 | [Original scores](measurements/routing-successor/result.json) | Both [adapter deltas](../adapters/routing-successor/release.json), local R1 generation store | `scripts.routing_successor_export --verify k1` | Full source, three moves, 48 independent graphs. |
+| A12 reached the matched release at step 1,750 | [Shutdown](measurements/paired-successor/pause.json) | Both deltas under `adapters/paired-successor`; mixed optimizer 1,800/1,850 and twin 1,700/1,750 in local store | `scripts.paired_successor_eval check mixed` and `check twin` | Both releases rechecked here. Exact resumption needs optimizer generations. Sealed panels unopened. |
+| V2.1 K3 solved 145/240 against K1 83/240 | [Same-weight and repair diagnostics](LOOPQWEN_V21_RESULTS.md) | External store pin `pins/mechanism-0.5m`; separate repair pin | `scripts.loopqwen_v21_mechanism eval --pin pins/mechanism-0.5m` | Selection overlap on original cohort; donor attribution unresolved. |
+| Integrated V3 best 33/187, Base 31/187; isolated transition repair reached 98.7% at six moves | [Integration](LOOPQWEN_V3_RESULTS.md) and [diagnostic](LOOPQWEN_V3_DIAGNOSTIC.md) | Local V3 fit, slot and milestone directories; frozen feature generation | `scripts.loopqwen_v3_repair --tag d1 --families routing` | Isolated state prediction and delivered answers are distinct endpoints. |
+| Additional ordinary training beat adaptive selection 255/256 to 248/256 at hop six | [Time control](measurements/rsi_time1/decision.json) | `checkpoints/rsi_time1` and `checkpoints/rsi1` | `scripts/rsi_archive.py --archive docs/measurements/rsi_time1` as a Python script | Seed 719, 128 maps displayed twice. Seed 859 missed its retention gate. |
+
+## First fit and stage accounting
+
+On the 18 GiB M3 Pro the twin and recurrent schedules trained 1,556,480 block-adapter parameters from identical initialization for 192 updates. The measured sums of synchronized optimizer-step times were 24.89 and 28.37 seconds. Continuing the ordinary twin reached 221 steps in 28.46 seconds. Each worker, including model loading, has its own charge. The local P1 generation store retains two optimizer generations per lineage. Portable releases contain adapter weights. [Fits](measurements/procedure/fit) · [Release files](../adapters/procedure-p1) · [Worker costs](measurements/procedure/charges)
+
+The schedule changes after evidence ingestion. Each virtual visit has its own GDN and KV state. At W1/R2 the second reader visit starts from a copy of the corresponding first writer visit. At W2/R1 the reader uses the first visit's evidence state. The ordinary coda retains the complete writer's output in its caches. Each reader visit advances once per real query token. The four schedules passed cache offset checks, sibling-fork generation checks, and a chunk ending exactly at the amendment boundary. Relative RMS differences across complete query logits for chunked versus tokenwise execution ranged from 0.0100 to 0.0117. [Qualification](measurements/procedure/crossing-qualification.json)
+
+## Routing interventions
+
+Each selector parses the model's actual final line. A missing, duplicate or illegal final station scores as an error. The candidate trace must start at the supplied station, contain exactly one legal label per move plus the start, and end at its stated final answer. The first check looks up one transition in the public graph. The full check looks up every transition. An invalid candidate falls back to the K1 short answer. The archived exact-path count tests equality of the entire reported sequence with the executed path. The oracle union sees both correctness labels and is unavailable in deployment.
+
+| Archived panel | Requests / graphs | K1 short | Base trace endpoint | Exact path | First check | Full check | Oracle ceiling | Short + trace decode seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Three moves | 60 / 48 | 43 | 41 | 36 | 51 | 55 | 56 | 23.843 + 33.154 |
+| New wording | 30 / 24 | 16 | 15 | 13 | 19 | 19 | 21 | 12.312 + 17.541 |
+| Four moves | 30 / 24 | 23 | 19 | 11 | 18 | 24 | 28 | 13.145 + 16.810 |
+
+All archived final lines parsed. On 30 fresh requests from 24 graphs, K1 short scored 22, sampled short retry 15, brief workpad 15, full Base trace 23, K2 short 16, first check 25, full check 26 and direct execution 30. At equal selection count, longest-first scored 22. First check required decoding both answers, so this tests selection after decoding. Seven certified disagreements from a separate 24-graph mining split entered both fits. Three teach keeping the cheap answer. [Exact-ID join](measurements/procedure/archived-selector.json) · [Fresh outcomes](measurements/procedure/routing-dev-summary.json) · [Training-only accepted cases](measurements/procedure/accepted.json)
+
+## Paired dial outcomes
+
+Each of 32 independent pilot lineages has two editions and two questions per edition. Passing a group requires all four free generations to be correct. Every model scored 0/32. The ordinary update-time control had the most correct individual answers. No model earned the next depth dose or the registered material gain. All-zero paired differences give a degenerate empirical bootstrap. With zero discordances in 32 independent groups the exact two-sided 95% upper bound on the population discordance rate is 10.9%, leaving a five-point population difference unresolved.
+
+| Model and schedule | Correct / 128 | Malformed | Seconds for 32 complete groups |
+|---|---:|---:|---:|
+| Untouched Base | 1 | 72 | 7.26 |
+| Previous R1 K1 | 4 | 0 | 6.60 |
+| New matched K1 | 11 | 0 | 7.09 |
+| Recurrent W1/R1 | 18 | 0 | 6.88 |
+| Recurrent W2/R1 | 18 | 0 | 7.28 |
+| Recurrent W1/R2 | 18 | 0 | 7.48 |
+| Recurrent W2/R2 | 18 | 0 | 7.92 |
+| Update-time K1 | 21 | 0 | 7.07 |
+
+The table sums one evidence ingestion per edition and the two subsequent queries, including fork copies. The typed executor answered all 256 questions across the full 64-lineage panel. On line 30, Oak should stay E and Maple should move from D to E. The matched K1 changed Maple from A to C and kept Oak at C. The recurrent W2/R1 model answered A on all four requests. This edit changed a generated decision without solving the procedure. [World-level scores](measurements/procedure/decision-results.json) · [Twin outputs](measurements/procedure/predictions/twin-192/development-single-30.json) · [Recurrent outputs](measurements/procedure/predictions/recurrent-192/development-single-30.json)
+
+## Compact writer
+
+The reader starts from an empty cache. Sixteen learned slot rows of 128 BF16 values condition a 16-position prefix through a global projection. The producer exits before the consumer reads the immutable artifact. A bank is 4,096 raw bytes and 4,285 serialized bytes. The fixed writer and reader-projection weights, generated cache, and BF16 Base are additional. Independent opaque names identify source editions in the runner. Only the tensor and constant format/weight identity are in each artifact.
+
+Answer-only and consequence-supervised fits each saw the same 96 four-answer source groups. Their synchronized fit loops took 33.81 and 34.14 seconds. On 16 fresh material edits they achieved 0/16 complete groups each. Original banks delivered 8/64 and 6/64 correct. Swapping editions delivered 6 and 6. Zeroing the slots made every answer malformed in both arms. The representation affects answer format but donor swaps do not establish reliable transfer of the changed rule. [Loss registration](../research/diagnostics/procedure/bank-pilot.json) · [Fitting records](measurements/procedure/bank-fit) · [Interventions](measurements/procedure/bank-results.json)
+
+## Restore and reproduce
+
+From this checkout run the following commands with the pinned environment on Apple Silicon. P1 fits resume from their local generation manifests. Each separate invocation after update 48 in the first campaign restored the actual adapter and AdamW state.
+
+```sh
+.venv/bin/python -m scripts.procedure_routing
+.venv/bin/python -m scripts.procedure_attempts cohort
+for arm in base k1 k2; do .venv/bin/python -m scripts.procedure_attempts "$arm"; done
+.venv/bin/python -m scripts.procedure_data
+.venv/bin/python -m scripts.procedure_revision
+.venv/bin/python -m scripts.procedure_fit qualify
+for arm in twin recurrent; do .venv/bin/python -m scripts.procedure_fit fit --arm "$arm"; done
+.venv/bin/python -m scripts.procedure_fit fit --arm twin --until 384
+for arm in base r1-k1 twin-192 recurrent-192 time-twin; do .venv/bin/python -m scripts.procedure_fit evaluate --arm "$arm"; done
+.venv/bin/python -m scripts.procedure_bank prepare
+for arm in answer paired; do
+  for job in fit write read; do .venv/bin/python -m scripts.procedure_bank "$job" --arm "$arm"; done
+done
+.venv/bin/python -m scripts.procedure_report
+.venv/bin/python -m scripts.procedure_demo
+```
+
+A fresh virtual environment installed the built wheel and ran the executable policy CLI from outside the checkout. Its Ash cap fell from $14,700 to $14,300, changing a $14,500 offer to decline. Birch kept its $14,700 cap and accepted. A question about an unspecified departure returned unsupported. Each answer identifies its immutable source revision and supporting clauses. [Installed transcript](measurements/procedure/installed-demo.json) · [Sample documents](../examples/procedure)
+
+For a researcher-supplied text file, ingest the UTF-8 document, then ask a natural-language question with `--reader bm25-base`. This source-open path stores and charges the source plus an SQLite FTS5 index. The executable reader accepts the explicit policy and dial grammars in the examples. For source-closed prediction use `loopqwen procedure write-bank BANK DOCUMENT --weights WEIGHTS --base BASE` and, from a fresh process, `loopqwen procedure read-bank BANK QUESTION --weights WEIGHTS --base BASE`. It returns generated text and costs. No source citation accompanies a closed bank.
+
+## Mixed-stream conversion
+
+The conversion uses the public paper's sigmoid input coefficient initialized at 4.6 and 0.05 exit smoothing. We mix the original middle-block input with the first visit's output. Restricting training to shared rank-16 adapters and a scalar preserves the 0.8B Base weights. With two exits and a fixed final-exit prior the auxiliary and final vocabulary-loss coefficients are 0.025 and 0.975. Forced identity injection reproduced stock logits exactly; initialization changed complete logit RMS by 1.13% and preserved the last argmax on the qualification input. Twin, incumbent and conversion train on the same 480 examples across six families. The recurrent coda for the auxiliary loss has separate training-only state. [Public method, equations 1–2 and appendix F](https://arxiv.org/html/2610.00673v1) · [Registration](../research/diagnostics/procedure/transfer-pilot.json) · [Token distribution](measurements/procedure/mixture.json) · [Numerical qualification](measurements/procedure/conversion-qualification.json)

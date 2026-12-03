@@ -1,0 +1,47 @@
+"""Regression cases for a real revision, bounded message and archived selector."""
+
+from concurrent.futures import ThreadPoolExecutor
+from loopqwen.procedure_cli import ingest, answer
+from loopqwen.data.procedure import world, census
+from scripts.procedure_routing import accepts
+
+
+def test_paired_snapshot(tmp_path):
+    w = world("regression", 4, "single")
+    path = tmp_path / "manual"
+    path.write_text(w["documents"][0])
+    store = tmp_path / "store"
+    original = ingest(store, path)["revision"]
+    path.write_text(w["documents"][1])
+    updated = ingest(store, path, original)["revision"]
+    path.write_text("unrelated file with the same name")
+
+    def get(key):
+        edition, q = key
+        result = answer(
+            store, [original, updated][edition], w["questions"][q].splitlines()[0]
+        )
+        return result["result"]["value"]
+
+    with ThreadPoolExecutor(4) as pool:
+        assert list(pool.map(get, [(0, 0), (0, 1), (1, 0), (1, 1)])) == sum(
+            w["answers"], []
+        )
+
+
+def test_bounded_channel():
+    result = census()
+    assert result["one_symbol_complete"] == 8 and result["two_symbols_complete"] == 64
+
+
+def test_first_transition_checks_format_before_routing():
+    graph = dict(
+        nodes=["A", "B"],
+        start=0,
+        moves=[1, 1],
+        edges=[dict(on=1, **{"from": 0, "to": 1})],
+    )
+    assert accepts(graph, ["A", "B", "B"], "B", False)
+    assert not accepts(graph, ["A", "B"], "B", False)
+    assert not accepts(graph, ["A", "B", "B"], "A", False)
+    assert not accepts(graph, ["A", "B", "B"], "B", True)

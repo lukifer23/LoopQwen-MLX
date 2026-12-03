@@ -1,0 +1,7 @@
+{
+  "stage": "Open development. Sixteen slots by 128 BF16 entries. Frozen Base reader. One update per 32 evidence tokens. Tied cross-attentive writer over all layer-11 outputs, learned 16-position input prefix. No evidence embedding or history reaches the reader except serialized bank.",
+  "identity": "seed 62821, 96 paired source lineages per arm, same examples, AdamW 0.0003 clip 1, no decay. New independent train namespace. Checkpoint every 24 steps. Four ordinary vocabulary answers per update for two editions and both questions.",
+  "comparison": "Answer-only versus answer + 0.20 paired hinge (first distinct answer token bidirectional, margin 1 nat) + 0.05 invariance (symmetric KL first-token full vocabulary). Identical bank architecture, data, and initialization. Later matched dense control receives same terms.",
+  "stage_gate": "16 material development groups, four generated answers each. Compare groups to full-source twin and executable direct. Diagnose incorrect answers with donor, zero, shuffled and unrelated banks. Replication, public retention, systems gates from pilot.json required for claims.",
+  "budget": "shares first five-hour native ledger. At most 1800 seconds per answer-only/paired fit. Stop dependent evaluation on incomplete publication, stale weights, output schema or non-finite gradient."
+}

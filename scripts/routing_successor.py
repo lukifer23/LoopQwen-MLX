@@ -73,7 +73,7 @@ def logits(text, ids, k, cache):
     return train.logits_of(text, h)[:, -1:].astype(mx.float32)
 
 
-def decode(text, tok, prompt, k, mode, guard):
+def decode(text, tok, prompt, k, mode, guard, *, sampler=None):
     ids = tok.encode(prompt)
     cache = new_cache(text, k)
     mx.synchronize()
@@ -88,7 +88,7 @@ def decode(text, tok, prompt, k, mode, guard):
     stop = "length"
     budget = 12 if mode == "answer" else 48
     for j in range(budget):
-        t = int(mx.argmax(lg[0, -1]))
+        t = int(mx.argmax(lg[0, -1]) if sampler is None else sampler(lg[0, -1]))
         out.append(t)
         raw = tok.decode(out)
         ts.append(time.monotonic() - start)

@@ -1,0 +1,8 @@
+{
+  "objective": "Open development, mixed short-answer conversion. Unchanged GNU manual source family and Git excluded from all fit/prompt selection. Material training gain requires +5 points of complete four-answer groups over matched K1 and paired interval excluding zero. No K4.",
+  "base": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "paper": "https://arxiv.org/html/2610.00673v1#A6.S2",
+  "recipe": "Block 12:16 visits share rank-16 LoRA. Step 2 mixes original block input and visit-1 output with sigmoid(a), a=4.6. Frozen head/coda. Final-exit prior fixed (0,1); smooth toward uniform with epsilon .05, CE weights .025/.975. This Mac adaptation omits learned halting and entropy loss. Equal-data ordinary K1 and fixed half-residual K2 incumbents.",
+  "fit": "480 updates per arm, batch 1, lr 0.0001, no decay, clip 1, identical new 62721 initialization. Save each 96 updates. 80 independent examples per family for dials, policy, SQLite, natural prose continuations, multi-step published GSM8K train, grounded reading. No historical evaluation rows by intent. Reject overly long targets.",
+  "accounting": "Same 18000-s first-campaign pool. Conversion fits max 2400s total, reserve 5400s evaluation. Stop each downstream job on failed identity/numeric qualification. Practical comparator executes structured sources. Measure retention on a reduced panel from the already-open standard-five cohort; 3-point margin. Single-seed exploratory. Git stays held out until final model choice."
+}

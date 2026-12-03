@@ -1,0 +1,2313 @@
+[
+  {
+    "id": "training-single-0",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to C.\nMaple: set to B.\nMaple: advance 3.\nOak: advance 1.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-neutral-1",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to A.\nOak: set to B.\nBirch: retreat 3.\nOak: retreat 1.\nOak: retreat 8.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-reverse-2",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to H.\nLarch: set to B.\nLarch: retreat 2.\nAsh: retreat 2.\nLarch: advance 2.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-double-3",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select C.\nCedar: select G.\nCedar: retreat 1.\nAsh: advance 1.\nAsh: retreat 1.\nCedar: retreat 1.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-contradiction-4",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select A.\nLarch: select G.\nLarch: retreat 1.\nHazel: advance 2.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-missing-5",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to H.\nOak: advance 3.\nMaple: retreat 2.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-6",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to H.\nOak: set to G.\nAsh: advance 3.\nOak: advance 1.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "procedure-mining-20f72115e20dbd8b10609b1869a2c1b0873aa6c5e0c58b4f881ec367bfb75653",
+    "doc": "Route a part through the shop floor. The floor has 8 stations, labelled C, E, D, A, G, B, F, H.\n\nFrom E: if the condition is fragile go to G; if the condition is standard go to B.\nFrom D: if the condition is rush go to H.\nFrom A: if the condition is cold go to F; if the condition is standard go to H.\nFrom F: if the condition is standard go to C.\nFrom H: if the condition is cold go to G.\n\nThe part starts at station A. Follow 2 moves, in this order: standard, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "question": "Proposal 1: G\nProposal 2: C\nVerified final station:",
+    "answer": "G",
+    "keep": true
+  },
+  {
+    "id": "training-reverse-8",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to A.\nOak: set to D.\nOak: advance 3.\nCedar: advance 1.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-double-9",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select F.\nOak: select D.\nAsh: advance 2.\nOak: advance 3.\nOak: retreat 1.\nAsh: retreat 1.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-contradiction-10",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select E.\nLarch: select G.\nLarch: advance 2.\nMaple: advance 2.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-missing-11",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: set to A.\nBirch: set to E.\nHazel: retreat 1.\nBirch: advance 2.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-single-12",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select G.\nCedar: select D.\nElm: retreat 1.\nCedar: advance 3.\nCedar: advance 1.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-neutral-13",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to F.\nOak: set to H.\nCedar: retreat 2.\nOak: retreat 3.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-reverse-14",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to F.\nCedar: set to A.\nCedar: advance 2.\nOak: retreat 3.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "procedure-mining-f1a8f3fec18a16a795925b914e368d5b293a4214c7fa5a7a88441275742215c9",
+    "doc": "Route a part through the shop floor. The floor has 8 stations, labelled D, A, F, B, H, C, G, E.\n\nFrom D: if the condition is cold go to A.\nFrom A: if the condition is rush go to F.\nFrom H: if the condition is fragile go to C.\nFrom G: if the condition is standard go to E.\nFrom E: if the condition is cold go to D.\n\nThe part starts at station E. Follow 2 moves, in this order: cold, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "question": "Proposal 1: D\nProposal 2: A\nVerified final station:",
+    "answer": "A",
+    "keep": false
+  },
+  {
+    "id": "training-contradiction-16",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select F.\nLarch: select H.\nElm: retreat 1.\nLarch: advance 2.\nLarch: setting disputed.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-missing-17",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select H.\nLarch: retreat 1.\nBirch: advance 3.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-18",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select B.\nMaple: select B.\nMaple: advance 3.\nElm: advance 1.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-neutral-19",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select E.\nCedar: select G.\nCedar: advance 1.\nBirch: retreat 1.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-reverse-20",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select H.\nElm: select B.\nElm: retreat 3.\nOak: retreat 3.\nElm: advance 3.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-double-21",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to G.\nMaple: set to D.\nMaple: retreat 2.\nAsh: retreat 2.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-contradiction-22",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to F.\nHazel: set to B.\nElm: retreat 1.\nHazel: advance 2.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "procedure-mining-c4624b027462637d11bc0eb096751ec30ecd31734d5da91660776c62058c5343",
+    "doc": "Route a part through the shop floor. The floor has 8 stations, labelled G, E, B, H, F, A, D, C.\n\nFrom B: if the condition is rush go to H.\nFrom A: if the condition is standard go to D.\nFrom D: if the condition is cold go to C; if the condition is fragile go to C.\nFrom C: if the condition is cold go to G.\n\nThe part starts at station D. Follow 2 moves, in this order: fragile, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "question": "Proposal 1: C\nProposal 2: G\nVerified final station:",
+    "answer": "G",
+    "keep": false
+  },
+  {
+    "id": "training-single-24",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to C.\nOak: set to D.\nOak: advance 1.\nBirch: retreat 3.\nBirch: advance 1.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-neutral-25",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select C.\nAsh: select H.\nAsh: advance 3.\nOak: retreat 1.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-reverse-26",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select F.\nAsh: select D.\nAsh: advance 3.\nLarch: retreat 3.\nAsh: retreat 3.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-double-27",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select C.\nCedar: select C.\nElm: advance 3.\nCedar: retreat 1.\nElm: retreat 1.\nCedar: retreat 1.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-contradiction-28",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to A.\nAsh: set to F.\nAsh: retreat 2.\nElm: advance 3.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-missing-29",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select A.\nBirch: select B.\nBirch: advance 3.\nMaple: retreat 2.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-single-30",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to H.\nLarch: set to F.\nElm: retreat 1.\nLarch: retreat 1.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "procedure-mining-0a11587d368cd06914e5250592e762f69e339a5b66a97fe3ce7d127b48ef6d5b",
+    "doc": "Route a part through the shop floor. The floor has 8 stations, labelled E, D, H, A, C, G, B, F.\n\nFrom D: if the condition is cold go to A.\nFrom H: if the condition is rush go to F.\nFrom C: if the condition is cold go to D; if the condition is rush go to A.\nFrom G: if the condition is rush go to F.\nFrom F: if the condition is cold go to C.\n\nThe part starts at station H. Follow 3 moves, in this order: rush, then cold, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "question": "Proposal 1: C\nProposal 2: D\nVerified final station:",
+    "answer": "D",
+    "keep": false
+  },
+  {
+    "id": "training-reverse-32",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to F.\nElm: set to D.\nElm: retreat 2.\nBirch: retreat 1.\nBirch: advance 1.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-double-33",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select F.\nAsh: select H.\nAsh: retreat 2.\nLarch: retreat 1.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-contradiction-34",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select C.\nCedar: select C.\nCedar: advance 3.\nElm: retreat 1.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-missing-35",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to H.\nHazel: set to H.\nAsh: advance 3.\nHazel: advance 1.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-single-36",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select E.\nBirch: select G.\nBirch: retreat 3.\nLarch: retreat 3.\nBirch: advance 1.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-neutral-37",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select E.\nHazel: select A.\nHazel: retreat 1.\nAsh: retreat 1.\nAsh: retreat 8.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-reverse-38",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to D.\nLarch: set to D.\nLarch: advance 3.\nOak: advance 1.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "procedure-mining-23a8df81811df493d60394004cb2c69dd64c64a80583ac3cb42e7dc758e2de2b",
+    "doc": "Route a part through the shop floor. The floor has 8 stations, labelled D, F, B, E, A, C, H, G.\n\nFrom D: if the condition is rush go to A.\nFrom B: if the condition is cold go to G; if the condition is rush go to G; if the condition is standard go to F.\nFrom C: if the condition is cold go to E; if the condition is rush go to G.\nFrom H: if the condition is cold go to E.\nFrom G: if the condition is rush go to C.\n\nThe part starts at station B. Follow 3 moves, in this order: cold, then rush, then rush.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "question": "Proposal 1: C\nProposal 2: G\nVerified final station:",
+    "answer": "G",
+    "keep": false
+  },
+  {
+    "id": "training-contradiction-40",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to D.\nBirch: set to A.\nAsh: advance 2.\nBirch: retreat 1.\nBirch: setting disputed.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-missing-41",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to H.\nAsh: set to D.\nAsh: advance 3.\nCedar: retreat 2.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-single-42",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to C.\nElm: set to G.\nElm: retreat 1.\nLarch: advance 2.\nElm: advance 1.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-neutral-43",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select E.\nLarch: select D.\nLarch: retreat 2.\nOak: advance 3.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-reverse-44",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select C.\nHazel: select H.\nAsh: retreat 1.\nHazel: advance 1.\nAsh: advance 1.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-double-45",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select H.\nCedar: select B.\nCedar: advance 2.\nHazel: advance 3.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-contradiction-46",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select B.\nHazel: select A.\nHazel: advance 1.\nLarch: advance 2.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "procedure-mining-ce3c3dcfdb5e523304fab51c31cb82d76bdb4366666722e864f5f17eac7e6034",
+    "doc": "Route a part through the shop floor. The floor has 8 stations, labelled H, E, D, B, F, A, G, C.\n\nFrom D: if the condition is cold go to G.\nFrom B: if the condition is standard go to G.\nFrom F: if the condition is cold go to A; if the condition is rush go to A; if the condition is standard go to A.\nFrom A: if the condition is cold go to F; if the condition is rush go to D.\nFrom G: if the condition is rush go to E; if the condition is standard go to A.\n\nThe part starts at station F. Follow 4 moves, in this order: rush, then cold, then rush, then rush.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "question": "Proposal 1: D\nProposal 2: A\nVerified final station:",
+    "answer": "D",
+    "keep": true
+  },
+  {
+    "id": "training-single-48",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select F.\nBirch: select A.\nHazel: advance 2.\nBirch: retreat 3.\nBirch: advance 1.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-neutral-49",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select H.\nAsh: select C.\nHazel: advance 2.\nAsh: retreat 3.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-reverse-50",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to E.\nAsh: set to E.\nCedar: retreat 1.\nAsh: advance 1.\nCedar: advance 1.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-double-51",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to G.\nBirch: set to G.\nBirch: retreat 2.\nLarch: retreat 1.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-contradiction-52",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to C.\nCedar: set to E.\nCedar: advance 3.\nElm: advance 3.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-missing-53",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to G.\nHazel: set to G.\nHazel: advance 2.\nMaple: advance 3.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-single-54",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to F.\nBirch: set to G.\nBirch: retreat 1.\nAsh: advance 2.\nAsh: advance 1.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "procedure-mining-70a0fc3de605fa9eb183b9059f6efed610d53aafac6b476a62a2e0fb650628f6",
+    "doc": "Route a part through the shop floor. The floor has 8 stations, labelled E, B, G, H, A, D, C, F.\n\nFrom E: if the condition is cold go to B.\nFrom B: if the condition is standard go to G.\nFrom G: if the condition is cold go to H.\nFrom H: if the condition is cold go to A.\nFrom D: if the condition is standard go to C.\nFrom F: if the condition is rush go to E; if the condition is standard go to E.\n\nThe part starts at station E. Follow 4 moves, in this order: cold, then standard, then cold, then cold.\n\nReport the station the part finishes at. Write the last line as:\nFINAL: <station label>\n\nAnswer:\n",
+    "question": "Proposal 1: A\nProposal 2: E\nVerified final station:",
+    "answer": "A",
+    "keep": true
+  },
+  {
+    "id": "training-reverse-56",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select C.\nLarch: select C.\nLarch: retreat 1.\nOak: advance 3.\nOak: retreat 3.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-double-57",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to B.\nBirch: set to F.\nBirch: advance 3.\nAsh: advance 3.\nAsh: retreat 1.\nBirch: retreat 1.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-contradiction-58",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select A.\nHazel: select E.\nHazel: advance 1.\nBirch: advance 3.\nHazel: setting disputed.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-missing-59",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to E.\nLarch: advance 1.\nMaple: advance 3.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-single-60",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select G.\nHazel: select G.\nBirch: retreat 1.\nHazel: advance 2.\nBirch: advance 1.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-neutral-61",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select E.\nElm: select C.\nElm: advance 3.\nOak: retreat 1.\nOak: retreat 8.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-reverse-62",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select G.\nHazel: select B.\nHazel: retreat 3.\nCedar: advance 2.\nCedar: retreat 2.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-double-63",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select G.\nOak: select H.\nMaple: advance 1.\nOak: retreat 1.\nOak: retreat 1.\nMaple: retreat 1.\n",
+    "question": "Where does Maple finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-contradiction-64",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to C.\nMaple: set to C.\nMaple: retreat 3.\nElm: retreat 1.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-missing-65",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to D.\nMaple: set to A.\nLarch: retreat 3.\nMaple: advance 2.\n",
+    "question": "Where does Maple finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-single-66",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select A.\nLarch: select B.\nLarch: advance 1.\nMaple: advance 1.\nLarch: advance 1.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-neutral-67",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select D.\nOak: select C.\nOak: advance 2.\nLarch: advance 3.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-reverse-68",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select E.\nOak: select C.\nElm: advance 3.\nOak: retreat 2.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-double-69",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select G.\nOak: select D.\nElm: retreat 1.\nOak: retreat 2.\nOak: retreat 1.\nElm: retreat 1.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-contradiction-70",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select F.\nElm: select A.\nMaple: retreat 1.\nElm: advance 2.\nElm: setting disputed.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-missing-71",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to F.\nHazel: set to E.\nHazel: advance 3.\nCedar: retreat 1.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-single-72",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select H.\nBirch: select C.\nCedar: advance 1.\nBirch: advance 1.\nBirch: advance 1.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-neutral-73",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select B.\nMaple: select C.\nMaple: advance 2.\nElm: retreat 2.\nElm: retreat 8.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-reverse-74",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to A.\nHazel: set to B.\nLarch: advance 3.\nHazel: advance 2.\nLarch: retreat 3.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-double-75",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to A.\nBirch: set to C.\nLarch: advance 2.\nBirch: retreat 3.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-contradiction-76",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to A.\nElm: set to H.\nElm: advance 1.\nAsh: retreat 3.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-missing-77",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select D.\nBirch: select B.\nMaple: retreat 1.\nBirch: retreat 1.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-single-78",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select G.\nOak: select D.\nOak: retreat 3.\nMaple: retreat 2.\nOak: advance 1.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-neutral-79",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to C.\nElm: set to F.\nOak: advance 1.\nElm: advance 3.\nElm: retreat 8.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-reverse-80",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to F.\nCedar: set to C.\nAsh: retreat 3.\nCedar: retreat 1.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-double-81",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to A.\nHazel: set to D.\nHazel: advance 1.\nLarch: retreat 3.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-contradiction-82",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select G.\nAsh: select E.\nAsh: advance 1.\nMaple: advance 2.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-missing-83",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select D.\nOak: select A.\nOak: retreat 1.\nCedar: advance 3.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-single-84",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to D.\nBirch: set to G.\nAsh: retreat 1.\nBirch: retreat 3.\nAsh: advance 1.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-neutral-85",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select D.\nLarch: select F.\nAsh: advance 3.\nLarch: retreat 2.\nAsh: retreat 8.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-reverse-86",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to G.\nMaple: set to B.\nMaple: retreat 2.\nAsh: retreat 1.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-double-87",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select G.\nLarch: select E.\nHazel: retreat 1.\nLarch: advance 1.\nLarch: retreat 1.\nHazel: retreat 1.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-contradiction-88",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select E.\nOak: select C.\nOak: retreat 3.\nCedar: advance 2.\nCedar: setting disputed.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-missing-89",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select F.\nCedar: select B.\nAsh: retreat 1.\nCedar: retreat 3.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-single-90",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to H.\nElm: set to C.\nElm: advance 3.\nMaple: advance 3.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-neutral-91",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select B.\nLarch: select G.\nLarch: advance 3.\nHazel: retreat 2.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-reverse-92",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to B.\nCedar: set to F.\nCedar: advance 1.\nElm: advance 1.\nCedar: retreat 1.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-double-93",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to D.\nAsh: set to D.\nAsh: advance 1.\nLarch: advance 2.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-contradiction-94",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select H.\nCedar: select B.\nLarch: advance 2.\nCedar: advance 3.\nLarch: setting disputed.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-missing-95",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to G.\nMaple: advance 2.\nAsh: retreat 3.\n",
+    "question": "Where does Maple finish?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-96",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select C.\nBirch: select D.\nBirch: retreat 1.\nHazel: retreat 3.\nBirch: advance 1.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-neutral-97",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select F.\nLarch: select C.\nBirch: advance 3.\nLarch: advance 2.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-reverse-98",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select G.\nHazel: select H.\nHazel: advance 1.\nElm: retreat 3.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-double-99",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select C.\nAsh: select D.\nBirch: retreat 2.\nAsh: retreat 3.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-contradiction-100",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select D.\nElm: select A.\nElm: retreat 1.\nLarch: advance 1.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-missing-101",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to C.\nOak: set to D.\nLarch: advance 1.\nOak: advance 1.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-single-102",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to B.\nBirch: set to H.\nLarch: advance 1.\nBirch: retreat 3.\nBirch: advance 1.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-neutral-103",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select H.\nMaple: select G.\nMaple: retreat 2.\nElm: retreat 2.\n",
+    "question": "Where does Maple finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-reverse-104",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select A.\nMaple: select B.\nMaple: retreat 2.\nLarch: advance 2.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-double-105",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select H.\nLarch: select G.\nElm: advance 3.\nLarch: advance 2.\nLarch: retreat 1.\nElm: retreat 1.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-contradiction-106",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to G.\nOak: set to C.\nOak: retreat 1.\nElm: advance 3.\nOak: setting disputed.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-missing-107",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to G.\nAsh: retreat 1.\nMaple: retreat 3.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-108",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to A.\nHazel: set to B.\nBirch: retreat 1.\nHazel: retreat 1.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-neutral-109",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to E.\nBirch: set to E.\nMaple: advance 1.\nBirch: retreat 2.\nMaple: retreat 8.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-reverse-110",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select C.\nMaple: select C.\nMaple: retreat 1.\nLarch: retreat 1.\n",
+    "question": "Where does Maple finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-double-111",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select G.\nOak: select B.\nOak: retreat 3.\nMaple: advance 3.\nOak: retreat 1.\nMaple: retreat 1.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-contradiction-112",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select C.\nLarch: select C.\nLarch: advance 3.\nAsh: retreat 1.\nLarch: setting disputed.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-missing-113",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to E.\nLarch: retreat 3.\nAsh: retreat 1.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-114",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select D.\nOak: select D.\nCedar: retreat 1.\nOak: advance 2.\nOak: advance 1.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-neutral-115",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select E.\nElm: select B.\nAsh: advance 3.\nElm: retreat 3.\nElm: retreat 8.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-reverse-116",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select G.\nOak: select B.\nOak: retreat 2.\nHazel: retreat 3.\nOak: advance 2.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-double-117",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to E.\nOak: set to G.\nOak: advance 2.\nBirch: advance 3.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-contradiction-118",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to H.\nOak: set to G.\nOak: advance 1.\nAsh: advance 3.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-missing-119",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select A.\nHazel: advance 3.\nMaple: retreat 3.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-single-120",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to E.\nHazel: set to A.\nHazel: advance 3.\nMaple: retreat 3.\nHazel: advance 1.\n",
+    "question": "Where does Maple finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-neutral-121",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: set to C.\nElm: set to G.\nElm: retreat 3.\nHazel: retreat 2.\nElm: retreat 8.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-reverse-122",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select A.\nHazel: select D.\nBirch: retreat 1.\nHazel: retreat 3.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-double-123",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to E.\nHazel: set to A.\nHazel: retreat 1.\nOak: advance 3.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-contradiction-124",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select H.\nMaple: select B.\nMaple: retreat 1.\nElm: retreat 2.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-missing-125",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to A.\nCedar: set to B.\nBirch: advance 1.\nCedar: advance 1.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-single-126",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select G.\nOak: select B.\nOak: retreat 3.\nMaple: advance 1.\nOak: advance 1.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-neutral-127",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to B.\nHazel: set to A.\nHazel: advance 3.\nOak: advance 3.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-reverse-128",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to E.\nElm: set to H.\nElm: retreat 3.\nCedar: advance 3.\nElm: advance 3.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-double-129",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to D.\nHazel: set to A.\nBirch: advance 3.\nHazel: retreat 1.\nBirch: retreat 1.\nHazel: retreat 1.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-contradiction-130",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select B.\nAsh: select G.\nAsh: retreat 2.\nElm: retreat 2.\nElm: setting disputed.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-missing-131",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select B.\nAsh: retreat 2.\nElm: retreat 2.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-132",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to C.\nCedar: set to D.\nCedar: retreat 1.\nElm: advance 2.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-neutral-133",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to D.\nMaple: set to D.\nBirch: advance 2.\nMaple: advance 3.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-reverse-134",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to E.\nLarch: set to A.\nAsh: retreat 3.\nLarch: retreat 2.\nAsh: advance 3.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-double-135",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to D.\nElm: set to F.\nCedar: retreat 3.\nElm: retreat 2.\nElm: retreat 1.\nCedar: retreat 1.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-contradiction-136",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select B.\nOak: select A.\nElm: retreat 3.\nOak: advance 1.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-missing-137",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select C.\nBirch: select H.\nBirch: retreat 1.\nMaple: retreat 2.\n",
+    "question": "Where does Maple finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-single-138",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select A.\nBirch: select B.\nCedar: retreat 2.\nBirch: advance 3.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-neutral-139",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select G.\nCedar: select H.\nAsh: retreat 1.\nCedar: advance 3.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-reverse-140",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to F.\nBirch: set to D.\nBirch: advance 2.\nCedar: advance 3.\nBirch: retreat 2.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-double-141",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select E.\nOak: select D.\nLarch: advance 2.\nOak: advance 3.\nOak: retreat 1.\nLarch: retreat 1.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-contradiction-142",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select H.\nBirch: select C.\nBirch: retreat 3.\nLarch: retreat 1.\nLarch: setting disputed.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-missing-143",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select B.\nLarch: advance 3.\nHazel: advance 2.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-144",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select C.\nCedar: select B.\nMaple: advance 1.\nCedar: retreat 2.\nMaple: advance 1.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-neutral-145",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to C.\nBirch: set to H.\nBirch: retreat 3.\nCedar: advance 1.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-reverse-146",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to F.\nOak: set to D.\nElm: advance 1.\nOak: retreat 1.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-double-147",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select H.\nBirch: select F.\nElm: advance 1.\nBirch: advance 2.\nElm: retreat 1.\nBirch: retreat 1.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-contradiction-148",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select H.\nCedar: select D.\nBirch: advance 3.\nCedar: retreat 2.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-missing-149",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to D.\nAsh: retreat 3.\nOak: retreat 2.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-150",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: set to G.\nBirch: set to C.\nBirch: retreat 3.\nHazel: retreat 3.\nBirch: advance 1.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-neutral-151",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to G.\nLarch: set to D.\nMaple: advance 1.\nLarch: retreat 2.\nLarch: retreat 8.\n",
+    "question": "Where does Maple finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-reverse-152",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to F.\nMaple: set to C.\nMaple: advance 2.\nElm: advance 1.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-double-153",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select C.\nAsh: select C.\nMaple: retreat 2.\nAsh: retreat 3.\nAsh: retreat 1.\nMaple: retreat 1.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-contradiction-154",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to C.\nMaple: set to H.\nMaple: retreat 1.\nOak: retreat 2.\nMaple: setting disputed.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-missing-155",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to F.\nMaple: retreat 2.\nBirch: advance 2.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-single-156",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: set to C.\nLarch: set to H.\nHazel: advance 1.\nLarch: retreat 2.\nLarch: advance 1.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-neutral-157",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to A.\nCedar: set to G.\nCedar: retreat 2.\nMaple: retreat 2.\nMaple: retreat 8.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-reverse-158",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to G.\nElm: set to C.\nMaple: advance 1.\nElm: advance 2.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-double-159",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to C.\nBirch: set to D.\nElm: retreat 3.\nBirch: retreat 1.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-contradiction-160",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select D.\nLarch: select E.\nCedar: retreat 2.\nLarch: retreat 2.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-missing-161",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select E.\nMaple: retreat 3.\nLarch: retreat 3.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-single-162",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: set to E.\nOak: set to F.\nHazel: advance 3.\nOak: advance 2.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-neutral-163",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to C.\nMaple: set to C.\nLarch: retreat 3.\nMaple: retreat 1.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-reverse-164",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to E.\nBirch: set to G.\nBirch: retreat 3.\nElm: advance 1.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-double-165",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select B.\nCedar: select D.\nLarch: retreat 1.\nCedar: retreat 1.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-contradiction-166",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to D.\nOak: set to F.\nOak: advance 3.\nElm: advance 1.\nElm: setting disputed.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-missing-167",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select A.\nAsh: select G.\nAsh: retreat 3.\nHazel: advance 3.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-single-168",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select C.\nOak: select E.\nAsh: advance 1.\nOak: retreat 3.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-neutral-169",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to D.\nLarch: set to A.\nLarch: advance 3.\nElm: retreat 3.\nElm: retreat 8.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-reverse-170",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select C.\nElm: select F.\nElm: advance 3.\nLarch: advance 3.\nLarch: retreat 3.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-double-171",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select H.\nMaple: select H.\nAsh: advance 3.\nMaple: advance 1.\n",
+    "question": "Where does Maple finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-contradiction-172",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select F.\nCedar: select D.\nCedar: advance 2.\nAsh: retreat 1.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-missing-173",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select A.\nElm: retreat 3.\nMaple: retreat 3.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-174",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select B.\nCedar: select A.\nBirch: retreat 1.\nCedar: advance 3.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-neutral-175",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to A.\nMaple: set to C.\nCedar: advance 2.\nMaple: retreat 2.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-reverse-176",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select B.\nOak: select G.\nOak: advance 1.\nMaple: advance 2.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-double-177",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to A.\nCedar: set to D.\nCedar: advance 3.\nOak: advance 2.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-contradiction-178",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: set to E.\nLarch: set to D.\nHazel: advance 3.\nLarch: retreat 1.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-missing-179",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select H.\nOak: retreat 2.\nElm: retreat 2.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-180",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select C.\nOak: select H.\nOak: advance 2.\nLarch: advance 3.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-neutral-181",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to D.\nAsh: set to B.\nLarch: retreat 1.\nAsh: retreat 1.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-reverse-182",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to A.\nHazel: set to H.\nBirch: advance 1.\nHazel: advance 2.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-double-183",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select H.\nHazel: select A.\nLarch: retreat 3.\nHazel: advance 2.\nHazel: retreat 1.\nLarch: retreat 1.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-contradiction-184",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to H.\nCedar: set to G.\nBirch: retreat 3.\nCedar: advance 2.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-missing-185",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to A.\nElm: set to F.\nElm: advance 3.\nOak: retreat 3.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-single-186",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to E.\nMaple: set to H.\nBirch: retreat 1.\nMaple: advance 2.\nMaple: advance 1.\n",
+    "question": "Where does Maple finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-neutral-187",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select A.\nMaple: select C.\nMaple: advance 3.\nOak: advance 1.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-reverse-188",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select E.\nLarch: select F.\nLarch: advance 2.\nOak: advance 2.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-double-189",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select H.\nBirch: select A.\nBirch: advance 3.\nHazel: advance 2.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-contradiction-190",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select C.\nCedar: select C.\nOak: retreat 3.\nCedar: retreat 1.\nOak: setting disputed.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-missing-191",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select A.\nOak: select C.\nOak: advance 3.\nLarch: retreat 1.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-single-192",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to C.\nBirch: set to A.\nCedar: retreat 3.\nBirch: retreat 2.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-neutral-193",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to C.\nCedar: set to E.\nCedar: advance 1.\nBirch: advance 2.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-reverse-194",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select A.\nBirch: select E.\nBirch: retreat 1.\nOak: retreat 3.\nOak: advance 3.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-double-195",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select B.\nLarch: select A.\nLarch: advance 2.\nHazel: advance 3.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-contradiction-196",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select B.\nCedar: select A.\nBirch: advance 1.\nCedar: advance 3.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-missing-197",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to G.\nAsh: advance 2.\nElm: advance 3.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-198",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select G.\nLarch: select E.\nAsh: retreat 2.\nLarch: retreat 3.\nAsh: advance 1.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-neutral-199",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select G.\nCedar: select C.\nMaple: advance 1.\nCedar: retreat 3.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-reverse-200",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select C.\nElm: select G.\nLarch: advance 2.\nElm: retreat 1.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-double-201",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to A.\nAsh: set to F.\nAsh: advance 3.\nBirch: advance 2.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-contradiction-202",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to G.\nBirch: set to H.\nBirch: retreat 3.\nOak: retreat 2.\nOak: setting disputed.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-missing-203",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to E.\nElm: set to D.\nElm: advance 2.\nOak: retreat 3.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-single-204",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to E.\nMaple: set to H.\nElm: advance 3.\nMaple: advance 1.\nMaple: advance 1.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-neutral-205",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to H.\nBirch: set to C.\nElm: retreat 1.\nBirch: retreat 2.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-reverse-206",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to E.\nAsh: set to E.\nAsh: retreat 1.\nBirch: retreat 3.\nBirch: advance 3.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-double-207",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select C.\nBirch: select A.\nLarch: advance 2.\nBirch: retreat 3.\nLarch: retreat 1.\nBirch: retreat 1.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-contradiction-208",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to C.\nLarch: set to F.\nBirch: advance 3.\nLarch: retreat 2.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-missing-209",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select C.\nAsh: select H.\nBirch: advance 3.\nAsh: retreat 2.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-single-210",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to F.\nBirch: set to C.\nBirch: advance 3.\nOak: retreat 3.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-neutral-211",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select C.\nCedar: select C.\nCedar: advance 1.\nAsh: retreat 1.\nAsh: retreat 8.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-reverse-212",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to B.\nHazel: set to F.\nLarch: retreat 1.\nHazel: advance 2.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-double-213",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to H.\nOak: set to B.\nOak: retreat 1.\nCedar: retreat 2.\nOak: retreat 1.\nCedar: retreat 1.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-contradiction-214",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select A.\nMaple: select E.\nMaple: retreat 2.\nOak: advance 3.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-missing-215",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select A.\nCedar: advance 2.\nMaple: retreat 2.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-216",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select G.\nOak: select F.\nOak: advance 1.\nHazel: advance 1.\nOak: advance 1.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-neutral-217",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to C.\nHazel: set to A.\nHazel: retreat 2.\nCedar: retreat 2.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-reverse-218",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to D.\nOak: set to G.\nOak: advance 3.\nMaple: retreat 3.\nOak: retreat 3.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-double-219",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select D.\nMaple: select H.\nMaple: retreat 1.\nLarch: advance 1.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-contradiction-220",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select H.\nElm: select F.\nElm: advance 3.\nAsh: retreat 3.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-missing-221",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to B.\nBirch: advance 1.\nLarch: retreat 3.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-single-222",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to E.\nBirch: set to B.\nBirch: advance 1.\nLarch: retreat 1.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-neutral-223",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select H.\nCedar: select A.\nCedar: retreat 3.\nElm: retreat 1.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-reverse-224",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to C.\nAsh: set to C.\nBirch: advance 2.\nAsh: retreat 1.\nBirch: retreat 2.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-double-225",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to C.\nHazel: set to G.\nLarch: advance 3.\nHazel: advance 1.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-contradiction-226",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select C.\nCedar: select C.\nCedar: advance 2.\nOak: retreat 1.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-missing-227",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to D.\nBirch: set to F.\nBirch: retreat 3.\nAsh: advance 3.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-single-228",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select H.\nCedar: select F.\nCedar: retreat 2.\nAsh: advance 1.\nAsh: advance 1.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-neutral-229",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select A.\nLarch: select E.\nLarch: advance 3.\nHazel: advance 3.\nHazel: retreat 8.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-reverse-230",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to E.\nHazel: set to E.\nElm: advance 3.\nHazel: retreat 3.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-double-231",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select D.\nElm: select E.\nElm: retreat 2.\nAsh: advance 1.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-contradiction-232",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to B.\nOak: set to A.\nCedar: advance 3.\nOak: advance 2.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-missing-233",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select B.\nOak: retreat 1.\nCedar: advance 2.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-single-234",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to D.\nHazel: set to F.\nElm: advance 3.\nHazel: retreat 3.\nElm: advance 1.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-neutral-235",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select C.\nMaple: select C.\nAsh: advance 2.\nMaple: retreat 1.\nAsh: retreat 8.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-reverse-236",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to H.\nElm: set to H.\nElm: advance 1.\nBirch: retreat 3.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-double-237",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select F.\nHazel: select D.\nMaple: advance 3.\nHazel: advance 2.\nMaple: retreat 1.\nHazel: retreat 1.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-contradiction-238",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select D.\nMaple: select B.\nMaple: advance 2.\nCedar: retreat 3.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-missing-239",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to D.\nMaple: advance 2.\nElm: retreat 2.\n",
+    "question": "Where does Maple finish?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-240",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select F.\nCedar: select C.\nAsh: retreat 2.\nCedar: advance 1.\nAsh: advance 1.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-neutral-241",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select H.\nLarch: select E.\nElm: advance 2.\nLarch: retreat 1.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-reverse-242",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select E.\nAsh: select C.\nBirch: retreat 3.\nAsh: retreat 2.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-double-243",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select F.\nLarch: select H.\nElm: retreat 3.\nLarch: retreat 3.\nElm: retreat 1.\nLarch: retreat 1.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-contradiction-244",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to B.\nOak: set to D.\nElm: retreat 2.\nOak: advance 3.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-missing-245",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to B.\nAsh: advance 3.\nCedar: advance 3.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-246",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select C.\nHazel: select G.\nBirch: retreat 3.\nHazel: retreat 1.\nBirch: advance 1.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-neutral-247",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select C.\nAsh: select C.\nCedar: advance 3.\nAsh: retreat 3.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-reverse-248",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to C.\nOak: set to A.\nCedar: advance 2.\nOak: retreat 1.\nOak: advance 1.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-double-249",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: set to H.\nLarch: set to A.\nHazel: advance 3.\nLarch: retreat 3.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-contradiction-250",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to E.\nElm: set to G.\nElm: advance 1.\nBirch: retreat 3.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-missing-251",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select F.\nCedar: retreat 2.\nMaple: advance 2.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-252",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to A.\nCedar: set to H.\nCedar: retreat 3.\nElm: advance 2.\nElm: advance 1.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-neutral-253",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select E.\nAsh: select E.\nAsh: retreat 3.\nOak: retreat 3.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-reverse-254",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select B.\nAsh: select A.\nAsh: advance 2.\nBirch: advance 3.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-double-255",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: set to G.\nBirch: set to D.\nHazel: retreat 3.\nBirch: advance 2.\nHazel: retreat 1.\nBirch: retreat 1.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-contradiction-256",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to H.\nLarch: set to G.\nElm: retreat 2.\nLarch: advance 3.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-missing-257",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select F.\nCedar: select H.\nCedar: advance 2.\nBirch: advance 2.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-single-258",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to A.\nElm: set to D.\nOak: retreat 2.\nElm: advance 2.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-neutral-259",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select F.\nAsh: select F.\nAsh: advance 2.\nBirch: retreat 2.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-reverse-260",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select E.\nElm: select B.\nElm: retreat 2.\nOak: advance 1.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-double-261",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select G.\nOak: select F.\nAsh: retreat 1.\nOak: retreat 2.\nOak: retreat 1.\nAsh: retreat 1.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-contradiction-262",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to C.\nAsh: set to B.\nAsh: advance 1.\nMaple: advance 2.\nMaple: setting disputed.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-missing-263",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to B.\nAsh: set to C.\nElm: advance 2.\nAsh: retreat 2.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-single-264",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select D.\nOak: select G.\nCedar: retreat 2.\nOak: advance 2.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-neutral-265",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select D.\nOak: select D.\nOak: advance 2.\nCedar: retreat 1.\nCedar: retreat 8.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-reverse-266",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select C.\nLarch: select F.\nElm: retreat 3.\nLarch: advance 1.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-double-267",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select D.\nAsh: select A.\nHazel: advance 3.\nAsh: retreat 2.\nAsh: retreat 1.\nHazel: retreat 1.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-contradiction-268",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to H.\nElm: set to D.\nLarch: retreat 3.\nElm: advance 2.\nLarch: setting disputed.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-missing-269",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to D.\nHazel: advance 1.\nCedar: advance 1.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-270",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select B.\nAsh: select B.\nAsh: advance 2.\nOak: retreat 1.\nAsh: advance 1.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-neutral-271",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select C.\nCedar: select F.\nLarch: retreat 2.\nCedar: advance 2.\nCedar: retreat 8.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-reverse-272",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select F.\nBirch: select D.\nLarch: advance 2.\nBirch: advance 3.\nBirch: retreat 3.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-double-273",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select B.\nHazel: select G.\nHazel: advance 3.\nAsh: retreat 2.\nAsh: retreat 1.\nHazel: retreat 1.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-contradiction-274",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: set to F.\nBirch: set to C.\nBirch: retreat 2.\nHazel: advance 1.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-missing-275",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to C.\nBirch: retreat 2.\nOak: advance 2.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-single-276",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to E.\nOak: set to G.\nOak: retreat 2.\nCedar: advance 1.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-neutral-277",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to C.\nLarch: set to A.\nBirch: retreat 1.\nLarch: advance 2.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-reverse-278",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select F.\nBirch: select B.\nBirch: retreat 2.\nMaple: advance 2.\n",
+    "question": "Where does Maple finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-double-279",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select C.\nCedar: select D.\nOak: retreat 1.\nCedar: advance 3.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-contradiction-280",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: set to A.\nBirch: set to F.\nHazel: advance 2.\nBirch: retreat 1.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-missing-281",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select E.\nMaple: select D.\nMaple: advance 1.\nBirch: advance 1.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-single-282",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to B.\nOak: set to F.\nOak: retreat 3.\nCedar: advance 1.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-neutral-283",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select A.\nHazel: select F.\nOak: advance 3.\nHazel: retreat 2.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-reverse-284",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to D.\nLarch: set to C.\nCedar: advance 1.\nLarch: advance 3.\nCedar: retreat 1.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-double-285",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select E.\nAsh: select D.\nLarch: retreat 2.\nAsh: advance 3.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-contradiction-286",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select A.\nMaple: select G.\nHazel: advance 1.\nMaple: retreat 2.\nMaple: setting disputed.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-missing-287",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to A.\nAsh: advance 2.\nOak: retreat 3.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-single-288",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to C.\nHazel: set to D.\nLarch: advance 2.\nHazel: advance 1.\nLarch: advance 1.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-neutral-289",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select D.\nElm: select H.\nElm: retreat 1.\nAsh: advance 1.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-reverse-290",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select F.\nCedar: select F.\nCedar: advance 1.\nHazel: retreat 2.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-double-291",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to C.\nLarch: set to A.\nLarch: retreat 1.\nOak: retreat 1.\nLarch: retreat 1.\nOak: retreat 1.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-contradiction-292",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: set to C.\nLarch: set to A.\nOak: advance 3.\nLarch: retreat 3.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-missing-293",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select G.\nOak: select G.\nLarch: advance 1.\nOak: advance 3.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-single-294",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to B.\nElm: set to A.\nElm: advance 3.\nAsh: retreat 1.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-neutral-295",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to B.\nOak: set to C.\nOak: retreat 1.\nCedar: retreat 3.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-reverse-296",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select F.\nMaple: select F.\nHazel: retreat 3.\nMaple: retreat 1.\nHazel: advance 3.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-double-297",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to A.\nOak: set to A.\nBirch: retreat 1.\nOak: retreat 1.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-contradiction-298",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to G.\nLarch: set to H.\nLarch: retreat 3.\nBirch: retreat 1.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-missing-299",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select B.\nBirch: select D.\nElm: retreat 2.\nBirch: advance 1.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-single-300",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select H.\nHazel: select A.\nOak: retreat 3.\nHazel: advance 1.\nHazel: advance 1.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-neutral-301",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: set to G.\nMaple: set to D.\nMaple: retreat 1.\nHazel: advance 3.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-reverse-302",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to H.\nHazel: set to C.\nHazel: advance 2.\nCedar: retreat 2.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-double-303",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to H.\nAsh: set to D.\nAsh: retreat 3.\nBirch: retreat 3.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-contradiction-304",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select A.\nAsh: select B.\nAsh: retreat 3.\nOak: retreat 3.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-missing-305",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select D.\nOak: retreat 3.\nMaple: retreat 3.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-306",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select C.\nHazel: select G.\nAsh: advance 2.\nHazel: retreat 2.\nAsh: advance 1.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-neutral-307",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to G.\nMaple: set to D.\nMaple: retreat 1.\nElm: retreat 1.\nElm: retreat 8.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-reverse-308",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to A.\nOak: set to C.\nLarch: retreat 3.\nOak: advance 3.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-double-309",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to B.\nAsh: set to A.\nCedar: retreat 3.\nAsh: advance 2.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-contradiction-310",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to D.\nAsh: set to D.\nAsh: advance 3.\nCedar: retreat 3.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-missing-311",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select H.\nOak: select A.\nCedar: advance 2.\nOak: advance 2.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-single-312",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select C.\nOak: select B.\nOak: retreat 3.\nMaple: advance 3.\n",
+    "question": "Where does Maple finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-neutral-313",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select B.\nLarch: select F.\nMaple: advance 3.\nLarch: advance 3.\nMaple: retreat 8.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-reverse-314",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select C.\nElm: select B.\nElm: advance 1.\nOak: advance 2.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-double-315",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select H.\nMaple: select H.\nOak: advance 1.\nMaple: retreat 3.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-contradiction-316",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to H.\nHazel: set to H.\nHazel: advance 2.\nLarch: advance 1.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-missing-317",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to G.\nMaple: retreat 3.\nElm: retreat 1.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-single-318",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select H.\nMaple: select A.\nMaple: retreat 1.\nElm: advance 2.\nMaple: advance 1.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-neutral-319",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to B.\nCedar: set to A.\nBirch: retreat 2.\nCedar: retreat 1.\nCedar: retreat 8.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-reverse-320",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to A.\nAsh: set to E.\nAsh: retreat 3.\nMaple: retreat 2.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-double-321",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to D.\nOak: set to H.\nElm: advance 1.\nOak: advance 1.\nOak: retreat 1.\nElm: retreat 1.\n",
+    "question": "Where does Oak finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-contradiction-322",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to C.\nElm: set to A.\nElm: advance 1.\nLarch: retreat 2.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-missing-323",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to F.\nMaple: retreat 1.\nLarch: retreat 1.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-single-324",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to F.\nBirch: set to F.\nLarch: advance 3.\nBirch: retreat 3.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-neutral-325",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to C.\nAsh: set to H.\nBirch: advance 3.\nAsh: advance 2.\nBirch: retreat 8.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-reverse-326",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to G.\nBirch: set to H.\nBirch: advance 1.\nLarch: advance 1.\nBirch: retreat 1.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-double-327",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select D.\nCedar: select B.\nCedar: retreat 2.\nHazel: retreat 3.\nCedar: retreat 1.\nHazel: retreat 1.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-contradiction-328",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to A.\nAsh: set to E.\nBirch: advance 3.\nAsh: advance 1.\nAsh: setting disputed.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-missing-329",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select F.\nCedar: advance 3.\nAsh: retreat 3.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-330",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select B.\nMaple: select B.\nMaple: advance 1.\nOak: advance 2.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-neutral-331",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to C.\nCedar: set to D.\nCedar: retreat 1.\nElm: retreat 2.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-reverse-332",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select F.\nElm: select B.\nAsh: retreat 2.\nElm: advance 3.\nAsh: advance 2.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-double-333",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to A.\nElm: set to F.\nElm: advance 2.\nAsh: retreat 2.\nAsh: retreat 1.\nElm: retreat 1.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-contradiction-334",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select F.\nHazel: select A.\nLarch: retreat 2.\nHazel: retreat 1.\nLarch: setting disputed.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-missing-335",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select F.\nHazel: advance 3.\nBirch: retreat 2.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-single-336",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to A.\nAsh: set to D.\nElm: advance 2.\nAsh: advance 3.\nElm: advance 1.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-neutral-337",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to A.\nHazel: set to D.\nCedar: advance 3.\nHazel: advance 3.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-reverse-338",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to C.\nLarch: set to E.\nAsh: advance 3.\nLarch: retreat 2.\nLarch: advance 2.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-double-339",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to F.\nBirch: set to G.\nMaple: retreat 3.\nBirch: advance 1.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-contradiction-340",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select E.\nOak: select D.\nMaple: advance 1.\nOak: retreat 1.\nOak: setting disputed.\n",
+    "question": "Where does Maple finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-missing-341",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select E.\nCedar: select C.\nCedar: advance 2.\nHazel: retreat 3.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-single-342",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select H.\nOak: select D.\nAsh: retreat 3.\nOak: retreat 3.\nAsh: advance 1.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-neutral-343",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to F.\nBirch: set to E.\nBirch: retreat 3.\nElm: advance 3.\nElm: retreat 8.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-reverse-344",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select G.\nAsh: select F.\nElm: retreat 2.\nAsh: retreat 3.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-double-345",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select A.\nAsh: select B.\nCedar: retreat 2.\nAsh: advance 3.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-contradiction-346",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to G.\nCedar: set to B.\nCedar: retreat 3.\nMaple: retreat 3.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-missing-347",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to G.\nMaple: retreat 3.\nBirch: retreat 1.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-single-348",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to G.\nOak: set to D.\nAsh: advance 3.\nOak: retreat 2.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-neutral-349",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: set to C.\nMaple: set to C.\nMaple: retreat 3.\nHazel: advance 2.\nHazel: retreat 8.\n",
+    "question": "What is the final setting of Maple?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-reverse-350",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: select H.\nMaple: select F.\nMaple: advance 1.\nCedar: retreat 1.\n",
+    "question": "Where does Maple finish?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-double-351",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select H.\nOak: select E.\nOak: retreat 1.\nLarch: retreat 2.\nOak: retreat 1.\nLarch: retreat 1.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-contradiction-352",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to H.\nBirch: set to A.\nLarch: retreat 2.\nBirch: retreat 2.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-missing-353",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to B.\nBirch: advance 2.\nOak: advance 2.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-single-354",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: set to C.\nElm: set to F.\nElm: advance 2.\nHazel: advance 1.\nHazel: advance 1.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-neutral-355",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select G.\nBirch: select C.\nBirch: advance 2.\nLarch: advance 2.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-reverse-356",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select E.\nLarch: select B.\nLarch: advance 3.\nHazel: advance 3.\nHazel: retreat 3.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-double-357",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select C.\nLarch: select G.\nLarch: advance 3.\nBirch: retreat 3.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-contradiction-358",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select D.\nElm: select C.\nElm: advance 1.\nMaple: retreat 2.\nElm: setting disputed.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "unknown"
+  },
+  {
+    "id": "training-missing-359",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to D.\nElm: set to F.\nElm: advance 2.\nAsh: retreat 1.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-single-360",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select A.\nCedar: select F.\nCedar: advance 3.\nLarch: retreat 3.\n",
+    "question": "What is the final setting of Cedar?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-neutral-361",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to H.\nBirch: set to G.\nCedar: retreat 3.\nBirch: retreat 2.\nCedar: retreat 8.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-reverse-362",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nOak: select H.\nAsh: select E.\nOak: advance 2.\nAsh: retreat 2.\n",
+    "question": "What is the final setting of Ash?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-double-363",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: set to G.\nOak: set to B.\nOak: retreat 2.\nElm: advance 1.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-contradiction-364",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select A.\nBirch: select B.\nBirch: advance 3.\nAsh: retreat 1.\n",
+    "question": "Where does Ash finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-missing-365",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: select D.\nBirch: select E.\nAsh: advance 3.\nBirch: advance 3.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-single-366",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select G.\nLarch: select H.\nLarch: advance 1.\nHazel: retreat 1.\nLarch: advance 1.\n",
+    "question": "Where does Larch finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-neutral-367",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: select B.\nBirch: select F.\nBirch: retreat 1.\nLarch: retreat 3.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "E"
+  },
+  {
+    "id": "training-reverse-368",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nCedar: set to D.\nMaple: set to C.\nCedar: advance 1.\nMaple: advance 1.\nCedar: retreat 1.\n",
+    "question": "Where does Cedar finish?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-double-369",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select F.\nElm: select F.\nElm: advance 1.\nHazel: retreat 3.\nHazel: retreat 1.\nElm: retreat 1.\n",
+    "question": "What is the final setting of Elm?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-contradiction-370",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to A.\nLarch: set to E.\nBirch: advance 3.\nLarch: advance 2.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-missing-371",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select A.\nHazel: select E.\nBirch: advance 3.\nHazel: retreat 1.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-single-372",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select D.\nBirch: select B.\nHazel: advance 2.\nBirch: retreat 3.\nHazel: advance 1.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "G"
+  },
+  {
+    "id": "training-neutral-373",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nLarch: set to A.\nMaple: set to B.\nMaple: retreat 2.\nLarch: retreat 2.\n",
+    "question": "Where does Maple finish?\nAnswer:",
+    "answer": "H"
+  },
+  {
+    "id": "training-reverse-374",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select G.\nAsh: select D.\nHazel: advance 3.\nAsh: retreat 2.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-double-375",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nAsh: set to H.\nElm: set to G.\nAsh: retreat 1.\nElm: advance 3.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-contradiction-376",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: set to B.\nOak: set to D.\nOak: retreat 3.\nMaple: advance 2.\n",
+    "question": "What is the final setting of Oak?\nAnswer:",
+    "answer": "A"
+  },
+  {
+    "id": "training-missing-377",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: set to H.\nHazel: advance 3.\nAsh: retreat 1.\n",
+    "question": "Where does Hazel finish?\nAnswer:",
+    "answer": "C"
+  },
+  {
+    "id": "training-single-378",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nMaple: select D.\nLarch: select F.\nMaple: advance 1.\nLarch: retreat 2.\nMaple: advance 1.\n",
+    "question": "What is the final setting of Larch?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-neutral-379",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: select G.\nHazel: select E.\nBirch: advance 3.\nHazel: advance 1.\nHazel: retreat 8.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-reverse-380",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nHazel: select D.\nElm: select E.\nElm: retreat 1.\nHazel: retreat 2.\nHazel: advance 2.\n",
+    "question": "What is the final setting of Hazel?\nAnswer:",
+    "answer": "D"
+  },
+  {
+    "id": "training-double-381",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nElm: select D.\nHazel: select G.\nHazel: advance 1.\nElm: retreat 1.\nElm: retreat 1.\nHazel: retreat 1.\n",
+    "question": "Where does Elm finish?\nAnswer:",
+    "answer": "B"
+  },
+  {
+    "id": "training-contradiction-382",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to E.\nCedar: set to G.\nCedar: retreat 1.\nBirch: advance 1.\n",
+    "question": "Where does Birch finish?\nAnswer:",
+    "answer": "F"
+  },
+  {
+    "id": "training-missing-383",
+    "doc": "Each dial cycles A B C D E F G H and wraps around. Apply instructions in order. A disputed or unspecified setting is unknown. Answer with the final letter or unknown.\nBirch: set to F.\nElm: set to E.\nElm: advance 2.\nBirch: advance 1.\n",
+    "question": "What is the final setting of Birch?\nAnswer:",
+    "answer": "G"
+  }
+]

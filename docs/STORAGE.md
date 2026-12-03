@@ -64,3 +64,7 @@ The v2 checkpoint writer first publishes a complete generation and its restart p
 .venv/bin/python -m scripts.loopqwen_v2_restore_check correction
 .venv/bin/python -m scripts.loopqwen_v2_rotation --apply
 ```
+
+## Procedure campaign cleanup
+
+The V3 qualification capture was retired with owner approval after a fresh extraction verified every regular file and internal link. The retained local archive is `outputs/procedure-storage/metal-capture.gputrace.zip`. Its 1,453,160,970 bytes preserve 3,128,322,480 bytes of original file content and the bundle layout. Restore the original path with `.venv/bin/python -m scripts.procedure_storage restore`. The restore validates the archive SHA-256 and the extracted inventory. Back up the ZIP together with local optimizer stores. [Capture manifest](measurements/procedure/capture-storage.json) · [Checkout before](measurements/procedure/storage-start.json) · [Checkout after retirement](measurements/procedure/storage-after-capture.json)
