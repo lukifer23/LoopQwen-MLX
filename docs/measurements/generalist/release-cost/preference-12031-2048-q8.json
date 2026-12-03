@@ -1,0 +1,55 @@
+{
+  "scope": "Measured charged native worker seconds for the steps producing the portable release, including initial model loading and checkpoint I/O inside those workers, local tutor distributions, first-seed reference likelihoods and the 512 proposal decodes. Excludes prior research, release selection, evaluation, data download and CPU preparation outside the listed worker charges. The serving comparison uses untouched BF16 Base and the trained eight-bit model. The time crossover assumes repetition of the same workload mix, and the two deployments have different answer quality.",
+  "charges_and_comparisons": {
+    "docs/measurements/generalist/charges/6c1957ec5b9e4ad0ab5c7796784967fb.json": "3d940ed2b3d4af3cfd56516172e296c4b2927cac0893e616e2248803ca61dc38",
+    "docs/measurements/generalist/charges/4a7095c348ae4802b8ab102c25af9c5e.json": "1f2641b5af508939b72767f8478e46a6bd54c26d417b9aa50aa310dbc67c5f02",
+    "docs/measurements/generalist/charges/9c60bae3e5174bff807a55a2a45b743b.json": "499078fc6f2b9c0e60a19016be8e45f022a1b9e422073bae2b9d384125663742",
+    "docs/measurements/generalist/charges/eded56592cde40d5951195b8fa8c2644.json": "c84b8e29e91bf6037db316ce02dccd61f0ab22c956de49d6c160b6b5353ce156",
+    "docs/measurements/generalist/charges/f688b6b395ab44c9a95c392265026678.json": "fcc18b7a833b622591fc53df18d208d13a0c73e6af1e82388112c4eecb2d994c",
+    "docs/measurements/generalist/charges/4ad28dd120cb4bef9c26f7ff36c81ec3.json": "2268b89b69bba6057b0018d82d735306b03268f26c68ef9750373328471620ac",
+    "docs/measurements/generalist/charges/57b5203259214b6cafa99b43ea1a3d52.json": "4943d07101a8ce2f0d4c1626eac8fa21eab9ff1d9d3926bf4f05c51227093fe5",
+    "docs/measurements/generalist/charges/4469c53a7e554237aea4d2454562cf1a.json": "537e13c84f110ee6b32597bbe6a931967b6dcb5c5cc42ff94e63150f42dca590",
+    "docs/measurements/generalist/charges/e2fdbeadb80843acbecc752f7dbb021b.json": "208badff4d21df5d78c5e3118873288c3c93aa2c5f7603bc05fe0958eb32508e",
+    "docs/measurements/generalist/charges/1f319d989dd74537a0c78b98cfef6035.json": "fd59d98eb62ebfa41e4c9401c0ab25fbac83f41f1403fc5644ced3a147ccbdaa",
+    "docs/measurements/generalist/charges/16df42e122574276ab2e319cac56a8ec.json": "c3ea563cf94ebdf78d6e86a9a166d79e4d529c6426936d616c58effceb1e36ce",
+    "docs/measurements/generalist/charges/2a9e31e15c9c42f59a58f037d29d65a2.json": "63f79530cf8aa094752239a6845cac57659c6630e05732c1544d69bae555ae40",
+    "docs/measurements/generalist/comparison/development/thinking/preference-12031-2048-q8.json": "942f1b7e3bc0e60e781e244761aebf5e05096de345b30a12ee46b219ce4d1eba",
+    "docs/measurements/generalist/comparison/development/thinking-long/preference-12031-2048-q8.json": "58527a6f5f6a57de50dc6483565fbb487f0d287ded7ac3465437322910038bc9",
+    "docs/measurements/generalist/comparison/development/thinking-queued/preference-12031-2048-q8.json": "a5b7777ec0ad0ec6dafe353f234531415e0f28dceacd1838e3f20ac530e75264"
+  },
+  "native_preparation_seconds": 4018.0459308739883,
+  "stages": {
+    "supervised": 1111.2935475830054,
+    "soft_targets": 382.8720496249989,
+    "distillation": 1098.083812207995,
+    "native_mining": 180.4580088329967,
+    "preference_reference": 288.4053490829974,
+    "preference_fit": 956.9331635419949
+  },
+  "service_policies": {
+    "thinking": {
+      "jobs_per_workload": 224,
+      "seconds_saved_per_workload": 148.16285778996462,
+      "whole_workloads_to_offset_native_preparation": 28,
+      "continuous_job_equivalent": 6074.68229177701,
+      "student_exact": 97,
+      "base_exact": 19
+    },
+    "thinking-long": {
+      "jobs_per_workload": 224,
+      "seconds_saved_per_workload": 263.5121509189921,
+      "whole_workloads_to_offset_native_preparation": 16,
+      "continuous_job_equivalent": 3415.562756316542,
+      "student_exact": 97,
+      "base_exact": 56
+    },
+    "thinking-queued": {
+      "jobs_per_workload": 224,
+      "seconds_saved_per_workload": 100.43811329100572,
+      "whole_workloads_to_offset_native_preparation": 41,
+      "continuous_job_equivalent": 8961.162839728218,
+      "student_exact": 95,
+      "base_exact": 22
+    }
+  }
+}
