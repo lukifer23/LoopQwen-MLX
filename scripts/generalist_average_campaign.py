@@ -6,6 +6,7 @@ from pathlib import Path
 from loopqwen.io import digest, read, save
 from scripts.generalist_campaign import commands
 from scripts.generalist_material import OUT
+from scripts.generalist_release_cost import average_cost
 from scripts.generalist_select import evidence
 from scripts.generalist_weight_average import HORIZONS, merge, names
 
@@ -13,6 +14,7 @@ from scripts.generalist_weight_average import HORIZONS, merge, names
 def campaign(stage):
     parents, tag = names(stage)
     derived = merge(stage)
+    average_cost(stage)
     result = OUT / "weight-average" / (tag + "-development.json")
     if result.exists():
         prior = read(result)

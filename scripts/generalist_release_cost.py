@@ -1,7 +1,10 @@
 """Charge the native workers that produced the selected first-seed release."""
 
+import argparse
 import math
 from collections import defaultdict
+from pathlib import Path
+
 from loopqwen.io import digest, read, save
 from scripts.generalist_material import OUT
 
@@ -90,5 +93,71 @@ def account():
     )
 
 
+def average_cost(stage):
+    from scripts.generalist_weight_average import names
+
+    _, tag = names(stage)
+    derived = read(OUT / "weight-average" / (tag + ".json"))
+    primary = read(OUT / "release-cost/preference-12031-2048-q8.json")
+    jobs = ["generalist-28019-768", "generalist-28019-3072"]
+    if stage == "preference":
+        jobs.extend(
+            [
+                "distill-28019-4096",
+                "preference-28019-reference-2048",
+                "preference-28019-fit-2048",
+            ]
+        )
+    invoices = {}
+    first = 0.0
+    for name, expected in primary["charges_and_comparisons"].items():
+        path = Path(name)
+        if path.parent != OUT / "charges":
+            continue
+        r = read(path)
+        if stage == "seed" and not r["job"].startswith("generalist-12031-"):
+            continue
+        if digest(path) != expected:
+            raise ValueError(path)
+        first += r["seconds"]
+        invoices[name] = expected
+    if stage == "preference" and not math.isclose(
+        first, primary["native_preparation_seconds"]
+    ):
+        raise ValueError("First-seed invoice is incomplete")
+    records = [(p, read(p)) for p in (OUT / "charges").glob("*.json")]
+    second = 0.0
+    for job in jobs:
+        runs = [(p, r) for p, r in records if r["job"] == job]
+        # Later campaign replays can verify an existing optimizer with a no-op.
+        # Count attempts through initial completion of this actual training stage.
+        end = min(r["dispatch"] for _, r in runs if r["status"] == "finished")
+        for p, r in runs:
+            if r["dispatch"] <= end:
+                if r["status"] == "running":
+                    raise ValueError(p)
+                second += r["seconds"]
+                invoices[str(p)] = digest(p)
+    result = {
+        "derived": derived["sha256"],
+        "stage": stage,
+        "first_parent_native_seconds": first,
+        "second_parent_incremental_native_seconds": second,
+        "unique_native_worker_seconds": first + second,
+        "cpu_assembly_seconds": derived["assembly_seconds"],
+        "serving_delta_bytes": derived["release_bytes"],
+        "worker_invoices": invoices,
+        "scope": "Price both fitted parents once, including their timed loading and checkpoint I/O. Shared teacher distributions and the original mining pass occur once in the preference parent pair. Excludes CPU corpus preparation, research and evaluation. The derived release has no optimizer.",
+    }
+    save(OUT / "release-cost" / (tag + ".json"), result)
+    print(tag, first, second, first + second)
+
+
 if __name__ == "__main__":
-    account()
+    p = argparse.ArgumentParser()
+    p.add_argument("--average", choices=("seed", "preference"))
+    choice = p.parse_args().average
+    if choice:
+        average_cost(choice)
+    else:
+        account()
