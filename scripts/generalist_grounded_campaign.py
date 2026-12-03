@@ -137,6 +137,10 @@ def campaign():
             ("checked_equations", arm, "development", protocol)
             for protocol in PROTOCOLS
         ]
+        if "-12031-" in arm:
+            attempts.extend(
+                ("grounded_outcomes", str(horizon), protocol) for protocol in PROTOCOLS
+            )
         attempts.append(("document_demo", "--arm", arm.removesuffix("-q8"), "--record"))
         failed = {}
         for command in attempts:

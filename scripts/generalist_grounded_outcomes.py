@@ -1,0 +1,134 @@
+"""Attribute a grounded model's exact decisions to the paired matched outcomes on each request."""
+
+import argparse
+from collections import Counter, defaultdict
+
+from loopqwen.io import digest, read, save
+from scripts.generalist_grounded_work import FOLDER
+from scripts.generalist_material import DATA, OUT
+
+NAMES = ("full", "answer", "grounded")
+
+
+def load_decisions(arm, protocol):
+    prefix = OUT / "scores/development" / protocol / "batch-8"
+    p = prefix / (arm + ".json")
+    scores = read(p)
+    targets = {r["id"]: r for r in scores["rows"]}
+    rows = {}
+    identity = None
+    paths = {}
+    for path in sorted(
+        (OUT / "generation/development" / protocol / "batch-8" / arm).glob("*.json")
+    ):
+        batch = read(path)
+        paths[path.name] = digest(path)
+        if identity is not None and identity != batch["identity"]:
+            raise ValueError("Mixed native identities")
+        identity = batch["identity"]
+        for reply in batch["rows"]:
+            key = reply["id"]
+            scored = targets[key]
+            if (
+                key in rows
+                or reply["group"] != scored["group"]
+                or reply["capped"] != scored["capped"]
+            ):
+                raise ValueError("Unpaired model outputs")
+            tokens = reply["ids"]
+            boundary = tokens.index(248069) if 248069 in tokens else len(tokens)
+            rows[key] = {
+                "family": scored["family"],
+                "group": scored["group"],
+                "correct": scored["primary"],
+                "capped": scored["capped"],
+                "before_close": boundary,
+                "generated": len(tokens),
+                "visible": reply["visible"],
+            }
+    if (
+        list(rows) != list(targets)
+        or len(rows) != 224
+        or identity["cohort"] != digest(DATA / "development.json")
+    ):
+        raise ValueError("Incomplete ordered development cohort")
+    return rows, {
+        "arm": arm,
+        "scores_sha256": digest(p),
+        "batches": paths,
+        "identity": identity,
+        "seconds": scores["seconds"],
+    }
+
+
+def analyze(horizon, protocol):
+    arms = [f"trajectory-{m}-12031-{horizon}-q8" for m in ("full", "answer")] + [
+        f"grounded-12031-{horizon}-q8"
+    ]
+    groups, sources = zip(*(load_decisions(a, protocol) for a in arms), strict=True)
+    if not all(list(r) == list(groups[0]) for r in groups):
+        raise ValueError("Input order differs across releases")
+    rows = []
+    families = defaultdict(Counter)
+    lengths = {name: defaultdict(Counter) for name in NAMES}
+    for key in groups[0]:
+        triple = [r[key] for r in groups]
+        family = triple[0]["family"]
+        if len({(r["group"], r["family"]) for r in triple}) != 1:
+            raise ValueError(key)
+        outcome = "".join(str(int(r["correct"])) for r in triple)
+        families[family][outcome] += 1
+        for name, r in zip(NAMES, triple, strict=True):
+            lengths[name][family].update(
+                requests=1,
+                before_close=r["before_close"],
+                generated=r["generated"],
+                capped=int(r["capped"]),
+            )
+        rows.append(
+            {
+                "id": key,
+                "family": family,
+                "group": triple[0]["group"],
+                "outcome": outcome,
+                "visible": dict(
+                    zip(NAMES, [r["visible"] for r in triple], strict=True)
+                ),
+            }
+        )
+    total = sum(families.values(), Counter())
+    summary = {
+        "patterns": dict(total),
+        "both_controls_wrong_new_right": total["001"],
+        "both_controls_right_new_wrong": total["110"],
+        "full_only_retained": [total["101"], total["101"] + total["100"]],
+        "answer_only_retained": [total["011"], total["011"] + total["010"]],
+        "two_control_oracle_ceiling": 224 - total["001"] - total["000"],
+        "three_reader_oracle_ceiling": 224 - total["000"],
+        "exact": {
+            n: sum(r["correct"] for r in group.values())
+            for n, group in zip(NAMES, groups, strict=True)
+        },
+    }
+    dest = FOLDER / f"outcomes-{horizon}-{protocol}.json"
+    save(
+        dest,
+        {
+            "protocol": protocol,
+            "order": NAMES,
+            "sources": sources,
+            "summary": summary,
+            "family_patterns": families,
+            "decode_tokens": lengths,
+            "rows": rows,
+            "scope": "Three fixed readers, one common parent and stream. Bit positions denote correct complete answers for full, answer-only and source-grounded supervision respectively. Oracle ceilings use answer keys and never choose a deployed answer. Before-close counts include every generated token when no closing marker is produced.",
+        },
+    )
+    print(summary)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("horizon", type=int, choices=(512, 2048))
+    p.add_argument("protocol", choices=("thinking", "thinking-long"))
+    analyze(**vars(p.parse_args()))
