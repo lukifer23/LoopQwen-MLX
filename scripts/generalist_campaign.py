@@ -113,6 +113,10 @@ def campaign(seed):
         run("judge", "calibrate")
 
     def interim_precision():
+        if arm.endswith("-bf16"):
+            grade(arm)
+            run("compare", arm, "development")
+            run("retention", arm)
         earlier = f"distilled-{seed}-1024-q8"
         grade(earlier)
         run("compare", earlier, "development")
@@ -122,10 +126,10 @@ def campaign(seed):
     for label, task in (
         ("installed generalist", lambda: run("installed", arm)),
         ("precision", interim_precision),
-        ("mining and preference", preference),
-        ("equal motion", fixed),
-        ("finance", finance),
+        ("fixed token workload", fixed),
         ("long thinking", lambda: budget("thinking-long")),
+        ("mining and preference", preference),
+        ("finance", finance),
         ("plain", lambda: budget("plain")),
         ("controls", controls),
         ("judge calibration", qualification),

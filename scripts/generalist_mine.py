@@ -6,6 +6,7 @@ import re
 from collections import Counter
 
 from mlx_lm.tokenizer_utils import load
+from loopqwen.calculator_tool import execute
 from loopqwen.generate_cli import render
 from loopqwen.io import digest, read, save
 from loopqwen.model_loader import local_snapshot
@@ -94,9 +95,27 @@ def judgment(family, answer, gold):
     # A single unambiguous value only. Compound explanations cannot supply a
     # verified negative, since trailing numerals can be unrelated to the answer.
     pattern = rf"\$?\s*({number})\s*(%|percent|thousand|million|billion)?"
-    p = re.fullmatch(pattern, text, re.I)
     g = re.fullmatch(pattern, gold, re.I)
-    if not p or not g:
+    if not g:
+        return None
+    tol = 0.005 if family == "checked-report" else 0.000001
+    if "=" in text:
+        parts = text.split("=")
+        if len(parts) != 2:
+            return None
+        expression, text = parts
+        try:
+            actual = float(
+                execute([expression.replace(",", "").replace("−", "-").strip()])[0]
+            )
+        except (ValueError, ArithmeticError, SyntaxError):
+            return None
+        # A false equality with a correct reference expression isolates a wrong
+        # delivery. Arbitrary calculations mixed into prose remain unverified.
+        if not math.isclose(actual, float(scalar(g[1])), rel_tol=1e-6, abs_tol=tol):
+            return None
+    p = re.fullmatch(pattern, text.strip(), re.I)
+    if not p:
         return None
     x, y = float(scalar(p[1])), float(scalar(g[1]))
     u, v = (m[2].lower() if m[2] else "" for m in (p, g))
@@ -106,10 +125,7 @@ def judgment(family, answer, gold):
         v = "%"
     if u != v:
         return None
-    tol = 0.005 if family == "checked-report" else 0.000001
-    if math.isclose(x, y, rel_tol=1e-6, abs_tol=tol):
-        return True
-    return False
+    return math.isclose(x, y, rel_tol=1e-6, abs_tol=tol)
 
 
 def mine(arm):

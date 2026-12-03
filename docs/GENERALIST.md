@@ -85,6 +85,8 @@ data/standard-five/env/bin/python -m nltk.downloader punkt_tab
 .venv/bin/python -m scripts.generalist_distill_data
 ```
 
+A fresh sparse checkout reproduced the two training corpora and all five evaluation files byte for byte. Its inputs were 122 verified source files, including the upstream field panel, and the pinned local tokenizer. The five generation commands took 26.22 seconds together. Run `.venv/bin/python -m scripts.generalist_clean_inputs` to repeat the check. [Per-file hashes, checkout revision and timings](measurements/generalist/clean-inputs.json)
+
 To install the inference command in an independent environment using the release wheel, run the following from the checkout. The dataset and research tools use the project environment. The installed command uses the ordinary runtime dependencies and resolves the same pinned Base snapshot.
 
 ```sh
