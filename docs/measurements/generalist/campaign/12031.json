@@ -573,5 +573,83 @@
     "returncode": 0,
     "elapsed": 2056.4193942079946,
     "local_log": "outputs/generalist-campaign/12031/retention-preference-12031-2048-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_pair_eval",
+      "preference-12031-2048",
+      "--parent",
+      "distilled-12031-4096"
+    ],
+    "returncode": 0,
+    "elapsed": 336.65362099999766,
+    "local_log": "outputs/generalist-campaign/12031/pair_eval-preference-12031-2048---parent-distilled-12031-4096.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "seed-12031-768-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 111.64543629200489,
+    "local_log": "outputs/generalist-campaign/12031/evaluate-seed-12031-768-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "seed-12031-768-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 2.760529375002079,
+    "local_log": "outputs/generalist-campaign/12031/score-seed-12031-768-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "seed-12031-768-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7186109579997719,
+    "local_log": "outputs/generalist-campaign/12031/content-seed-12031-768-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "seed-12031-768-q8",
+      "development"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7526193340017926,
+    "local_log": "outputs/generalist-campaign/12031/compare-seed-12031-768-q8-development.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention",
+      "seed-12031-768-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 32.1661969170018,
+    "local_log": "outputs/generalist-campaign/12031/retention-seed-12031-768-q8.log"
   }
 ]
