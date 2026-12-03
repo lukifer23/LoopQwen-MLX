@@ -1,0 +1,98 @@
+{
+  "utc": "2026-12-03T09:36:44.716112+00:00",
+  "phase": "during first verified-answer fit",
+  "inventory": {
+    "outputs/generalist-demo-env-stream": {
+      "root": "outputs/generalist-demo-env-stream",
+      "as_of": "2026-12-03T09:36:44.692232+00:00",
+      "files": 7312,
+      "logical_bytes": 408435847,
+      "allocated_bytes_unique_inode": 429469696,
+      "apfs_private_bytes": 12328960,
+      "top_level_logical": {
+        "lib": 408397552,
+        "bin": 38076,
+        "pyvenv.cfg": 175,
+        "CACHEDIR.TAG": 43,
+        ".gitignore": 1,
+        ".lock": 0
+      },
+      "top_level_apfs_private": {
+        "lib": 12136448,
+        "bin": 180224,
+        "pyvenv.cfg": 4096,
+        "CACHEDIR.TAG": 4096,
+        ".gitignore": 4096,
+        ".lock": 0
+      },
+      "free_bytes": 157897089024,
+      "volume_total_bytes": 494384795648,
+      "interpretation": "Logical bytes count file contents once per name. Allocated bytes count each inode once. APFS private allocation excludes shared clone extents and can include inodes hard-linked outside the tree. None of the three is an exact deletion forecast; free space is the observed volume value."
+    },
+    "outputs/generalist-wheel-stream": {
+      "root": "outputs/generalist-wheel-stream",
+      "as_of": "2026-12-03T09:36:44.693108+00:00",
+      "files": 6,
+      "logical_bytes": 1093753,
+      "allocated_bytes_unique_inode": 1155072,
+      "apfs_private_bytes": 1155072,
+      "top_level_logical": {
+        "loopqwen-0.1.0-py3-none-any.whl": 953271,
+        "build.log": 89700,
+        "export.log": 24727,
+        "requirements.txt": 24699,
+        "install.log": 1355,
+        ".gitignore": 1
+      },
+      "top_level_apfs_private": {
+        "loopqwen-0.1.0-py3-none-any.whl": 954368,
+        "build.log": 135168,
+        "requirements.txt": 28672,
+        "export.log": 28672,
+        ".gitignore": 4096,
+        "install.log": 4096
+      },
+      "free_bytes": 157897089024,
+      "volume_total_bytes": 494384795648,
+      "interpretation": "Logical bytes count file contents once per name. Allocated bytes count each inode once. APFS private allocation excludes shared clone extents and can include inodes hard-linked outside the tree. None of the three is an exact deletion forecast; free space is the observed volume value."
+    },
+    "checkpoints/generalist/store": {
+      "root": "checkpoints/generalist/store",
+      "as_of": "2026-12-03T09:36:44.716100+00:00",
+      "files": 62,
+      "logical_bytes": 676599715,
+      "allocated_bytes_unique_inode": 677314560,
+      "apfs_private_bytes": 583843840,
+      "top_level_logical": {
+        "blobs": 673052233,
+        "index.sqlite-wal": 2645072,
+        "index.sqlite": 434176,
+        "journal": 419962,
+        "index.sqlite-shm": 32768,
+        "manifests": 13702,
+        "refs": 1278,
+        "meta": 477,
+        "locks": 47
+      },
+      "top_level_apfs_private": {
+        "blobs": 579657728,
+        "index.sqlite-wal": 3149824,
+        "journal": 462848,
+        "index.sqlite": 458752,
+        "manifests": 49152,
+        "index.sqlite-shm": 32768,
+        "refs": 24576,
+        "locks": 4096,
+        "meta": 4096
+      },
+      "free_bytes": 157897089024,
+      "volume_total_bytes": 494384795648,
+      "interpretation": "Logical bytes count file contents once per name. Allocated bytes count each inode once. APFS private allocation excludes shared clone extents and can include inodes hard-linked outside the tree. None of the three is an exact deletion forecast; free space is the observed volume value."
+    }
+  },
+  "retired_local_packaging_staging": {
+    "files": 400,
+    "logical_bytes": 2655911,
+    "checked_against": "identical content in source tree and stream wheel"
+  }
+}
