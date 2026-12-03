@@ -6,11 +6,63 @@ from collections import Counter, defaultdict
 import numpy as np
 
 from loopqwen.io import digest, read, save
-from scripts.generalist_grounded_work import FOLDER
+from scripts.generalist_distill import PACK
+from scripts.generalist_grounded_work import CHECKED, FOLDER
 from scripts.generalist_material import DATA, OUT
 from scripts.generalist_seed_comparison import retained_lineages
 
 NAMES = ("full", "answer", "grounded")
+
+
+def training_exposure(horizon):
+    folders = [OUT / "trajectory-fit", OUT / "trajectory-fit", FOLDER / "fit"]
+    stems = ["trajectory-full-12031", "trajectory-answer-12031", "grounded-12031"]
+    archives = [
+        [
+            read(folder / f"{stem}-{stop}.json")
+            for stop in range(PACK, horizon + 1, PACK)
+        ]
+        for folder, stem in zip(folders, stems, strict=True)
+    ]
+    parents = {pack["identity"]["parent"] for arm in archives for pack in arm}
+    if len(parents) != 1:
+        raise ValueError("The three fits used different parents")
+    records = [[r for pack in arm for r in pack["records"]] for arm in archives]
+    shared = (
+        "hash",
+        "family",
+        "sequence",
+        "work_projected",
+        "answer_or_prose_supervised",
+    )
+    for full, answer, grounded in zip(*records, strict=True):
+        if any(full[k] != answer[k] or full[k] != grounded[k] for k in shared):
+            raise ValueError("Fitting exposure differs across objectives")
+        expected = full["work_projected"]
+        if (
+            full["work_supervised"],
+            answer["work_supervised"],
+            grounded["work_supervised"],
+        ) != (expected, 0, expected if full["family"] in CHECKED else 0):
+            raise ValueError("Reasoning exposure differs from its registered arm")
+    if len(records[0]) != horizon:
+        raise ValueError("Incomplete fitting horizon")
+    return {
+        "matched_updates": horizon,
+        "shared_parent": parents.pop(),
+        "sequence_positions": sum(r["sequence"] for r in records[0]),
+        "answer_or_prose_positions": sum(
+            r["answer_or_prose_supervised"] for r in records[0]
+        ),
+        "work_projected": sum(r["work_projected"] for r in records[0]),
+        "arms": {
+            name: {
+                "optimizer_seconds": packs[-1]["seconds"],
+                "work_supervised": sum(r["work_supervised"] for r in rs),
+            }
+            for name, packs, rs in zip(NAMES, archives, records, strict=True)
+        },
+    }
 
 
 def source_sensitivity(rows):
@@ -149,6 +201,7 @@ def analyze(horizon, protocol):
             "order": NAMES,
             "sources": sources,
             "summary": summary,
+            "training": training_exposure(horizon),
             "source_disjoint_lineage_sensitivity": source_sensitivity(rows),
             "family_patterns": families,
             "decode_tokens": lengths,
