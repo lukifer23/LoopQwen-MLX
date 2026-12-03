@@ -1,4 +1,4 @@
-"""Read a versioned rulebook with one frozen generalist using six-token completion."""
+"""Read immutable document editions with the rulebook or free-generation generalist."""
 
 import time
 
@@ -72,3 +72,44 @@ def read_revisions(store, revisions, question, weights):
         )
         loaded = 0
     return replies
+
+
+def chat_revisions(store, revisions, question, weights, cap, check_equation):
+    """Give the normal free-generation reader only the stored text and public question."""
+    from argparse import Namespace
+
+    from .generalist_cli import replies
+    from .procedure_cli import artifact
+
+    if not question.strip() or cap < 1:
+        raise ValueError("Expected a nonempty question and a positive allowance")
+    restored = []
+    for rev in revisions:
+        begin = time.perf_counter()
+        doc, size = artifact(store, rev)
+        restored.append((rev, doc["text"], size, time.perf_counter() - begin))
+    prompts = ((rev, text + "\n\n" + question) for rev, text, _, _ in restored)
+    options = Namespace(
+        weights=weights,
+        bits=8 if weights else 16,
+        max_tokens=cap,
+        check_equation=check_equation,
+    )
+    results = []
+    for reply, (rev, _, size, dt) in zip(
+        replies(options, prompts), restored, strict=True
+    ):
+        results.append(
+            {
+                **reply,
+                "revision": rev,
+                "question": question,
+                "source_open": True,
+                "artifact_bytes": size,
+                "restore_seconds": dt,
+                "status": "unfinished"
+                if not reply["finished"]
+                else ("answered" if reply["answer"] else "empty"),
+            }
+        )
+    return results

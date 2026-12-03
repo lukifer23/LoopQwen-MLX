@@ -64,7 +64,13 @@ def add_commands(parser):
     for action in (q, diff):
         action.add_argument(
             "--reader",
-            choices=("executable", "bm25-base", "generalist", "exhibit-examples"),
+            choices=(
+                "executable",
+                "bm25-base",
+                "generalist",
+                "generalist-chat",
+                "exhibit-examples",
+            ),
             default="executable",
         )
         action.add_argument(
@@ -73,7 +79,17 @@ def add_commands(parser):
         action.add_argument(
             "--weights",
             type=Path,
-            help="Generalist release for raw rulebook completion at eight bits",
+            help="Trained eight-bit generalist release. The chat reader uses ordinary BF16 Base when omitted",
+        )
+        action.add_argument(
+            "--check-equation",
+            action="store_true",
+            help="Recompute the chat reader's explicit arithmetic when it matches a scalar reply",
+        )
+        action.add_argument(
+            "--max-tokens",
+            type=int,
+            help="Generation allowance for the generalist chat reader (default 384)",
         )
         action.add_argument(
             "--example-index",
@@ -295,7 +311,25 @@ def run(args):
         [args.revision] if args.operation == "ask" else [args.before, args.after]
     )
     reader = getattr(args, "reader", "executable")
-    if reader == "generalist":
+    if reader != "generalist-chat" and (
+        getattr(args, "check_equation", False)
+        or getattr(args, "max_tokens", None) is not None
+    ):
+        raise ValueError(
+            "--check-equation and --max-tokens apply to the generalist chat reader"
+        )
+    if reader == "generalist-chat":
+        from .procedure_generalist import chat_revisions
+
+        results = chat_revisions(
+            args.store,
+            revisions,
+            args.question,
+            args.weights,
+            384 if args.max_tokens is None else args.max_tokens,
+            args.check_equation,
+        )
+    elif reader == "generalist":
         from .procedure_generalist import read_revisions
 
         results = read_revisions(args.store, revisions, args.question, args.weights)

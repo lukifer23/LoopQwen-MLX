@@ -105,7 +105,7 @@ def prompt_ids(tok, prompt, direct):
     return tok.encode(text)
 
 
-def replies(args):
+def replies(args, supplied_requests=None):
     from mlx_lm.generate import batch_generate
 
     from . import REVISION
@@ -114,7 +114,7 @@ def replies(args):
 
     if args.max_tokens < 1:
         raise ValueError("max-tokens must be positive")
-    rows = requests(args)
+    rows = requests(args) if supplied_requests is None else iter(supplied_requests)
     first = next(rows, None)
     if first is None:
         return
