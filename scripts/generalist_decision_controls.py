@@ -20,6 +20,18 @@ def run_controls():
     )
     protocol = "thinking-reserve"
     failed = []
+    # The selected complete recipe passes through this intermediate release.
+    # Both final horizons were frozen before observing either intermediate score.
+    intermediate = "seed-28019-3072-q8"
+    run("recovery", "seed-28019-3072")
+    run("replication_audit", "--supervised-examples", 3072)
+    try:
+        grade(intermediate)
+        run("compare", intermediate, "development")
+        run("compare", intermediate, "development", "--control", "seed-12031-3072-q8")
+        run("retention", intermediate)
+    except RuntimeError as exc:
+        failed.append(str(exc))
     for arm in (candidate, "base"):
         try:
             grade(arm, protocol)
