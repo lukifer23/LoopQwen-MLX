@@ -308,6 +308,10 @@ def distilled(until):
         "examples_per_fit": until,
         "targets_per_fit": dict(totals),
         "family_counts_per_fit": dict(counts),
+        "distinct_source_ids_within_family": {
+            f: len({str(r["source_id"]) for r in data if r["family"] == f})
+            for f in sorted(counts)
+        },
         "order_positions_changed": changes,
         "source_and_algorithm": common,
         "releases": releases,
