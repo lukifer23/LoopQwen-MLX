@@ -121,16 +121,16 @@ def mixture(until):
                 max_outside = np.where(target, alpha * remaining / (1 + alpha), 0)
                 group = result.setdefault(
                     r["family"],
-                    dict(
-                        teacher=r["teacher"],
-                        positions=0,
-                        teacher_disagreed=0,
-                        annotated_token_strict_mode=0,
-                        competitor_strictly_higher=0,
-                        unresolved=0,
-                        min_annotated_probability=1.0,
-                        max_relative_teacher_weight=0.0,
-                    ),
+                    {
+                        "teacher": r["teacher"],
+                        "positions": 0,
+                        "teacher_disagreed": 0,
+                        "annotated_token_strict_mode": 0,
+                        "competitor_strictly_higher": 0,
+                        "unresolved": 0,
+                        "min_annotated_probability": 1.0,
+                        "max_relative_teacher_weight": 0.0,
+                    },
                 )
                 group["positions"] += len(soft)
                 group["teacher_disagreed"] += int(
