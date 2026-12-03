@@ -35,11 +35,13 @@ QUESTIONS = [
 ]
 
 
-def run(install, output):
+ORIGINAL_READERS = ("trajectory-full-12031-512", "trajectory-answer-12031-512", "base")
+
+
+def run(install, output, arms):
     install = install.resolve()
     cli = install / "env/bin/loopqwen"
     (wheel,) = install.glob("*.whl")
-    arms = ["trajectory-full-12031-512", "trajectory-answer-12031-512", "base"]
     caps = [int(execute(["860-115-45", f"r1-{courier}"])[-1]) for courier in (0, 65)]
     if caps != [700, 635] or [675 <= c for c in caps] != [True, False]:
         raise ValueError("Reference changed")
@@ -174,6 +176,24 @@ def run(install, output):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--directory", type=Path, default=DEFAULT)
-    p.add_argument("--output", type=Path, help="Save new replies separately from the published measurement.")
+    p.add_argument(
+        "--arm", help="Repeat the same six asks for one named release or base."
+    )
+    p.add_argument(
+        "--record",
+        action="store_true",
+        help="Archive the named release's measured answers.",
+    )
+    p.add_argument(
+        "--output",
+        type=Path,
+        help="Save new replies separately from the published measurement.",
+    )
     args = p.parse_args()
-    run(args.directory, args.output or args.directory / "replay.json")
+    if args.arm and (Path(args.arm).name != args.arm or args.arm in (".", "..")):
+        p.error("Expected a release name")
+    if args.record and (not args.arm or args.output):
+        p.error("--record needs one named --arm and its own archive destination")
+    archived = OUT / "checked-equations/installed" / (str(args.arm) + ".json")
+    target = archived if args.record else args.output or args.directory / "replay.json"
+    run(args.directory, target, [args.arm] if args.arm else ORIGINAL_READERS)

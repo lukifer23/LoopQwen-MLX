@@ -132,9 +132,27 @@ def campaign():
         run("retention_effects", arm, "base")
         return arm
 
+    def diagnose(arm):
+        attempts = [
+            ("checked_equations", arm, "development", protocol)
+            for protocol in PROTOCOLS
+        ]
+        attempts.append(("document_demo", "--arm", arm.removesuffix("-q8"), "--record"))
+        failed = {}
+        for command in attempts:
+            try:
+                run(*command)
+            except RuntimeError as exc:
+                failed[" ".join(command)] = str(exc)
+        save(
+            FOLDER / (arm + "-diagnostics.json"),
+            {"attempts": attempts, "failed": failed},
+        )
+
     first = measure(12031)
     result = selection(first, controls(horizon))
     save(FOLDER / "selection.json", result)
+    diagnose(first)
     if not result["passed"]:
         print(
             "The source-grounded objective missed its registered first-seed criteria.",
@@ -142,6 +160,7 @@ def campaign():
         )
         return
     second = measure(28019)
+    diagnose(second)
     replicated = evidence(second)
     long = contrast(second, "base", "thinking-long")
     passed = (
@@ -167,8 +186,20 @@ def campaign():
                 run("compare", name, split)
         for name in ("base", first, second):
             run("evaluate", name, "field")
-        for name in (first, second):
-            run("judge", "field", "--candidate", name)
+        calibration = read(OUT / "judgments/calibration.json")
+        if calibration["passed"]:
+            for name in (first, second):
+                run("judge", "field", "--candidate", name)
+        else:
+            save(
+                FOLDER / "field-grading.json",
+                {
+                    "status": "ungraded",
+                    "reason": "Local pair judge failed its frozen calibration",
+                    "calibration_sha256": digest(OUT / "judgments/calibration.json"),
+                    "generated_arms": ["base", first, second],
+                },
+            )
 
 
 if __name__ == "__main__":
