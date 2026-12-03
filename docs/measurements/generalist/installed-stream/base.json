@@ -1,0 +1,216 @@
+{
+  "identity": {
+    "model": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "wheel": "31450e3c6de05359be9b706d3428354d0533e873b4d917bd1f55fd0c73610eaa",
+    "dependencies": "ab845957f462fc88452c60a1bdd43bfa8c5920f744bd1a5df8e26dfd40dca41f",
+    "design": "7fbf504896fc14e276fc19549936450051a9f8cbf84e50de855d2787d7c0e053",
+    "cases": {
+      "reschedule": "The committee moved its orientation meeting from May 4 to May 7. The room is still Cedar. Write a one-sentence notice giving the new date and room.",
+      "remaining-time": "I booked a room for 90 minutes. Set aside 12 minutes for setup and 18 for cleanup. Four speakers share the rest equally. How many minutes does each speaker get?",
+      "open-question": "Maintenance log: the pump was inspected in April. No repair date has been entered. Has a repair been scheduled? Answer only from the log and identify any missing information."
+    }
+  },
+  "trials": [
+    {
+      "stream": false,
+      "reversed": false,
+      "process_seconds": 13.329651125000964,
+      "replies": [
+        {
+          "release": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+          "bits": 16,
+          "attention_layer_19_visits": 1,
+          "answer": "The committee's orientation meeting will be held on May 7 in Cedar.",
+          "text": "First, the question is: \"The committee moved its orientation meeting from May 4 to May 7. The room is still Cedar. Write a one-sentence notice giving the new date and room.\"\n\nI need to write a one-sentence notice that includes the new date and the room. The original date was May 4, and it was moved to May 7. The room is still Cedar.\n\nSo, the new date is May 7, and the room is Cedar. I should combine these into a single sentence.\n\nPossible sentence: \"The committee's orientation meeting will be held on May 7 in Cedar.\"\n\nI should ensure it's concise and covers both the date and the room. Also, since it's a notice, I might include \"The committee\" for clarity, but the prompt doesn't specify if I should include it. The prompt says \"write a one-sentence notice,\" so I can include the subject.\n\nLet me think: The notice is for the committee, so it might be appropriate to include \"The committee\" in the sentence.\n\nFinal sentence: \"The committee's orientation meeting will be held on May 7 in Cedar.\"\n\nThat seems complete and covers both the new date and the room.\n</think>\n\nThe committee's orientation meeting will be held on May 7 in Cedar.",
+          "finished": true,
+          "generated_tokens": 272,
+          "prompt_tokens": 44,
+          "load_seconds": 0.5134774159960216,
+          "service_seconds": 3.6258872089965735,
+          "id": "reschedule",
+          "identical_to_first": true
+        },
+        {
+          "release": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+          "bits": 16,
+          "attention_layer_19_visits": 1,
+          "answer": "Each speaker gets 15 minutes.\n\nThe total time is 90 minutes, with 12 minutes for setup and 18 minutes for cleanup. The remaining time is 90 \u2212 12 \u2212 18 = 60 minutes. This is shared equally among four speakers, so 60 \u00f7 4 = 15 minutes per speaker.",
+          "text": "We are given: \"I booked a room for 90 minutes. Set aside 12 minutes for setup and 18 for cleanup. Four speakers share the rest equally. How many minutes does each speaker get?\"\n\nInterpretation: The total time is 90 minutes. Setup and cleanup are set aside, so the remaining time is 90 - 12 - 18 = 60 minutes. This remaining time is shared equally among four speakers. So each speaker gets 60/4 = 15 minutes.\n\nThus answer: 15 minutes.\n\nBut let's double-check: \"Four speakers share the rest equally.\" So yes, 60 minutes divided by 4 = 15 minutes per speaker.\n\nSo final answer: 15 minutes.\n</think>\n\nEach speaker gets 15 minutes.\n\nThe total time is 90 minutes, with 12 minutes for setup and 18 minutes for cleanup. The remaining time is 90 \u2212 12 \u2212 18 = 60 minutes. This is shared equally among four speakers, so 60 \u00f7 4 = 15 minutes per speaker.",
+          "finished": true,
+          "generated_tokens": 247,
+          "prompt_tokens": 50,
+          "load_seconds": 0.5121992089989362,
+          "service_seconds": 3.3135029999975814,
+          "id": "remaining-time",
+          "identical_to_first": true
+        },
+        {
+          "release": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+          "bits": 16,
+          "attention_layer_19_visits": 1,
+          "answer": "Based solely on the provided log:\n\n**Missing Information:**\n*   No repair date has been entered.\n*   No repair has been scheduled.\n\n**Answer:** The log indicates the pump was inspected in April but contains no information regarding a scheduled repair.",
+          "text": "Hmm, the user is asking for a maintenance log analysis with specific instructions. The log mentions an inspection in April but no repair date or repair schedule. The user wants a concise answer based only on the log and any missing information.\n\nOkay, the log clearly states the pump was inspected in April but lacks any repair details. The key missing elements are the repair date and whether a repair was scheduled. Since the log only records the inspection without any follow-up actions, the answer should reflect that the repair is not scheduled or documented.\n\nThe response should directly state the missing information without adding assumptions. Keeping it factual and to the point aligns with the user's request.\n</think>\n\nBased solely on the provided log:\n\n**Missing Information:**\n*   No repair date has been entered.\n*   No repair has been scheduled.\n\n**Answer:** The log indicates the pump was inspected in April but contains no information regarding a scheduled repair.",
+          "finished": true,
+          "generated_tokens": 190,
+          "prompt_tokens": 44,
+          "load_seconds": 0.5128598750015954,
+          "service_seconds": 2.5820198749934207,
+          "id": "open-question",
+          "identical_to_first": true
+        }
+      ]
+    },
+    {
+      "stream": true,
+      "reversed": false,
+      "process_seconds": 10.688728332999744,
+      "replies": [
+        {
+          "release": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+          "bits": 16,
+          "attention_layer_19_visits": 1,
+          "answer": "The committee's orientation meeting will be held on May 7 in Cedar.",
+          "text": "First, the question is: \"The committee moved its orientation meeting from May 4 to May 7. The room is still Cedar. Write a one-sentence notice giving the new date and room.\"\n\nI need to write a one-sentence notice that includes the new date and the room. The original date was May 4, and it was moved to May 7. The room is still Cedar.\n\nSo, the new date is May 7, and the room is Cedar. I should combine these into a single sentence.\n\nPossible sentence: \"The committee's orientation meeting will be held on May 7 in Cedar.\"\n\nI should ensure it's concise and covers both the date and the room. Also, since it's a notice, I might include \"The committee\" for clarity, but the prompt doesn't specify if I should include it. The prompt says \"write a one-sentence notice,\" so I can include the subject.\n\nLet me think: The notice is for the committee, so it might be appropriate to include \"The committee\" in the sentence.\n\nFinal sentence: \"The committee's orientation meeting will be held on May 7 in Cedar.\"\n\nThat seems complete and covers both the new date and the room.\n</think>\n\nThe committee's orientation meeting will be held on May 7 in Cedar.",
+          "finished": true,
+          "generated_tokens": 272,
+          "prompt_tokens": 44,
+          "load_seconds": 0.5141778749966761,
+          "service_seconds": 3.6489535420041648,
+          "id": "reschedule",
+          "identical_to_first": true
+        },
+        {
+          "release": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+          "bits": 16,
+          "attention_layer_19_visits": 1,
+          "answer": "Each speaker gets 15 minutes.\n\nThe total time is 90 minutes, with 12 minutes for setup and 18 minutes for cleanup. The remaining time is 90 \u2212 12 \u2212 18 = 60 minutes. This is shared equally among four speakers, so 60 \u00f7 4 = 15 minutes per speaker.",
+          "text": "We are given: \"I booked a room for 90 minutes. Set aside 12 minutes for setup and 18 for cleanup. Four speakers share the rest equally. How many minutes does each speaker get?\"\n\nInterpretation: The total time is 90 minutes. Setup and cleanup are set aside, so the remaining time is 90 - 12 - 18 = 60 minutes. This remaining time is shared equally among four speakers. So each speaker gets 60/4 = 15 minutes.\n\nThus answer: 15 minutes.\n\nBut let's double-check: \"Four speakers share the rest equally.\" So yes, 60 minutes divided by 4 = 15 minutes per speaker.\n\nSo final answer: 15 minutes.\n</think>\n\nEach speaker gets 15 minutes.\n\nThe total time is 90 minutes, with 12 minutes for setup and 18 minutes for cleanup. The remaining time is 90 \u2212 12 \u2212 18 = 60 minutes. This is shared equally among four speakers, so 60 \u00f7 4 = 15 minutes per speaker.",
+          "finished": true,
+          "generated_tokens": 247,
+          "prompt_tokens": 50,
+          "load_seconds": 0.0,
+          "service_seconds": 3.264490207999188,
+          "id": "remaining-time",
+          "identical_to_first": true
+        },
+        {
+          "release": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+          "bits": 16,
+          "attention_layer_19_visits": 1,
+          "answer": "Based solely on the provided log:\n\n**Missing Information:**\n*   No repair date has been entered.\n*   No repair has been scheduled.\n\n**Answer:** The log indicates the pump was inspected in April but contains no information regarding a scheduled repair.",
+          "text": "Hmm, the user is asking for a maintenance log analysis with specific instructions. The log mentions an inspection in April but no repair date or repair schedule. The user wants a concise answer based only on the log and any missing information.\n\nOkay, the log clearly states the pump was inspected in April but lacks any repair details. The key missing elements are the repair date and whether a repair was scheduled. Since the log only records the inspection without any follow-up actions, the answer should reflect that the repair is not scheduled or documented.\n\nThe response should directly state the missing information without adding assumptions. Keeping it factual and to the point aligns with the user's request.\n</think>\n\nBased solely on the provided log:\n\n**Missing Information:**\n*   No repair date has been entered.\n*   No repair has been scheduled.\n\n**Answer:** The log indicates the pump was inspected in April but contains no information regarding a scheduled repair.",
+          "finished": true,
+          "generated_tokens": 190,
+          "prompt_tokens": 44,
+          "load_seconds": 0.0,
+          "service_seconds": 2.5240994580017286,
+          "id": "open-question",
+          "identical_to_first": true
+        }
+      ]
+    },
+    {
+      "stream": true,
+      "reversed": true,
+      "process_seconds": 10.787516834003327,
+      "replies": [
+        {
+          "release": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+          "bits": 16,
+          "attention_layer_19_visits": 1,
+          "answer": "Based solely on the provided log:\n\n**Missing Information:**\n*   No repair date has been entered.\n*   No repair has been scheduled.\n\n**Answer:** The log indicates the pump was inspected in April but contains no information regarding a scheduled repair.",
+          "text": "Hmm, the user is asking for a maintenance log analysis with specific instructions. The log mentions an inspection in April but no repair date or repair schedule. The user wants a concise answer based only on the log and any missing information.\n\nOkay, the log clearly states the pump was inspected in April but lacks any repair details. The key missing elements are the repair date and whether a repair was scheduled. Since the log only records the inspection without any follow-up actions, the answer should reflect that the repair is not scheduled or documented.\n\nThe response should directly state the missing information without adding assumptions. Keeping it factual and to the point aligns with the user's request.\n</think>\n\nBased solely on the provided log:\n\n**Missing Information:**\n*   No repair date has been entered.\n*   No repair has been scheduled.\n\n**Answer:** The log indicates the pump was inspected in April but contains no information regarding a scheduled repair.",
+          "finished": true,
+          "generated_tokens": 190,
+          "prompt_tokens": 44,
+          "load_seconds": 0.502423625002848,
+          "service_seconds": 2.578575791005278,
+          "id": "open-question",
+          "identical_to_first": true
+        },
+        {
+          "release": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+          "bits": 16,
+          "attention_layer_19_visits": 1,
+          "answer": "Each speaker gets 15 minutes.\n\nThe total time is 90 minutes, with 12 minutes for setup and 18 minutes for cleanup. The remaining time is 90 \u2212 12 \u2212 18 = 60 minutes. This is shared equally among four speakers, so 60 \u00f7 4 = 15 minutes per speaker.",
+          "text": "We are given: \"I booked a room for 90 minutes. Set aside 12 minutes for setup and 18 for cleanup. Four speakers share the rest equally. How many minutes does each speaker get?\"\n\nInterpretation: The total time is 90 minutes. Setup and cleanup are set aside, so the remaining time is 90 - 12 - 18 = 60 minutes. This remaining time is shared equally among four speakers. So each speaker gets 60/4 = 15 minutes.\n\nThus answer: 15 minutes.\n\nBut let's double-check: \"Four speakers share the rest equally.\" So yes, 60 minutes divided by 4 = 15 minutes per speaker.\n\nSo final answer: 15 minutes.\n</think>\n\nEach speaker gets 15 minutes.\n\nThe total time is 90 minutes, with 12 minutes for setup and 18 minutes for cleanup. The remaining time is 90 \u2212 12 \u2212 18 = 60 minutes. This is shared equally among four speakers, so 60 \u00f7 4 = 15 minutes per speaker.",
+          "finished": true,
+          "generated_tokens": 247,
+          "prompt_tokens": 50,
+          "load_seconds": 0.0,
+          "service_seconds": 3.298064124996017,
+          "id": "remaining-time",
+          "identical_to_first": true
+        },
+        {
+          "release": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+          "bits": 16,
+          "attention_layer_19_visits": 1,
+          "answer": "The committee's orientation meeting will be held on May 7 in Cedar.",
+          "text": "First, the question is: \"The committee moved its orientation meeting from May 4 to May 7. The room is still Cedar. Write a one-sentence notice giving the new date and room.\"\n\nI need to write a one-sentence notice that includes the new date and the room. The original date was May 4, and it was moved to May 7. The room is still Cedar.\n\nSo, the new date is May 7, and the room is Cedar. I should combine these into a single sentence.\n\nPossible sentence: \"The committee's orientation meeting will be held on May 7 in Cedar.\"\n\nI should ensure it's concise and covers both the date and the room. Also, since it's a notice, I might include \"The committee\" for clarity, but the prompt doesn't specify if I should include it. The prompt says \"write a one-sentence notice,\" so I can include the subject.\n\nLet me think: The notice is for the committee, so it might be appropriate to include \"The committee\" in the sentence.\n\nFinal sentence: \"The committee's orientation meeting will be held on May 7 in Cedar.\"\n\nThat seems complete and covers both the new date and the room.\n</think>\n\nThe committee's orientation meeting will be held on May 7 in Cedar.",
+          "finished": true,
+          "generated_tokens": 272,
+          "prompt_tokens": 44,
+          "load_seconds": 0.0,
+          "service_seconds": 3.6281877500005066,
+          "id": "reschedule",
+          "identical_to_first": true
+        }
+      ]
+    },
+    {
+      "stream": false,
+      "reversed": true,
+      "process_seconds": 13.279986793000717,
+      "replies": [
+        {
+          "release": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+          "bits": 16,
+          "attention_layer_19_visits": 1,
+          "answer": "Based solely on the provided log:\n\n**Missing Information:**\n*   No repair date has been entered.\n*   No repair has been scheduled.\n\n**Answer:** The log indicates the pump was inspected in April but contains no information regarding a scheduled repair.",
+          "text": "Hmm, the user is asking for a maintenance log analysis with specific instructions. The log mentions an inspection in April but no repair date or repair schedule. The user wants a concise answer based only on the log and any missing information.\n\nOkay, the log clearly states the pump was inspected in April but lacks any repair details. The key missing elements are the repair date and whether a repair was scheduled. Since the log only records the inspection without any follow-up actions, the answer should reflect that the repair is not scheduled or documented.\n\nThe response should directly state the missing information without adding assumptions. Keeping it factual and to the point aligns with the user's request.\n</think>\n\nBased solely on the provided log:\n\n**Missing Information:**\n*   No repair date has been entered.\n*   No repair has been scheduled.\n\n**Answer:** The log indicates the pump was inspected in April but contains no information regarding a scheduled repair.",
+          "finished": true,
+          "generated_tokens": 190,
+          "prompt_tokens": 44,
+          "load_seconds": 0.5143895830042311,
+          "service_seconds": 2.551639042001625,
+          "id": "open-question",
+          "identical_to_first": true
+        },
+        {
+          "release": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+          "bits": 16,
+          "attention_layer_19_visits": 1,
+          "answer": "Each speaker gets 15 minutes.\n\nThe total time is 90 minutes, with 12 minutes for setup and 18 minutes for cleanup. The remaining time is 90 \u2212 12 \u2212 18 = 60 minutes. This is shared equally among four speakers, so 60 \u00f7 4 = 15 minutes per speaker.",
+          "text": "We are given: \"I booked a room for 90 minutes. Set aside 12 minutes for setup and 18 for cleanup. Four speakers share the rest equally. How many minutes does each speaker get?\"\n\nInterpretation: The total time is 90 minutes. Setup and cleanup are set aside, so the remaining time is 90 - 12 - 18 = 60 minutes. This remaining time is shared equally among four speakers. So each speaker gets 60/4 = 15 minutes.\n\nThus answer: 15 minutes.\n\nBut let's double-check: \"Four speakers share the rest equally.\" So yes, 60 minutes divided by 4 = 15 minutes per speaker.\n\nSo final answer: 15 minutes.\n</think>\n\nEach speaker gets 15 minutes.\n\nThe total time is 90 minutes, with 12 minutes for setup and 18 minutes for cleanup. The remaining time is 90 \u2212 12 \u2212 18 = 60 minutes. This is shared equally among four speakers, so 60 \u00f7 4 = 15 minutes per speaker.",
+          "finished": true,
+          "generated_tokens": 247,
+          "prompt_tokens": 50,
+          "load_seconds": 0.5018850839987863,
+          "service_seconds": 3.3246845829999074,
+          "id": "remaining-time",
+          "identical_to_first": true
+        },
+        {
+          "release": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+          "bits": 16,
+          "attention_layer_19_visits": 1,
+          "answer": "The committee's orientation meeting will be held on May 7 in Cedar.",
+          "text": "First, the question is: \"The committee moved its orientation meeting from May 4 to May 7. The room is still Cedar. Write a one-sentence notice giving the new date and room.\"\n\nI need to write a one-sentence notice that includes the new date and the room. The original date was May 4, and it was moved to May 7. The room is still Cedar.\n\nSo, the new date is May 7, and the room is Cedar. I should combine these into a single sentence.\n\nPossible sentence: \"The committee's orientation meeting will be held on May 7 in Cedar.\"\n\nI should ensure it's concise and covers both the date and the room. Also, since it's a notice, I might include \"The committee\" for clarity, but the prompt doesn't specify if I should include it. The prompt says \"write a one-sentence notice,\" so I can include the subject.\n\nLet me think: The notice is for the committee, so it might be appropriate to include \"The committee\" in the sentence.\n\nFinal sentence: \"The committee's orientation meeting will be held on May 7 in Cedar.\"\n\nThat seems complete and covers both the new date and the room.\n</think>\n\nThe committee's orientation meeting will be held on May 7 in Cedar.",
+          "finished": true,
+          "generated_tokens": 272,
+          "prompt_tokens": 44,
+          "load_seconds": 0.5026644169993233,
+          "service_seconds": 3.654770875000395,
+          "id": "reschedule",
+          "identical_to_first": true
+        }
+      ]
+    }
+  ],
+  "installed_module": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-demo-env-stream/lib/python3.12/site-packages/loopqwen/__init__.py",
+  "fresh_seconds": 26.60963791800168,
+  "stream_seconds": 21.47624516700307,
+  "identical_deliveries": true,
+  "passed_installed_threshold": false
+}
