@@ -126,6 +126,14 @@ def campaign(seed):
     def qualification():
         run("judge", "calibrate")
 
+    def practical():
+        grade("strong-q4")
+        run("compare", "strong-q4", "development")
+        run("coqa", "strong-q4")
+        name = f"preference-{seed}-2048" + arm.removeprefix(parent)
+        if (OUT / "scores/development/thinking/batch-8" / (name + ".json")).is_file():
+            run("compare", name, "development", "--control", "strong-q4")
+
     def interim_precision():
         if arm.endswith("-bf16"):
             grade(arm)
@@ -224,6 +232,7 @@ def campaign(seed):
         ("plain", lambda: budget("plain")),
         ("controls", controls),
         ("judge calibration", qualification),
+        ("larger local comparator", practical),
         ("independent fit replication", replicate),
     ):
         try:

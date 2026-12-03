@@ -1,6 +1,7 @@
 """Native batched generation with exact cohort pins and restartable per-batch receipts."""
 
 import argparse
+from contextlib import ExitStack
 from dataclasses import asdict
 import time
 from pathlib import Path
@@ -27,13 +28,19 @@ def serving_arm(name):
 
 
 def load_arm(name):
-    if name == "instruct-q4":
+    if name in {"instruct-q4", "strong-q4"}:
         from scripts.procedure_panel import Reader
 
-        reader = Reader("instruct-4bit")
-        pin = read(Path("research/experiments/projected-distillation-01.json"))[
-            "teacher"
-        ]
+        if name == "strong-q4":
+            reader = Reader("strong-4bit")
+            pin = read(Path("docs/measurements/procedure/strong-storage.json"))[
+                "upstream"
+            ]
+        else:
+            reader = Reader("instruct-4bit")
+            pin = read(Path("research/experiments/projected-distillation-01.json"))[
+                "teacher"
+            ]
         if reader.identity.split("/")[-2] != pin["sha256"]:
             raise ValueError("Instruction comparator differs from the frozen tutor")
         mx.eval(reader.text.parameters())
@@ -76,16 +83,31 @@ def run(arm, split, width=8, protocol="thinking"):
         group_budget = ("generalist-native-demonstrations", 1800)
     elif queued:
         group_budget = ("generalist-queued-service", 600)
-    with worker(
-        "eval",
-        f"generate-{arm}-{split}-{protocol}-b{width}",
-        root=OUT,
-        budgets=BUDGET,
-        group_budget=group_budget,
-    ) as guard:
+    elif arm == "strong-q4" and split == "development":
+        group_budget = ("generalist-strong-development", 900)
+    with (
+        worker(
+            "eval",
+            f"generate-{arm}-{split}-{protocol}-b{width}",
+            root=OUT,
+            budgets=BUDGET,
+            group_budget=group_budget,
+        ) as guard,
+        ExitStack() as resources,
+    ):
         start = time.monotonic()
+        if arm == "strong-q4":
+            from scripts.generalist_judge import judge_weights
+
+            resources.enter_context(judge_weights())
         model, tok, model_identity, bits, _ = load_arm(arm)
-        tok.eos_token_ids = [tok.eos_token_id, tok.encode("<|im_end|>")[0]]
+        stops = [
+            tok.encode(token, add_special_tokens=False)
+            for token in ("<|endoftext|>", "<|im_end|>")
+        ]
+        if stops != [[248044], [248046]]:
+            raise ValueError("Tokenizer differs from the registered stopping policy")
+        tok.eos_token_ids = [s[0] for s in stops]
         load_seconds = time.monotonic() - start
         identity = dict(
             model=model_identity,
