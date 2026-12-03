@@ -1,0 +1,98 @@
+"""Compare the effective learned matrices without confounding their factor bases."""
+
+import argparse
+
+import numpy as np
+from safetensors import safe_open
+
+from loopqwen.io import digest, read, save
+from scripts.generalist_fit import RELEASE
+from scripts.generalist_material import OUT
+
+
+def moments(a, b, c, d):
+    # Frobenius inner products of AB and CD, using only rank-by-rank products.
+    def inner(a, b, c, d):
+        return float(np.sum((a.T @ c) * (b @ d.T)))
+
+    return np.array([inner(a, b, a, b), inner(c, d, c, d), inner(a, b, c, d)])
+
+
+def metrics(sums):
+    a, b, dot = sums
+    return {
+        "first_frobenius": float(np.sqrt(a)),
+        "second_frobenius": float(np.sqrt(b)),
+        "cosine": float(dot / np.sqrt(a * b)) if a and b else None,
+        "difference_frobenius": float(np.sqrt(max(0, a + b - 2 * dot))),
+    }
+
+
+def compare(first, second):
+    paths = [RELEASE / (name + ".safetensors") for name in (first, second)]
+    hashes = [digest(path) for path in paths]
+    for path, sha in zip(paths, hashes, strict=True):
+        if read(path.with_suffix(".json"))["sha256"] != sha:
+            raise ValueError(path)
+    with (
+        safe_open(paths[0], framework="np") as left,
+        safe_open(paths[1], framework="np") as right,
+    ):
+        keys = set(left.keys())
+        stems = sorted(k.removesuffix(".lora_a") for k in keys if k.endswith(".lora_a"))
+        if keys != set(right.keys()) or keys != {
+            "gate",
+            *(site + suffix for site in stems for suffix in (".lora_a", ".lora_b")),
+        }:
+            raise ValueError("Different update sites")
+        per_layer = {}
+        per_site = {}
+        total = np.zeros(3)
+        checked = min(
+            stems,
+            key=lambda k: (
+                np.prod(left.get_slice(k + ".lora_a").get_shape()[:1])
+                * left.get_slice(k + ".lora_b").get_shape()[-1]
+            ),
+        )
+        for site in stems:
+            a, b, c, d = [
+                bank.get_tensor(site + suffix).astype(np.float64)
+                for bank in (left, right)
+                for suffix in (".lora_a", ".lora_b")
+            ]
+            # Generalist constructs each native LoRA with scale=2; fusion adds
+            # the transpose of 2*AB to the Linear weight.
+            m = 4 * moments(a, b, c, d)
+            if site == checked:
+                x, y = 2 * (a @ b), 2 * (c @ d)
+                dense = [np.vdot(x, x), np.vdot(y, y), np.vdot(x, y)]
+                np.testing.assert_allclose(m, dense, rtol=1e-8, atol=1e-12)
+            layer = site.split(".")[3]
+            per_layer.setdefault(layer, np.zeros(3))
+            per_layer[layer] += m
+            total += m
+            per_site[site] = metrics(m)
+        result = {
+            "first": first,
+            "second": second,
+            "hashes": hashes,
+            "scale": 2,
+            "gates": [
+                float(np.tanh(bank.get_tensor("gate").item())) for bank in (left, right)
+            ],
+            "joint": metrics(total),
+            "by_layer": {k: metrics(v) for k, v in per_layer.items()},
+            "sites": per_site,
+            "dense_reference_site": checked,
+            "scope": "Pre-quantization effective low-rank updates at the same physical sites. Concatenated matrices use Frobenius weighting. The additional attention visit shares its layer and has a separate reported nonlinear gate. Directional similarity does not establish response equivalence.",
+        }
+    save(OUT / "update-geometry" / (first + "-vs-" + second + ".json"), result)
+    print(first, second, len(per_site), result["joint"], result["gates"])
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser()
+    cli.add_argument("first")
+    cli.add_argument("second")
+    compare(**vars(cli.parse_args()))
