@@ -1,0 +1,92 @@
+{
+  "commit": "882a24a6f5501c459cffd3a69c484784e6ee4c45",
+  "inputs": 123,
+  "remote_preference_shards": {
+    "data/train-00000-of-00004.parquet": "1e786b456497a193affb29ae8fd489a05654e5fd5c02f2ca47f75679132590bb",
+    "data/train-00001-of-00004.parquet": "c56e2d9edb8c14688c63c3a5a906d445709ec6a197608a9b960308dc03e43044",
+    "data/train-00002-of-00004.parquet": "eedf3371b45a1ede30ba0faa365fef63e3a805cdee22ef55796df63adef6e204",
+    "data/train-00003-of-00004.parquet": "965b56670b72a7926fa6ee754868b4dd4ec941504dda2eed118d7226b58a111e"
+  },
+  "rebuilt": {
+    "training.jsonl": "9cc6ea657dca702518cad35a1c9d303c9dd138a412314ba91e9e36c8b4940832",
+    "distill.jsonl": "c1cb35975f3211ad0a0254b9fb02947aa2452952212df6d6602f301ab0cc22fc",
+    "trajectory.jsonl": "f11f3d8a40798963f143089eb5f9f9317b33c39eddee8ba57eaa6503dac6b4bb",
+    "preferences-train.jsonl": "5a00894f67d30166fa1960d637ae41d972990a008120085a1d2d3cdfe96abcc9",
+    "preferences-validation.jsonl": "2bfb4a7b20a18940b1c9b09904b20fb6fe5caf176fa298d86eecc888bc7bc84e",
+    "training-errors.json": "1122bb63b24441aeb1ae2354cb4fbabb03ccaa1c28fa8dad28b9d375568d24f2",
+    "seed-proposals.json": "c54e1ee3632bf04de1df880b2925882d2ea7fe33cd92fe6300f0a419e5772a36",
+    "verified-revision.jsonl": "7ff469f5443b4e030de50cd7e8487408c835a9ae6a79cbf95d31ebc788612259",
+    "verified-seed-pairs.json": "3c9034b63e67bc76907e5db9717f50534fc3b7bd48a65be01019d22a66ae26ca",
+    "development.json": "04b599672b39ea1c9546687f377d1c468b4840fc3e84d5f77014515dd0b4d62b",
+    "confirmation.json": "47c6b0d4e7316f4e2210462a5b9204e525d19bb86bdd2cdafdea4c34d8b70f59",
+    "transfer.json": "e3f71fea52cbddb2f45dfe36df0294272e2c2e1f692f3eb111fa6b24199713bb",
+    "field.json": "96c58d7db852a011b333577e09fcc36f7ffad1ab319a0efe117408f15ce09349",
+    "retention.json": "bb684bd91a3cc104ffcb9b1c78536260265d7180214858b6df7c93317f9d4d5d"
+  },
+  "costs": [
+    {
+      "module": "generalist_material",
+      "arguments": [],
+      "seconds": 12.711868749996938
+    },
+    {
+      "module": "generalist_panel",
+      "arguments": [],
+      "seconds": 2.8618240419964422
+    },
+    {
+      "module": "generalist_field",
+      "arguments": [],
+      "seconds": 1.9719613330016728
+    },
+    {
+      "module": "generalist_retention",
+      "arguments": [
+        "build"
+      ],
+      "seconds": 1.6505696669992176
+    },
+    {
+      "module": "generalist_distill_data",
+      "arguments": [],
+      "seconds": 5.388612125003419
+    },
+    {
+      "module": "generalist_pairs",
+      "arguments": [],
+      "seconds": 45.899467125003866
+    },
+    {
+      "module": "generalist_trajectory_data",
+      "arguments": [],
+      "seconds": 10.421317749998707
+    },
+    {
+      "module": "generalist_mine",
+      "arguments": [
+        "enroll"
+      ],
+      "seconds": 1.69717066600424
+    },
+    {
+      "module": "generalist_seed_proposals",
+      "arguments": [
+        "enroll"
+      ],
+      "seconds": 4.74087149999832
+    },
+    {
+      "module": "generalist_seed_proposals",
+      "arguments": [
+        "collect"
+      ],
+      "seconds": 0.8785662500013132
+    },
+    {
+      "module": "generalist_verified_revision_data",
+      "arguments": [],
+      "seconds": 1.618811000000278
+    }
+  ],
+  "scope": "Fresh checkout with pinned source inputs and tokenizer. Supplied committed native training predictions and their two parent deltas for identity checks. Reconstructed every enrolled training cohort and the deduplicated fitting stream; read pinned upstream preference shards for standing exclusions."
+}
