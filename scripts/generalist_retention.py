@@ -8,11 +8,12 @@ from pathlib import Path
 import mlx.core as mx
 import mlx.nn as nn
 from mlx_lm.tokenizer_utils import load
+
 from loopqwen.episodic import project
 from loopqwen.io import digest, read, save
 from loopqwen.model_loader import local_snapshot
+from scripts.generalist_evaluate import SUPERVISED_REPLICA, load_arm
 from scripts.generalist_fit import BUDGET
-from scripts.generalist_evaluate import load_arm
 from scripts.generalist_material import DATA, EXT, OUT, ROOT
 from scripts.middle_depth_budget import worker
 
@@ -80,11 +81,38 @@ def build():
     print(len(rows))
 
 
-def run(arm):
+def frozen_digest(arm, target):
+    selection = OUT / "selection/12031.json"
+    if not selection.exists():
+        return None
+    if arm == "base":
+        receipt = OUT / "selection/retention-requalification.json"
+        return read(receipt)["base"]["rerun"] if receipt.exists() else None
+    for candidate in read(selection)["arms"]:
+        if candidate["arm"] == arm and "measurement_hashes" in candidate:
+            return candidate["measurement_hashes"][str(target)]
+    return None
+
+
+def run(arm, repeat=False):
     data = DATA / "retention.json"
     if digest(data) != read(ROOT / "retention.json")["sha256"]:
         raise ValueError(data)
-    with worker("eval", "retention-" + arm, root=OUT, budgets=BUDGET) as guard:
+    target = OUT / "retention" / (arm + ".json")
+    expected = frozen_digest(arm, target)
+    if expected is not None and not repeat:
+        if not target.is_file() or digest(target) != expected:
+            raise ValueError(
+                "Retention receipt differs from the frozen first-seed selection"
+            )
+        print("Verified frozen retention", arm, expected)
+        return
+    if repeat:
+        target = OUT / "retention-repeat" / (arm + ".json")
+    budget = SUPERVISED_REPLICA if arm == "seed-28019-3072-q8" else None
+    with worker(
+        "eval", "retention-" + arm, root=OUT, budgets=BUDGET, group_budget=budget
+    ) as guard:
         model, _, identity, bits, recurrent = load_arm(arm)
         results = []
         for row in read(data):
@@ -134,7 +162,7 @@ def run(arm):
                 else None,
             )
         save(
-            OUT / "retention" / (arm + ".json"),
+            target,
             dict(weights=identity, bits=bits or 16, summary=summary, rows=results),
         )
         print(arm, summary, flush=True)
@@ -143,5 +171,10 @@ def run(arm):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("arm")
+    p.add_argument(
+        "--repeat",
+        action="store_true",
+        help="Remeasure in a separate receipt without changing frozen evidence",
+    )
     a = p.parse_args()
-    build() if a.arm == "build" else run(a.arm)
+    build() if a.arm == "build" else run(a.arm, a.repeat)

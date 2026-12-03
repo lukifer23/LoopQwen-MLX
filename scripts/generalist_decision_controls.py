@@ -32,6 +32,7 @@ def run_controls():
         run("retention", intermediate)
     except RuntimeError as exc:
         failed.append(str(exc))
+    reserved_grades = []
     for arm in (candidate, "base"):
         try:
             grade(arm, protocol)
@@ -46,10 +47,11 @@ def run_controls():
                 "--control-protocol",
                 "thinking",
             )
+            reserved_grades.append(arm)
             run("answer_reserve", arm)
         except RuntimeError as exc:
             failed.append(str(exc))
-    if not failed:
+    if len(reserved_grades) == 2:
         run("compare", candidate, "development", "--protocol", protocol)
     for arm in (candidate, "base"):
         try:

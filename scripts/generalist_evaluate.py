@@ -16,6 +16,9 @@ from scripts.generalist_material import DATA, OUT, ROOT
 from scripts.middle_depth_budget import worker
 
 
+SUPERVISED_REPLICA = ("generalist-supervised-replica", 180)
+
+
 def serving_arm(name):
     bits = (
         None
@@ -89,6 +92,12 @@ def run(arm, split, width=8, protocol="thinking"):
     group_budget = None
     if split == "training-errors" and protocol == "thinking-long":
         group_budget = ("generalist-native-demonstrations", 1800)
+    elif (
+        arm == "seed-28019-3072-q8"
+        and split == "development"
+        and protocol == "thinking"
+    ):
+        group_budget = SUPERVISED_REPLICA
     elif reserved:
         group_budget = ("generalist-answer-reservation", 900)
     elif queued:

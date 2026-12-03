@@ -203,13 +203,28 @@ def summarize(arm, protocol="thinking"):
     cohort = read(DATA / "finance-interventions.json")
     preds = {}
     batch_hashes = {}
+    model_identity = None
     seconds = {}
     for split in ("development", "finance-interventions"):
         path = OUT / "generation" / split / protocol / "batch-8" / arm
+        expected_cohort = pin["dev_sha256"] if split == "development" else pin["sha256"]
         observed = []
         seconds[split] = 0.0
         for p in sorted(path.glob("*.json")):
             batch = read(p)
+            ident = batch["identity"]
+            if (
+                ident["cohort"] != expected_cohort
+                or ident["protocol"] != protocol
+                or ident["width"] != 8
+            ):
+                raise ValueError(f"Different cohort or serving policy in {p}")
+            serving = (ident["model"], ident["quantization"], tuple(ident["stops"]))
+            if model_identity is not None and serving != model_identity:
+                raise ValueError(
+                    "Evidence interventions changed the model or stopping policy"
+                )
+            model_identity = serving
             batch_hashes[str(p)] = digest(p)
             seconds[split] += batch["batch_seconds"]
             for r in batch["rows"]:
