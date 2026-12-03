@@ -1,0 +1,249 @@
+{
+  "dataset": "7ff469f5443b4e030de50cd7e8487408c835a9ae6a79cbf95d31ebc788612259",
+  "planned_token_counts": {
+    "natural/everyday-conversations": {
+      "examples": 236,
+      "input_tokens": 11741,
+      "available_response_tokens": 211223,
+      "supervised_reasoning": 15104,
+      "supervised_answer_or_prose": 15081,
+      "teacher_distribution_targets": 0
+    },
+    "natural/grounded-reading": {
+      "examples": 236,
+      "input_tokens": 94872,
+      "available_response_tokens": 26848,
+      "supervised_reasoning": 14888,
+      "supervised_answer_or_prose": 1634,
+      "teacher_distribution_targets": 0
+    },
+    "natural/inference": {
+      "examples": 236,
+      "input_tokens": 11660,
+      "available_response_tokens": 4571,
+      "supervised_reasoning": 3541,
+      "supervised_answer_or_prose": 1024,
+      "teacher_distribution_targets": 0
+    },
+    "natural/prose-rehearsal": {
+      "examples": 235,
+      "input_tokens": 22560,
+      "available_response_tokens": 15040,
+      "supervised_reasoning": 0,
+      "supervised_answer_or_prose": 15040,
+      "teacher_distribution_targets": 15040
+    },
+    "natural/report-arithmetic": {
+      "examples": 235,
+      "input_tokens": 56586,
+      "available_response_tokens": 7206,
+      "supervised_reasoning": 5237,
+      "supervised_answer_or_prose": 1969,
+      "teacher_distribution_targets": 0
+    },
+    "natural/table-reasoning": {
+      "examples": 235,
+      "input_tokens": 112186,
+      "available_response_tokens": 149386,
+      "supervised_reasoning": 15040,
+      "supervised_answer_or_prose": 9263,
+      "teacher_distribution_targets": 0
+    },
+    "natural/worked-arithmetic": {
+      "examples": 235,
+      "input_tokens": 15955,
+      "available_response_tokens": 21776,
+      "supervised_reasoning": 13733,
+      "supervised_answer_or_prose": 1263,
+      "teacher_distribution_targets": 0
+    },
+    "natural/written-instructions": {
+      "examples": 235,
+      "input_tokens": 17063,
+      "available_response_tokens": 223367,
+      "supervised_reasoning": 15040,
+      "supervised_answer_or_prose": 15040,
+      "teacher_distribution_targets": 0
+    },
+    "chosen/checked-math": {
+      "examples": 50,
+      "input_tokens": 7342,
+      "available_response_tokens": 209,
+      "supervised_reasoning": 0,
+      "supervised_answer_or_prose": 209,
+      "teacher_distribution_targets": 0
+    },
+    "shared/checked-report": {
+      "examples": 5,
+      "input_tokens": 1532,
+      "available_response_tokens": 37,
+      "supervised_reasoning": 0,
+      "supervised_answer_or_prose": 37,
+      "teacher_distribution_targets": 0
+    },
+    "shared/grounded-inference": {
+      "examples": 56,
+      "input_tokens": 2712,
+      "available_response_tokens": 189,
+      "supervised_reasoning": 0,
+      "supervised_answer_or_prose": 189,
+      "teacher_distribution_targets": 0
+    },
+    "chosen/checked-report": {
+      "examples": 2,
+      "input_tokens": 430,
+      "available_response_tokens": 14,
+      "supervised_reasoning": 0,
+      "supervised_answer_or_prose": 14,
+      "teacher_distribution_targets": 0
+    },
+    "rejected/checked-math": {
+      "examples": 50,
+      "input_tokens": 7059,
+      "available_response_tokens": 209,
+      "supervised_reasoning": 0,
+      "supervised_answer_or_prose": 209,
+      "teacher_distribution_targets": 0
+    },
+    "rejected/checked-report": {
+      "examples": 2,
+      "input_tokens": 315,
+      "available_response_tokens": 14,
+      "supervised_reasoning": 0,
+      "supervised_answer_or_prose": 14,
+      "teacher_distribution_targets": 0
+    }
+  },
+  "actual_refit_seed": 12031,
+  "mode": "contrast",
+  "updates_verified": 2048,
+  "actual": {
+    "natural/everyday-conversations": {
+      "rows": 236,
+      "gradient_norm_median_before_clip": 3.7780860662460327,
+      "clipped": 236,
+      "optimizer_seconds": 301.1186239550443
+    },
+    "natural/grounded-reading": {
+      "rows": 236,
+      "gradient_norm_median_before_clip": 2.71254563331604,
+      "clipped": 203,
+      "optimizer_seconds": 144.8676617950041
+    },
+    "natural/inference": {
+      "rows": 236,
+      "gradient_norm_median_before_clip": 5.251085519790649,
+      "clipped": 236,
+      "optimizer_seconds": 28.34742100605945
+    },
+    "natural/prose-rehearsal": {
+      "rows": 235,
+      "gradient_norm_median_before_clip": 4.6035990715026855,
+      "clipped": 234,
+      "optimizer_seconds": 53.0038055760233
+    },
+    "natural/report-arithmetic": {
+      "rows": 235,
+      "gradient_norm_median_before_clip": 2.288998603820801,
+      "clipped": 182,
+      "optimizer_seconds": 75.30662290500186
+    },
+    "natural/table-reasoning": {
+      "rows": 235,
+      "gradient_norm_median_before_clip": 2.507402181625366,
+      "clipped": 235,
+      "optimizer_seconds": 359.45657296295394
+    },
+    "natural/worked-arithmetic": {
+      "rows": 235,
+      "gradient_norm_median_before_clip": 1.914817214012146,
+      "clipped": 234,
+      "optimizer_seconds": 51.91784075299074
+    },
+    "natural/written-instructions": {
+      "rows": 235,
+      "gradient_norm_median_before_clip": 4.031517505645752,
+      "clipped": 235,
+      "optimizer_seconds": 326.9989591670019
+    },
+    "chosen/checked-math": {
+      "rows": 50,
+      "gradient_norm_median_before_clip": 0.008502048905938864,
+      "clipped": 4,
+      "optimizer_seconds": 9.601910460980434,
+      "median_preupdate_logit_gap": 14.375
+    },
+    "shared/checked-report": {
+      "rows": 5,
+      "gradient_norm_median_before_clip": 46.761451721191406,
+      "clipped": 5,
+      "optimizer_seconds": 1.8359386250085663,
+      "median_preupdate_logit_gap": -4.375
+    },
+    "shared/grounded-inference": {
+      "rows": 56,
+      "gradient_norm_median_before_clip": 22.185620307922363,
+      "clipped": 43,
+      "optimizer_seconds": 5.511018498982594,
+      "median_preupdate_logit_gap": 1.0625
+    },
+    "chosen/checked-report": {
+      "rows": 2,
+      "gradient_norm_median_before_clip": 1.5210005640983582,
+      "clipped": 1,
+      "optimizer_seconds": 0.5116359579915297,
+      "median_preupdate_logit_gap": 11.8125
+    },
+    "rejected/checked-math": {
+      "rows": 50,
+      "gradient_norm_median_before_clip": 33.41056251525879,
+      "clipped": 50,
+      "optimizer_seconds": 9.240585379964614,
+      "median_preupdate_logit_gap": -4.4375
+    },
+    "rejected/checked-report": {
+      "rows": 2,
+      "gradient_norm_median_before_clip": 52.13393020629883,
+      "clipped": 2,
+      "optimizer_seconds": 0.40208479099237593,
+      "median_preupdate_logit_gap": -2.5
+    }
+  },
+  "fit_receipts": {
+    "docs/measurements/generalist/revision-fit/revision-contrast-12031-128.json": "1fa4795d09d855d311d38d56a27b7eb2dd74c3c14e584e897efa3cd8ec06bc5a",
+    "docs/measurements/generalist/revision-fit/revision-contrast-12031-256.json": "a6e612549bfc8dbd4c54b168700a14a3c6efec210cffe4b20ae77e6e9d0e93aa",
+    "docs/measurements/generalist/revision-fit/revision-contrast-12031-384.json": "3eeb34aa98e67225776ff76ce4188af361c81f60baa1f751fe8423df4a9940aa",
+    "docs/measurements/generalist/revision-fit/revision-contrast-12031-512.json": "d0c7b53851fb3acf7b4e8b630524d39beae196eeb6986202bceb9a943a107202",
+    "docs/measurements/generalist/revision-fit/revision-contrast-12031-640.json": "1068da01e5eb7b07ea616d1f0aa0ea82317772ac09ebb4ed251c5316f2c26cb9",
+    "docs/measurements/generalist/revision-fit/revision-contrast-12031-768.json": "1bffc33c02058df1e4e189e4be5da6adc944cfc8b9fc2f2a16b35eead9d553f0",
+    "docs/measurements/generalist/revision-fit/revision-contrast-12031-896.json": "4baa6ff48ec2fa7ea435e6e86061267a1028406bca1b7a1e934c1d13ae54743e",
+    "docs/measurements/generalist/revision-fit/revision-contrast-12031-1024.json": "08fcf0bb550f2be6a63652bffa49754b2b3b20165307ced76623ea63c4eb2a38",
+    "docs/measurements/generalist/revision-fit/revision-contrast-12031-1152.json": "7398e2d0a0ae39adc16096dc047e2d742ced6fa23307d17e0f26321c0aa0cf10",
+    "docs/measurements/generalist/revision-fit/revision-contrast-12031-1280.json": "b0ba7007814e5baaea535f4ec5d58d535e1dae08fd4fb97f8d551e75b45995b0",
+    "docs/measurements/generalist/revision-fit/revision-contrast-12031-1408.json": "69f62341fb9f1cdab507c82ad30b42c7c86ce66e25011ea3a9b19537b1d7e143",
+    "docs/measurements/generalist/revision-fit/revision-contrast-12031-1536.json": "355c9f47f721b1a69eae048eb1ac74b1d8b09d18e1d16bcec382a08e2ab52235",
+    "docs/measurements/generalist/revision-fit/revision-contrast-12031-1664.json": "4b07a10e063b5802a7af6857f10e985662ea5cb3f5ab80f89b9bf55fefa2843d",
+    "docs/measurements/generalist/revision-fit/revision-contrast-12031-1792.json": "719b74a0d7ebe71b22e0374d085af7092924baafe656c44db3b58b08cbe6511e",
+    "docs/measurements/generalist/revision-fit/revision-contrast-12031-1920.json": "3eb154f18f7b704b6740ec6335b000e9a355253accf5fed32b1fd2e8d26db2d4",
+    "docs/measurements/generalist/revision-fit/revision-contrast-12031-2048.json": "bf878041888e3adb23efe62541e6efab81d8416b81a1901a58e60362928fb26f"
+  },
+  "cumulative_optimizer_seconds": {
+    "128": 85.66322200199647,
+    "256": 178.7382795419835,
+    "384": 261.52817079501983,
+    "512": 345.9898669179747,
+    "640": 430.2331994940105,
+    "768": 515.2592689070079,
+    "896": 599.0937001600105,
+    "1024": 682.6755939910145,
+    "1152": 773.0133498700525,
+    "1280": 857.9910762840882,
+    "1408": 942.8206696210473,
+    "1536": 1030.3806470810523,
+    "1664": 1117.6216027030532,
+    "1792": 1199.8311193690533,
+    "1920": 1281.8940982480417,
+    "2048": 1368.1206818339997
+  },
+  "scope": "All counts follow the actual sampled positions and training order. Gradients are global parameter norms before clipping, after combining loss terms. Gap values use the first differing canonical-answer token at the original proposed prefix."
+}
