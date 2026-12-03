@@ -46,11 +46,13 @@ def evidence(arm):
     }
 
 
-def freeze(seed, precision):
+def freeze(seed, precision, *, require_all=False):
     result = OUT / "selection" / (str(seed) + ".json")
     design = digest(ROOT / "replication.md")
     if result.exists():
         old = read(result)
+        if require_all and any("missing" in row for row in old["arms"]):
+            raise ValueError("Frozen selection includes missing measurements")
         if old["registration"] != design or evidence(old["selected"]) != old["winner"]:
             raise ValueError("Frozen selection or its evidence differs")
         return old
@@ -65,6 +67,10 @@ def freeze(seed, precision):
         names.append(f"distilled-{seed}-4096-bf16")
     records = [evidence(n) for n in names]
     ready = [r for r in records if "missing" not in r]
+    if require_all and len(ready) != len(records):
+        raise ValueError(
+            "Early replication needs every first-seed selection measurement"
+        )
     if not ready:
         raise ValueError("No complete candidate measurements")
     winner = max(

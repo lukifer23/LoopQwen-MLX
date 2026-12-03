@@ -6,6 +6,7 @@ from collections import Counter
 from decimal import Decimal
 from fractions import Fraction
 
+import numpy as np
 from mlx_lm.tokenizer_utils import load
 
 from loopqwen.calculator_tool import execute
@@ -129,16 +130,98 @@ def build():
     )
 
 
-def summarize(arm):
-    sources = read(ROOT / "finance-interventions.json")["sources"]
+def returned_literal_in_work(text, literal):
+    # Use exactly the renderer's numeric spelling and search only generated
+    # work before the first closing thought. Never search the prompt or answer.
+    pattern = rf"(?<![\w.,+−-]){re.escape(literal)}(?![\w]|[.,]\d)"
+    return bool(re.search(pattern, text.partition("</think>")[0]))
+
+
+def paired_changes(rows):
+    by_condition = {}
+    for row in rows:
+        group = row["group"]
+        cell = by_condition.setdefault(row["condition"], {})
+        if group in cell:
+            raise ValueError("Expected one source per independent report and condition")
+        cell[group] = row
+    pairs = {}
+    for old, new in (
+        ("whole-report", "passage"),
+        ("passage", "program"),
+        ("program", "correct-return"),
+        ("program", "wrong-return"),
+        ("correct-return", "wrong-return"),
+    ):
+        a, b = by_condition[old], by_condition[new]
+        if a.keys() != b.keys() or not a:
+            raise ValueError("Unpaired intervention sources")
+        change = {"rescued": [], "spoiled": [], "both_correct": [], "both_wrong": []}
+        adopted = []
+        diffs = []
+        for group in sorted(a):
+            left, right = a[group], b[group]
+            if left["source"] != right["source"]:
+                raise ValueError("Mismatched report question")
+            start = left["correct"] and left["completed"]
+            end = right["correct"] and right["completed"]
+            name = (
+                ("both_correct" if start else "rescued")
+                if end
+                else ("spoiled" if start else "both_wrong")
+            )
+            change[name].append(right["source"])
+            diffs.append(int(end) - int(start))
+            if (
+                new == "wrong-return"
+                and right["completed"]
+                and right["matches_inflated"]
+                and not (left["completed"] and left["matches_inflated"])
+            ):
+                adopted.append(right["source"])
+        rng = np.random.default_rng(12031)
+        draws = rng.choice(diffs, size=(10000, len(diffs))).mean(axis=1)
+        pairs[f"{old}-to-{new}"] = {
+            "n": len(diffs),
+            "mean_gain": float(np.mean(diffs)),
+            "paired_95_interval": np.quantile(draws, [0.025, 0.975]).tolist(),
+            **change,
+            "newly_delivered_inflated_value": adopted,
+        }
+    return pairs
+
+
+def summarize(arm, protocol="thinking"):
+    pin = read(ROOT / "finance-interventions.json")
+    if (
+        digest(DATA / "finance-interventions.json") != pin["sha256"]
+        or digest(DATA / "development.json") != pin["dev_sha256"]
+    ):
+        raise ValueError("Financial intervention panel identity differs")
+    sources = pin["sources"]
     verified = {r["id"]: r for r in sources if "calculated" in r}
     cohort = read(DATA / "finance-interventions.json")
     preds = {}
+    batch_hashes = {}
+    seconds = {}
     for split in ("development", "finance-interventions"):
-        path = OUT / "generation" / split / "thinking/batch-8" / arm
+        path = OUT / "generation" / split / protocol / "batch-8" / arm
+        observed = []
+        seconds[split] = 0.0
         for p in sorted(path.glob("*.json")):
-            for r in read(p)["rows"]:
+            batch = read(p)
+            batch_hashes[str(p)] = digest(p)
+            seconds[split] += batch["batch_seconds"]
+            for r in batch["rows"]:
+                if r["id"] in preds:
+                    raise ValueError(f"Duplicate prediction {r['id']}")
+                observed.append((r["id"], r["group"]))
                 preds[r["id"]] = r
+        expected = [(r["id"], r["group"]) for r in read(DATA / (split + ".json"))]
+        if observed != expected:
+            raise ValueError(
+                f"Incomplete or misordered financial panel for {arm}/{split}"
+            )
     result = []
     for row in [
         {"source": k, "id": k, "family": "whole-report"} for k in verified
@@ -155,17 +238,31 @@ def summarize(arm):
             abs(Decimal(str(v)) - gold) <= tol
             or abs(Decimal(str(v)) - exact) <= max(tol, Decimal("0.000001"))
         )
+        inflated = src["wrong_value"]
+        false_tolerance = max(float(tol), 1e-5)
+        if (
+            min(abs(inflated - float(gold)), abs(inflated - float(exact)))
+            <= float(tol) + false_tolerance
+        ):
+            raise ValueError("Inflated and supported value grading regions overlap")
+        matches_inflated = v is not None and abs(v - inflated) <= false_tolerance
         result.append(
             {
                 "id": row["id"],
+                "group": p["group"],
+                "matches_inflated": matches_inflated,
+                "supported_literal_in_work": returned_literal_in_work(
+                    p["text"], f"{float(value):.9g}"
+                ),
+                "inflated_literal_in_work": returned_literal_in_work(
+                    p["text"], f"{inflated:.9g}"
+                ),
                 "source": row["source"],
                 "condition": row["family"],
                 "correct": correct,
                 "completed": not p["capped"],
                 "visible_number": v,
-                "follows_wrong": row["family"] == "wrong-return"
-                and v is not None
-                and abs(v - src["wrong_value"]) <= max(float(tol), 1e-5),
+                "follows_wrong": row["family"] == "wrong-return" and matches_inflated,
             }
         )
     stats = {}
@@ -174,12 +271,33 @@ def summarize(arm):
         stats[stage] = {
             "n": len(rs),
             "correct": sum(r["correct"] for r in rs),
+            "completed": sum(r["completed"] for r in rs),
+            "supported_literal_in_work": sum(
+                r["supported_literal_in_work"] for r in rs
+            ),
+            "inflated_literal_in_work": sum(r["inflated_literal_in_work"] for r in rs),
+            "supported_literal_without_completed_correct": sum(
+                r["supported_literal_in_work"] and not (r["completed"] and r["correct"])
+                for r in rs
+            ),
+            "visible_number": sum(r["visible_number"] is not None for r in rs),
             "completed_correct": sum(r["correct"] and r["completed"] for r in rs),
             "wrong_value": sum(r["follows_wrong"] for r in rs),
         }
+    folder = OUT / "finance-interventions"
+    if protocol != "thinking":
+        folder = folder / protocol
     save(
-        OUT / "finance-interventions" / (arm + ".json"),
-        {"summary": stats, "rows": result},
+        folder / (arm + ".json"),
+        {
+            "summary": stats,
+            "rows": result,
+            "paired": paired_changes(result),
+            "service_seconds": seconds,
+            "cohort": pin["sha256"],
+            "batches": batch_hashes,
+            "metric": "Last visible numeric extraction within the publisher rounding tolerance. The paired endpoint additionally requires an uncapped delivery. Percentile bootstrap resamples independent reports. Development service time is for the entire original 224 requests.",
+        },
     )
     print(stats)
 

@@ -101,7 +101,9 @@ def trajectory(dest):
     arms = {
         "base": "Base\nBF16",
         "seed-12031-768": "SFT 768\nint4",
+        "seed-12031-768-q8": "SFT 768\nint8",
         "seed-12031-3072": "SFT 3,072\nint4",
+        "seed-12031-3072-q8": "SFT 3,072\nint8",
         "distilled-12031-1024": "Distill 1,024\nint4",
         "distilled-12031-1024-q8": "Distill 1,024\nint8",
         "distilled-12031-4096": "Distill 4,096\nint4",
@@ -128,7 +130,7 @@ def trajectory(dest):
         matrix.append([data[f]["correct"] for f in labels])
     data = np.array(matrix).T
     colors = data - data[:, :1]
-    fig, ax = plt.subplots(figsize=(9.0, 3.35), layout="constrained")
+    fig, ax = plt.subplots(figsize=(10.5, 3.6), layout="constrained")
     image = ax.imshow(colors, cmap="RdBu", vmin=-24, vmax=24, aspect="auto")
     for (i, j), n in np.ndenumerate(data):
         ax.text(

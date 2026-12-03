@@ -54,12 +54,13 @@ def commands(logroot, receipt):
     return run, grade
 
 
-def campaign(seed):
+def campaign(seed, replica_fit_only=False):
     parent = f"distilled-{seed}-4096"
     arm = select(parent)
+    stage = f"{seed}-replica-fit" if replica_fit_only else str(seed)
     run, grade = commands(
-        Path("outputs/generalist-campaign") / str(seed),
-        OUT / "campaign" / (str(seed) + ".json"),
+        Path("outputs/generalist-campaign") / stage,
+        OUT / "campaign" / (stage + ".json"),
     )
 
     def preference():
@@ -153,7 +154,7 @@ def campaign(seed):
     def replicate():
         if seed != 12031:
             raise ValueError("The registered replication seeds are 12031 and 28019")
-        frozen = freeze(seed, arm.removeprefix(parent))
+        frozen = freeze(seed, arm.removeprefix(parent), require_all=replica_fit_only)
         first = frozen["selected"]
         release, _ = serving_arm(first)
         family, _, horizon = release.stem.split("-")
@@ -186,6 +187,8 @@ def campaign(seed):
         replica = first.replace(str(seed), str(second), 1)
         second_release, _ = serving_arm(replica)
         run("recovery", second_release.stem)
+        if replica_fit_only:
+            return
         grade(replica)
         run("compare", replica, "development")
         run("retention", replica)
@@ -216,6 +219,9 @@ def campaign(seed):
             run("evaluate", name, "field")
         for name in (first, replica):
             run("judge", "field", "--candidate", name)
+
+    if replica_fit_only:
+        return replicate()
 
     # Independent controls still execute if a measured candidate or a judge fails.
     failures = []
@@ -252,4 +258,9 @@ def campaign(seed):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--seed", type=int, default=12031)
-    campaign(p.parse_args().seed)
+    p.add_argument(
+        "--replica-fit-only",
+        action="store_true",
+        help="Fit the independently seeded frozen recipe without opening predictions.",
+    )
+    campaign(**vars(p.parse_args()))
