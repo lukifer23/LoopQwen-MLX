@@ -99,12 +99,51 @@ def campaign(phase):
             {"weights": weights, "measurements": {str(p): digest(p) for p in paths}},
         )
 
+    def practical_readers():
+        # Both controls were already enrolled in the original campaign.
+        # All later candidates reuse these complete native outputs.
+        if (
+            read(OUT / "controls/instruct-template.json")[
+                "identical_templates_for_requests"
+            ]
+            != 224
+        ):
+            raise ValueError(
+                "Instruction reader requires a separate native-template panel"
+            )
+        for control in ("base-q8", "instruct-q4"):
+            grade(control)
+            for candidate in (
+                "preference-12031-2048-q8",
+                "average-seed-3072-q8",
+                arm_name("contrast", 12031),
+                arm_name("preserve", 12031),
+            ):
+                if (
+                    OUT / "scores/development/thinking/batch-8" / (candidate + ".json")
+                ).is_file():
+                    run("compare", candidate, "development", "--control", control)
+
+    if phase == "practical":
+        practical_readers()
+        return
     if phase in ("serve-contrast", "serve-preserve"):
         mode = phase.removeprefix("serve-")
         name = arm_name(mode, 12031)
         if not (RELEASE / (name.removesuffix("-q8") + ".safetensors")).exists():
             raise ValueError("A full fitted release is required for development")
         evaluate(name, 12031)
+        if phase == "serve-contrast":
+            try:
+                practical_readers()
+            except RuntimeError as exc:
+                save(
+                    folder / "practical-incomplete.json",
+                    {
+                        "error": str(exc),
+                        "retry": "python -m scripts.generalist_revision_campaign practical",
+                    },
+                )
         return
     if phase == "fit":
         for mode in ("contrast", "preserve"):
@@ -190,6 +229,13 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument(
         "phase",
-        choices=("fit", "serve-contrast", "serve-preserve", "evaluate", "replicate"),
+        choices=(
+            "fit",
+            "serve-contrast",
+            "serve-preserve",
+            "practical",
+            "evaluate",
+            "replicate",
+        ),
     )
     campaign(cli.parse_args().phase)
