@@ -1,5 +1,5 @@
 {
-  "commit": "75bf10c64b6eb8b0fb27d803f67c02e42bb4a92b",
+  "commit": "fadbb5e646f0ca5b5ceb792d2640e47115d658c0",
   "score_environment": {
     "lm_eval": "0.4.13",
     "langdetect": "1.0.9",
@@ -33,6 +33,10 @@
     "docs/measurements/generalist/content/development/thinking/procedure-transfer-12031-q8.json": "11248b3fe38a2d4382f069688cb98ff515cd2f6f1f035d6950fdaffb555694bf",
     "docs/measurements/generalist/scores/development/thinking/batch-8/procedure-exact-12031-q8.json": "b1c0cd847b30fc669a783ccf89a9ca8eb4db8dc8cafb1d64908ea5ef8977441e",
     "docs/measurements/generalist/content/development/thinking/procedure-exact-12031-q8.json": "23c94eadc70c007b27d6565adfe7f081d97ea04d0cacb2e4494f672a88e76d27",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/trajectory-answer-12031-512-q8.json": "024323383621a09efd5260d93ab6dfb26193f28a2553e8f1d0e669032c1ca975",
+    "docs/measurements/generalist/content/development/thinking/trajectory-answer-12031-512-q8.json": "62bf40a4acc611d705cc1b73b47d7bbcf1c28deb2f366d7d6d57283709f677f0",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/trajectory-full-12031-512-q8.json": "e8a7525087f0999175812b73582770b287fcffb47380166804c8a9791d9931f3",
+    "docs/measurements/generalist/content/development/thinking/trajectory-full-12031-512-q8.json": "e1cb5f50770a46b8673f4d7d2715f11e52c8270be74dae26af5c685603841eea",
     "docs/measurements/generalist/scores/development/thinking/batch-8/preference-28019-2048-q8.json": "447217fe8c2e415addbc46530374164627a90fd6c5cc946c679b1f5ce00f7a8c",
     "docs/measurements/generalist/content/development/thinking/preference-28019-2048-q8.json": "b320933cb80b91ec80a71935e61a8461904dca07234801f71461fcbd12650225",
     "docs/measurements/generalist/comparison/development/thinking/base-q8.json": "ffa13b000357b63f8bc9d72c657803432619cfbd24cbe091afa965767ab5e6ce",
@@ -43,6 +47,8 @@
     "docs/measurements/generalist/comparison/development/thinking/revision-preserve-12031-2048-q8.json": "19e8a0ff008ade23babacc60146f4d29b1a2b0c3bd6fe10bda9140c4c0462457",
     "docs/measurements/generalist/comparison/development/thinking/procedure-transfer-12031-q8.json": "97f26dbf2d12a98d0e4f15a24d5c3c0dfb7923c86ddbf5869ad77d1f1fdc5184",
     "docs/measurements/generalist/comparison/development/thinking/procedure-exact-12031-q8.json": "cb41dd46263f9966b9e8c5ae4027cf47fda73d2fa36136b9ca8679f810c81ada",
+    "docs/measurements/generalist/comparison/development/thinking/trajectory-answer-12031-512-q8.json": "c985edac9720179f8ac04f2ddf3ba79f081ebd717b0cc8fe5df8fbe8e9d86bc5",
+    "docs/measurements/generalist/comparison/development/thinking/trajectory-full-12031-512-q8.json": "50304c46efede774e98808622921a99b33d27440e14f071c936e62645c7daebf",
     "docs/measurements/generalist/comparison/development/thinking/preference-28019-2048-q8.json": "abd1daffbc3d2cd94222ebe7a3f9dfe46c3afcdacb13801530e60a2de7b02f7a",
     "docs/measurements/generalist/comparison/development/thinking/revision-contrast-12031-2048-q8-vs-preference-12031-2048-q8.json": "02a2b9d95ef23db0b16a0e976ac2f99eefe36d182764b704c3afd930890aef5d",
     "docs/measurements/generalist/comparison/development/thinking/revision-preserve-12031-2048-q8-vs-preference-12031-2048-q8.json": "90cb8247e1bc81d269565f1897b7c576376d774949c00d521e01eb96351c92f8",
@@ -54,6 +60,7 @@
     "docs/measurements/generalist/comparison/development/thinking/procedure-exact-12031-q8-vs-procedure-transfer-12031-q8.json": "237db9a7c096978de6512e75b61a3db075eda5bdc602def19f243092a68c77a3",
     "docs/measurements/generalist/comparison/development/thinking/preference-28019-2048-q8-vs-preference-12031-2048-q8.json": "b0930d2621dfcd20e4dc1ad1d1299ce338582f77090618089dcbd5c3f503d8b5",
     "docs/measurements/generalist/comparison/development/thinking/preference-28019-2048-q8-vs-base-q8.json": "a68ce29f10ca205ebc171ed9c0d89f4cddc6cf1d646d4d5b56e21c0e418256a9",
+    "docs/measurements/generalist/comparison/development/thinking/trajectory-full-12031-512-q8-vs-trajectory-answer-12031-512-q8.json": "e8e0b69ee93c603b01e309ff88c2c140b958a6f1fac5d9356cc29772c38a80a9",
     "docs/measurements/generalist/replication/thinking/preference-12031-2048-q8-and-preference-28019-2048-q8.json": "4b0ac5e87b8ecc167a20f05d30c4399375b95de0927a7c5a0b302ea9bc9c761f",
     "docs/measurements/generalist/replication/thinking/preference-12031-2048-q8-and-preference-28019-2048-q8-source-disjoint-lineages.json": "ea20414432f15eb5423a0d4cea0dfaba4a0b6cc174b07cdb470728cd9ed6fca2",
     "docs/measurements/generalist/scores/development/thinking-long/batch-8/base.json": "61f6b81bc6f6e4e39cd8f38ed026ddb89d121ea6ab865dae574cf7cbdce70f7a",
@@ -105,18 +112,19 @@
     "adapters/generalist/procedure-exact-12031.json": "597fc010bca5bf69927c07883e30d89dba6040526497389ea547d3d5a56e1def",
     "adapters/generalist/procedure-exact-12031.safetensors": "d88a373eba049351f93c72cd3fc28702fbb53bd010d409b15f7e12adf587b7ca",
     "docs/measurements/generalist/procedure-transfer/exact-result.json": "b8a619ae4f3363effe09d4777ec5281993fe512178aa23182d43438890f23248",
-    "paper/generalist/practical-readers.pdf": "9901fa3325615e61dda43703c195d0711d919840f428caf0273d9ab4e232f9f3"
+    "paper/generalist/practical-readers.pdf": "9901fa3325615e61dda43703c195d0711d919840f428caf0273d9ab4e232f9f3",
+    "paper/generalist/trajectory-512-objectives.pdf": "b1fffa1065feeafe6ade68669fba37fa8b7d658b143ed4dc91b79fb05ca8fc7b"
   },
   "commands": [
     {
       "module": "generalist_material",
       "arguments": [],
-      "seconds": 12.860912249998364
+      "seconds": 12.334592000006523
     },
     {
       "module": "generalist_panel",
       "arguments": [],
-      "seconds": 2.932323875000293
+      "seconds": 2.855610375001561
     },
     {
       "stage": "score",
@@ -126,7 +134,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 2.667165874998318
+      "seconds": 2.813263250005548
     },
     {
       "stage": "content",
@@ -136,7 +144,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 0.7613114590058103
+      "seconds": 0.7574186670026393
     },
     {
       "stage": "score",
@@ -146,7 +154,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 2.540360959006648
+      "seconds": 2.406367625000712
     },
     {
       "stage": "content",
@@ -156,7 +164,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 0.7375004580026143
+      "seconds": 0.7558469999930821
     },
     {
       "stage": "score",
@@ -166,7 +174,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 2.6172654169931775
+      "seconds": 2.422685792000266
     },
     {
       "stage": "content",
@@ -176,7 +184,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 0.8137560420000227
+      "seconds": 0.752521667003748
     },
     {
       "stage": "score",
@@ -186,7 +194,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 2.653590207999514
+      "seconds": 2.3870000839960994
     },
     {
       "stage": "content",
@@ -196,7 +204,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 0.8229733330008457
+      "seconds": 0.7426760840025963
     },
     {
       "stage": "score",
@@ -206,7 +214,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 2.5796175409996067
+      "seconds": 2.451619583000138
     },
     {
       "stage": "content",
@@ -216,7 +224,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 0.7802687500006869
+      "seconds": 0.7629239589950885
     },
     {
       "stage": "score",
@@ -226,7 +234,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 2.5283354169951053
+      "seconds": 2.596077082998818
     },
     {
       "stage": "content",
@@ -236,7 +244,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 0.7512870409991592
+      "seconds": 0.7846189999982016
     },
     {
       "stage": "score",
@@ -246,7 +254,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 2.567738666002697
+      "seconds": 2.5516168329995708
     },
     {
       "stage": "content",
@@ -256,7 +264,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 0.8184460000047693
+      "seconds": 0.7788494579945109
     },
     {
       "stage": "score",
@@ -266,7 +274,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 2.5157968330022413
+      "seconds": 2.56872954100254
     },
     {
       "stage": "content",
@@ -276,7 +284,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 0.7615762499990524
+      "seconds": 0.8019345829961821
     },
     {
       "stage": "score",
@@ -286,7 +294,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 2.524149791999662
+      "seconds": 2.339629791000334
     },
     {
       "stage": "content",
@@ -296,7 +304,47 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 0.7850792079989333
+      "seconds": 0.7234049580001738
+    },
+    {
+      "stage": "score",
+      "arguments": [
+        "trajectory-answer-12031-512-q8",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 2.301894917000027
+    },
+    {
+      "stage": "content",
+      "arguments": [
+        "trajectory-answer-12031-512-q8",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 0.7371658339980058
+    },
+    {
+      "stage": "score",
+      "arguments": [
+        "trajectory-full-12031-512-q8",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 2.400027374998899
+    },
+    {
+      "stage": "content",
+      "arguments": [
+        "trajectory-full-12031-512-q8",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 0.7397496670018882
     },
     {
       "stage": "score",
@@ -306,7 +354,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 2.6717013330053305
+      "seconds": 2.426179082998715
     },
     {
       "stage": "content",
@@ -316,7 +364,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 0.7962539579966688
+      "seconds": 0.7573321249947185
     },
     {
       "stage": "compare",
@@ -328,7 +376,7 @@
         "--control",
         "base"
       ],
-      "seconds": 0.7910549170046579
+      "seconds": 0.7822345829990809
     },
     {
       "stage": "compare",
@@ -340,7 +388,7 @@
         "--control",
         "base"
       ],
-      "seconds": 0.8388259999992442
+      "seconds": 0.7688012080034241
     },
     {
       "stage": "compare",
@@ -352,7 +400,7 @@
         "--control",
         "base"
       ],
-      "seconds": 0.8495539580035256
+      "seconds": 0.7704787090042373
     },
     {
       "stage": "compare",
@@ -364,7 +412,7 @@
         "--control",
         "base"
       ],
-      "seconds": 0.8706829999937327
+      "seconds": 0.7733395830000518
     },
     {
       "stage": "compare",
@@ -376,7 +424,7 @@
         "--control",
         "base"
       ],
-      "seconds": 0.8261992919942713
+      "seconds": 0.7740592080008355
     },
     {
       "stage": "compare",
@@ -388,7 +436,7 @@
         "--control",
         "base"
       ],
-      "seconds": 0.8698689580050996
+      "seconds": 0.7701233330008108
     },
     {
       "stage": "compare",
@@ -400,7 +448,7 @@
         "--control",
         "base"
       ],
-      "seconds": 0.8614524160002475
+      "seconds": 0.7875173329957761
     },
     {
       "stage": "compare",
@@ -412,7 +460,31 @@
         "--control",
         "base"
       ],
-      "seconds": 0.7900199590003467
+      "seconds": 0.7717288749990985
+    },
+    {
+      "stage": "compare",
+      "arguments": [
+        "trajectory-answer-12031-512-q8",
+        "development",
+        "--protocol",
+        "thinking",
+        "--control",
+        "base"
+      ],
+      "seconds": 0.7710668330037151
+    },
+    {
+      "stage": "compare",
+      "arguments": [
+        "trajectory-full-12031-512-q8",
+        "development",
+        "--protocol",
+        "thinking",
+        "--control",
+        "base"
+      ],
+      "seconds": 0.8163124169950606
     },
     {
       "stage": "compare",
@@ -424,7 +496,7 @@
         "--control",
         "base"
       ],
-      "seconds": 0.7951758750059525
+      "seconds": 0.7968887500028359
     },
     {
       "stage": "compare",
@@ -436,7 +508,7 @@
         "--control",
         "preference-12031-2048-q8"
       ],
-      "seconds": 0.8375722090058844
+      "seconds": 0.7954860419995384
     },
     {
       "stage": "compare",
@@ -448,7 +520,7 @@
         "--control",
         "preference-12031-2048-q8"
       ],
-      "seconds": 0.8554817920012283
+      "seconds": 0.7972767920000479
     },
     {
       "stage": "compare",
@@ -460,7 +532,7 @@
         "--control",
         "revision-preserve-12031-2048-q8"
       ],
-      "seconds": 0.8385629580006935
+      "seconds": 0.8003277910029283
     },
     {
       "stage": "compare",
@@ -472,7 +544,7 @@
         "--control",
         "preference-12031-2048-q8"
       ],
-      "seconds": 0.8206486250055605
+      "seconds": 0.8128555410003173
     },
     {
       "stage": "compare",
@@ -484,7 +556,7 @@
         "--control",
         "instruct-q4"
       ],
-      "seconds": 0.7926637079945067
+      "seconds": 0.8060853339993628
     },
     {
       "stage": "compare",
@@ -496,7 +568,7 @@
         "--control",
         "base-q8"
       ],
-      "seconds": 0.7996844160006731
+      "seconds": 0.8088372079946566
     },
     {
       "stage": "compare",
@@ -508,7 +580,7 @@
         "--control",
         "preference-12031-2048-q8"
       ],
-      "seconds": 0.7708297499993932
+      "seconds": 0.8132065829995554
     },
     {
       "stage": "compare",
@@ -520,7 +592,7 @@
         "--control",
         "procedure-transfer-12031-q8"
       ],
-      "seconds": 0.8317598749999888
+      "seconds": 0.8114900000000489
     },
     {
       "stage": "compare",
@@ -532,7 +604,7 @@
         "--control",
         "preference-12031-2048-q8"
       ],
-      "seconds": 0.8352531670025201
+      "seconds": 0.8083502500012401
     },
     {
       "stage": "compare",
@@ -544,7 +616,19 @@
         "--control",
         "base-q8"
       ],
-      "seconds": 0.7672432079998543
+      "seconds": 0.8106508749988279
+    },
+    {
+      "stage": "compare",
+      "arguments": [
+        "trajectory-full-12031-512-q8",
+        "development",
+        "--protocol",
+        "thinking",
+        "--control",
+        "trajectory-answer-12031-512-q8"
+      ],
+      "seconds": 0.8052709999974468
     },
     {
       "stage": "seed_comparison",
@@ -554,7 +638,7 @@
         "--protocol",
         "thinking"
       ],
-      "seconds": 0.8351092500015511
+      "seconds": 0.8299387080041924
     },
     {
       "stage": "seed_comparison",
@@ -565,7 +649,7 @@
         "thinking",
         "--lineage-sensitivity"
       ],
-      "seconds": 0.8636967499987804
+      "seconds": 0.8080097919955733
     },
     {
       "stage": "score",
@@ -575,7 +659,7 @@
         "--protocol",
         "thinking-long"
       ],
-      "seconds": 2.68620212499809
+      "seconds": 2.332289917001617
     },
     {
       "stage": "content",
@@ -585,7 +669,7 @@
         "--protocol",
         "thinking-long"
       ],
-      "seconds": 0.824279624997871
+      "seconds": 0.7429120409942698
     },
     {
       "stage": "score",
@@ -595,7 +679,7 @@
         "--protocol",
         "thinking-long"
       ],
-      "seconds": 2.5685734579965356
+      "seconds": 2.3299206250012503
     },
     {
       "stage": "content",
@@ -605,7 +689,7 @@
         "--protocol",
         "thinking-long"
       ],
-      "seconds": 0.8044698750018142
+      "seconds": 0.7590717499988386
     },
     {
       "stage": "score",
@@ -615,7 +699,7 @@
         "--protocol",
         "thinking-long"
       ],
-      "seconds": 2.5847853329978534
+      "seconds": 2.458303209001315
     },
     {
       "stage": "content",
@@ -625,7 +709,7 @@
         "--protocol",
         "thinking-long"
       ],
-      "seconds": 0.8064287079978385
+      "seconds": 0.7622904580057366
     },
     {
       "stage": "score",
@@ -635,7 +719,7 @@
         "--protocol",
         "thinking-long"
       ],
-      "seconds": 2.5815664580004523
+      "seconds": 2.4368052080026246
     },
     {
       "stage": "content",
@@ -645,7 +729,7 @@
         "--protocol",
         "thinking-long"
       ],
-      "seconds": 0.8102039169971249
+      "seconds": 0.7470628340015537
     },
     {
       "stage": "score",
@@ -655,7 +739,7 @@
         "--protocol",
         "thinking-long"
       ],
-      "seconds": 2.5998637919983594
+      "seconds": 2.4095399580037338
     },
     {
       "stage": "content",
@@ -665,7 +749,7 @@
         "--protocol",
         "thinking-long"
       ],
-      "seconds": 0.7509965829958674
+      "seconds": 0.7445529579999857
     },
     {
       "stage": "compare",
@@ -677,7 +761,7 @@
         "--control",
         "base"
       ],
-      "seconds": 0.8327911670057802
+      "seconds": 0.8100551669995184
     },
     {
       "stage": "compare",
@@ -689,7 +773,7 @@
         "--control",
         "base"
       ],
-      "seconds": 0.9084181660000468
+      "seconds": 0.826793665997684
     },
     {
       "stage": "compare",
@@ -701,7 +785,7 @@
         "--control",
         "base"
       ],
-      "seconds": 0.7714533339967602
+      "seconds": 0.8171759580000071
     },
     {
       "stage": "compare",
@@ -713,7 +797,7 @@
         "--control",
         "base"
       ],
-      "seconds": 0.8311033330028295
+      "seconds": 0.8321690410011797
     },
     {
       "stage": "compare",
@@ -725,7 +809,7 @@
         "--control",
         "preference-12031-2048-q8"
       ],
-      "seconds": 0.8512873749932623
+      "seconds": 0.8358409159991425
     },
     {
       "stage": "compare",
@@ -737,7 +821,7 @@
         "--control",
         "preference-12031-2048-q8"
       ],
-      "seconds": 0.8384623750025639
+      "seconds": 0.8283585419994779
     },
     {
       "stage": "compare",
@@ -749,7 +833,7 @@
         "--control",
         "revision-preserve-12031-2048-q8"
       ],
-      "seconds": 0.840954374994908
+      "seconds": 0.8321022079981049
     },
     {
       "stage": "compare",
@@ -761,7 +845,7 @@
         "--control",
         "preference-12031-2048-q8"
       ],
-      "seconds": 0.7749659999972209
+      "seconds": 0.8502609580027638
     },
     {
       "stage": "seed_comparison",
@@ -771,7 +855,7 @@
         "--protocol",
         "thinking-long"
       ],
-      "seconds": 0.7679833750007674
+      "seconds": 0.8556640830065589
     },
     {
       "stage": "seed_comparison",
@@ -782,7 +866,7 @@
         "thinking-long",
         "--lineage-sensitivity"
       ],
-      "seconds": 0.8128724169946508
+      "seconds": 0.8112349579969305
     },
     {
       "stage": "score",
@@ -792,7 +876,7 @@
         "--protocol",
         "native-direct"
       ],
-      "seconds": 2.57921808300307
+      "seconds": 2.5860628750015167
     },
     {
       "stage": "content",
@@ -802,7 +886,7 @@
         "--protocol",
         "native-direct"
       ],
-      "seconds": 0.8073545829975046
+      "seconds": 0.7956879999983357
     },
     {
       "stage": "score",
@@ -812,7 +896,7 @@
         "--protocol",
         "native-direct"
       ],
-      "seconds": 2.6373739580012625
+      "seconds": 2.3976449170004344
     },
     {
       "stage": "content",
@@ -822,7 +906,7 @@
         "--protocol",
         "native-direct"
       ],
-      "seconds": 0.8212111659959191
+      "seconds": 0.7354812499979744
     },
     {
       "stage": "score",
@@ -832,7 +916,7 @@
         "--protocol",
         "native-direct"
       ],
-      "seconds": 2.582944124995265
+      "seconds": 2.258571958001994
     },
     {
       "stage": "content",
@@ -842,7 +926,7 @@
         "--protocol",
         "native-direct"
       ],
-      "seconds": 0.7729306250039372
+      "seconds": 0.7519630419992609
     },
     {
       "stage": "compare",
@@ -854,7 +938,7 @@
         "--control",
         "base"
       ],
-      "seconds": 0.7622195000003558
+      "seconds": 0.7766344999981811
     },
     {
       "stage": "compare",
@@ -866,7 +950,7 @@
         "--control",
         "base"
       ],
-      "seconds": 0.7581196250030189
+      "seconds": 0.7727692500047851
     },
     {
       "stage": "compare",
@@ -878,7 +962,7 @@
         "--control",
         "instruct-q4"
       ],
-      "seconds": 0.7708159169997089
+      "seconds": 0.7734017920010956
     },
     {
       "stage": "compare",
@@ -892,7 +976,7 @@
         "--control-protocol",
         "thinking"
       ],
-      "seconds": 0.7648105409971322
+      "seconds": 0.7803135829963139
     },
     {
       "stage": "compare",
@@ -906,7 +990,7 @@
         "--control-protocol",
         "thinking"
       ],
-      "seconds": 0.7596392080013175
+      "seconds": 0.7658060000030673
     },
     {
       "stage": "compare",
@@ -920,7 +1004,7 @@
         "--control-protocol",
         "thinking"
       ],
-      "seconds": 0.7873381249955855
+      "seconds": 0.774116166998283
     },
     {
       "stage": "compare",
@@ -932,7 +1016,7 @@
         "--control-protocol",
         "native-direct"
       ],
-      "seconds": 0.7867813749980996
+      "seconds": 0.785704458001419
     },
     {
       "stage": "compare",
@@ -944,14 +1028,14 @@
         "--control-protocol",
         "native-direct"
       ],
-      "seconds": 0.7821064579984522
+      "seconds": 0.7769347499997821
     },
     {
       "stage": "allowance",
       "arguments": [
         "preference-12031-2048-q8"
       ],
-      "seconds": 2.9182329999966896
+      "seconds": 2.9648018750012852
     },
     {
       "stage": "allowance",
@@ -960,7 +1044,7 @@
         "--against",
         "preference-12031-2048-q8"
       ],
-      "seconds": 2.902892209000129
+      "seconds": 3.1143855420014006
     },
     {
       "stage": "allowance",
@@ -969,54 +1053,54 @@
         "--against",
         "preference-12031-2048-q8"
       ],
-      "seconds": 2.9102558750018943
+      "seconds": 3.1545629579995875
     },
     {
       "stage": "procedure_transfer",
       "arguments": [
         "cohort"
       ],
-      "seconds": 0.8525136250027572
+      "seconds": 0.8789653329949942
     },
     {
       "stage": "procedure_transfer",
       "arguments": [
         "merge"
       ],
-      "seconds": 0.8975483330068528
+      "seconds": 0.9325910409970675
     },
     {
       "stage": "procedure_evaluation",
       "arguments": [
         "report"
       ],
-      "seconds": 0.819302042000345
+      "seconds": 0.8562364999961574
     },
     {
       "stage": "procedure_evaluation",
       "arguments": [
         "first-station"
       ],
-      "seconds": 0.7564392909989692
+      "seconds": 0.7976050420038518
     },
     {
       "stage": "rule_overlap",
       "arguments": [],
-      "seconds": 0.8548849159997189
+      "seconds": 0.9076885419999599
     },
     {
       "stage": "procedure_exact",
       "arguments": [
         "merge"
       ],
-      "seconds": 0.818885542001226
+      "seconds": 0.8689591670045047
     },
     {
       "stage": "procedure_evaluation",
       "arguments": [
         "report-exact"
       ],
-      "seconds": 0.8222093750009662
+      "seconds": 0.8692717080048169
     },
     {
       "stage": "figure",
@@ -1024,7 +1108,15 @@
         "practical",
         "paper/generalist/practical-readers.pdf"
       ],
-      "seconds": 1.0438462499951129
+      "seconds": 1.1117234580015065
+    },
+    {
+      "stage": "figure",
+      "arguments": [
+        "trajectory-512-objectives",
+        "paper/generalist/trajectory-512-objectives.pdf"
+      ],
+      "seconds": 1.0283605420045205
     }
   ],
   "matplotlib": "3.11.2",
@@ -1039,6 +1131,8 @@
       "revision-preserve-12031-2048-q8",
       "procedure-transfer-12031-q8",
       "procedure-exact-12031-q8",
+      "trajectory-answer-12031-512-q8",
+      "trajectory-full-12031-512-q8",
       "preference-28019-2048-q8"
     ],
     "thinking-long": [
