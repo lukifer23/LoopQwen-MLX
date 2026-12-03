@@ -302,7 +302,7 @@ def run(
             "scripts",
             "research/diagnostics/generalist",
             "docs/measurements/middle-depth/standard-five",
-            *(["experiments", "research/experiments"] if calculator_inputs else []),
+            *(["experiments", "research/experiments"] if calculator_inputs or delivery_inputs else []),
             *(
                 [
                     "research/sources/" + name
