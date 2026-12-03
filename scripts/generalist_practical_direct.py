@@ -4,13 +4,13 @@ import argparse
 from pathlib import Path
 
 from loopqwen.io import digest, read, save
-from scripts.generalist_material import OUT, ROOT
+from scripts.generalist_material import DATA, OUT, ROOT
 
 ARM = "strong-q4"
 TRAINED = "preference-12031-2048-q8"
 
 
-def frontier():
+def frontier(all_complete=False):
     from scripts.generalist_compare import compare
 
     common = ("base", "instruct-q4", ARM, TRAINED)
@@ -25,11 +25,57 @@ def frontier():
     )
     points = []
     ordered = None
-    for protocol, arms in (("thinking", original), ("native-direct", common)):
+    protocols = (("thinking", original), ("native-direct", common))
+    excluded = {}
+    if all_complete:
+        protocols = [
+            (
+                policy,
+                sorted(
+                    p.name
+                    for p in (
+                        OUT / "generation/development" / policy / "batch-8"
+                    ).iterdir()
+                    if p.is_dir()
+                ),
+            )
+            for policy in ("thinking", "native-direct")
+        ]
+        ordered = [r["id"] for r in read(DATA / "development.json")]
+        cohort_sha = read(ROOT / "panels.json")["splits"]["development"]["sha256"]
+    for protocol, arms in protocols:
         for arm in arms:
             p = OUT / "scores/development" / protocol / "batch-8" / (arm + ".json")
             c = OUT / "content/development" / protocol / (arm + ".json")
+            raw = {}
+            if all_complete:
+                folder = OUT / "generation/development" / protocol / "batch-8" / arm
+                files = sorted(folder.glob("*.json"))
+                if len(files) < 28 or not p.exists() or not c.exists():
+                    excluded[arm + "/" + protocol] = {
+                        "batches": len(files),
+                        "scored": p.exists(),
+                        "content": c.exists(),
+                    }
+                    continue
+                raw_ids = []
+                seconds = 0.0
+                for f in files:
+                    b = read(f)
+                    if (
+                        b["identity"]["protocol"] != protocol
+                        or b["identity"]["width"] != 8
+                        or b["identity"]["cohort"] != cohort_sha
+                    ):
+                        raise ValueError(f)
+                    raw[f.name] = digest(f)
+                    raw_ids.extend(r["id"] for r in b["rows"])
+                    seconds += b["batch_seconds"]
+                if raw_ids != ordered:
+                    raise ValueError("Generated request order differs")
             result, content = read(p), read(c)
+            if all_complete and abs(result["seconds"] - seconds) > 1e-6:
+                raise ValueError("Published service times differ from native batches")
             rows = result["rows"]
             ids = [r["id"] for r in rows]
             if len(set(ids)) != 224 or (ordered is not None and ids != ordered):
@@ -51,6 +97,7 @@ def frontier():
                     "correct_per_minute": result["jobs_per_minute"],
                     "scores_sha256": digest(p),
                     "content_sha256": digest(c),
+                    **({"native_batches": raw} if all_complete else {}),
                 }
             )
     for p in points:
@@ -79,9 +126,15 @@ def frontier():
         / (TRAINED + "-vs-" + ARM + "-vs-native-direct.json")
     )
     save(
-        OUT / "practical-direct/frontier.json",
+        OUT
+        / (
+            "practical-direct/all-complete.json"
+            if all_complete
+            else "practical-direct/frontier.json"
+        ),
         {
             "points": points,
+            **({"incomplete": excluded} if all_complete else {}),
             "preference_thinking_vs_strong_direct": digest(effect),
             "scope": "Descriptive finite development frontier at the original answer budgets. A dominating point takes at most as much measured service time and scores at least as highly on both complete exact delivery and the visible-content screen, with at least one strict advantage. Each point uses one fixed reader and template for all requests. The frontier is conditional on these timings and cohorts.",
         },
@@ -156,7 +209,13 @@ if __name__ == "__main__":
         action="store_true",
         help="Rebuild from completed scores without performing inference.",
     )
-    if p.parse_args().frontier_only:
-        frontier()
+    p.add_argument(
+        "--all-complete",
+        action="store_true",
+        help="Audit every native direct and thinking operating point at the original per-request limits.",
+    )
+    args = p.parse_args()
+    if args.frontier_only or args.all_complete:
+        frontier(args.all_complete)
     else:
         run()

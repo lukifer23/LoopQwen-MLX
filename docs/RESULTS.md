@@ -1,5 +1,7 @@
 # Local results on Apple M3 Pro
 
+On the seven-domain development panel, the 2,048-update trajectory and answer-only fits tied at 88/224 exact in 161.58 and 84.35 seconds. At 1,024 output tokens they delivered 91 and 89 exact, with 92 and 91 screened answers. Base delivered 56 exact and 104 screened at that allowance. The registered decision closed this training comparison. [Every matched operating point and stage decision](GENERALIST.md#price-of-extending-both-matched-objectives)
+
 Extending full-trajectory training from 512 to 2,048 updates raised the short score from 85 to **88/224** with 22 rescues and 19 spoils. Story F1 rose from 55.60 to 73.09. Giving the earlier model a longer decode already reached 72.87. [Source-paired outcomes, timing crossover and retention](GENERALIST.md#price-of-extending-both-matched-objectives)
 
 On 32 fixed direct-template writing requests, one blinded automated reviewer judged **5/32** products complete for untouched Base, **5/32** for the trained 0.8B preference reader and **18/32** for the four-bit 4B instruction reader. A separate review gave the public four-bit 0.8B instruction sibling 6/32. All four failed to write the requested hotel ad. [Per-request grades, limitations and paired outcomes](GENERALIST.md#what-the-direct-readers-actually-wrote)

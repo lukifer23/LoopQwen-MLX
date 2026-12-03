@@ -1,0 +1,120 @@
+{
+  "points": [
+    {
+      "arm": "trajectory-answer-12031-512-q8",
+      "protocol": "thinking",
+      "exact": 85,
+      "screened": 90,
+      "service_seconds": 91.01759258305538,
+      "story_token_f1_percent": 82.80505952380952,
+      "story_caps": 0
+    },
+    {
+      "arm": "trajectory-answer-12031-512-q8",
+      "protocol": "thinking-long",
+      "exact": 85,
+      "screened": 90,
+      "service_seconds": 104.78743241998745,
+      "story_token_f1_percent": 82.80505952380952,
+      "story_caps": 0
+    },
+    {
+      "arm": "trajectory-answer-12031-2048-q8",
+      "protocol": "thinking",
+      "exact": 88,
+      "screened": 90,
+      "service_seconds": 84.35443324501102,
+      "story_token_f1_percent": 83.55840773809524,
+      "story_caps": 0
+    }
+  ],
+  "comparisons": {
+    "early_short": {
+      "added_fit_seconds": 1104.9390222080037,
+      "saving_per_224_seconds": 6.663159338044352,
+      "timing_crossing_224_request_workloads": 165.82809537499446,
+      "whole_workloads_at_timing_crossing": 166,
+      "exact_and_screened_source_effects": {
+        "exact": {
+          "gain": 0.013680875576036866,
+          "interval": [
+            -0.03125360023041474,
+            0.05515552995391705
+          ]
+        },
+        "screened": {
+          "gain": 0.00028801843317972323,
+          "interval": [
+            -0.04507488479262673,
+            0.04550691244239631
+          ]
+        }
+      },
+      "exact_rescues": 14,
+      "exact_spoils": 11,
+      "story": {
+        "mean_f1_change": 0.007533482142857142,
+        "interval": [
+          0.0,
+          0.020647321428571425
+        ],
+        "observed_transitions": {
+          "finished-to-finished": {
+            "stories": 32,
+            "sum_of_f1_change": 0.24107142857142855
+          }
+        }
+      }
+    },
+    "early_long": {
+      "added_fit_seconds": 1104.9390222080037,
+      "saving_per_224_seconds": 20.43299917497643,
+      "timing_crossing_224_request_workloads": 54.07620353458358,
+      "whole_workloads_at_timing_crossing": 55,
+      "exact_and_screened_source_effects": {
+        "exact": {
+          "gain": 0.013680875576036866,
+          "interval": [
+            -0.03125360023041474,
+            0.05515552995391705
+          ]
+        },
+        "screened": {
+          "gain": 0.00028801843317972323,
+          "interval": [
+            -0.04507488479262673,
+            0.04550691244239631
+          ]
+        }
+      },
+      "exact_rescues": 14,
+      "exact_spoils": 11,
+      "story": {
+        "mean_f1_change": 0.007533482142857142,
+        "interval": [
+          0.0,
+          0.020647321428571425
+        ],
+        "observed_transitions": {
+          "finished-to-finished": {
+            "stories": 32,
+            "sum_of_f1_change": 0.24107142857142855
+          }
+        }
+      }
+    }
+  },
+  "inputs": {
+    "docs/measurements/generalist/scores/development/thinking/batch-8/trajectory-answer-12031-512-q8.json": "024323383621a09efd5260d93ab6dfb26193f28a2553e8f1d0e669032c1ca975",
+    "docs/measurements/generalist/content/development/thinking/trajectory-answer-12031-512-q8.json": "62bf40a4acc611d705cc1b73b47d7bbcf1c28deb2f366d7d6d57283709f677f0",
+    "docs/measurements/generalist/coqa/development/thinking/trajectory-answer-12031-512-q8.json": "201cf57b25abd1622deb5ff788798dd054e88299033bb3982a30212985dd0260",
+    "docs/measurements/generalist/scores/development/thinking-long/batch-8/trajectory-answer-12031-512-q8.json": "8c94e0b757222098c9a0b8b23a1719b0a1020dcc6422724415841d2ae6db88cb",
+    "docs/measurements/generalist/content/development/thinking-long/trajectory-answer-12031-512-q8.json": "51cd0ba681efc2088fbd87873022908762065dd5f6b2af066a52c197b5459d25",
+    "docs/measurements/generalist/coqa/development/thinking-long/trajectory-answer-12031-512-q8.json": "201cf57b25abd1622deb5ff788798dd054e88299033bb3982a30212985dd0260",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/trajectory-answer-12031-2048-q8.json": "bdc2cede5fca554caf33c0eb49d35681ee4e75bb85dfb587e142ca4556fd57c9",
+    "docs/measurements/generalist/content/development/thinking/trajectory-answer-12031-2048-q8.json": "714c9ce2f1deda08ddb8ae8e06506203b0f0995d22c277f4687590f764365f5f",
+    "docs/measurements/generalist/coqa/development/thinking/trajectory-answer-12031-2048-q8.json": "9b75aa55ef3bf935a994e6b0cae35a5f794013b27185fde8ca935beacfb11fd5",
+    "docs/measurements/generalist/trajectory-campaign/matched-2048-fit.json": "e663fadbd301744968d8faa36f00ca07796947c22124c2d8cd62d7dbb80188ed"
+  },
+  "scope": "Open development comparison; timing crossings amortize just the extra fit on identical repeated 224-request workloads. Accuracy and uncertainty reported separately. No equivalence margin was registered for these crossings."
+}

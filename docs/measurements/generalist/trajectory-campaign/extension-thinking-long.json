@@ -1,0 +1,274 @@
+{
+  "design": "9775fc5bb274b69d3b95bc3e0ccbc2a287a99d76f37a83c782f1641a48e05f17",
+  "protocol": "thinking-long",
+  "source_groups": 206,
+  "workload": {
+    "trajectory-full-12031-512-q8": {
+      "seconds": 228.81026950095838,
+      "tokens": 43106,
+      "capped": 26,
+      "exact": 89,
+      "screened": 93,
+      "correct_per_minute": 23.33811332702282
+    },
+    "trajectory-full-12031-2048-q8": {
+      "seconds": 191.41348716701032,
+      "tokens": 32912,
+      "capped": 14,
+      "exact": 91,
+      "screened": 92,
+      "correct_per_minute": 28.52463575482584
+    },
+    "trajectory-answer-12031-512-q8": {
+      "seconds": 104.78743241998745,
+      "tokens": 13057,
+      "capped": 6,
+      "exact": 85,
+      "screened": 90,
+      "correct_per_minute": 48.669958622129684
+    },
+    "trajectory-answer-12031-2048-q8": {
+      "seconds": 94.82876962404407,
+      "tokens": 11190,
+      "capped": 5,
+      "exact": 89,
+      "screened": 91,
+      "correct_per_minute": 56.312024517146426
+    }
+  },
+  "effects": {
+    "exact": {
+      "by_source": {
+        "full": {
+          "gain": -0.0011117914343720789,
+          "interval": [
+            -0.05617711421642873,
+            0.05452007669749605
+          ]
+        },
+        "answer": {
+          "gain": 0.018145161290322582,
+          "interval": [
+            -0.02707373271889401,
+            0.06336405529953917
+          ]
+        },
+        "difference_in_differences": {
+          "gain": -0.01925695272469466,
+          "interval": [
+            -0.09188616323192934,
+            0.053671278318455695
+          ]
+        }
+      },
+      "all_requests": {
+        "full": {
+          "all": {
+            "n": 224,
+            "rescues": 20,
+            "spoils": 18
+          },
+          "commonsense": {
+            "n": 32,
+            "rescues": 4,
+            "spoils": 4
+          },
+          "deduction": {
+            "n": 32,
+            "rescues": 2,
+            "spoils": 3
+          },
+          "financial-reports": {
+            "n": 32,
+            "rescues": 0,
+            "spoils": 2
+          },
+          "grade-school-math": {
+            "n": 32,
+            "rescues": 2,
+            "spoils": 2
+          },
+          "instruction-following": {
+            "n": 32,
+            "rescues": 6,
+            "spoils": 1
+          },
+          "science": {
+            "n": 32,
+            "rescues": 1,
+            "spoils": 5
+          },
+          "story-comprehension": {
+            "n": 32,
+            "rescues": 5,
+            "spoils": 1
+          }
+        },
+        "answer": {
+          "all": {
+            "n": 224,
+            "rescues": 15,
+            "spoils": 11
+          },
+          "commonsense": {
+            "n": 32,
+            "rescues": 8,
+            "spoils": 5
+          },
+          "deduction": {
+            "n": 32,
+            "rescues": 3,
+            "spoils": 2
+          },
+          "financial-reports": {
+            "n": 32,
+            "rescues": 0,
+            "spoils": 0
+          },
+          "grade-school-math": {
+            "n": 32,
+            "rescues": 0,
+            "spoils": 1
+          },
+          "instruction-following": {
+            "n": 32,
+            "rescues": 3,
+            "spoils": 0
+          },
+          "science": {
+            "n": 32,
+            "rescues": 1,
+            "spoils": 3
+          },
+          "story-comprehension": {
+            "n": 32,
+            "rescues": 0,
+            "spoils": 0
+          }
+        }
+      }
+    },
+    "screened": {
+      "by_source": {
+        "full": {
+          "gain": -0.011070582643163287,
+          "interval": [
+            -0.06925091037994263,
+            0.04816554413328607
+          ]
+        },
+        "answer": {
+          "gain": 0.004752304147465437,
+          "interval": [
+            -0.04061059907834102,
+            0.05025921658986175
+          ]
+        },
+        "difference_in_differences": {
+          "gain": -0.015822886790628727,
+          "interval": [
+            -0.08981786862331216,
+            0.05895553539202729
+          ]
+        }
+      },
+      "all_requests": {
+        "full": {
+          "all": {
+            "n": 224,
+            "rescues": 20,
+            "spoils": 21
+          },
+          "commonsense": {
+            "n": 32,
+            "rescues": 4,
+            "spoils": 4
+          },
+          "deduction": {
+            "n": 32,
+            "rescues": 2,
+            "spoils": 3
+          },
+          "financial-reports": {
+            "n": 32,
+            "rescues": 0,
+            "spoils": 2
+          },
+          "grade-school-math": {
+            "n": 32,
+            "rescues": 2,
+            "spoils": 2
+          },
+          "instruction-following": {
+            "n": 32,
+            "rescues": 7,
+            "spoils": 3
+          },
+          "science": {
+            "n": 32,
+            "rescues": 1,
+            "spoils": 5
+          },
+          "story-comprehension": {
+            "n": 32,
+            "rescues": 4,
+            "spoils": 2
+          }
+        },
+        "answer": {
+          "all": {
+            "n": 224,
+            "rescues": 14,
+            "spoils": 13
+          },
+          "commonsense": {
+            "n": 32,
+            "rescues": 8,
+            "spoils": 5
+          },
+          "deduction": {
+            "n": 32,
+            "rescues": 3,
+            "spoils": 2
+          },
+          "financial-reports": {
+            "n": 32,
+            "rescues": 0,
+            "spoils": 0
+          },
+          "grade-school-math": {
+            "n": 32,
+            "rescues": 0,
+            "spoils": 1
+          },
+          "instruction-following": {
+            "n": 32,
+            "rescues": 2,
+            "spoils": 2
+          },
+          "science": {
+            "n": 32,
+            "rescues": 1,
+            "spoils": 3
+          },
+          "story-comprehension": {
+            "n": 32,
+            "rescues": 0,
+            "spoils": 0
+          }
+        }
+      }
+    }
+  },
+  "inputs": {
+    "docs/measurements/generalist/scores/development/thinking-long/batch-8/trajectory-full-12031-512-q8.json": "7300d8c9b30967bc49da47ddbbbd6122ea30597b10442b085d5ff7dbd4166cea",
+    "docs/measurements/generalist/content/development/thinking-long/trajectory-full-12031-512-q8.json": "28510508d352c2bea4f1c0badf016cc5f3cfa521e96e0be50618663649e8e45b",
+    "docs/measurements/generalist/scores/development/thinking-long/batch-8/trajectory-full-12031-2048-q8.json": "7b2aac465fb095819e0cff521226136a9eabf5befbfeb155df0aa6864ac99c7f",
+    "docs/measurements/generalist/content/development/thinking-long/trajectory-full-12031-2048-q8.json": "f21e1e6d35ac62114df4822d35f06bd4befbe76fee15819fcc8473d3915b538c",
+    "docs/measurements/generalist/scores/development/thinking-long/batch-8/trajectory-answer-12031-512-q8.json": "8c94e0b757222098c9a0b8b23a1719b0a1020dcc6422724415841d2ae6db88cb",
+    "docs/measurements/generalist/content/development/thinking-long/trajectory-answer-12031-512-q8.json": "51cd0ba681efc2088fbd87873022908762065dd5f6b2af066a52c197b5459d25",
+    "docs/measurements/generalist/scores/development/thinking-long/batch-8/trajectory-answer-12031-2048-q8.json": "56b803b716718209378258489ca51d3eb2d76fd4c396fa1c0699d717b44d6563",
+    "docs/measurements/generalist/content/development/thinking-long/trajectory-answer-12031-2048-q8.json": "f78476bfdbcf059751e6ca897235ad385661361696dcb600c90b2294610ef655"
+  },
+  "fit": "e663fadbd301744968d8faa36f00ca07796947c22124c2d8cd62d7dbb80188ed"
+}
