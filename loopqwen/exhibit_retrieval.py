@@ -235,7 +235,7 @@ def execute_bound(table, plan, source, rows, cols, *, transpose=False):
     }
 
 
-def route_report(db, prompt):
+def route_report(db, prompt, *, reader=ask):
     """Try the single public table in a longer report without consulting source metadata."""
     if "\n\n" not in prompt:
         return None
@@ -252,7 +252,7 @@ def route_report(db, prompt):
         return None
     text = "Use this exhibit as printed.\n" + "\n".join(blocks[0]) + "\n\n" + question
     try:
-        result = ask(db, text)
+        result = reader(db, text)
     except ValueError:
         return None
     if result["method"] not in {"executed", "named-cell"}:
@@ -274,7 +274,7 @@ def open_index(path):
     return sqlite3.connect(path.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
 
 
-def read_revisions(store, revisions, question, index):
+def read_revisions(store, revisions, question, index, *, reader=ask):
     from .io import digest
     from .procedure_cli import artifact
 
@@ -289,7 +289,7 @@ def read_revisions(store, revisions, question, index):
         for rev in revisions:
             begin = time.perf_counter()
             doc, size = artifact(store, rev)
-            answer = ask(db, doc["text"].rstrip() + "\n\n" + question)
+            answer = reader(db, doc["text"].rstrip() + "\n\n" + question)
             results.append(
                 {
                     "revision": rev,

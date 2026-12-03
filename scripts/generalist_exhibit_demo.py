@@ -12,7 +12,7 @@ from loopqwen.io import digest, read, save
 from scripts.generalist_calculator_results import FOLDER, correct
 
 
-def demo(cli, index):
+def demo(cli, index, reader="exhibit-examples"):
     cli, index = cli.resolve(), index.resolve()
     examples = Path("examples/procedure/exhibit-demonstrations.json")
     wheel = next(cli.parents[2].glob("*.whl"), None)
@@ -68,7 +68,7 @@ def demo(cli, index):
                     after["revision"],
                     q,
                     "--reader",
-                    "exhibit-examples",
+                    reader,
                     "--example-index",
                     index,
                 )
@@ -93,7 +93,12 @@ def demo(cli, index):
                 "checks": checks,
             }
     save(
-        FOLDER / "installed-exhibits.json",
+        FOLDER
+        / (
+            "installed-exhibits.json"
+            if reader == "exhibit-examples"
+            else "installed-exhibit-alignment.json"
+        ),
         {
             "installed_package": pkg,
             "wheel_sha256": digest(wheel) if wheel else None,
@@ -118,5 +123,10 @@ if __name__ == "__main__":
         type=Path,
         default=Path("research/data/generalist-exhibit-examples.sqlite"),
     )
+    p.add_argument(
+        "--reader",
+        choices=("exhibit-examples", "exhibit-aligned"),
+        default="exhibit-examples",
+    )
     args = p.parse_args()
-    demo(args.cli, args.index)
+    demo(args.cli, args.index, args.reader)

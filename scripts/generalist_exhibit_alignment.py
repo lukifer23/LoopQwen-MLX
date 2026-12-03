@@ -4,6 +4,7 @@ import argparse
 import sqlite3
 import time
 from collections import Counter, defaultdict
+from decimal import Decimal
 from functools import partial
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from scripts.generalist_calculator_data import PANEL, PIN, REQUESTS
 from scripts.generalist_calculator_results import FOLDER, correct
 from scripts.generalist_exhibit_retrieval import TRAINING
 from scripts.generalist_material import ROOT
+from scripts.report_calculation_material import scalar
 
 DESIGN = ROOT / "exhibit-alignment.md"
 INDEX = Path("research/data/generalist-exhibit-examples.sqlite")
@@ -27,18 +29,18 @@ METHODS = {
 }
 
 
-def company_effect(groups):
+def cluster_effect(groups, unit):
     # Resample whole companies. Keep every report and both editions together.
     by_company = defaultdict(list)
     for r in groups:
-        by_company[r["company"]].append(int(r["complete"]) - int(r["original"]))
+        by_company[r[unit]].append(int(r["complete"]) - int(r["original"]))
     counts = np.array([len(v) for v in by_company.values()])
     deltas = np.array([sum(v) for v in by_company.values()])
     rng = np.random.default_rng(12035)
     ix = rng.integers(len(counts), size=(20000, len(counts)))
     draws = deltas[ix].sum(axis=1) / counts[ix].sum(axis=1)
     return {
-        "companies": len(counts),
+        ("companies" if unit == "company" else "tables"): len(counts),
         "rescues": sum(r["complete"] and not r["original"] for r in groups),
         "spoils": sum(r["original"] and not r["complete"] for r in groups),
         "gain": float(deltas.sum() / counts.sum()),
@@ -49,19 +51,30 @@ def company_effect(groups):
 def measure(split):
     start = time.perf_counter()
     pin = read(PIN)
+    unit = "company"
     path = TRAINING if split == "training" else PANEL
+    expected = pin["training_worlds" if split == "training" else "evaluation"]
+    if split == "transfer":
+        from scripts.generalist_exhibit_transfer import (
+            DESIGN as TRANSFER_DESIGN,
+        )
+        from scripts.generalist_exhibit_transfer import (
+            TRANSFER,
+        )
+
+        registered = read(ROOT / "exhibit-alignment-transfer.json")
+        if registered["design"] != digest(TRANSFER_DESIGN):
+            raise ValueError("Transfer registration differs")
+        unit, path, expected = "sampling_unit", TRANSFER, registered["worlds"]
     previous = read(FOLDER / "retrieved-programs.json")
-    if (
-        digest(path) != pin["training_worlds" if split == "training" else "evaluation"]
-        or digest(INDEX) != previous["index_sha256"]
-    ):
+    if digest(path) != expected or digest(INDEX) != previous["index_sha256"]:
         raise ValueError("Different public cohort or search index")
     worlds = read(path)["worlds"]
     public = [
         {
             "id": f"{w['id']}/{f['edition']}/{f['query']}",
             "prompt": f["prompt"],
-            "issuer": w["company"],
+            "issuer": w[unit],
         }
         for w in worlds
         for f in w["forks"]
@@ -134,6 +147,16 @@ def measure(split):
                 hit = correct(output["answer"], f["gold"], not f["query"])
                 records[key]["correct"] = hit
                 hits.append(hit)
+                if split == "transfer" and (f["edition"], f["query"]) == (0, 0):
+                    try:
+                        delta = abs(
+                            scalar(output["answer"]) - Decimal(w["publisher_answer"])
+                        )
+                        counts["original_at_published_precision"] += (
+                            delta <= Decimal(w["precision"]) / 2
+                        )
+                    except ValueError:
+                        pass
                 counts[output["method"]] += 1
                 counts["stable_correct" if f["query"] else "affected_correct"] += hit
                 counts["transposed"] += output.get("transposed", False)
@@ -143,14 +166,14 @@ def measure(split):
             groups.append(
                 {
                     "id": w["id"],
-                    "company": w["company"],
+                    unit: w[unit],
                     "complete": all(hits),
                     "original": original[w["id"]],
                     "wording": w.get("question_origin", "publisher"),
                 }
             )
         costs = [r["seconds"] for r in records.values()]
-        effect = company_effect(groups)
+        effect = cluster_effect(groups, unit)
         median = float(np.median(costs))
         counts["complete"] = sum(r["complete"] for r in groups)
         reports[name] = {
@@ -164,6 +187,13 @@ def measure(split):
             and effect["interval"][0] > 0
             and median < 0.025,
         }
+        if split == "transfer":
+            usable = [g for g in groups if g["id"] not in registered["question_flags"]]
+            reports[name]["source_review_sensitivity"] = {
+                "worlds": len(usable),
+                "complete": sum(g["complete"] for g in usable),
+                "paired": cluster_effect(usable, unit),
+            }
     total = time.perf_counter() - start
     save(
         FOLDER / ("heading-alignment-" + split + ".json"),
@@ -195,5 +225,5 @@ def measure(split):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("split", choices=["training", "development"])
+    p.add_argument("split", choices=["training", "development", "transfer"])
     measure(p.parse_args().split)

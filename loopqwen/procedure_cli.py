@@ -70,6 +70,7 @@ def add_commands(parser):
                 "generalist",
                 "generalist-chat",
                 "exhibit-examples",
+                "exhibit-aligned",
             ),
             default="executable",
         )
@@ -333,13 +334,19 @@ def run(args):
         from .procedure_generalist import read_revisions
 
         results = read_revisions(args.store, revisions, args.question, args.weights)
-    elif reader == "exhibit-examples":
+    elif reader in {"exhibit-examples", "exhibit-aligned"}:
+        from .exhibit_alignment import ask as aligned
+        from .exhibit_retrieval import ask as nearest
         from .exhibit_retrieval import read_revisions
 
         if args.example_index is None:
             raise ValueError("The worked exhibit reader requires --example-index")
         results = read_revisions(
-            args.store, revisions, args.question, args.example_index
+            args.store,
+            revisions,
+            args.question,
+            args.example_index,
+            reader=aligned if reader == "exhibit-aligned" else nearest,
         )
     elif reader == "bm25-base":
         from . import procedure_retrieval
