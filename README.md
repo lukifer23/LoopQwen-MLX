@@ -1,6 +1,6 @@
 # LoopQwen-MLX
 
-A third shared reader trained on source-supported intermediate steps delivered **92/224 exact in 108.69 seconds**, versus **85/224** for each matched training control and **19/224** for untouched Base. Its seven-answer gain over each control missed the registered five-point threshold. [Trained release, paired intervals and counterexamples](docs/GENERALIST.md#source-grounded-supervision-at-matched-exposure)
+A third shared reader trained on source-supported intermediate steps delivered **92/224 exact in 108.69 seconds**, versus **85/224** for each matched training control and **19/224** for untouched Base. Its seven-answer gain over each control missed the registered five-point threshold. [Trained release, paired intervals and counterexamples](docs/GENERALIST.md#source-grounded-supervision-at-matched-exposure) The two controls delivered 89 and 85 at the longer allowance, versus 56 for Base. [Long-budget comparison](docs/GENERALIST.md#matched-reasoning-and-answer-training-at-512-updates)
 
 With direct prompts the four-bit 4B instruction model delivered **79 exact and 132 screened in 515.01 seconds**. The trained 0.8B preference reader delivered **89 exact and 107 screened in 124.13 seconds** on the same prompts. [Practical deployment frontier](docs/GENERALIST.md#practical-readers-with-a-direct-answer-budget)
 
