@@ -13,8 +13,11 @@ from loopqwen.io import read
 from scripts.generalist_material import OUT
 
 
-def plot(arm, dest):
-    report = read(OUT / "comparison/development/thinking" / (arm + ".json"))
+def plot(arm, dest, *, control="base", reference_label="Base", model_label="Student"):
+    pair = arm if control == "base" else arm + "-vs-" + control
+    report = read(OUT / "comparison/development/thinking" / (pair + ".json"))
+    if (report["candidate"], report["control"]) != (arm, control):
+        raise ValueError("Different model comparison")
     summary = report["primary"]["families"]
     screen = report["screen"]["families"]
     labels = {
@@ -54,10 +57,11 @@ def plot(arm, dest):
     ax.axvline(0, color="#8b9296", lw=1, ls=":")
     ax.set_yticks(ys, labels.values())
     ax.invert_yaxis()
-    ax.set_xlabel("Difference from Base (percentage points)")
+    ax.set_xlabel(f"Difference from {reference_label} (percentage points)")
     ax.set_title("Answers across seven domains", loc="left", fontsize=12)
     ax.legend(loc="lower right", fontsize=8, frameon=False)
-    for i, name in enumerate(("base", arm)):
+    legend_labels = []
+    for i, name in enumerate((control, arm)):
         batches = [
             read(p)
             for p in (OUT / "generation/development/thinking/batch-8" / name).glob(
@@ -66,6 +70,13 @@ def plot(arm, dest):
         ]
         if sum(len(b["rows"]) for b in batches) != 224:
             raise ValueError(name)
+        precision = {b["identity"]["quantization"].split("/")[0] for b in batches}
+        if len(precision) != 1:
+            raise ValueError("Mixed serving precision")
+        bits = precision.pop()
+        legend_labels.append(
+            f"{(reference_label, model_label)[i]} ({'BF16' if bits == 'bf16' else bits})"
+        )
         pre = sum(b["performance"]["prompt_time"] for b in batches)
         dec = sum(b["performance"]["decode_time"] for b in batches)
         wall = sum(b["batch_seconds"] for b in batches)
@@ -86,7 +97,7 @@ def plot(arm, dest):
             ha="center",
             fontsize=9,
         )
-    cost.set_xticks([0, 1], ["Base (BF16)", "Student (int4)"])
+    cost.set_xticks([0, 1], legend_labels)
     cost.set_ylim(0, 320)
     cost.set_ylabel("Seconds per 224-request workload")
     cost.set_title("Measured batch service time", loc="left", fontsize=12)
@@ -685,7 +696,15 @@ if __name__ == "__main__":
     p.add_argument("arm")
     p.add_argument("dest", type=Path)
     args = p.parse_args()
-    if args.arm == "preference-seeds":
+    if args.arm == "trajectory-512-objectives":
+        plot(
+            "trajectory-full-12031-512-q8",
+            args.dest,
+            control="trajectory-answer-12031-512-q8",
+            reference_label="Answer only",
+            model_label="Work and answer",
+        )
+    elif args.arm == "preference-seeds":
         preference_seeds(args.dest)
     elif args.arm == "exhibit-grounding":
         exhibit_grounding(args.dest)

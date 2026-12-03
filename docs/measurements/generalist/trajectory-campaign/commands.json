@@ -80,5 +80,127 @@
     "returncode": 0,
     "elapsed": 0.8938274579995777,
     "local_log": "outputs/generalist-trajectory/recovery-trajectory-answer-12031-512.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "trajectory-full-12031-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 171.0530962499979,
+    "local_log": "outputs/generalist-trajectory/evaluate-trajectory-full-12031-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "trajectory-full-12031-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 2.2599154170020483,
+    "local_log": "outputs/generalist-trajectory/score-trajectory-full-12031-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "trajectory-full-12031-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7051170000049751,
+    "local_log": "outputs/generalist-trajectory/content-trajectory-full-12031-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "trajectory-full-12031-512-q8",
+      "development"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7279805409998517,
+    "local_log": "outputs/generalist-trajectory/compare-trajectory-full-12031-512-q8-development.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "trajectory-answer-12031-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 92.77964812500431,
+    "local_log": "outputs/generalist-trajectory/evaluate-trajectory-answer-12031-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "trajectory-answer-12031-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 2.230918291999842,
+    "local_log": "outputs/generalist-trajectory/score-trajectory-answer-12031-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "trajectory-answer-12031-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7041192500037141,
+    "local_log": "outputs/generalist-trajectory/content-trajectory-answer-12031-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "trajectory-answer-12031-512-q8",
+      "development"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7482871250031167,
+    "local_log": "outputs/generalist-trajectory/compare-trajectory-answer-12031-512-q8-development.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "trajectory-full-12031-512-q8",
+      "development",
+      "--control",
+      "trajectory-answer-12031-512-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7335842920001596,
+    "local_log": "outputs/generalist-trajectory/compare-trajectory-full-12031-512-q8-development---control-trajectory-answer-12031-512-q8.log"
   }
 ]
