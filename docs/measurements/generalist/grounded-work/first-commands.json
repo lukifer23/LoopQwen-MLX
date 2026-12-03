@@ -1,0 +1,149 @@
+[
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_grounded_work",
+      "fit",
+      "--seed",
+      "12031",
+      "--until",
+      "512"
+    ],
+    "returncode": 0,
+    "elapsed": 377.2133404589986,
+    "local_log": "outputs/generalist-grounded/grounded_work-fit---seed-12031---until-512.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_recovery",
+      "grounded-12031-512"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8760391670002718,
+    "local_log": "outputs/generalist-grounded/recovery-grounded-12031-512.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "grounded-12031-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 110.7946901250034,
+    "local_log": "outputs/generalist-grounded/evaluate-grounded-12031-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "grounded-12031-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 2.2320983329991577,
+    "local_log": "outputs/generalist-grounded/score-grounded-12031-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "grounded-12031-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7198983329944895,
+    "local_log": "outputs/generalist-grounded/content-grounded-12031-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "grounded-12031-512-q8",
+      "development",
+      "--control",
+      "base"
+    ],
+    "returncode": 0,
+    "elapsed": 0.735638915997697,
+    "local_log": "outputs/generalist-grounded/compare-grounded-12031-512-q8-development---control-base.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "grounded-12031-512-q8",
+      "development",
+      "--control",
+      "trajectory-full-12031-512-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7299429580016294,
+    "local_log": "outputs/generalist-grounded/compare-grounded-12031-512-q8-development---control-trajectory-full-12031-512-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "grounded-12031-512-q8",
+      "development",
+      "--control",
+      "trajectory-answer-12031-512-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7358950830021058,
+    "local_log": "outputs/generalist-grounded/compare-grounded-12031-512-q8-development---control-trajectory-answer-12031-512-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "grounded-12031-512-q8",
+      "development",
+      "--control",
+      "preference-12031-2048-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7330752920024679,
+    "local_log": "outputs/generalist-grounded/compare-grounded-12031-512-q8-development---control-preference-12031-2048-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention",
+      "grounded-12031-512-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 32.10033216699958,
+    "local_log": "outputs/generalist-grounded/retention-grounded-12031-512-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention_effects",
+      "grounded-12031-512-q8",
+      "base"
+    ],
+    "returncode": 0,
+    "elapsed": 0.764487583997834,
+    "local_log": "outputs/generalist-grounded/retention_effects-grounded-12031-512-q8-base.log"
+  }
+]

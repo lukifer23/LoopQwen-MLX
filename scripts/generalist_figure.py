@@ -691,12 +691,98 @@ def practical_readers(dest):
     plt.close(fig)
 
 
+def grounded_objectives(dest):
+    r = read(OUT / "grounded-work/outcomes-512-thinking.json")
+    patterns = r["family_patterns"]
+    names = [
+        "commonsense",
+        "deduction",
+        "financial-reports",
+        "grade-school-math",
+        "instruction-following",
+        "science",
+        "story-comprehension",
+    ]
+    labels = [
+        "Commonsense",
+        "Deduction",
+        "Financial reports",
+        "School math",
+        "Instructions",
+        "Science",
+        "Stories",
+    ]
+    colors = ["#ad592d", "#597e96", "#2a7454"]
+    fig, (left, right) = plt.subplots(1, 2, figsize=(8.4, 3.55), layout="constrained")
+    for idx, (legend, offset) in enumerate(
+        zip(
+            ("Full work", "Answer only", "Grounded work"), (-0.17, 0, 0.17), strict=True
+        )
+    ):
+        counts = [
+            sum(n for k, n in patterns[f].items() if k[idx] == "1") for f in names
+        ]
+        left.scatter(
+            counts,
+            np.arange(len(names)) + offset,
+            label=legend,
+            color=colors[idx],
+            s=34,
+            marker=("o", "s", "D")[idx],
+        )
+    left.set(
+        yticks=range(len(labels)),
+        yticklabels=labels,
+        xlim=(-1, 33),
+        xticks=range(0, 33, 8),
+        xlabel="Exact answers out of 32",
+    )
+    left.invert_yaxis()
+    left.legend(
+        fontsize=7,
+        loc="upper center",
+        bbox_to_anchor=(0.50, -0.18),
+        ncol=3,
+        frameon=False,
+        columnspacing=0.8,
+    )
+    kinds = ["11", "10", "01", "00"]
+    descriptions = ["Both correct", "Full only", "Answer control only", "Both wrong"]
+    total = r["summary"]["patterns"]
+    for j, state in enumerate(kinds):
+        good = total.get(state + "1", 0)
+        bad = total.get(state + "0", 0)
+        right.barh(j, good + bad, color="#e0e5e2", height=0.56)
+        right.barh(j, good, color=colors[2], height=0.56)
+        right.text(good + bad + 1, j, f"{good}/{good + bad}", va="center", fontsize=8)
+    right.set(
+        yticks=range(4),
+        yticklabels=descriptions,
+        xlabel="Requests",
+        xlim=(0, 1.23 * max(sum(total.get(k + x, 0) for x in "01") for k in kinds)),
+    )
+    right.invert_yaxis()
+    left.set_title("Exact delivery by domain", fontsize=11, loc="left")
+    right.set_title(
+        "Grounded answers by control outcome", fontsize=10, loc="left"
+    )
+    for ax in (left, right):
+        ax.spines[["right", "top", "left"]].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        ax.grid(axis="x", alpha=0.18)
+        ax.set_axisbelow(True)
+    fig.savefig(dest, metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("arm")
     p.add_argument("dest", type=Path)
     args = p.parse_args()
-    if args.arm == "trajectory-512-objectives":
+    if args.arm == "grounded-512-objectives":
+        grounded_objectives(args.dest)
+    elif args.arm == "trajectory-512-objectives":
         plot(
             "trajectory-full-12031-512-q8",
             args.dest,

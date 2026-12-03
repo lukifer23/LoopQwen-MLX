@@ -266,6 +266,43 @@ def rebuild(checkout, repo, env, commit, setup_costs):
         figure = figure.with_name("trajectory-512-objectives.pdf")
         run("figure", "trajectory-512-objectives", str(figure))
         verify(figure)
+    grounded = OUT / "grounded-work/outcomes-512-thinking.json"
+    if (
+        subprocess.run(
+            ["git", "cat-file", "-e", commit + ":" + str(grounded)],
+            cwd=repo,
+            capture_output=True,
+        ).returncode
+        == 0
+    ):
+        receipts = [
+            folder / f"{tag}-12031-{n}.json"
+            for tag, folder in (
+                ("trajectory-full", OUT / "trajectory-fit"),
+                ("trajectory-answer", OUT / "trajectory-fit"),
+                ("grounded", OUT / "grounded-work/fit"),
+            )
+            for n in (128, 256, 384, 512)
+        ]
+        subprocess.run(
+            [
+                "git",
+                "checkout",
+                "--ignore-skip-worktree-bits",
+                "HEAD",
+                "--",
+                str(OUT / "source-exposure.json"),
+                *map(str, receipts),
+            ],
+            cwd=checkout,
+            check=True,
+            capture_output=True,
+        )
+        run("grounded_outcomes", "512", "thinking")
+        verify(grounded)
+        figure = figure.with_name("grounded-512-objectives.pdf")
+        run("figure", "grounded-512-objectives", str(figure))
+        verify(figure)
     save(
         OUT / "clean-development-results.json",
         {

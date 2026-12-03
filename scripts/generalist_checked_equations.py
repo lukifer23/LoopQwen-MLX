@@ -161,7 +161,12 @@ def panel(arm, split, protocol):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("arm", choices=["base", PARENT, *STUDENTS, *TRAJECTORY])
+    grounded = [
+        f"grounded-{seed}-{horizon}-q8"
+        for seed in (12031, 28019)
+        for horizon in (512, 2048)
+    ]
+    cli.add_argument("arm", choices=["base", PARENT, *STUDENTS, *TRAJECTORY, *grounded])
     cli.add_argument("split", choices=["development", "training-errors"])
     cli.add_argument("protocol", choices=["thinking", "thinking-long"])
     panel(**vars(cli.parse_args()))

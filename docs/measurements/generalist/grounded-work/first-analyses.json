@@ -1,0 +1,44 @@
+[
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_lineage_storage",
+      "grounded-12031-512"
+    ],
+    "returncode": 0
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_grounded_outcomes",
+      "512",
+      "thinking"
+    ],
+    "returncode": 0
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_checked_equations",
+      "grounded-12031-512-q8",
+      "development",
+      "thinking"
+    ],
+    "returncode": 2
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_checked_equations",
+      "grounded-12031-512-q8",
+      "development",
+      "thinking"
+    ],
+    "returncode": 0,
+    "repair": "Enrolled grounded releases in the checked-equation scorer."
+  }
+]
