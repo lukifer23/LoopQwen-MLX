@@ -15,7 +15,7 @@ LABELS = ROOT / "direct-instruction-delivery.json"
 DESIGN = ROOT / "direct-instruction-delivery.md"
 
 
-def collect():
+def collect(arms=ARMS):
     panel = {
         r["id"]: r
         for r in read(DATA / "development.json")
@@ -26,7 +26,7 @@ def collect():
     packet = defaultdict(dict)
     assignments = {}
     inputs = {}
-    for arm in ARMS:
+    for arm in arms:
         scores = OUT / "scores/development/native-direct/batch-8" / (arm + ".json")
         strict = {r["id"]: r["primary"] for r in read(scores)["rows"]}
         inputs[str(scores)] = digest(scores)
