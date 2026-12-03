@@ -2,6 +2,26 @@
 
 The December successor began at `7f7abd39` on an 18 GiB M3 Pro. A12 asks whether the carry objective changes recall relative to a fully trained ordinary-depth adapter. R1 asks whether an additional middle-block visit helps the model route a part through a fully visible document. Each experiment retains untouched Base as an external comparator and includes its own trained twin. [Prospective registration](../research/diagnostics/paired-successor/registration.md)
 
+## Owner-requested pause
+
+The owner paused A12 before its 5,000-update acquisition decision. Dispatch stopped first. The mixed worker exited after a verified checkpoint, all worker receipts closed, and an independent check reacquired the exclusive lease. No fit or evaluation is scheduled. The confirmation and retention panels have zero scored rows. The registered primary threshold and the three-point ordinary retention margin therefore remain unresolved.
+
+| Arm | Last two complete optimizer generations on the Mac | Verified training episodes at latest step | Published adapter at common step 1,750 (SHA-256) |
+|---|---|---:|---|
+| Mixed carry | 1,800 and 1,850 | 7,400 | `bbdc26cc8b404cc22276ef6c96a05e3d17fe24541e99322e24d1e35245c17443` |
+| Full-cache twin | 1,700 and 1,750 | 7,000 | `5b4f46e579d5f7b257a9144fd494f9271acf3e56f2ff26ebee69c431166a1845` |
+
+Each release has 264 tensors and 9,338,880 parameters. File digests and the original in-memory tensor fingerprints agreed when reconstructed from the files on CPU. The portable files contain the adapters alone. Exact optimizer continuation uses the existing local store. The last sparse matched development slice, four six-fact cases at step 1,000, gave 4/4 full-cache and 0/4 state-only for both arms. Neither arm had reached six-fact training at that check. There was no model scoring after shutdown.
+
+The paired work consumed 2,744.80 charged seconds (45.75 minutes), including drift diagnostics and the interrupted invocation. Fresh conflict diagnostics used 88.72 seconds, and the completed routing line used 823.50 seconds. Total charged worker time was 3,657.02 seconds (1.016 hours). Sampled pressure remained normal, maximum observed swap growth was zero, and peak MLX allocation across all lines was 3.15 GiB. The paired and routing stores occupy 1,234,722,816 and 75,030,528 APFS-private bytes at verification. The original n1 and historical archives remain in place. [Shutdown receipt](measurements/paired-successor/pause.json) · [Charges and verified storage](measurements/paired-successor/account.json) · [Matched adapter releases](../adapters/paired-successor)
+
+To verify the equal-horizon artifacts from this checkout without starting a model or opening a panel:
+
+```sh
+.venv/bin/python -m scripts.paired_successor_eval check mixed
+.venv/bin/python -m scripts.paired_successor_eval check twin
+```
+
 ## Paired training and restoration
 
 Both arms start at initialized tensor fingerprint `00425349f44e304a8efbd0bfd68c3f5517c226bf94d1b64a1b16005dace5d041`. The original n1 checkpoint served only in the separate channel-conflict experiment. Each of 5,000 global updates uses four independently generated, exact-length examples and one optimizer step. The candidate keeps only recurrent and convolution state on microbatches 0 and 2. The full-cache twin always retains prefix KV. The six early stages span updates 1–2,000; the final 3,000 cycle uniformly through 3, 6 and 12 facts. The 20,000 rows in the expanded training enrollment are keyed by global update and microbatch. Each includes rendered token hashes, loss positions and length, answer IDs and objective assignment. [Production episode manifest](../research/diagnostics/paired-successor/training.jsonl.gz)

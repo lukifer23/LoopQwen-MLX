@@ -116,11 +116,70 @@ def retention(net, item):
     return dict(scores=scores, pick=best, correct=best == item["gold"])
 
 
+def check_release(arm):
+    """Verify original saved tensor identities without loading Base or starting Metal."""
+    import hashlib
+    from safetensors import safe_open
+
+    meta = read(RELEASE / (arm + ".json"))
+    file = RELEASE / meta["file"]
+    if digest(file) != meta["sha"]:
+        raise ValueError("released file digest differs")
+    h = hashlib.sha256()
+    with safe_open(str(file), framework="numpy") as tensors:
+        keys = sorted(tensors.keys())
+        count = 0
+        for key in keys:
+            v = tensors.get_tensor(key)
+            if v.dtype.name != "float32":
+                raise ValueError(f"Unexpected adapter dtype for {key}")
+            h.update(json.dumps([key, list(v.shape), "mlx.core.float32"]).encode())
+            h.update(v.tobytes())
+            count += v.size
+    if h.hexdigest() != meta["tensor_hash"]:
+        raise ValueError("released tensor names, shapes or bytes differ")
+    return {
+        "arm": arm,
+        "step": meta["step"],
+        "sha": meta["sha"],
+        "tensor_hash": h.hexdigest(),
+        "keys": len(keys),
+        "parameters": count,
+    }
+
+
+def enrolled_horizon(allow_shortfall):
+    steps = {read(RELEASE / (arm + ".json"))["step"] for arm in ("mixed", "twin")}
+    if len(steps) != 1:
+        raise ValueError("Scoring requires equal saved horizons")
+    step = steps.pop()
+    if step < 5000 and not allow_shortfall:
+        raise ValueError(
+            f"Both releases are at {step}/5000. Confirmation remains sealed. Use --matched-shortfall only for a declared shorter-horizon assessment."
+        )
+    return step
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=("export", "recall", "retention", "example"))
+    ap.add_argument(
+        "action", choices=("export", "check", "recall", "retention", "example")
+    )
     ap.add_argument("arm", choices=("base", "mixed", "twin"))
+    ap.add_argument(
+        "--matched-shortfall",
+        action="store_true",
+        help="Score an explicitly declared common shortfall horizon in its own directory",
+    )
     a = ap.parse_args()
+    if a.action == "check":
+        print(json.dumps(check_release(a.arm)))
+        return
+    output = OUT
+    if a.action in ("recall", "retention"):
+        step = enrolled_horizon(a.matched_shortfall)
+        if step < 5000:
+            output = OUT / "shortfall" / str(step)
     if a.action == "export":
         export(a.arm)
         return
@@ -142,7 +201,7 @@ def main():
             items = (
                 panel("confirmation") if a.action == "recall" else panel("drift")[:1]
             )
-        dest = OUT / a.action / a.arm
+        dest = output / a.action / a.arm
         for i in range(0, len(items), 8 if a.action == "retention" else 1):
             batch = items[i : i + (8 if a.action == "retention" else 1)]
             f = dest / f"{i:04d}.json"

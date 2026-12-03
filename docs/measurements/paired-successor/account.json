@@ -1,0 +1,98 @@
+{
+  "charges": {
+    "pair": {
+      "workers": 21,
+      "seconds": 2744.7991382110067,
+      "peak_mlx": 2782460396,
+      "pressure_levels": [
+        1
+      ],
+      "min_available": 4723605504,
+      "min_free": 116284014592,
+      "max_new_swap": 0,
+      "failures": [
+        "KeyboardInterrupt()"
+      ]
+    },
+    "conflict": {
+      "workers": 1,
+      "seconds": 88.72431570899971,
+      "peak_mlx": 1871308563,
+      "pressure_levels": [
+        1
+      ],
+      "min_available": 5619138560,
+      "min_free": 118326603776,
+      "max_new_swap": 0,
+      "failures": []
+    },
+    "routing": {
+      "workers": 13,
+      "seconds": 823.5001211240033,
+      "peak_mlx": 3381439714,
+      "pressure_levels": [
+        1
+      ],
+      "min_available": 5175181312,
+      "min_free": 117981487104,
+      "max_new_swap": 0,
+      "failures": [
+        "AssertionError()"
+      ]
+    }
+  },
+  "stores": {
+    "checkpoints/paired-successor/store": {
+      "verified_pairs": {
+        "a12/mixed": [
+          {
+            "step": 1850,
+            "manifest": "a62d3c860db73746a2baac9aeb00c683037c134749229bcae08c81aa3b735710"
+          },
+          {
+            "step": 1800,
+            "manifest": "d37f05442e86a10c5d41508b7beff3c39d219000972a18040666abb3b942dd2e"
+          }
+        ],
+        "a12/twin": [
+          {
+            "step": 1750,
+            "manifest": "28e5c1fd116db58d5b9f358e81ea8c76adaf4e8432e8153eb2518e9b6d3d313d"
+          },
+          {
+            "step": 1700,
+            "manifest": "a484941684bef74504e01283d1cd425ecb8a95f9e160274e850317114835d73d"
+          }
+        ]
+      },
+      "logical": 1234485535,
+      "apfs_private_bytes": 1234722816
+    },
+    "checkpoints/routing-successor/store": {
+      "verified_pairs": {
+        "r1/k1": [
+          {
+            "step": 300,
+            "manifest": "7bc0b26c6f45987af0d62674a80cc159b8ea52b0e8cf22478496dfd8bd61729c"
+          },
+          {
+            "step": 275,
+            "manifest": "9a1c2df715be0746fc3432f4367a0d9b5a05ee95f22d341455af665375ca9842"
+          }
+        ],
+        "r1/k2": [
+          {
+            "step": 300,
+            "manifest": "1b8fb58013d69a5c4ab065d2908c7635024d1fa831a49aa6ea3c327864a524ee"
+          },
+          {
+            "step": 275,
+            "manifest": "e4036f9e2e773beedb9f3a5865796c55ab74e5e8c26ce723771cb44b36414e22"
+          }
+        ]
+      },
+      "logical": 74978253,
+      "apfs_private_bytes": 75030528
+    }
+  }
+}
