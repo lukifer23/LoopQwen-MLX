@@ -134,6 +134,7 @@ def campaign(phase):
             raise ValueError("A full fitted release is required for development")
         evaluate(name, 12031)
         run("release_cost", "--revision", mode)
+        run("allowance", name, "--against", "preference-12031-2048-q8")
         for installed in [name, "base"] if mode == "contrast" else [name]:
             try:
                 run("stream_service", installed)

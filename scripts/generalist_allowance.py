@@ -1,6 +1,7 @@
 """Intervene on the allowance while holding each measured native token trajectory fixed."""
 
 import argparse
+from collections import Counter
 from itertools import takewhile
 
 from mlx_lm.tokenizer_utils import load
@@ -114,7 +115,61 @@ def audit(arm):
     print(arm, results["all"])
 
 
+def compare_training(arm, parent):
+    folder = OUT / "allowance-intervention"
+    paths = [folder / (name + ".json") for name in (parent, arm)]
+    a, b = [read(p) for p in paths]
+    if a["cohort"] != b["cohort"] or len(b["rows"]) != 224:
+        raise ValueError("The intervention cohorts differ")
+    statuses = Counter()
+    changes = []
+    for old, new in zip(a["rows"], b["rows"], strict=True):
+        if (old["id"], old["group"], old["cap"]) != (
+            new["id"],
+            new["group"],
+            new["cap"],
+        ):
+            raise ValueError("Misaligned interventions")
+        if old["archived_short"] == new["archived_short"]:
+            continue
+        direction = "rescued" if new["archived_short"] else "spoiled"
+        failed = old if direction == "rescued" else new
+        if not failed["exact_token_replay"]:
+            cause = "short_and_long_paths_diverged"
+        elif not failed["truncated_capped"]:
+            cause = "finished_in_original_allowance"
+        elif failed["archived_long"]:
+            cause = "extended_same_trajectory_to_correct"
+        else:
+            cause = "extension_still_failed"
+        statuses[(direction, cause)] += 1
+        changes.append(
+            {
+                "id": new["id"],
+                "family": new["family"],
+                "direction": direction,
+                "failed_side": cause,
+            }
+        )
+    save(
+        folder / (arm + "-vs-" + parent + ".json"),
+        {
+            "inputs": {str(p): digest(p) for p in paths},
+            "changes": changes,
+            "accounting": {
+                d: {k: n for (direction, k), n in statuses.items() if direction == d}
+                for d in ("rescued", "spoiled")
+            },
+        },
+    )
+    print(arm, statuses)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("arm")
-    audit(p.parse_args().arm)
+    p.add_argument("--against")
+    args = p.parse_args()
+    audit(args.arm)
+    if args.against:
+        compare_training(args.arm, args.against)
