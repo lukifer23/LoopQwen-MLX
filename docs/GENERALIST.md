@@ -224,3 +224,5 @@ A pre-fit audit found that changing the preference seed also changed some exposu
 ```sh
 .venv/bin/python -m scripts.generalist_replication_audit
 ```
+
+On all 32 original-allowance writing requests, a model-anonymous ordinal review preferred the 2,048-update student six times and Base seven. Nine pairs had two central failures, nine had unresolved tradeoffs and one was identical. The student produced three distinct dog names and followed the lowercase requirement in an advertisement for witches. On a resignation request it instead asked the employer to keep it in the role. Base conveyed the resignation, though it missed the required opening echo. Neither model produced the hotel advertisement or the Nintendo poem. The registered instruction checker had favored the student 13 to 10. One automated reviewer made the judgments and had seen earlier Base replies. [Every paired judgment, output hash and factual check](measurements/generalist/content/development/writing-review-preference-2048.json)
