@@ -44,7 +44,8 @@ def trace(row):
     ]
 
 
-def build(directory, revision):
+def build(directory, revision, *, epoch=315532800,
+          sources=("pyproject.toml", "README.md", "LICENSE", "loopqwen"), offline=True):
     with tempfile.TemporaryDirectory() as work:
         work = Path(work)
         archive = work / "source.tar"
@@ -55,10 +56,7 @@ def build(directory, revision):
                 "-o",
                 str(archive),
                 revision,
-                "pyproject.toml",
-                "README.md",
-                "LICENSE",
-                "loopqwen",
+                *sources,
             ],
             cwd=ROOT,
             check=True,
@@ -66,8 +64,8 @@ def build(directory, revision):
         with tarfile.open(archive) as tar:
             tar.extractall(work, filter="data")
         subprocess.run(
-            ["uv", "build", "--wheel", "--offline", "--out-dir", str(directory)],
-            env=dict(os.environ, SOURCE_DATE_EPOCH="315532800"),
+            ["uv", "build", "--wheel", *(["--offline"] if offline else []), "--out-dir", str(directory)],
+            env=dict(os.environ, SOURCE_DATE_EPOCH=str(epoch)),
             cwd=work,
             check=True,
             stdout=subprocess.DEVNULL,

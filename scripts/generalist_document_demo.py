@@ -1,5 +1,6 @@
 """Evaluate installed natural-language readers on a new purchasing amendment and a stable fork."""
 
+import argparse
 import json
 import re
 import subprocess
@@ -11,6 +12,7 @@ from loopqwen import REVISION
 from loopqwen.calculator_tool import execute
 from loopqwen.io import digest, save
 from loopqwen.worker import child_lease
+from scripts.generalist_document_install import DEFAULT
 from scripts.generalist_fit import BUDGET, RELEASE
 from scripts.generalist_material import OUT
 from scripts.middle_depth_budget import worker
@@ -33,8 +35,8 @@ QUESTIONS = [
 ]
 
 
-def run():
-    install = Path("outputs/generalist-checked-documents").resolve()
+def run(install, output):
+    install = install.resolve()
     cli = install / "env/bin/loopqwen"
     (wheel,) = install.glob("*.whl")
     arms = ["trajectory-full-12031-512", "trajectory-answer-12031-512", "base"]
@@ -153,13 +155,11 @@ def run():
             }
             print(arm, results[arm]["correct"], flush=True)
             save(
-                OUT / "checked-equations/installed-documents.json",
+                output,
                 {
                     "wheel": digest(wheel),
                     "module": str(package),
-                    "dependencies": digest(
-                        Path("outputs/generalist-wheel-stream/requirements.txt")
-                    ),
+                    "dependencies": digest(install / "requirements.txt"),
                     "documents": EDITIONS,
                     "questions": QUESTIONS,
                     "artifacts": [a, b],
@@ -172,4 +172,8 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--directory", type=Path, default=DEFAULT)
+    p.add_argument("--output", type=Path, help="Save new replies separately from the published measurement.")
+    args = p.parse_args()
+    run(args.directory, args.output or args.directory / "replay.json")
