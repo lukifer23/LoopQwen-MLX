@@ -14,6 +14,8 @@ from scripts.generalist_sources import verify
 
 
 def run(extended=False, verified_revision=False):
+    # The trajectory enrollment excludes earlier public preference sources.
+    extended = extended or verified_revision
     repo = Path.cwd().resolve()
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     manifests = read(ROOT / "upstream-inputs.json")
@@ -182,7 +184,7 @@ def run(extended=False, verified_revision=False):
                 else {},
                 "rebuilt": expected,
                 "costs": costs,
-                "scope": "Fresh checkout with pinned source inputs and tokenizer. Supplied committed native training predictions and their two parent deltas for identity checks. Reconstructed every enrolled training cohort and the deduplicated fitting stream offline."
+                "scope": "Fresh checkout with pinned source inputs and tokenizer. Supplied committed native training predictions and their two parent deltas for identity checks. Reconstructed every enrolled training cohort and the deduplicated fitting stream; read pinned upstream preference shards for standing exclusions."
                 if verified_revision
                 else "New sparse checkout with individually verified source files, previously enrolled standard-five requests, original field Parquet and pinned local tokenizer. No generated generalist cohort, student release or optimizer state supplied.",
             },
