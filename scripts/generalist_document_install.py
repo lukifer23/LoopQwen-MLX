@@ -17,17 +17,20 @@ EPOCH = 1796298008
 DEFAULT = Path("outputs/generalist-checked-documents")
 
 
-def install(destination, offline=True, *, aligned=False):
+def install(destination, offline=True, *, aligned=False, calculator=False):
     destination = destination.resolve()
     destination.mkdir(exist_ok=True, parents=True)
     recorded = read(OUT / "checked-equations/installed-documents.json")
     revision, epoch = REVISION, EPOCH
     sources = ("pyproject.toml", "loopqwen")
-    if aligned:
-        recorded = read(OUT / "calculator-learning/alignment-install.json")
+    if aligned or calculator:
+        manifest = "audio/install.json" if calculator else "alignment-install.json"
+        recorded = read(OUT / "calculator-learning" / manifest)
         revision, epoch = recorded["revision"], recorded["epoch"]
         sources = ("pyproject.toml", "README.md", "LICENSE", "loopqwen")
-    dependencies = recorded["requirements"] if aligned else recorded["dependencies"]
+    dependencies = (
+        recorded["requirements"] if aligned or calculator else recorded["dependencies"]
+    )
     mode = ["--offline"] if offline else []
     with tempfile.TemporaryDirectory() as scratch:
         root = Path(scratch)
@@ -129,7 +132,13 @@ with zipfile.ZipFile(sys.argv[1]) as w:
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--directory", type=Path)
-    p.add_argument(
+    installs = p.add_mutually_exclusive_group()
+    installs.add_argument(
+        "--calculator",
+        action="store_true",
+        help="Install the frozen versioned calculator reader.",
+    )
+    installs.add_argument(
         "--aligned",
         action="store_true",
         help="Install the frozen worked-program comparison.",
@@ -141,6 +150,10 @@ if __name__ == "__main__":
     )
     a = p.parse_args()
     dest = a.directory or (
-        Path("outputs/generalist-exhibit-aligned") if a.aligned else DEFAULT
+        Path("outputs/generalist-audio")
+        if a.calculator
+        else Path("outputs/generalist-exhibit-aligned")
+        if a.aligned
+        else DEFAULT
     )
-    install(dest, offline=not a.online, aligned=a.aligned)
+    install(dest, offline=not a.online, aligned=a.aligned, calculator=a.calculator)

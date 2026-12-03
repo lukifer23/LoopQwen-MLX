@@ -118,6 +118,21 @@ def campaign():
             errors[arm] = str(exc)
     compare()
     save(FOLDER / SPLIT / "disposition.json", {"errors": errors})
+    # This independently enrolled, source-open work order uses the same four
+    # releases. Its outcomes and worker charge stay separate from TAT-QA.
+    audio_errors = {}
+    try:
+        run("document_install", "--calculator")
+    except RuntimeError as exc:
+        audio_errors["installation"] = str(exc)
+    if not audio_errors:
+        for arm in ACTORS:
+            try:
+                run("audio_work_order", arm)
+            except RuntimeError as exc:
+                audio_errors[arm] = str(exc)
+    save(FOLDER / "audio/disposition.json", {"errors": audio_errors})
+    errors.update(audio_errors)
     if errors:
         raise RuntimeError(errors)
 

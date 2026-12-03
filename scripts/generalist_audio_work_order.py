@@ -12,13 +12,12 @@ from pathlib import Path
 
 from loopqwen import REVISION
 from loopqwen.io import digest, read, save
-from loopqwen.worker import child_lease
-from scripts.generalist_calculator_results import ACTORS, correct
-from scripts.generalist_fit import BUDGET, OUT, RELEASE
-from scripts.middle_depth_budget import worker
 
 DOCUMENT = Path("examples/procedure/audio-work-order.txt")
-FOLDER = OUT / "calculator-learning/audio"
+FOLDER = Path("docs/measurements/generalist/calculator-learning/audio")
+ACTORS = tuple(
+    read(Path("research/diagnostics/generalist/calculator-tatqa.json"))["actors"]
+)
 INSTALL = Path("outputs/generalist-audio/env/bin/loopqwen")
 QUESTIONS = (
     "How long is the exported Marimba ident in seconds? Return the number.",
@@ -104,6 +103,11 @@ def enroll():
 
 
 def run(arm, cli):
+    from loopqwen.worker import child_lease
+    from scripts.generalist_calculator_results import correct
+    from scripts.generalist_fit import BUDGET, OUT, RELEASE
+    from scripts.middle_depth_budget import worker
+
     cli = cli.resolve()
     enrollment = FOLDER / "enrollment.json"
     pin = read(enrollment)
@@ -119,7 +123,11 @@ def run(arm, cli):
         else (RELEASE / (arm.removesuffix("-q8") + ".safetensors")).resolve()
     )
     release = digest(weights) if weights else REVISION
-    wheel = next(cli.parents[2].glob("*.whl"))
+    [wheel] = cli.parents[2].glob("*.whl")
+    if digest(wheel) != read(FOLDER / "install.json")["wheel"]:
+        raise ValueError("Wrong installed wheel")
+    if weights and release != read(weights.with_suffix(".json"))["sha256"]:
+        raise ValueError("Adapter differs from its release manifest")
     result = FOLDER / (arm + ".json")
     identity = {
         "enrollment": digest(enrollment),

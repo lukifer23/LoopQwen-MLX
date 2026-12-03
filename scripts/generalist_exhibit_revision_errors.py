@@ -1,10 +1,12 @@
 """Measure what happens to each delivered decision across the two public table editions."""
 
 import argparse
+import re
 import time
 from collections import Counter
 from pathlib import Path
 
+from loopqwen.checked_equation import NUMBER
 from loopqwen.exhibit_retrieval import public_lookup
 from loopqwen.io import digest, read, save
 from scripts.generalist_calculator_data import PANEL
@@ -17,6 +19,34 @@ from scripts.generalist_calculator_results import (
 )
 
 
+LITERAL = re.compile(rf"(?<![\w.])(?:{NUMBER})(?!\w)")
+
+
+def located_numbers(text):
+    return LITERAL.findall(text.replace("−", "-"))
+
+
+def format_checks(generated, delivered, target, affected):
+    finished = not generated["capped"]
+    visible = generated["visible"]
+    # Keep an already executable action or legal scalar; otherwise allow a single visible literal.
+    values = located_numbers(visible)
+    extracted = (
+        delivered if numeric(delivered) is not None or len(values) != 1 else values[0]
+    )
+
+    def contains(text):
+        return any(correct(v, target, affected) for v in located_numbers(text))
+
+    return {
+        "single_literal_reply": extracted,
+        "finished_single_literal": finished and correct(extracted, target, affected),
+        "oracle_finished_visible": finished and contains(visible),
+        "oracle_any_visible": contains(visible),
+        "oracle_work_or_visible": contains(generated["text"]),
+    }
+
+
 def analyze(arm):
     source = FOLDER / "exhibits" / (arm + ".json")
     scored = read(source)
@@ -25,6 +55,22 @@ def analyze(arm):
     predictions = {r["id"]: r for r in scored["rows"]}
     if len(predictions) != 256 or len(scored["rows"]) != 256:
         raise ValueError("Need the 256 unique delivered replies")
+    raw = {}
+    for filename, fingerprint in scored["raw"].items():
+        path = Path(filename)
+        if digest(path) != fingerprint:
+            raise ValueError(f"Changed native batch: {path}")
+        for row in read(path)["rows"]:
+            if row["id"] in raw:
+                raise ValueError("Duplicate native reply")
+            raw[row["id"]] = row
+    if raw.keys() != predictions.keys():
+        raise ValueError("Native and scored forks differ")
+    extraction = {
+        "changed": Counter(),
+        "stable": Counter(),
+        "complete_groups": Counter(),
+    }
     groups = {}
     counts = Counter()
     states = {"changed": Counter(), "stable": Counter()}
@@ -39,12 +85,21 @@ def analyze(arm):
             value = public_lookup(fork["prompt"])
             lookup_seconds += time.perf_counter() - start
             lookups += value is not None
+            generated = raw[key]
+            if generated["visible"] != row["assistant_visible"]:
+                raise ValueError("Different visible reply")
+            finished = not generated["capped"]
+            affected = fork["query"] == 0
             native = row["delivery"]["answer"]
             routed = native if value is None else value
-            if row["gold"] != fork["gold"] or row["correct"] != correct(
-                native, fork["gold"], fork["query"] == 0
+            if row["gold"] != fork["gold"] or row["correct"] != (
+                finished and correct(native, fork["gold"], affected)
             ):
                 raise ValueError(key)
+            sensitivity = format_checks(generated, native, fork["gold"], affected)
+            for strategy, hit in sensitivity.items():
+                if isinstance(hit, bool):
+                    extraction["changed" if affected else "stable"][strategy] += hit
             answers.append(
                 {
                     "id": key,
@@ -52,7 +107,10 @@ def analyze(arm):
                     "routed": routed,
                     "lookup": value is not None,
                     "native_correct": row["correct"],
-                    "routed_correct": correct(routed, fork["gold"], fork["query"] == 0),
+                    "finished": finished,
+                    "format_checks": sensitivity,
+                    "routed_correct": (value is not None or finished)
+                    and correct(routed, fork["gold"], affected),
                 }
             )
         if [(f["edition"], f["query"]) for f in world["forks"]] != [
@@ -78,6 +136,10 @@ def analyze(arm):
                 counts[label + "_same_number"] += numeric(old["native"]) == numeric(
                     new["native"]
                 )
+        for strategy in extraction["changed"]:
+            extraction["complete_groups"][strategy] += all(
+                a["format_checks"][strategy] for a in answers
+            )
         groups[world["company"]] = {
             "id": world["id"],
             "answers": answers,
@@ -95,6 +157,7 @@ def analyze(arm):
         "worlds": len(groups),
         "states": states,
         "counts": counts,
+        "format_sensitivity": extraction,
         "lookup_answers": lookups,
         "native_complete": sum(native.values()),
         "lookup_plus_native_complete": sum(routed.values()),
