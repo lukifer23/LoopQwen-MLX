@@ -56,6 +56,7 @@ def run():
             "procedure_report",
             "procedure_rule_checks",
             "procedure_outcomes",
+            "procedure_primary_table",
             "procedure_frontier",
         ):
             subprocess.run(
@@ -70,6 +71,8 @@ def run():
             for name in (
                 "archived-selector",
                 "decision-results",
+                "schedule-matrices",
+                "confirmation-results",
                 "bank-results",
                 "rule-behavior",
                 "outcomes",
@@ -81,6 +84,7 @@ def run():
             Path("paper/procedure") / (name + ".pdf")
             for name in ("crossings", "rescues", "interventions", "frontier")
         )
+        files.append(Path("paper/procedure/confirmation.typ"))
         checks = {str(p): digest(checkout / p) for p in files}
         for p, sha in checks.items():
             if digest(ROOT / p) != sha:

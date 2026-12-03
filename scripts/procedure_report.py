@@ -115,31 +115,71 @@ def figures(res, banks):
     import matplotlib.pyplot as plt
 
     FIG.mkdir(parents=True, exist_ok=True)
-    fig, ax = plt.subplots(figsize=(5, 3.5))
-    matrix = np.array(
-        [
-            [res[f"recurrent-192/{w}{r}"]["seconds_32_groups"] / 32 for r in (1, 2)]
-            for w in (1, 2)
-        ]
-    )
-    ax.imshow(matrix, cmap="Blues", vmin=0)
-    for i in range(2):
-        for j in range(2):
-            stat = res[f"recurrent-192/{i + 1}{j + 1}"]["by_family"]["single"]
-            ax.text(
-                j,
-                i,
-                f"{stat['groups']}/32 groups\n{matrix[i, j]:.3f} s/group",
-                ha="center",
-                va="center",
-                color="white",
+    dials = {}
+    for w, r in SCHEDULES:
+        observed = res[f"recurrent-192/{w}{r}"]
+        dials[f"{w}{r}"] = dict(
+            complete=observed["by_family"]["single"]["groups"],
+            worlds=32,
+            seconds=observed["seconds_32_groups"],
+        )
+    panels = {"Dial amendments": dials}
+    root = OUT / "rules-crossings"
+    if all((root / (tag + ".json")).exists() for tag in ("11", "12", "22")):
+        rules = {}
+        for w, r in SCHEDULES:
+            tag = f"{w}{r}"
+            data = (
+                read(OUT / "rules-eval" / "w2.json")
+                if tag == "21"
+                else read(root / (tag + ".json"))["rows"]
             )
-    ax.set(
-        xticks=[0, 1],
-        xticklabels=["Reader 1", "Reader 2"],
-        yticks=[0, 1],
-        yticklabels=["Writer 1", "Writer 2"],
+            cost = sum(
+                sum(
+                    x["seconds"] + (x["write_seconds"] if x["query"] == 0 else 0)
+                    for x in world["results"]
+                )
+                for world in data
+            )
+            rules[tag] = dict(
+                complete=sum(v["complete"] for v in data),
+                worlds=len(data),
+                seconds=cost,
+            )
+        panels["Local rulebooks"] = rules
+    save(OUT / "schedule-matrices.json", panels)
+    fig, axes = plt.subplots(
+        1, len(panels), figsize=(4 * len(panels), 3.3), squeeze=False
     )
+    for ax, (label, panel) in zip(axes[0], panels.items(), strict=True):
+        matrix = np.array(
+            [
+                [
+                    panel[f"{w}{r}"]["seconds"] / panel[f"{w}{r}"]["worlds"]
+                    for r in (1, 2)
+                ]
+                for w in (1, 2)
+            ]
+        )
+        ax.imshow(matrix, cmap="Blues", vmin=0)
+        for i in range(2):
+            for j in range(2):
+                stat = panel[f"{i + 1}{j + 1}"]
+                ax.text(
+                    j,
+                    i,
+                    f"{stat['complete']}/{stat['worlds']} groups\n{matrix[i, j]:.3f} s/group",
+                    ha="center",
+                    va="center",
+                    color="white",
+                )
+        ax.set(
+            title=label,
+            xticks=[0, 1],
+            xticklabels=["Reader 1", "Reader 2"],
+            yticks=[0, 1],
+            yticklabels=["Writer 1", "Writer 2"],
+        )
     fig.tight_layout()
     fig.savefig(FIG / "crossings.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)

@@ -39,22 +39,22 @@
       }
     },
     "models": {
-      "r1": {
+      "base": {
         "unchanged": {
           "pairs": 64,
-          "both_correct": 16,
-          "changed_output": 19,
-          "original_only": 7,
-          "revised_only": 6,
-          "neither_correct": 35
+          "both_correct": 13,
+          "changed_output": 18,
+          "original_only": 10,
+          "revised_only": 3,
+          "neither_correct": 38
         },
         "affected": {
           "pairs": 64,
-          "both_correct": 9,
-          "changed_output": 24,
+          "both_correct": 4,
+          "changed_output": 26,
           "original_only": 19,
-          "revised_only": 20,
-          "neither_correct": 16
+          "revised_only": 13,
+          "neither_correct": 28
         }
       },
       "k1": {
@@ -75,6 +75,42 @@
           "neither_correct": 12
         }
       },
+      "r1": {
+        "unchanged": {
+          "pairs": 64,
+          "both_correct": 16,
+          "changed_output": 19,
+          "original_only": 7,
+          "revised_only": 6,
+          "neither_correct": 35
+        },
+        "affected": {
+          "pairs": 64,
+          "both_correct": 9,
+          "changed_output": 24,
+          "original_only": 19,
+          "revised_only": 20,
+          "neither_correct": 16
+        }
+      },
+      "time": {
+        "unchanged": {
+          "pairs": 64,
+          "both_correct": 40,
+          "changed_output": 2,
+          "original_only": 0,
+          "revised_only": 2,
+          "neither_correct": 22
+        },
+        "affected": {
+          "pairs": 64,
+          "both_correct": 16,
+          "changed_output": 19,
+          "original_only": 18,
+          "revised_only": 20,
+          "neither_correct": 10
+        }
+      },
       "w2": {
         "unchanged": {
           "pairs": 64,
@@ -91,24 +127,6 @@
           "original_only": 21,
           "revised_only": 17,
           "neither_correct": 9
-        }
-      },
-      "base": {
-        "unchanged": {
-          "pairs": 64,
-          "both_correct": 13,
-          "changed_output": 18,
-          "original_only": 10,
-          "revised_only": 3,
-          "neither_correct": 38
-        },
-        "affected": {
-          "pairs": 64,
-          "both_correct": 4,
-          "changed_output": 26,
-          "original_only": 19,
-          "revised_only": 13,
-          "neither_correct": 28
         }
       }
     }
@@ -152,7 +170,80 @@
         "worlds": 64
       }
     },
-    "models": {}
+    "models": {
+      "base": {
+        "unchanged": {
+          "pairs": 64,
+          "both_correct": 18,
+          "changed_output": 23,
+          "original_only": 6,
+          "revised_only": 6,
+          "neither_correct": 34
+        },
+        "affected": {
+          "pairs": 64,
+          "both_correct": 4,
+          "changed_output": 19,
+          "original_only": 15,
+          "revised_only": 17,
+          "neither_correct": 28
+        }
+      },
+      "k1": {
+        "unchanged": {
+          "pairs": 64,
+          "both_correct": 34,
+          "changed_output": 3,
+          "original_only": 1,
+          "revised_only": 0,
+          "neither_correct": 29
+        },
+        "affected": {
+          "pairs": 64,
+          "both_correct": 20,
+          "changed_output": 24,
+          "original_only": 16,
+          "revised_only": 16,
+          "neither_correct": 12
+        }
+      },
+      "r1": {
+        "unchanged": {
+          "pairs": 64,
+          "both_correct": 25,
+          "changed_output": 21,
+          "original_only": 9,
+          "revised_only": 6,
+          "neither_correct": 24
+        },
+        "affected": {
+          "pairs": 64,
+          "both_correct": 8,
+          "changed_output": 23,
+          "original_only": 24,
+          "revised_only": 12,
+          "neither_correct": 20
+        }
+      },
+      "w2": {
+        "unchanged": {
+          "pairs": 64,
+          "both_correct": 32,
+          "changed_output": 0,
+          "original_only": 0,
+          "revised_only": 0,
+          "neither_correct": 32
+        },
+        "affected": {
+          "pairs": 64,
+          "both_correct": 16,
+          "changed_output": 23,
+          "original_only": 20,
+          "revised_only": 11,
+          "neither_correct": 17
+        }
+      }
+    }
   },
   "four-state": {
     "shortcuts": {
@@ -191,6 +282,120 @@
         "complete": 0,
         "n": 128,
         "worlds": 32
+      }
+    },
+    "models": {
+      "base": {
+        "affected": {
+          "pairs": 32,
+          "both_correct": 0,
+          "changed_output": 11,
+          "original_only": 7,
+          "revised_only": 7,
+          "neither_correct": 18
+        },
+        "unchanged": {
+          "pairs": 32,
+          "both_correct": 9,
+          "changed_output": 8,
+          "original_only": 3,
+          "revised_only": 1,
+          "neither_correct": 19
+        }
+      },
+      "k1": {
+        "affected": {
+          "pairs": 32,
+          "both_correct": 11,
+          "changed_output": 16,
+          "original_only": 6,
+          "revised_only": 2,
+          "neither_correct": 13
+        },
+        "unchanged": {
+          "pairs": 32,
+          "both_correct": 19,
+          "changed_output": 2,
+          "original_only": 1,
+          "revised_only": 0,
+          "neither_correct": 12
+        }
+      },
+      "r1": {
+        "affected": {
+          "pairs": 32,
+          "both_correct": 2,
+          "changed_output": 14,
+          "original_only": 7,
+          "revised_only": 4,
+          "neither_correct": 19
+        },
+        "unchanged": {
+          "pairs": 32,
+          "both_correct": 8,
+          "changed_output": 6,
+          "original_only": 2,
+          "revised_only": 3,
+          "neither_correct": 19
+        }
+      },
+      "w2": {
+        "affected": {
+          "pairs": 32,
+          "both_correct": 11,
+          "changed_output": 13,
+          "original_only": 7,
+          "revised_only": 5,
+          "neither_correct": 9
+        },
+        "unchanged": {
+          "pairs": 32,
+          "both_correct": 19,
+          "changed_output": 1,
+          "original_only": 1,
+          "revised_only": 0,
+          "neither_correct": 12
+        }
+      }
+    }
+  },
+  "confirmation": {
+    "shortcuts": {
+      "executor": {
+        "correct": 1440,
+        "complete": 360,
+        "n": 1440,
+        "worlds": 360
+      },
+      "modal_A": {
+        "correct": 510,
+        "complete": 0,
+        "n": 1440,
+        "worlds": 360
+      },
+      "start": {
+        "correct": 624,
+        "complete": 0,
+        "n": 1440,
+        "worlds": 360
+      },
+      "last_mentioned": {
+        "correct": 488,
+        "complete": 0,
+        "n": 1440,
+        "worlds": 360
+      },
+      "last_operation_only": {
+        "correct": 868,
+        "complete": 132,
+        "n": 1440,
+        "worlds": 360
+      },
+      "ignore_amendment": {
+        "correct": 1080,
+        "complete": 0,
+        "n": 1440,
+        "worlds": 360
       }
     },
     "models": {}
