@@ -6,22 +6,22 @@ from collections import Counter, defaultdict
 import numpy as np
 
 from loopqwen.io import digest, read, save
-from scripts.generalist_distill import PACK
-from scripts.generalist_grounded_work import CHECKED, FOLDER
 from scripts.generalist_material import DATA, OUT
 from scripts.generalist_seed_comparison import retained_lineages
 
 NAMES = ("full", "answer", "grounded")
+FOLDER = OUT / "grounded-work"
 
 
 def training_exposure(horizon):
     folders = [OUT / "trajectory-fit", OUT / "trajectory-fit", FOLDER / "fit"]
     stems = ["trajectory-full-12031", "trajectory-answer-12031", "grounded-12031"]
+    checked = read(FOLDER / "qualification.json")["independent_family_evidence"]
+    steps = sorted(
+        int(p.stem.rsplit("-", 1)[1]) for p in folders[0].glob(stems[0] + "-*.json")
+    )
     archives = [
-        [
-            read(folder / f"{stem}-{stop}.json")
-            for stop in range(PACK, horizon + 1, PACK)
-        ]
+        [read(folder / f"{stem}-{stop}.json") for stop in steps if stop <= horizon]
         for folder, stem in zip(folders, stems, strict=True)
     ]
     parents = {pack["identity"]["parent"] for arm in archives for pack in arm}
@@ -43,7 +43,7 @@ def training_exposure(horizon):
             full["work_supervised"],
             answer["work_supervised"],
             grounded["work_supervised"],
-        ) != (expected, 0, expected if full["family"] in CHECKED else 0):
+        ) != (expected, 0, expected if full["family"] in checked else 0):
             raise ValueError("Reasoning exposure differs from its registered arm")
     if len(records[0]) != horizon:
         raise ValueError("Incomplete fitting horizon")

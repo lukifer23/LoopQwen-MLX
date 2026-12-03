@@ -292,6 +292,7 @@ def rebuild(checkout, repo, env, commit, setup_costs):
                 "HEAD",
                 "--",
                 str(OUT / "source-exposure.json"),
+                str(OUT / "grounded-work/qualification.json"),
                 *map(str, receipts),
             ],
             cwd=checkout,
