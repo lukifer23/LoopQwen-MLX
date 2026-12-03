@@ -67,6 +67,7 @@ def recover(action):
     proof = read(RECEIPT)
     if digest(ARCHIVE) != proof["sha256"]:
         raise ValueError("archive digest changed")
+    SOURCE.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=SOURCE.parent) as tmp:
         dest = Path(tmp) / SOURCE.name
         subprocess.run(["ditto", "-x", "-k", ARCHIVE, tmp], check=True)
