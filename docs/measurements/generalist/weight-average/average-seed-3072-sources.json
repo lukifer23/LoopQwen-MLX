@@ -1,0 +1,76 @@
+{
+  "arms": [
+    "seed-12031-3072-q8",
+    "seed-28019-3072-q8",
+    "average-seed-3072-q8"
+  ],
+  "scorer": "Registered completed exact delivery",
+  "inputs": {
+    "docs/measurements/generalist/scores/development/thinking/batch-8/seed-12031-3072-q8.json": "f93f7c3793ac1983d4b55f4bc6cb9ec039af0cecda0c7d68532709fceb7956a9",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/seed-28019-3072-q8.json": "1905ca7e44a2bf4c9083057449c3f570d9ed649f8f4b46a2f12faaad0fd4c0bd",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/average-seed-3072-q8.json": "148306f82f49a5117a61c84669f5af13c3e37fc62ee232cd8d452fbd82064f2c"
+  },
+  "cells": "Each three-digit key gives correctness in the order first parent, second parent, averaged model.",
+  "by_family": {
+    "story-comprehension": {
+      "111": 22,
+      "011": 4,
+      "000": 4,
+      "101": 2
+    },
+    "all": {
+      "111": 71,
+      "011": 14,
+      "000": 120,
+      "101": 10,
+      "001": 2,
+      "100": 3,
+      "010": 4
+    },
+    "commonsense": {
+      "111": 10,
+      "101": 6,
+      "011": 7,
+      "000": 7,
+      "100": 1,
+      "010": 1
+    },
+    "instruction-following": {
+      "000": 19,
+      "111": 10,
+      "001": 1,
+      "010": 2
+    },
+    "grade-school-math": {
+      "000": 25,
+      "011": 2,
+      "101": 2,
+      "001": 1,
+      "100": 1,
+      "010": 1
+    },
+    "science": {
+      "000": 11,
+      "111": 20,
+      "011": 1
+    },
+    "financial-reports": {
+      "000": 32
+    },
+    "deduction": {
+      "000": 22,
+      "111": 9,
+      "100": 1
+    }
+  },
+  "neither_parent_to_correct_or_both_correct_to_wrong": [
+    {
+      "id": "instruction-following/2209",
+      "cell": "001"
+    },
+    {
+      "id": "grade-school-math/c4e3659a728da9afb40d3b028ac845df76b18e466b73be9b78f816802ab1f670",
+      "cell": "001"
+    }
+  ]
+}
