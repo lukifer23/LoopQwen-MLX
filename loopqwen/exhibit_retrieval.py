@@ -131,12 +131,19 @@ def align(worked, target, original_question, question):
                 + 0.25 * (1 - abs(role["position"] - j / max(1, len(target) - 1)))
             )
             scores[-1].append(score)
-    empty = (-1,) * len(worked)
+    return distinct_assignment(scores)[0]
+
+
+def distinct_assignment(scores):
+    """Maximize total heading compatibility, rejecting an ambiguous assignment."""
+    if not scores or not scores[0] or len(scores) > len(scores[0]):
+        raise ValueError("Insufficient target headings")
+    empty = (-1,) * len(scores)
     states = {0: (0.0, empty, 1)}
-    for col in range(len(target)):
+    for col in range(len(scores[0])):
         nxt = dict(states)
         for mask, (score, path, count) in states.items():
-            for i in range(len(worked)):
+            for i in range(len(scores)):
                 bit = 1 << i
                 if mask & bit:
                     continue
@@ -148,10 +155,10 @@ def align(worked, target, original_question, question):
                 elif abs(choice - best) <= 1e-10:
                     nxt[key] = best, prior, min(2, n + count)
         states = nxt
-    _, mapping, count = states[(1 << len(worked)) - 1]
+    value, mapping, count = states[(1 << len(scores)) - 1]
     if count != 1:
         raise ValueError("Tied heading assignments")
-    return mapping
+    return mapping, value
 
 
 def ask(db, prompt):
@@ -176,18 +183,34 @@ def ask(db, prompt):
             "answer": "",
         }
     source, plan = hit[0], json.loads(hit[1])
-    evidence = {}
-    steps = []
     try:
         rows = align(
             plan["rows"], [r[0] for r in table[1:]], plan["question"], question
         )
         cols = align(plan["cols"], table[0][1:], plan["question"], question)
+    except ValueError as exc:
+        return {
+            "method": "abstain",
+            "source": source,
+            "evidence": {},
+            "steps": [],
+            "reason": str(exc),
+            "answer": "",
+        }
+    return execute_bound(table, plan, source, rows, cols)
+
+
+def execute_bound(table, plan, source, rows, cols, *, transpose=False):
+    evidence = {}
+    steps = []
+    try:
         for op, args in plan["program"]:
             operands = []
             for arg in args:
                 if isinstance(arg, list):
                     r, c = rows[arg[0]], cols[arg[1]]
+                    if transpose:
+                        r, c = c, r
                     evidence[f"{r},{c}"] = [table[r][0], table[0][c], table[r][c]]
                     operands.append(literal(table[r][c]))
                 else:
