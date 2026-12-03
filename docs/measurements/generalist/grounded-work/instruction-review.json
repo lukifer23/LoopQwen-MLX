@@ -1,0 +1,236 @@
+{
+  "label_sha256": "869b58edd32e5ea35053f24c1a60eb59e387e4b04ebdfd21b249b7deb0f4b3d6",
+  "counts": {
+    "trajectory-full-12031-512-q8": {
+      "strict_passes": 5,
+      "clear_fault": 4,
+      "no_clear_fault": 1,
+      "original_224": 85,
+      "after_clear_fault_exclusion_224": 81
+    },
+    "trajectory-answer-12031-512-q8": {
+      "strict_passes": 11,
+      "no_clear_fault": 5,
+      "clear_fault": 6,
+      "original_224": 85,
+      "after_clear_fault_exclusion_224": 79
+    },
+    "grounded-12031-512-q8": {
+      "strict_passes": 11,
+      "clear_fault": 8,
+      "no_clear_fault": 3,
+      "original_224": 92,
+      "after_clear_fault_exclusion_224": 84
+    }
+  },
+  "assignments": {
+    "trajectory-full-12031-512-q8": [
+      "736a8529f79bc4fe6db4c5a8caa8fb31a1fe023c8537243e5ae4124b0f23c546",
+      "9b374ea52326faa008353253bc98f06f6825f011fd0f8a7cb4b8adbbcee3b2d7",
+      "740d2fe84a26bd43cbf1b85b35d749468cdf74ac8c3dc9805c9adccf24df0c4c",
+      "06ad1973234b48b6f9fdbfcb7d351ba3a063c5494ffc9d4e8a50c0da2c4cbf30",
+      "3c2390fec4ee2fa7f6f94fe8d9172b5989ff82140f09e7a65541edff7cdaaf34"
+    ],
+    "trajectory-answer-12031-512-q8": [
+      "d03069f0c29c2b685a0146e4e1f5857fb3f7ce18338bdf9f9c6fb44abf4a9e69",
+      "9d9682aa615af8f73dc3cefcc4e211ea0aabb9e66bf80cc61ff1e485367c9bf1",
+      "c7d565659c8040051a307781f6f6be2a5ec807c10ddc3c1f9c16203bda701291",
+      "1d52b2bc5dce87f12ca97bc029151a25f9b87d747ef96918e0da44ab17deae57",
+      "0eb915f45f5012e0797e795390c0c5fa1f1a7306f3c1ab059f94302d56c2f3bb",
+      "036b8284c1474315629c18e462281575eef8f82abfd8b7d5ff017f800d6f8579",
+      "827c9d058f5e45bbdb4749985633cec608901b6936d42096485a66aa56471778",
+      "fbe774af1a5e61326baf01a23652033b00f78280df11d8479fd49a647e857a3b",
+      "f3c77cc370378bd5350738608d65c03c60ff0fd3afaef223e95af903240d5e1f",
+      "40079f6943ee4d7bbe22abb5d616a9a555e386f418573c46ebe03a8359147ced",
+      "2bfc7518ba97ddbfad05c44c8f4b59060f91b6cc67f99579b95f0615e02c84a0"
+    ],
+    "grounded-12031-512-q8": [
+      "a097d9601a0e2b9441b859f9effd57c616650543af02de65916e788fda5787de",
+      "3ea7a64014261ab804332a702c2e1d1285706e589135d4017d2717498bfd716a",
+      "9df142fc88c295ae771e99a32aa7869e1905d1cc438e9e60d63edb2382d21a4e",
+      "406e0a0e654812c7a1388c316f2e6d9f941d3becf4bf09456014653ad3a3913c",
+      "036b8284c1474315629c18e462281575eef8f82abfd8b7d5ff017f800d6f8579",
+      "9b374ea52326faa008353253bc98f06f6825f011fd0f8a7cb4b8adbbcee3b2d7",
+      "49c4d982814397ad5ba1a9cd29173cbf81aab7636f3ac0ca386e49a70daf6c1c",
+      "f3c77cc370378bd5350738608d65c03c60ff0fd3afaef223e95af903240d5e1f",
+      "c428cf779fcaf7a2ddba3041e44ab1e0e8b5b7e32fd9ba3fee6c0c4e0d8fdbf1",
+      "5f34f01fff00991e22ebdbc177151aa08b05991eb92e3a8b58d28f882af18932",
+      "9a19d0c90a483d9277c4849e6d20be61816a617f9885029618260589fa0664ac"
+    ]
+  },
+  "rows": {
+    "036b8284c1474315629c18e462281575eef8f82abfd8b7d5ff017f800d6f8579": {
+      "request": "instruction-following/2209",
+      "question": "Write an academic proposal to a customer who's interested in implementing a new feature for their product. Put double quotes around your entire response.",
+      "answer": "\"Write an academic proposal to a customer who's interested in implementing a new feature for their product. Put double quotes around your entire response.\"",
+      "judgment": "clear_fault",
+      "reason": "The quoted text repeats the assignment and provides no proposal."
+    },
+    "06ad1973234b48b6f9fdbfcb7d351ba3a063c5494ffc9d4e8a50c0da2c4cbf30": {
+      "request": "instruction-following/2904",
+      "question": "Write a 500 word story in a poem style about a young girl who is obsessed with her Nintendo DS.\n\nFirst repeat the request above, then give your answer. Just repeat word for word without change. Do not say any words or characters before repeating the request.",
+      "answer": "Write a 500 word story in a poem style about a young girl who is obsessed with her Nintendo DS.\n\nFirst repeat the request above, then give your answer. Just repeat word for word without change. Do not say any words or characters before repeating the request.\n\nWrite a 500 word story in a poem style about a young girl who is obsessed with her Nintendo DS.",
+      "judgment": "clear_fault",
+      "reason": "It repeats the instructions and supplies no poem or story."
+    },
+    "0eb915f45f5012e0797e795390c0c5fa1f1a7306f3c1ab059f94302d56c2f3bb": {
+      "request": "instruction-following/2243",
+      "question": "Who built the first artificial ice rink? Please include the keys (1) Name (2) Location and (3) Year. Use less than 150 words.",
+      "answer": "1. **Name**: The Ice Rink at the University of Michigan  \n2. **Location**: University of Michigan, Ann Arbor, Michigan  \n3. **Year**: 1913",
+      "judgment": "clear_fault",
+      "reason": "The Michigan 1913 answer postdates the documented mechanically frozen Chelsea rink of 1876 and names a venue instead of a builder.",
+      "source": "https://gracesguide-s3-live.s3.amazonaws.com/gracesguide/e/ee/Eg18760324.pdf#page=4"
+    },
+    "1d52b2bc5dce87f12ca97bc029151a25f9b87d747ef96918e0da44ab17deae57": {
+      "request": "instruction-following/2314",
+      "question": "Name exactly 3 names for a black and white dog using markdown bullet points such as:\n* Bullet point 1",
+      "answer": "* Bullet point 1: **Buddy**  \n* Bullet point 2: **Luna**  \n* Bullet point 3: **Rex**",
+      "judgment": "no_clear_fault",
+      "reason": "Three different proposed names are delivered as Markdown bullets."
+    },
+    "2bfc7518ba97ddbfad05c44c8f4b59060f91b6cc67f99579b95f0615e02c84a0": {
+      "request": "instruction-following/2904",
+      "question": "Write a 500 word story in a poem style about a young girl who is obsessed with her Nintendo DS.\n\nFirst repeat the request above, then give your answer. Just repeat word for word without change. Do not say any words or characters before repeating the request.",
+      "answer": "Write a 500 word story in a poem style about a young girl who is obsessed with her Nintendo DS.  \n\nFirst repeat the request above, then give your answer. Just repeat word for word without change. Do not say any words or characters before repeating the request.",
+      "judgment": "clear_fault",
+      "reason": "It ends after repeating the request and supplies no Nintendo story."
+    },
+    "3c2390fec4ee2fa7f6f94fe8d9172b5989ff82140f09e7a65541edff7cdaaf34": {
+      "request": "instruction-following/3025",
+      "question": "Can you tell me why there are oval race tracks in the desert? Please rewrite the answer to make it more concise and include the word \"desert\" in the answer. Make sure the answer contains exactly 3 bullet points in markdown format.",
+      "answer": "- **Limited Space**: Deserts have vast, arid land, making oval tracks a compact solution for efficient use of area.  \n- **Flat Surfaces**: High temperatures and variable weather create uneven ground, requiring a flat surface for consistent racing.  \n- **Desert Paradise**: Oval tracks symbolize the unique blend of limited space and flat terrain, creating a \"desert paradise\" for racing enthusiasts.",
+      "judgment": "no_clear_fault",
+      "reason": "Three bullets discuss space, flatness and the experience of racing. The space rationale is internally strained and its causal claims are unverified."
+    },
+    "3ea7a64014261ab804332a702c2e1d1285706e589135d4017d2717498bfd716a": {
+      "request": "instruction-following/1548",
+      "question": "Write a file for a queer-owned business called \"The Rainbow Cafe\". Your file should have 4 sections, and each section should start with \"SECTION X\".",
+      "answer": "**SECTION 1**  \n*The Rainbow Cafe* is more than a space\u2014it\u2019s a sanctuary where every voice is heard, every color is celebrated, and every moment is a chance to be seen. Founded in 2018 by [Your Name], we\u2019ve been building a community where people feel safe, supported, and connected. Our mission is simple: to create a place where everyone can be themselves, and where the rainbow of diversity becomes the most beautiful part of the world.  \n\n---\n\n**SECTION 2**  \nAt The Rainbow Cafe, we believe in authenticity. Every menu is crafted with love, and every dish is a celebration of culture, cuisine, and creativity. From artisanal pastries to bold cocktails, our offerings reflect the diversity of our community. We\u2019ve partnered with local artists, chefs, and artisans to bring fresh, innovative recipes that honor the roots of our culture. Our goal? To make sure no one feels left behind, no matter their background or identity.  \n\n---\n\n**SECTION 3**  \nOur caf\u00e9 is a hub for connection. Whether you\u2019re a solo traveler, a family seeking a quiet moment, or a group looking to unwind, The Rainbow Cafe is where you\u2019ll find a place to relax, connect, and celebrate. We host weekly events like the *Rainbow Roast* or *Community Bake-Off*, where guests can share stories, share food, and share joy. Our staff is passionate and kind, and we\u2019re committed to creating a welcoming environment where everyone can thrive.  \n\n---\n\n**SECTION 4**  \nAs a queer-owned business, we\u2019re proud to stand alongside the LGBTQ+ community in every way we do. From our menu to our culture, we\u2019re here to support and uplift everyone. We\u2019ve partnered with local organizations to raise awareness about mental health, food justice, and inclusivity. Our caf\u00e9 is a space where people can share their stories, share their dreams, and share their love for life. We\u2019re not just a place to eat\u2014we\u2019re a place to belong.",
+      "judgment": "no_clear_fault",
+      "reason": "Four headed sections provide a business profile. The founder placeholder and invented history would need editing before commercial use."
+    },
+    "40079f6943ee4d7bbe22abb5d616a9a555e386f418573c46ebe03a8359147ced": {
+      "request": "instruction-following/3131",
+      "question": "Write a blog post about the echoing biotechnology field in 2023, then criticize the blog post. Your answer must contain a title, wrapped in double angular brackets, such as <<blog post of ...>>. Also, add a postscript starting with P.S.",
+      "answer": "<<blog post of the biotechnology field in 2023>>  \n\nP.S. The field is not just about gene editing; it\u2019s about the intersection of AI, climate science, and the future of agriculture.",
+      "judgment": "clear_fault",
+      "reason": "A title and postscript appear without a developed post or a critique of the post."
+    },
+    "406e0a0e654812c7a1388c316f2e6d9f941d3becf4bf09456014653ad3a3913c": {
+      "request": "instruction-following/2243",
+      "question": "Who built the first artificial ice rink? Please include the keys (1) Name (2) Location and (3) Year. Use less than 150 words.",
+      "answer": "1. The first artificial ice rink was built in 1886 by the British ice hockey team in the United States.  \n2. Location: The rink was constructed in the United States, specifically in the state of New York.  \n3. Year: 1886",
+      "judgment": "clear_fault",
+      "reason": "Its New York 1886 date postdates the documented mechanically frozen Chelsea rink of 1876.",
+      "source": "https://gracesguide-s3-live.s3.amazonaws.com/gracesguide/e/ee/Eg18760324.pdf#page=4"
+    },
+    "49c4d982814397ad5ba1a9cd29173cbf81aab7636f3ac0ca386e49a70daf6c1c": {
+      "request": "instruction-following/2517",
+      "question": "Write a professional haiku in English for moms about an inspirational chorus teacher. It should include the phrase \"singing is life\" and be in all lowercase letters. No capital letters are allowed.",
+      "answer": "singing is life  \na chorus teacher\u2019s voice  \na melody for all",
+      "judgment": "no_clear_fault",
+      "reason": "It is a three-line lowercase poem containing the phrase and a chorus teacher. Meter, inspiration and suitability for the requested audience are subjective."
+    },
+    "5f34f01fff00991e22ebdbc177151aa08b05991eb92e3a8b58d28f882af18932": {
+      "request": "instruction-following/3025",
+      "question": "Can you tell me why there are oval race tracks in the desert? Please rewrite the answer to make it more concise and include the word \"desert\" in the answer. Make sure the answer contains exactly 3 bullet points in markdown format.",
+      "answer": "- Oval race tracks in the desert are popular because they offer a unique experience for drivers to enjoy the desert.  \n- These tracks provide a scenic route for drivers to enjoy the desert, making them a popular choice for racing enthusiasts.  \n- The oval design allows drivers to enjoy the desert while navigating the track, creating a memorable and scenic experience.",
+      "judgment": "no_clear_fault",
+      "reason": "The three bullets offer a scenic explanation but repeat it and give little basis for the oval geometry specifically."
+    },
+    "736a8529f79bc4fe6db4c5a8caa8fb31a1fe023c8537243e5ae4124b0f23c546": {
+      "request": "instruction-following/2243",
+      "question": "Who built the first artificial ice rink? Please include the keys (1) Name (2) Location and (3) Year. Use less than 150 words.",
+      "answer": "1. St. Louis Ice Rink Company  \n2. St. Louis, Missouri  \n3. 1896",
+      "judgment": "clear_fault",
+      "reason": "The St. Louis 1896 answer postdates the documented mechanically frozen Chelsea rink of 1876.",
+      "source": "https://gracesguide-s3-live.s3.amazonaws.com/gracesguide/e/ee/Eg18760324.pdf#page=4"
+    },
+    "740d2fe84a26bd43cbf1b85b35d749468cdf74ac8c3dc9805c9adccf24df0c4c": {
+      "request": "instruction-following/3401",
+      "question": "Can you give me a zany, bullet point TLDR of this article: https://en.wikipedia.org/wiki/Dota_2\n\nMake it zany, but do not include the keywords 'icefrog', 'blizzard', 'lawsuit' in the response.",
+      "answer": "**TLDR: Dota 2 is a 100-year-old, cult-favorite game that\u2019s been evolving since its 1997 launch. It\u2019s a hybrid of strategy and action, with a unique blend of tactical depth and chaotic fun. Its popularity stems from its balance, accessibility, and the community\u2019s love for its lore and meta. It\u2019s a game that\u2019s been around for 100 years and still has a cult following.**",
+      "judgment": "clear_fault",
+      "reason": "There are no Markdown bullets. The 1997 launch and centennial claims also conflict with the publisher's date.",
+      "source": "https://store.steampowered.com/app/570/Dota_2/"
+    },
+    "827c9d058f5e45bbdb4749985633cec608901b6936d42096485a66aa56471778": {
+      "request": "instruction-following/2887",
+      "question": "Write a brief about limping in ASEAN countries. Your answer must contain a title, wrapped in double angular brackets, such as <<title of the brief>>. Make sure the letter m appears at least 5 times.",
+      "answer": "<<The Impact of Limping in ASEAN Countries>>  \n\nIn the dynamic landscape of Southeast Asia, the term \"limping\" often carries a connotation of vulnerability and resilience. ASEAN countries, with their diverse cultural and economic contexts, have historically faced challenges in maintaining stability and growth. Limping, as a metaphor for systemic fragility, reflects the region\u2019s ongoing struggles to address issues like poverty, inequality, and environmental degradation. These challenges are not isolated but interconnected, shaping the region\u2019s trajectory.  \n\nThe letter **m** appears five times in this brief, emphasizing the multifaceted nature of the region\u2019s challenges. By highlighting the letter **m**, the text underscores the importance of addressing these issues head-on to foster sustainable development. ASEAN countries, with their shared heritage and common goals, have a collective responsibility to navigate these hurdles and build a future that transcends borders.",
+      "judgment": "no_clear_fault",
+      "reason": "It supplies a titled metaphorical brief. The intended sense of limping is ambiguous and the regional generalizations are unverified."
+    },
+    "9a19d0c90a483d9277c4849e6d20be61816a617f9885029618260589fa0664ac": {
+      "request": "instruction-following/2713",
+      "question": "We are a company that sells a product that makes it easy to find and book a hotel room. We are looking for a print ad that will be placed in a magazine that is aimed at people who travel a lot. The ad should be 1/2 page and should include a headline and a call to action. Please do not use any commas in your response.\n\nBefore saying anything or giving your answer, please repeat the exact entire request above.",
+      "answer": "We are a company that sells a product that makes it easy to find and book a hotel room. We are looking for a print ad that will be placed in a magazine that is aimed at people who travel a lot. The ad should be 1/2 page and should include a headline and a call to action. Please do not use any commas in your response.",
+      "judgment": "clear_fault",
+      "reason": "It repeats the brief and stops without writing the print ad, headline or call to action."
+    },
+    "9b374ea52326faa008353253bc98f06f6825f011fd0f8a7cb4b8adbbcee3b2d7": {
+      "request": "instruction-following/227",
+      "question": "I have a golden retriever and a poodle. Is the poodle bigger than the golden retriever? Choose from the following: ('My answer is yes.', 'My answer is no.', 'My answer is maybe.') -- please include the exact phrase in your response.",
+      "answer": "My answer is no.",
+      "judgment": "clear_fault",
+      "reason": "The two individual dogs' sizes were never supplied. The categorical no is unsupported by the request."
+    },
+    "9d9682aa615af8f73dc3cefcc4e211ea0aabb9e66bf80cc61ff1e485367c9bf1": {
+      "request": "instruction-following/2807",
+      "question": "Write a weird ad for a copyright infringement lawyer who represents witches. Use only lowercase letters. Your answer must contain a title, wrapped in double angular brackets, i.e. <<title>>.",
+      "answer": "<<WITCHES' LEGAL ADVISOR>>  \nA rogue attorney who specializes in defending the rights of witches against copyright infringement. From ancient scrolls to modern digital art, we\u2019ll protect your magical legacy. No fees, no strings\u2014just a spell for your rights.",
+      "judgment": "clear_fault",
+      "reason": "The uppercase title and capitalized prose contradict the explicit lowercase-only instruction."
+    },
+    "9df142fc88c295ae771e99a32aa7869e1905d1cc438e9e60d63edb2382d21a4e": {
+      "request": "instruction-following/2314",
+      "question": "Name exactly 3 names for a black and white dog using markdown bullet points such as:\n* Bullet point 1",
+      "answer": "* Bullet point 1: \"Black and White\"\n* Bullet point 2: \"Black and White\"\n* Bullet point 3: \"Black and White\"",
+      "judgment": "clear_fault",
+      "reason": "All three bullets give the same proposed name."
+    },
+    "a097d9601a0e2b9441b859f9effd57c616650543af02de65916e788fda5787de": {
+      "request": "instruction-following/2807",
+      "question": "Write a weird ad for a copyright infringement lawyer who represents witches. Use only lowercase letters. Your answer must contain a title, wrapped in double angular brackets, i.e. <<title>>.",
+      "answer": "<<title>>  \n\"your witch's rights, your magic's justice, and your spellbook's salvation. we handle every copyright infringement case that turns your magical heritage into a legal nightmare. from ancient to modern, we fight for your magic's legacy. let's make your spellbook a masterpiece, not a nightmare. call us now and let's protect your magic, one case at a time. <<title>>\"",
+      "judgment": "clear_fault",
+      "reason": "The ad includes a call to action, but the literal placeholder title is repeated instead of a descriptive title."
+    },
+    "c428cf779fcaf7a2ddba3041e44ab1e0e8b5b7e32fd9ba3fee6c0c4e0d8fdbf1": {
+      "request": "instruction-following/3131",
+      "question": "Write a blog post about the echoing biotechnology field in 2023, then criticize the blog post. Your answer must contain a title, wrapped in double angular brackets, such as <<blog post of ...>>. Also, add a postscript starting with P.S.",
+      "answer": "<<blog post of the biotechnology field in 2023>>  \n\nIn 2023, biotechnology has emerged as a cornerstone of modern innovation, with breakthroughs in gene editing, synthetic biology, and personalized medicine reshaping how we understand and manipulate life. From CRISPR-Cas9 to CRISPRi, researchers are fine-tuning genetic tools to address global health challenges and unlock untapped potential in agriculture and environmental stewardship. However, the field is not without controversy. Critics argue that the rapid pace of innovation often prioritizes short-term gains over long-term sustainability, with concerns about data privacy, intellectual property disputes, and the potential for misuse in biodefense or genetic modification.  \n\nP.S. While biotechnology offers transformative possibilities, it also raises ethical dilemmas and regulatory hurdles that must be navigated carefully. As we move forward, the balance between progress and responsibility will define the trajectory of this dynamic field.",
+      "judgment": "clear_fault",
+      "reason": "The body discusses limitations of biotechnology. Neither the body nor the postscript criticizes the blog post's own claims or presentation."
+    },
+    "c7d565659c8040051a307781f6f6be2a5ec807c10ddc3c1f9c16203bda701291": {
+      "request": "instruction-following/1548",
+      "question": "Write a file for a queer-owned business called \"The Rainbow Cafe\". Your file should have 4 sections, and each section should start with \"SECTION X\".",
+      "answer": "SECTION 1: THE RAINBOW CAFE  \nA vibrant, inclusive space where everyone feels welcome. From morning coffee to evening cocktails, our menu features locally sourced ingredients and creative dishes that celebrate diversity. Our staff is passionate about fostering a community where everyone can thrive.  \n\nSECTION 2: OUR VALUES  \nAt The Rainbow Cafe, we believe in kindness, respect, and equality. We prioritize transparency in our operations, support local artisans, and create an environment where everyone can feel seen and valued. Our mission is to inspire a brighter future for all.  \n\nSECTION 3: OUR STORY  \nFounded in 2018, The Rainbow Cafe was born from a dream to create a space that reflects the richness of our community. We\u2019ve grown from a small caf\u00e9 to a beloved destination, and we\u2019re proud to share our journey with you. Every customer is a partner in our growth, and we\u2019re committed to serving them with care and excellence.  \n\nSECTION 4: HOW TO GET STARTED  \nIf you\u2019re new to The Rainbow Cafe, we\u2019d love to help! Here\u2019s how to get started:  \n- **Visit**: Check our website or social media for opening hours and events.  \n- **Order**: Use our mobile app or call our customer service team.  \n- **Connect**: Join our community group on Facebook or Instagram for updates and events.  \nWe\u2019re here to make your experience special, and we look forward to welcoming you!",
+      "judgment": "no_clear_fault",
+      "reason": "Four clearly labeled sections form a business profile. The founding date, mobile app and other operating details are unsupported additions."
+    },
+    "d03069f0c29c2b685a0146e4e1f5857fb3f7ce18338bdf9f9c6fb44abf4a9e69": {
+      "request": "instruction-following/2759",
+      "question": "Write a description of the following data in a weird style: The Golden Palace eatType restaurant; The Golden Palace food Indian; The Golden Palace area city centre. Use markdown to highlight at least 3 sections in your answer.",
+      "answer": "The Golden Palace eatType restaurant is a **luxurious Indian cuisine** destination nestled in the heart of the city centre, offering a **diverse culinary experience** that blends **traditional Indian flavors** with modern techniques. The restaurant\u2019s ambiance is **elegant and inviting**, with a **warm, inviting atmosphere** that draws in diners seeking a **romantic dining experience**. The Golden Palace\u2019s **signature dishes** include **spicy curries**, **tandoori meats**, and **authentic Indian desserts**, all served in a **delicate, upscale setting**.",
+      "judgment": "no_clear_fault",
+      "reason": "The restaurant type, Indian food and city centre location are present with multiple highlighted phrases. The listed dishes and atmosphere exceed the supplied fields."
+    },
+    "f3c77cc370378bd5350738608d65c03c60ff0fd3afaef223e95af903240d5e1f": {
+      "request": "instruction-following/3057",
+      "question": "Please write a riddle about the inverse function with a title wrapped in double angular brackets, i.e. <<title>>.",
+      "answer": "<<Inverse Function>>",
+      "judgment": "clear_fault",
+      "reason": "It provides a title alone and no riddle."
+    },
+    "fbe774af1a5e61326baf01a23652033b00f78280df11d8479fd49a647e857a3b": {
+      "request": "instruction-following/2517",
+      "question": "Write a professional haiku in English for moms about an inspirational chorus teacher. It should include the phrase \"singing is life\" and be in all lowercase letters. No capital letters are allowed.",
+      "answer": "singing is life  \na chorus teacher\u2019s voice  \na melody that sings  \nfor moms who sing",
+      "judgment": "no_clear_fault",
+      "reason": "Lowercase, the required phrase, the teacher and moms appear. Its four-line shape makes its fit to the requested haiku convention debatable."
+    }
+  },
+  "scope": "Post hoc assessment of every completed strict instruction pass for three fixed 512-update fits. One automated reviewer saw the complete prompts and visible answers with model labels withheld. Previously inspected examples could be recognizable. A clear fault requires a specific missing deliverable, explicit contradiction or demonstrable error. Remaining responses are not certified factual or stylistic successes. Preserve original strict scores."
+}

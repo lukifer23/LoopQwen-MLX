@@ -272,6 +272,7 @@ def rebuild(checkout, repo, env, commit, setup_costs):
             ["git", "cat-file", "-e", commit + ":" + str(grounded)],
             cwd=repo,
             capture_output=True,
+            check=False,
         ).returncode
         == 0
     ):
