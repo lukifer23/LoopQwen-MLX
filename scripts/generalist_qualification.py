@@ -43,6 +43,7 @@ def require_pair(arm):
     for path in (
         OUT / "selection/replication.json",
         OUT / "trajectory-campaign/replication.json",
+        OUT / "grounded-work/replication.json",
         OUT / "revision-campaign/replication.json",
     ):
         if not path.exists():

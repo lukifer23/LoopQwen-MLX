@@ -112,7 +112,11 @@ def run(arm, split, width=8, protocol="thinking"):
     rows = read(path)
     root = OUT / "generation" / split / protocol / f"batch-{width}" / arm
     group_budget = None
-    if split == "calculator-exhibits" or arm.startswith("calculator-"):
+    if arm.startswith("grounded-"):
+        from scripts.generalist_grounded_work import EVAL_BUDGET
+
+        group_budget = EVAL_BUDGET
+    elif split == "calculator-exhibits" or arm.startswith("calculator-"):
         from scripts.generalist_calculator_fit import EVAL_BUDGET
 
         group_budget = EVAL_BUDGET

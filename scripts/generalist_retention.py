@@ -133,6 +133,10 @@ def run(arm, repeat=False):
         from scripts.generalist_calculator_fit import EVAL_BUDGET
 
         budget = EVAL_BUDGET
+    if arm.startswith("grounded-"):
+        from scripts.generalist_grounded_work import EVAL_BUDGET
+
+        budget = EVAL_BUDGET
     with worker(
         "eval", "retention-" + arm, root=OUT, budgets=BUDGET, group_budget=budget
     ) as guard:
