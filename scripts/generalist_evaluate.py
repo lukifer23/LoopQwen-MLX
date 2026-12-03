@@ -17,6 +17,7 @@ from scripts.middle_depth_budget import worker
 
 SUPERVISED_REPLICA = ("generalist-supervised-replica", 180)
 WEIGHT_AVERAGE = ("generalist-weight-average", 480)
+PROCEDURE_TRANSFER = ("generalist-procedure-transfer", 700)
 
 
 def serving_arm(name):
@@ -118,6 +119,8 @@ def run(arm, split, width=8, protocol="thinking"):
         group_budget = ("generalist-visit-replication", 660)
     elif arm.startswith("revision-") and "-12031-" in arm:
         group_budget = ("generalist-verified-revision-first-eval", 2000)
+    elif arm.startswith("procedure-transfer-"):
+        group_budget = PROCEDURE_TRANSFER
     elif arm.startswith("average-"):
         group_budget = WEIGHT_AVERAGE
     elif reserved:

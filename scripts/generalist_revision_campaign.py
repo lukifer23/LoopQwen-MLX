@@ -155,6 +155,16 @@ def campaign(phase):
                         "retry": "python -m scripts.generalist_revision_campaign practical",
                     },
                 )
+            try:
+                run("procedure_evaluation", "campaign")
+            except RuntimeError as exc:
+                save(
+                    folder / "procedure-transfer-incomplete.json",
+                    {
+                        "error": str(exc),
+                        "retry": "python -m scripts.generalist_procedure_evaluation campaign",
+                    },
+                )
         return
     if phase == "fit":
         for mode in ("contrast", "preserve"):

@@ -12,7 +12,12 @@ from mlx_lm.tokenizer_utils import load
 from loopqwen.episodic import project
 from loopqwen.io import digest, read, save
 from loopqwen.model_loader import local_snapshot
-from scripts.generalist_evaluate import SUPERVISED_REPLICA, WEIGHT_AVERAGE, load_arm
+from scripts.generalist_evaluate import (
+    PROCEDURE_TRANSFER,
+    SUPERVISED_REPLICA,
+    WEIGHT_AVERAGE,
+    load_arm,
+)
 from scripts.generalist_fit import BUDGET
 from scripts.generalist_material import DATA, EXT, OUT, ROOT
 from scripts.middle_depth_budget import worker
@@ -117,6 +122,8 @@ def run(arm, repeat=False):
     budget = SUPERVISED_REPLICA if arm == "seed-28019-3072-q8" else None
     if arm.startswith("revision-") and "-12031-" in arm:
         budget = ("generalist-verified-revision-first-eval", 2000)
+    if arm.startswith("procedure-transfer-"):
+        budget = PROCEDURE_TRANSFER
     if arm.startswith("average-"):
         budget = WEIGHT_AVERAGE
     with worker(
