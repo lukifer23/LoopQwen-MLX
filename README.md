@@ -1,6 +1,6 @@
 # LoopQwen-MLX
 
-Two matched 2,048-update readers each delivered **88/224 exact**. Supervising the final answer took **84.35 seconds** for the workload. Supervising intermediate reasoning as well took **161.58 seconds** and exchanged 20 rescued answers for 20 spoiled answers. Untouched Base scored 19 in 280.16 seconds. Neither fit met the all-domain quality gate. [Comparison, longer allowance and cost figure](docs/GENERALIST.md#price-of-extending-both-matched-objectives)
+Two matched 2,048-update readers each delivered **88/224 exact**. The reader trained on final answers served the workload in **84.35 seconds**. The reader also trained on intermediate reasoning took **161.58 seconds**, rescuing 20 answers and spoiling 20 relative to its twin. Untouched Base scored 19 in 280.16 seconds. Neither fit met the all-domain quality gate. [Comparison, longer allowance and cost figure](docs/GENERALIST.md#price-of-extending-both-matched-objectives)
 
 A third shared reader trained on source-supported intermediate steps delivered **92/224 exact in 108.69 seconds**, versus **85/224** for each matched training control and **19/224** for untouched Base. Its seven-answer gain over each control missed the registered five-point threshold. [Trained release, paired intervals and counterexamples](docs/GENERALIST.md#source-grounded-supervision-at-matched-exposure) The two controls delivered 89 and 85 at the longer allowance, versus 56 for Base. [Long-budget comparison](docs/GENERALIST.md#matched-reasoning-and-answer-training-at-512-updates)
 

@@ -86,9 +86,9 @@ def exposure():
             or a["work_supervised"] != 0
         ):
             raise ValueError("Nonmatched forward exposure")
-    jobs = {f"trajectory-{m}-12031-2048" for m in MODES}
+    jobs = [f"trajectory-{m}-12031-2048" for m in MODES]
     extensions = {j: [] for j in jobs}
-    for path in (OUT / "charges").glob("*.json"):
+    for path in sorted((OUT / "charges").glob("*.json")):
         r = read(path)
         if r["job"] in jobs:
             if r["status"] == "running":

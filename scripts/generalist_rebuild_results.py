@@ -328,6 +328,42 @@ def rebuild(checkout, repo, env, commit, setup_costs):
         figure = figure.with_name("grounded-512-objectives.pdf")
         run("figure", "grounded-512-objectives", str(figure))
         verify(figure)
+    extension = OUT / "trajectory-campaign"
+    late = "trajectory-full-12031-2048-q8", "trajectory-answer-12031-2048-q8"
+    if all(late in matched[budget] for budget in ("thinking", "thinking-long")):
+        from scripts.generalist_coqa import SCORER
+
+        # Only the optimizer receipts, worker ledger entries and publisher scorer are supplied.
+        # All eight sets of model scores and visible answers above came from native batch records.
+        fit = extension / "matched-2048-fit.json"
+        raw_fit = read(repo / fit)["inputs"]
+        subprocess.run(
+            ["git", "checkout", "--ignore-skip-worktree-bits", "HEAD", "--", *raw_fit],
+            cwd=checkout,
+            check=True,
+            capture_output=True,
+        )
+        for path, expected_sha in raw_fit.items():
+            if digest(checkout / path) != expected_sha:
+                raise ValueError("Training receipt differs: " + path)
+        scorer_path = Path("data/generalist/coqa-evaluate-v1.0.py")
+        if digest(repo / scorer_path) != SCORER["sha256"]:
+            raise ValueError("Source scoring implementation changed")
+        (checkout / scorer_path).symlink_to(repo / scorer_path)
+        for budget in ("thinking", "thinking-long"):
+            run("trajectory_extension", budget)
+            verify(extension / ("extension-" + budget + ".json"))
+            for update in (512, 2048):
+                for mode in ("full", "answer"):
+                    reader = f"trajectory-{mode}-12031-{update}-q8"
+                    run("coqa", reader, "--protocol", budget)
+                    verify(OUT / "coqa/development" / budget / (reader + ".json"))
+        verify(fit)
+        for mode in ("full", "answer"):
+            run("training_or_decode", mode)
+            verify(extension / ("training-or-decode-" + mode + ".json"))
+        run("trajectory_figure")
+        verify(Path("paper/generalist/trajectory-compute.pdf"))
     save(
         OUT / "clean-development-results.json",
         {
