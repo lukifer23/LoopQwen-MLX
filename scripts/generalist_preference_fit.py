@@ -59,7 +59,8 @@ def schedule(parent, miner, seed):
         raise ValueError(
             "Mining yielded no verified correct or no verified incorrect actual answers"
         )
-    rng = random.Random(27211 + seed)
+    # Source selection must reproduce the fit which supplied the public release.
+    rng = random.Random(27211 + 12031)
     for bucket in buckets.values():
         rng.shuffle(bucket)
     tags = sorted(buckets)
@@ -105,6 +106,26 @@ def schedule(parent, miner, seed):
         "anchor_corpus": read(ROOT / "distill-data.json")["sha256"],
         "anchor_design": digest(ROOT / "distillation.json"),
     }
+    if seed == 12031:
+        # The registered migration verifies every row and the unchanged training
+        # functions before allowing the original optimizer and reference identities.
+        migration = read(ROOT / "preference-schedule-migration.json")
+        if ident["algorithm"] == migration["validated_algorithm"]:
+            ident["algorithm"] = migration["original_algorithm"]
+    else:
+        # Permute the same exposures inside each released horizon. Keep the
+        # public/public/mined/anchor cycle and alternating rehearsal teachers.
+        for start in range(0, len(rows), PACK):
+            strata = {}
+            for i, (kind, row) in enumerate(rows[start : start + PACK], start):
+                key = (kind, row.get("teacher") if kind == "anchor" else None)
+                strata.setdefault(key, []).append(i)
+            order = random.Random(f"preference-order/{seed}/{start}")
+            for indices in strata.values():
+                exposures = [rows[i] for i in indices]
+                order.shuffle(exposures)
+                for i, exposure in zip(indices, exposures, strict=True):
+                    rows[i] = exposure
     return rows, ident
 
 

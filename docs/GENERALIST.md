@@ -216,3 +216,11 @@ for operation in reference fit; do
   .venv/bin/python -m scripts.generalist_preference_fit "$operation" --parent distilled-12031-4096 --miner distilled-12031-4096-q8 --seed 12031 --until 2048
 done
 ```
+
+### Matching the independent fit
+
+A pre-fit audit found that changing the preference seed also changed some exposures at the selected horizon. At 2,048 updates the old second-seed schedule would have substituted 79 of 512 mined exposures and 348 of 512 rehearsal exposures. The corrected schedule permutes examples inside 128-update blocks and keeps the exact multiset of tokenized inputs, both preference alternatives, rehearsal indices and repeated examples in each block. All 4,096 positions of the original first-seed schedule, its optimizer and reference routines, and its first 2,048 recorded updates agree with the archived implementation. Only a fresh replica uses the corrected schedule identity. The command below checks these facts against local Git history and fit receipts. [Verification](measurements/generalist/replication-schedule.json)
+
+```sh
+.venv/bin/python -m scripts.generalist_replication_audit
+```
