@@ -18,7 +18,7 @@ def read_revisions(store, revisions, question, weights):
     import mlx.core as mx
     from mlx_lm.generate import batch_generate
 
-    from .generalist import load_native
+    from .generalist_release import load_for_service
     from .procedure_cli import artifact
 
     if weights is None:
@@ -30,7 +30,7 @@ def read_revisions(store, revisions, question, weights):
         prompt += "\nFINAL:"
     docs = [artifact(store, revision) for revision in revisions]
     start = time.perf_counter()
-    model, tok = load_native(candidate=True, weights=weights, bits=8)
+    model, tok = load_for_service(candidate=True, weights=weights, bits=8)
     sha = digest(weights)
     tok.eos_token_ids = [tok.eos_token_id]
     loaded = time.perf_counter() - start

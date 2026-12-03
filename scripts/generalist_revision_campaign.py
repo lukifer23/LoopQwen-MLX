@@ -302,6 +302,17 @@ def campaign(phase):
                     "retry": "python -m scripts.generalist_revision_campaign direct",
                 },
             )
+        if not (OUT / "procedure-transfer/exact-result.json").exists():
+            try:
+                run("procedure_evaluation", "campaign-exact")
+            except RuntimeError as exc:
+                save(
+                    folder / "exact-transfer-incomplete.json",
+                    {
+                        "error": str(exc),
+                        "retry": "python -m scripts.generalist_procedure_evaluation campaign-exact",
+                    },
+                )
         return
     decision = read(folder / "selection.json")
     if not decision["eligible_for_replication"]:

@@ -72,7 +72,7 @@ def replies(args):
     from mlx_lm.generate import batch_generate
 
     from . import REVISION
-    from .generalist import load_native
+    from .generalist_release import load_for_service
     from .generate_cli import render
     from .io import digest
 
@@ -88,7 +88,7 @@ def replies(args):
     if single and not trained:
         raise ValueError("The single-visit diagnostic requires --weights")
     bits = args.bits or (4 if trained else 16)
-    model, tok = load_native(
+    model, tok = load_for_service(
         candidate=trained,
         weights=args.weights,
         bits=None if bits == 16 else bits,

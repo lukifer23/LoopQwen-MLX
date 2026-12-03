@@ -14,9 +14,10 @@ from loopqwen.io import digest, read, save
 from loopqwen.procedure_depth import install_adapter
 from loopqwen.procedure_generalist import first_line
 from scripts.generalist_campaign import commands
-from scripts.generalist_evaluate import PROCEDURE_TRANSFER, load_arm
+from scripts.generalist_evaluate import PROCEDURE_EXACT, PROCEDURE_TRANSFER, load_arm
 from scripts.generalist_fit import BUDGET
 from scripts.generalist_material import OUT
+from scripts.generalist_procedure_exact import EXACT, RANK_DESIGN
 from scripts.generalist_procedure_transfer import (
     COHORT,
     DESIGN,
@@ -31,7 +32,8 @@ ARMS = ("base", "rule-specialist", PARENT + "-q8", TRANSFER + "-q8")
 
 
 def run_rules(arm):
-    if arm not in ARMS:
+    exact = arm == EXACT + "-q8"
+    if arm not in ARMS and not exact:
         raise ValueError(arm)
     pin = read(COHORT)
     if pin["design"] != digest(DESIGN) or len(pin["worlds"]) != 192:
@@ -41,7 +43,7 @@ def run_rules(arm):
         "generalist-procedure-transfer-rules-" + arm,
         root=OUT,
         budgets=BUDGET,
-        group_budget=PROCEDURE_TRANSFER,
+        group_budget=PROCEDURE_EXACT if exact else PROCEDURE_TRANSFER,
     ) as guard:
         start = time.monotonic()
         if arm == "rule-specialist":
@@ -66,6 +68,8 @@ def run_rules(arm):
             "bits": 8 if arm.endswith("-q8") else 16,
             "decoder_cap": 6,
         }
+        if exact:
+            ident["rank_design"] = digest(RANK_DESIGN)
         worlds = pin["worlds"]
         for first in range(0, len(worlds), 8):
             dest = FOLDER / "rules" / arm / f"{first:04}.json"
@@ -181,12 +185,13 @@ def first_station():
     )
 
 
-def report():
+def report(exact=False):
     records = {}
     worlds = read(COHORT)["worlds"]
     order = [w["id"] for w in worlds]
     costs = {}
-    for arm in ARMS:
+    actors = (*ARMS, EXACT + "-q8") if exact else ARMS
+    for arm in actors:
         files = sorted((FOLDER / "rules" / arm).glob("*.json"))
         rows = [r for file in files for r in read(file)["rows"]]
         if [(r["world"], r["edition"], r["query"]) for r in rows] != [
@@ -209,7 +214,7 @@ def report():
             ),
             "batches": {p.name: digest(p) for p in files},
         }
-    tname = TRANSFER + "-q8"
+    tname = (EXACT if exact else TRANSFER) + "-q8"
     differences = records[tname].astype(int) - records[PARENT + "-q8"].astype(int)
     rng = np.random.default_rng(68413)
     draws = np.mean(
@@ -225,49 +230,88 @@ def report():
         and lo > 0
         and all(ci[0] > -0.03 for ci in intervals.values())
     )
-    save(
-        FOLDER / "result.json",
-        {
-            "cohort": digest(COHORT),
-            "arms": costs,
-            "procedure_gain": float(differences.mean()),
-            "rescues": int(np.sum(differences > 0)),
-            "spoils": int(np.sum(differences < 0)),
-            "world_paired_95pct": [lo, hi],
-            "ordinary_comparison": digest(p),
-            "ordinary_intervals": intervals,
-            "qualifies_for_replication": bool(success),
-        },
+    result = {
+        "cohort": digest(COHORT),
+        "arms": costs,
+        "procedure_gain": float(differences.mean()),
+        "rescues": int(np.sum(differences > 0)),
+        "spoils": int(np.sum(differences < 0)),
+        "world_paired_95pct": [lo, hi],
+        "ordinary_comparison": digest(p),
+        "ordinary_intervals": intervals,
+        "qualifies_for_replication": bool(success),
+    }
+    if exact:
+        rank_effect = records[tname].astype(int) - records[TRANSFER + "-q8"].astype(int)
+        draws = np.mean(
+            [rng.choice(rank_effect[k::3], (12000, 64)).mean(axis=1) for k in range(3)],
+            axis=0,
+        )
+        compared = (
+            OUT
+            / "comparison/development/thinking"
+            / (tname + "-vs-" + TRANSFER + "-q8.json")
+        )
+        native = read(compared)
+        result["rank_intervention"] = {
+            "design": digest(RANK_DESIGN),
+            "versus_truncation_sha": digest(compared),
+            "rule_gain": float(rank_effect.mean()),
+            "rule_paired_95pct": np.quantile(draws, [0.025, 0.975]).tolist(),
+            "rule_rescues": int(np.sum(rank_effect > 0)),
+            "rule_spoils": int(np.sum(rank_effect < 0)),
+            "ordinary_gain": native["primary"]["macro_gain"],
+            "ordinary_paired_95pct": native["primary"]["interval"],
+            "truncation_insufficient": ordinary["primary"]["macro_gain"] <= -0.10
+            and ordinary["primary"]["interval"][1] < -0.03,
+        }
+    save(FOLDER / ("exact-result.json" if exact else "result.json"), result)
+    print([(arm, costs[arm]["complete"]) for arm in actors], success)
+
+
+def campaign(exact=False):
+    logdir = Path(
+        "outputs/generalist-procedure-exact"
+        if exact
+        else "outputs/generalist-procedure-transfer"
     )
-    print([(arm, costs[arm]["complete"]) for arm in ARMS], success)
-
-
-def campaign():
     run, grade = commands(
-        Path("outputs/generalist-procedure-transfer"), FOLDER / "commands.json"
+        logdir, FOLDER / ("exact-commands.json" if exact else "commands.json")
     )
-    # One set of weights for the original seven domains and all edited-procedure requests.
-    for arm in ARMS:
+    name = (EXACT if exact else TRANSFER) + "-q8"
+    for arm in (name,) if exact else ARMS:
         run("procedure_evaluation", "rules", "--arm", arm)
-    name = TRANSFER + "-q8"
     grade(name)
-    for control in ("base", PARENT + "-q8"):
+    controls = ["base", PARENT + "-q8"]
+    if exact:
+        controls.append(TRANSFER + "-q8")
+    for control in controls:
         run("compare", name, "development", "--control", control)
     run("retention", name)
     run("retention_effects", name, "base")
-    report()
+    report(exact=exact)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("action", choices=("rules", "report", "first-station", "campaign"))
-    p.add_argument("--arm", choices=ARMS)
+    p.add_argument(
+        "action",
+        choices=(
+            "rules",
+            "report",
+            "report-exact",
+            "first-station",
+            "campaign",
+            "campaign-exact",
+        ),
+    )
+    p.add_argument("--arm", choices=(*ARMS, EXACT + "-q8"))
     a = p.parse_args()
     if a.action == "rules":
         run_rules(a.arm)
     elif a.action == "first-station":
         first_station()
-    elif a.action == "report":
-        report()
+    elif a.action in ("report", "report-exact"):
+        report(exact=a.action == "report-exact")
     else:
-        campaign()
+        campaign(exact=a.action == "campaign-exact")

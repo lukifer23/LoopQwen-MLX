@@ -11,7 +11,7 @@ from pathlib import Path
 import mlx.core as mx
 from mlx_lm.generate import batch_generate
 
-from loopqwen.generalist import load_native
+from loopqwen.generalist_release import load_for_service
 from loopqwen.io import digest, read, save
 from scripts.generalist_fit import BUDGET, RELEASE
 from scripts.generalist_material import DATA, OUT, ROOT
@@ -20,6 +20,7 @@ from scripts.middle_depth_budget import worker
 SUPERVISED_REPLICA = ("generalist-supervised-replica", 180)
 WEIGHT_AVERAGE = ("generalist-weight-average", 480)
 PROCEDURE_TRANSFER = ("generalist-procedure-transfer", 700)
+PROCEDURE_EXACT = ("generalist-procedure-exact", 450)
 
 
 def serving_arm(name):
@@ -56,7 +57,9 @@ def load_arm(name):
     release, bits = serving_arm(name.removesuffix("-once"))
     if single_visit and release is None:
         raise ValueError("The single-visit diagnostic requires a trained release")
-    model, tok = load_native(candidate=release is not None, weights=release, bits=bits)
+    model, tok = load_for_service(
+        candidate=release is not None, weights=release, bits=bits
+    )
     identity = (
         digest(release) if release else "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68"
     )
@@ -130,6 +133,8 @@ def run(arm, split, width=8, protocol="thinking"):
         group_budget = ("generalist-visit-replication", 660)
     elif arm.startswith("revision-") and "-12031-" in arm:
         group_budget = ("generalist-verified-revision-first-eval", 2000)
+    elif arm.startswith("procedure-exact-"):
+        group_budget = PROCEDURE_EXACT
     elif arm.startswith("procedure-transfer-"):
         group_budget = PROCEDURE_TRANSFER
     elif arm.startswith("average-"):
