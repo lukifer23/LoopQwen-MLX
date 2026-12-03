@@ -1,0 +1,179 @@
+{
+  "seeds": {
+    "12031": {
+      "scope": "Open development, fixed training seed, one enrolled request per family/source group",
+      "formula": "(preference repeated - preference once) - (distilled repeated - distilled once)",
+      "arm_order": [
+        "distilled-12031-4096-q8-once",
+        "distilled-12031-4096-q8",
+        "preference-12031-2048-q8-once",
+        "preference-12031-2048-q8"
+      ],
+      "metric_order": [
+        "completed_exact",
+        "visible_content_screen"
+      ],
+      "group_count": 224,
+      "inputs": {
+        "distilled-12031-4096-q8-once": {
+          "scores": "320ffd33d92b1cc8b7b4ef24b00aa60feae055d5aac26439dc70ef3eb93ae64c",
+          "content": "adbfc82df63bf95a94415aa98505cc63d707dbe5b644562d9a098b6aa768e1bd"
+        },
+        "distilled-12031-4096-q8": {
+          "scores": "83fc0aa52badd67bacc8e856036ed4554996e21c15fee0cce3bdf447ae632cf3",
+          "content": "2f7347a83e8845854fdca3473114d68f3dae17bb9976f22c5de9d49dec4d4990"
+        },
+        "preference-12031-2048-q8-once": {
+          "scores": "6fb68332fc48e5053036d00c2a352549c7362629ae43bf497678cbc72e15ab31",
+          "content": "52690ab16ce6f0b1ea8e42988cdc77a2b5aee66820332d8a2f14247fcd8632c8"
+        },
+        "preference-12031-2048-q8": {
+          "scores": "411df702d9d86e08d13994c7892564a20243eee2308a96b5fae915eae1cde6e2",
+          "content": "db8801dedec33f14f1fdeea80134775e98330509ff427a3bbcb209e01f33789b"
+        }
+      },
+      "cell_counts": [
+        [
+          69,
+          82
+        ],
+        [
+          77,
+          90
+        ],
+        [
+          99,
+          114
+        ],
+        [
+          97,
+          111
+        ]
+      ],
+      "interaction": [
+        -0.044642857142857144,
+        -0.049107142857142856
+      ],
+      "paired_family_stratified_95pct": [
+        [
+          -0.08035714285714286,
+          -0.013392857142857142
+        ],
+        [
+          -0.08482142857142858,
+          -0.013392857142857142
+        ]
+      ],
+      "source_bootstrap_replicates": 10000,
+      "bootstrap_seed": 60279
+    },
+    "28019": {
+      "scope": "Open development, fixed training seed, one enrolled request per family/source group",
+      "formula": "(preference repeated - preference once) - (distilled repeated - distilled once)",
+      "arm_order": [
+        "distilled-28019-4096-q8-once",
+        "distilled-28019-4096-q8",
+        "preference-28019-2048-q8-once",
+        "preference-28019-2048-q8"
+      ],
+      "metric_order": [
+        "completed_exact",
+        "visible_content_screen"
+      ],
+      "group_count": 224,
+      "inputs": {
+        "distilled-28019-4096-q8-once": {
+          "scores": "d3c539022d2038565be01bdb271334e1541fcf2bce7455647102ef35ba7296ef",
+          "content": "e059a42861cd1aad2959cc10f06b39fe0889065d3e0bad7a51b5f7c8921bbcd4"
+        },
+        "distilled-28019-4096-q8": {
+          "scores": "f7a2eba35e8cfbb543a0f856424158c2983387b76f4b8d09e510ed5cdd9fa62f",
+          "content": "8d3206bf0eb2f9e68c1d21aaa8af178868d98ca056251bd1a5db2115589b0b74"
+        },
+        "preference-28019-2048-q8-once": {
+          "scores": "0e5de9e266631ccfe675cf7a494607fbe56d02f549903446d70017a3b003d969",
+          "content": "6316be1967c403690878433d15222ed70e1ad523b1653175a6b5c3334676d74b"
+        },
+        "preference-28019-2048-q8": {
+          "scores": "447217fe8c2e415addbc46530374164627a90fd6c5cc946c679b1f5ce00f7a8c",
+          "content": "b320933cb80b91ec80a71935e61a8461904dca07234801f71461fcbd12650225"
+        }
+      },
+      "cell_counts": [
+        [
+          88,
+          99
+        ],
+        [
+          86,
+          97
+        ],
+        [
+          98,
+          109
+        ],
+        [
+          98,
+          110
+        ]
+      ],
+      "interaction": [
+        0.008928571428571428,
+        0.013392857142857142
+      ],
+      "paired_family_stratified_95pct": [
+        [
+          -0.022321428571428572,
+          0.04017857142857143
+        ],
+        [
+          -0.017857142857142856,
+          0.044642857142857144
+        ]
+      ],
+      "source_bootstrap_replicates": 10000,
+      "bootstrap_seed": 60279
+    }
+  },
+  "both_interaction_upper_bounds_negative": false,
+  "visit_effects": {
+    "distilled": {
+      "seeds": {
+        "12031": {
+          "gain": 0.03571428571428571,
+          "interval": [
+            0.008928571428571428,
+            0.0625
+          ]
+        },
+        "28019": {
+          "gain": -0.008928571428571428,
+          "interval": [
+            -0.03571428571428571,
+            0.013392857142857142
+          ]
+        }
+      },
+      "replicated_material_visit_gain": false
+    },
+    "preference": {
+      "seeds": {
+        "12031": {
+          "gain": -0.008928571428571428,
+          "interval": [
+            -0.03125,
+            0.013392857142857142
+          ]
+        },
+        "28019": {
+          "gain": 0.0,
+          "interval": [
+            -0.017857142857142856,
+            0.017857142857142856
+          ]
+        }
+      },
+      "replicated_material_visit_gain": false
+    }
+  }
+}

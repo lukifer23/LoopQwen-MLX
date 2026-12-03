@@ -46,5 +46,35 @@
     "returncode": 0,
     "elapsed": 1050.4206401250049,
     "local_log": "outputs/generalist-campaign/12031-replica-fit/preference_fit-reference---parent-distilled-28019-4096---miner-distilled-12031-4096-q8---seed-28019---until-2048.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_preference_fit",
+      "fit",
+      "--parent",
+      "distilled-28019-4096",
+      "--miner",
+      "distilled-12031-4096-q8",
+      "--seed",
+      "28019",
+      "--until",
+      "2048"
+    ],
+    "returncode": 0,
+    "elapsed": 1597.6783494580013,
+    "local_log": "outputs/generalist-campaign/12031-replica-fit/preference_fit-fit---parent-distilled-28019-4096---miner-distilled-12031-4096-q8---seed-28019---until-2048.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_recovery",
+      "preference-28019-2048"
+    ],
+    "returncode": 0,
+    "elapsed": 0.853040708003391,
+    "local_log": "outputs/generalist-campaign/12031-replica-fit/recovery-preference-28019-2048.log"
   }
 ]

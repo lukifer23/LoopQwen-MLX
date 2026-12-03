@@ -1,0 +1,67 @@
+{
+  "scope": "Open development, fixed training seed, one enrolled request per family/source group",
+  "formula": "(preference repeated - preference once) - (distilled repeated - distilled once)",
+  "arm_order": [
+    "distilled-28019-4096-q8-once",
+    "distilled-28019-4096-q8",
+    "preference-28019-2048-q8-once",
+    "preference-28019-2048-q8"
+  ],
+  "metric_order": [
+    "completed_exact",
+    "visible_content_screen"
+  ],
+  "group_count": 224,
+  "inputs": {
+    "distilled-28019-4096-q8-once": {
+      "scores": "d3c539022d2038565be01bdb271334e1541fcf2bce7455647102ef35ba7296ef",
+      "content": "e059a42861cd1aad2959cc10f06b39fe0889065d3e0bad7a51b5f7c8921bbcd4"
+    },
+    "distilled-28019-4096-q8": {
+      "scores": "f7a2eba35e8cfbb543a0f856424158c2983387b76f4b8d09e510ed5cdd9fa62f",
+      "content": "8d3206bf0eb2f9e68c1d21aaa8af178868d98ca056251bd1a5db2115589b0b74"
+    },
+    "preference-28019-2048-q8-once": {
+      "scores": "0e5de9e266631ccfe675cf7a494607fbe56d02f549903446d70017a3b003d969",
+      "content": "6316be1967c403690878433d15222ed70e1ad523b1653175a6b5c3334676d74b"
+    },
+    "preference-28019-2048-q8": {
+      "scores": "447217fe8c2e415addbc46530374164627a90fd6c5cc946c679b1f5ce00f7a8c",
+      "content": "b320933cb80b91ec80a71935e61a8461904dca07234801f71461fcbd12650225"
+    }
+  },
+  "cell_counts": [
+    [
+      88,
+      99
+    ],
+    [
+      86,
+      97
+    ],
+    [
+      98,
+      109
+    ],
+    [
+      98,
+      110
+    ]
+  ],
+  "interaction": [
+    0.008928571428571428,
+    0.013392857142857142
+  ],
+  "paired_family_stratified_95pct": [
+    [
+      -0.022321428571428572,
+      0.04017857142857143
+    ],
+    [
+      -0.017857142857142856,
+      0.044642857142857144
+    ]
+  ],
+  "source_bootstrap_replicates": 10000,
+  "bootstrap_seed": 60279
+}

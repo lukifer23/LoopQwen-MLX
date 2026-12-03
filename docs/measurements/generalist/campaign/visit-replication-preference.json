@@ -1,0 +1,70 @@
+[
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "preference-28019-2048-q8-once",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 122.50798729199596,
+    "local_log": "outputs/generalist-visit-replication/preference/evaluate-preference-28019-2048-q8-once-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "preference-28019-2048-q8-once",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 2.2179890830011573,
+    "local_log": "outputs/generalist-visit-replication/preference/score-preference-28019-2048-q8-once-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "preference-28019-2048-q8-once",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.700147832998482,
+    "local_log": "outputs/generalist-visit-replication/preference/content-preference-28019-2048-q8-once-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "preference-28019-2048-q8",
+      "development",
+      "--control",
+      "preference-28019-2048-q8-once"
+    ],
+    "returncode": 0,
+    "elapsed": 0.747309790996951,
+    "local_log": "outputs/generalist-visit-replication/preference/compare-preference-28019-2048-q8-development---control-preference-28019-2048-q8-once.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_visit_interaction",
+      "--seed",
+      "28019"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7428265830021701,
+    "local_log": "outputs/generalist-visit-replication/preference/visit_interaction---seed-28019.log"
+  }
+]
