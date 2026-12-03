@@ -16,6 +16,7 @@ from scripts.generalist_material import DATA, OUT, ROOT
 from scripts.middle_depth_budget import worker
 
 SUPERVISED_REPLICA = ("generalist-supervised-replica", 180)
+WEIGHT_AVERAGE = ("generalist-weight-average", 480)
 
 
 def serving_arm(name):
@@ -104,6 +105,8 @@ def run(arm, split, width=8, protocol="thinking"):
         and protocol == "thinking"
     ):
         group_budget = ("generalist-selected-single-visit", 210)
+    elif arm.startswith("average-"):
+        group_budget = WEIGHT_AVERAGE
     elif reserved:
         group_budget = ("generalist-answer-reservation", 900)
     elif split == "seed-proposals":

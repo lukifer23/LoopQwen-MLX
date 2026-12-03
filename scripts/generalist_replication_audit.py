@@ -204,11 +204,130 @@ def supervised(until):
     )
 
 
+def distilled(until):
+    from safetensors import safe_open
+
+    from scripts import generalist_distill as distill
+
+    if until not in (1024, 4096, 8192):
+        raise ValueError("Choose a released distillation horizon")
+    data = distill.corpus()[:until]
+    if len(data) != until:
+        raise ValueError("Incomplete corpus")
+    common = {
+        "design": digest(distill.DESIGN),
+        "data": digest(DATA / "distill.jsonl"),
+        "algorithm": digest(Path(distill.__file__)),
+        "runtime": digest(Path("loopqwen/generalist.py")),
+    }
+    packs = {}
+    fits = {}
+    order = {seed: [] for seed in (12031, 28019)}
+    counts = Counter()
+    totals = Counter()
+    for offset in range(0, until, distill.PACK):
+        teacher = DATA / "soft" / f"{offset:05}.safetensors"
+        record = read(OUT / "soft" / f"{offset:05}.json")
+        if any(record[k] != common[k] for k in ("design", "data")) or (
+            record["offset"],
+            record["sha256"],
+            record["bytes"],
+        ) != (offset, digest(teacher), teacher.stat().st_size):
+            raise ValueError(teacher)
+        block = data[offset : offset + distill.PACK]
+        supervision = []
+        with safe_open(teacher, framework="numpy") as tensors:
+            expected = {
+                f"{j}.{key}" for j in range(len(block)) for key in ("ids", "mass")
+            }
+            if set(tensors.keys()) != expected:
+                raise ValueError("Missing or surplus teacher targets")
+            for j, row in enumerate(block):
+                hard, soft = distill.positions(row)
+                for key in ("ids", "mass"):
+                    if tensors.get_slice(f"{j}.{key}").get_shape() != [len(soft), 32]:
+                        raise ValueError((teacher, j, key))
+                counts[row["family"]] += 1
+                totals["hard"] += len(hard)
+                totals["teacher"] += len(soft)
+                supervision.append((row["family"], len(hard), len(soft)))
+        if sum(x[2] for x in supervision) != record["positions"]:
+            raise ValueError("Teacher receipt position count differs")
+        packs[str(offset)] = record["sha256"]
+        for seed, fitted_order in order.items():
+            path = OUT / "distill-fit" / f"{seed}-{offset + distill.PACK}.json"
+            report = read(path)
+            fits[str(path)] = digest(path)
+            identity = report["identity"]
+            expected_parent = read(distill.RELEASE / f"seed-{seed}-3072.json")["sha256"]
+            if identity != dict(common, seed=seed, parent_sha=expected_parent):
+                raise ValueError(f"Fit identity differs for {path}")
+            indices = list(range(len(block)))
+            if seed != 12031:
+                random.Random(f"g2/{seed}/{offset}").shuffle(indices)
+            for j, actual in zip(indices, report["records"], strict=True):
+                if (
+                    actual["row"] != offset + j
+                    or tuple(
+                        actual[k] for k in ("family", "positions", "teacher_positions")
+                    )
+                    != supervision[j]
+                ):
+                    raise ValueError((path, j))
+                fitted_order.append(actual["row"])
+    releases = {}
+    for seed, fitted_order in order.items():
+        base = distill.RELEASE / f"seed-{seed}-3072.safetensors"
+        child = distill.RELEASE / f"distilled-{seed}-{until}.safetensors"
+        release = read(child.with_suffix(".json"))
+        fit = read(OUT / "distill-fit" / f"{seed}-{until}.json")
+        if (digest(child), digest(base), fit["manifest"], fit["examples"]) != (
+            release["sha256"],
+            release["identity"]["parent_sha"],
+            release["manifest"],
+            until,
+        ) or fit["identity"] != release["identity"]:
+            raise ValueError("Released tensors do not match the fitted lineage")
+        releases[str(seed)] = {
+            "parent_sha256": digest(base),
+            "release_sha256": release["sha256"],
+            "manifest": release["manifest"],
+            "optimizer_seconds": fit["seconds"],
+            "gate": fit["gate"],
+            "source_order_sha256": row_hash(fitted_order),
+        }
+    if (
+        len({v["parent_sha256"] for v in releases.values()}) != 2
+        or len({v["release_sha256"] for v in releases.values()}) != 2
+    ):
+        raise ValueError("Independent fit used duplicate parents or releases")
+    changes = sum(a != b for a, b in zip(*order.values(), strict=True))
+    if not changes:
+        raise ValueError("Seed should permute source order")
+    result = {
+        "examples_per_fit": until,
+        "targets_per_fit": dict(totals),
+        "family_counts_per_fit": dict(counts),
+        "order_positions_changed": changes,
+        "source_and_algorithm": common,
+        "releases": releases,
+        "fit_receipts": fits,
+        "teacher_packs": packs,
+        "scope": "Per-step join against corpus and recorded order. Reconstructed hard and soft target positions, verified shape and full byte digest of shared top-32 teacher tensors. The archived fit records count positions and identify the input row; they do not log individual gradients.",
+    }
+    save(OUT / "replication" / f"distilled-{until}.json", result)
+    print(until, totals, changes, releases)
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("--supervised-examples", type=int)
+    group = cli.add_mutually_exclusive_group()
+    group.add_argument("--supervised-examples", type=int)
+    group.add_argument("--distilled-examples", type=int)
     args = cli.parse_args()
-    if args.supervised_examples is None:
-        audit()
-    else:
+    if args.supervised_examples is not None:
         supervised(args.supervised_examples)
+    elif args.distilled_examples is not None:
+        distilled(args.distilled_examples)
+    else:
+        audit()
