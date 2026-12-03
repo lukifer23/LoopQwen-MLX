@@ -1,0 +1,483 @@
+{
+  "commit": "aa1dd30c12543635f14d3d33594a50fdb93ead26",
+  "score_environment": {
+    "lm_eval": "0.4.13",
+    "langdetect": "1.0.9",
+    "immutabledict": "4.2.1"
+  },
+  "ordinary_parents": {
+    "adapters/generalist/preference-12031-2048.safetensors": "653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+    "adapters/generalist/preference-12031-2048.json": "1e77ac64d1a3b53b3cdc73014dc7bc44d54e1a7b8cf1bb651f0711a31e5ea414",
+    "adapters/procedure-p1/rules-k1.safetensors": "090dd3afb9f8aaa349396fd7960e15ca0489035bba2b2b108714948cd4a2c4d2",
+    "adapters/procedure-p1/rules-k1.json": "09145c783fdd7c6fabaf9849245a6c7a8b46280fd377ad435f183964d6560083",
+    "adapters/routing-successor/k1.safetensors": "0893216582b62608c6a3571183648407fc2e90aade623716fbe55b0b49fc9d5e",
+    "adapters/routing-successor/release.json": "61d0798fd685012261ae83aef4654a86a4b8c93346e26f68b8bd4e47cf122d83"
+  },
+  "rebuilt": {
+    "data/generalist/development.json": "04b599672b39ea1c9546687f377d1c468b4840fc3e84d5f77014515dd0b4d62b",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/base.json": "9f85bb9d3058b6684f503d8efee64b131c6c62df8a1ad9bc4564b53be9b6d975",
+    "docs/measurements/generalist/content/development/thinking/base.json": "9f4134fc22402d125e6bc9a2686bc3d5dd304ac91611820dd847d51b8082b0e0",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/base-q8.json": "85605b21896e2c4dc5b65d8d9435d9a7706336875ccd7652c23c2c4860443800",
+    "docs/measurements/generalist/content/development/thinking/base-q8.json": "c66bcda9f4f4b8e91ca2d1cb55dd0225e3360ec21f46bf42facb6a38b50e2d2a",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/instruct-q4.json": "56bbf2d335e27de34c65c5b49bdd36ccda11e3f54cddfbc73dc23afab2fbae38",
+    "docs/measurements/generalist/content/development/thinking/instruct-q4.json": "4f882d43bc232d18493bb959e769b4e2717119312603769cd4b15c9e6b8e7ae5",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/average-seed-3072-q8.json": "148306f82f49a5117a61c84669f5af13c3e37fc62ee232cd8d452fbd82064f2c",
+    "docs/measurements/generalist/content/development/thinking/average-seed-3072-q8.json": "941dc5cbad6a22b36f6017b69c1a1253030296589408ea620ea09c46f4e1ec61",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/preference-12031-2048-q8.json": "411df702d9d86e08d13994c7892564a20243eee2308a96b5fae915eae1cde6e2",
+    "docs/measurements/generalist/content/development/thinking/preference-12031-2048-q8.json": "db8801dedec33f14f1fdeea80134775e98330509ff427a3bbcb209e01f33789b",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/revision-contrast-12031-2048-q8.json": "83f33ddaa802791711a2599d7eeac701f61988eae9636e1ec697ddd3191df06f",
+    "docs/measurements/generalist/content/development/thinking/revision-contrast-12031-2048-q8.json": "0c1bab99ae31e0739828879f91223ec53b5aa4d8871d927b7b319f72c68b4b1a",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/procedure-transfer-12031-q8.json": "0f3beb1eb2c1a1e906b1f494f2c7fba1c11b677461c785235122f4ddc450aa8e",
+    "docs/measurements/generalist/content/development/thinking/procedure-transfer-12031-q8.json": "11248b3fe38a2d4382f069688cb98ff515cd2f6f1f035d6950fdaffb555694bf",
+    "docs/measurements/generalist/comparison/development/thinking/base-q8.json": "ffa13b000357b63f8bc9d72c657803432619cfbd24cbe091afa965767ab5e6ce",
+    "docs/measurements/generalist/comparison/development/thinking/instruct-q4.json": "be240b46b2220d2c9e97daa00b9463bf388afffd209a4930ed919ab859330d1d",
+    "docs/measurements/generalist/comparison/development/thinking/average-seed-3072-q8.json": "af4ae4453d79b79af5786fbdfe2cfd16749038263c76e8ac27adee3be344c7da",
+    "docs/measurements/generalist/comparison/development/thinking/preference-12031-2048-q8.json": "942f1b7e3bc0e60e781e244761aebf5e05096de345b30a12ee46b219ce4d1eba",
+    "docs/measurements/generalist/comparison/development/thinking/revision-contrast-12031-2048-q8.json": "31cd546e80fff1a97691ab1b0cc4b638d48a5da5f5db7f9079e5a7590645a198",
+    "docs/measurements/generalist/comparison/development/thinking/procedure-transfer-12031-q8.json": "97f26dbf2d12a98d0e4f15a24d5c3c0dfb7923c86ddbf5869ad77d1f1fdc5184",
+    "docs/measurements/generalist/comparison/development/thinking/revision-contrast-12031-2048-q8-vs-preference-12031-2048-q8.json": "02a2b9d95ef23db0b16a0e976ac2f99eefe36d182764b704c3afd930890aef5d",
+    "docs/measurements/generalist/comparison/development/thinking/procedure-transfer-12031-q8-vs-preference-12031-2048-q8.json": "299ec2b565cc750a81476b04feec440c9107365d2828306318a468a22f945ad3",
+    "docs/measurements/generalist/comparison/development/thinking/preference-12031-2048-q8-vs-instruct-q4.json": "884b0d3cabc385a6f9029225e4e9b891e6f71c3ef7423607c8ed4f4cfddf4fcd",
+    "docs/measurements/generalist/comparison/development/thinking/preference-12031-2048-q8-vs-base-q8.json": "718c9bd04bfc68f3e0d5a242fbbb27872a085f36b3542755ecc976e2a6aafdb7",
+    "docs/measurements/generalist/scores/development/thinking-long/batch-8/base.json": "61f6b81bc6f6e4e39cd8f38ed026ddb89d121ea6ab865dae574cf7cbdce70f7a",
+    "docs/measurements/generalist/content/development/thinking-long/base.json": "5984f0c7290f94eb72b810591b36f54b3df0354c8e4767ec493e68e140f060bb",
+    "docs/measurements/generalist/scores/development/thinking-long/batch-8/preference-12031-2048-q8.json": "a4f9b7d5cdfa4d3cd55c3716a42a621010c73a6e29b701b06e572f252f18d416",
+    "docs/measurements/generalist/content/development/thinking-long/preference-12031-2048-q8.json": "88b91113d0a4aa316f540a9647e8fea20fe6ceef51084a7dd976a92ed7b3624c",
+    "docs/measurements/generalist/scores/development/thinking-long/batch-8/revision-contrast-12031-2048-q8.json": "89e7ca4eed4eaa037003988657f1667b4657c588477515582ebba704b1190b03",
+    "docs/measurements/generalist/content/development/thinking-long/revision-contrast-12031-2048-q8.json": "1ef1c80c3f1159b4889462f0bd5f3d36b8c30d37572b251a21f30015a921c308",
+    "docs/measurements/generalist/comparison/development/thinking-long/preference-12031-2048-q8.json": "58527a6f5f6a57de50dc6483565fbb487f0d287ded7ac3465437322910038bc9",
+    "docs/measurements/generalist/comparison/development/thinking-long/revision-contrast-12031-2048-q8.json": "0080aeb35fea19ec43717e88661ea064ad3599f34321d0ab9567d39e3c2437c4",
+    "docs/measurements/generalist/comparison/development/thinking-long/revision-contrast-12031-2048-q8-vs-preference-12031-2048-q8.json": "c5b6ae475f6e7afb396c94459d4f6d4b75605052e5b23dda945ee4c55144d98f",
+    "docs/measurements/generalist/allowance-intervention/preference-12031-2048-q8.json": "cb9a4f2d92ea630ad3fbce312d5ed9e9fcc1d171442dc994db8bf4f4b6623b33",
+    "docs/measurements/generalist/allowance-intervention/revision-contrast-12031-2048-q8.json": "355dbd5237b9b683b1439543395270ae705b307e378dcd6906ac211db046fa40",
+    "docs/measurements/generalist/allowance-intervention/revision-contrast-12031-2048-q8-vs-preference-12031-2048-q8.json": "c16ea5ed6ee00f3b38062b00ca9ea460689ba4e12f5c7a29afb3225889dfb44a",
+    "research/diagnostics/generalist/procedure-transfer-worlds.json": "725737460fa891fdb1dae9552e6df7f08842bb729fe9150bcb64c2291d0d66c2",
+    "adapters/generalist/procedure-transfer-12031.safetensors": "3dedb242e79e0d8600fcbbf086f61e85f659c6484db6c399dc538de61b31efb4",
+    "adapters/generalist/procedure-transfer-12031.json": "103a1eb8f51c1ce81b8a2f0bac641b46b80433d846f713f5f20e96808b776bd8",
+    "docs/measurements/generalist/procedure-transfer/result.json": "d43ef76c0e1e74b7194d28bffbb7d3973ece99507727256118f50bc73b6da3b5",
+    "docs/measurements/generalist/procedure-transfer/first-station.json": "fa1b65fd198ad815102751f91ae56625e4989b2f116cf162f38efe8bd0656771",
+    "paper/generalist/practical-readers.pdf": "9901fa3325615e61dda43703c195d0711d919840f428caf0273d9ab4e232f9f3"
+  },
+  "commands": [
+    {
+      "module": "generalist_material",
+      "arguments": [],
+      "seconds": 12.863790999996127
+    },
+    {
+      "module": "generalist_panel",
+      "arguments": [],
+      "seconds": 2.902696000004653
+    },
+    {
+      "stage": "score",
+      "arguments": [
+        "base",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 3.019123457997921
+    },
+    {
+      "stage": "content",
+      "arguments": [
+        "base",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 0.7808569999979227
+    },
+    {
+      "stage": "score",
+      "arguments": [
+        "base-q8",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 2.614149875000294
+    },
+    {
+      "stage": "content",
+      "arguments": [
+        "base-q8",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 0.7762324580035056
+    },
+    {
+      "stage": "score",
+      "arguments": [
+        "instruct-q4",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 2.5649217500031227
+    },
+    {
+      "stage": "content",
+      "arguments": [
+        "instruct-q4",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 0.7844271659996593
+    },
+    {
+      "stage": "score",
+      "arguments": [
+        "average-seed-3072-q8",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 2.52545808400464
+    },
+    {
+      "stage": "content",
+      "arguments": [
+        "average-seed-3072-q8",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 0.7606858750004903
+    },
+    {
+      "stage": "score",
+      "arguments": [
+        "preference-12031-2048-q8",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 2.573824708997563
+    },
+    {
+      "stage": "content",
+      "arguments": [
+        "preference-12031-2048-q8",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 0.8062504999979865
+    },
+    {
+      "stage": "score",
+      "arguments": [
+        "revision-contrast-12031-2048-q8",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 2.5365616670023883
+    },
+    {
+      "stage": "content",
+      "arguments": [
+        "revision-contrast-12031-2048-q8",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 0.7668771249955171
+    },
+    {
+      "stage": "score",
+      "arguments": [
+        "procedure-transfer-12031-q8",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 2.5733405420032796
+    },
+    {
+      "stage": "content",
+      "arguments": [
+        "procedure-transfer-12031-q8",
+        "development",
+        "--protocol",
+        "thinking"
+      ],
+      "seconds": 0.7789797500008717
+    },
+    {
+      "stage": "compare",
+      "arguments": [
+        "base-q8",
+        "development",
+        "--protocol",
+        "thinking",
+        "--control",
+        "base"
+      ],
+      "seconds": 0.8056808340043062
+    },
+    {
+      "stage": "compare",
+      "arguments": [
+        "instruct-q4",
+        "development",
+        "--protocol",
+        "thinking",
+        "--control",
+        "base"
+      ],
+      "seconds": 0.8238105830023414
+    },
+    {
+      "stage": "compare",
+      "arguments": [
+        "average-seed-3072-q8",
+        "development",
+        "--protocol",
+        "thinking",
+        "--control",
+        "base"
+      ],
+      "seconds": 0.8038795410029707
+    },
+    {
+      "stage": "compare",
+      "arguments": [
+        "preference-12031-2048-q8",
+        "development",
+        "--protocol",
+        "thinking",
+        "--control",
+        "base"
+      ],
+      "seconds": 0.7999224579980364
+    },
+    {
+      "stage": "compare",
+      "arguments": [
+        "revision-contrast-12031-2048-q8",
+        "development",
+        "--protocol",
+        "thinking",
+        "--control",
+        "base"
+      ],
+      "seconds": 0.8176602919993456
+    },
+    {
+      "stage": "compare",
+      "arguments": [
+        "procedure-transfer-12031-q8",
+        "development",
+        "--protocol",
+        "thinking",
+        "--control",
+        "base"
+      ],
+      "seconds": 0.8232293340042816
+    },
+    {
+      "stage": "compare",
+      "arguments": [
+        "revision-contrast-12031-2048-q8",
+        "development",
+        "--protocol",
+        "thinking",
+        "--control",
+        "preference-12031-2048-q8"
+      ],
+      "seconds": 0.8002545420022216
+    },
+    {
+      "stage": "compare",
+      "arguments": [
+        "procedure-transfer-12031-q8",
+        "development",
+        "--protocol",
+        "thinking",
+        "--control",
+        "preference-12031-2048-q8"
+      ],
+      "seconds": 0.804179540995392
+    },
+    {
+      "stage": "compare",
+      "arguments": [
+        "preference-12031-2048-q8",
+        "development",
+        "--protocol",
+        "thinking",
+        "--control",
+        "instruct-q4"
+      ],
+      "seconds": 0.7976337500003865
+    },
+    {
+      "stage": "compare",
+      "arguments": [
+        "preference-12031-2048-q8",
+        "development",
+        "--protocol",
+        "thinking",
+        "--control",
+        "base-q8"
+      ],
+      "seconds": 0.8147121660003904
+    },
+    {
+      "stage": "score",
+      "arguments": [
+        "base",
+        "development",
+        "--protocol",
+        "thinking-long"
+      ],
+      "seconds": 2.558364332995552
+    },
+    {
+      "stage": "content",
+      "arguments": [
+        "base",
+        "development",
+        "--protocol",
+        "thinking-long"
+      ],
+      "seconds": 0.7743118330035941
+    },
+    {
+      "stage": "score",
+      "arguments": [
+        "preference-12031-2048-q8",
+        "development",
+        "--protocol",
+        "thinking-long"
+      ],
+      "seconds": 2.5818815419988823
+    },
+    {
+      "stage": "content",
+      "arguments": [
+        "preference-12031-2048-q8",
+        "development",
+        "--protocol",
+        "thinking-long"
+      ],
+      "seconds": 0.7693987089951406
+    },
+    {
+      "stage": "score",
+      "arguments": [
+        "revision-contrast-12031-2048-q8",
+        "development",
+        "--protocol",
+        "thinking-long"
+      ],
+      "seconds": 2.5238908329993137
+    },
+    {
+      "stage": "content",
+      "arguments": [
+        "revision-contrast-12031-2048-q8",
+        "development",
+        "--protocol",
+        "thinking-long"
+      ],
+      "seconds": 0.8004728339947178
+    },
+    {
+      "stage": "compare",
+      "arguments": [
+        "preference-12031-2048-q8",
+        "development",
+        "--protocol",
+        "thinking-long",
+        "--control",
+        "base"
+      ],
+      "seconds": 0.8146988750013406
+    },
+    {
+      "stage": "compare",
+      "arguments": [
+        "revision-contrast-12031-2048-q8",
+        "development",
+        "--protocol",
+        "thinking-long",
+        "--control",
+        "base"
+      ],
+      "seconds": 0.8116307919990504
+    },
+    {
+      "stage": "compare",
+      "arguments": [
+        "revision-contrast-12031-2048-q8",
+        "development",
+        "--protocol",
+        "thinking-long",
+        "--control",
+        "preference-12031-2048-q8"
+      ],
+      "seconds": 0.8077152499972726
+    },
+    {
+      "stage": "allowance",
+      "arguments": [
+        "preference-12031-2048-q8"
+      ],
+      "seconds": 3.224377833001199
+    },
+    {
+      "stage": "allowance",
+      "arguments": [
+        "revision-contrast-12031-2048-q8",
+        "--against",
+        "preference-12031-2048-q8"
+      ],
+      "seconds": 3.170388541999273
+    },
+    {
+      "stage": "procedure_transfer",
+      "arguments": [
+        "cohort"
+      ],
+      "seconds": 0.8622382499961532
+    },
+    {
+      "stage": "procedure_transfer",
+      "arguments": [
+        "merge"
+      ],
+      "seconds": 0.9227787079944392
+    },
+    {
+      "stage": "procedure_evaluation",
+      "arguments": [
+        "report"
+      ],
+      "seconds": 0.8574454590052483
+    },
+    {
+      "stage": "procedure_evaluation",
+      "arguments": [
+        "first-station"
+      ],
+      "seconds": 0.8222776250040624
+    },
+    {
+      "stage": "figure",
+      "arguments": [
+        "practical",
+        "paper/generalist/practical-readers.pdf"
+      ],
+      "seconds": 1.1846039579977514
+    }
+  ],
+  "matplotlib": "3.11.2",
+  "scope": "Clean sparse checkout, individually pinned source bytes and local tokenizer, shared external scorer dependencies, committed raw native decisions and three parent weight files. Recomputed ten 224-request scores and content screens, paired effects, rulebook worlds, the 18.7 MB combined delta, 192-world transfer results and the plotted six-reader PDF. Stored native timings are replayed from the original hardware records."
+}

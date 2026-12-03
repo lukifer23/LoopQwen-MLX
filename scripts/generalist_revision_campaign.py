@@ -252,6 +252,7 @@ def campaign(phase):
         return
     arms = [arm_name(mode, 12031) for mode in ("contrast", "preserve")]
     if phase == "evaluate":
+        run("revision_audit", "paired", "--until", 2048)
         for name in arms:
             evaluate(name, 12031)
         for policy in ("thinking", "thinking-long"):
