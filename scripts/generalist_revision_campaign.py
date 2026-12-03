@@ -124,6 +124,84 @@ def campaign(phase):
                 ).is_file():
                     run("compare", candidate, "development", "--control", control)
 
+    def direct_readers():
+        actors = ("base", "instruct-q4", "preference-12031-2048-q8")
+        output = folder / "native-direct.json"
+        if output.exists():
+            old = read(output)
+            if old["design"] != digest(ROOT / "native-direct.md") or any(
+                digest(Path(path)) != sha for path, sha in old["measurements"].items()
+            ):
+                raise ValueError("Published direct-answer evidence changed")
+            return
+        results = {}
+        paths = []
+        for actor in actors:
+            grade(actor, "native-direct")
+            run(
+                "compare",
+                actor,
+                "development",
+                "--protocol",
+                "native-direct",
+                "--control",
+                actor,
+                "--control-protocol",
+                "thinking",
+            )
+            prefix = actor if actor == "base" else actor + "-vs-" + actor
+            path = (
+                OUT
+                / "comparison/development/native-direct"
+                / (prefix + "-vs-thinking.json")
+            )
+            measured = read(path)
+            results[actor] = {
+                "quality_gain": measured["primary"]["macro_gain"],
+                "quality_interval": measured["primary"]["interval"],
+                "content_gain": measured["screen"]["macro_gain"],
+                "relative_time": measured["service"]["relative_time"],
+                "strict_improvement": measured["primary"]["interval"][0] > 0
+                and measured["service"]["relative_time"] <= 0.8,
+            }
+            paths.append(path)
+            paths.extend(
+                sorted(
+                    (OUT / "generation/development/native-direct/batch-8" / actor).glob(
+                        "*.json"
+                    )
+                )
+            )
+        for actor, control in [
+            (actors[1], actors[0]),
+            (actors[2], actors[0]),
+            (actors[2], actors[1]),
+        ]:
+            run(
+                "compare",
+                actor,
+                "development",
+                "--protocol",
+                "native-direct",
+                "--control",
+                control,
+            )
+            prefix = actor if control == "base" else actor + "-vs-" + control
+            paths.append(
+                OUT / "comparison/development/native-direct" / (prefix + ".json")
+            )
+        save(
+            output,
+            {
+                "design": digest(ROOT / "native-direct.md"),
+                "within_reader": results,
+                "measurements": {str(p): digest(p) for p in paths},
+            },
+        )
+
+    if phase == "direct":
+        direct_readers()
+        return
     if phase == "practical":
         practical_readers()
         return
@@ -213,6 +291,16 @@ def campaign(phase):
                 "content": screens,
             },
         )
+        try:
+            direct_readers()
+        except RuntimeError as exc:
+            save(
+                folder / "direct-incomplete.json",
+                {
+                    "error": str(exc),
+                    "retry": "python -m scripts.generalist_revision_campaign direct",
+                },
+            )
         return
     decision = read(folder / "selection.json")
     if not decision["eligible_for_replication"]:
@@ -257,6 +345,7 @@ if __name__ == "__main__":
             "serve-contrast",
             "serve-preserve",
             "practical",
+            "direct",
             "evaluate",
             "replicate",
         ),

@@ -1,6 +1,8 @@
 """Native batched generation with exact cohort pins and restartable per-batch receipts."""
 
 import argparse
+import hashlib
+import json
 import time
 from contextlib import ExitStack
 from dataclasses import asdict
@@ -64,6 +66,15 @@ def load_arm(name):
 
 
 def run(arm, split, width=8, protocol="thinking"):
+    direct = protocol == "native-direct"
+    if direct and (
+        split != "development"
+        or width != 8
+        or arm not in {"base", "instruct-q4", "preference-12031-2048-q8"}
+    ):
+        raise ValueError(
+            "Native direct-answer evaluation requires an enrolled development reader"
+        )
     reserved = protocol == "thinking-reserve"
     if reserved and (
         split not in {"development", "finance-interventions"} or width != 8
@@ -123,6 +134,8 @@ def run(arm, split, width=8, protocol="thinking"):
         group_budget = PROCEDURE_TRANSFER
     elif arm.startswith("average-"):
         group_budget = WEIGHT_AVERAGE
+    elif direct:
+        group_budget = ("generalist-native-direct", 660)
     elif reserved:
         group_budget = ("generalist-answer-reservation", 900)
     elif split == "seed-proposals":
@@ -163,6 +176,32 @@ def run(arm, split, width=8, protocol="thinking"):
             "width": width,
             "stops": sorted(tok.eos_token_ids),
         }
+        direct_prompts = {}
+        if direct:
+            for row in rows:
+                rendered = tok.apply_chat_template(
+                    [{"role": "user", "content": row["prompt"]}],
+                    tokenize=False,
+                    add_generation_prompt=True,
+                    enable_thinking=False,
+                )
+                if not rendered.endswith("<think>\n\n</think>\n\n"):
+                    raise ValueError("Missing direct-answer boundary")
+                direct_prompts[row["id"]] = tok.encode(rendered)
+            fingerprint = hashlib.sha256(
+                json.dumps(
+                    list(direct_prompts.values()), separators=(",", ":")
+                ).encode()
+            ).hexdigest()
+            if (
+                fingerprint
+                != "99ea243bc7bc2016179900f3a5791abf5455b73e02b7071d9c24c78d29e57c41"
+            ):
+                raise ValueError(
+                    "Direct token cohort differs from the independently rendered native templates"
+                )
+            identity["prompt_ids_sha256"] = fingerprint
+            identity["design"] = digest(ROOT / "native-direct.md")
         if reserved:
             from scripts.generalist_answer_reserve import RESERVED, generate_reserved
 
@@ -181,12 +220,16 @@ def run(arm, split, width=8, protocol="thinking"):
                     raise ValueError(dest)
                 continue
             guard()
-            prompts = [
-                r["prompt_ids"]
-                if protocol.startswith("thinking")
-                else tok.encode(r["prompt"] + "\nAnswer:")
-                for r in group
-            ]
+            prompts = (
+                [direct_prompts[r["id"]] for r in group]
+                if direct
+                else [
+                    r["prompt_ids"]
+                    if protocol.startswith("thinking")
+                    else tok.encode(r["prompt"] + "\nAnswer:")
+                    for r in group
+                ]
+            )
             caps = [
                 max(r["cap"], 1024) if protocol == "thinking-long" else r["cap"]
                 for r in group
@@ -269,6 +312,7 @@ if __name__ == "__main__":
             "thinking-queued",
             "thinking-reserve",
             "plain",
+            "native-direct",
         ),
         default="thinking",
     )
