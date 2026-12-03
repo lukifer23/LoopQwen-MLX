@@ -1,0 +1,491 @@
+{
+  "source": "1122bb63b24441aeb1ae2354cb4fbabb03ccaa1c28fa8dad28b9d375568d24f2",
+  "inputs": {
+    "docs/measurements/generalist/checked-equations/training-errors/thinking/distilled-12031-4096-q8.json": "d9d9b58f4ec9d9aac0710a2ccc5b42850d5487bbb5c40f3aa080e0231374d9c2",
+    "docs/measurements/generalist/checked-equations/training-errors/thinking-long/distilled-12031-4096-q8.json": "aa9b245f5e6db0e7448c23a50920b056cd37f83d0c3f9a1ddef083c091107250",
+    "docs/measurements/generalist/checked-equations/training-errors/thinking-long/base.json": "a9815865dea8a81359372f5b6fcec923b622f8ee12ee24ed3550fd13ea19a5c3"
+  },
+  "source_count": 25,
+  "family_counts": {
+    "checked-report": 24,
+    "checked-math": 1
+  },
+  "examples": [
+    {
+      "id": "mine/6aac2ef61ba54f235b6654a4b8b850b58a170666defee33bddba5269ac19d873",
+      "source": "abf61b62-74f8-4450-9550-7eff51ccf278",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "(Amounts in thousands, except per share data and percentages) | 2019 | 2018 | 2017\nBookings | $1,002,320 | $2,779,782 | $1,234,013\nBacklog | $3,400,952 | $4,064,451 | $2,536,499\nSales | $1,496,475 | $1,202,898 | $1,107,709\nSales growth % | 24% | 9% | \nResearch & development | $50,132 | $52,398 | $52,652\nOperating income | $86,237 | $24,382 | $2,628\nNet income (loss) per share, continuing operations attributable to Cubic | $1.67 | $0.29 | $(0.95)\nAdjusted EBITDA (1) | $146,594 | $104,561 | $87,470\nAdjusted EBITDA growth % | 40% | 20% | \nAdjusted earnings per share (1) | $3.13 | $2.19 | $1.62\nAdjusted earnings per share growth % | 43% | 35% | \nCash dividend per share | $0.27 | $0.27 | $0.27\nLong-term debt, inclusive of current portion | $199,824 | $199,793 | $199,761\n\nWhat is the percentage change in adjusted EBITDA in 2019 from 2018?",
+      "proposal": "((146594-104561)/104561) * 100 = 39.7\n</think>\n\n39.7%",
+      "chosen_answer": "40.19950076988552%",
+      "rejected_answer": "39.7%",
+      "equation": {
+        "expression": "((146594-104561)/104561) * 100",
+        "stated": "39.7",
+        "computed": "4203300/104561",
+        "original": "39.7%"
+      },
+      "reference": "40.2%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/a2f9cae89e504bb6d3dd13bf5af8fbc51c79b7f06361e82dce36bc8906f509b3",
+      "source": "4fc1419e-1acb-4fd0-a110-72a9414bd620",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "| Alarm.com | Other | Total\nBalance as of January 1, 2018 | $63,591 | $\u2014 | $63,591\nGoodwill acquired | \u2014 | \u2014 | \u2014\nBalance as of December 31, 2018 | 63,591 | \u2014 | 63,591\nGoodwill acquired | 41,372 | \u2014 | 41,372\nBalance as of December 31, 2019 | $104,963 | $\u2014 | $104,963\n\nWhat was the percentage change in the balance between December 31, 2018 and 2019?",
+      "proposal": "((104963-63591)/63591) * 100 = 63.59\n</think>\n\n63.59%",
+      "chosen_answer": "65.05952100139957%",
+      "rejected_answer": "63.59%",
+      "equation": {
+        "expression": "((104963-63591)/63591) * 100",
+        "stated": "63.59",
+        "computed": "4137200/63591",
+        "original": "63.59%"
+      },
+      "reference": "65.06%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/b6306674c05ee7ca1fd6f11914400c807a2cf0eb88e65d8b9a77baa6ffb8bd94",
+      "source": "b6306674c05ee7ca1fd6f11914400c807a2cf0eb88e65d8b9a77baa6ffb8bd94",
+      "family": "checked-math",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "September's temperature fluctuated severely in 1 week.  They started off with 40 degrees on Sunday then hit 50 on Monday, 65 on Tuesday, 36 on Wednesday, 82 on Thursday, 72 on Friday and ended the week at 26 on Saturday.  What was the average temperature for that week?",
+      "proposal": "Here is the average temperature for the week: (40+50+65+36+82+72+26)/7 = 50.57\n</think>\n\n50.57",
+      "chosen_answer": "53",
+      "rejected_answer": "50.57",
+      "equation": {
+        "expression": "(40+50+65+36+82+72+26)/7",
+        "stated": "50.57",
+        "computed": "53",
+        "original": "50.57"
+      },
+      "reference": "53",
+      "kept_original": false
+    },
+    {
+      "id": "mine/c7832ef659eceea9ec984de4fcd400fd37042aa05b0581ca9cbf1b3bbfbf3d1e",
+      "source": "45a5a56c-4b7e-44c3-a0ba-30b5e3ba7c54",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "|  | For the Year Ended December 31, |  | \n | 2018 | 2017 | Change | % Change\n |  | (In millions, except percentages) |  | \nRevenues | $82.3 | $50.5 | $31.8 | 63%\nCost of revenues | 15.3 | 6.0 | 9.3 | 155%\nGross profit | 67.0 | 44.5 | 22.5 | 51%\nGross margin | 81% | 88% |  | \nOperating expenses: |  |  |  | \nSelling, general and administrative | 32.2 | 28.6 | 3.6 | 13%\nResearch and development | 2.1 | 1.5 | 0.6 | 40%\nTotal operating expenses | 34.3 | 30.1 | 4.2 | 14%\nOther income (expense) | (4.0) | 2.2 | (6.2) | (282)%\nIncome before income taxes | 28.7 | 16.6 | 12.1 | 73%\nIncome tax provision (benefit) | 8.0 | (6.2) | 14.2 | (229)%\nNet income | $20.7 | $22.8 | $(2.1) | (9)%\n\nWhat is the value of R&D expenses as a percentage of the cost of revenues in 2018?",
+      "proposal": "(2.1/15.3) * 100 = 13.6\n</think>\n\n13.6%",
+      "chosen_answer": "13.72549019607843%",
+      "rejected_answer": "13.6%",
+      "equation": {
+        "expression": "(2.1/15.3) * 100",
+        "stated": "13.6",
+        "computed": "700/51",
+        "original": "13.6%"
+      },
+      "reference": "13.73%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/111650d0d66cc6472d855cd5c4c0cbb3a36600ac598795c9413da8b363898346",
+      "source": "c11f85e3-07f1-4262-b35a-c597c53b99a7",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "|  | Year Ended December 31, | \n | 2019 | 2018 | 2017\n |  | (Dollars in millions) | \nOperating revenue |  |  | \nInternational and Global Accounts | $3,596 | 3,653 | 1,382\nEnterprise | 6,133 | 6,133 | 4,186\nSmall and Medium Business | 2,956 | 3,144 | 2,418\nWholesale | 4,074 | 4,397 | 3,026\nConsumer | 5,642 | 6,116 | 6,451\nTotal segment revenue | $22,401 | 23,443 | 17,463\nOperations and Other(1) | \u2014 | \u2014 | 193\nTotal operating revenue | $22,401 | 23,443 | 17,656\n\nWhat is the percentage change in total operating revenue in 2019 from 2018?",
+      "proposal": "((22401-23443)/23443) * 100 = -4.22\n</think>\n\n-4.22%",
+      "chosen_answer": "-4.444823614725078%",
+      "rejected_answer": "-4.22%",
+      "equation": {
+        "expression": "((22401-23443)/23443) * 100",
+        "stated": "-4.22",
+        "computed": "-104200/23443",
+        "original": "-4.22%"
+      },
+      "reference": "-4.44%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/7e8fccb86ca544020af9695f1e55da32d0efef09590efc189fb3b1ca7c747432",
+      "source": "229c9629-0366-4775-b021-447c4a155574",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "|  | Year ended December 31, | \n | 2018 | 2019 | Change\nAmounts are in thousands of U.S. Dollars |  |  | \nRevenues | $618,344 | $668,637 | $50,293\nNet pool allocation | 17,818 | (4,264) | (22,082)\nVoyage expenses and commissions | (20,374) | (23,772) | (3,398)\nVessel operating and supervision costs | (128,084) | (139,662) | (11,578)\nDepreciation | (153,193) | (168,041) | (14,848)\nGeneral and administrative expenses | (41,993) | (47,385) | (5,392)\nImpairment loss on vessels | \u2014 | (162,149) | (162,149)\nProfit from operations | 292,518 | 123,364 | (169,154)\nFinancial costs | (166,627) | (190,481) | (23,854)\nFinancial income | 4,784 | 5,318 | 534\nLoss on derivatives | (6,077) | (55,441) | (49,364)\nShare of profit of associates | 1,800 | 1,627 | (173)\nTotal other expenses, net | (166,120) | (238,977) | (72,857)\nProfit/(loss) for the year | 126,398 | (115,613) | (242,011)\nNon-controlling interests | 78,715 | (14,952) | (93,667)\nProfit/(loss) attributable to owners of the Group | $47,683 | $(100,661) | $(148,344)\n\nWhat was the percentage change in profit from operations from 2018 to 2019?",
+      "proposal": "((123364-292518)/292518) * 100 = -50.29\n</think>\n\n-50.29%",
+      "chosen_answer": "-57.82686877388742%",
+      "rejected_answer": "-50.29%",
+      "equation": {
+        "expression": "((123364-292518)/292518) * 100",
+        "stated": "-50.29",
+        "computed": "-8457700/146259",
+        "original": "-50.29%"
+      },
+      "reference": "-57.83%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/9af53d50dc4eda440b13e122ea86b51e05aa04d8a607cc2a38c9af8405416331",
+      "source": "71649e80-12e2-4c60-8177-2825f9b4e375",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "| 2019 | 2018 | 2017\n |  | (in thousands) | \nComponents of Net Periodic Postretirement Benefit |  |  | \nCost (income): |  |  | \nService cost | $41 | $39 | $34\nInterest cost | 347 | 196 | 201\nAmortization of prior service credit | (191) | (373) | (496)\nNet actuarial loss | 717 | 25 | 398\nSpecial termination benefits | \u2014 | 3,708 | 591\nTotal net periodic postretirement benefit cost | 914 | 3,595 | 728\nChanges in Plan Assets and Benefit Obligations Recognized in Other Comprehensive Income: |  |  | \nPrior service cost | \u2014 | \u2014 | \u2014\nReversal of amortization items: |  |  | \nPrior service credit | 191 | 373 | 496\nTotal recognized in other comprehensive income | 191 | 373 | 496\nTotal recognized in net periodic postretirement cost and other comprehensive income | $1,105 | $3,968 | $1,224\n\nWhat was the percentage change in service cost in 2018 from 2017?",
+      "proposal": "((39-34)/34) * 100 = 16.47\n</think>\n\n16.47%",
+      "chosen_answer": "14.70588235294118%",
+      "rejected_answer": "16.47%",
+      "equation": {
+        "expression": "((39-34)/34) * 100",
+        "stated": "16.47",
+        "computed": "250/17",
+        "original": "16.47%"
+      },
+      "reference": "14.71%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/7679de3ea032f369824a9d9bdcad44cc73101cc9abbb49be4bbb69c120871d38",
+      "source": "6ac88a2b-8bf4-4f1e-b5ac-94c398025cc6",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "| CONSOLIDATED | \n | 2019 $\u2019000 | 2018 $\u2019000\nCurrent | 25,626 | 22,103\nNon-current | 88,452 | 80,817\nTotal trail commission asset | 114,078 | 102,920\nReconciliation of movement in trail commission asset: |  | \nOpening balance | 102,920 | 93,564\nTrail commission revenue \u2013 current period trail commission sales sales | 34,732 | 33,007\nCash receipts | (23,574) | (23,651)\nClosing balance | 114,078 | 102,920\n\nWhat is the percentage change in the total trail commission asset from 2018 to 2019?",
+      "proposal": "((114078-102920)/102920) * 100 = 9.82\n</think>\n\n9.82%",
+      "chosen_answer": "10.84143023707734%",
+      "rejected_answer": "9.82%",
+      "equation": {
+        "expression": "((114078-102920)/102920) * 100",
+        "stated": "9.82",
+        "computed": "27895/2573",
+        "original": "9.82%"
+      },
+      "reference": "10.84%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/7e32d3e0de807447f3f0cd7556a88676b98753ae09e40a22a5c89f19a1c80d8b",
+      "source": "87ef7e34-9ded-4e49-a2bf-0233c6296d66",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "|  | Year ended December 31, | \n | 2019 | 2018 | 2017\nComputer software | $97.3 | $94.5 | $84.0\nOther intangible assets | 59.3 | 57.2 | 67.8\nDeferred contract costs | 42.9 | 32.9 | 25.7\nProperty and equipment | 36.7 | 32.4 | 29.0\nTotal | $236.2 | $217.0 | $206.5\n\nWhat was the percentage change in the total depreciation and amortization between 2018 and 2019?",
+      "proposal": "((236.2-217.0)/217.0) * 100 = 8.72\n</think>\n\n8.72%",
+      "chosen_answer": "8.847926267281106%",
+      "rejected_answer": "8.72%",
+      "equation": {
+        "expression": "((236.2-217.0)/217.0) * 100",
+        "stated": "8.72",
+        "computed": "1920/217",
+        "original": "8.72%"
+      },
+      "reference": "8.85%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/11e5c48e92fb9210887b94c169f76c0e1484a1670fe95f6f357b0992b1369d39",
+      "source": "248095f2-5e01-448d-8754-baf8e514c355",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "| July 27, 2019 | July 28, 2018 | Increase (Decrease)\nService | $11,709 | $11,431 | $ 278\nProduct | 6,758 | 8,254 | (1,496)\nTotal | $18,467 | $19,685 | $(1,218)\nReported as: |  |  | \nCurrent | $10,668 | $11,490 | $(822)\nNoncurrent | 7,799 | 8,195 | (396)\nTotal | $18,467 | $19,685 | $(1,218)\n\nWhat was the percentage change in service revenue between 2018 and 2019?",
+      "proposal": "((11709-11431)/11431) * 100 = 2.42\n</think>\n\n2.42%",
+      "chosen_answer": "2.431983203569242%",
+      "rejected_answer": "2.42%",
+      "equation": {
+        "expression": "((11709-11431)/11431) * 100",
+        "stated": "2.42",
+        "computed": "27800/11431",
+        "original": "2.42%"
+      },
+      "reference": "2.43%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/5da1ee825c7a277b9205ece394a7c4b97a4dc2c9e30b3fdddbda57049d90e425",
+      "source": "58567520-c343-43fd-b803-bc078bb77c87",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "\u20ac millions | 2019 | 2018\nGermany | 4,486 | 4,184\nRest of EMEA | 5,386 | 4,742\nEMEA | 9,872 | 8,926\nUnited States | 29,744 | 22,133\nRest of Americas | 411 | 258\nAmericas | 30,154 | 22,391\nAPJ | 1,276 | 922\nSAP Group | 41,302 | 32,239\n\nWhat was the percentage change in the amount in Rest of Americas in 2019 from 2018?",
+      "proposal": "((411-258)/258) * 100 = 62.38\n</think>\n\n62.38%",
+      "chosen_answer": "59.30232558139535%",
+      "rejected_answer": "62.38%",
+      "equation": {
+        "expression": "((411-258)/258) * 100",
+        "stated": "62.38",
+        "computed": "2550/43",
+        "original": "62.38%"
+      },
+      "reference": "59.3%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/0ba82ee27a1e5da4099e37b99a64494114273084daa94dd1bc253a70252d6912",
+      "source": "fcdc0093-6d92-4303-b11c-02149f1e8f74",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "Years Ended | July 27, 2019 (1)(2) | July 28, 2018 (1)(3) | July 29, 2017 | July 30, 2016 (4)(5) | July 25, 2015 (4)\nRevenue | $51,904 | $49,330 | $48,005 | $49,247 | $49,161\nNet income | $11,621 | $110 | $9,609 | $10,739 | $8,981\nNet income per share\u2014basic | $2.63 | $0.02 | $1.92 | $2.13 | $1.76\nNet income per share\u2014diluted | $2.61 | $0.02 | $1.90 | $2.11 | $1.75\nShares used in per-share calculation\u2014basic | 4,419 | 4,837 | 5,010 | 5,053 | 5,104\nShares used in per-share calculation\u2014diluted | 4,453 | 4,881 | 5,049 | 5,088 | 5,146\nCash dividends declared per common share | $1.36 | $1.24 | $1.10 | $0.94 | $0.80\nNet cash provided by operating activities | $15,831 | $13,666 | $13,876 | $13,570 | $12,552\n\nWhat was the percentage change in the  Net cash provided by operating activities  between 2017 and 2018?",
+      "proposal": "((13666-13876)/13876) * 100 = -1.48\n</think>\n\n-1.48%",
+      "chosen_answer": "-1.513404439319689%",
+      "rejected_answer": "-1.48%",
+      "equation": {
+        "expression": "((13666-13876)/13876) * 100",
+        "stated": "-1.48",
+        "computed": "-5250/3469",
+        "original": "-1.48%"
+      },
+      "reference": "-1.51%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/20dd656af0383b50e8e657215242f79d0dd382f64bba9858a83abf39032c57f1",
+      "source": "8aaee07a-46e6-4d50-a821-d625f998e1cf",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "|  | Year Ended December 31, | \n | 2019 | 2018 | 2017\nCost of revenue | $6,403 | $7,312 | $5,312\nResearch and development | 44,855 | 57,188 | 54,123\nSales and marketing | 11,585 | 14,726 | 14,959\nGeneral and administrative | 14,896 | 17,783 | 17,187\nTotal stock-based compensation expense | $77,739 | $97,009 | $91,581\n\nIn 2019, what is the percentage constitution of sales and marketing costs among the total stock-based compensation expense?",
+      "proposal": "(11585/77739) * 100 = 14.92\n</think>\n\n14.92%",
+      "chosen_answer": "14.90242992577728%",
+      "rejected_answer": "14.92%",
+      "equation": {
+        "expression": "(11585/77739) * 100",
+        "stated": "14.92",
+        "computed": "1158500/77739",
+        "original": "14.92%"
+      },
+      "reference": "14.9%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/19d33b921600766d58a10509a20784c7d74c3333bf6df34c412b65c3d6509bcf",
+      "source": "91af4b08-d8b2-4130-9ae1-dc1e6452e343",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "| 2019 | 2018\n | \u00a3m | \u00a3m\nPresent value of funded obligations | 20.0 | 19.7\nFair value of plan assets | (22.2) | (21.0)\nEffect of surplus cap | 2.2 | 1.3\nNet asset recognised in the Consolidated balance sheet | \u2013 | \u2013\n\nWhat was the percentage change in effect of surplus cap in 2019 from 2018?",
+      "proposal": "((2.2-1.3)/1.3) * 100 = 61.54\n</think>\n\n61.54%",
+      "chosen_answer": "69.23076923076923%",
+      "rejected_answer": "61.54%",
+      "equation": {
+        "expression": "((2.2-1.3)/1.3) * 100",
+        "stated": "61.54",
+        "computed": "900/13",
+        "original": "61.54%"
+      },
+      "reference": "69.23%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/e050c0c9b77c3dc0bcf006f87f884f11c7057a14f8b33089303a9ec125830aab",
+      "source": "ad239a4b-a551-42c6-a26c-a8dbb78b7f6c",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "|  | Year ended December 31, | \n | 2017 | 2018 | Change\nAmounts are in thousands of U.S. Dollars |  |  | \nRevenues | $525,229 | $618,344 | $93,115\nNet pool allocation | 7,254 | 17,818 | 10,564\nVoyage expenses and commissions | (15,404) | (20,374) | (4,970)\nVessel operating and supervision costs | (122,486) | (128,084) | (5,598)\nDepreciation | (137,187) | (153,193) | (16,006)\nGeneral and administrative expenses | (39,850) | (41,993) | (2,143)\nProfit from operations | 217,556 | 292,518 | 74,962\nFinancial costs | (139,181) | (166,627) | (27,446)\nFinancial income | 2,650 | 4,784 | 2,134\nGain/(loss) on derivatives | 2,025 | (6,077) | (8,102)\nShare of profit of associates | 1,159 | 1,800 | 641\nTotal other expenses, net | (133,347) | (166,120) | (32,773)\nProfit for the year | 84,209 | 126,398 | 42,189\nNon-controlling interests | 68,703 | 78,715 | 10,012\nProfit attributable to owners of the Group | $15,506 | $47,683 | $32,177\n\nWhat was the percentage change in profit from 2017 to 2018?",
+      "proposal": "((126398-84209)/84209) * 100 = 49.12\n</think>\n\n49.12%",
+      "chosen_answer": "50.10034556876343%",
+      "rejected_answer": "49.12%",
+      "equation": {
+        "expression": "((126398-84209)/84209) * 100",
+        "stated": "49.12",
+        "computed": "4218900/84209",
+        "original": "49.12%"
+      },
+      "reference": "50.1%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/4fee70d55d15eb2c0cec5b93515101bcc7f003e1bc08fc58fed45d43afeb075d",
+      "source": "038285b3-ff84-4a86-9123-9925d5d0627b",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "| CONSOLIDATED | \n | 2019 $\u2019000 | 2018 $\u2019000\nCurrent |  | \nAnnual leave | 2,349 | 2,233\nLong service leave | 830 | 781\nClawback | 2,715 | 2,463\nRebates | 241 | 224\n | 6,135 | 5,701\nNon-Current |  | \nLong service leave | 418 | 343\n | 418 | 343\n\nWhat is the percentage change in the non-current provisions from 2018 to 2019?",
+      "proposal": "((418-343)/343) * 100 = 21.42\n</think>\n\n21.42%",
+      "chosen_answer": "21.86588921282799%",
+      "rejected_answer": "21.42%",
+      "equation": {
+        "expression": "((418-343)/343) * 100",
+        "stated": "21.42",
+        "computed": "7500/343",
+        "original": "21.42%"
+      },
+      "reference": "21.87%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/bdae9fa4d9f1151bed4aef9b49701330703d5773aed6f11d4e8979f97d95cea7",
+      "source": "c501a508-4205-4046-a1b2-bc1d0baa25e3",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "USDm | 2019 | 2018 | 2017\nOperating profit/(loss) (EBIT) | 205.9 | 2.8 | 39.5\nTax | -0.8 | -1.6 | -0.8\nEBIT less Tax | 205.1 | 1.2 | 38.7\nInvested capital, opening balance | 1,469.4 | 1,406.0 | 1,387.7\nInvested capital, ending balance | 1,786.0 | 1,469.4 | 1,406.0\nAverage invested capital for the year | 1,627.7 | 1,437.7 | 1,396.9\nReturn on Invested Capital (RoIC) | 12.6% | 0.1% | 2.8%\n\nWhat was the percentage change in the Average invested capital for the year in 2019 from 2018?",
+      "proposal": "((1627.7-1437.7)/1437.7) * 100 = 13.1\n</think>\n\n13.1%",
+      "chosen_answer": "13.21555261876608%",
+      "rejected_answer": "13.1%",
+      "equation": {
+        "expression": "((1627.7-1437.7)/1437.7) * 100",
+        "stated": "13.1",
+        "computed": "190000/14377",
+        "original": "13.1%"
+      },
+      "reference": "13.22%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/374b551e6bfe466f436016788b3223a95e4598b090e1c784fbdd3f25b4449091",
+      "source": "c6136774-0a0b-4b64-88b7-abf84d5db51d",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "|  | Fiscal Years | \n | 2019 | 2018 | 2017\nRevenue by product line (1) : |  |  | \nNew products | $3,123 | $5,735 | $5,853\nMature products | 7,187 | 6,894 | 6,296\nTotal revenue | $10,310 | $12,629 | $12,149\n\nWhat is the percentage change in total revenue between 2018 and 2019?",
+      "proposal": "((10310-12629)/12629) * 100 = -17.82\n</think>\n\n-17.82%",
+      "chosen_answer": "-18.36249901021459%",
+      "rejected_answer": "-17.82%",
+      "equation": {
+        "expression": "((10310-12629)/12629) * 100",
+        "stated": "-17.82",
+        "computed": "-231900/12629",
+        "original": "-17.82%"
+      },
+      "reference": "-18.36%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/c72d47fd67b951b942347f860273b756c647ef7c64e5b262cc7712a32f719773",
+      "source": "fa43dec1-4dfc-4054-8b92-cde782334ca0",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "|  | Year Ended December 31, | \n | 2019 | 2018 | 2017\nBeginning balance | $2,801 | $1,973 | $681\nAdditions based on tax positions of the current year | 718 | 857 | 718\nAdditions based on tax positions of prior year | 18 | 147 | 373\nDecreases based on tax positions of prior year | (253) | \u2014 | \u2014\nAdditions resulting from acquisitions | \u2014 | \u2014 | 277\nDecreases due to lapse of applicable statute of limitations | (219) | (176) | (76)\nEnding balance | $3,065 | $2,801 | $1,973\n\nWhat was the percentage change in the ending balance between 2018 and 2019?",
+      "proposal": "((3065-2801)/2801) * 100 = 9.02\n</think>\n\n9.02%",
+      "chosen_answer": "9.425205283827205%",
+      "rejected_answer": "9.02%",
+      "equation": {
+        "expression": "((3065-2801)/2801) * 100",
+        "stated": "9.02",
+        "computed": "26400/2801",
+        "original": "9.02%"
+      },
+      "reference": "9.43%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/289c1f0fb08835bf7ea49348159adc1dcef0911b32d36345c5aed3161d604b1e",
+      "source": "d4f01a7e-185d-466d-9400-166071aad00f",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "December 31, |  | \n | 2019 | 2018\nAccrued advertising expense | $1,774 | $1,875\nAccrued compensation expense | 2,955 | 2,813\nReserve for member refunds | 293 | 382\nOther accrued expenses | 2,455 | 2,266\nDeferred rent | \u2014 | 517\nTotal accrued expenses and other | $7,477 | 7,853\n\nWhat is the percentage change in the total accrued expenses and other from 2018 to 2019?",
+      "proposal": "((7477-7853)/7853) * 100 = -4.3\n</think>\n\n-4.3%",
+      "chosen_answer": "-4.787979116261301%",
+      "rejected_answer": "-4.3%",
+      "equation": {
+        "expression": "((7477-7853)/7853) * 100",
+        "stated": "-4.3",
+        "computed": "-37600/7853",
+        "original": "-4.3%"
+      },
+      "reference": "-4.79%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/b434ed1e783942026933fc7e7cc5622955bce2da100d2af91a3ef118fba04390",
+      "source": "af991b68-84d9-4f11-8137-f8bb99bd6786",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "| Weighted Average Useful Life | April 4, 2016\n | (in years) | (in millions)\nCore and developed technology | 11 | $1,075.0\nIn-process research and development | \u2014 | 140.7\nCustomer-related | 6 | 630.6\nBacklog | 1 | 40.3\nOther | 5 | 1.8\nTotal purchased intangible assets |  | $1,888.4\n\nWhat was the Core and developed technology assets as a percentage of Total purchased intangible assets?",
+      "proposal": "(1075.0 / 1888.4) * 100 = 56.72\n</think>\n\n56.72%",
+      "chosen_answer": "56.92649862317306%",
+      "rejected_answer": "56.72%",
+      "equation": {
+        "expression": "(1075.0 / 1888.4) * 100",
+        "stated": "56.72",
+        "computed": "268750/4721",
+        "original": "56.72%"
+      },
+      "reference": "56.93%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/12043ab82ddfa965f4cceb68f01f772394b4614e08df4539ac99129309a20a67",
+      "source": "e8b1b1a2-b8f9-4298-9687-925932ae0988",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "As at December 31, | 2019 | 2018\nPension benefits | $8,566 | $10,905\nOther post-employment benefits | 23,508 | 21,330\nAccrued benefit liabilities | $32,074 | $32,235\n\nWhat is the company's percentage change in other post-employment benefits between 2018 and 2019?",
+      "proposal": "((23508-21330)/21330) * 100 = 9.72\n</think>\n\n9.72%",
+      "chosen_answer": "10.21097046413502%",
+      "rejected_answer": "9.72%",
+      "equation": {
+        "expression": "((23508-21330)/21330) * 100",
+        "stated": "9.72",
+        "computed": "2420/237",
+        "original": "9.72%"
+      },
+      "reference": "10.21%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/df13187045cf3ede1b422d0d8d487b857997f46bdec6edd690a0f6101194e873",
+      "source": "a8731177-f200-49ff-803f-169d621628c2",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "Consolidated |  | \n | 2019 | 2018\n | US$000 | US$000\nDeferred tax asset comprises temporary differences attributable to: |  | \nAmounts recognised in profit or loss: |  | \nTax losses | 2,068 | 688\nProperty, plant and equipment | (176) | 58\nEmployee benefits | 608 | 235\nEmployee entitlements | 714 | -\nIntellectual property | 79,260 | 79,011\nRevenue received in advance | 633 | 1,019\nProvisions | 1,054 | 328\nForeign currency translation | 613 | 534\nTax credits | 17 | -\nDeferred rent | 82 | 163\n | 84,873 | 82,036\nAmounts recognised in equity: |  | \nTransaction costs on share issue | - | 84\nDeferred tax asset | 84,873 | 82,120\nAmount expected to be recovered within 12 months | 26,588 | 26,995\nAmount expected to be recovered after more than 12 months | 58,285 | 55,125\nMovements: |  | \nOpening balance | 82,120 | 82,946\nCredited/(charged) to profit or loss (note 5) | 2,440 | (933)\nAdditions through business combinations (note 28) | 314 | 105\nTranslation differences | (1) | 2\nClosing balance | 84,873 | 82,120\n\nWhat is the percentage increase in the deferred tax assets from 2018 to 2019?",
+      "proposal": "((84873-82120)/82120) * 100 = 3.03\n</think>\n\n3.03%",
+      "chosen_answer": "3.352411105698977%",
+      "rejected_answer": "3.03%",
+      "equation": {
+        "expression": "((84873-82120)/82120) * 100",
+        "stated": "3.03",
+        "computed": "13765/4106",
+        "original": "3.03%"
+      },
+      "reference": "3.35%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/c08714168e34bb6744c86f4c3758b2897711674653814db8b3e41ea41295d4a7",
+      "source": "d8d8a3ce-a672-49c8-9fbd-27524aa36a8e",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "(in millions) | Total Restructuring program range | Total Restructuring program range | Less Cumulative Spend to Date | Remaining Restructuring Spend(2) | \n | Low | High |  | Low | High\nCosts of reduction in headcount as a result of reorganization | $ 355 | $ 370 | $ (325) | $ 30 | $ 45\nOther expenses associated with the Program | 230 | 245 | (196) | 34 | 49\nTotal expense | 585 | 615 | (521) | 64 | 94\nCapital expenditures | 255 | 270 | (239) | 16 | 31\nTotal estimated cash cost(1) | $ 840 | $ 885 | $ (760) | $ 80 | $ 125\n\nWhat is the Total expense expressed as a percentage of Total estimated cash cost for the low estimate?",
+      "proposal": "(585/840) * 100 = 69.79\n</think>\n\n69.79%",
+      "chosen_answer": "69.64285714285714%",
+      "rejected_answer": "69.79%",
+      "equation": {
+        "expression": "(585/840) * 100",
+        "stated": "69.79",
+        "computed": "975/14",
+        "original": "69.79%"
+      },
+      "reference": "69.64%",
+      "kept_original": false
+    },
+    {
+      "id": "mine/6ca41784718f8a37a472c43589fcaac60a627b13020c645ca76e9244a136a59a",
+      "source": "131065f5-75ac-4f7d-a768-95f8737f881d",
+      "family": "checked-report",
+      "arm": "distilled-12031-4096-q8",
+      "protocol": "thinking",
+      "prompt": "|  | Year Ended | \n | April 26, 2019 | April 27, 2018 | April 28, 2017\nUnited States, Canada and Latin America (Americas) | $ 3,425 | $ 3,207 | $ 3,021\nEurope, Middle East and Africa (EMEA) | 1,847 | 1,873 | 1,741\nAsia Pacific (APAC) | 874 | 839 | 729\nNet revenues | $ 6,146 | $ 5,919 | $ 5,491\n\nWhat was the percentage change in net revenues between 2018 and 2019?",
+      "proposal": "((6146-5919)/5919) * 100 = 3.92\n</think>\n\n3.92%",
+      "chosen_answer": "3.835107281635411%",
+      "rejected_answer": "3.92%",
+      "equation": {
+        "expression": "((6146-5919)/5919) * 100",
+        "stated": "3.92",
+        "computed": "22700/5919",
+        "original": "3.92%"
+      },
+      "reference": "3.84%",
+      "kept_original": false
+    }
+  ],
+  "scope": "Development and held-out predictions excluded. Earlier preference fits had access to this training acquisition. Chosen and rejected labels apply to the delivered scalar. The full model proposal is context and may contain incorrect intermediate reasoning."
+}

@@ -1,0 +1,654 @@
+{
+  "inputs": {
+    "data/generalist/training-errors.json": "1122bb63b24441aeb1ae2354cb4fbabb03ccaa1c28fa8dad28b9d375568d24f2",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0000.json": "4b22c9df96d0e0a999c8088ad1873a6f63f0f3e4a94514b3a52fc5da6c24c429",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0008.json": "2600f9e9285638b0c00c60df725c71f6d315f91419143e24698b2f8c4dd1f41b",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0016.json": "a94598997f2d01a56ea7c18d0fb7660ebf91b05049f7af27c49acc4f2dfdf191",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0024.json": "09efc3c16813e977c3da635296fc8ab34a4943e624f463d3c823f4a97745219e",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0032.json": "ae4316895a15e04bab02f92a45a2fc5c130fab276914b897437d3c9d93023ccf",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0040.json": "12e70683251285e50f833d59771938463f1d96ee145d89956b55fd06639c7a4c",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0048.json": "626144bebf6762dede178dde39253b16f36fb713d1d01fd2337658da968c117a",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0056.json": "41f6b92a20137493b0dcd91c76e9ef169cf30b27357cfb3dea5c0cde6d23450d",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0064.json": "26304acbe869e9f87b235f773444989feba4d74b20b08ee30809b10c52f757de",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0072.json": "5de4a2071337f4ac58d8dad5095edc96825f8d4cea18da6538d99f8eeba50e77",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0080.json": "23c136f3c40c393ef5c4eda38f9b7b5654585e6aab70be7037c12fb11a2de76c",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0088.json": "4415ef2df4d44819e934d61246e94c9b862b6edbab02aaed106882bed7ca104a",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0096.json": "fdc6f930f7402d6e4bc485d3b9261018d9939b319cfc84afb7ab598e0e6e0ce2",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0104.json": "b27d71d98323cae7cedc0183c9428510c8aefc7ac3480100fcef93cbfbc92494",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0112.json": "506318cf95c7ffd2f3d4a6f7e6573120b3f78e9e078c8117d4618e7e401b75dd",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0120.json": "1bb5ec4165414190bc7392eb8a19616b733ca5f3c6d8a8524d87de02849957fe",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0128.json": "1d1572004dfb6bcbe0ae827715f970daf29a948d1e3530421fa39554ab28a0f0",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0136.json": "02f8bfee17e13982d21804bf6249771bc1be51bee8b4fc2f99622d31f40e04b9",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0144.json": "54a8afb375b4e33bc9278e520cf3148d3264b84bb4f7911f153b8db347e3bed0",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0152.json": "724e8ce8472117d61e9e81669d669f7dac7b2c3b9365c6795f2be11dbbdcd252",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0160.json": "60973993cae0f958d0bff3b0b9bf78a8eba721b31f9d47c94ddea0347052f195",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0168.json": "edc51b0cd5de43a8bce5c47f2e84a3741c2e471953b8bd1686f7febc335d57f9",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0176.json": "96d3f12284a56175e38c92f959fb83af3312d847c94396d544a8486589262611",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0184.json": "c88bae1736355bd16c002c83db4aac21ae83076e1494f348a472e0a2aaecfdb5",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0192.json": "e967a063c3ad9fb22a1f807180ae4f82d63c2e1c3249c0e44ed5bd81b42ebbd7",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0200.json": "79c0d5ca0c446656b5372c4f4667334e5da918c94b871d199d5e2e7d78aced55",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0208.json": "959cfaffad1da8f30e5d6c513769ced08ebf00a8db48f916f5eccd7644df0f55",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0216.json": "e3a96965e5abce15d776567f66de54693aca38e7717dcae92a5e01b17c9bca04",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0224.json": "0bd202402e14e58b163341b919c52f89e19912a8d885ea97219559bf91df4251",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0232.json": "aced38fb1d060cf21c6f2c16116e1928d54660ad7358b7373fd54514d59f87d2",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0240.json": "38f2cb9188f5737833813de7c9afcf95389e1cb909ffd6c8619634345eda5c2b",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0248.json": "6f774b48c7061433149ba2ee6485f65512f983c94629daf1311d4af660ab68fb",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0256.json": "5ecf05bc346e405a2e5f29736cd197175a19abc35e8176f5626467b5fe0b7a4d",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0264.json": "c823704ab7f9b63089eb8cb690415f2a408e6e840ede02ad8e2be30f980af4f5",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0272.json": "6759d91e90bc8586acdf4329c886ae0cb141f7de8b315dea615da2850090bae7",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0280.json": "8fa5302945d5ab8bef0a079a6dca8a203e49140996fc561abefcc030a3b251f0",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0288.json": "7224834acf39c3c6b871a06cc805458a5e2f1b1de6614952a1151ff4125fba89",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0296.json": "29837d66db056adbc5fd833ea324a978aaf3fba931405941015d9f71685165d3",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0304.json": "bbb0b93011b16a9a15c76c8fcb080cbb51e22dc105a746d4cbdea2160ea75995",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0312.json": "61efcfef41e8f5898da0077b8a6d36df8a3cf063d6a98d4b7d0c10d6d065883c",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0320.json": "43b00710cffa4c1788cccd6b3356bfe77aee1de3f5aa8f8c03b342202dca843f",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0328.json": "2d3f563173c12b21dc3e5777291aa75a535125eedb46e46e3d6891e3bb53bc97",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0336.json": "3dde92a70f0d21e977e18fe34a646e139e70173a1743fca7e892294fab080ee4",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0344.json": "3cadd41cd9399cae35235f8fe9937ce5948f4776cf74a83c5054800a754a8dad",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0352.json": "a2630b0a4de6595493ab75dc52856e694db7ce601918ce1ae5dca1d2b9e50e94",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0360.json": "3ba5e2272ea30015a17a93cfe15437a3d33a634b28449d659483317939859348",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0368.json": "3255b7424dcf63c1d142e49f13fc6dc6d48ab7997357a31a69e66e7b57da4043",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0376.json": "c385421dc1673568ff6b9fccc616e3cee57f82496efe86c7963517c98776a85d",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0384.json": "cd66b299610ea53a2bdfd4ce34c44a35ec6989371c052dfd8058c05acce50883",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0392.json": "08fcfe82fb160ffe8f28245b9d9d3330204a93f0d6bd82cc31fbe787c24dba54",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0400.json": "b947399c9d1c17a609b8d54f73ac881ed5851fd06ac706e802bfc392e3e1e463",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0408.json": "47fa9bbf5e57849a5ba4ec95fd8c62e928a7854fd1b6c3075fb0cef7ae864509",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0416.json": "43ce67437622c9718141e8e647220f2f6a3d22feb21b16812f475a65699a2122",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0424.json": "6bb04b629445c97ac75285dfbfbb2350040a48708bc74f19c20b79eb963a5dd1",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0432.json": "425aa2807bf0fae4e58d51c2938b905fdf39fc0a4f3ab3209244a38766e09a61",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0440.json": "677b3ea43109f89ab3ed3acb5eb467d6320feddcb817e9af9fcc072de84ca5be",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0448.json": "0d73a62f88c76f12a4e6c2640d9cab817e64712429a81c92fc469381dd830dc7",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0456.json": "3f12f5aa6cb8cd94a6cba084050e8ba3e4f3edd13ac3c4202e62578304f0b9bb",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0464.json": "08b0f0d9dc36eb6fc837561b05791f6e0be838d275065885c1e1e52ce1ee4ee9",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0472.json": "d32d2b93d83121cd32fdc5a001eb60f3c38c48f0fb51ebcf917f815a4ebd7f4a",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0480.json": "f413a867b962055a666abe51604ba75a6f5245b40c410164a548720bfa84a453",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0488.json": "4af22252b6b8479965626d7df5a7b7d6c25c40847aece7204c84a89c43318a37",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0496.json": "547c13b9fb8e497f85edec290de762def967345db3f11d33ae3149e51869230c",
+    "docs/measurements/generalist/generation/training-errors/thinking/batch-8/distilled-12031-4096-q8/0504.json": "f59edcd8768c7b0b40f73a8306fb965bb5172541f92a38ec9ab703c1d4872f06"
+  },
+  "design": "a81046aa061a931e33997e6dd880eb4b49edc9d6f06fb4738fb4c1a5e765677f",
+  "cohort": "training-errors",
+  "arm": "distilled-12031-4096-q8",
+  "protocol": "thinking",
+  "totals": {
+    "n": 512,
+    "checked": 39,
+    "nanoseconds": 4242734,
+    "before": 234,
+    "after": 259,
+    "rescues": 25,
+    "spoils": 0,
+    "keeps": 234,
+    "unchanged_errors": 167,
+    "unverified": 86,
+    "screened_before": 234,
+    "screened_after": 259
+  },
+  "by_family": {
+    "grounded-inference": {
+      "n": 128,
+      "checked": 0,
+      "nanoseconds": 63491,
+      "before": 86,
+      "after": 86,
+      "rescues": 0,
+      "spoils": 0,
+      "keeps": 86,
+      "unchanged_errors": 41,
+      "unverified": 1,
+      "screened_before": 86,
+      "screened_after": 86
+    },
+    "explained-science": {
+      "n": 128,
+      "checked": 0,
+      "nanoseconds": 79405,
+      "before": 49,
+      "after": 49,
+      "rescues": 0,
+      "spoils": 0,
+      "keeps": 49,
+      "unchanged_errors": 48,
+      "unverified": 31,
+      "screened_before": 49,
+      "screened_after": 49
+    },
+    "checked-report": {
+      "n": 128,
+      "checked": 35,
+      "nanoseconds": 1425126,
+      "before": 45,
+      "after": 69,
+      "rescues": 24,
+      "spoils": 0,
+      "keeps": 45,
+      "unchanged_errors": 40,
+      "unverified": 19,
+      "screened_before": 45,
+      "screened_after": 69
+    },
+    "checked-math": {
+      "n": 128,
+      "checked": 4,
+      "nanoseconds": 2674712,
+      "before": 54,
+      "after": 55,
+      "rescues": 1,
+      "spoils": 0,
+      "keeps": 54,
+      "unchanged_errors": 38,
+      "unverified": 35,
+      "screened_before": 54,
+      "screened_after": 55
+    }
+  },
+  "changed": [
+    {
+      "id": "mine/6aac2ef61ba54f235b6654a4b8b850b58a170666defee33bddba5269ac19d873",
+      "family": "checked-report",
+      "new_answer": "40.19950076988552%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((146594-104561)/104561) * 100",
+        "stated": "39.7",
+        "computed": "4203300/104561",
+        "original": "39.7%"
+      }
+    },
+    {
+      "id": "mine/a2f9cae89e504bb6d3dd13bf5af8fbc51c79b7f06361e82dce36bc8906f509b3",
+      "family": "checked-report",
+      "new_answer": "65.05952100139957%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((104963-63591)/63591) * 100",
+        "stated": "63.59",
+        "computed": "4137200/63591",
+        "original": "63.59%"
+      }
+    },
+    {
+      "id": "mine/b6306674c05ee7ca1fd6f11914400c807a2cf0eb88e65d8b9a77baa6ffb8bd94",
+      "family": "checked-math",
+      "new_answer": "53",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "(40+50+65+36+82+72+26)/7",
+        "stated": "50.57",
+        "computed": "53",
+        "original": "50.57"
+      }
+    },
+    {
+      "id": "mine/c7832ef659eceea9ec984de4fcd400fd37042aa05b0581ca9cbf1b3bbfbf3d1e",
+      "family": "checked-report",
+      "new_answer": "13.72549019607843%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "(2.1/15.3) * 100",
+        "stated": "13.6",
+        "computed": "700/51",
+        "original": "13.6%"
+      }
+    },
+    {
+      "id": "mine/111650d0d66cc6472d855cd5c4c0cbb3a36600ac598795c9413da8b363898346",
+      "family": "checked-report",
+      "new_answer": "-4.444823614725078%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((22401-23443)/23443) * 100",
+        "stated": "-4.22",
+        "computed": "-104200/23443",
+        "original": "-4.22%"
+      }
+    },
+    {
+      "id": "mine/89ad097c398f9d5bfa5f1e866a314dc90270e8faa74cf9a7501288467833fc81",
+      "family": "checked-report",
+      "new_answer": "0.04905293831957261%",
+      "before": false,
+      "after": false,
+      "trace": {
+        "expression": "(65+24+10+2)/2059",
+        "stated": "0.38",
+        "computed": "101/2059",
+        "original": "0.38%"
+      }
+    },
+    {
+      "id": "mine/7e8fccb86ca544020af9695f1e55da32d0efef09590efc189fb3b1ca7c747432",
+      "family": "checked-report",
+      "new_answer": "-57.82686877388742%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((123364-292518)/292518) * 100",
+        "stated": "-50.29",
+        "computed": "-8457700/146259",
+        "original": "-50.29%"
+      }
+    },
+    {
+      "id": "mine/8a456419ba4d827102d538171faf4742ecbea78128894e321ab81599902e8db9",
+      "family": "checked-math",
+      "new_answer": "245",
+      "before": false,
+      "after": false,
+      "trace": {
+        "expression": "350 - 30 - 75",
+        "stated": "225",
+        "computed": "245",
+        "original": "225"
+      }
+    },
+    {
+      "id": "mine/9af53d50dc4eda440b13e122ea86b51e05aa04d8a607cc2a38c9af8405416331",
+      "family": "checked-report",
+      "new_answer": "14.70588235294118%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((39-34)/34) * 100",
+        "stated": "16.47",
+        "computed": "250/17",
+        "original": "16.47%"
+      }
+    },
+    {
+      "id": "mine/ea6f89cb169abc7c21284df7fa58e34ca8ddb829096bbdcaa3d7fab278dbe08e",
+      "family": "checked-report",
+      "new_answer": "17.82945736434109%",
+      "before": false,
+      "after": false,
+      "trace": {
+        "expression": "((60.8-51.6)/51.6) * 100",
+        "stated": "17.82",
+        "computed": "2300/129",
+        "original": "17.82%"
+      }
+    },
+    {
+      "id": "mine/09a652de4bbb4093b3c77c755d45b33350626b994aa686ebff98f88955a900b3",
+      "family": "checked-report",
+      "new_answer": "-344",
+      "before": null,
+      "after": null,
+      "trace": {
+        "expression": "1647-1991",
+        "stated": "246",
+        "computed": "-344",
+        "original": "246"
+      }
+    },
+    {
+      "id": "mine/b40e5f61a23c5c6ba7417ddbf8a980a805b9224d3d5483ee1a94fa873283202a",
+      "family": "checked-report",
+      "new_answer": "-1340",
+      "before": false,
+      "after": false,
+      "trace": {
+        "expression": "20-1360",
+        "stated": "1340",
+        "computed": "-1340",
+        "original": "1340"
+      }
+    },
+    {
+      "id": "mine/7679de3ea032f369824a9d9bdcad44cc73101cc9abbb49be4bbb69c120871d38",
+      "family": "checked-report",
+      "new_answer": "10.84143023707734%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((114078-102920)/102920) * 100",
+        "stated": "9.82",
+        "computed": "27895/2573",
+        "original": "9.82%"
+      }
+    },
+    {
+      "id": "mine/7e32d3e0de807447f3f0cd7556a88676b98753ae09e40a22a5c89f19a1c80d8b",
+      "family": "checked-report",
+      "new_answer": "8.847926267281106%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((236.2-217.0)/217.0) * 100",
+        "stated": "8.72",
+        "computed": "1920/217",
+        "original": "8.72%"
+      }
+    },
+    {
+      "id": "mine/ad50702a8a133526afa6667cc72785ff7d9482f894e305532f0e189f259e1ea2",
+      "family": "checked-math",
+      "new_answer": "280",
+      "before": false,
+      "after": false,
+      "trace": {
+        "expression": "160 + 80 + 40",
+        "stated": "300",
+        "computed": "280",
+        "original": "300"
+      }
+    },
+    {
+      "id": "mine/11e5c48e92fb9210887b94c169f76c0e1484a1670fe95f6f357b0992b1369d39",
+      "family": "checked-report",
+      "new_answer": "2.431983203569242%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((11709-11431)/11431) * 100",
+        "stated": "2.42",
+        "computed": "27800/11431",
+        "original": "2.42%"
+      }
+    },
+    {
+      "id": "mine/8c535c4a519d7f729eabb5326243e037ffefc1fa844197b324f9fdf37a712f86",
+      "family": "checked-report",
+      "new_answer": "40.04581026913533%",
+      "before": false,
+      "after": false,
+      "trace": {
+        "expression": "(209800/523900) * 100",
+        "stated": "39.82",
+        "computed": "209800/5239",
+        "original": "39.82%"
+      }
+    },
+    {
+      "id": "mine/117f715fa05e25ff18b5a9b56720b5277ed0524d28518726e2149fa87b122685",
+      "family": "checked-report",
+      "new_answer": "-1687130",
+      "before": false,
+      "after": false,
+      "trace": {
+        "expression": "5788657-7475787",
+        "stated": "5120870",
+        "computed": "-1687130",
+        "original": "5120870"
+      }
+    },
+    {
+      "id": "mine/5da1ee825c7a277b9205ece394a7c4b97a4dc2c9e30b3fdddbda57049d90e425",
+      "family": "checked-report",
+      "new_answer": "59.30232558139535%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((411-258)/258) * 100",
+        "stated": "62.38",
+        "computed": "2550/43",
+        "original": "62.38%"
+      }
+    },
+    {
+      "id": "mine/0ba82ee27a1e5da4099e37b99a64494114273084daa94dd1bc253a70252d6912",
+      "family": "checked-report",
+      "new_answer": "-1.513404439319689%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((13666-13876)/13876) * 100",
+        "stated": "-1.48",
+        "computed": "-5250/3469",
+        "original": "-1.48%"
+      }
+    },
+    {
+      "id": "mine/20dd656af0383b50e8e657215242f79d0dd382f64bba9858a83abf39032c57f1",
+      "family": "checked-report",
+      "new_answer": "14.90242992577728%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "(11585/77739) * 100",
+        "stated": "14.92",
+        "computed": "1158500/77739",
+        "original": "14.92%"
+      }
+    },
+    {
+      "id": "mine/19d33b921600766d58a10509a20784c7d74c3333bf6df34c412b65c3d6509bcf",
+      "family": "checked-report",
+      "new_answer": "69.23076923076923%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((2.2-1.3)/1.3) * 100",
+        "stated": "61.54",
+        "computed": "900/13",
+        "original": "61.54%"
+      }
+    },
+    {
+      "id": "mine/e050c0c9b77c3dc0bcf006f87f884f11c7057a14f8b33089303a9ec125830aab",
+      "family": "checked-report",
+      "new_answer": "50.10034556876343%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((126398-84209)/84209) * 100",
+        "stated": "49.12",
+        "computed": "4218900/84209",
+        "original": "49.12%"
+      }
+    },
+    {
+      "id": "mine/4fee70d55d15eb2c0cec5b93515101bcc7f003e1bc08fc58fed45d43afeb075d",
+      "family": "checked-report",
+      "new_answer": "21.86588921282799%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((418-343)/343) * 100",
+        "stated": "21.42",
+        "computed": "7500/343",
+        "original": "21.42%"
+      }
+    },
+    {
+      "id": "mine/bdae9fa4d9f1151bed4aef9b49701330703d5773aed6f11d4e8979f97d95cea7",
+      "family": "checked-report",
+      "new_answer": "13.21555261876608%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((1627.7-1437.7)/1437.7) * 100",
+        "stated": "13.1",
+        "computed": "190000/14377",
+        "original": "13.1%"
+      }
+    },
+    {
+      "id": "mine/62bada555ac1196c8dbee80f7f94fa8ded3273e2f0548373d3baad0e031825b9",
+      "family": "checked-report",
+      "new_answer": "99.47625544650323%",
+      "before": false,
+      "after": false,
+      "trace": {
+        "expression": "((68163-357)/68163) * 100",
+        "stated": "99.99",
+        "computed": "2260200/22721",
+        "original": "99.99%"
+      }
+    },
+    {
+      "id": "mine/374b551e6bfe466f436016788b3223a95e4598b090e1c784fbdd3f25b4449091",
+      "family": "checked-report",
+      "new_answer": "-18.36249901021459%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((10310-12629)/12629) * 100",
+        "stated": "-17.82",
+        "computed": "-231900/12629",
+        "original": "-17.82%"
+      }
+    },
+    {
+      "id": "mine/c72d47fd67b951b942347f860273b756c647ef7c64e5b262cc7712a32f719773",
+      "family": "checked-report",
+      "new_answer": "9.425205283827205%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((3065-2801)/2801) * 100",
+        "stated": "9.02",
+        "computed": "26400/2801",
+        "original": "9.02%"
+      }
+    },
+    {
+      "id": "mine/87dfc63ebb7cd2b832e6a45af3006b10b1edcdfcfedc3d5864ca550ad0d83328",
+      "family": "checked-report",
+      "new_answer": "99.02912621359223%",
+      "before": false,
+      "after": false,
+      "trace": {
+        "expression": "(102/103) * 100",
+        "stated": "99.02",
+        "computed": "10200/103",
+        "original": "99.02%"
+      }
+    },
+    {
+      "id": "mine/289c1f0fb08835bf7ea49348159adc1dcef0911b32d36345c5aed3161d604b1e",
+      "family": "checked-report",
+      "new_answer": "-4.787979116261301%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((7477-7853)/7853) * 100",
+        "stated": "-4.3",
+        "computed": "-37600/7853",
+        "original": "-4.3%"
+      }
+    },
+    {
+      "id": "mine/b434ed1e783942026933fc7e7cc5622955bce2da100d2af91a3ef118fba04390",
+      "family": "checked-report",
+      "new_answer": "56.92649862317306%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "(1075.0 / 1888.4) * 100",
+        "stated": "56.72",
+        "computed": "268750/4721",
+        "original": "56.72%"
+      }
+    },
+    {
+      "id": "mine/12043ab82ddfa965f4cceb68f01f772394b4614e08df4539ac99129309a20a67",
+      "family": "checked-report",
+      "new_answer": "10.21097046413502%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((23508-21330)/21330) * 100",
+        "stated": "9.72",
+        "computed": "2420/237",
+        "original": "9.72%"
+      }
+    },
+    {
+      "id": "mine/df13187045cf3ede1b422d0d8d487b857997f46bdec6edd690a0f6101194e873",
+      "family": "checked-report",
+      "new_answer": "3.352411105698977%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((84873-82120)/82120) * 100",
+        "stated": "3.03",
+        "computed": "13765/4106",
+        "original": "3.03%"
+      }
+    },
+    {
+      "id": "mine/6d50d356e8738d745c65dba7fd2622f2afbc59073859a0a0cbb35da7c0bfb95f",
+      "family": "checked-report",
+      "new_answer": "7.768863613283233%",
+      "before": false,
+      "after": false,
+      "trace": {
+        "expression": "((21224-19694)/19694) * 100",
+        "stated": "7.82",
+        "computed": "76500/9847",
+        "original": "7.82%"
+      }
+    },
+    {
+      "id": "mine/52620f1b18d95c8445a6e8e9d764ba373471dcbbebd78c1854b31967cbca9fc5",
+      "family": "checked-report",
+      "new_answer": "-73.87770320656227%",
+      "before": false,
+      "after": false,
+      "trace": {
+        "expression": "((7006-26820)/26820) * 100",
+        "stated": "-150.8",
+        "computed": "-99070/1341",
+        "original": "-150.8%"
+      }
+    },
+    {
+      "id": "mine/c08714168e34bb6744c86f4c3758b2897711674653814db8b3e41ea41295d4a7",
+      "family": "checked-report",
+      "new_answer": "69.64285714285714%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "(585/840) * 100",
+        "stated": "69.79",
+        "computed": "975/14",
+        "original": "69.79%"
+      }
+    },
+    {
+      "id": "mine/9867f8e5e7107c554ba8f1bb676693e70dda2dd7216b8aaa064e5742d8865e8f",
+      "family": "checked-math",
+      "new_answer": "40",
+      "before": false,
+      "after": false,
+      "trace": {
+        "expression": "105 - 10 - 20 - 15 - 10 - 10",
+        "stated": "35",
+        "computed": "40",
+        "original": "35"
+      }
+    },
+    {
+      "id": "mine/6ca41784718f8a37a472c43589fcaac60a627b13020c645ca76e9244a136a59a",
+      "family": "checked-report",
+      "new_answer": "3.835107281635411%",
+      "before": false,
+      "after": true,
+      "trace": {
+        "expression": "((6146-5919)/5919) * 100",
+        "stated": "3.92",
+        "computed": "22700/5919",
+        "original": "3.92%"
+      }
+    },
+    {
+      "id": "mine/192fde2b2c4dfa15fbae3207dfbbb51c878c20432589a9ba78073dbdce762264",
+      "family": "checked-report",
+      "new_answer": "78.00640709709216%",
+      "before": false,
+      "after": false,
+      "trace": {
+        "expression": "((8116-1785)/8116) * 100",
+        "stated": "74.12",
+        "computed": "158275/2029",
+        "original": "74.12%"
+      }
+    }
+  ]
+}

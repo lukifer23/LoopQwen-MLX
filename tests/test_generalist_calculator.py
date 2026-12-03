@@ -40,3 +40,22 @@ def test_only_completed_calculator_calls_execute():
     }
     raw = '{"cap":14300,"decision":"decline"}'
     assert deliver(raw, finished=True) == {"status": "ordinary", "answer": raw}
+
+
+def test_checked_equation_uses_the_last_explicit_supported_expression():
+    from loopqwen.checked_equation import check
+
+    text = "Work: ((186-26)/26) × 100 = 673.08%.\n</think>\n673.08%"
+    value, trace = check(text, True)
+    assert value == "615.3846153846154%"
+    assert trace["computed"] == "8000/13"
+    for work, answer in [
+        ("2 / 3 = 0.67", "0.67"),
+        ("527.7 - 257.6 = 170.1", "99"),
+        ("2 + 2 = 5 / 2", "5"),
+        ("2 ^ 3 + 3 = 11", "11"),
+        ("10 / 0 = 0", "0"),
+        ("2 + 3 = 4e2", "4"),
+    ]:
+        assert check(work + "\n</think>\n" + answer, True) == (answer, None)
+    assert check(text, False) == ("673.08%", None)

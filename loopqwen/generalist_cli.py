@@ -55,6 +55,11 @@ def add_command(sub):
         action="store_true",
         help="Execute a completed calculate action and return its computed value",
     )
+    p.add_argument(
+        "--check-equation",
+        action="store_true",
+        help="Recompute an explicit final equality when a completed scalar answer repeats its stated result",
+    )
     p.add_argument("--max-tokens", type=int, default=384)
 
 
@@ -175,6 +180,17 @@ def replies(args):
             reply["assistant_answer"] = reply["answer"]
             reply["calculator"] = action
             reply["answer"] = action["answer"]
+            reply["service_seconds"] = time.monotonic() - begin
+        if getattr(args, "check_equation", False):
+            from .checked_equation import check
+
+            proof = None
+            if not direct:
+                checked, proof = check(raw, reply["finished"])
+                if proof is not None:
+                    reply["assistant_answer"] = proof["original"]
+                    reply["answer"] = checked
+            reply["equation_check"] = proof
             reply["service_seconds"] = time.monotonic() - begin
         if request_id is not None:
             reply["id"] = request_id
