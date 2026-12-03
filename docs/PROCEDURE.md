@@ -237,6 +237,8 @@ The installed three-operation example is a counterexample to perfect assisted co
 
 The full repository test run had 346 passes, 11 skips and one historical provenance failure. The phase-7 exact-resume check encountered two implementation hashes that already differed at the starting commit. Its archived weights, optimizer and metadata verified. Running the original test under its matching revision `0fda5c21` passed from the same physical checkpoint. Reproduce that check with `.venv/bin/python -m scripts.procedure_legacy_check`. The current procedure-specific suite passed all five tests after installing the new reader. [Suite result and source hashes](measurements/procedure/repo-validation.json) · [Isolated exact-resume test](measurements/procedure/historical-recovery.json)
 
+The clean checkout at `65a7eae7` regenerated nine numerical reports, the primary table and all four figure PDFs byte-for-byte using the tracked records. It was supplied with no local model files. [Clean checkout verification](measurements/procedure/clean-reproduction.json)
+
 ## Execution report
 
 The locally trained one-pass adapter gained 75.83 and 77.50 percentage points in complete one-operation groups versus its own initialization. A learned reader can apply a new table, revise the affected decision and preserve its neighbor. Free short generation rarely composed two tables correctly. Exposing the model’s generated intermediate to its next read raised composed-group success by 80 and 75 points on fresh worlds. A plausible false intermediate reliably produced a false final action. The paper’s assisted result assumes a parsed public sequence of operation names.
