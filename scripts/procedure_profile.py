@@ -1,4 +1,4 @@
-"""Synchronize each boundary on an enrolled update and a complete two-fork job."""
+"""Synchronize each boundary on an enrolled update and a complete document-to-answer job."""
 
 import resource
 import statistics

@@ -11,9 +11,8 @@ import mlx.nn as nn
 import mlx.optimizers as optim
 import numpy as np
 from mlx.utils import tree_flatten, tree_unflatten
-from mlx_lm.models.base import create_attention_mask, create_ssm_mask
-from mlx_lm.models.cache import ArraysCache, KVCache
-from mlx_lm.tuner.lora import LoRALinear
+from mlx_lm.models.cache import KVCache
+from loopqwen.procedure_depth import hidden, install_adapter, logits, new_cache, visits
 from loopqwen.io import read, save, digest
 from loopqwen.store import Store
 from loopqwen.v3 import features
@@ -21,56 +20,16 @@ from scripts import loopqwen_n1_train as train
 from scripts.loopqwen_n1 import exemplars
 from scripts.loopqwen_v21_qualify import relative
 from scripts.middle_depth_budget import worker
-from scripts.native_pair_probe import fingerprint, schema
+from scripts.native_pair_probe import fingerprint
 from scripts.routing_successor_data import ROOT, OUT, rows, score
 
 WORK = Path("checkpoints/routing-successor")
 BUDGET = {"routing": 3600}
 
 
-def visits(k):
-    return list(range(12)) + list(range(12, 16)) * k + list(range(16, 24))
-
-
-def new_cache(text, k):
-    return [
-        ArraysCache(size=2) if text.layers[i].is_linear else KVCache()
-        for i in visits(k)
-    ]
-
-
-def hidden(text, ids, k, cache):
-    m = text.model
-    h = m.embed_tokens(ids)
-    att = create_attention_mask(h, cache[m.fa_idx])
-    ssm = create_ssm_mask(h, cache[m.ssm_idx])
-    for v, i in enumerate(visits(k)):
-        if i == 12:
-            before = h
-        layer = text.layers[i]
-        h = layer(h, mask=ssm if layer.is_linear else att, cache=cache[v])
-        if i == 15 and k > 1:
-            h = before + (h - before) / k
-    return m.norm(h)
-
 
 def install(text):
-    text.freeze()
-    for i, layer in enumerate(text.layers):
-        if layer.is_linear:
-            object.__setattr__(layer.linear_attn, "__class__", train.CarryGDN)
-        if i in range(12, 16):
-            replacements = [
-                (key, LoRALinear.from_base(child, r=16, scale=2, dropout=0))
-                for key, child in layer.named_modules()
-                if key in train.KEYS
-            ]
-            layer.update_modules(tree_unflatten(replacements))
-
-
-def logits(text, ids, k, cache):
-    h = hidden(text, mx.array([ids]), k, cache)
-    return train.logits_of(text, h)[:, -1:].astype(mx.float32)
+    install_adapter(text, train.CarryGDN)
 
 
 def decode(text, tok, prompt, k, mode, guard, *, sampler=None):

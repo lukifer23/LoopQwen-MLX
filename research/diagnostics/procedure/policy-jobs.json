@@ -1,0 +1,2190 @@
+[
+  {
+    "id": 0,
+    "rows": [
+      {
+        "edition": 0,
+        "q": 0,
+        "doc": "[West-proceeds] Store West expects 19,000 dollars in proceeds.\n[West-contribution] Store West requires 123,000 cents for contribution.\n[Grove-proceeds] Store Grove expects 19,000 dollars in proceeds.\n[West-fees] Store West deducts 24,000 cents for fees.\n[Grove-recon] Store Grove deducts 600 dollars for recon.\n[West-recon] Store West deducts 600 dollars for recon.\n[Grove-fees] Store Grove deducts 24,000 cents for fees.\n[Grove-contribution] Store Grove requires 123,000 cents for contribution.\n[West-transport] Store West deducts 600 dollars for transport.",
+        "question": "Store West, offer 16,630 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1633000,
+          "offer_cents": 1663000,
+          "action": "decline",
+          "margin_cents": -30000,
+          "clauses": [
+            "West-proceeds",
+            "West-contribution",
+            "West-fees",
+            "West-recon",
+            "West-transport"
+          ],
+          "operands_cents": [
+            1900000,
+            -123000,
+            -24000,
+            -60000,
+            -60000
+          ],
+          "rationale": "The signed clauses total 1633000 cents. The offer is 1663000 cents.",
+          "evidence": [
+            "[West-proceeds] Store West expects 19,000 dollars in proceeds.",
+            "[West-contribution] Store West requires 123,000 cents for contribution.",
+            "[West-fees] Store West deducts 24,000 cents for fees.",
+            "[West-recon] Store West deducts 600 dollars for recon.",
+            "[West-transport] Store West deducts 600 dollars for transport."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 0,
+        "q": 1,
+        "doc": "[West-proceeds] Store West expects 19,000 dollars in proceeds.\n[West-contribution] Store West requires 123,000 cents for contribution.\n[Grove-proceeds] Store Grove expects 19,000 dollars in proceeds.\n[West-fees] Store West deducts 24,000 cents for fees.\n[Grove-recon] Store Grove deducts 600 dollars for recon.\n[West-recon] Store West deducts 600 dollars for recon.\n[Grove-fees] Store Grove deducts 24,000 cents for fees.\n[Grove-contribution] Store Grove requires 123,000 cents for contribution.\n[West-transport] Store West deducts 600 dollars for transport.",
+        "question": "Store Grove, offer 19,000 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1693000,
+          "offer_cents": 1900000,
+          "action": "decline",
+          "margin_cents": -207000,
+          "clauses": [
+            "Grove-proceeds",
+            "Grove-recon",
+            "Grove-fees",
+            "Grove-contribution"
+          ],
+          "operands_cents": [
+            1900000,
+            -60000,
+            -24000,
+            -123000
+          ],
+          "rationale": "The signed clauses total 1693000 cents. The offer is 1900000 cents.",
+          "evidence": [
+            "[Grove-proceeds] Store Grove expects 19,000 dollars in proceeds.",
+            "[Grove-recon] Store Grove deducts 600 dollars for recon.",
+            "[Grove-fees] Store Grove deducts 24,000 cents for fees.",
+            "[Grove-contribution] Store Grove requires 123,000 cents for contribution."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 0,
+        "doc": "[Grove-proceeds] Store Grove expects 19,000 dollars in proceeds.\n[West-proceeds] Store West expects 19,000 dollars in proceeds.\n[Grove-recon] Store Grove deducts 600 dollars for recon.\n[West-contribution] Store West requires 123,000 cents for contribution.\n[West-recon] Store West deducts 600 dollars for recon.\n[Grove-fees] Store Grove deducts 24,000 cents for fees.\n[Grove-contribution] Store Grove requires 123,000 cents for contribution.\n[West-fees] Store West deducts 24,000 cents for fees.",
+        "question": "Store West, offer 16,630 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1693000,
+          "offer_cents": 1663000,
+          "action": "accept",
+          "margin_cents": 30000,
+          "clauses": [
+            "West-proceeds",
+            "West-contribution",
+            "West-recon",
+            "West-fees"
+          ],
+          "operands_cents": [
+            1900000,
+            -123000,
+            -60000,
+            -24000
+          ],
+          "rationale": "The signed clauses total 1693000 cents. The offer is 1663000 cents.",
+          "evidence": [
+            "[West-proceeds] Store West expects 19,000 dollars in proceeds.",
+            "[West-contribution] Store West requires 123,000 cents for contribution.",
+            "[West-recon] Store West deducts 600 dollars for recon.",
+            "[West-fees] Store West deducts 24,000 cents for fees."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 1,
+        "doc": "[Grove-proceeds] Store Grove expects 19,000 dollars in proceeds.\n[West-proceeds] Store West expects 19,000 dollars in proceeds.\n[Grove-recon] Store Grove deducts 600 dollars for recon.\n[West-contribution] Store West requires 123,000 cents for contribution.\n[West-recon] Store West deducts 600 dollars for recon.\n[Grove-fees] Store Grove deducts 24,000 cents for fees.\n[Grove-contribution] Store Grove requires 123,000 cents for contribution.\n[West-fees] Store West deducts 24,000 cents for fees.",
+        "question": "Store Grove, offer 19,000 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1693000,
+          "offer_cents": 1900000,
+          "action": "decline",
+          "margin_cents": -207000,
+          "clauses": [
+            "Grove-proceeds",
+            "Grove-recon",
+            "Grove-fees",
+            "Grove-contribution"
+          ],
+          "operands_cents": [
+            1900000,
+            -60000,
+            -24000,
+            -123000
+          ],
+          "rationale": "The signed clauses total 1693000 cents. The offer is 1900000 cents.",
+          "evidence": [
+            "[Grove-proceeds] Store Grove expects 19,000 dollars in proceeds.",
+            "[Grove-recon] Store Grove deducts 600 dollars for recon.",
+            "[Grove-fees] Store Grove deducts 24,000 cents for fees.",
+            "[Grove-contribution] Store Grove requires 123,000 cents for contribution."
+          ]
+        },
+        "same_number_different_clause": false
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "rows": [
+      {
+        "edition": 0,
+        "q": 0,
+        "doc": "[Grove-proceeds] Store Grove expects 1,710,000 cents in proceeds.\n[Iris-proceeds] Store Iris expects 1,710,000 cents in proceeds.\n[Iris-contribution] Store Iris requires 1,500 dollars for contribution.\n[Grove-contribution] Store Grove requires 1,500 dollars for contribution.\n[Iris-recon] Store Iris deducts 67,000 cents for recon.\n[Iris-fees] Store Iris deducts 210 dollars for fees.\n[Iris-transport] Store Iris deducts 40,000 cents for transport.\n[Grove-fees] Store Grove deducts 210 dollars for fees.\n[Grove-recon] Store Grove deducts 67,000 cents for recon.",
+        "question": "Store Iris, offer 14,520 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1432000,
+          "offer_cents": 1452000,
+          "action": "decline",
+          "margin_cents": -20000,
+          "clauses": [
+            "Iris-proceeds",
+            "Iris-contribution",
+            "Iris-recon",
+            "Iris-fees",
+            "Iris-transport"
+          ],
+          "operands_cents": [
+            1710000,
+            -150000,
+            -67000,
+            -21000,
+            -40000
+          ],
+          "rationale": "The signed clauses total 1432000 cents. The offer is 1452000 cents.",
+          "evidence": [
+            "[Iris-proceeds] Store Iris expects 1,710,000 cents in proceeds.",
+            "[Iris-contribution] Store Iris requires 1,500 dollars for contribution.",
+            "[Iris-recon] Store Iris deducts 67,000 cents for recon.",
+            "[Iris-fees] Store Iris deducts 210 dollars for fees.",
+            "[Iris-transport] Store Iris deducts 40,000 cents for transport."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 0,
+        "q": 1,
+        "doc": "[Grove-proceeds] Store Grove expects 1,710,000 cents in proceeds.\n[Iris-proceeds] Store Iris expects 1,710,000 cents in proceeds.\n[Iris-contribution] Store Iris requires 1,500 dollars for contribution.\n[Grove-contribution] Store Grove requires 1,500 dollars for contribution.\n[Iris-recon] Store Iris deducts 67,000 cents for recon.\n[Iris-fees] Store Iris deducts 210 dollars for fees.\n[Iris-transport] Store Iris deducts 40,000 cents for transport.\n[Grove-fees] Store Grove deducts 210 dollars for fees.\n[Grove-recon] Store Grove deducts 67,000 cents for recon.",
+        "question": "Store Grove, offer 14,520 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1472000,
+          "offer_cents": 1452000,
+          "action": "accept",
+          "margin_cents": 20000,
+          "clauses": [
+            "Grove-proceeds",
+            "Grove-contribution",
+            "Grove-fees",
+            "Grove-recon"
+          ],
+          "operands_cents": [
+            1710000,
+            -150000,
+            -21000,
+            -67000
+          ],
+          "rationale": "The signed clauses total 1472000 cents. The offer is 1452000 cents.",
+          "evidence": [
+            "[Grove-proceeds] Store Grove expects 1,710,000 cents in proceeds.",
+            "[Grove-contribution] Store Grove requires 1,500 dollars for contribution.",
+            "[Grove-fees] Store Grove deducts 210 dollars for fees.",
+            "[Grove-recon] Store Grove deducts 67,000 cents for recon."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 0,
+        "doc": "[Iris-proceeds] Store Iris expects 1,710,000 cents in proceeds.\n[Grove-recon] Store Grove deducts 67,000 cents for recon.\n[Grove-fees] Store Grove deducts 210 dollars for fees.\n[Iris-fees] Store Iris deducts 210 dollars for fees.\n[Grove-proceeds] Store Grove expects 1,710,000 cents in proceeds.\n[Grove-contribution] Store Grove requires 1,500 dollars for contribution.\n[Iris-contribution] Store Iris requires 1,500 dollars for contribution.\n[Iris-recon] Store Iris deducts 67,000 cents for recon.",
+        "question": "Store Iris, offer 14,520 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1472000,
+          "offer_cents": 1452000,
+          "action": "accept",
+          "margin_cents": 20000,
+          "clauses": [
+            "Iris-proceeds",
+            "Iris-fees",
+            "Iris-contribution",
+            "Iris-recon"
+          ],
+          "operands_cents": [
+            1710000,
+            -21000,
+            -150000,
+            -67000
+          ],
+          "rationale": "The signed clauses total 1472000 cents. The offer is 1452000 cents.",
+          "evidence": [
+            "[Iris-proceeds] Store Iris expects 1,710,000 cents in proceeds.",
+            "[Iris-fees] Store Iris deducts 210 dollars for fees.",
+            "[Iris-contribution] Store Iris requires 1,500 dollars for contribution.",
+            "[Iris-recon] Store Iris deducts 67,000 cents for recon."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 1,
+        "doc": "[Iris-proceeds] Store Iris expects 1,710,000 cents in proceeds.\n[Grove-recon] Store Grove deducts 67,000 cents for recon.\n[Grove-fees] Store Grove deducts 210 dollars for fees.\n[Iris-fees] Store Iris deducts 210 dollars for fees.\n[Grove-proceeds] Store Grove expects 1,710,000 cents in proceeds.\n[Grove-contribution] Store Grove requires 1,500 dollars for contribution.\n[Iris-contribution] Store Iris requires 1,500 dollars for contribution.\n[Iris-recon] Store Iris deducts 67,000 cents for recon.",
+        "question": "Store Grove, offer 14,520 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1472000,
+          "offer_cents": 1452000,
+          "action": "accept",
+          "margin_cents": 20000,
+          "clauses": [
+            "Grove-recon",
+            "Grove-fees",
+            "Grove-proceeds",
+            "Grove-contribution"
+          ],
+          "operands_cents": [
+            -67000,
+            -21000,
+            1710000,
+            -150000
+          ],
+          "rationale": "The signed clauses total 1472000 cents. The offer is 1452000 cents.",
+          "evidence": [
+            "[Grove-recon] Store Grove deducts 67,000 cents for recon.",
+            "[Grove-fees] Store Grove deducts 210 dollars for fees.",
+            "[Grove-proceeds] Store Grove expects 1,710,000 cents in proceeds.",
+            "[Grove-contribution] Store Grove requires 1,500 dollars for contribution."
+          ]
+        },
+        "same_number_different_clause": false
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "rows": [
+      {
+        "edition": 0,
+        "q": 0,
+        "doc": "[Reed-proceeds] Store Reed expects 23,100 dollars in proceeds.\n[Grove-fees] Store Grove deducts 35,000 cents for fees.\n[Grove-contribution] Store Grove requires 154,000 cents for contribution.\n[Reed-contribution] Store Reed requires 154,000 cents for contribution.\n[Grove-recon] Store Grove deducts 1,150 dollars for recon.\n[Grove-proceeds] Store Grove expects 23,100 dollars in proceeds.\n[Reed-recon] Store Reed deducts 1,150 dollars for recon.\n[Reed-fees] Store Reed deducts 35,000 cents for fees.",
+        "question": "Store Reed, offer 19,710 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 2006000,
+          "offer_cents": 1971000,
+          "action": "accept",
+          "margin_cents": 35000,
+          "clauses": [
+            "Reed-proceeds",
+            "Reed-contribution",
+            "Reed-recon",
+            "Reed-fees"
+          ],
+          "operands_cents": [
+            2310000,
+            -154000,
+            -115000,
+            -35000
+          ],
+          "rationale": "The signed clauses total 2006000 cents. The offer is 1971000 cents.",
+          "evidence": [
+            "[Reed-proceeds] Store Reed expects 23,100 dollars in proceeds.",
+            "[Reed-contribution] Store Reed requires 154,000 cents for contribution.",
+            "[Reed-recon] Store Reed deducts 1,150 dollars for recon.",
+            "[Reed-fees] Store Reed deducts 35,000 cents for fees."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 0,
+        "q": 1,
+        "doc": "[Reed-proceeds] Store Reed expects 23,100 dollars in proceeds.\n[Grove-fees] Store Grove deducts 35,000 cents for fees.\n[Grove-contribution] Store Grove requires 154,000 cents for contribution.\n[Reed-contribution] Store Reed requires 154,000 cents for contribution.\n[Grove-recon] Store Grove deducts 1,150 dollars for recon.\n[Grove-proceeds] Store Grove expects 23,100 dollars in proceeds.\n[Reed-recon] Store Reed deducts 1,150 dollars for recon.\n[Reed-fees] Store Reed deducts 35,000 cents for fees.",
+        "question": "Store Grove, offer 23,100 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 2006000,
+          "offer_cents": 2310000,
+          "action": "decline",
+          "margin_cents": -304000,
+          "clauses": [
+            "Grove-fees",
+            "Grove-contribution",
+            "Grove-recon",
+            "Grove-proceeds"
+          ],
+          "operands_cents": [
+            -35000,
+            -154000,
+            -115000,
+            2310000
+          ],
+          "rationale": "The signed clauses total 2006000 cents. The offer is 2310000 cents.",
+          "evidence": [
+            "[Grove-fees] Store Grove deducts 35,000 cents for fees.",
+            "[Grove-contribution] Store Grove requires 154,000 cents for contribution.",
+            "[Grove-recon] Store Grove deducts 1,150 dollars for recon.",
+            "[Grove-proceeds] Store Grove expects 23,100 dollars in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 0,
+        "doc": "[Reed-recon] Store Reed deducts 1,150 dollars for recon.\n[Grove-fees] Store Grove deducts 35,000 cents for fees.\n[Reed-transport] Store Reed deducts 700 dollars for transport.\n[Grove-proceeds] Store Grove expects 23,100 dollars in proceeds.\n[Reed-fees] Store Reed deducts 35,000 cents for fees.\n[Reed-contribution] Store Reed requires 154,000 cents for contribution.\n[Grove-recon] Store Grove deducts 1,150 dollars for recon.\n[Reed-proceeds] Store Reed expects 23,100 dollars in proceeds.\n[Grove-contribution] Store Grove requires 154,000 cents for contribution.",
+        "question": "Store Reed, offer 19,710 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1936000,
+          "offer_cents": 1971000,
+          "action": "decline",
+          "margin_cents": -35000,
+          "clauses": [
+            "Reed-recon",
+            "Reed-transport",
+            "Reed-fees",
+            "Reed-contribution",
+            "Reed-proceeds"
+          ],
+          "operands_cents": [
+            -115000,
+            -70000,
+            -35000,
+            -154000,
+            2310000
+          ],
+          "rationale": "The signed clauses total 1936000 cents. The offer is 1971000 cents.",
+          "evidence": [
+            "[Reed-recon] Store Reed deducts 1,150 dollars for recon.",
+            "[Reed-transport] Store Reed deducts 700 dollars for transport.",
+            "[Reed-fees] Store Reed deducts 35,000 cents for fees.",
+            "[Reed-contribution] Store Reed requires 154,000 cents for contribution.",
+            "[Reed-proceeds] Store Reed expects 23,100 dollars in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 1,
+        "doc": "[Reed-recon] Store Reed deducts 1,150 dollars for recon.\n[Grove-fees] Store Grove deducts 35,000 cents for fees.\n[Reed-transport] Store Reed deducts 700 dollars for transport.\n[Grove-proceeds] Store Grove expects 23,100 dollars in proceeds.\n[Reed-fees] Store Reed deducts 35,000 cents for fees.\n[Reed-contribution] Store Reed requires 154,000 cents for contribution.\n[Grove-recon] Store Grove deducts 1,150 dollars for recon.\n[Reed-proceeds] Store Reed expects 23,100 dollars in proceeds.\n[Grove-contribution] Store Grove requires 154,000 cents for contribution.",
+        "question": "Store Grove, offer 23,100 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 2006000,
+          "offer_cents": 2310000,
+          "action": "decline",
+          "margin_cents": -304000,
+          "clauses": [
+            "Grove-fees",
+            "Grove-proceeds",
+            "Grove-recon",
+            "Grove-contribution"
+          ],
+          "operands_cents": [
+            -35000,
+            2310000,
+            -115000,
+            -154000
+          ],
+          "rationale": "The signed clauses total 2006000 cents. The offer is 2310000 cents.",
+          "evidence": [
+            "[Grove-fees] Store Grove deducts 35,000 cents for fees.",
+            "[Grove-proceeds] Store Grove expects 23,100 dollars in proceeds.",
+            "[Grove-recon] Store Grove deducts 1,150 dollars for recon.",
+            "[Grove-contribution] Store Grove requires 154,000 cents for contribution."
+          ]
+        },
+        "same_number_different_clause": false
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "rows": [
+      {
+        "edition": 0,
+        "q": 0,
+        "doc": "[Reed-fees] Store Reed deducts 390 dollars for fees.\n[Reed-contribution] Store Reed requires 1,220 dollars for contribution.\n[Ilex-proceeds] Store Ilex expects 1,930,000 cents in proceeds.\n[Ilex-inspection] Store Ilex deducts 30,000 cents for inspection.\n[Reed-proceeds] Store Reed expects 1,930,000 cents in proceeds.\n[Ilex-contribution] Store Ilex requires 1,220 dollars for contribution.\n[Reed-recon] Store Reed deducts 102,000 cents for recon.\n[Ilex-recon] Store Ilex deducts 102,000 cents for recon.\n[Ilex-fees] Store Ilex deducts 390 dollars for fees.",
+        "question": "Store Ilex, offer 16,520 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1637000,
+          "offer_cents": 1652000,
+          "action": "decline",
+          "margin_cents": -15000,
+          "clauses": [
+            "Ilex-proceeds",
+            "Ilex-inspection",
+            "Ilex-contribution",
+            "Ilex-recon",
+            "Ilex-fees"
+          ],
+          "operands_cents": [
+            1930000,
+            -30000,
+            -122000,
+            -102000,
+            -39000
+          ],
+          "rationale": "The signed clauses total 1637000 cents. The offer is 1652000 cents.",
+          "evidence": [
+            "[Ilex-proceeds] Store Ilex expects 1,930,000 cents in proceeds.",
+            "[Ilex-inspection] Store Ilex deducts 30,000 cents for inspection.",
+            "[Ilex-contribution] Store Ilex requires 1,220 dollars for contribution.",
+            "[Ilex-recon] Store Ilex deducts 102,000 cents for recon.",
+            "[Ilex-fees] Store Ilex deducts 390 dollars for fees."
+          ]
+        },
+        "same_number_different_clause": true
+      },
+      {
+        "edition": 0,
+        "q": 1,
+        "doc": "[Reed-fees] Store Reed deducts 390 dollars for fees.\n[Reed-contribution] Store Reed requires 1,220 dollars for contribution.\n[Ilex-proceeds] Store Ilex expects 1,930,000 cents in proceeds.\n[Ilex-inspection] Store Ilex deducts 30,000 cents for inspection.\n[Reed-proceeds] Store Reed expects 1,930,000 cents in proceeds.\n[Ilex-contribution] Store Ilex requires 1,220 dollars for contribution.\n[Reed-recon] Store Reed deducts 102,000 cents for recon.\n[Ilex-recon] Store Ilex deducts 102,000 cents for recon.\n[Ilex-fees] Store Ilex deducts 390 dollars for fees.",
+        "question": "Store Reed, offer 16,520 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1667000,
+          "offer_cents": 1652000,
+          "action": "accept",
+          "margin_cents": 15000,
+          "clauses": [
+            "Reed-fees",
+            "Reed-contribution",
+            "Reed-proceeds",
+            "Reed-recon"
+          ],
+          "operands_cents": [
+            -39000,
+            -122000,
+            1930000,
+            -102000
+          ],
+          "rationale": "The signed clauses total 1667000 cents. The offer is 1652000 cents.",
+          "evidence": [
+            "[Reed-fees] Store Reed deducts 390 dollars for fees.",
+            "[Reed-contribution] Store Reed requires 1,220 dollars for contribution.",
+            "[Reed-proceeds] Store Reed expects 1,930,000 cents in proceeds.",
+            "[Reed-recon] Store Reed deducts 102,000 cents for recon."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 0,
+        "doc": "[Ilex-fees] Store Ilex deducts 390 dollars for fees.\n[Reed-fees] Store Reed deducts 390 dollars for fees.\n[Reed-contribution] Store Reed requires 1,220 dollars for contribution.\n[Reed-proceeds] Store Reed expects 1,930,000 cents in proceeds.\n[Ilex-recon] Store Ilex deducts 102,000 cents for recon.\n[Ilex-contribution] Store Ilex requires 1,220 dollars for contribution.\n[Reed-recon] Store Reed deducts 102,000 cents for recon.\n[Ilex-transport] Store Ilex deducts 30,000 cents for transport.\n[Ilex-proceeds] Store Ilex expects 1,930,000 cents in proceeds.",
+        "question": "Store Ilex, offer 16,520 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1637000,
+          "offer_cents": 1652000,
+          "action": "decline",
+          "margin_cents": -15000,
+          "clauses": [
+            "Ilex-fees",
+            "Ilex-recon",
+            "Ilex-contribution",
+            "Ilex-transport",
+            "Ilex-proceeds"
+          ],
+          "operands_cents": [
+            -39000,
+            -102000,
+            -122000,
+            -30000,
+            1930000
+          ],
+          "rationale": "The signed clauses total 1637000 cents. The offer is 1652000 cents.",
+          "evidence": [
+            "[Ilex-fees] Store Ilex deducts 390 dollars for fees.",
+            "[Ilex-recon] Store Ilex deducts 102,000 cents for recon.",
+            "[Ilex-contribution] Store Ilex requires 1,220 dollars for contribution.",
+            "[Ilex-transport] Store Ilex deducts 30,000 cents for transport.",
+            "[Ilex-proceeds] Store Ilex expects 1,930,000 cents in proceeds."
+          ]
+        },
+        "same_number_different_clause": true
+      },
+      {
+        "edition": 1,
+        "q": 1,
+        "doc": "[Ilex-fees] Store Ilex deducts 390 dollars for fees.\n[Reed-fees] Store Reed deducts 390 dollars for fees.\n[Reed-contribution] Store Reed requires 1,220 dollars for contribution.\n[Reed-proceeds] Store Reed expects 1,930,000 cents in proceeds.\n[Ilex-recon] Store Ilex deducts 102,000 cents for recon.\n[Ilex-contribution] Store Ilex requires 1,220 dollars for contribution.\n[Reed-recon] Store Reed deducts 102,000 cents for recon.\n[Ilex-transport] Store Ilex deducts 30,000 cents for transport.\n[Ilex-proceeds] Store Ilex expects 1,930,000 cents in proceeds.",
+        "question": "Store Reed, offer 16,520 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1667000,
+          "offer_cents": 1652000,
+          "action": "accept",
+          "margin_cents": 15000,
+          "clauses": [
+            "Reed-fees",
+            "Reed-contribution",
+            "Reed-proceeds",
+            "Reed-recon"
+          ],
+          "operands_cents": [
+            -39000,
+            -122000,
+            1930000,
+            -102000
+          ],
+          "rationale": "The signed clauses total 1667000 cents. The offer is 1652000 cents.",
+          "evidence": [
+            "[Reed-fees] Store Reed deducts 390 dollars for fees.",
+            "[Reed-contribution] Store Reed requires 1,220 dollars for contribution.",
+            "[Reed-proceeds] Store Reed expects 1,930,000 cents in proceeds.",
+            "[Reed-recon] Store Reed deducts 102,000 cents for recon."
+          ]
+        },
+        "same_number_different_clause": false
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "rows": [
+      {
+        "edition": 0,
+        "q": 0,
+        "doc": "[Sable-fees] Store Sable deducts 27,000 cents for fees.\n[Sable-transport] Store Sable deducts 800 dollars for transport.\n[Sable-contribution] Store Sable requires 150,000 cents for contribution.\n[Sable-recon] Store Sable deducts 660 dollars for recon.\n[Sable-proceeds] Store Sable expects 21,500 dollars in proceeds.\n[North-contribution] Store North requires 150,000 cents for contribution.\n[North-recon] Store North deducts 660 dollars for recon.\n[North-fees] Store North deducts 27,000 cents for fees.\n[North-proceeds] Store North expects 21,500 dollars in proceeds.",
+        "question": "Store Sable, offer 18,670 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1827000,
+          "offer_cents": 1867000,
+          "action": "decline",
+          "margin_cents": -40000,
+          "clauses": [
+            "Sable-fees",
+            "Sable-transport",
+            "Sable-contribution",
+            "Sable-recon",
+            "Sable-proceeds"
+          ],
+          "operands_cents": [
+            -27000,
+            -80000,
+            -150000,
+            -66000,
+            2150000
+          ],
+          "rationale": "The signed clauses total 1827000 cents. The offer is 1867000 cents.",
+          "evidence": [
+            "[Sable-fees] Store Sable deducts 27,000 cents for fees.",
+            "[Sable-transport] Store Sable deducts 800 dollars for transport.",
+            "[Sable-contribution] Store Sable requires 150,000 cents for contribution.",
+            "[Sable-recon] Store Sable deducts 660 dollars for recon.",
+            "[Sable-proceeds] Store Sable expects 21,500 dollars in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 0,
+        "q": 1,
+        "doc": "[Sable-fees] Store Sable deducts 27,000 cents for fees.\n[Sable-transport] Store Sable deducts 800 dollars for transport.\n[Sable-contribution] Store Sable requires 150,000 cents for contribution.\n[Sable-recon] Store Sable deducts 660 dollars for recon.\n[Sable-proceeds] Store Sable expects 21,500 dollars in proceeds.\n[North-contribution] Store North requires 150,000 cents for contribution.\n[North-recon] Store North deducts 660 dollars for recon.\n[North-fees] Store North deducts 27,000 cents for fees.\n[North-proceeds] Store North expects 21,500 dollars in proceeds.",
+        "question": "Store North, offer 21,500 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1907000,
+          "offer_cents": 2150000,
+          "action": "decline",
+          "margin_cents": -243000,
+          "clauses": [
+            "North-contribution",
+            "North-recon",
+            "North-fees",
+            "North-proceeds"
+          ],
+          "operands_cents": [
+            -150000,
+            -66000,
+            -27000,
+            2150000
+          ],
+          "rationale": "The signed clauses total 1907000 cents. The offer is 2150000 cents.",
+          "evidence": [
+            "[North-contribution] Store North requires 150,000 cents for contribution.",
+            "[North-recon] Store North deducts 660 dollars for recon.",
+            "[North-fees] Store North deducts 27,000 cents for fees.",
+            "[North-proceeds] Store North expects 21,500 dollars in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 0,
+        "doc": "[Sable-fees] Store Sable deducts 27,000 cents for fees.\n[North-proceeds] Store North expects 21,500 dollars in proceeds.\n[North-contribution] Store North requires 150,000 cents for contribution.\n[Sable-contribution] Store Sable requires 150,000 cents for contribution.\n[North-recon] Store North deducts 660 dollars for recon.\n[Sable-recon] Store Sable deducts 660 dollars for recon.\n[Sable-proceeds] Store Sable expects 21,500 dollars in proceeds.\n[North-fees] Store North deducts 27,000 cents for fees.",
+        "question": "Store Sable, offer 18,670 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1907000,
+          "offer_cents": 1867000,
+          "action": "accept",
+          "margin_cents": 40000,
+          "clauses": [
+            "Sable-fees",
+            "Sable-contribution",
+            "Sable-recon",
+            "Sable-proceeds"
+          ],
+          "operands_cents": [
+            -27000,
+            -150000,
+            -66000,
+            2150000
+          ],
+          "rationale": "The signed clauses total 1907000 cents. The offer is 1867000 cents.",
+          "evidence": [
+            "[Sable-fees] Store Sable deducts 27,000 cents for fees.",
+            "[Sable-contribution] Store Sable requires 150,000 cents for contribution.",
+            "[Sable-recon] Store Sable deducts 660 dollars for recon.",
+            "[Sable-proceeds] Store Sable expects 21,500 dollars in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 1,
+        "doc": "[Sable-fees] Store Sable deducts 27,000 cents for fees.\n[North-proceeds] Store North expects 21,500 dollars in proceeds.\n[North-contribution] Store North requires 150,000 cents for contribution.\n[Sable-contribution] Store Sable requires 150,000 cents for contribution.\n[North-recon] Store North deducts 660 dollars for recon.\n[Sable-recon] Store Sable deducts 660 dollars for recon.\n[Sable-proceeds] Store Sable expects 21,500 dollars in proceeds.\n[North-fees] Store North deducts 27,000 cents for fees.",
+        "question": "Store North, offer 21,500 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1907000,
+          "offer_cents": 2150000,
+          "action": "decline",
+          "margin_cents": -243000,
+          "clauses": [
+            "North-proceeds",
+            "North-contribution",
+            "North-recon",
+            "North-fees"
+          ],
+          "operands_cents": [
+            2150000,
+            -150000,
+            -66000,
+            -27000
+          ],
+          "rationale": "The signed clauses total 1907000 cents. The offer is 2150000 cents.",
+          "evidence": [
+            "[North-proceeds] Store North expects 21,500 dollars in proceeds.",
+            "[North-contribution] Store North requires 150,000 cents for contribution.",
+            "[North-recon] Store North deducts 660 dollars for recon.",
+            "[North-fees] Store North deducts 27,000 cents for fees."
+          ]
+        },
+        "same_number_different_clause": false
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "rows": [
+      {
+        "edition": 0,
+        "q": 0,
+        "doc": "[Reed-fees] Store Reed deducts 330 dollars for fees.\n[Flint-transport] Store Flint deducts 70,000 cents for transport.\n[Reed-recon] Store Reed deducts 63,000 cents for recon.\n[Flint-recon] Store Flint deducts 63,000 cents for recon.\n[Flint-fees] Store Flint deducts 330 dollars for fees.\n[Reed-contribution] Store Reed requires 1,320 dollars for contribution.\n[Flint-proceeds] Store Flint expects 2,040,000 cents in proceeds.\n[Flint-contribution] Store Flint requires 1,320 dollars for contribution.\n[Reed-proceeds] Store Reed expects 2,040,000 cents in proceeds.",
+        "question": "Store Flint, offer 17,770 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1742000,
+          "offer_cents": 1777000,
+          "action": "decline",
+          "margin_cents": -35000,
+          "clauses": [
+            "Flint-transport",
+            "Flint-recon",
+            "Flint-fees",
+            "Flint-proceeds",
+            "Flint-contribution"
+          ],
+          "operands_cents": [
+            -70000,
+            -63000,
+            -33000,
+            2040000,
+            -132000
+          ],
+          "rationale": "The signed clauses total 1742000 cents. The offer is 1777000 cents.",
+          "evidence": [
+            "[Flint-transport] Store Flint deducts 70,000 cents for transport.",
+            "[Flint-recon] Store Flint deducts 63,000 cents for recon.",
+            "[Flint-fees] Store Flint deducts 330 dollars for fees.",
+            "[Flint-proceeds] Store Flint expects 2,040,000 cents in proceeds.",
+            "[Flint-contribution] Store Flint requires 1,320 dollars for contribution."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 0,
+        "q": 1,
+        "doc": "[Reed-fees] Store Reed deducts 330 dollars for fees.\n[Flint-transport] Store Flint deducts 70,000 cents for transport.\n[Reed-recon] Store Reed deducts 63,000 cents for recon.\n[Flint-recon] Store Flint deducts 63,000 cents for recon.\n[Flint-fees] Store Flint deducts 330 dollars for fees.\n[Reed-contribution] Store Reed requires 1,320 dollars for contribution.\n[Flint-proceeds] Store Flint expects 2,040,000 cents in proceeds.\n[Flint-contribution] Store Flint requires 1,320 dollars for contribution.\n[Reed-proceeds] Store Reed expects 2,040,000 cents in proceeds.",
+        "question": "Store Reed, offer 17,770 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1812000,
+          "offer_cents": 1777000,
+          "action": "accept",
+          "margin_cents": 35000,
+          "clauses": [
+            "Reed-fees",
+            "Reed-recon",
+            "Reed-contribution",
+            "Reed-proceeds"
+          ],
+          "operands_cents": [
+            -33000,
+            -63000,
+            -132000,
+            2040000
+          ],
+          "rationale": "The signed clauses total 1812000 cents. The offer is 1777000 cents.",
+          "evidence": [
+            "[Reed-fees] Store Reed deducts 330 dollars for fees.",
+            "[Reed-recon] Store Reed deducts 63,000 cents for recon.",
+            "[Reed-contribution] Store Reed requires 1,320 dollars for contribution.",
+            "[Reed-proceeds] Store Reed expects 2,040,000 cents in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 0,
+        "doc": "[Flint-contribution] Store Flint requires 1,320 dollars for contribution.\n[Reed-proceeds] Store Reed expects 2,040,000 cents in proceeds.\n[Flint-recon] Store Flint deducts 63,000 cents for recon.\n[Reed-contribution] Store Reed requires 1,320 dollars for contribution.\n[Reed-recon] Store Reed deducts 63,000 cents for recon.\n[Flint-fees] Store Flint deducts 330 dollars for fees.\n[Flint-proceeds] Store Flint expects 2,040,000 cents in proceeds.\n[Reed-fees] Store Reed deducts 330 dollars for fees.",
+        "question": "Store Flint, offer 17,770 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1812000,
+          "offer_cents": 1777000,
+          "action": "accept",
+          "margin_cents": 35000,
+          "clauses": [
+            "Flint-contribution",
+            "Flint-recon",
+            "Flint-fees",
+            "Flint-proceeds"
+          ],
+          "operands_cents": [
+            -132000,
+            -63000,
+            -33000,
+            2040000
+          ],
+          "rationale": "The signed clauses total 1812000 cents. The offer is 1777000 cents.",
+          "evidence": [
+            "[Flint-contribution] Store Flint requires 1,320 dollars for contribution.",
+            "[Flint-recon] Store Flint deducts 63,000 cents for recon.",
+            "[Flint-fees] Store Flint deducts 330 dollars for fees.",
+            "[Flint-proceeds] Store Flint expects 2,040,000 cents in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 1,
+        "doc": "[Flint-contribution] Store Flint requires 1,320 dollars for contribution.\n[Reed-proceeds] Store Reed expects 2,040,000 cents in proceeds.\n[Flint-recon] Store Flint deducts 63,000 cents for recon.\n[Reed-contribution] Store Reed requires 1,320 dollars for contribution.\n[Reed-recon] Store Reed deducts 63,000 cents for recon.\n[Flint-fees] Store Flint deducts 330 dollars for fees.\n[Flint-proceeds] Store Flint expects 2,040,000 cents in proceeds.\n[Reed-fees] Store Reed deducts 330 dollars for fees.",
+        "question": "Store Reed, offer 17,770 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1812000,
+          "offer_cents": 1777000,
+          "action": "accept",
+          "margin_cents": 35000,
+          "clauses": [
+            "Reed-proceeds",
+            "Reed-contribution",
+            "Reed-recon",
+            "Reed-fees"
+          ],
+          "operands_cents": [
+            2040000,
+            -132000,
+            -63000,
+            -33000
+          ],
+          "rationale": "The signed clauses total 1812000 cents. The offer is 1777000 cents.",
+          "evidence": [
+            "[Reed-proceeds] Store Reed expects 2,040,000 cents in proceeds.",
+            "[Reed-contribution] Store Reed requires 1,320 dollars for contribution.",
+            "[Reed-recon] Store Reed deducts 63,000 cents for recon.",
+            "[Reed-fees] Store Reed deducts 330 dollars for fees."
+          ]
+        },
+        "same_number_different_clause": false
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "rows": [
+      {
+        "edition": 0,
+        "q": 0,
+        "doc": "[West-recon] Store West deducts 720 dollars for recon.\n[West-contribution] Store West requires 159,000 cents for contribution.\n[North-recon] Store North deducts 720 dollars for recon.\n[North-contribution] Store North requires 159,000 cents for contribution.\n[West-proceeds] Store West expects 22,900 dollars in proceeds.\n[North-proceeds] Store North expects 22,900 dollars in proceeds.\n[West-fees] Store West deducts 17,000 cents for fees.\n[North-fees] Store North deducts 17,000 cents for fees.",
+        "question": "Store West, offer 20,170 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 2042000,
+          "offer_cents": 2017000,
+          "action": "accept",
+          "margin_cents": 25000,
+          "clauses": [
+            "West-recon",
+            "West-contribution",
+            "West-proceeds",
+            "West-fees"
+          ],
+          "operands_cents": [
+            -72000,
+            -159000,
+            2290000,
+            -17000
+          ],
+          "rationale": "The signed clauses total 2042000 cents. The offer is 2017000 cents.",
+          "evidence": [
+            "[West-recon] Store West deducts 720 dollars for recon.",
+            "[West-contribution] Store West requires 159,000 cents for contribution.",
+            "[West-proceeds] Store West expects 22,900 dollars in proceeds.",
+            "[West-fees] Store West deducts 17,000 cents for fees."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 0,
+        "q": 1,
+        "doc": "[West-recon] Store West deducts 720 dollars for recon.\n[West-contribution] Store West requires 159,000 cents for contribution.\n[North-recon] Store North deducts 720 dollars for recon.\n[North-contribution] Store North requires 159,000 cents for contribution.\n[West-proceeds] Store West expects 22,900 dollars in proceeds.\n[North-proceeds] Store North expects 22,900 dollars in proceeds.\n[West-fees] Store West deducts 17,000 cents for fees.\n[North-fees] Store North deducts 17,000 cents for fees.",
+        "question": "Store North, offer 22,900 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 2042000,
+          "offer_cents": 2290000,
+          "action": "decline",
+          "margin_cents": -248000,
+          "clauses": [
+            "North-recon",
+            "North-contribution",
+            "North-proceeds",
+            "North-fees"
+          ],
+          "operands_cents": [
+            -72000,
+            -159000,
+            2290000,
+            -17000
+          ],
+          "rationale": "The signed clauses total 2042000 cents. The offer is 2290000 cents.",
+          "evidence": [
+            "[North-recon] Store North deducts 720 dollars for recon.",
+            "[North-contribution] Store North requires 159,000 cents for contribution.",
+            "[North-proceeds] Store North expects 22,900 dollars in proceeds.",
+            "[North-fees] Store North deducts 17,000 cents for fees."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 0,
+        "doc": "[West-proceeds] Store West expects 22,900 dollars in proceeds.\n[North-recon] Store North deducts 720 dollars for recon.\n[West-fees] Store West deducts 17,000 cents for fees.\n[North-fees] Store North deducts 17,000 cents for fees.\n[West-contribution] Store West requires 159,000 cents for contribution.\n[North-proceeds] Store North expects 22,900 dollars in proceeds.\n[North-contribution] Store North requires 159,000 cents for contribution.\n[West-transport] Store West deducts 500 dollars for transport.\n[West-recon] Store West deducts 720 dollars for recon.",
+        "question": "Store West, offer 20,170 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1992000,
+          "offer_cents": 2017000,
+          "action": "decline",
+          "margin_cents": -25000,
+          "clauses": [
+            "West-proceeds",
+            "West-fees",
+            "West-contribution",
+            "West-transport",
+            "West-recon"
+          ],
+          "operands_cents": [
+            2290000,
+            -17000,
+            -159000,
+            -50000,
+            -72000
+          ],
+          "rationale": "The signed clauses total 1992000 cents. The offer is 2017000 cents.",
+          "evidence": [
+            "[West-proceeds] Store West expects 22,900 dollars in proceeds.",
+            "[West-fees] Store West deducts 17,000 cents for fees.",
+            "[West-contribution] Store West requires 159,000 cents for contribution.",
+            "[West-transport] Store West deducts 500 dollars for transport.",
+            "[West-recon] Store West deducts 720 dollars for recon."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 1,
+        "doc": "[West-proceeds] Store West expects 22,900 dollars in proceeds.\n[North-recon] Store North deducts 720 dollars for recon.\n[West-fees] Store West deducts 17,000 cents for fees.\n[North-fees] Store North deducts 17,000 cents for fees.\n[West-contribution] Store West requires 159,000 cents for contribution.\n[North-proceeds] Store North expects 22,900 dollars in proceeds.\n[North-contribution] Store North requires 159,000 cents for contribution.\n[West-transport] Store West deducts 500 dollars for transport.\n[West-recon] Store West deducts 720 dollars for recon.",
+        "question": "Store North, offer 22,900 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 2042000,
+          "offer_cents": 2290000,
+          "action": "decline",
+          "margin_cents": -248000,
+          "clauses": [
+            "North-recon",
+            "North-fees",
+            "North-proceeds",
+            "North-contribution"
+          ],
+          "operands_cents": [
+            -72000,
+            -17000,
+            2290000,
+            -159000
+          ],
+          "rationale": "The signed clauses total 2042000 cents. The offer is 2290000 cents.",
+          "evidence": [
+            "[North-recon] Store North deducts 720 dollars for recon.",
+            "[North-fees] Store North deducts 17,000 cents for fees.",
+            "[North-proceeds] Store North expects 22,900 dollars in proceeds.",
+            "[North-contribution] Store North requires 159,000 cents for contribution."
+          ]
+        },
+        "same_number_different_clause": false
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "rows": [
+      {
+        "edition": 0,
+        "q": 0,
+        "doc": "[Reed-contribution] Store Reed requires 1,590 dollars for contribution.\n[Flint-contribution] Store Flint requires 1,590 dollars for contribution.\n[Flint-recon] Store Flint deducts 93,000 cents for recon.\n[Flint-proceeds] Store Flint expects 2,020,000 cents in proceeds.\n[Reed-inspection] Store Reed deducts 70,000 cents for inspection.\n[Reed-proceeds] Store Reed expects 2,020,000 cents in proceeds.\n[Reed-recon] Store Reed deducts 93,000 cents for recon.\n[Flint-fees] Store Flint deducts 400 dollars for fees.\n[Reed-fees] Store Reed deducts 400 dollars for fees.",
+        "question": "Store Reed, offer 16,930 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1658000,
+          "offer_cents": 1693000,
+          "action": "decline",
+          "margin_cents": -35000,
+          "clauses": [
+            "Reed-contribution",
+            "Reed-inspection",
+            "Reed-proceeds",
+            "Reed-recon",
+            "Reed-fees"
+          ],
+          "operands_cents": [
+            -159000,
+            -70000,
+            2020000,
+            -93000,
+            -40000
+          ],
+          "rationale": "The signed clauses total 1658000 cents. The offer is 1693000 cents.",
+          "evidence": [
+            "[Reed-contribution] Store Reed requires 1,590 dollars for contribution.",
+            "[Reed-inspection] Store Reed deducts 70,000 cents for inspection.",
+            "[Reed-proceeds] Store Reed expects 2,020,000 cents in proceeds.",
+            "[Reed-recon] Store Reed deducts 93,000 cents for recon.",
+            "[Reed-fees] Store Reed deducts 400 dollars for fees."
+          ]
+        },
+        "same_number_different_clause": true
+      },
+      {
+        "edition": 0,
+        "q": 1,
+        "doc": "[Reed-contribution] Store Reed requires 1,590 dollars for contribution.\n[Flint-contribution] Store Flint requires 1,590 dollars for contribution.\n[Flint-recon] Store Flint deducts 93,000 cents for recon.\n[Flint-proceeds] Store Flint expects 2,020,000 cents in proceeds.\n[Reed-inspection] Store Reed deducts 70,000 cents for inspection.\n[Reed-proceeds] Store Reed expects 2,020,000 cents in proceeds.\n[Reed-recon] Store Reed deducts 93,000 cents for recon.\n[Flint-fees] Store Flint deducts 400 dollars for fees.\n[Reed-fees] Store Reed deducts 400 dollars for fees.",
+        "question": "Store Flint, offer 16,930 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1728000,
+          "offer_cents": 1693000,
+          "action": "accept",
+          "margin_cents": 35000,
+          "clauses": [
+            "Flint-contribution",
+            "Flint-recon",
+            "Flint-proceeds",
+            "Flint-fees"
+          ],
+          "operands_cents": [
+            -159000,
+            -93000,
+            2020000,
+            -40000
+          ],
+          "rationale": "The signed clauses total 1728000 cents. The offer is 1693000 cents.",
+          "evidence": [
+            "[Flint-contribution] Store Flint requires 1,590 dollars for contribution.",
+            "[Flint-recon] Store Flint deducts 93,000 cents for recon.",
+            "[Flint-proceeds] Store Flint expects 2,020,000 cents in proceeds.",
+            "[Flint-fees] Store Flint deducts 400 dollars for fees."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 0,
+        "doc": "[Flint-fees] Store Flint deducts 400 dollars for fees.\n[Reed-recon] Store Reed deducts 93,000 cents for recon.\n[Reed-contribution] Store Reed requires 1,590 dollars for contribution.\n[Reed-fees] Store Reed deducts 400 dollars for fees.\n[Reed-transport] Store Reed deducts 70,000 cents for transport.\n[Flint-recon] Store Flint deducts 93,000 cents for recon.\n[Reed-proceeds] Store Reed expects 2,020,000 cents in proceeds.\n[Flint-proceeds] Store Flint expects 2,020,000 cents in proceeds.\n[Flint-contribution] Store Flint requires 1,590 dollars for contribution.",
+        "question": "Store Reed, offer 16,930 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1658000,
+          "offer_cents": 1693000,
+          "action": "decline",
+          "margin_cents": -35000,
+          "clauses": [
+            "Reed-recon",
+            "Reed-contribution",
+            "Reed-fees",
+            "Reed-transport",
+            "Reed-proceeds"
+          ],
+          "operands_cents": [
+            -93000,
+            -159000,
+            -40000,
+            -70000,
+            2020000
+          ],
+          "rationale": "The signed clauses total 1658000 cents. The offer is 1693000 cents.",
+          "evidence": [
+            "[Reed-recon] Store Reed deducts 93,000 cents for recon.",
+            "[Reed-contribution] Store Reed requires 1,590 dollars for contribution.",
+            "[Reed-fees] Store Reed deducts 400 dollars for fees.",
+            "[Reed-transport] Store Reed deducts 70,000 cents for transport.",
+            "[Reed-proceeds] Store Reed expects 2,020,000 cents in proceeds."
+          ]
+        },
+        "same_number_different_clause": true
+      },
+      {
+        "edition": 1,
+        "q": 1,
+        "doc": "[Flint-fees] Store Flint deducts 400 dollars for fees.\n[Reed-recon] Store Reed deducts 93,000 cents for recon.\n[Reed-contribution] Store Reed requires 1,590 dollars for contribution.\n[Reed-fees] Store Reed deducts 400 dollars for fees.\n[Reed-transport] Store Reed deducts 70,000 cents for transport.\n[Flint-recon] Store Flint deducts 93,000 cents for recon.\n[Reed-proceeds] Store Reed expects 2,020,000 cents in proceeds.\n[Flint-proceeds] Store Flint expects 2,020,000 cents in proceeds.\n[Flint-contribution] Store Flint requires 1,590 dollars for contribution.",
+        "question": "Store Flint, offer 16,930 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1728000,
+          "offer_cents": 1693000,
+          "action": "accept",
+          "margin_cents": 35000,
+          "clauses": [
+            "Flint-fees",
+            "Flint-recon",
+            "Flint-proceeds",
+            "Flint-contribution"
+          ],
+          "operands_cents": [
+            -40000,
+            -93000,
+            2020000,
+            -159000
+          ],
+          "rationale": "The signed clauses total 1728000 cents. The offer is 1693000 cents.",
+          "evidence": [
+            "[Flint-fees] Store Flint deducts 400 dollars for fees.",
+            "[Flint-recon] Store Flint deducts 93,000 cents for recon.",
+            "[Flint-proceeds] Store Flint expects 2,020,000 cents in proceeds.",
+            "[Flint-contribution] Store Flint requires 1,590 dollars for contribution."
+          ]
+        },
+        "same_number_different_clause": false
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "rows": [
+      {
+        "edition": 0,
+        "q": 0,
+        "doc": "[Iris-fees] Store Iris deducts 37,000 cents for fees.\n[Iris-proceeds] Store Iris expects 19,100 dollars in proceeds.\n[Reed-contribution] Store Reed requires 180,000 cents for contribution.\n[Iris-contribution] Store Iris requires 180,000 cents for contribution.\n[Reed-fees] Store Reed deducts 37,000 cents for fees.\n[Reed-proceeds] Store Reed expects 19,100 dollars in proceeds.\n[Iris-transport] Store Iris deducts 800 dollars for transport.\n[Reed-recon] Store Reed deducts 800 dollars for recon.\n[Iris-recon] Store Iris deducts 800 dollars for recon.",
+        "question": "Store Iris, offer 15,730 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1533000,
+          "offer_cents": 1573000,
+          "action": "decline",
+          "margin_cents": -40000,
+          "clauses": [
+            "Iris-fees",
+            "Iris-proceeds",
+            "Iris-contribution",
+            "Iris-transport",
+            "Iris-recon"
+          ],
+          "operands_cents": [
+            -37000,
+            1910000,
+            -180000,
+            -80000,
+            -80000
+          ],
+          "rationale": "The signed clauses total 1533000 cents. The offer is 1573000 cents.",
+          "evidence": [
+            "[Iris-fees] Store Iris deducts 37,000 cents for fees.",
+            "[Iris-proceeds] Store Iris expects 19,100 dollars in proceeds.",
+            "[Iris-contribution] Store Iris requires 180,000 cents for contribution.",
+            "[Iris-transport] Store Iris deducts 800 dollars for transport.",
+            "[Iris-recon] Store Iris deducts 800 dollars for recon."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 0,
+        "q": 1,
+        "doc": "[Iris-fees] Store Iris deducts 37,000 cents for fees.\n[Iris-proceeds] Store Iris expects 19,100 dollars in proceeds.\n[Reed-contribution] Store Reed requires 180,000 cents for contribution.\n[Iris-contribution] Store Iris requires 180,000 cents for contribution.\n[Reed-fees] Store Reed deducts 37,000 cents for fees.\n[Reed-proceeds] Store Reed expects 19,100 dollars in proceeds.\n[Iris-transport] Store Iris deducts 800 dollars for transport.\n[Reed-recon] Store Reed deducts 800 dollars for recon.\n[Iris-recon] Store Iris deducts 800 dollars for recon.",
+        "question": "Store Reed, offer 19,100 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1613000,
+          "offer_cents": 1910000,
+          "action": "decline",
+          "margin_cents": -297000,
+          "clauses": [
+            "Reed-contribution",
+            "Reed-fees",
+            "Reed-proceeds",
+            "Reed-recon"
+          ],
+          "operands_cents": [
+            -180000,
+            -37000,
+            1910000,
+            -80000
+          ],
+          "rationale": "The signed clauses total 1613000 cents. The offer is 1910000 cents.",
+          "evidence": [
+            "[Reed-contribution] Store Reed requires 180,000 cents for contribution.",
+            "[Reed-fees] Store Reed deducts 37,000 cents for fees.",
+            "[Reed-proceeds] Store Reed expects 19,100 dollars in proceeds.",
+            "[Reed-recon] Store Reed deducts 800 dollars for recon."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 0,
+        "doc": "[Reed-contribution] Store Reed requires 180,000 cents for contribution.\n[Reed-recon] Store Reed deducts 800 dollars for recon.\n[Reed-fees] Store Reed deducts 37,000 cents for fees.\n[Iris-recon] Store Iris deducts 800 dollars for recon.\n[Iris-proceeds] Store Iris expects 19,100 dollars in proceeds.\n[Iris-contribution] Store Iris requires 180,000 cents for contribution.\n[Iris-fees] Store Iris deducts 37,000 cents for fees.\n[Reed-proceeds] Store Reed expects 19,100 dollars in proceeds.",
+        "question": "Store Iris, offer 15,730 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1613000,
+          "offer_cents": 1573000,
+          "action": "accept",
+          "margin_cents": 40000,
+          "clauses": [
+            "Iris-recon",
+            "Iris-proceeds",
+            "Iris-contribution",
+            "Iris-fees"
+          ],
+          "operands_cents": [
+            -80000,
+            1910000,
+            -180000,
+            -37000
+          ],
+          "rationale": "The signed clauses total 1613000 cents. The offer is 1573000 cents.",
+          "evidence": [
+            "[Iris-recon] Store Iris deducts 800 dollars for recon.",
+            "[Iris-proceeds] Store Iris expects 19,100 dollars in proceeds.",
+            "[Iris-contribution] Store Iris requires 180,000 cents for contribution.",
+            "[Iris-fees] Store Iris deducts 37,000 cents for fees."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 1,
+        "doc": "[Reed-contribution] Store Reed requires 180,000 cents for contribution.\n[Reed-recon] Store Reed deducts 800 dollars for recon.\n[Reed-fees] Store Reed deducts 37,000 cents for fees.\n[Iris-recon] Store Iris deducts 800 dollars for recon.\n[Iris-proceeds] Store Iris expects 19,100 dollars in proceeds.\n[Iris-contribution] Store Iris requires 180,000 cents for contribution.\n[Iris-fees] Store Iris deducts 37,000 cents for fees.\n[Reed-proceeds] Store Reed expects 19,100 dollars in proceeds.",
+        "question": "Store Reed, offer 19,100 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1613000,
+          "offer_cents": 1910000,
+          "action": "decline",
+          "margin_cents": -297000,
+          "clauses": [
+            "Reed-contribution",
+            "Reed-recon",
+            "Reed-fees",
+            "Reed-proceeds"
+          ],
+          "operands_cents": [
+            -180000,
+            -80000,
+            -37000,
+            1910000
+          ],
+          "rationale": "The signed clauses total 1613000 cents. The offer is 1910000 cents.",
+          "evidence": [
+            "[Reed-contribution] Store Reed requires 180,000 cents for contribution.",
+            "[Reed-recon] Store Reed deducts 800 dollars for recon.",
+            "[Reed-fees] Store Reed deducts 37,000 cents for fees.",
+            "[Reed-proceeds] Store Reed expects 19,100 dollars in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "rows": [
+      {
+        "edition": 0,
+        "q": 0,
+        "doc": "[Sable-recon] Store Sable deducts 63,000 cents for recon.\n[Iris-fees] Store Iris deducts 190 dollars for fees.\n[Iris-proceeds] Store Iris expects 2,290,000 cents in proceeds.\n[Iris-contribution] Store Iris requires 1,240 dollars for contribution.\n[Sable-fees] Store Sable deducts 190 dollars for fees.\n[Sable-proceeds] Store Sable expects 2,290,000 cents in proceeds.\n[Iris-recon] Store Iris deducts 63,000 cents for recon.\n[Sable-contribution] Store Sable requires 1,240 dollars for contribution.\n[Iris-transport] Store Iris deducts 80,000 cents for transport.",
+        "question": "Store Iris, offer 20,440 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 2004000,
+          "offer_cents": 2044000,
+          "action": "decline",
+          "margin_cents": -40000,
+          "clauses": [
+            "Iris-fees",
+            "Iris-proceeds",
+            "Iris-contribution",
+            "Iris-recon",
+            "Iris-transport"
+          ],
+          "operands_cents": [
+            -19000,
+            2290000,
+            -124000,
+            -63000,
+            -80000
+          ],
+          "rationale": "The signed clauses total 2004000 cents. The offer is 2044000 cents.",
+          "evidence": [
+            "[Iris-fees] Store Iris deducts 190 dollars for fees.",
+            "[Iris-proceeds] Store Iris expects 2,290,000 cents in proceeds.",
+            "[Iris-contribution] Store Iris requires 1,240 dollars for contribution.",
+            "[Iris-recon] Store Iris deducts 63,000 cents for recon.",
+            "[Iris-transport] Store Iris deducts 80,000 cents for transport."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 0,
+        "q": 1,
+        "doc": "[Sable-recon] Store Sable deducts 63,000 cents for recon.\n[Iris-fees] Store Iris deducts 190 dollars for fees.\n[Iris-proceeds] Store Iris expects 2,290,000 cents in proceeds.\n[Iris-contribution] Store Iris requires 1,240 dollars for contribution.\n[Sable-fees] Store Sable deducts 190 dollars for fees.\n[Sable-proceeds] Store Sable expects 2,290,000 cents in proceeds.\n[Iris-recon] Store Iris deducts 63,000 cents for recon.\n[Sable-contribution] Store Sable requires 1,240 dollars for contribution.\n[Iris-transport] Store Iris deducts 80,000 cents for transport.",
+        "question": "Store Sable, offer 20,440 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 2084000,
+          "offer_cents": 2044000,
+          "action": "accept",
+          "margin_cents": 40000,
+          "clauses": [
+            "Sable-recon",
+            "Sable-fees",
+            "Sable-proceeds",
+            "Sable-contribution"
+          ],
+          "operands_cents": [
+            -63000,
+            -19000,
+            2290000,
+            -124000
+          ],
+          "rationale": "The signed clauses total 2084000 cents. The offer is 2044000 cents.",
+          "evidence": [
+            "[Sable-recon] Store Sable deducts 63,000 cents for recon.",
+            "[Sable-fees] Store Sable deducts 190 dollars for fees.",
+            "[Sable-proceeds] Store Sable expects 2,290,000 cents in proceeds.",
+            "[Sable-contribution] Store Sable requires 1,240 dollars for contribution."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 0,
+        "doc": "[Iris-fees] Store Iris deducts 190 dollars for fees.\n[Sable-fees] Store Sable deducts 190 dollars for fees.\n[Iris-contribution] Store Iris requires 1,240 dollars for contribution.\n[Sable-proceeds] Store Sable expects 2,290,000 cents in proceeds.\n[Iris-recon] Store Iris deducts 63,000 cents for recon.\n[Sable-contribution] Store Sable requires 1,240 dollars for contribution.\n[Sable-recon] Store Sable deducts 63,000 cents for recon.\n[Iris-proceeds] Store Iris expects 2,290,000 cents in proceeds.",
+        "question": "Store Iris, offer 20,440 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 2084000,
+          "offer_cents": 2044000,
+          "action": "accept",
+          "margin_cents": 40000,
+          "clauses": [
+            "Iris-fees",
+            "Iris-contribution",
+            "Iris-recon",
+            "Iris-proceeds"
+          ],
+          "operands_cents": [
+            -19000,
+            -124000,
+            -63000,
+            2290000
+          ],
+          "rationale": "The signed clauses total 2084000 cents. The offer is 2044000 cents.",
+          "evidence": [
+            "[Iris-fees] Store Iris deducts 190 dollars for fees.",
+            "[Iris-contribution] Store Iris requires 1,240 dollars for contribution.",
+            "[Iris-recon] Store Iris deducts 63,000 cents for recon.",
+            "[Iris-proceeds] Store Iris expects 2,290,000 cents in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 1,
+        "doc": "[Iris-fees] Store Iris deducts 190 dollars for fees.\n[Sable-fees] Store Sable deducts 190 dollars for fees.\n[Iris-contribution] Store Iris requires 1,240 dollars for contribution.\n[Sable-proceeds] Store Sable expects 2,290,000 cents in proceeds.\n[Iris-recon] Store Iris deducts 63,000 cents for recon.\n[Sable-contribution] Store Sable requires 1,240 dollars for contribution.\n[Sable-recon] Store Sable deducts 63,000 cents for recon.\n[Iris-proceeds] Store Iris expects 2,290,000 cents in proceeds.",
+        "question": "Store Sable, offer 20,440 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 2084000,
+          "offer_cents": 2044000,
+          "action": "accept",
+          "margin_cents": 40000,
+          "clauses": [
+            "Sable-fees",
+            "Sable-proceeds",
+            "Sable-contribution",
+            "Sable-recon"
+          ],
+          "operands_cents": [
+            -19000,
+            2290000,
+            -124000,
+            -63000
+          ],
+          "rationale": "The signed clauses total 2084000 cents. The offer is 2044000 cents.",
+          "evidence": [
+            "[Sable-fees] Store Sable deducts 190 dollars for fees.",
+            "[Sable-proceeds] Store Sable expects 2,290,000 cents in proceeds.",
+            "[Sable-contribution] Store Sable requires 1,240 dollars for contribution.",
+            "[Sable-recon] Store Sable deducts 63,000 cents for recon."
+          ]
+        },
+        "same_number_different_clause": false
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "rows": [
+      {
+        "edition": 0,
+        "q": 0,
+        "doc": "[Iris-fees] Store Iris deducts 43,000 cents for fees.\n[Flint-contribution] Store Flint requires 125,000 cents for contribution.\n[Iris-recon] Store Iris deducts 600 dollars for recon.\n[Iris-contribution] Store Iris requires 125,000 cents for contribution.\n[Iris-proceeds] Store Iris expects 20,100 dollars in proceeds.\n[Flint-recon] Store Flint deducts 600 dollars for recon.\n[Flint-fees] Store Flint deducts 43,000 cents for fees.\n[Flint-proceeds] Store Flint expects 20,100 dollars in proceeds.",
+        "question": "Store Iris, offer 17,570 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1782000,
+          "offer_cents": 1757000,
+          "action": "accept",
+          "margin_cents": 25000,
+          "clauses": [
+            "Iris-fees",
+            "Iris-recon",
+            "Iris-contribution",
+            "Iris-proceeds"
+          ],
+          "operands_cents": [
+            -43000,
+            -60000,
+            -125000,
+            2010000
+          ],
+          "rationale": "The signed clauses total 1782000 cents. The offer is 1757000 cents.",
+          "evidence": [
+            "[Iris-fees] Store Iris deducts 43,000 cents for fees.",
+            "[Iris-recon] Store Iris deducts 600 dollars for recon.",
+            "[Iris-contribution] Store Iris requires 125,000 cents for contribution.",
+            "[Iris-proceeds] Store Iris expects 20,100 dollars in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 0,
+        "q": 1,
+        "doc": "[Iris-fees] Store Iris deducts 43,000 cents for fees.\n[Flint-contribution] Store Flint requires 125,000 cents for contribution.\n[Iris-recon] Store Iris deducts 600 dollars for recon.\n[Iris-contribution] Store Iris requires 125,000 cents for contribution.\n[Iris-proceeds] Store Iris expects 20,100 dollars in proceeds.\n[Flint-recon] Store Flint deducts 600 dollars for recon.\n[Flint-fees] Store Flint deducts 43,000 cents for fees.\n[Flint-proceeds] Store Flint expects 20,100 dollars in proceeds.",
+        "question": "Store Flint, offer 20,100 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1782000,
+          "offer_cents": 2010000,
+          "action": "decline",
+          "margin_cents": -228000,
+          "clauses": [
+            "Flint-contribution",
+            "Flint-recon",
+            "Flint-fees",
+            "Flint-proceeds"
+          ],
+          "operands_cents": [
+            -125000,
+            -60000,
+            -43000,
+            2010000
+          ],
+          "rationale": "The signed clauses total 1782000 cents. The offer is 2010000 cents.",
+          "evidence": [
+            "[Flint-contribution] Store Flint requires 125,000 cents for contribution.",
+            "[Flint-recon] Store Flint deducts 600 dollars for recon.",
+            "[Flint-fees] Store Flint deducts 43,000 cents for fees.",
+            "[Flint-proceeds] Store Flint expects 20,100 dollars in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 0,
+        "doc": "[Flint-recon] Store Flint deducts 600 dollars for recon.\n[Flint-fees] Store Flint deducts 43,000 cents for fees.\n[Iris-transport] Store Iris deducts 500 dollars for transport.\n[Iris-fees] Store Iris deducts 43,000 cents for fees.\n[Flint-contribution] Store Flint requires 125,000 cents for contribution.\n[Flint-proceeds] Store Flint expects 20,100 dollars in proceeds.\n[Iris-recon] Store Iris deducts 600 dollars for recon.\n[Iris-contribution] Store Iris requires 125,000 cents for contribution.\n[Iris-proceeds] Store Iris expects 20,100 dollars in proceeds.",
+        "question": "Store Iris, offer 17,570 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1732000,
+          "offer_cents": 1757000,
+          "action": "decline",
+          "margin_cents": -25000,
+          "clauses": [
+            "Iris-transport",
+            "Iris-fees",
+            "Iris-recon",
+            "Iris-contribution",
+            "Iris-proceeds"
+          ],
+          "operands_cents": [
+            -50000,
+            -43000,
+            -60000,
+            -125000,
+            2010000
+          ],
+          "rationale": "The signed clauses total 1732000 cents. The offer is 1757000 cents.",
+          "evidence": [
+            "[Iris-transport] Store Iris deducts 500 dollars for transport.",
+            "[Iris-fees] Store Iris deducts 43,000 cents for fees.",
+            "[Iris-recon] Store Iris deducts 600 dollars for recon.",
+            "[Iris-contribution] Store Iris requires 125,000 cents for contribution.",
+            "[Iris-proceeds] Store Iris expects 20,100 dollars in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 1,
+        "doc": "[Flint-recon] Store Flint deducts 600 dollars for recon.\n[Flint-fees] Store Flint deducts 43,000 cents for fees.\n[Iris-transport] Store Iris deducts 500 dollars for transport.\n[Iris-fees] Store Iris deducts 43,000 cents for fees.\n[Flint-contribution] Store Flint requires 125,000 cents for contribution.\n[Flint-proceeds] Store Flint expects 20,100 dollars in proceeds.\n[Iris-recon] Store Iris deducts 600 dollars for recon.\n[Iris-contribution] Store Iris requires 125,000 cents for contribution.\n[Iris-proceeds] Store Iris expects 20,100 dollars in proceeds.",
+        "question": "Store Flint, offer 20,100 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1782000,
+          "offer_cents": 2010000,
+          "action": "decline",
+          "margin_cents": -228000,
+          "clauses": [
+            "Flint-recon",
+            "Flint-fees",
+            "Flint-contribution",
+            "Flint-proceeds"
+          ],
+          "operands_cents": [
+            -60000,
+            -43000,
+            -125000,
+            2010000
+          ],
+          "rationale": "The signed clauses total 1782000 cents. The offer is 2010000 cents.",
+          "evidence": [
+            "[Flint-recon] Store Flint deducts 600 dollars for recon.",
+            "[Flint-fees] Store Flint deducts 43,000 cents for fees.",
+            "[Flint-contribution] Store Flint requires 125,000 cents for contribution.",
+            "[Flint-proceeds] Store Flint expects 20,100 dollars in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "rows": [
+      {
+        "edition": 0,
+        "q": 0,
+        "doc": "[Flint-recon] Store Flint deducts 73,000 cents for recon.\n[North-fees] Store North deducts 400 dollars for fees.\n[North-contribution] Store North requires 1,500 dollars for contribution.\n[Flint-fees] Store Flint deducts 400 dollars for fees.\n[Flint-proceeds] Store Flint expects 1,900,000 cents in proceeds.\n[Flint-contribution] Store Flint requires 1,500 dollars for contribution.\n[North-proceeds] Store North expects 1,900,000 cents in proceeds.\n[North-inspection] Store North deducts 70,000 cents for inspection.\n[North-recon] Store North deducts 73,000 cents for recon.",
+        "question": "Store North, offer 16,020 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1567000,
+          "offer_cents": 1602000,
+          "action": "decline",
+          "margin_cents": -35000,
+          "clauses": [
+            "North-fees",
+            "North-contribution",
+            "North-proceeds",
+            "North-inspection",
+            "North-recon"
+          ],
+          "operands_cents": [
+            -40000,
+            -150000,
+            1900000,
+            -70000,
+            -73000
+          ],
+          "rationale": "The signed clauses total 1567000 cents. The offer is 1602000 cents.",
+          "evidence": [
+            "[North-fees] Store North deducts 400 dollars for fees.",
+            "[North-contribution] Store North requires 1,500 dollars for contribution.",
+            "[North-proceeds] Store North expects 1,900,000 cents in proceeds.",
+            "[North-inspection] Store North deducts 70,000 cents for inspection.",
+            "[North-recon] Store North deducts 73,000 cents for recon."
+          ]
+        },
+        "same_number_different_clause": true
+      },
+      {
+        "edition": 0,
+        "q": 1,
+        "doc": "[Flint-recon] Store Flint deducts 73,000 cents for recon.\n[North-fees] Store North deducts 400 dollars for fees.\n[North-contribution] Store North requires 1,500 dollars for contribution.\n[Flint-fees] Store Flint deducts 400 dollars for fees.\n[Flint-proceeds] Store Flint expects 1,900,000 cents in proceeds.\n[Flint-contribution] Store Flint requires 1,500 dollars for contribution.\n[North-proceeds] Store North expects 1,900,000 cents in proceeds.\n[North-inspection] Store North deducts 70,000 cents for inspection.\n[North-recon] Store North deducts 73,000 cents for recon.",
+        "question": "Store Flint, offer 16,020 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1637000,
+          "offer_cents": 1602000,
+          "action": "accept",
+          "margin_cents": 35000,
+          "clauses": [
+            "Flint-recon",
+            "Flint-fees",
+            "Flint-proceeds",
+            "Flint-contribution"
+          ],
+          "operands_cents": [
+            -73000,
+            -40000,
+            1900000,
+            -150000
+          ],
+          "rationale": "The signed clauses total 1637000 cents. The offer is 1602000 cents.",
+          "evidence": [
+            "[Flint-recon] Store Flint deducts 73,000 cents for recon.",
+            "[Flint-fees] Store Flint deducts 400 dollars for fees.",
+            "[Flint-proceeds] Store Flint expects 1,900,000 cents in proceeds.",
+            "[Flint-contribution] Store Flint requires 1,500 dollars for contribution."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 0,
+        "doc": "[North-fees] Store North deducts 400 dollars for fees.\n[Flint-recon] Store Flint deducts 73,000 cents for recon.\n[Flint-contribution] Store Flint requires 1,500 dollars for contribution.\n[Flint-fees] Store Flint deducts 400 dollars for fees.\n[North-recon] Store North deducts 73,000 cents for recon.\n[North-contribution] Store North requires 1,500 dollars for contribution.\n[Flint-proceeds] Store Flint expects 1,900,000 cents in proceeds.\n[North-proceeds] Store North expects 1,900,000 cents in proceeds.\n[North-transport] Store North deducts 70,000 cents for transport.",
+        "question": "Store North, offer 16,020 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1567000,
+          "offer_cents": 1602000,
+          "action": "decline",
+          "margin_cents": -35000,
+          "clauses": [
+            "North-fees",
+            "North-recon",
+            "North-contribution",
+            "North-proceeds",
+            "North-transport"
+          ],
+          "operands_cents": [
+            -40000,
+            -73000,
+            -150000,
+            1900000,
+            -70000
+          ],
+          "rationale": "The signed clauses total 1567000 cents. The offer is 1602000 cents.",
+          "evidence": [
+            "[North-fees] Store North deducts 400 dollars for fees.",
+            "[North-recon] Store North deducts 73,000 cents for recon.",
+            "[North-contribution] Store North requires 1,500 dollars for contribution.",
+            "[North-proceeds] Store North expects 1,900,000 cents in proceeds.",
+            "[North-transport] Store North deducts 70,000 cents for transport."
+          ]
+        },
+        "same_number_different_clause": true
+      },
+      {
+        "edition": 1,
+        "q": 1,
+        "doc": "[North-fees] Store North deducts 400 dollars for fees.\n[Flint-recon] Store Flint deducts 73,000 cents for recon.\n[Flint-contribution] Store Flint requires 1,500 dollars for contribution.\n[Flint-fees] Store Flint deducts 400 dollars for fees.\n[North-recon] Store North deducts 73,000 cents for recon.\n[North-contribution] Store North requires 1,500 dollars for contribution.\n[Flint-proceeds] Store Flint expects 1,900,000 cents in proceeds.\n[North-proceeds] Store North expects 1,900,000 cents in proceeds.\n[North-transport] Store North deducts 70,000 cents for transport.",
+        "question": "Store Flint, offer 16,020 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1637000,
+          "offer_cents": 1602000,
+          "action": "accept",
+          "margin_cents": 35000,
+          "clauses": [
+            "Flint-recon",
+            "Flint-contribution",
+            "Flint-fees",
+            "Flint-proceeds"
+          ],
+          "operands_cents": [
+            -73000,
+            -150000,
+            -40000,
+            1900000
+          ],
+          "rationale": "The signed clauses total 1637000 cents. The offer is 1602000 cents.",
+          "evidence": [
+            "[Flint-recon] Store Flint deducts 73,000 cents for recon.",
+            "[Flint-contribution] Store Flint requires 1,500 dollars for contribution.",
+            "[Flint-fees] Store Flint deducts 400 dollars for fees.",
+            "[Flint-proceeds] Store Flint expects 1,900,000 cents in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "rows": [
+      {
+        "edition": 0,
+        "q": 0,
+        "doc": "[Flint-contribution] Store Flint requires 175,000 cents for contribution.\n[Iris-proceeds] Store Iris expects 21,000 dollars in proceeds.\n[Iris-recon] Store Iris deducts 620 dollars for recon.\n[Iris-contribution] Store Iris requires 175,000 cents for contribution.\n[Flint-proceeds] Store Flint expects 21,000 dollars in proceeds.\n[Flint-fees] Store Flint deducts 31,000 cents for fees.\n[Flint-transport] Store Flint deducts 500 dollars for transport.\n[Flint-recon] Store Flint deducts 620 dollars for recon.\n[Iris-fees] Store Iris deducts 31,000 cents for fees.",
+        "question": "Store Flint, offer 18,070 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1782000,
+          "offer_cents": 1807000,
+          "action": "decline",
+          "margin_cents": -25000,
+          "clauses": [
+            "Flint-contribution",
+            "Flint-proceeds",
+            "Flint-fees",
+            "Flint-transport",
+            "Flint-recon"
+          ],
+          "operands_cents": [
+            -175000,
+            2100000,
+            -31000,
+            -50000,
+            -62000
+          ],
+          "rationale": "The signed clauses total 1782000 cents. The offer is 1807000 cents.",
+          "evidence": [
+            "[Flint-contribution] Store Flint requires 175,000 cents for contribution.",
+            "[Flint-proceeds] Store Flint expects 21,000 dollars in proceeds.",
+            "[Flint-fees] Store Flint deducts 31,000 cents for fees.",
+            "[Flint-transport] Store Flint deducts 500 dollars for transport.",
+            "[Flint-recon] Store Flint deducts 620 dollars for recon."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 0,
+        "q": 1,
+        "doc": "[Flint-contribution] Store Flint requires 175,000 cents for contribution.\n[Iris-proceeds] Store Iris expects 21,000 dollars in proceeds.\n[Iris-recon] Store Iris deducts 620 dollars for recon.\n[Iris-contribution] Store Iris requires 175,000 cents for contribution.\n[Flint-proceeds] Store Flint expects 21,000 dollars in proceeds.\n[Flint-fees] Store Flint deducts 31,000 cents for fees.\n[Flint-transport] Store Flint deducts 500 dollars for transport.\n[Flint-recon] Store Flint deducts 620 dollars for recon.\n[Iris-fees] Store Iris deducts 31,000 cents for fees.",
+        "question": "Store Iris, offer 21,000 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1832000,
+          "offer_cents": 2100000,
+          "action": "decline",
+          "margin_cents": -268000,
+          "clauses": [
+            "Iris-proceeds",
+            "Iris-recon",
+            "Iris-contribution",
+            "Iris-fees"
+          ],
+          "operands_cents": [
+            2100000,
+            -62000,
+            -175000,
+            -31000
+          ],
+          "rationale": "The signed clauses total 1832000 cents. The offer is 2100000 cents.",
+          "evidence": [
+            "[Iris-proceeds] Store Iris expects 21,000 dollars in proceeds.",
+            "[Iris-recon] Store Iris deducts 620 dollars for recon.",
+            "[Iris-contribution] Store Iris requires 175,000 cents for contribution.",
+            "[Iris-fees] Store Iris deducts 31,000 cents for fees."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 0,
+        "doc": "[Iris-proceeds] Store Iris expects 21,000 dollars in proceeds.\n[Flint-fees] Store Flint deducts 31,000 cents for fees.\n[Iris-contribution] Store Iris requires 175,000 cents for contribution.\n[Iris-recon] Store Iris deducts 620 dollars for recon.\n[Flint-recon] Store Flint deducts 620 dollars for recon.\n[Flint-proceeds] Store Flint expects 21,000 dollars in proceeds.\n[Flint-contribution] Store Flint requires 175,000 cents for contribution.\n[Iris-fees] Store Iris deducts 31,000 cents for fees.",
+        "question": "Store Flint, offer 18,070 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1832000,
+          "offer_cents": 1807000,
+          "action": "accept",
+          "margin_cents": 25000,
+          "clauses": [
+            "Flint-fees",
+            "Flint-recon",
+            "Flint-proceeds",
+            "Flint-contribution"
+          ],
+          "operands_cents": [
+            -31000,
+            -62000,
+            2100000,
+            -175000
+          ],
+          "rationale": "The signed clauses total 1832000 cents. The offer is 1807000 cents.",
+          "evidence": [
+            "[Flint-fees] Store Flint deducts 31,000 cents for fees.",
+            "[Flint-recon] Store Flint deducts 620 dollars for recon.",
+            "[Flint-proceeds] Store Flint expects 21,000 dollars in proceeds.",
+            "[Flint-contribution] Store Flint requires 175,000 cents for contribution."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 1,
+        "doc": "[Iris-proceeds] Store Iris expects 21,000 dollars in proceeds.\n[Flint-fees] Store Flint deducts 31,000 cents for fees.\n[Iris-contribution] Store Iris requires 175,000 cents for contribution.\n[Iris-recon] Store Iris deducts 620 dollars for recon.\n[Flint-recon] Store Flint deducts 620 dollars for recon.\n[Flint-proceeds] Store Flint expects 21,000 dollars in proceeds.\n[Flint-contribution] Store Flint requires 175,000 cents for contribution.\n[Iris-fees] Store Iris deducts 31,000 cents for fees.",
+        "question": "Store Iris, offer 21,000 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1832000,
+          "offer_cents": 2100000,
+          "action": "decline",
+          "margin_cents": -268000,
+          "clauses": [
+            "Iris-proceeds",
+            "Iris-contribution",
+            "Iris-recon",
+            "Iris-fees"
+          ],
+          "operands_cents": [
+            2100000,
+            -175000,
+            -62000,
+            -31000
+          ],
+          "rationale": "The signed clauses total 1832000 cents. The offer is 2100000 cents.",
+          "evidence": [
+            "[Iris-proceeds] Store Iris expects 21,000 dollars in proceeds.",
+            "[Iris-contribution] Store Iris requires 175,000 cents for contribution.",
+            "[Iris-recon] Store Iris deducts 620 dollars for recon.",
+            "[Iris-fees] Store Iris deducts 31,000 cents for fees."
+          ]
+        },
+        "same_number_different_clause": false
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "rows": [
+      {
+        "edition": 0,
+        "q": 0,
+        "doc": "[Ilex-transport] Store Ilex deducts 70,000 cents for transport.\n[Iris-contribution] Store Iris requires 1,780 dollars for contribution.\n[Ilex-contribution] Store Ilex requires 1,780 dollars for contribution.\n[Iris-recon] Store Iris deducts 95,000 cents for recon.\n[Iris-proceeds] Store Iris expects 1,850,000 cents in proceeds.\n[Ilex-recon] Store Ilex deducts 95,000 cents for recon.\n[Ilex-proceeds] Store Ilex expects 1,850,000 cents in proceeds.\n[Ilex-fees] Store Ilex deducts 240 dollars for fees.\n[Iris-fees] Store Iris deducts 240 dollars for fees.",
+        "question": "Store Ilex, offer 15,180 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1483000,
+          "offer_cents": 1518000,
+          "action": "decline",
+          "margin_cents": -35000,
+          "clauses": [
+            "Ilex-transport",
+            "Ilex-contribution",
+            "Ilex-recon",
+            "Ilex-proceeds",
+            "Ilex-fees"
+          ],
+          "operands_cents": [
+            -70000,
+            -178000,
+            -95000,
+            1850000,
+            -24000
+          ],
+          "rationale": "The signed clauses total 1483000 cents. The offer is 1518000 cents.",
+          "evidence": [
+            "[Ilex-transport] Store Ilex deducts 70,000 cents for transport.",
+            "[Ilex-contribution] Store Ilex requires 1,780 dollars for contribution.",
+            "[Ilex-recon] Store Ilex deducts 95,000 cents for recon.",
+            "[Ilex-proceeds] Store Ilex expects 1,850,000 cents in proceeds.",
+            "[Ilex-fees] Store Ilex deducts 240 dollars for fees."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 0,
+        "q": 1,
+        "doc": "[Ilex-transport] Store Ilex deducts 70,000 cents for transport.\n[Iris-contribution] Store Iris requires 1,780 dollars for contribution.\n[Ilex-contribution] Store Ilex requires 1,780 dollars for contribution.\n[Iris-recon] Store Iris deducts 95,000 cents for recon.\n[Iris-proceeds] Store Iris expects 1,850,000 cents in proceeds.\n[Ilex-recon] Store Ilex deducts 95,000 cents for recon.\n[Ilex-proceeds] Store Ilex expects 1,850,000 cents in proceeds.\n[Ilex-fees] Store Ilex deducts 240 dollars for fees.\n[Iris-fees] Store Iris deducts 240 dollars for fees.",
+        "question": "Store Iris, offer 15,180 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1553000,
+          "offer_cents": 1518000,
+          "action": "accept",
+          "margin_cents": 35000,
+          "clauses": [
+            "Iris-contribution",
+            "Iris-recon",
+            "Iris-proceeds",
+            "Iris-fees"
+          ],
+          "operands_cents": [
+            -178000,
+            -95000,
+            1850000,
+            -24000
+          ],
+          "rationale": "The signed clauses total 1553000 cents. The offer is 1518000 cents.",
+          "evidence": [
+            "[Iris-contribution] Store Iris requires 1,780 dollars for contribution.",
+            "[Iris-recon] Store Iris deducts 95,000 cents for recon.",
+            "[Iris-proceeds] Store Iris expects 1,850,000 cents in proceeds.",
+            "[Iris-fees] Store Iris deducts 240 dollars for fees."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 0,
+        "doc": "[Ilex-fees] Store Ilex deducts 240 dollars for fees.\n[Ilex-recon] Store Ilex deducts 95,000 cents for recon.\n[Iris-contribution] Store Iris requires 1,780 dollars for contribution.\n[Ilex-contribution] Store Ilex requires 1,780 dollars for contribution.\n[Ilex-proceeds] Store Ilex expects 1,850,000 cents in proceeds.\n[Iris-fees] Store Iris deducts 240 dollars for fees.\n[Iris-recon] Store Iris deducts 95,000 cents for recon.\n[Iris-proceeds] Store Iris expects 1,850,000 cents in proceeds.",
+        "question": "Store Ilex, offer 15,180 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1553000,
+          "offer_cents": 1518000,
+          "action": "accept",
+          "margin_cents": 35000,
+          "clauses": [
+            "Ilex-fees",
+            "Ilex-recon",
+            "Ilex-contribution",
+            "Ilex-proceeds"
+          ],
+          "operands_cents": [
+            -24000,
+            -95000,
+            -178000,
+            1850000
+          ],
+          "rationale": "The signed clauses total 1553000 cents. The offer is 1518000 cents.",
+          "evidence": [
+            "[Ilex-fees] Store Ilex deducts 240 dollars for fees.",
+            "[Ilex-recon] Store Ilex deducts 95,000 cents for recon.",
+            "[Ilex-contribution] Store Ilex requires 1,780 dollars for contribution.",
+            "[Ilex-proceeds] Store Ilex expects 1,850,000 cents in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 1,
+        "doc": "[Ilex-fees] Store Ilex deducts 240 dollars for fees.\n[Ilex-recon] Store Ilex deducts 95,000 cents for recon.\n[Iris-contribution] Store Iris requires 1,780 dollars for contribution.\n[Ilex-contribution] Store Ilex requires 1,780 dollars for contribution.\n[Ilex-proceeds] Store Ilex expects 1,850,000 cents in proceeds.\n[Iris-fees] Store Iris deducts 240 dollars for fees.\n[Iris-recon] Store Iris deducts 95,000 cents for recon.\n[Iris-proceeds] Store Iris expects 1,850,000 cents in proceeds.",
+        "question": "Store Iris, offer 15,180 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1553000,
+          "offer_cents": 1518000,
+          "action": "accept",
+          "margin_cents": 35000,
+          "clauses": [
+            "Iris-contribution",
+            "Iris-fees",
+            "Iris-recon",
+            "Iris-proceeds"
+          ],
+          "operands_cents": [
+            -178000,
+            -24000,
+            -95000,
+            1850000
+          ],
+          "rationale": "The signed clauses total 1553000 cents. The offer is 1518000 cents.",
+          "evidence": [
+            "[Iris-contribution] Store Iris requires 1,780 dollars for contribution.",
+            "[Iris-fees] Store Iris deducts 240 dollars for fees.",
+            "[Iris-recon] Store Iris deducts 95,000 cents for recon.",
+            "[Iris-proceeds] Store Iris expects 1,850,000 cents in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "rows": [
+      {
+        "edition": 0,
+        "q": 0,
+        "doc": "[Sable-fees] Store Sable deducts 42,000 cents for fees.\n[Sable-recon] Store Sable deducts 810 dollars for recon.\n[Ilex-proceeds] Store Ilex expects 20,300 dollars in proceeds.\n[Sable-proceeds] Store Sable expects 20,300 dollars in proceeds.\n[Ilex-fees] Store Ilex deducts 42,000 cents for fees.\n[Ilex-recon] Store Ilex deducts 810 dollars for recon.\n[Sable-contribution] Store Sable requires 174,000 cents for contribution.\n[Ilex-contribution] Store Ilex requires 174,000 cents for contribution.",
+        "question": "Store Ilex, offer 16,980 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1733000,
+          "offer_cents": 1698000,
+          "action": "accept",
+          "margin_cents": 35000,
+          "clauses": [
+            "Ilex-proceeds",
+            "Ilex-fees",
+            "Ilex-recon",
+            "Ilex-contribution"
+          ],
+          "operands_cents": [
+            2030000,
+            -42000,
+            -81000,
+            -174000
+          ],
+          "rationale": "The signed clauses total 1733000 cents. The offer is 1698000 cents.",
+          "evidence": [
+            "[Ilex-proceeds] Store Ilex expects 20,300 dollars in proceeds.",
+            "[Ilex-fees] Store Ilex deducts 42,000 cents for fees.",
+            "[Ilex-recon] Store Ilex deducts 810 dollars for recon.",
+            "[Ilex-contribution] Store Ilex requires 174,000 cents for contribution."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 0,
+        "q": 1,
+        "doc": "[Sable-fees] Store Sable deducts 42,000 cents for fees.\n[Sable-recon] Store Sable deducts 810 dollars for recon.\n[Ilex-proceeds] Store Ilex expects 20,300 dollars in proceeds.\n[Sable-proceeds] Store Sable expects 20,300 dollars in proceeds.\n[Ilex-fees] Store Ilex deducts 42,000 cents for fees.\n[Ilex-recon] Store Ilex deducts 810 dollars for recon.\n[Sable-contribution] Store Sable requires 174,000 cents for contribution.\n[Ilex-contribution] Store Ilex requires 174,000 cents for contribution.",
+        "question": "Store Sable, offer 20,300 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1733000,
+          "offer_cents": 2030000,
+          "action": "decline",
+          "margin_cents": -297000,
+          "clauses": [
+            "Sable-fees",
+            "Sable-recon",
+            "Sable-proceeds",
+            "Sable-contribution"
+          ],
+          "operands_cents": [
+            -42000,
+            -81000,
+            2030000,
+            -174000
+          ],
+          "rationale": "The signed clauses total 1733000 cents. The offer is 2030000 cents.",
+          "evidence": [
+            "[Sable-fees] Store Sable deducts 42,000 cents for fees.",
+            "[Sable-recon] Store Sable deducts 810 dollars for recon.",
+            "[Sable-proceeds] Store Sable expects 20,300 dollars in proceeds.",
+            "[Sable-contribution] Store Sable requires 174,000 cents for contribution."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 0,
+        "doc": "[Sable-recon] Store Sable deducts 810 dollars for recon.\n[Sable-contribution] Store Sable requires 174,000 cents for contribution.\n[Ilex-proceeds] Store Ilex expects 20,300 dollars in proceeds.\n[Ilex-fees] Store Ilex deducts 42,000 cents for fees.\n[Sable-proceeds] Store Sable expects 20,300 dollars in proceeds.\n[Sable-fees] Store Sable deducts 42,000 cents for fees.\n[Ilex-contribution] Store Ilex requires 174,000 cents for contribution.\n[Ilex-recon] Store Ilex deducts 810 dollars for recon.\n[Ilex-transport] Store Ilex deducts 700 dollars for transport.",
+        "question": "Store Ilex, offer 16,980 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1663000,
+          "offer_cents": 1698000,
+          "action": "decline",
+          "margin_cents": -35000,
+          "clauses": [
+            "Ilex-proceeds",
+            "Ilex-fees",
+            "Ilex-contribution",
+            "Ilex-recon",
+            "Ilex-transport"
+          ],
+          "operands_cents": [
+            2030000,
+            -42000,
+            -174000,
+            -81000,
+            -70000
+          ],
+          "rationale": "The signed clauses total 1663000 cents. The offer is 1698000 cents.",
+          "evidence": [
+            "[Ilex-proceeds] Store Ilex expects 20,300 dollars in proceeds.",
+            "[Ilex-fees] Store Ilex deducts 42,000 cents for fees.",
+            "[Ilex-contribution] Store Ilex requires 174,000 cents for contribution.",
+            "[Ilex-recon] Store Ilex deducts 810 dollars for recon.",
+            "[Ilex-transport] Store Ilex deducts 700 dollars for transport."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 1,
+        "doc": "[Sable-recon] Store Sable deducts 810 dollars for recon.\n[Sable-contribution] Store Sable requires 174,000 cents for contribution.\n[Ilex-proceeds] Store Ilex expects 20,300 dollars in proceeds.\n[Ilex-fees] Store Ilex deducts 42,000 cents for fees.\n[Sable-proceeds] Store Sable expects 20,300 dollars in proceeds.\n[Sable-fees] Store Sable deducts 42,000 cents for fees.\n[Ilex-contribution] Store Ilex requires 174,000 cents for contribution.\n[Ilex-recon] Store Ilex deducts 810 dollars for recon.\n[Ilex-transport] Store Ilex deducts 700 dollars for transport.",
+        "question": "Store Sable, offer 20,300 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1733000,
+          "offer_cents": 2030000,
+          "action": "decline",
+          "margin_cents": -297000,
+          "clauses": [
+            "Sable-recon",
+            "Sable-contribution",
+            "Sable-proceeds",
+            "Sable-fees"
+          ],
+          "operands_cents": [
+            -81000,
+            -174000,
+            2030000,
+            -42000
+          ],
+          "rationale": "The signed clauses total 1733000 cents. The offer is 2030000 cents.",
+          "evidence": [
+            "[Sable-recon] Store Sable deducts 810 dollars for recon.",
+            "[Sable-contribution] Store Sable requires 174,000 cents for contribution.",
+            "[Sable-proceeds] Store Sable expects 20,300 dollars in proceeds.",
+            "[Sable-fees] Store Sable deducts 42,000 cents for fees."
+          ]
+        },
+        "same_number_different_clause": false
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "rows": [
+      {
+        "edition": 0,
+        "q": 0,
+        "doc": "[Iris-recon] Store Iris deducts 124,000 cents for recon.\n[Flint-recon] Store Flint deducts 124,000 cents for recon.\n[Flint-fees] Store Flint deducts 280 dollars for fees.\n[Iris-inspection] Store Iris deducts 80,000 cents for inspection.\n[Flint-contribution] Store Flint requires 1,210 dollars for contribution.\n[Iris-proceeds] Store Iris expects 1,730,000 cents in proceeds.\n[Iris-fees] Store Iris deducts 280 dollars for fees.\n[Flint-proceeds] Store Flint expects 1,730,000 cents in proceeds.\n[Iris-contribution] Store Iris requires 1,210 dollars for contribution.",
+        "question": "Store Iris, offer 14,170 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1377000,
+          "offer_cents": 1417000,
+          "action": "decline",
+          "margin_cents": -40000,
+          "clauses": [
+            "Iris-recon",
+            "Iris-inspection",
+            "Iris-proceeds",
+            "Iris-fees",
+            "Iris-contribution"
+          ],
+          "operands_cents": [
+            -124000,
+            -80000,
+            1730000,
+            -28000,
+            -121000
+          ],
+          "rationale": "The signed clauses total 1377000 cents. The offer is 1417000 cents.",
+          "evidence": [
+            "[Iris-recon] Store Iris deducts 124,000 cents for recon.",
+            "[Iris-inspection] Store Iris deducts 80,000 cents for inspection.",
+            "[Iris-proceeds] Store Iris expects 1,730,000 cents in proceeds.",
+            "[Iris-fees] Store Iris deducts 280 dollars for fees.",
+            "[Iris-contribution] Store Iris requires 1,210 dollars for contribution."
+          ]
+        },
+        "same_number_different_clause": true
+      },
+      {
+        "edition": 0,
+        "q": 1,
+        "doc": "[Iris-recon] Store Iris deducts 124,000 cents for recon.\n[Flint-recon] Store Flint deducts 124,000 cents for recon.\n[Flint-fees] Store Flint deducts 280 dollars for fees.\n[Iris-inspection] Store Iris deducts 80,000 cents for inspection.\n[Flint-contribution] Store Flint requires 1,210 dollars for contribution.\n[Iris-proceeds] Store Iris expects 1,730,000 cents in proceeds.\n[Iris-fees] Store Iris deducts 280 dollars for fees.\n[Flint-proceeds] Store Flint expects 1,730,000 cents in proceeds.\n[Iris-contribution] Store Iris requires 1,210 dollars for contribution.",
+        "question": "Store Flint, offer 14,170 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1457000,
+          "offer_cents": 1417000,
+          "action": "accept",
+          "margin_cents": 40000,
+          "clauses": [
+            "Flint-recon",
+            "Flint-fees",
+            "Flint-contribution",
+            "Flint-proceeds"
+          ],
+          "operands_cents": [
+            -124000,
+            -28000,
+            -121000,
+            1730000
+          ],
+          "rationale": "The signed clauses total 1457000 cents. The offer is 1417000 cents.",
+          "evidence": [
+            "[Flint-recon] Store Flint deducts 124,000 cents for recon.",
+            "[Flint-fees] Store Flint deducts 280 dollars for fees.",
+            "[Flint-contribution] Store Flint requires 1,210 dollars for contribution.",
+            "[Flint-proceeds] Store Flint expects 1,730,000 cents in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      },
+      {
+        "edition": 1,
+        "q": 0,
+        "doc": "[Iris-transport] Store Iris deducts 80,000 cents for transport.\n[Flint-recon] Store Flint deducts 124,000 cents for recon.\n[Iris-fees] Store Iris deducts 280 dollars for fees.\n[Iris-proceeds] Store Iris expects 1,730,000 cents in proceeds.\n[Flint-fees] Store Flint deducts 280 dollars for fees.\n[Flint-contribution] Store Flint requires 1,210 dollars for contribution.\n[Iris-recon] Store Iris deducts 124,000 cents for recon.\n[Iris-contribution] Store Iris requires 1,210 dollars for contribution.\n[Flint-proceeds] Store Flint expects 1,730,000 cents in proceeds.",
+        "question": "Store Iris, offer 14,170 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1377000,
+          "offer_cents": 1417000,
+          "action": "decline",
+          "margin_cents": -40000,
+          "clauses": [
+            "Iris-transport",
+            "Iris-fees",
+            "Iris-proceeds",
+            "Iris-recon",
+            "Iris-contribution"
+          ],
+          "operands_cents": [
+            -80000,
+            -28000,
+            1730000,
+            -124000,
+            -121000
+          ],
+          "rationale": "The signed clauses total 1377000 cents. The offer is 1417000 cents.",
+          "evidence": [
+            "[Iris-transport] Store Iris deducts 80,000 cents for transport.",
+            "[Iris-fees] Store Iris deducts 280 dollars for fees.",
+            "[Iris-proceeds] Store Iris expects 1,730,000 cents in proceeds.",
+            "[Iris-recon] Store Iris deducts 124,000 cents for recon.",
+            "[Iris-contribution] Store Iris requires 1,210 dollars for contribution."
+          ]
+        },
+        "same_number_different_clause": true
+      },
+      {
+        "edition": 1,
+        "q": 1,
+        "doc": "[Iris-transport] Store Iris deducts 80,000 cents for transport.\n[Flint-recon] Store Flint deducts 124,000 cents for recon.\n[Iris-fees] Store Iris deducts 280 dollars for fees.\n[Iris-proceeds] Store Iris expects 1,730,000 cents in proceeds.\n[Flint-fees] Store Flint deducts 280 dollars for fees.\n[Flint-contribution] Store Flint requires 1,210 dollars for contribution.\n[Iris-recon] Store Iris deducts 124,000 cents for recon.\n[Iris-contribution] Store Iris requires 1,210 dollars for contribution.\n[Flint-proceeds] Store Flint expects 1,730,000 cents in proceeds.",
+        "question": "Store Flint, offer 14,170 dollars. Give one JSON object with cap in whole dollars, decision accept or decline, all supporting clause IDs, and a brief rationale. Use keys cap, decision, clauses, rationale.",
+        "gold": {
+          "cap_cents": 1457000,
+          "offer_cents": 1417000,
+          "action": "accept",
+          "margin_cents": 40000,
+          "clauses": [
+            "Flint-recon",
+            "Flint-fees",
+            "Flint-contribution",
+            "Flint-proceeds"
+          ],
+          "operands_cents": [
+            -124000,
+            -28000,
+            -121000,
+            1730000
+          ],
+          "rationale": "The signed clauses total 1457000 cents. The offer is 1417000 cents.",
+          "evidence": [
+            "[Flint-recon] Store Flint deducts 124,000 cents for recon.",
+            "[Flint-fees] Store Flint deducts 280 dollars for fees.",
+            "[Flint-contribution] Store Flint requires 1,210 dollars for contribution.",
+            "[Flint-proceeds] Store Flint expects 1,730,000 cents in proceeds."
+          ]
+        },
+        "same_number_different_clause": false
+      }
+    ]
+  }
+]

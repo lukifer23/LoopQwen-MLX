@@ -1,0 +1,642 @@
+[
+  {
+    "world": 2000,
+    "edition": 0,
+    "query": 0,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Cedar','spools',8)\nINSERT INTO fee VALUES('spools',3)\nINSERT INTO orders VALUES('Birch','trays',5)\nINSERT INTO fee VALUES('trays',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+1 WHERE store='Cedar'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+2 WHERE item='spools'\nROLLBACK TO fee_review\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Cedar'\nReturn the integer.\nAnswer:",
+    "gold": "12",
+    "initial": "11",
+    "execution_seconds": 8.666997018735856e-06
+  },
+  {
+    "world": 2000,
+    "edition": 0,
+    "query": 1,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Cedar','spools',8)\nINSERT INTO fee VALUES('spools',3)\nINSERT INTO orders VALUES('Birch','trays',5)\nINSERT INTO fee VALUES('trays',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+1 WHERE store='Cedar'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+2 WHERE item='spools'\nROLLBACK TO fee_review\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "8",
+    "initial": "8",
+    "execution_seconds": 2.3329994291998446e-06
+  },
+  {
+    "world": 2000,
+    "edition": 1,
+    "query": 0,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Cedar','spools',8)\nINSERT INTO fee VALUES('spools',3)\nINSERT INTO orders VALUES('Birch','trays',5)\nINSERT INTO fee VALUES('trays',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+1 WHERE store='Cedar'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+2 WHERE item='spools'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Cedar'\nReturn the integer.\nAnswer:",
+    "gold": "14",
+    "initial": "11",
+    "execution_seconds": 8.499999239575118e-06
+  },
+  {
+    "world": 2000,
+    "edition": 1,
+    "query": 1,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Cedar','spools',8)\nINSERT INTO fee VALUES('spools',3)\nINSERT INTO orders VALUES('Birch','trays',5)\nINSERT INTO fee VALUES('trays',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+1 WHERE store='Cedar'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+2 WHERE item='spools'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "8",
+    "initial": "8",
+    "execution_seconds": 2.1669984562322497e-06
+  },
+  {
+    "world": 2001,
+    "edition": 0,
+    "query": 0,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','hooks',7)\nINSERT INTO fee VALUES('hooks',1)\nINSERT INTO orders VALUES('Birch','trays',13)\nINSERT INTO fee VALUES('trays',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+1 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+2 WHERE item='hooks'\nRELEASE fee_review\nROLLBACK TO review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Maple'\nReturn the integer.\nAnswer:",
+    "gold": "8",
+    "initial": "8",
+    "execution_seconds": 8.540999260731041e-06
+  },
+  {
+    "world": 2001,
+    "edition": 0,
+    "query": 1,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','hooks',7)\nINSERT INTO fee VALUES('hooks',1)\nINSERT INTO orders VALUES('Birch','trays',13)\nINSERT INTO fee VALUES('trays',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+1 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+2 WHERE item='hooks'\nRELEASE fee_review\nROLLBACK TO review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "16",
+    "initial": "16",
+    "execution_seconds": 2.249998942716047e-06
+  },
+  {
+    "world": 2001,
+    "edition": 1,
+    "query": 0,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','hooks',7)\nINSERT INTO fee VALUES('hooks',1)\nINSERT INTO orders VALUES('Birch','trays',13)\nINSERT INTO fee VALUES('trays',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+1 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+2 WHERE item='hooks'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Maple'\nReturn the integer.\nAnswer:",
+    "gold": "11",
+    "initial": "8",
+    "execution_seconds": 8.541999704902992e-06
+  },
+  {
+    "world": 2001,
+    "edition": 1,
+    "query": 1,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','hooks',7)\nINSERT INTO fee VALUES('hooks',1)\nINSERT INTO orders VALUES('Birch','trays',13)\nINSERT INTO fee VALUES('trays',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+1 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+2 WHERE item='hooks'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "16",
+    "initial": "16",
+    "execution_seconds": 2.291999408043921e-06
+  },
+  {
+    "world": 2002,
+    "edition": 0,
+    "query": 0,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Cedar','rollers',15)\nINSERT INTO fee VALUES('rollers',3)\nINSERT INTO orders VALUES('Birch','latches',8)\nINSERT INTO fee VALUES('latches',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Cedar'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='rollers'\nROLLBACK TO fee_review\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Cedar'\nReturn the integer.\nAnswer:",
+    "gold": "17",
+    "initial": "18",
+    "execution_seconds": 8.792001608526334e-06
+  },
+  {
+    "world": 2002,
+    "edition": 0,
+    "query": 1,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Cedar','rollers',15)\nINSERT INTO fee VALUES('rollers',3)\nINSERT INTO orders VALUES('Birch','latches',8)\nINSERT INTO fee VALUES('latches',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Cedar'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='rollers'\nROLLBACK TO fee_review\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "9",
+    "initial": "9",
+    "execution_seconds": 2.415999915683642e-06
+  },
+  {
+    "world": 2002,
+    "edition": 1,
+    "query": 0,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Cedar','rollers',15)\nINSERT INTO fee VALUES('rollers',3)\nINSERT INTO orders VALUES('Birch','latches',8)\nINSERT INTO fee VALUES('latches',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Cedar'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='rollers'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Cedar'\nReturn the integer.\nAnswer:",
+    "gold": "15",
+    "initial": "18",
+    "execution_seconds": 8.499999239575118e-06
+  },
+  {
+    "world": 2002,
+    "edition": 1,
+    "query": 1,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Cedar','rollers',15)\nINSERT INTO fee VALUES('rollers',3)\nINSERT INTO orders VALUES('Birch','latches',8)\nINSERT INTO fee VALUES('latches',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Cedar'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='rollers'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "9",
+    "initial": "9",
+    "execution_seconds": 2.2909989638719708e-06
+  },
+  {
+    "world": 2003,
+    "edition": 0,
+    "query": 0,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','trays',8)\nINSERT INTO fee VALUES('trays',3)\nINSERT INTO orders VALUES('Birch','hooks',14)\nINSERT INTO fee VALUES('hooks',2)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='trays'\nRELEASE fee_review\nROLLBACK TO review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Maple'\nReturn the integer.\nAnswer:",
+    "gold": "11",
+    "initial": "11",
+    "execution_seconds": 8.666997018735856e-06
+  },
+  {
+    "world": 2003,
+    "edition": 0,
+    "query": 1,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','trays',8)\nINSERT INTO fee VALUES('trays',3)\nINSERT INTO orders VALUES('Birch','hooks',14)\nINSERT INTO fee VALUES('hooks',2)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='trays'\nRELEASE fee_review\nROLLBACK TO review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "16",
+    "initial": "16",
+    "execution_seconds": 2.3749998945277184e-06
+  },
+  {
+    "world": 2003,
+    "edition": 1,
+    "query": 0,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','trays',8)\nINSERT INTO fee VALUES('trays',3)\nINSERT INTO orders VALUES('Birch','hooks',14)\nINSERT INTO fee VALUES('hooks',2)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='trays'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Maple'\nReturn the integer.\nAnswer:",
+    "gold": "8",
+    "initial": "11",
+    "execution_seconds": 8.250000973930582e-06
+  },
+  {
+    "world": 2003,
+    "edition": 1,
+    "query": 1,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','trays',8)\nINSERT INTO fee VALUES('trays',3)\nINSERT INTO orders VALUES('Birch','hooks',14)\nINSERT INTO fee VALUES('hooks',2)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='trays'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "16",
+    "initial": "16",
+    "execution_seconds": 2.2909989638719708e-06
+  },
+  {
+    "world": 2004,
+    "edition": 0,
+    "query": 0,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Oak','rollers',4)\nINSERT INTO fee VALUES('rollers',1)\nINSERT INTO orders VALUES('Elm','latches',15)\nINSERT INTO fee VALUES('latches',2)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Oak'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='rollers'\nROLLBACK TO fee_review\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Oak'\nReturn the integer.\nAnswer:",
+    "gold": "4",
+    "initial": "5",
+    "execution_seconds": 8.792001608526334e-06
+  },
+  {
+    "world": 2004,
+    "edition": 0,
+    "query": 1,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Oak','rollers',4)\nINSERT INTO fee VALUES('rollers',1)\nINSERT INTO orders VALUES('Elm','latches',15)\nINSERT INTO fee VALUES('latches',2)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Oak'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='rollers'\nROLLBACK TO fee_review\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Elm'\nReturn the integer.\nAnswer:",
+    "gold": "17",
+    "initial": "17",
+    "execution_seconds": 2.3749998945277184e-06
+  },
+  {
+    "world": 2004,
+    "edition": 1,
+    "query": 0,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Oak','rollers',4)\nINSERT INTO fee VALUES('rollers',1)\nINSERT INTO orders VALUES('Elm','latches',15)\nINSERT INTO fee VALUES('latches',2)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Oak'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='rollers'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Oak'\nReturn the integer.\nAnswer:",
+    "gold": "2",
+    "initial": "5",
+    "execution_seconds": 8.625000191386789e-06
+  },
+  {
+    "world": 2004,
+    "edition": 1,
+    "query": 1,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Oak','rollers',4)\nINSERT INTO fee VALUES('rollers',1)\nINSERT INTO orders VALUES('Elm','latches',15)\nINSERT INTO fee VALUES('latches',2)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Oak'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='rollers'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Elm'\nReturn the integer.\nAnswer:",
+    "gold": "17",
+    "initial": "17",
+    "execution_seconds": 2.2080021153669804e-06
+  },
+  {
+    "world": 2005,
+    "edition": 0,
+    "query": 0,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Ash','hooks',13)\nINSERT INTO fee VALUES('hooks',1)\nINSERT INTO orders VALUES('Cedar','spools',8)\nINSERT INTO fee VALUES('spools',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+2 WHERE store='Cedar'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+4 WHERE item='spools'\nRELEASE fee_review\nROLLBACK TO review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Cedar'\nReturn the integer.\nAnswer:",
+    "gold": "11",
+    "initial": "11",
+    "execution_seconds": 8.915998478187248e-06
+  },
+  {
+    "world": 2005,
+    "edition": 0,
+    "query": 1,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Ash','hooks',13)\nINSERT INTO fee VALUES('hooks',1)\nINSERT INTO orders VALUES('Cedar','spools',8)\nINSERT INTO fee VALUES('spools',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+2 WHERE store='Cedar'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+4 WHERE item='spools'\nRELEASE fee_review\nROLLBACK TO review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Ash'\nReturn the integer.\nAnswer:",
+    "gold": "14",
+    "initial": "14",
+    "execution_seconds": 2.459000825183466e-06
+  },
+  {
+    "world": 2005,
+    "edition": 1,
+    "query": 0,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Ash','hooks',13)\nINSERT INTO fee VALUES('hooks',1)\nINSERT INTO orders VALUES('Cedar','spools',8)\nINSERT INTO fee VALUES('spools',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+2 WHERE store='Cedar'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+4 WHERE item='spools'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Cedar'\nReturn the integer.\nAnswer:",
+    "gold": "17",
+    "initial": "11",
+    "execution_seconds": 8.500002877553925e-06
+  },
+  {
+    "world": 2005,
+    "edition": 1,
+    "query": 1,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Ash','hooks',13)\nINSERT INTO fee VALUES('hooks',1)\nINSERT INTO orders VALUES('Cedar','spools',8)\nINSERT INTO fee VALUES('spools',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+2 WHERE store='Cedar'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+4 WHERE item='spools'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Ash'\nReturn the integer.\nAnswer:",
+    "gold": "14",
+    "initial": "14",
+    "execution_seconds": 2.2500025806948543e-06
+  },
+  {
+    "world": 2006,
+    "edition": 0,
+    "query": 0,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','trays',12)\nINSERT INTO fee VALUES('trays',2)\nINSERT INTO orders VALUES('Birch','spools',11)\nINSERT INTO fee VALUES('spools',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='trays'\nROLLBACK TO fee_review\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Maple'\nReturn the integer.\nAnswer:",
+    "gold": "12",
+    "initial": "14",
+    "execution_seconds": 8.791997970547527e-06
+  },
+  {
+    "world": 2006,
+    "edition": 0,
+    "query": 1,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','trays',12)\nINSERT INTO fee VALUES('trays',2)\nINSERT INTO orders VALUES('Birch','spools',11)\nINSERT INTO fee VALUES('spools',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='trays'\nROLLBACK TO fee_review\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "12",
+    "initial": "12",
+    "execution_seconds": 2.291999408043921e-06
+  },
+  {
+    "world": 2006,
+    "edition": 1,
+    "query": 0,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','trays',12)\nINSERT INTO fee VALUES('trays',2)\nINSERT INTO orders VALUES('Birch','spools',11)\nINSERT INTO fee VALUES('spools',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='trays'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Maple'\nReturn the integer.\nAnswer:",
+    "gold": "8",
+    "initial": "14",
+    "execution_seconds": 8.791997970547527e-06
+  },
+  {
+    "world": 2006,
+    "edition": 1,
+    "query": 1,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','trays',12)\nINSERT INTO fee VALUES('trays',2)\nINSERT INTO orders VALUES('Birch','spools',11)\nINSERT INTO fee VALUES('spools',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='trays'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "12",
+    "initial": "12",
+    "execution_seconds": 2.3749998945277184e-06
+  },
+  {
+    "world": 2007,
+    "edition": 0,
+    "query": 0,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','latches',7)\nINSERT INTO fee VALUES('latches',2)\nINSERT INTO orders VALUES('Ash','trays',11)\nINSERT INTO fee VALUES('trays',2)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='latches'\nRELEASE fee_review\nROLLBACK TO review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Maple'\nReturn the integer.\nAnswer:",
+    "gold": "9",
+    "initial": "9",
+    "execution_seconds": 8.666000212542713e-06
+  },
+  {
+    "world": 2007,
+    "edition": 0,
+    "query": 1,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','latches',7)\nINSERT INTO fee VALUES('latches',2)\nINSERT INTO orders VALUES('Ash','trays',11)\nINSERT INTO fee VALUES('trays',2)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='latches'\nRELEASE fee_review\nROLLBACK TO review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Ash'\nReturn the integer.\nAnswer:",
+    "gold": "13",
+    "initial": "13",
+    "execution_seconds": 2.3330030671786517e-06
+  },
+  {
+    "world": 2007,
+    "edition": 1,
+    "query": 0,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','latches',7)\nINSERT INTO fee VALUES('latches',2)\nINSERT INTO orders VALUES('Ash','trays',11)\nINSERT INTO fee VALUES('trays',2)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='latches'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Maple'\nReturn the integer.\nAnswer:",
+    "gold": "3",
+    "initial": "9",
+    "execution_seconds": 8.582999726058915e-06
+  },
+  {
+    "world": 2007,
+    "edition": 1,
+    "query": 1,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','latches',7)\nINSERT INTO fee VALUES('latches',2)\nINSERT INTO orders VALUES('Ash','trays',11)\nINSERT INTO fee VALUES('trays',2)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='latches'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Ash'\nReturn the integer.\nAnswer:",
+    "gold": "13",
+    "initial": "13",
+    "execution_seconds": 2.3330030671786517e-06
+  },
+  {
+    "world": 2008,
+    "edition": 0,
+    "query": 0,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','trays',9)\nINSERT INTO fee VALUES('trays',2)\nINSERT INTO orders VALUES('Ash','rollers',11)\nINSERT INTO fee VALUES('rollers',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+1 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+2 WHERE item='trays'\nROLLBACK TO fee_review\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Maple'\nReturn the integer.\nAnswer:",
+    "gold": "12",
+    "initial": "11",
+    "execution_seconds": 8.41599830891937e-06
+  },
+  {
+    "world": 2008,
+    "edition": 0,
+    "query": 1,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','trays',9)\nINSERT INTO fee VALUES('trays',2)\nINSERT INTO orders VALUES('Ash','rollers',11)\nINSERT INTO fee VALUES('rollers',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+1 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+2 WHERE item='trays'\nROLLBACK TO fee_review\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Ash'\nReturn the integer.\nAnswer:",
+    "gold": "14",
+    "initial": "14",
+    "execution_seconds": 2.249998942716047e-06
+  },
+  {
+    "world": 2008,
+    "edition": 1,
+    "query": 0,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','trays',9)\nINSERT INTO fee VALUES('trays',2)\nINSERT INTO orders VALUES('Ash','rollers',11)\nINSERT INTO fee VALUES('rollers',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+1 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+2 WHERE item='trays'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Maple'\nReturn the integer.\nAnswer:",
+    "gold": "14",
+    "initial": "11",
+    "execution_seconds": 8.957998943515122e-06
+  },
+  {
+    "world": 2008,
+    "edition": 1,
+    "query": 1,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','trays',9)\nINSERT INTO fee VALUES('trays',2)\nINSERT INTO orders VALUES('Ash','rollers',11)\nINSERT INTO fee VALUES('rollers',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+1 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+2 WHERE item='trays'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Ash'\nReturn the integer.\nAnswer:",
+    "gold": "14",
+    "initial": "14",
+    "execution_seconds": 2.458000381011516e-06
+  },
+  {
+    "world": 2009,
+    "edition": 0,
+    "query": 0,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Elm','trays',8)\nINSERT INTO fee VALUES('trays',1)\nINSERT INTO orders VALUES('Birch','hooks',7)\nINSERT INTO fee VALUES('hooks',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+2 WHERE store='Elm'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+4 WHERE item='trays'\nRELEASE fee_review\nROLLBACK TO review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Elm'\nReturn the integer.\nAnswer:",
+    "gold": "9",
+    "initial": "9",
+    "execution_seconds": 8.792001608526334e-06
+  },
+  {
+    "world": 2009,
+    "edition": 0,
+    "query": 1,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Elm','trays',8)\nINSERT INTO fee VALUES('trays',1)\nINSERT INTO orders VALUES('Birch','hooks',7)\nINSERT INTO fee VALUES('hooks',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+2 WHERE store='Elm'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+4 WHERE item='trays'\nRELEASE fee_review\nROLLBACK TO review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "10",
+    "initial": "10",
+    "execution_seconds": 2.5420013116672635e-06
+  },
+  {
+    "world": 2009,
+    "edition": 1,
+    "query": 0,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Elm','trays',8)\nINSERT INTO fee VALUES('trays',1)\nINSERT INTO orders VALUES('Birch','hooks',7)\nINSERT INTO fee VALUES('hooks',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+2 WHERE store='Elm'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+4 WHERE item='trays'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Elm'\nReturn the integer.\nAnswer:",
+    "gold": "15",
+    "initial": "9",
+    "execution_seconds": 8.916998922359198e-06
+  },
+  {
+    "world": 2009,
+    "edition": 1,
+    "query": 1,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Elm','trays',8)\nINSERT INTO fee VALUES('trays',1)\nINSERT INTO orders VALUES('Birch','hooks',7)\nINSERT INTO fee VALUES('hooks',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+2 WHERE store='Elm'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+4 WHERE item='trays'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "10",
+    "initial": "10",
+    "execution_seconds": 2.3329994291998446e-06
+  },
+  {
+    "world": 2010,
+    "edition": 0,
+    "query": 0,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Cedar','spools',11)\nINSERT INTO fee VALUES('spools',2)\nINSERT INTO orders VALUES('Elm','trays',13)\nINSERT INTO fee VALUES('trays',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Elm'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='trays'\nROLLBACK TO fee_review\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Elm'\nReturn the integer.\nAnswer:",
+    "gold": "14",
+    "initial": "16",
+    "execution_seconds": 8.708000677870587e-06
+  },
+  {
+    "world": 2010,
+    "edition": 0,
+    "query": 1,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Cedar','spools',11)\nINSERT INTO fee VALUES('spools',2)\nINSERT INTO orders VALUES('Elm','trays',13)\nINSERT INTO fee VALUES('trays',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Elm'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='trays'\nROLLBACK TO fee_review\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Cedar'\nReturn the integer.\nAnswer:",
+    "gold": "13",
+    "initial": "13",
+    "execution_seconds": 2.3329994291998446e-06
+  },
+  {
+    "world": 2010,
+    "edition": 1,
+    "query": 0,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Cedar','spools',11)\nINSERT INTO fee VALUES('spools',2)\nINSERT INTO orders VALUES('Elm','trays',13)\nINSERT INTO fee VALUES('trays',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Elm'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='trays'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Elm'\nReturn the integer.\nAnswer:",
+    "gold": "10",
+    "initial": "16",
+    "execution_seconds": 8.625000191386789e-06
+  },
+  {
+    "world": 2010,
+    "edition": 1,
+    "query": 1,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Cedar','spools',11)\nINSERT INTO fee VALUES('spools',2)\nINSERT INTO orders VALUES('Elm','trays',13)\nINSERT INTO fee VALUES('trays',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Elm'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='trays'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Cedar'\nReturn the integer.\nAnswer:",
+    "gold": "13",
+    "initial": "13",
+    "execution_seconds": 2.291999408043921e-06
+  },
+  {
+    "world": 2011,
+    "edition": 0,
+    "query": 0,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Cedar','trays',9)\nINSERT INTO fee VALUES('trays',2)\nINSERT INTO orders VALUES('Birch','latches',7)\nINSERT INTO fee VALUES('latches',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Birch'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='latches'\nRELEASE fee_review\nROLLBACK TO review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "10",
+    "initial": "10",
+    "execution_seconds": 8.708000677870587e-06
+  },
+  {
+    "world": 2011,
+    "edition": 0,
+    "query": 1,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Cedar','trays',9)\nINSERT INTO fee VALUES('trays',2)\nINSERT INTO orders VALUES('Birch','latches',7)\nINSERT INTO fee VALUES('latches',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Birch'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='latches'\nRELEASE fee_review\nROLLBACK TO review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Cedar'\nReturn the integer.\nAnswer:",
+    "gold": "11",
+    "initial": "11",
+    "execution_seconds": 2.3749998945277184e-06
+  },
+  {
+    "world": 2011,
+    "edition": 1,
+    "query": 0,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Cedar','trays',9)\nINSERT INTO fee VALUES('trays',2)\nINSERT INTO orders VALUES('Birch','latches',7)\nINSERT INTO fee VALUES('latches',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Birch'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='latches'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "4",
+    "initial": "10",
+    "execution_seconds": 8.625000191386789e-06
+  },
+  {
+    "world": 2011,
+    "edition": 1,
+    "query": 1,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Cedar','trays',9)\nINSERT INTO fee VALUES('trays',2)\nINSERT INTO orders VALUES('Birch','latches',7)\nINSERT INTO fee VALUES('latches',3)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Birch'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='latches'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Cedar'\nReturn the integer.\nAnswer:",
+    "gold": "11",
+    "initial": "11",
+    "execution_seconds": 2.3329994291998446e-06
+  },
+  {
+    "world": 2012,
+    "edition": 0,
+    "query": 0,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','latches',10)\nINSERT INTO fee VALUES('latches',1)\nINSERT INTO orders VALUES('Oak','hooks',10)\nINSERT INTO fee VALUES('hooks',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Oak'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='hooks'\nROLLBACK TO fee_review\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Oak'\nReturn the integer.\nAnswer:",
+    "gold": "10",
+    "initial": "11",
+    "execution_seconds": 9.12499672267586e-06
+  },
+  {
+    "world": 2012,
+    "edition": 0,
+    "query": 1,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','latches',10)\nINSERT INTO fee VALUES('latches',1)\nINSERT INTO orders VALUES('Oak','hooks',10)\nINSERT INTO fee VALUES('hooks',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Oak'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='hooks'\nROLLBACK TO fee_review\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Maple'\nReturn the integer.\nAnswer:",
+    "gold": "11",
+    "initial": "11",
+    "execution_seconds": 2.4170003598555923e-06
+  },
+  {
+    "world": 2012,
+    "edition": 1,
+    "query": 0,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','latches',10)\nINSERT INTO fee VALUES('latches',1)\nINSERT INTO orders VALUES('Oak','hooks',10)\nINSERT INTO fee VALUES('hooks',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Oak'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='hooks'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Oak'\nReturn the integer.\nAnswer:",
+    "gold": "8",
+    "initial": "11",
+    "execution_seconds": 8.625000191386789e-06
+  },
+  {
+    "world": 2012,
+    "edition": 1,
+    "query": 1,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','latches',10)\nINSERT INTO fee VALUES('latches',1)\nINSERT INTO orders VALUES('Oak','hooks',10)\nINSERT INTO fee VALUES('hooks',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Oak'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='hooks'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Maple'\nReturn the integer.\nAnswer:",
+    "gold": "11",
+    "initial": "11",
+    "execution_seconds": 2.3329994291998446e-06
+  },
+  {
+    "world": 2013,
+    "edition": 0,
+    "query": 0,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','spools',9)\nINSERT INTO fee VALUES('spools',1)\nINSERT INTO orders VALUES('Cedar','hooks',14)\nINSERT INTO fee VALUES('hooks',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='spools'\nRELEASE fee_review\nROLLBACK TO review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Maple'\nReturn the integer.\nAnswer:",
+    "gold": "10",
+    "initial": "10",
+    "execution_seconds": 8.833001629682258e-06
+  },
+  {
+    "world": 2013,
+    "edition": 0,
+    "query": 1,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','spools',9)\nINSERT INTO fee VALUES('spools',1)\nINSERT INTO orders VALUES('Cedar','hooks',14)\nINSERT INTO fee VALUES('hooks',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='spools'\nRELEASE fee_review\nROLLBACK TO review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Cedar'\nReturn the integer.\nAnswer:",
+    "gold": "15",
+    "initial": "15",
+    "execution_seconds": 2.291002601850778e-06
+  },
+  {
+    "world": 2013,
+    "edition": 1,
+    "query": 0,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','spools',9)\nINSERT INTO fee VALUES('spools',1)\nINSERT INTO orders VALUES('Cedar','hooks',14)\nINSERT INTO fee VALUES('hooks',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='spools'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Maple'\nReturn the integer.\nAnswer:",
+    "gold": "7",
+    "initial": "10",
+    "execution_seconds": 8.667000656714663e-06
+  },
+  {
+    "world": 2013,
+    "edition": 1,
+    "query": 1,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Maple','spools',9)\nINSERT INTO fee VALUES('spools',1)\nINSERT INTO orders VALUES('Cedar','hooks',14)\nINSERT INTO fee VALUES('hooks',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-1 WHERE store='Maple'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-2 WHERE item='spools'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Cedar'\nReturn the integer.\nAnswer:",
+    "gold": "15",
+    "initial": "15",
+    "execution_seconds": 2.2500025806948543e-06
+  },
+  {
+    "world": 2014,
+    "edition": 0,
+    "query": 0,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Birch','spools',14)\nINSERT INTO fee VALUES('spools',2)\nINSERT INTO orders VALUES('Elm','trays',12)\nINSERT INTO fee VALUES('trays',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+1 WHERE store='Elm'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+2 WHERE item='trays'\nROLLBACK TO fee_review\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Elm'\nReturn the integer.\nAnswer:",
+    "gold": "14",
+    "initial": "13",
+    "execution_seconds": 8.708000677870587e-06
+  },
+  {
+    "world": 2014,
+    "edition": 0,
+    "query": 1,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Birch','spools',14)\nINSERT INTO fee VALUES('spools',2)\nINSERT INTO orders VALUES('Elm','trays',12)\nINSERT INTO fee VALUES('trays',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+1 WHERE store='Elm'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+2 WHERE item='trays'\nROLLBACK TO fee_review\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "16",
+    "initial": "16",
+    "execution_seconds": 2.3749998945277184e-06
+  },
+  {
+    "world": 2014,
+    "edition": 1,
+    "query": 0,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Birch','spools',14)\nINSERT INTO fee VALUES('spools',2)\nINSERT INTO orders VALUES('Elm','trays',12)\nINSERT INTO fee VALUES('trays',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+1 WHERE store='Elm'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+2 WHERE item='trays'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Elm'\nReturn the integer.\nAnswer:",
+    "gold": "16",
+    "initial": "13",
+    "execution_seconds": 8.625000191386789e-06
+  },
+  {
+    "world": 2014,
+    "edition": 1,
+    "query": 1,
+    "outer": false,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Birch','spools',14)\nINSERT INTO fee VALUES('spools',2)\nINSERT INTO orders VALUES('Elm','trays',12)\nINSERT INTO fee VALUES('trays',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+1 WHERE store='Elm'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+2 WHERE item='trays'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "16",
+    "initial": "16",
+    "execution_seconds": 2.2909989638719708e-06
+  },
+  {
+    "world": 2015,
+    "edition": 0,
+    "query": 0,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Birch','trays',9)\nINSERT INTO fee VALUES('trays',3)\nINSERT INTO orders VALUES('Maple','latches',4)\nINSERT INTO fee VALUES('latches',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Birch'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='trays'\nRELEASE fee_review\nROLLBACK TO review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "12",
+    "initial": "12",
+    "execution_seconds": 8.582999726058915e-06
+  },
+  {
+    "world": 2015,
+    "edition": 0,
+    "query": 1,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Birch','trays',9)\nINSERT INTO fee VALUES('trays',3)\nINSERT INTO orders VALUES('Maple','latches',4)\nINSERT INTO fee VALUES('latches',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Birch'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='trays'\nRELEASE fee_review\nROLLBACK TO review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Maple'\nReturn the integer.\nAnswer:",
+    "gold": "5",
+    "initial": "5",
+    "execution_seconds": 2.458000381011516e-06
+  },
+  {
+    "world": 2015,
+    "edition": 1,
+    "query": 0,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Birch','trays',9)\nINSERT INTO fee VALUES('trays',3)\nINSERT INTO orders VALUES('Maple','latches',4)\nINSERT INTO fee VALUES('latches',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Birch'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='trays'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Birch'\nReturn the integer.\nAnswer:",
+    "gold": "6",
+    "initial": "12",
+    "execution_seconds": 8.458002412226051e-06
+  },
+  {
+    "world": 2015,
+    "edition": 1,
+    "query": 1,
+    "outer": true,
+    "prompt": "CREATE TABLE orders(store TEXT, item TEXT, qty INTEGER)\nCREATE TABLE fee(item TEXT PRIMARY KEY, extra INTEGER)\nBEGIN \nINSERT INTO orders VALUES('Birch','trays',9)\nINSERT INTO fee VALUES('trays',3)\nINSERT INTO orders VALUES('Maple','latches',4)\nINSERT INTO fee VALUES('latches',1)\nSAVEPOINT review\nUPDATE orders SET qty=qty+-2 WHERE store='Birch'\nSAVEPOINT fee_review\nUPDATE fee SET extra=extra+-4 WHERE item='trays'\nRELEASE fee_review\nRELEASE review\nSELECT qty+extra FROM orders JOIN fee USING(item) WHERE store='Maple'\nReturn the integer.\nAnswer:",
+    "gold": "5",
+    "initial": "5",
+    "execution_seconds": 2.333999873371795e-06
+  }
+]

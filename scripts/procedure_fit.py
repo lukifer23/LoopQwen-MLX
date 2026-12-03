@@ -11,12 +11,13 @@ import mlx.nn as nn
 import mlx.optimizers as optim
 from mlx.utils import tree_flatten, tree_unflatten
 from mlx_lm.models.cache import KVCache
+from loopqwen.procedure_depth import fork, write, sync_cache, ask
 from loopqwen.io import read, save, digest
 from loopqwen.store import Store
 from loopqwen.v3 import features
 from scripts.middle_depth_budget import worker
 from scripts.native_pair_probe import fingerprint
-from scripts.routing_successor import install, hidden, new_cache, logits, visits
+from scripts.routing_successor import install, hidden, new_cache
 from scripts.loopqwen_n1_train import logits_of
 from scripts.procedure_attempts import ROOT, OUT, BUDGET
 
@@ -25,79 +26,11 @@ STORE = Path("checkpoints/procedure-p1/store")
 RELEASE = Path("adapters/procedure-p1")
 
 
-def fork(text, cache, w, r):
-    """Initialize query visit two from visit one only when evidence used one visit."""
-    by_layer = {}
-    for layer, c in zip(visits(w), cache, strict=True):
-        by_layer.setdefault(layer, []).append(c)
-    consumed = {}
-    fresh = new_cache(text, r)
-    for layer, c in zip(visits(r), fresh, strict=True):
-        i = consumed.get(layer, 0)
-        src = by_layer[layer][min(i, len(by_layer[layer]) - 1)]
-        if isinstance(c, KVCache):
-            k, v = src.keys_and_values()
-            # Own bounded arrays in each fork, including at an allocation boundary.
-            c.state = (mx.array(k), mx.array(v), src.offset)
-        else:
-            c.cache = [mx.array(a) for a in src.cache]
-        consumed[layer] = i + 1
-    return fresh
-
-
-def write(text, ids, w, chunk=128):
-    cache = new_cache(text, w)
-    for i in range(0, len(ids), chunk):
-        hidden(text, mx.array([ids[i : i + chunk]]), w, cache)
-    return cache
-
-
 def target_loss(text, doc, question, answer, w, r):
     c = fork(text, write(text, doc, w), w, r)
     h = hidden(text, mx.array([question + answer[:-1]]), r, c)
     logp = logits_of(text, h[:, len(question) - 1 :]).astype(mx.float32)
     return nn.losses.cross_entropy(logp, mx.array([answer])).mean()
-
-
-def sync_cache(cache):
-    mx.eval(
-        [
-            a
-            for c in cache
-            for a in (c.keys_and_values() if isinstance(c, KVCache) else c.cache)
-        ]
-    )
-
-
-def ask(text, tok, cache, w, r, ids):
-    start = time.monotonic()
-    c = fork(text, cache, w, r)
-    sync_cache(c)
-    copied = time.monotonic()
-    lg = logits(text, ids, r, c)
-    mx.eval(lg)
-    prefilled = time.monotonic()
-    out = []
-    stop = "length"
-    for j in range(6):
-        t = int(mx.argmax(lg))
-        out.append(t)
-        if t == tok.eos_token_id or "\n" in tok.decode(out):
-            stop = "eos" if t == tok.eos_token_id else "newline"
-            break
-        if j < 5:
-            lg = logits(text, [t], r, c)
-    raw = tok.decode(out[:-1] if stop == "eos" else out)
-    pick = raw.strip()
-    return dict(
-        text=raw,
-        ids=out,
-        stop=stop,
-        pick=pick if pick in list("ABCDEFGH") + ["unknown"] else None,
-        copy_seconds=copied - start,
-        query_prefill_seconds=prefilled - copied,
-        seconds=time.monotonic() - start,
-    )
 
 
 def qualify(f, guard):

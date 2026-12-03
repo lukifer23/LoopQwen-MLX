@@ -127,7 +127,7 @@ def publish_bank(path, bank, weights_sha, *, basis=False):
 
 
 def restore_bank(path, weights_sha, *, basis=False):
-    values, metadata = mx.load(str(path), return_metadata=True)
+    values, metadata = mx.load(str(path), format="safetensors", return_metadata=True)
     if metadata != {
         "format": "p1-basis-1" if basis else "p1-bank-1",
         "weights": weights_sha,

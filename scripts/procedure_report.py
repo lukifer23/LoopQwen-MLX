@@ -78,7 +78,7 @@ def decisions():
 def bank_results():
     panel = read(ROOT / "development.json")[:16]
     result = {}
-    for arm in ("answer", "paired"):
+    for arm in ("answer", "paired", "basis-paired", "operands-paired"):
         path = OUT / "bank-read" / arm
         if not path.exists() or len(list(path.glob("*.json"))) != len(panel):
             continue

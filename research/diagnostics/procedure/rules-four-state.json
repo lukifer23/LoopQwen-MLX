@@ -1,0 +1,2654 @@
+[
+  {
+    "id": "four-state-transfer-0-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: C becomes B; B becomes D; D becomes C; A becomes A.\nOn sage: B becomes B; A becomes C; C becomes A; D becomes D.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: C becomes B; B becomes D; D becomes C; A becomes A.\nOn sage: B becomes B; A becomes C; C becomes A; D becomes D.\nOn sage: B becomes B; A becomes A; C becomes C; D becomes D.\n"
+    ],
+    "questions": [
+      "Start at A. Apply sage. Where do you finish?\nFINAL:",
+      "Start at B. Apply sage. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "B"
+      ],
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "B"
+        ]
+      ],
+      [
+        [
+          "A",
+          "A"
+        ],
+        [
+          "B",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "D",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "B",
+          "A",
+          "D"
+        ]
+      ],
+      [
+        [
+          "A",
+          "D",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      ]
+    ],
+    "signals": [
+      "drift",
+      "sage"
+    ],
+    "changed_signal": "sage",
+    "depth": 1
+  },
+  {
+    "id": "four-state-transfer-1-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: D becomes D; C becomes C; B becomes B; A becomes A.\nOn sage: C becomes D; A becomes B; B becomes A; D becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: D becomes D; C becomes C; B becomes B; A becomes A.\nOn sage: C becomes D; A becomes B; B becomes A; D becomes C.\nOn sage: C becomes D; A becomes B; B becomes C; D becomes A.\n"
+    ],
+    "questions": [
+      "Start at B. Apply brisk then brisk. Where do you finish?\nFINAL:",
+      "Start at D. Apply brisk then sage. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "B",
+          "B"
+        ],
+        [
+          "D",
+          "D",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "B",
+          "B"
+        ],
+        [
+          "D",
+          "D",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        [
+          "B",
+          "A",
+          "D",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        [
+          "B",
+          "C",
+          "D",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "brisk",
+      "sage"
+    ],
+    "changed_signal": "sage",
+    "depth": 2
+  },
+  {
+    "id": "four-state-transfer-2-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn pine: D becomes B; B becomes C; A becomes A; C becomes D.\nOn linen: C becomes B; D becomes C; B becomes A; A becomes D.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn pine: D becomes B; B becomes C; A becomes A; C becomes D.\nOn linen: C becomes B; D becomes C; B becomes A; A becomes D.\nOn pine: D becomes C; B becomes B; A becomes A; C becomes D.\n"
+    ],
+    "questions": [
+      "Start at C. Apply pine then pine then pine. Where do you finish?\nFINAL:",
+      "Start at D. Apply linen then pine then linen. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "C"
+      ],
+      [
+        "D",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "D",
+          "B",
+          "C"
+        ],
+        [
+          "D",
+          "C",
+          "D",
+          "C"
+        ]
+      ],
+      [
+        [
+          "C",
+          "D",
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "C",
+          "D",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "D",
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "C",
+          "D",
+          "B"
+        ]
+      ],
+      [
+        [
+          "D",
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "B",
+          "D",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "linen",
+      "pine"
+    ],
+    "changed_signal": "pine",
+    "depth": 3
+  },
+  {
+    "id": "four-state-transfer-3-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn tide: C becomes D; D becomes B; A becomes C; B becomes A.\nOn brisk: A becomes A; D becomes D; C becomes B; B becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn tide: C becomes D; D becomes B; A becomes C; B becomes A.\nOn brisk: A becomes A; D becomes D; C becomes B; B becomes C.\nOn tide: C becomes D; D becomes A; A becomes C; B becomes B.\n"
+    ],
+    "questions": [
+      "Start at C. Apply brisk. Where do you finish?\nFINAL:",
+      "Start at B. Apply tide. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "A"
+      ],
+      [
+        "B",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "C",
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "A",
+          "D",
+          "B"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "B",
+          "D",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "brisk",
+      "tide"
+    ],
+    "changed_signal": "tide",
+    "depth": 1
+  },
+  {
+    "id": "four-state-transfer-4-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn tide: D becomes B; B becomes C; A becomes A; C becomes D.\nOn brisk: D becomes C; A becomes D; C becomes B; B becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn tide: D becomes B; B becomes C; A becomes A; C becomes D.\nOn brisk: D becomes C; A becomes D; C becomes B; B becomes A.\nOn brisk: D becomes C; A becomes A; C becomes B; B becomes D.\n"
+    ],
+    "questions": [
+      "Start at B. Apply tide then brisk. Where do you finish?\nFINAL:",
+      "Start at B. Apply brisk then brisk. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "D"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "A",
+          "D"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "D",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "C",
+          "D",
+          "B"
+        ],
+        [
+          "D",
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "D",
+          "B"
+        ],
+        [
+          "A",
+          "D",
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "tide",
+      "brisk"
+    ],
+    "changed_signal": "brisk",
+    "depth": 2
+  },
+  {
+    "id": "four-state-transfer-5-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn amber: C becomes B; B becomes D; D becomes C; A becomes A.\nOn pine: D becomes B; B becomes D; C becomes A; A becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn amber: C becomes B; B becomes D; D becomes C; A becomes A.\nOn pine: D becomes B; B becomes D; C becomes A; A becomes C.\nOn pine: D becomes A; B becomes D; C becomes B; A becomes C.\n"
+    ],
+    "questions": [
+      "Start at D. Apply amber then amber then pine. Where do you finish?\nFINAL:",
+      "Start at B. Apply pine then pine then amber. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "D",
+        "D"
+      ],
+      [
+        "D",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "D",
+          "C",
+          "B",
+          "D"
+        ],
+        [
+          "B",
+          "D",
+          "B",
+          "D"
+        ]
+      ],
+      [
+        [
+          "D",
+          "C",
+          "B",
+          "D"
+        ],
+        [
+          "B",
+          "D",
+          "A",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "D",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D",
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "A",
+          "D",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "amber",
+      "pine"
+    ],
+    "changed_signal": "pine",
+    "depth": 3
+  },
+  {
+    "id": "four-state-transfer-6-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn pine: A becomes A; D becomes B; B becomes D; C becomes C.\nOn frost: B becomes B; D becomes C; C becomes A; A becomes D.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn pine: A becomes A; D becomes B; B becomes D; C becomes C.\nOn frost: B becomes B; D becomes C; C becomes A; A becomes D.\nOn frost: B becomes B; D becomes D; C becomes A; A becomes C.\n"
+    ],
+    "questions": [
+      "Start at A. Apply frost. Where do you finish?\nFINAL:",
+      "Start at B. Apply pine. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "D",
+        "D"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "D"
+        ],
+        [
+          "B",
+          "D"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "D",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "D",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "A",
+          "D"
+        ],
+        [
+          "A",
+          "D",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "frost",
+      "pine"
+    ],
+    "changed_signal": "frost",
+    "depth": 1
+  },
+  {
+    "id": "four-state-transfer-7-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn coral: D becomes B; C becomes D; B becomes A; A becomes C.\nOn pine: C becomes B; D becomes A; B becomes D; A becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn coral: D becomes B; C becomes D; B becomes A; A becomes C.\nOn pine: C becomes B; D becomes A; B becomes D; A becomes C.\nOn pine: C becomes C; D becomes A; B becomes D; A becomes B.\n"
+    ],
+    "questions": [
+      "Start at D. Apply coral then pine. Where do you finish?\nFINAL:",
+      "Start at C. Apply pine then pine. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "D",
+        "D"
+      ],
+      [
+        "D",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "D",
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "B",
+          "D"
+        ]
+      ],
+      [
+        [
+          "D",
+          "B",
+          "D"
+        ],
+        [
+          "C",
+          "C",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "D",
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "A",
+          "D",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "D",
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "A",
+          "D",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "pine",
+      "coral"
+    ],
+    "changed_signal": "pine",
+    "depth": 2
+  },
+  {
+    "id": "four-state-transfer-8-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn sage: C becomes C; A becomes B; B becomes D; D becomes A.\nOn tide: A becomes A; D becomes B; C becomes D; B becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn sage: C becomes C; A becomes B; B becomes D; D becomes A.\nOn tide: A becomes A; D becomes B; C becomes D; B becomes C.\nOn tide: A becomes A; D becomes D; C becomes B; B becomes C.\n"
+    ],
+    "questions": [
+      "Start at B. Apply sage then tide then sage. Where do you finish?\nFINAL:",
+      "Start at B. Apply tide then sage then sage. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "D",
+        "C"
+      ],
+      [
+        "A",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "D",
+          "B",
+          "D"
+        ],
+        [
+          "B",
+          "C",
+          "C",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "D",
+          "D",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "C",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "D",
+          "C",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "D",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "D",
+          "C",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "B",
+          "D"
+        ]
+      ]
+    ],
+    "signals": [
+      "sage",
+      "tide"
+    ],
+    "changed_signal": "tide",
+    "depth": 3
+  },
+  {
+    "id": "four-state-transfer-9-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn vine: B becomes C; C becomes A; A becomes B; D becomes D.\nOn jade: A becomes A; D becomes D; B becomes C; C becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn vine: B becomes C; C becomes A; A becomes B; D becomes D.\nOn jade: A becomes A; D becomes D; B becomes C; C becomes B.\nOn vine: B becomes C; C becomes B; A becomes A; D becomes D.\n"
+    ],
+    "questions": [
+      "Start at B. Apply jade. Where do you finish?\nFINAL:",
+      "Start at C. Apply vine. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "A"
+      ],
+      [
+        "C",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "C",
+          "A",
+          "D"
+        ],
+        [
+          "A",
+          "C",
+          "B",
+          "D"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "B",
+          "D"
+        ],
+        [
+          "A",
+          "C",
+          "B",
+          "D"
+        ]
+      ]
+    ],
+    "signals": [
+      "vine",
+      "jade"
+    ],
+    "changed_signal": "vine",
+    "depth": 1
+  },
+  {
+    "id": "four-state-transfer-10-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn tide: D becomes A; A becomes D; C becomes B; B becomes C.\nOn frost: A becomes B; C becomes C; D becomes A; B becomes D.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn tide: D becomes A; A becomes D; C becomes B; B becomes C.\nOn frost: A becomes B; C becomes C; D becomes A; B becomes D.\nOn frost: A becomes C; C becomes B; D becomes A; B becomes D.\n"
+    ],
+    "questions": [
+      "Start at A. Apply frost then tide. Where do you finish?\nFINAL:",
+      "Start at A. Apply tide then tide. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "A"
+      ],
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "D",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "D",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "D",
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "D",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "D",
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "D",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "tide",
+      "frost"
+    ],
+    "changed_signal": "frost",
+    "depth": 2
+  },
+  {
+    "id": "four-state-transfer-11-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn tide: B becomes B; C becomes A; A becomes D; D becomes C.\nOn opal: C becomes D; B becomes B; D becomes C; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn tide: B becomes B; C becomes A; A becomes D; D becomes C.\nOn opal: C becomes D; B becomes B; D becomes C; A becomes A.\nOn tide: B becomes B; C becomes D; A becomes A; D becomes C.\n"
+    ],
+    "questions": [
+      "Start at C. Apply tide then opal then opal. Where do you finish?\nFINAL:",
+      "Start at D. Apply tide then opal then tide. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "D",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "A",
+          "A",
+          "A"
+        ],
+        [
+          "D",
+          "C",
+          "D",
+          "C"
+        ]
+      ],
+      [
+        [
+          "C",
+          "D",
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "C",
+          "D",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        [
+          "D",
+          "B",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        [
+          "A",
+          "B",
+          "D",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "opal",
+      "tide"
+    ],
+    "changed_signal": "tide",
+    "depth": 3
+  },
+  {
+    "id": "four-state-transfer-12-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: B becomes B; C becomes D; A becomes C; D becomes A.\nOn drift: C becomes C; A becomes A; D becomes D; B becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: B becomes B; C becomes D; A becomes C; D becomes A.\nOn drift: C becomes C; A becomes A; D becomes D; B becomes B.\nOn drift: C becomes A; A becomes C; D becomes D; B becomes B.\n"
+    ],
+    "questions": [
+      "Start at B. Apply reed. Where do you finish?\nFINAL:",
+      "Start at A. Apply drift. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "A"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "B"
+        ],
+        [
+          "A",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "B",
+          "D",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "D",
+          "A"
+        ],
+        [
+          "C",
+          "B",
+          "A",
+          "D"
+        ]
+      ]
+    ],
+    "signals": [
+      "reed",
+      "drift"
+    ],
+    "changed_signal": "drift",
+    "depth": 1
+  },
+  {
+    "id": "four-state-transfer-13-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn amber: A becomes B; D becomes C; B becomes D; C becomes A.\nOn sage: B becomes B; D becomes A; C becomes D; A becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn amber: A becomes B; D becomes C; B becomes D; C becomes A.\nOn sage: B becomes B; D becomes A; C becomes D; A becomes C.\nOn sage: B becomes A; D becomes B; C becomes D; A becomes C.\n"
+    ],
+    "questions": [
+      "Start at C. Apply sage then amber. Where do you finish?\nFINAL:",
+      "Start at B. Apply amber then sage. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "A"
+      ],
+      [
+        "C",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "D",
+          "C"
+        ],
+        [
+          "B",
+          "D",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "D",
+          "C"
+        ],
+        [
+          "B",
+          "D",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "D",
+          "A",
+          "C"
+        ],
+        [
+          "C",
+          "B",
+          "D",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "D",
+          "A",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "D",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "amber",
+      "sage"
+    ],
+    "changed_signal": "sage",
+    "depth": 2
+  },
+  {
+    "id": "four-state-transfer-14-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: D becomes C; B becomes A; A becomes B; C becomes D.\nOn brisk: D becomes B; C becomes C; B becomes D; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: D becomes C; B becomes A; A becomes B; C becomes D.\nOn brisk: D becomes B; C becomes C; B becomes D; A becomes A.\nOn drift: D becomes C; B becomes B; A becomes A; C becomes D.\n"
+    ],
+    "questions": [
+      "Start at B. Apply brisk then drift then drift. Where do you finish?\nFINAL:",
+      "Start at B. Apply drift then drift then drift. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "D",
+        "A"
+      ],
+      [
+        "D",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "D",
+          "C",
+          "D"
+        ],
+        [
+          "B",
+          "A",
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "D",
+          "C",
+          "D"
+        ],
+        [
+          "B",
+          "B",
+          "B",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "D",
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "A",
+          "D",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "D",
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "B",
+          "D",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "brisk",
+      "drift"
+    ],
+    "changed_signal": "drift",
+    "depth": 3
+  },
+  {
+    "id": "four-state-transfer-15-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn frost: D becomes C; B becomes A; A becomes D; C becomes B.\nOn gale: D becomes C; A becomes D; B becomes B; C becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn frost: D becomes C; B becomes A; A becomes D; C becomes B.\nOn gale: D becomes C; A becomes D; B becomes B; C becomes A.\nOn gale: D becomes D; A becomes C; B becomes B; C becomes A.\n"
+    ],
+    "questions": [
+      "Start at B. Apply frost. Where do you finish?\nFINAL:",
+      "Start at D. Apply gale. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "A",
+        "D"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "A"
+        ],
+        [
+          "D",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A"
+        ],
+        [
+          "D",
+          "D"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "D",
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "D",
+          "B",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "D",
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "B",
+          "A",
+          "D"
+        ]
+      ]
+    ],
+    "signals": [
+      "frost",
+      "gale"
+    ],
+    "changed_signal": "gale",
+    "depth": 1
+  },
+  {
+    "id": "four-state-transfer-16-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: C becomes C; B becomes B; A becomes A; D becomes D.\nOn gale: D becomes D; A becomes B; C becomes C; B becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: C becomes C; B becomes B; A becomes A; D becomes D.\nOn gale: D becomes D; A becomes B; C becomes C; B becomes A.\nOn drift: C becomes D; B becomes B; A becomes A; D becomes C.\n"
+    ],
+    "questions": [
+      "Start at C. Apply gale then drift. Where do you finish?\nFINAL:",
+      "Start at B. Apply drift then drift. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "B"
+      ],
+      [
+        "D",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "C",
+          "C"
+        ],
+        [
+          "B",
+          "B",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "C",
+          "D"
+        ],
+        [
+          "B",
+          "B",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        [
+          "B",
+          "A",
+          "C",
+          "D"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        [
+          "B",
+          "A",
+          "C",
+          "D"
+        ]
+      ]
+    ],
+    "signals": [
+      "drift",
+      "gale"
+    ],
+    "changed_signal": "drift",
+    "depth": 2
+  },
+  {
+    "id": "four-state-transfer-17-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn coral: A becomes C; C becomes B; B becomes A; D becomes D.\nOn pine: B becomes B; C becomes A; D becomes C; A becomes D.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn coral: A becomes C; C becomes B; B becomes A; D becomes D.\nOn pine: B becomes B; C becomes A; D becomes C; A becomes D.\nOn coral: A becomes D; C becomes B; B becomes A; D becomes C.\n"
+    ],
+    "questions": [
+      "Start at D. Apply pine then coral then coral. Where do you finish?\nFINAL:",
+      "Start at C. Apply coral then coral then coral. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "A",
+        "D"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "D",
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "B",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "D",
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "B",
+          "A",
+          "D"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "A",
+          "B",
+          "D"
+        ],
+        [
+          "D",
+          "B",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "D",
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "D",
+          "B",
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "coral",
+      "pine"
+    ],
+    "changed_signal": "coral",
+    "depth": 3
+  },
+  {
+    "id": "four-state-transfer-18-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn moss: C becomes D; A becomes B; B becomes C; D becomes A.\nOn linen: A becomes B; B becomes D; C becomes C; D becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn moss: C becomes D; A becomes B; B becomes C; D becomes A.\nOn linen: A becomes B; B becomes D; C becomes C; D becomes A.\nOn moss: C becomes A; A becomes B; B becomes C; D becomes D.\n"
+    ],
+    "questions": [
+      "Start at A. Apply linen. Where do you finish?\nFINAL:",
+      "Start at C. Apply moss. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "D"
+      ],
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "C",
+          "D",
+          "A"
+        ],
+        [
+          "B",
+          "D",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A",
+          "D"
+        ],
+        [
+          "B",
+          "D",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "moss",
+      "linen"
+    ],
+    "changed_signal": "moss",
+    "depth": 1
+  },
+  {
+    "id": "four-state-transfer-19-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn sage: B becomes C; C becomes B; D becomes A; A becomes D.\nOn pine: B becomes A; C becomes C; D becomes D; A becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn sage: B becomes C; C becomes B; D becomes A; A becomes D.\nOn pine: B becomes A; C becomes C; D becomes D; A becomes B.\nOn sage: B becomes B; C becomes C; D becomes A; A becomes D.\n"
+    ],
+    "questions": [
+      "Start at C. Apply sage then pine. Where do you finish?\nFINAL:",
+      "Start at D. Apply pine then sage. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "A"
+      ],
+      [
+        "C",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "D",
+          "D",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "C",
+          "C"
+        ],
+        [
+          "D",
+          "D",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "D",
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "A",
+          "C",
+          "D"
+        ]
+      ],
+      [
+        [
+          "D",
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "A",
+          "C",
+          "D"
+        ]
+      ]
+    ],
+    "signals": [
+      "sage",
+      "pine"
+    ],
+    "changed_signal": "sage",
+    "depth": 2
+  },
+  {
+    "id": "four-state-transfer-20-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn amber: B becomes C; C becomes B; A becomes D; D becomes A.\nOn gale: C becomes C; B becomes B; D becomes A; A becomes D.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn amber: B becomes C; C becomes B; A becomes D; D becomes A.\nOn gale: C becomes C; B becomes B; D becomes A; A becomes D.\nOn amber: B becomes D; C becomes B; A becomes C; D becomes A.\n"
+    ],
+    "questions": [
+      "Start at C. Apply gale then amber then gale. Where do you finish?\nFINAL:",
+      "Start at B. Apply amber then amber then gale. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "B"
+      ],
+      [
+        "B",
+        "D"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "C",
+          "B",
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "B",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "C",
+          "B",
+          "B"
+        ],
+        [
+          "B",
+          "D",
+          "A",
+          "D"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "D",
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "D",
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "D",
+          "B",
+          "A"
+        ],
+        [
+          "D",
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "amber",
+      "gale"
+    ],
+    "changed_signal": "amber",
+    "depth": 3
+  },
+  {
+    "id": "four-state-transfer-21-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn vine: B becomes A; D becomes C; A becomes B; C becomes D.\nOn reed: C becomes A; B becomes C; D becomes D; A becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn vine: B becomes A; D becomes C; A becomes B; C becomes D.\nOn reed: C becomes A; B becomes C; D becomes D; A becomes B.\nOn vine: B becomes B; D becomes C; A becomes A; C becomes D.\n"
+    ],
+    "questions": [
+      "Start at A. Apply vine. Where do you finish?\nFINAL:",
+      "Start at D. Apply reed. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "D"
+      ],
+      [
+        "A",
+        "D"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "D",
+          "D"
+        ]
+      ],
+      [
+        [
+          "A",
+          "A"
+        ],
+        [
+          "D",
+          "D"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "A",
+          "D",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A",
+          "D"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A",
+          "D"
+        ]
+      ]
+    ],
+    "signals": [
+      "vine",
+      "reed"
+    ],
+    "changed_signal": "vine",
+    "depth": 1
+  },
+  {
+    "id": "four-state-transfer-22-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn frost: C becomes D; D becomes C; B becomes A; A becomes B.\nOn vine: C becomes C; D becomes D; B becomes A; A becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn frost: C becomes D; D becomes C; B becomes A; A becomes B.\nOn vine: C becomes C; D becomes D; B becomes A; A becomes B.\nOn vine: C becomes D; D becomes C; B becomes A; A becomes B.\n"
+    ],
+    "questions": [
+      "Start at B. Apply frost then frost. Where do you finish?\nFINAL:",
+      "Start at C. Apply frost then vine. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "D"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D",
+          "D"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "A",
+          "D",
+          "C"
+        ],
+        [
+          "B",
+          "A",
+          "C",
+          "D"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "D",
+          "C"
+        ],
+        [
+          "B",
+          "A",
+          "D",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "frost",
+      "vine"
+    ],
+    "changed_signal": "vine",
+    "depth": 2
+  },
+  {
+    "id": "four-state-transfer-23-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn opal: A becomes A; C becomes C; D becomes B; B becomes D.\nOn amber: C becomes B; D becomes C; B becomes D; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn opal: A becomes A; C becomes C; D becomes B; B becomes D.\nOn amber: C becomes B; D becomes C; B becomes D; A becomes A.\nOn opal: A becomes D; C becomes C; D becomes B; B becomes A.\n"
+    ],
+    "questions": [
+      "Start at B. Apply amber then amber then opal. Where do you finish?\nFINAL:",
+      "Start at B. Apply opal then amber then opal. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "C"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "D",
+          "C",
+          "C"
+        ],
+        [
+          "B",
+          "D",
+          "C",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "D",
+          "C",
+          "C"
+        ],
+        [
+          "B",
+          "A",
+          "A",
+          "D"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "D",
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "D",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "D",
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "D",
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "opal",
+      "amber"
+    ],
+    "changed_signal": "opal",
+    "depth": 3
+  },
+  {
+    "id": "four-state-transfer-24-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn frost: B becomes D; A becomes A; D becomes C; C becomes B.\nOn pine: A becomes A; D becomes B; C becomes D; B becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn frost: B becomes D; A becomes A; D becomes C; C becomes B.\nOn pine: A becomes A; D becomes B; C becomes D; B becomes C.\nOn pine: A becomes A; D becomes C; C becomes D; B becomes B.\n"
+    ],
+    "questions": [
+      "Start at B. Apply frost. Where do you finish?\nFINAL:",
+      "Start at D. Apply pine. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "D",
+        "B"
+      ],
+      [
+        "D",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "D"
+        ],
+        [
+          "D",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "D"
+        ],
+        [
+          "D",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "D",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "C",
+          "D",
+          "B"
+        ]
+      ],
+      [
+        [
+          "A",
+          "D",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "B",
+          "D",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "frost",
+      "pine"
+    ],
+    "changed_signal": "pine",
+    "depth": 1
+  },
+  {
+    "id": "four-state-transfer-25-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn moss: D becomes B; B becomes C; A becomes A; C becomes D.\nOn opal: C becomes D; A becomes A; B becomes C; D becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn moss: D becomes B; B becomes C; A becomes A; C becomes D.\nOn opal: C becomes D; A becomes A; B becomes C; D becomes B.\nOn opal: C becomes A; A becomes D; B becomes C; D becomes B.\n"
+    ],
+    "questions": [
+      "Start at D. Apply opal then opal. Where do you finish?\nFINAL:",
+      "Start at C. Apply opal then moss. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "B"
+      ],
+      [
+        "C",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "D",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D",
+          "B"
+        ]
+      ],
+      [
+        [
+          "D",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "C",
+          "D",
+          "B"
+        ],
+        [
+          "A",
+          "C",
+          "D",
+          "B"
+        ]
+      ],
+      [
+        [
+          "D",
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C",
+          "D",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "opal",
+      "moss"
+    ],
+    "changed_signal": "opal",
+    "depth": 2
+  },
+  {
+    "id": "four-state-transfer-26-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn frost: D becomes C; A becomes A; B becomes D; C becomes B.\nOn brisk: C becomes D; D becomes A; A becomes B; B becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn frost: D becomes C; A becomes A; B becomes D; C becomes B.\nOn brisk: C becomes D; D becomes A; A becomes B; B becomes C.\nOn frost: D becomes B; A becomes A; B becomes D; C becomes C.\n"
+    ],
+    "questions": [
+      "Start at B. Apply frost then brisk then brisk. Where do you finish?\nFINAL:",
+      "Start at C. Apply frost then frost then brisk. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "A"
+      ],
+      [
+        "B",
+        "D"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "D",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "B",
+          "D",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "D",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "C",
+          "C",
+          "D"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "D",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "D",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "D",
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "D",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "frost",
+      "brisk"
+    ],
+    "changed_signal": "frost",
+    "depth": 3
+  },
+  {
+    "id": "four-state-transfer-27-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn moss: B becomes B; D becomes D; A becomes A; C becomes C.\nOn reed: B becomes B; A becomes A; D becomes D; C becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn moss: B becomes B; D becomes D; A becomes A; C becomes C.\nOn reed: B becomes B; A becomes A; D becomes D; C becomes C.\nOn moss: B becomes B; D becomes C; A becomes A; C becomes D.\n"
+    ],
+    "questions": [
+      "Start at C. Apply moss. Where do you finish?\nFINAL:",
+      "Start at D. Apply reed. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "D"
+      ],
+      [
+        "D",
+        "D"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "C"
+        ],
+        [
+          "D",
+          "D"
+        ]
+      ],
+      [
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "D"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B",
+          "D",
+          "C"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      ]
+    ],
+    "signals": [
+      "moss",
+      "reed"
+    ],
+    "changed_signal": "moss",
+    "depth": 1
+  },
+  {
+    "id": "four-state-transfer-28-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn moss: B becomes C; D becomes B; C becomes A; A becomes D.\nOn frost: B becomes D; A becomes C; C becomes A; D becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn moss: B becomes C; D becomes B; C becomes A; A becomes D.\nOn frost: B becomes D; A becomes C; C becomes A; D becomes B.\nOn moss: B becomes C; D becomes A; C becomes B; A becomes D.\n"
+    ],
+    "questions": [
+      "Start at D. Apply frost then frost. Where do you finish?\nFINAL:",
+      "Start at B. Apply frost then moss. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "D",
+        "B"
+      ],
+      [
+        "D",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "D",
+          "B",
+          "D"
+        ],
+        [
+          "B",
+          "D",
+          "B"
+        ]
+      ],
+      [
+        [
+          "D",
+          "B",
+          "D"
+        ],
+        [
+          "B",
+          "D",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "D",
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D",
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "D",
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "D",
+          "A",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "moss",
+      "frost"
+    ],
+    "changed_signal": "moss",
+    "depth": 2
+  },
+  {
+    "id": "four-state-transfer-29-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn rust: C becomes C; B becomes A; D becomes B; A becomes D.\nOn linen: A becomes B; B becomes D; D becomes A; C becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn rust: C becomes C; B becomes A; D becomes B; A becomes D.\nOn linen: A becomes B; B becomes D; D becomes A; C becomes C.\nOn rust: C becomes B; B becomes A; D becomes C; A becomes D.\n"
+    ],
+    "questions": [
+      "Start at A. Apply rust then rust then rust. Where do you finish?\nFINAL:",
+      "Start at C. Apply linen then linen then linen. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "D",
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "C",
+          "C",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "D",
+          "C",
+          "B"
+        ],
+        [
+          "C",
+          "C",
+          "C",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "D",
+          "C",
+          "A"
+        ],
+        [
+          "D",
+          "A",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "D",
+          "C",
+          "A"
+        ],
+        [
+          "D",
+          "A",
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "linen",
+      "rust"
+    ],
+    "changed_signal": "rust",
+    "depth": 3
+  },
+  {
+    "id": "four-state-transfer-30-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn gale: B becomes A; A becomes B; C becomes D; D becomes C.\nOn rust: A becomes A; B becomes D; D becomes B; C becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn gale: B becomes A; A becomes B; C becomes D; D becomes C.\nOn rust: A becomes A; B becomes D; D becomes B; C becomes C.\nOn rust: A becomes B; B becomes D; D becomes A; C becomes C.\n"
+    ],
+    "questions": [
+      "Start at A. Apply rust. Where do you finish?\nFINAL:",
+      "Start at C. Apply gale. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "D"
+      ],
+      [
+        "B",
+        "D"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "A"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "A",
+          "D",
+          "C"
+        ],
+        [
+          "A",
+          "D",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "D",
+          "C"
+        ],
+        [
+          "B",
+          "D",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "gale",
+      "rust"
+    ],
+    "changed_signal": "rust",
+    "depth": 1
+  },
+  {
+    "id": "four-state-transfer-31-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: D becomes C; A becomes D; C becomes A; B becomes B.\nOn gale: A becomes C; D becomes A; C becomes B; B becomes D.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: D becomes C; A becomes D; C becomes A; B becomes B.\nOn gale: A becomes C; D becomes A; C becomes B; B becomes D.\nOn brisk: D becomes C; A becomes B; C becomes A; B becomes D.\n"
+    ],
+    "questions": [
+      "Start at B. Apply brisk then brisk. Where do you finish?\nFINAL:",
+      "Start at D. Apply gale then gale. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "B",
+          "B"
+        ],
+        [
+          "D",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "D",
+          "C"
+        ],
+        [
+          "D",
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "D",
+          "B",
+          "A"
+        ],
+        [
+          "D",
+          "B",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "C",
+          "D",
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "D",
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "gale",
+      "brisk"
+    ],
+    "changed_signal": "brisk",
+    "depth": 2
+  }
+]

@@ -12,6 +12,7 @@ import mlx.optimizers as optim
 from mlx.utils import tree_flatten, tree_unflatten
 from loopqwen import episodic as mem
 from loopqwen.data.procedure import world, FAMILIES
+from loopqwen.data.procedure_amendments import training_group
 from loopqwen.io import digest, read, save
 from loopqwen.kernels.gdn_backend import select
 from loopqwen.store import Store
@@ -89,6 +90,9 @@ def fit(f, arm, guard):
         family=digest(Path("loopqwen/data/procedure.py")),
         arm=arm,
     )
+    if "operands" in arm:
+        identity["supervision"] = digest(ROOT / "bank-operands.json")
+        identity["renderer"] = digest(Path("loopqwen/data/procedure_amendments.py"))
 
     def loss_fn(model, editions, questions, labels):
         ce, change, stay = objectives(
@@ -117,7 +121,11 @@ def fit(f, arm, guard):
     records = []
     while step < 96:
         start = time.perf_counter()
-        w = world("bank-training", step, FAMILIES[step % 6])
+        w = (
+            training_group(step)
+            if "operands" in arm
+            else world("bank-training", step, FAMILIES[step % 6])
+        )
         text.eval()
         if dense:
             editions = [tok.encode(doc) for doc in w["documents"]]
@@ -135,7 +143,9 @@ def fit(f, arm, guard):
         mx.eval(loss, norm, writer.trainable_parameters(), opt.state)
         dt = time.perf_counter() - start
         duration += dt
-        if duration > 1800 or not all(math.isfinite(float(x)) for x in (loss, norm)):
+        if duration > (180 if "operands" in arm else 1800) or not all(
+            math.isfinite(float(x)) for x in (loss, norm)
+        ):
             raise ValueError("fit limit or nonfinite update")
         step += 1
         records.append(
@@ -272,7 +282,15 @@ def main():
     p.add_argument("action", choices=("prepare", "fit", "write", "read"))
     p.add_argument(
         "--arm",
-        choices=("answer", "paired", "dense-answer", "dense-paired", "basis-paired"),
+        choices=(
+            "answer",
+            "paired",
+            "dense-answer",
+            "dense-paired",
+            "basis-paired",
+            "operands-paired",
+            "dense-operands-paired",
+        ),
         default="answer",
     )
     a = p.parse_args()

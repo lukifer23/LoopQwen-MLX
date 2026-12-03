@@ -1,0 +1,5122 @@
+[
+  {
+    "id": "replication-71093-0-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn jade: B becomes C; A becomes B; C becomes A.\nOn sage: B becomes A; C becomes B; A becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn jade: B becomes C; A becomes B; C becomes A.\nOn sage: B becomes A; C becomes B; A becomes C.\nOn jade: B becomes A; A becomes B; C becomes C.\n"
+    ],
+    "questions": [
+      "Start at B. Apply sage. Where do you finish?\nFINAL:",
+      "Start at C. Apply jade. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "A"
+      ],
+      [
+        "A",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "sage",
+      "jade"
+    ],
+    "changed_signal": "jade",
+    "depth": 1
+  },
+  {
+    "id": "replication-71093-1-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: B becomes A; A becomes B; C becomes C.\nOn amber: C becomes C; A becomes B; B becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: B becomes A; A becomes B; C becomes C.\nOn amber: C becomes C; A becomes B; B becomes A.\nOn amber: C becomes A; A becomes B; B becomes C.\n"
+    ],
+    "questions": [
+      "Start at C. Apply amber then amber. Where do you finish?\nFINAL:",
+      "Start at B. Apply reed then reed. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "B"
+      ],
+      [
+        "B",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "C",
+          "C"
+        ],
+        [
+          "B",
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "A",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "reed",
+      "amber"
+    ],
+    "changed_signal": "amber",
+    "depth": 2
+  },
+  {
+    "id": "replication-71093-2-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn coral: B becomes A; C becomes C; A becomes B.\nOn gale: A becomes B; C becomes A; B becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn coral: B becomes A; C becomes C; A becomes B.\nOn gale: A becomes B; C becomes A; B becomes C.\nOn coral: B becomes B; C becomes C; A becomes A.\n"
+    ],
+    "questions": [
+      "Start at B. Apply gale. Where do you finish?\nFINAL:",
+      "Start at B. Apply coral. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "A"
+      ],
+      [
+        "C",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "coral",
+      "gale"
+    ],
+    "changed_signal": "coral",
+    "depth": 1
+  },
+  {
+    "id": "replication-71093-3-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: A becomes C; B becomes B; C becomes A.\nOn gale: A becomes C; B becomes A; C becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: A becomes C; B becomes B; C becomes A.\nOn gale: A becomes C; B becomes A; C becomes B.\nOn gale: A becomes C; B becomes B; C becomes A.\n"
+    ],
+    "questions": [
+      "Start at C. Apply brisk then brisk. Where do you finish?\nFINAL:",
+      "Start at B. Apply gale then brisk. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "C"
+      ],
+      [
+        "C",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "B",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "gale",
+      "brisk"
+    ],
+    "changed_signal": "gale",
+    "depth": 2
+  },
+  {
+    "id": "replication-71093-4-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: C becomes B; A becomes C; B becomes A.\nOn linen: A becomes B; B becomes C; C becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: C becomes B; A becomes C; B becomes A.\nOn linen: A becomes B; B becomes C; C becomes A.\nOn linen: A becomes A; B becomes C; C becomes B.\n"
+    ],
+    "questions": [
+      "Start at C. Apply reed. Where do you finish?\nFINAL:",
+      "Start at A. Apply linen. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "B"
+      ],
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "reed",
+      "linen"
+    ],
+    "changed_signal": "linen",
+    "depth": 1
+  },
+  {
+    "id": "replication-71093-5-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn coral: B becomes A; C becomes B; A becomes C.\nOn drift: B becomes B; C becomes A; A becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn coral: B becomes A; C becomes B; A becomes C.\nOn drift: B becomes B; C becomes A; A becomes C.\nOn coral: B becomes C; C becomes B; A becomes A.\n"
+    ],
+    "questions": [
+      "Start at B. Apply drift then coral. Where do you finish?\nFINAL:",
+      "Start at C. Apply drift then drift. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "C",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "coral",
+      "drift"
+    ],
+    "changed_signal": "coral",
+    "depth": 2
+  },
+  {
+    "id": "replication-71093-6-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: C becomes A; B becomes B; A becomes C.\nOn amber: B becomes B; C becomes C; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: C becomes A; B becomes B; A becomes C.\nOn amber: B becomes B; C becomes C; A becomes A.\nOn reed: C becomes B; B becomes A; A becomes C.\n"
+    ],
+    "questions": [
+      "Start at B. Apply reed. Where do you finish?\nFINAL:",
+      "Start at C. Apply amber. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "A",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "B"
+        ],
+        [
+          "C",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "reed",
+      "amber"
+    ],
+    "changed_signal": "reed",
+    "depth": 1
+  },
+  {
+    "id": "replication-71093-7-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn opal: B becomes B; C becomes C; A becomes A.\nOn gale: C becomes B; A becomes C; B becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn opal: B becomes B; C becomes C; A becomes A.\nOn gale: C becomes B; A becomes C; B becomes A.\nOn opal: B becomes A; C becomes C; A becomes B.\n"
+    ],
+    "questions": [
+      "Start at A. Apply gale then gale. Where do you finish?\nFINAL:",
+      "Start at A. Apply opal then gale. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "opal",
+      "gale"
+    ],
+    "changed_signal": "opal",
+    "depth": 2
+  },
+  {
+    "id": "replication-71093-8-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn moss: B becomes C; C becomes B; A becomes A.\nOn jade: B becomes C; C becomes A; A becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn moss: B becomes C; C becomes B; A becomes A.\nOn jade: B becomes C; C becomes A; A becomes B.\nOn jade: B becomes C; C becomes B; A becomes A.\n"
+    ],
+    "questions": [
+      "Start at C. Apply jade. Where do you finish?\nFINAL:",
+      "Start at A. Apply moss. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "A"
+      ],
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "A"
+        ],
+        [
+          "A",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "jade",
+      "moss"
+    ],
+    "changed_signal": "jade",
+    "depth": 1
+  },
+  {
+    "id": "replication-71093-9-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: B becomes B; A becomes A; C becomes C.\nOn sage: C becomes A; B becomes C; A becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: B becomes B; A becomes A; C becomes C.\nOn sage: C becomes A; B becomes C; A becomes B.\nOn sage: C becomes A; B becomes B; A becomes C.\n"
+    ],
+    "questions": [
+      "Start at B. Apply sage then sage. Where do you finish?\nFINAL:",
+      "Start at C. Apply brisk then sage. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "A"
+      ],
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "B",
+          "B"
+        ],
+        [
+          "C",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "brisk",
+      "sage"
+    ],
+    "changed_signal": "sage",
+    "depth": 2
+  },
+  {
+    "id": "replication-71093-10-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn linen: B becomes C; A becomes A; C becomes B.\nOn vine: B becomes B; A becomes C; C becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn linen: B becomes C; A becomes A; C becomes B.\nOn vine: B becomes B; A becomes C; C becomes A.\nOn vine: B becomes C; A becomes B; C becomes A.\n"
+    ],
+    "questions": [
+      "Start at B. Apply linen. Where do you finish?\nFINAL:",
+      "Start at B. Apply vine. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "B"
+      ],
+      [
+        "C",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "vine",
+      "linen"
+    ],
+    "changed_signal": "vine",
+    "depth": 1
+  },
+  {
+    "id": "replication-71093-11-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn jade: B becomes A; C becomes B; A becomes C.\nOn pine: B becomes B; A becomes C; C becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn jade: B becomes A; C becomes B; A becomes C.\nOn pine: B becomes B; A becomes C; C becomes A.\nOn jade: B becomes B; C becomes A; A becomes C.\n"
+    ],
+    "questions": [
+      "Start at A. Apply jade then jade. Where do you finish?\nFINAL:",
+      "Start at A. Apply jade then pine. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "A"
+      ],
+      [
+        "A",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "jade",
+      "pine"
+    ],
+    "changed_signal": "jade",
+    "depth": 2
+  },
+  {
+    "id": "replication-71093-12-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn gale: A becomes C; C becomes A; B becomes B.\nOn moss: C becomes B; B becomes A; A becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn gale: A becomes C; C becomes A; B becomes B.\nOn moss: C becomes B; B becomes A; A becomes C.\nOn gale: A becomes B; C becomes A; B becomes C.\n"
+    ],
+    "questions": [
+      "Start at A. Apply gale. Where do you finish?\nFINAL:",
+      "Start at B. Apply moss. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "A"
+      ],
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "moss",
+      "gale"
+    ],
+    "changed_signal": "gale",
+    "depth": 1
+  },
+  {
+    "id": "replication-71093-13-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: B becomes C; C becomes B; A becomes A.\nOn tide: A becomes C; C becomes A; B becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: B becomes C; C becomes B; A becomes A.\nOn tide: A becomes C; C becomes A; B becomes B.\nOn brisk: B becomes C; C becomes A; A becomes B.\n"
+    ],
+    "questions": [
+      "Start at A. Apply tide then tide. Where do you finish?\nFINAL:",
+      "Start at B. Apply brisk then brisk. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "tide",
+      "brisk"
+    ],
+    "changed_signal": "brisk",
+    "depth": 2
+  },
+  {
+    "id": "replication-71093-14-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn rust: A becomes A; B becomes B; C becomes C.\nOn moss: B becomes C; C becomes A; A becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn rust: A becomes A; B becomes B; C becomes C.\nOn moss: B becomes C; C becomes A; A becomes B.\nOn moss: B becomes A; C becomes C; A becomes B.\n"
+    ],
+    "questions": [
+      "Start at C. Apply rust. Where do you finish?\nFINAL:",
+      "Start at C. Apply moss. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "A"
+      ],
+      [
+        "C",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "C"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "C"
+        ],
+        [
+          "C",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "moss",
+      "rust"
+    ],
+    "changed_signal": "moss",
+    "depth": 1
+  },
+  {
+    "id": "replication-71093-15-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: A becomes B; C becomes C; B becomes A.\nOn sage: C becomes A; B becomes B; A becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: A becomes B; C becomes C; B becomes A.\nOn sage: C becomes A; B becomes B; A becomes C.\nOn reed: A becomes C; C becomes B; B becomes A.\n"
+    ],
+    "questions": [
+      "Start at C. Apply sage then reed. Where do you finish?\nFINAL:",
+      "Start at B. Apply sage then sage. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "B"
+      ],
+      [
+        "C",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "B",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "B",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "reed",
+      "sage"
+    ],
+    "changed_signal": "reed",
+    "depth": 2
+  },
+  {
+    "id": "replication-71093-16-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn gale: C becomes A; A becomes C; B becomes B.\nOn jade: B becomes C; C becomes B; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn gale: C becomes A; A becomes C; B becomes B.\nOn jade: B becomes C; C becomes B; A becomes A.\nOn gale: C becomes A; A becomes B; B becomes C.\n"
+    ],
+    "questions": [
+      "Start at A. Apply jade. Where do you finish?\nFINAL:",
+      "Start at A. Apply gale. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "A"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "A"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "gale",
+      "jade"
+    ],
+    "changed_signal": "gale",
+    "depth": 1
+  },
+  {
+    "id": "replication-71093-17-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: B becomes C; A becomes A; C becomes B.\nOn rust: B becomes B; A becomes C; C becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: B becomes C; A becomes A; C becomes B.\nOn rust: B becomes B; A becomes C; C becomes A.\nOn rust: B becomes A; A becomes C; C becomes B.\n"
+    ],
+    "questions": [
+      "Start at C. Apply rust then rust. Where do you finish?\nFINAL:",
+      "Start at B. Apply brisk then brisk. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "B"
+      ],
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "rust",
+      "brisk"
+    ],
+    "changed_signal": "rust",
+    "depth": 2
+  },
+  {
+    "id": "replication-71093-18-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn tide: A becomes A; B becomes C; C becomes B.\nOn linen: C becomes B; B becomes C; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn tide: A becomes A; B becomes C; C becomes B.\nOn linen: C becomes B; B becomes C; A becomes A.\nOn tide: A becomes C; B becomes A; C becomes B.\n"
+    ],
+    "questions": [
+      "Start at B. Apply linen. Where do you finish?\nFINAL:",
+      "Start at A. Apply tide. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "A"
+      ],
+      [
+        "C",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "tide",
+      "linen"
+    ],
+    "changed_signal": "tide",
+    "depth": 1
+  },
+  {
+    "id": "replication-71093-19-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn opal: C becomes A; B becomes B; A becomes C.\nOn frost: C becomes C; B becomes B; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn opal: C becomes A; B becomes B; A becomes C.\nOn frost: C becomes C; B becomes B; A becomes A.\nOn opal: C becomes A; B becomes C; A becomes B.\n"
+    ],
+    "questions": [
+      "Start at C. Apply frost then frost. Where do you finish?\nFINAL:",
+      "Start at A. Apply opal then frost. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "C"
+      ],
+      [
+        "C",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "C",
+          "C"
+        ],
+        [
+          "A",
+          "C",
+          "C"
+        ]
+      ],
+      [
+        [
+          "C",
+          "C",
+          "C"
+        ],
+        [
+          "A",
+          "B",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "opal",
+      "frost"
+    ],
+    "changed_signal": "opal",
+    "depth": 2
+  },
+  {
+    "id": "replication-71093-20-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn moss: C becomes C; B becomes B; A becomes A.\nOn opal: C becomes C; B becomes B; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn moss: C becomes C; B becomes B; A becomes A.\nOn opal: C becomes C; B becomes B; A becomes A.\nOn opal: C becomes B; B becomes C; A becomes A.\n"
+    ],
+    "questions": [
+      "Start at B. Apply opal. Where do you finish?\nFINAL:",
+      "Start at B. Apply moss. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "B"
+      ],
+      [
+        "C",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "B"
+        ],
+        [
+          "B",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "moss",
+      "opal"
+    ],
+    "changed_signal": "opal",
+    "depth": 1
+  },
+  {
+    "id": "replication-71093-21-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn amber: B becomes C; A becomes A; C becomes B.\nOn vine: B becomes B; C becomes A; A becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn amber: B becomes C; A becomes A; C becomes B.\nOn vine: B becomes B; C becomes A; A becomes C.\nOn amber: B becomes B; A becomes A; C becomes C.\n"
+    ],
+    "questions": [
+      "Start at A. Apply vine then amber. Where do you finish?\nFINAL:",
+      "Start at A. Apply amber then amber. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "A"
+      ],
+      [
+        "C",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "A",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "C"
+        ],
+        [
+          "A",
+          "A",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "vine",
+      "amber"
+    ],
+    "changed_signal": "amber",
+    "depth": 2
+  },
+  {
+    "id": "replication-71093-22-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn tide: B becomes C; A becomes B; C becomes A.\nOn opal: B becomes C; C becomes A; A becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn tide: B becomes C; A becomes B; C becomes A.\nOn opal: B becomes C; C becomes A; A becomes B.\nOn tide: B becomes C; A becomes A; C becomes B.\n"
+    ],
+    "questions": [
+      "Start at A. Apply tide. Where do you finish?\nFINAL:",
+      "Start at B. Apply opal. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "A",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "A"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "opal",
+      "tide"
+    ],
+    "changed_signal": "tide",
+    "depth": 1
+  },
+  {
+    "id": "replication-71093-23-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn coral: A becomes A; C becomes C; B becomes B.\nOn frost: B becomes A; C becomes B; A becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn coral: A becomes A; C becomes C; B becomes B.\nOn frost: B becomes A; C becomes B; A becomes C.\nOn frost: B becomes B; C becomes A; A becomes C.\n"
+    ],
+    "questions": [
+      "Start at C. Apply coral then coral. Where do you finish?\nFINAL:",
+      "Start at C. Apply frost then coral. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "B"
+      ],
+      [
+        "C",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "C",
+          "C"
+        ],
+        [
+          "C",
+          "B",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "C",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "coral",
+      "frost"
+    ],
+    "changed_signal": "frost",
+    "depth": 2
+  },
+  {
+    "id": "replication-71093-24-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn amber: B becomes C; A becomes B; C becomes A.\nOn sage: A becomes B; C becomes C; B becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn amber: B becomes C; A becomes B; C becomes A.\nOn sage: A becomes B; C becomes C; B becomes A.\nOn sage: A becomes B; C becomes A; B becomes C.\n"
+    ],
+    "questions": [
+      "Start at C. Apply sage. Where do you finish?\nFINAL:",
+      "Start at B. Apply amber. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "C"
+      ],
+      [
+        "A",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "C"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "sage",
+      "amber"
+    ],
+    "changed_signal": "sage",
+    "depth": 1
+  },
+  {
+    "id": "replication-71093-25-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn pine: B becomes C; A becomes B; C becomes A.\nOn sage: A becomes B; B becomes C; C becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn pine: B becomes C; A becomes B; C becomes A.\nOn sage: A becomes B; B becomes C; C becomes A.\nOn sage: A becomes C; B becomes B; C becomes A.\n"
+    ],
+    "questions": [
+      "Start at B. Apply sage then pine. Where do you finish?\nFINAL:",
+      "Start at B. Apply pine then pine. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "A"
+      ],
+      [
+        "C",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "pine",
+      "sage"
+    ],
+    "changed_signal": "sage",
+    "depth": 2
+  },
+  {
+    "id": "replication-71093-26-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn linen: C becomes B; A becomes C; B becomes A.\nOn frost: C becomes A; A becomes B; B becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn linen: C becomes B; A becomes C; B becomes A.\nOn frost: C becomes A; A becomes B; B becomes C.\nOn frost: C becomes C; A becomes B; B becomes A.\n"
+    ],
+    "questions": [
+      "Start at A. Apply frost. Where do you finish?\nFINAL:",
+      "Start at C. Apply frost. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "A"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "frost",
+      "linen"
+    ],
+    "changed_signal": "frost",
+    "depth": 1
+  },
+  {
+    "id": "replication-71093-27-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn linen: A becomes A; B becomes C; C becomes B.\nOn brisk: B becomes C; A becomes B; C becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn linen: A becomes A; B becomes C; C becomes B.\nOn brisk: B becomes C; A becomes B; C becomes A.\nOn linen: A becomes A; B becomes B; C becomes C.\n"
+    ],
+    "questions": [
+      "Start at A. Apply linen then brisk. Where do you finish?\nFINAL:",
+      "Start at C. Apply linen then brisk. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "linen",
+      "brisk"
+    ],
+    "changed_signal": "linen",
+    "depth": 2
+  },
+  {
+    "id": "replication-71093-28-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn gale: C becomes B; A becomes C; B becomes A.\nOn moss: A becomes A; C becomes B; B becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn gale: C becomes B; A becomes C; B becomes A.\nOn moss: A becomes A; C becomes B; B becomes C.\nOn gale: C becomes B; A becomes A; B becomes C.\n"
+    ],
+    "questions": [
+      "Start at B. Apply gale. Where do you finish?\nFINAL:",
+      "Start at B. Apply moss. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "C",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "gale",
+      "moss"
+    ],
+    "changed_signal": "gale",
+    "depth": 1
+  },
+  {
+    "id": "replication-71093-29-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: C becomes A; A becomes B; B becomes C.\nOn drift: C becomes C; B becomes B; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: C becomes A; A becomes B; B becomes C.\nOn drift: C becomes C; B becomes B; A becomes A.\nOn reed: C becomes C; A becomes B; B becomes A.\n"
+    ],
+    "questions": [
+      "Start at B. Apply reed then reed. Where do you finish?\nFINAL:",
+      "Start at C. Apply drift then drift. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "C",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "C",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "drift",
+      "reed"
+    ],
+    "changed_signal": "reed",
+    "depth": 2
+  },
+  {
+    "id": "replication-71093-30-1",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: C becomes B; B becomes A; A becomes C.\nOn tide: B becomes B; A becomes A; C becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: C becomes B; B becomes A; A becomes C.\nOn tide: B becomes B; A becomes A; C becomes C.\nOn tide: B becomes B; A becomes C; C becomes A.\n"
+    ],
+    "questions": [
+      "Start at B. Apply tide. Where do you finish?\nFINAL:",
+      "Start at C. Apply tide. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "B"
+        ],
+        [
+          "C",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "B"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "drift",
+      "tide"
+    ],
+    "changed_signal": "tide",
+    "depth": 1
+  },
+  {
+    "id": "replication-71093-31-2",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn pine: B becomes B; A becomes C; C becomes A.\nOn brisk: B becomes B; C becomes C; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn pine: B becomes B; A becomes C; C becomes A.\nOn brisk: B becomes B; C becomes C; A becomes A.\nOn brisk: B becomes A; C becomes C; A becomes B.\n"
+    ],
+    "questions": [
+      "Start at C. Apply brisk then pine. Where do you finish?\nFINAL:",
+      "Start at B. Apply brisk then pine. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "B",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "brisk",
+      "pine"
+    ],
+    "changed_signal": "brisk",
+    "depth": 2
+  },
+  {
+    "id": "replication-71093-32-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn pine: B becomes B; C becomes C; A becomes A.\nOn linen: A becomes B; C becomes A; B becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn pine: B becomes B; C becomes C; A becomes A.\nOn linen: A becomes B; C becomes A; B becomes C.\nOn pine: B becomes C; C becomes B; A becomes A.\n"
+    ],
+    "questions": [
+      "Start at C. Apply linen then pine then pine. Where do you finish?\nFINAL:",
+      "Start at A. Apply linen then pine then linen. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "A",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "A",
+          "A",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "A",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "pine",
+      "linen"
+    ],
+    "changed_signal": "pine",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-33-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: C becomes A; A becomes B; B becomes C.\nOn coral: B becomes A; C becomes B; A becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: C becomes A; A becomes B; B becomes C.\nOn coral: B becomes A; C becomes B; A becomes C.\nOn coral: B becomes A; C becomes C; A becomes B.\n"
+    ],
+    "questions": [
+      "Start at C. Apply drift then drift then coral. Where do you finish?\nFINAL:",
+      "Start at B. Apply drift then coral then coral. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "A"
+      ],
+      [
+        "A",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "A",
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "C",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "coral",
+      "drift"
+    ],
+    "changed_signal": "coral",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-34-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn jade: A becomes B; C becomes C; B becomes A.\nOn amber: B becomes A; A becomes B; C becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn jade: A becomes B; C becomes C; B becomes A.\nOn amber: B becomes A; A becomes B; C becomes C.\nOn amber: B becomes B; A becomes A; C becomes C.\n"
+    ],
+    "questions": [
+      "Start at B. Apply amber then jade then jade. Where do you finish?\nFINAL:",
+      "Start at B. Apply jade then jade then jade. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "A"
+      ],
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "A",
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "A",
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "B",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "A",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "amber",
+      "jade"
+    ],
+    "changed_signal": "amber",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-35-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn gale: A becomes A; C becomes B; B becomes C.\nOn moss: C becomes A; A becomes C; B becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn gale: A becomes A; C becomes B; B becomes C.\nOn moss: C becomes A; A becomes C; B becomes B.\nOn moss: C becomes A; A becomes B; B becomes C.\n"
+    ],
+    "questions": [
+      "Start at B. Apply gale then moss then gale. Where do you finish?\nFINAL:",
+      "Start at A. Apply moss then moss then gale. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "A"
+      ],
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "C",
+          "A",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "A",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "gale",
+      "moss"
+    ],
+    "changed_signal": "moss",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-36-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: A becomes C; B becomes B; C becomes A.\nOn tide: B becomes C; C becomes B; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: A becomes C; B becomes B; C becomes A.\nOn tide: B becomes C; C becomes B; A becomes A.\nOn tide: B becomes B; C becomes C; A becomes A.\n"
+    ],
+    "questions": [
+      "Start at A. Apply tide then tide then drift. Where do you finish?\nFINAL:",
+      "Start at B. Apply drift then tide then drift. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "A"
+      ],
+      [
+        "C",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "A",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "A",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "B",
+          "B",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "drift",
+      "tide"
+    ],
+    "changed_signal": "tide",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-37-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn moss: A becomes B; C becomes A; B becomes C.\nOn opal: C becomes B; B becomes C; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn moss: A becomes B; C becomes A; B becomes C.\nOn opal: C becomes B; B becomes C; A becomes A.\nOn opal: C becomes B; B becomes A; A becomes C.\n"
+    ],
+    "questions": [
+      "Start at A. Apply opal then opal then moss. Where do you finish?\nFINAL:",
+      "Start at A. Apply opal then moss then opal. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "A",
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "C",
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "opal",
+      "moss"
+    ],
+    "changed_signal": "opal",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-38-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn rust: C becomes B; B becomes A; A becomes C.\nOn brisk: A becomes C; C becomes A; B becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn rust: C becomes B; B becomes A; A becomes C.\nOn brisk: A becomes C; C becomes A; B becomes B.\nOn brisk: A becomes B; C becomes A; B becomes C.\n"
+    ],
+    "questions": [
+      "Start at B. Apply rust then brisk then brisk. Where do you finish?\nFINAL:",
+      "Start at C. Apply brisk then rust then brisk. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "A"
+      ],
+      [
+        "C",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "A",
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "A",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "brisk",
+      "rust"
+    ],
+    "changed_signal": "brisk",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-39-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn pine: A becomes B; B becomes C; C becomes A.\nOn coral: C becomes A; B becomes C; A becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn pine: A becomes B; B becomes C; C becomes A.\nOn coral: C becomes A; B becomes C; A becomes B.\nOn pine: A becomes A; B becomes C; C becomes B.\n"
+    ],
+    "questions": [
+      "Start at C. Apply pine then pine then coral. Where do you finish?\nFINAL:",
+      "Start at B. Apply pine then coral then coral. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "B"
+      ],
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "A",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "pine",
+      "coral"
+    ],
+    "changed_signal": "pine",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-40-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn gale: A becomes B; B becomes C; C becomes A.\nOn moss: C becomes C; B becomes B; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn gale: A becomes B; B becomes C; C becomes A.\nOn moss: C becomes C; B becomes B; A becomes A.\nOn moss: C becomes A; B becomes B; A becomes C.\n"
+    ],
+    "questions": [
+      "Start at C. Apply gale then gale then gale. Where do you finish?\nFINAL:",
+      "Start at C. Apply moss then gale then moss. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "A"
+      ],
+      [
+        "C",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "C",
+          "A",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "B",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "gale",
+      "moss"
+    ],
+    "changed_signal": "moss",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-41-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn rust: B becomes A; C becomes C; A becomes B.\nOn jade: A becomes B; C becomes C; B becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn rust: B becomes A; C becomes C; A becomes B.\nOn jade: A becomes B; C becomes C; B becomes A.\nOn jade: A becomes B; C becomes A; B becomes C.\n"
+    ],
+    "questions": [
+      "Start at A. Apply jade then rust then jade. Where do you finish?\nFINAL:",
+      "Start at B. Apply jade then jade then rust. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "A"
+      ],
+      [
+        "B",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "A",
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "A",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "rust",
+      "jade"
+    ],
+    "changed_signal": "jade",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-42-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn jade: A becomes C; B becomes B; C becomes A.\nOn linen: C becomes A; B becomes C; A becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn jade: A becomes C; B becomes B; C becomes A.\nOn linen: C becomes A; B becomes C; A becomes B.\nOn linen: C becomes A; B becomes B; A becomes C.\n"
+    ],
+    "questions": [
+      "Start at A. Apply jade then linen then jade. Where do you finish?\nFINAL:",
+      "Start at C. Apply jade then linen then linen. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "C"
+      ],
+      [
+        "C",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "C",
+          "A",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "A",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "linen",
+      "jade"
+    ],
+    "changed_signal": "linen",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-43-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: B becomes A; A becomes B; C becomes C.\nOn brisk: C becomes A; A becomes B; B becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: B becomes A; A becomes B; C becomes C.\nOn brisk: C becomes A; A becomes B; B becomes C.\nOn reed: B becomes B; A becomes A; C becomes C.\n"
+    ],
+    "questions": [
+      "Start at B. Apply reed then reed then brisk. Where do you finish?\nFINAL:",
+      "Start at B. Apply brisk then brisk then reed. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "B"
+      ],
+      [
+        "C",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "B",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "brisk",
+      "reed"
+    ],
+    "changed_signal": "reed",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-44-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn coral: A becomes A; B becomes C; C becomes B.\nOn moss: A becomes A; C becomes C; B becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn coral: A becomes A; B becomes C; C becomes B.\nOn moss: A becomes A; C becomes C; B becomes B.\nOn moss: A becomes B; C becomes C; B becomes A.\n"
+    ],
+    "questions": [
+      "Start at B. Apply coral then coral then coral. Where do you finish?\nFINAL:",
+      "Start at B. Apply coral then coral then moss. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "B"
+      ],
+      [
+        "C",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "C",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "B",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "moss",
+      "coral"
+    ],
+    "changed_signal": "moss",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-45-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn frost: A becomes C; C becomes A; B becomes B.\nOn tide: A becomes C; C becomes A; B becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn frost: A becomes C; C becomes A; B becomes B.\nOn tide: A becomes C; C becomes A; B becomes B.\nOn frost: A becomes B; C becomes A; B becomes C.\n"
+    ],
+    "questions": [
+      "Start at C. Apply frost then tide then frost. Where do you finish?\nFINAL:",
+      "Start at A. Apply tide then tide then frost. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "A",
+          "C",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "C",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "A",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "tide",
+      "frost"
+    ],
+    "changed_signal": "frost",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-46-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn sage: C becomes B; B becomes A; A becomes C.\nOn gale: B becomes C; C becomes B; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn sage: C becomes B; B becomes A; A becomes C.\nOn gale: B becomes C; C becomes B; A becomes A.\nOn gale: B becomes A; C becomes B; A becomes C.\n"
+    ],
+    "questions": [
+      "Start at C. Apply gale then sage then gale. Where do you finish?\nFINAL:",
+      "Start at B. Apply sage then sage then gale. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "C",
+        "B"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "B",
+          "A",
+          "A"
+        ],
+        [
+          "B",
+          "A",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "A",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "gale",
+      "sage"
+    ],
+    "changed_signal": "gale",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-47-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn linen: A becomes B; B becomes A; C becomes C.\nOn reed: C becomes C; B becomes A; A becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn linen: A becomes B; B becomes A; C becomes C.\nOn reed: C becomes C; B becomes A; A becomes B.\nOn reed: C becomes A; B becomes C; A becomes B.\n"
+    ],
+    "questions": [
+      "Start at A. Apply reed then reed then linen. Where do you finish?\nFINAL:",
+      "Start at C. Apply reed then linen then reed. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "C",
+          "C",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B",
+          "C",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "linen",
+      "reed"
+    ],
+    "changed_signal": "reed",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-48-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn pine: B becomes B; A becomes C; C becomes A.\nOn amber: B becomes C; A becomes B; C becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn pine: B becomes B; A becomes C; C becomes A.\nOn amber: B becomes C; A becomes B; C becomes A.\nOn amber: B becomes A; A becomes B; C becomes C.\n"
+    ],
+    "questions": [
+      "Start at C. Apply pine then amber then pine. Where do you finish?\nFINAL:",
+      "Start at B. Apply pine then pine then amber. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "A",
+          "B",
+          "B"
+        ],
+        [
+          "B",
+          "B",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B",
+          "B"
+        ],
+        [
+          "B",
+          "B",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "pine",
+      "amber"
+    ],
+    "changed_signal": "amber",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-49-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: B becomes B; A becomes A; C becomes C.\nOn coral: B becomes B; A becomes A; C becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: B becomes B; A becomes A; C becomes C.\nOn coral: B becomes B; A becomes A; C becomes C.\nOn coral: B becomes C; A becomes A; C becomes B.\n"
+    ],
+    "questions": [
+      "Start at C. Apply brisk then coral then brisk. Where do you finish?\nFINAL:",
+      "Start at C. Apply coral then coral then brisk. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "C"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "C",
+          "C",
+          "C"
+        ],
+        [
+          "C",
+          "C",
+          "C",
+          "C"
+        ]
+      ],
+      [
+        [
+          "C",
+          "C",
+          "B",
+          "B"
+        ],
+        [
+          "C",
+          "B",
+          "C",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "coral",
+      "brisk"
+    ],
+    "changed_signal": "coral",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-50-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn frost: A becomes C; C becomes B; B becomes A.\nOn amber: C becomes C; A becomes A; B becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn frost: A becomes C; C becomes B; B becomes A.\nOn amber: C becomes C; A becomes A; B becomes B.\nOn amber: C becomes A; A becomes C; B becomes B.\n"
+    ],
+    "questions": [
+      "Start at B. Apply amber then amber then amber. Where do you finish?\nFINAL:",
+      "Start at C. Apply amber then amber then amber. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "B",
+          "B",
+          "B"
+        ],
+        [
+          "C",
+          "C",
+          "C",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "B",
+          "B",
+          "B"
+        ],
+        [
+          "C",
+          "A",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "amber",
+      "frost"
+    ],
+    "changed_signal": "amber",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-51-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn vine: B becomes A; A becomes C; C becomes B.\nOn gale: B becomes B; C becomes C; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn vine: B becomes A; A becomes C; C becomes B.\nOn gale: B becomes B; C becomes C; A becomes A.\nOn vine: B becomes A; A becomes B; C becomes C.\n"
+    ],
+    "questions": [
+      "Start at A. Apply vine then gale then vine. Where do you finish?\nFINAL:",
+      "Start at A. Apply gale then gale then gale. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "A"
+      ],
+      [
+        "A",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "C",
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "A",
+          "A",
+          "A"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "A",
+          "A",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "vine",
+      "gale"
+    ],
+    "changed_signal": "vine",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-52-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn frost: A becomes B; B becomes A; C becomes C.\nOn gale: A becomes B; B becomes C; C becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn frost: A becomes B; B becomes A; C becomes C.\nOn gale: A becomes B; B becomes C; C becomes A.\nOn gale: A becomes A; B becomes C; C becomes B.\n"
+    ],
+    "questions": [
+      "Start at C. Apply frost then frost then gale. Where do you finish?\nFINAL:",
+      "Start at B. Apply gale then frost then frost. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "C",
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "C",
+          "C"
+        ]
+      ],
+      [
+        [
+          "C",
+          "C",
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "C",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "frost",
+      "gale"
+    ],
+    "changed_signal": "gale",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-53-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: A becomes A; C becomes B; B becomes C.\nOn rust: C becomes C; B becomes B; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: A becomes A; C becomes B; B becomes C.\nOn rust: C becomes C; B becomes B; A becomes A.\nOn rust: C becomes C; B becomes A; A becomes B.\n"
+    ],
+    "questions": [
+      "Start at A. Apply rust then rust then rust. Where do you finish?\nFINAL:",
+      "Start at B. Apply rust then rust then reed. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "A",
+          "A",
+          "A"
+        ],
+        [
+          "B",
+          "B",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "A",
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "rust",
+      "reed"
+    ],
+    "changed_signal": "rust",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-54-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn sage: C becomes C; B becomes B; A becomes A.\nOn linen: C becomes B; B becomes C; A becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn sage: C becomes C; B becomes B; A becomes A.\nOn linen: C becomes B; B becomes C; A becomes A.\nOn sage: C becomes A; B becomes B; A becomes C.\n"
+    ],
+    "questions": [
+      "Start at C. Apply linen then sage then linen. Where do you finish?\nFINAL:",
+      "Start at C. Apply sage then linen then linen. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "C"
+      ],
+      [
+        "C",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "B",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "C",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "A",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "sage",
+      "linen"
+    ],
+    "changed_signal": "sage",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-119-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn moss: B becomes C; C becomes A; A becomes B.\nOn coral: B becomes B; C becomes A; A becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn moss: B becomes C; C becomes A; A becomes B.\nOn coral: B becomes B; C becomes A; A becomes C.\nOn coral: B becomes A; C becomes B; A becomes C.\n"
+    ],
+    "questions": [
+      "Start at A. Apply coral then coral then moss. Where do you finish?\nFINAL:",
+      "Start at C. Apply moss then moss then moss. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "signals": [
+      "coral",
+      "moss"
+    ],
+    "changed_signal": "coral",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-56-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: B becomes B; A becomes A; C becomes C.\nOn moss: A becomes B; B becomes C; C becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: B becomes B; A becomes A; C becomes C.\nOn moss: A becomes B; B becomes C; C becomes A.\nOn drift: B becomes A; A becomes B; C becomes C.\n"
+    ],
+    "questions": [
+      "Start at B. Apply drift then drift then drift. Where do you finish?\nFINAL:",
+      "Start at B. Apply moss then drift then drift. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "A",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "B",
+          "B",
+          "B"
+        ],
+        [
+          "B",
+          "C",
+          "C",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "C",
+          "C",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "moss",
+      "drift"
+    ],
+    "changed_signal": "drift",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-57-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn gale: A becomes A; B becomes B; C becomes C.\nOn moss: C becomes A; A becomes C; B becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn gale: A becomes A; B becomes B; C becomes C.\nOn moss: C becomes A; A becomes C; B becomes B.\nOn gale: A becomes B; B becomes A; C becomes C.\n"
+    ],
+    "questions": [
+      "Start at B. Apply gale then moss then moss. Where do you finish?\nFINAL:",
+      "Start at C. Apply gale then gale then moss. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "A"
+      ],
+      [
+        "A",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "B",
+          "B",
+          "B"
+        ],
+        [
+          "C",
+          "C",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "C",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "moss",
+      "gale"
+    ],
+    "changed_signal": "gale",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-58-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: C becomes B; B becomes C; A becomes A.\nOn opal: A becomes B; B becomes C; C becomes A.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn reed: C becomes B; B becomes C; A becomes A.\nOn opal: A becomes B; B becomes C; C becomes A.\nOn reed: C becomes B; B becomes A; A becomes C.\n"
+    ],
+    "questions": [
+      "Start at C. Apply opal then opal then reed. Where do you finish?\nFINAL:",
+      "Start at A. Apply opal then opal then opal. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "C",
+        "A"
+      ],
+      [
+        "A",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "C",
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "A"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "A",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "opal",
+      "reed"
+    ],
+    "changed_signal": "reed",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-59-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn rust: B becomes A; C becomes C; A becomes B.\nOn sage: C becomes C; B becomes A; A becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn rust: B becomes A; C becomes C; A becomes B.\nOn sage: C becomes C; B becomes A; A becomes B.\nOn sage: C becomes A; B becomes C; A becomes B.\n"
+    ],
+    "questions": [
+      "Start at B. Apply rust then sage then rust. Where do you finish?\nFINAL:",
+      "Start at B. Apply rust then sage then sage. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "A"
+      ],
+      [
+        "A",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "A",
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "A",
+          "B",
+          "A"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "B",
+          "A"
+        ],
+        [
+          "B",
+          "A",
+          "B",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "sage",
+      "rust"
+    ],
+    "changed_signal": "sage",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-60-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn pine: B becomes A; C becomes C; A becomes B.\nOn jade: C becomes C; B becomes A; A becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn pine: B becomes A; C becomes C; A becomes B.\nOn jade: C becomes C; B becomes A; A becomes B.\nOn jade: C becomes A; B becomes C; A becomes B.\n"
+    ],
+    "questions": [
+      "Start at B. Apply pine then jade then pine. Where do you finish?\nFINAL:",
+      "Start at A. Apply pine then jade then jade. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "A",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "jade",
+      "pine"
+    ],
+    "changed_signal": "jade",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-61-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: B becomes C; A becomes A; C becomes B.\nOn rust: A becomes A; B becomes B; C becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: B becomes C; A becomes A; C becomes B.\nOn rust: A becomes A; B becomes B; C becomes C.\nOn rust: A becomes B; B becomes A; C becomes C.\n"
+    ],
+    "questions": [
+      "Start at B. Apply rust then brisk then brisk. Where do you finish?\nFINAL:",
+      "Start at C. Apply brisk then brisk then rust. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "A",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "B",
+          "C",
+          "B"
+        ],
+        [
+          "C",
+          "B",
+          "C",
+          "C"
+        ]
+      ],
+      [
+        [
+          "B",
+          "A",
+          "A",
+          "A"
+        ],
+        [
+          "C",
+          "B",
+          "C",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "signals": [
+      "brisk",
+      "rust"
+    ],
+    "changed_signal": "rust",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-62-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn frost: B becomes A; C becomes C; A becomes B.\nOn jade: A becomes C; B becomes A; C becomes B.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn frost: B becomes A; C becomes C; A becomes B.\nOn jade: A becomes C; B becomes A; C becomes B.\nOn frost: B becomes A; C becomes B; A becomes C.\n"
+    ],
+    "questions": [
+      "Start at A. Apply frost then frost then frost. Where do you finish?\nFINAL:",
+      "Start at C. Apply jade then frost then jade. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "C"
+      ],
+      [
+        "A",
+        "C"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "B",
+          "A",
+          "C"
+        ]
+      ],
+      [
+        [
+          "A",
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "B",
+          "A",
+          "C"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "B",
+          "A",
+          "C"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "frost",
+      "jade"
+    ],
+    "changed_signal": "frost",
+    "depth": 3
+  },
+  {
+    "id": "replication-71093-63-3",
+    "documents": [
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: B becomes B; C becomes A; A becomes C.\nOn gale: C becomes B; B becomes A; A becomes C.\n",
+      "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn brisk: B becomes B; C becomes A; A becomes C.\nOn gale: C becomes B; B becomes A; A becomes C.\nOn brisk: B becomes C; C becomes A; A becomes B.\n"
+    ],
+    "questions": [
+      "Start at B. Apply brisk then brisk then brisk. Where do you finish?\nFINAL:",
+      "Start at B. Apply gale then brisk then gale. Where do you finish?\nFINAL:"
+    ],
+    "answers": [
+      [
+        "B",
+        "B"
+      ],
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "paths": [
+      [
+        [
+          "B",
+          "B",
+          "B",
+          "B"
+        ],
+        [
+          "B",
+          "A",
+          "C",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "A",
+          "B",
+          "A"
+        ]
+      ]
+    ],
+    "rules": [
+      [
+        [
+          "C",
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ],
+      [
+        [
+          "B",
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "A",
+          "B"
+        ]
+      ]
+    ],
+    "signals": [
+      "brisk",
+      "gale"
+    ],
+    "changed_signal": "brisk",
+    "depth": 3
+  }
+]

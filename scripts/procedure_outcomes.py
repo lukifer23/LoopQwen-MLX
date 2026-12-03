@@ -1,0 +1,150 @@
+"""Recompute complete-world outcomes, paired revisions and disaggregated capability scores."""
+
+from collections import defaultdict
+import math
+import numpy as np
+from loopqwen.io import read, save
+from scripts.procedure_attempts import OUT
+
+
+def summarize(groups):
+    rows = [x for world in groups.values() for x in world]
+    valid = [x for x in rows if "pick" in x]
+    return dict(
+        worlds=len(groups),
+        complete=sum(all(x["correct"] for x in g) for g in groups.values()),
+        correct=sum(x["correct"] for x in rows),
+        answers=len(rows),
+        malformed=sum(x["pick"] is None for x in valid) if valid else None,
+        abstained=sum(x["pick"] == "unknown" for x in valid) if valid else None,
+        capped=sum(x.get("stop") == "length" for x in rows),
+        seconds=sum(x.get("seconds", 0) for x in rows),
+    )
+
+
+def paired(first, second):
+    if first.keys() != second.keys():
+        raise ValueError("worlds differ")
+    a = np.array([all(x["correct"] for x in first[w]) for w in sorted(first)], int)
+    b = np.array([all(x["correct"] for x in second[w]) for w in sorted(first)], int)
+    diff = a - b
+    sample = np.random.default_rng(61824).choice(diff, (20000, len(diff)))
+    return dict(
+        worlds=len(a),
+        rescued=int(sum(diff > 0)),
+        spoiled=int(sum(diff < 0)),
+        both_wrong=int(sum((a + b) == 0)),
+        both_correct=int(sum((a + b) == 2)),
+        gain=float(diff.mean()),
+        paired_percentile_interval=np.quantile(sample.mean(1), [0.025, 0.975]).tolist(),
+        exact_two_sided_discordance_upper_if_zero=float(1 - 0.025 ** (1 / len(diff)))
+        if not diff.any()
+        else None,
+        individual_summary=summarize(first),
+    )
+
+
+def collect():
+    report = {}
+    pooled = [{}, {}]
+    seed_results = {}
+    for directory, arms in (
+        ("predictions", ("recurrent-192", "twin-192")),
+        ("replication", ("recurrent-seed63119-192", "twin-seed63119-192")),
+    ):
+        groups = []
+        for j, arm in enumerate(arms):
+            w = 2 if j == 0 else 1
+            g = {}
+            for path in sorted((OUT / directory / arm).glob("*.json")):
+                row = read(path)
+                if row["family"] == "single":
+                    g[row["id"]] = [
+                        x for x in row["results"] if x["w"] == w and x["r"] == 1
+                    ]
+                    if len(g[row["id"]]) != 4:
+                        raise ValueError(row["id"])
+            groups.append(g)
+            pooled[j].update(g)
+        seed_results[directory] = dict(
+            paired=paired(*groups), twin=summarize(groups[1])
+        )
+    report["material_edits"] = dict(by_fit=seed_results, combined=paired(*pooled))
+    for source in ("rules-eval", "rules-eval-71093", "four-state"):
+        books = {
+            p.stem: {r["id"]: r for r in read(p)}
+            for p in sorted((OUT / source).glob("*.json"))
+        }
+        if not {"base", "r1", "k1", "w2"}.issubset(books):
+            continue
+        primary = {}
+        for label, depth in (
+            ("all", {1, 2, 3}),
+            ("trained_depth", {1, 2}),
+            ("unseen_depth", {3}),
+        ):
+            groups = {
+                arm: {k: v["results"] for k, v in rows.items() if v["depth"] in depth}
+                for arm, rows in books.items()
+            }
+            primary[label] = dict(
+                arms={a: summarize(g) for a, g in groups.items()},
+                vs_twin=paired(groups["w2"], groups["k1"]),
+                k1_vs_initial=paired(groups["k1"], groups["r1"]),
+                loop_vs_initial=paired(groups["w2"], groups["r1"]),
+                loop_vs_base=paired(groups["w2"], groups["base"]),
+            )
+        report[source] = primary
+    dev = read(OUT / "rules-dev" / "k1-400.json")
+    other = read(OUT / "rules-dev" / "w2-400.json")
+    pilot = np.array(
+        [
+            int(a["complete"]) - int(b["complete"])
+            for a, b in zip(dev, other, strict=True)
+        ]
+    )
+    report["planning"] = dict(
+        pilot_worlds=len(dev),
+        sample_sd=float(pilot.std(ddof=1)),
+        approximate_n_for_5pp_at_80pct_power=math.ceil(
+            (2.80 * pilot.std(ddof=1) / 0.05) ** 2
+        ),
+        note="Normal approximation for independent worlds, pilot variance measured at 400 steps. Fixed budget 64 worlds per fit.",
+    )
+    for domain in (
+        "git-holdout",
+        "nested-sql",
+        "reading",
+        "policy-jobs",
+        "tool-boundaries",
+        "prompt-calibration",
+    ):
+        table = {}
+        for p in sorted((OUT / domain).glob("*.json")):
+            obj = read(p)
+            if domain == "prompt-calibration":
+                table[p.stem] = dict(
+                    selected=obj["selected"],
+                    sensitivity={
+                        k: {term: v[term] for term in ("correct", "seconds")}
+                        for k, v in obj["sensitivity"].items()
+                    },
+                )
+                continue
+            grouped = defaultdict(lambda: defaultdict(list))
+            for x in obj["rows"]:
+                mode = x.get("mode", "all")
+                world = x.get("world", x.get("id", x.get("source")))
+                if world is None:
+                    raise ValueError((domain, list(x)))
+                if domain == "policy-jobs":
+                    x = dict(x, correct=x["complete"])
+                grouped[mode][world].append(x)
+            table[p.stem] = {mode: summarize(v) for mode, v in grouped.items()}
+        report[domain] = table
+    save(OUT / "outcomes.json", report)
+    return report
+
+
+if __name__ == "__main__":
+    collect()

@@ -26,8 +26,14 @@ from scripts.routing_successor import new_cache, hidden, install
 from scripts.loopqwen_n1_train import logits_of
 
 MODELS = (
+    "rules-k1",
+    "rules-w2",
+    "rules-k1-seed71093",
+    "rules-w2-seed71093",
+    "rules-time",
     "bank-dense-answer",
     "bank-dense-paired",
+    "bank-dense-operands-paired",
     "base",
     "conversion-mix",
     "conversion-half",
@@ -57,7 +63,15 @@ class Reader:
             self.text = getattr(model, "language_model", model)
             if arm == "instruct-4bit":
                 nn.quantize(self.text, group_size=64, bits=4)
-            self.identity = str(source.name)
+            (shard,) = sorted(source.glob("*.safetensors"))
+            weights_sha = digest(shard)
+            if (
+                arm == "strong-4bit"
+                and weights_sha
+                != "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db"
+            ):
+                raise ValueError("strong comparator differs from the pinned download")
+            self.identity = f"{source.name}/{weights_sha}/int4-group64"
         else:
             f = features.Frozen()
             self.text, self.tok = f.text, f.tokenizer

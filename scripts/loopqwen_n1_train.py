@@ -7,7 +7,6 @@ import json
 import random
 import shutil
 import time
-from pathlib import Path
 
 import mlx.core as mx
 import mlx.nn as nn
@@ -20,6 +19,7 @@ from mlx_lm.models.gated_delta import normalize_qk
 from mlx_lm.models.qwen3_5 import GatedDeltaNet
 from mlx_lm.tuner.utils import linear_to_lora_layers
 
+from loopqwen.procedure_depth import ADAPTER_KEYS as KEYS
 from loopqwen.io import save
 from loopqwen.kernels.gdn_backend import native_update
 from loopqwen.v3 import evaluate as ev
@@ -28,8 +28,6 @@ from scripts import loopqwen_n1 as M
 from scripts.loopqwen_n1_common import REPORT, RUN, charged
 
 OUT = REPORT / "train"
-KEYS = ["self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj", "self_attn.o_proj",
-        "linear_attn.in_proj_qkv", "linear_attn.out_proj", "mlp.gate_proj", "mlp.up_proj", "mlp.down_proj"]
 
 
 class CarryGDN(GatedDeltaNet):

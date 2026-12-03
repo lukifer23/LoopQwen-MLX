@@ -86,3 +86,39 @@ For a researcher-supplied text file, ingest the UTF-8 document, then ask a natur
 ## Mixed-stream conversion
 
 The conversion uses the public paper's sigmoid input coefficient initialized at 4.6 and 0.05 exit smoothing. We mix the original middle-block input with the first visit's output. Restricting training to shared rank-16 adapters and a scalar preserves the 0.8B Base weights. With two exits and a fixed final-exit prior the auxiliary and final vocabulary-loss coefficients are 0.025 and 0.975. Forced identity injection reproduced stock logits exactly; initialization changed complete logit RMS by 1.13% and preserved the last argmax on the qualification input. Twin, incumbent and conversion train on the same 480 examples across six families. The recurrent coda for the auxiliary loss has separate training-only state. [Public method, equations 1–2 and appendix F](https://arxiv.org/html/2610.00673v1) · [Registration](../research/diagnostics/procedure/transfer-pilot.json) · [Token distribution](measurements/procedure/mixture.json) · [Numerical qualification](measurements/procedure/conversion-qualification.json)
+
+## Replication, transfer and where the time went
+
+A second independent fit, seed 63119, saw the same training stream. On 32 newly generated material edits both it and its trained K1 twin again delivered zero complete groups. W2/R1 delivered 12/128 individual answers, the twin 14/128 and untouched Base 8/128. The first seed gave 18, 11 and 1. Across the 64 disjoint worlds there were zero rescued groups, zero spoils and 64 joint failures. The empirical paired bootstrap collapses to zero in this setting. The exact two-sided 95% upper bound on the probability of a discordant group is 5.60%, under independent identically distributed sampling. Pooling worlds across two fits describes these fits and does not estimate arbitrary training-seed variation. [Individuals and world contrasts](measurements/procedure/outcomes.json) · [Replication predictions](measurements/procedure/replication)
+
+The learned coefficient writer generates 16 BF16 coefficients on the document, which scale a shared low-rank residual at the final hidden row. It fit 96 source groups in 13.18 seconds. The 32-byte coefficient vector serializes to 216 bytes. It scored 11/64 on its own bank, 11/64 on opposite-edition banks, 11/64 with unrelated banks, 2/64 with permuted coefficients, and 0/64 after zeroing. All conditions missed complete procedure use. A donor-insensitive correct answer cannot demonstrate acquisition. The answer-only and paired full-source controls also fit the same paired corpus and training targets, using 41.31 and 43.30 seconds. [Bank interventions](measurements/procedure/bank-results.json) · [Shared deltas and their manifests](../adapters/procedure-p1)
+
+| Method | Correct / 32 at Q=16 per edition | Service ms per query including setup | Stored bytes, both editions |
+|---|---:|---:|---:|
+| Cached full Base | 0 | 68.84 | 45,384,344 |
+| Supported 4-bit attention KV | 0 | 69.61 | 40,868,740 |
+| GDN only | 0 | 117.97 | 39,093,328 |
+| Exact token replay | 0 | 86.41 | 532 |
+| BM25 with Base | 0 | 109.73 | 66,095 |
+| Executable-authored text notes with Base | 0 | 113.28 | 84 |
+| Learned slots with frozen Base | 0 | 46.52 | 8,570 |
+| Keyed executable | 32 | 0.0192 | 42 |
+
+This repeated-query workload has one source lineage, two immutable editions, and two alternating questions. Shared model weights, cold process launch and the OS are outside these warm service times. The file sizes and measured native tensor allocation have separate columns in the raw table. Q=1, 4, 16 and 64 use prefixes of actual timed queries. The compact reader saves marginal time against full attention while failing the registered success tolerance against the practical system. At the amendment boundary, saved lower-layer state plus a bank used up to 11,350,291 bytes and produced exactly the BF16 values of a rebuild in all 16 worlds. Median edit latency was 10.44 ms against 30.21 ms for rebuild. Applying only the suffix to the compact bank took 8.98 ms and could change every slot value. [Cost frontier and break-even Q](measurements/procedure/frontier.json) · [Per-edition timings](measurements/procedure/serving) · [Revision interventions](measurements/procedure/amendment.json)
+
+One synchronized update compared projection over the full input against projection at target positions only. Both losses were 1.8246057. The relative L2 gradient difference was 0.00640. A warm document-to-answer job took a median 86.65 ms. Evidence writing consumed 53.79 ms in the first run, followed by query prefill at 14.49 ms. Process peak RSS reached 1.94 GB. This small-batch profile provides no material warm gradient-time win for moving the vocabulary projection. [Synchronized boundaries, resource counters and individual timings](measurements/procedure/step-profile.json)
+
+The conversion study fit three shared adapters to the same 480 examples from six families. Prompt/target token totals were 16,330/160 for policies, 6,417/160 for dials, 6,210/640 for new publications, 5,120/2,560 for ordinary prose, 6,770/241 for SQLite and 5,209/345 for GSM8K training. Ordinary training used 59.43 optimizer seconds, fixed half-residual 79.77, and learned mixing with smoothed exit loss 113.04. Each adapter was held fixed across domains. All three and Base scored 48/48 on new explicit facts and 36/48 on policy decisions. All four failed every complete policy group. The three conversions tied the 36/48 initial-value shortcut on SQLite. Base scored 19/48. On eight open GSM8K test items, Base delivered three correct final lines, ordinary and fixed two-visit models one each, and the learned mix zero. On 48 reduced ARC-Challenge, WinoGrande and SciQ selections, Base and mixed and ordinary conversions scored 31 each, fixed half scored 33. These are altered, reduced setups. On real Git parent swaps after model selection, Base, ordinary and learned mix scored 92, 99 and 98 of 128 but missed every complete repository out of 16. [Transfer scores](measurements/procedure/capability.json) · [Git predictions](measurements/procedure/git-holdout) · [Training data counts](measurements/procedure/mixture.json) · [Method adaptations](../research/diagnostics/procedure/panel-design.md)
+
+Run the following additional commands after materializing the registered cohorts and fitting the releases. State paths for the hybrid cache take a `.safetensors` suffix. Reader forks always start from the saved revision.
+
+```sh
+.venv/bin/python -m scripts.procedure_replicate cohort
+.venv/bin/python -m scripts.procedure_rulebook build
+.venv/bin/python -m scripts.procedure_rulebook run
+.venv/bin/python -m scripts.procedure_frontier
+.venv/bin/python -m scripts.procedure_outcomes
+.venv/bin/python -m scripts.procedure_recovery
+.venv/bin/loopqwen procedure write-state state.safetensors document.txt --depth 2 --weights adapters/procedure-p1/recurrent-192.safetensors --base exports/standalone-middle-576/base
+.venv/bin/loopqwen procedure read-state state.safetensors 'Where does Oak finish?' --depth 1 --weights adapters/procedure-p1/recurrent-192.safetensors --base exports/standalone-middle-576/base
+```

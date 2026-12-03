@@ -45,3 +45,25 @@ def test_first_transition_checks_format_before_routing():
     assert not accepts(graph, ["A", "B"], "B", False)
     assert not accepts(graph, ["A", "B", "B"], "A", False)
     assert not accepts(graph, ["A", "B", "B"], "B", True)
+
+
+def test_policy_retraction_and_scoped_exception():
+    from loopqwen.procedure_cli import policy
+
+    original = "[P] Store Oak expects 150 dollars in proceeds.\n[F] Store Oak deducts 10 dollars for fees."
+    corrected = (
+        original + "\nWithdraw [F].\n[T] Store Oak deducts 1000 cents for transport."
+    )
+    query = "Store Oak, offer 145 dollars"
+    assert (
+        policy(original, query)["cap_cents"]
+        == policy(corrected, query)["cap_cents"]
+        == 14000
+    )
+    assert policy(original, query)["clauses"] != policy(corrected, query)["clauses"]
+    revised = corrected + "\n[W] For certified vehicles at Store Oak, waive [T]."
+    assert policy(revised, query)["action"] == "decline"
+    assert policy(revised, query + ", certified")["action"] == "accept"
+    assert (
+        policy(revised + "\nApply a discount if circumstances warrant.", query) is None
+    )

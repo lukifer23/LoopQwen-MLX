@@ -32,6 +32,17 @@ def add_commands(parser):
             b.add_argument("--expected-sha")
         b.add_argument("--weights", type=Path, required=True)
         b.add_argument("--base", type=Path, required=True)
+    for verb in ("write-state", "read-state"):
+        state = sub.add_parser(verb)
+        state.add_argument("state", type=Path)
+        if verb == "write-state":
+            state.add_argument("document", type=Path)
+        else:
+            state.add_argument("question")
+            state.add_argument("--expected-sha")
+        state.add_argument("--depth", choices=[1, 2], type=int, required=True)
+        state.add_argument("--weights", type=Path, required=True)
+        state.add_argument("--base", type=Path, required=True)
     g = sub.add_parser("git-parent", help="Read a file at an ordered merge parent")
     g.add_argument("repo", type=Path)
     g.add_argument("revision")
@@ -106,35 +117,84 @@ CLAUSE = re.compile(
 
 
 def policy(document, question):
+    money = r"(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)"
     ask = re.fullmatch(
-        r"Store ([\w-]+), offer ([\d,]+) (dollars|cents)", question, re.I
+        rf"Store ([\w-]+), offer ({money}) (dollars|cents)(?:, (certified))?",
+        question,
+        re.I,
     )
     if ask is None:
         return None
+
+    def cents(n, unit):
+        return int(n.replace(",", "")) * (100 if unit.lower() == "dollars" else 1)
+
+    headers = {
+        "Purchasing handbook. Constructed policy for two fictional stores.",
+        "Invented purchasing policy. Subtract all requirements and deductions from expected proceeds. Accept offers at or below the cap.",
+    }
+    active = {}
+    touched = set()
+    withdrawn = set()
+    waivers = []
+    evidence = []
     store = ask[1].casefold()
-    cents = lambda n, unit: (
-        int(n.replace(",", "")) * (100 if unit.lower() == "dollars" else 1)
-    )
-    offer = cents(ask[2], ask[3])
-    clauses = []
     for line in document.splitlines():
-        m = CLAUSE.fullmatch(line)
-        if m and m[2].casefold() == store:
-            clauses.append((m[1], m[3], cents(m[4], m[5]), m[6], line))
-        elif line.casefold().startswith("[") and f"] store {store} " in line.casefold():
+        if not line.strip() or line in headers:
+            continue
+        if m := CLAUSE.fullmatch(line):
+            key, owner, kind, amount, unit, role = m.groups()
+            if key in touched or not re.fullmatch(money, amount):
+                return None
+            touched.add(key)
+            active[key] = (owner.casefold(), kind, cents(amount, unit), role, line)
+        elif m := re.fullmatch(r"Withdraw \[([\w.-]+)\]\.", line):
+            key = m[1]
+            if key not in active or key in withdrawn:
+                return None
+            withdrawn.add(key)
+            if active[key][0] == store:
+                evidence.extend([active[key][-1], line])
+        elif m := re.fullmatch(
+            r"\[([\w.-]+)\] For certified vehicles at Store ([\w-]+), waive \[([\w.-]+)\]\.",
+            line,
+        ):
+            key, owner, target = m.groups()
+            if (
+                key in touched
+                or target not in active
+                or active[target][0] != owner.casefold()
+                or active[target][1] == "expects"
+            ):
+                return None
+            touched.add(key)
+            waivers.append((owner.casefold(), key, target, line))
+        else:
             return None
-    proceeds = [n for _, v, n, _, _ in clauses if v == "expects"]
-    if len(proceeds) != 1 or len({c[3] for c in clauses}) != len(clauses):
+    excluded = set(withdrawn)
+    used_waivers = []
+    if ask[4]:
+        for owner, key, target, line in waivers:
+            if owner == store and target not in withdrawn:
+                excluded.add(target)
+                used_waivers.append(key)
+                evidence.extend([active[target][-1], line])
+    clauses = {k: c for k, c in active.items() if c[0] == store and k not in excluded}
+    proceeds = [c for c in clauses.values() if c[1] == "expects"]
+    if len(proceeds) != 1 or len({c[3] for c in clauses.values()}) != len(clauses):
         return None
-    cap = proceeds[0] - sum(n for _, v, n, _, _ in clauses if v != "expects")
+    operands = [c[2] if c[1] == "expects" else -c[2] for c in clauses.values()]
+    cap = sum(operands)
+    offer = cents(ask[2], ask[3])
     return dict(
         cap_cents=cap,
         offer_cents=offer,
         action="accept" if offer <= cap else "decline",
         margin_cents=cap - offer,
-        clauses=[c[0] for c in clauses],
-        operands_cents=[c[2] if c[1] == "expects" else -c[2] for c in clauses],
-        evidence=[c[4] for c in clauses],
+        clauses=[*clauses, *used_waivers],
+        operands_cents=operands,
+        rationale=f"The signed clauses total {cap} cents. The offer is {offer} cents.",
+        evidence=[c[-1] for c in clauses.values()] + evidence,
     )
 
 
@@ -169,6 +229,10 @@ def answer(store, revision, question):
 
 
 def run(args):
+    if args.operation in ("write-state", "read-state"):
+        from .procedure_depth import command
+
+        return command(args)
     if args.operation in ("write-bank", "read-bank"):
         from .episodic import command
 
