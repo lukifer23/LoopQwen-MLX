@@ -375,3 +375,18 @@ A single automated reviewer assigned option letters to 58 distinct nonliteral re
 The confirmed rule specialist started from the trained routing K1. Its 22 rank-16 sites in layers 12–15 also exist in the preference reader. Applying the specialist's change relative to that exact initialization produced one 18,692,916-byte adapter. The rank constraint retained 86.34% of the squared combined matrix norm across the edited sites. The squared approximation error was 25.14% of the squared specialist change. The learned generalist gate and later layers come from the preference reader. The adapter conversion took 0.135 CPU seconds on this run. A dense comparison independently checked the projected error for an attention matrix. [Derived weights and parent identities](../adapters/generalist/procedure-transfer-12031.json) · [Per-matrix errors](measurements/generalist/procedure-transfer/assembly.json)
 
 Regenerate the evidence with `.venv/bin/python -m scripts.generalist_procedure_transfer cohort` and the weights with `.venv/bin/python -m scripts.generalist_procedure_transfer merge`. The 192 new rulebooks contain 768 original and revised requests. Every request was checked by indexing the generated transitions and independently parsing the rendered document. The native campaign runs with `.venv/bin/python -m scripts.generalist_procedure_evaluation campaign`. [Frozen procedure and ordinary-language endpoints](../research/diagnostics/generalist/procedure-transfer.md)
+
+## Keeping a loaded reader available for later requests
+
+The installed `generalist` command accepts newline-delimited JSON on a file path or stdin. Each input has a string `id` and `prompt`. Each output line carries the same ID, complete generated text, visible answer and timing. Requests are decoded serially with independent caches and one shared resident model. The first reply carries model-loading time. Later replies carry zero load time.
+
+```sh
+outputs/generalist-demo-env-stream/bin/loopqwen generalist \
+  --weights adapters/generalist/preference-12031-2048.safetensors \
+  --bits 8 --requests-jsonl - <<'EOF_REQUESTS'
+{"id":"meeting","prompt":"The meeting moved to May 7. The room is still Cedar. Write a one-sentence notice."}
+{"id":"repair","prompt":"The pump was inspected in April. The log gives no repair date. What can you conclude?"}
+EOF_REQUESTS
+```
+
+The isolated wheel uses the installation commands above with the `-stream` output directories. Reproduce the fresh-process and resident comparison with `.venv/bin/python -m scripts.generalist_stream_service base` or the full candidate name. [Workload, equality checks and wall-time threshold](../research/diagnostics/generalist/installed-stream.md)
