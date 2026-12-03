@@ -61,8 +61,13 @@ MTL_CAPTURE_ENABLED=1 .venv/bin/python -m scripts.loopqwen_v3_qualify
 .venv/bin/python -m pytest tests/test_loopqwen_v3.py -q
 ```
 
-The Metal capture lands in `checkpoints/loopqwen-v3/qualify/metal-capture.gputrace`
-(git-ignored, ~3.6 GB). Delete it once the receipt is accepted.
+The V3 qualification capture was archived and its unpacked working directory was
+retired. A fresh extraction verified all 372 regular files and 266 internal links.
+The qualification measurements remain available directly. To open the trace in
+Xcode, run `.venv/bin/python -m scripts.procedure_storage restore` from the checkout.
+It checks the local archive digest and restores the original
+`checkpoints/loopqwen-v3/qualify/metal-capture.gputrace` path.
+[Qualification measurements](measurements/loopqwen-v3/qualify/result.json) · [Archive manifest](measurements/procedure/capture-storage.json)
 
 ## Environment
 
