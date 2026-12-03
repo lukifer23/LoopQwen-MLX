@@ -210,12 +210,76 @@ def allowance(dest):
     plt.close(fig)
 
 
+def service(dest):
+    arms = {
+        "base": ("Untouched Base, BF16", "#475968"),
+        "preference-12031-2048-q8": ("Preference 2,048, int8", "#aa482d"),
+    }
+    policies = {
+        "thinking": ("Original allowance", "o"),
+        "thinking-long": ("1,024 tokens", "D"),
+        "thinking-queued": ("Original allowance, queued", "^"),
+    }
+    fig, axes = plt.subplots(1, 2, figsize=(8.5, 3.5), sharex=True, sharey=True)
+    fig.subplots_adjust(bottom=0.32, left=0.09, right=0.98, top=0.88, wspace=0.12)
+    for name, (model, color) in arms.items():
+        for protocol, (label, marker) in policies.items():
+            score = read(
+                OUT / "scores/development" / protocol / "batch-8" / (name + ".json")
+            )
+            content = read(OUT / "content/development" / protocol / (name + ".json"))
+            families = content["by_family"].values()
+            if len(families) != 7 or any(f["n"] != 32 for f in families):
+                raise ValueError("Incomplete seven-family service result")
+            for ax, key in zip(axes, ("strict", "visible_content_screen"), strict=True):
+                ax.scatter(
+                    score["seconds"],
+                    sum(f[key] for f in families),
+                    marker=marker,
+                    color=color,
+                    s=50,
+                    zorder=3,
+                )
+    for ax, title in zip(
+        axes, ("Completed exact answers", "Visible content screen"), strict=True
+    ):
+        ax.set_title(title, loc="left", fontsize=11)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(axis="y", alpha=0.2)
+        ax.set_xlabel("Service seconds per 224 requests")
+        ax.set_ylim(0, 135)
+    axes[0].set_ylabel("Passing requests out of 224")
+    from matplotlib.lines import Line2D
+
+    handles = [
+        Line2D([], [], marker="s", ls="", color=color, label=label)
+        for label, color in arms.values()
+    ]
+    handles.extend(
+        Line2D(
+            [],
+            [],
+            marker=marker,
+            ls="",
+            color="#505050",
+            markerfacecolor="none",
+            label=label,
+        )
+        for label, marker in policies.values()
+    )
+    fig.legend(handles=handles, loc="lower center", ncols=3, frameon=False, fontsize=8)
+    fig.savefig(dest, metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("arm")
     p.add_argument("dest", type=Path)
     args = p.parse_args()
-    if args.arm == "allowance":
+    if args.arm == "service":
+        service(args.dest)
+    elif args.arm == "allowance":
         allowance(args.dest)
     elif args.arm == "trajectory":
         trajectory(args.dest)
