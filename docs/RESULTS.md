@@ -1,5 +1,7 @@
 # Local results on Apple M3 Pro
 
+Extending full-trajectory training from 512 to 2,048 updates raised the short score from 85 to **88/224** with 22 rescues and 19 spoils. Story F1 rose from 55.60 to 73.09. Giving the earlier model a longer decode already reached 72.87. [Source-paired outcomes, timing crossover and retention](GENERALIST.md#price-of-extending-both-matched-objectives)
+
 On 32 fixed direct-template writing requests, one blinded automated reviewer judged **5/32** products complete for untouched Base, **5/32** for the trained 0.8B preference reader and **18/32** for the four-bit 4B instruction reader. A separate review gave the public four-bit 0.8B instruction sibling 6/32. All four failed to write the requested hotel ad. [Per-request grades, limitations and paired outcomes](GENERALIST.md#what-the-direct-readers-actually-wrote)
 
 A third shared reader trained on source-supported intermediate steps delivered **92/224 exact in 108.69 seconds**, versus **85/224** for each matched training control and **19/224** for untouched Base. Its seven-answer gain over each control missed the registered five-point threshold. [Trained release, paired intervals and counterexamples](GENERALIST.md#source-grounded-supervision-at-matched-exposure)

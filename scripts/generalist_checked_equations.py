@@ -17,7 +17,11 @@ from scripts.generalist_score import grade, instruction_flags, numeric
 
 PARENT = "distilled-12031-4096-q8"
 STUDENTS = [f"preference-{seed}-2048-q8" for seed in (12031, 28019)]
-TRAJECTORY = [f"trajectory-{mode}-12031-512-q8" for mode in ("full", "answer")]
+TRAJECTORY = [
+    f"trajectory-{mode}-12031-{horizon}-q8"
+    for mode in ("full", "answer")
+    for horizon in (512, 2048)
+]
 
 
 def panel(arm, split, protocol):

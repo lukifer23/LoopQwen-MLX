@@ -46,6 +46,25 @@ def exposure():
                     "corpus": r["identity"]["data"],
                 }
         records[mode] = ordered
+        families = sorted({r["family"] for r in ordered})
+        for horizon in STEPS:
+            by_family = {}
+            for family in families:
+                selected = [r for r in ordered[:horizon] if r["family"] == family]
+                times = np.array([r["seconds"] for r in selected])
+                norms = np.array([r["gradient_norm"] for r in selected])
+                by_family[family] = {
+                    "updates": len(selected),
+                    "clipped": int((norms > 1).sum()),
+                    "gradient_norm_p50_p95": np.quantile(norms, [0.5, 0.95]).tolist(),
+                    "optimizer_seconds": float(times.sum()),
+                    "step_seconds_p50_p95": np.quantile(times, [0.5, 0.95]).tolist(),
+                    "work_targets": sum(r["work_supervised"] for r in selected),
+                    "final_targets": sum(
+                        r["answer_or_prose_supervised"] for r in selected
+                    ),
+                }
+            checkpoints[tag + f"-{horizon}"]["families"] = by_family
     if (
         len({v["initialization"] for v in checkpoints.values()}) != 1
         or len({v["corpus"] for v in checkpoints.values()}) != 1
