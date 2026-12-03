@@ -62,6 +62,12 @@ def run_controls():
             run("finance", arm, "--protocol", protocol)
         except RuntimeError as exc:
             failed.append(str(exc))
+    try:
+        single = candidate + "-once"
+        grade(single)
+        run("compare", candidate, "development", "--control", single)
+    except RuntimeError as exc:
+        failed.append(str(exc))
     if failed:
         raise RuntimeError(failed)
 

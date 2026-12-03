@@ -15,7 +15,6 @@ from scripts.generalist_fit import BUDGET, RELEASE
 from scripts.generalist_material import DATA, OUT, ROOT
 from scripts.middle_depth_budget import worker
 
-
 SUPERVISED_REPLICA = ("generalist-supervised-replica", 180)
 
 
@@ -98,6 +97,12 @@ def run(arm, split, width=8, protocol="thinking"):
         and protocol == "thinking"
     ):
         group_budget = SUPERVISED_REPLICA
+    elif (
+        arm == "preference-12031-2048-q8-once"
+        and split == "development"
+        and protocol == "thinking"
+    ):
+        group_budget = ("generalist-selected-single-visit", 210)
     elif reserved:
         group_budget = ("generalist-answer-reservation", 900)
     elif queued:
