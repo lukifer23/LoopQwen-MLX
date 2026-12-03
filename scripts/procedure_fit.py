@@ -162,11 +162,12 @@ def qualify(f, guard):
     save(OUT / "crossing-qualification.json", controls)
 
 
-def fit(f, arm, until, guard):
+def fit(f, arm, until, guard, seed=62117):
+    lineage = arm if seed == 62117 else f"{arm}-seed{seed}"
     if not (OUT / "crossing-qualification.json").is_file():
         raise ValueError("crossing not qualified")
     text, tok = f.text, f.tokenizer
-    mx.random.seed(62117)
+    mx.random.seed(seed)
     install(text)
     text.train()
     init = fingerprint(text.trainable_parameters())
@@ -182,7 +183,7 @@ def fit(f, arm, until, guard):
         arm=arm,
     )
     store = Store(root=STORE)
-    line = "p1/" + arm
+    line = "p1/" + lineage
     step = 0
     elapsed = 0
     if store.get_ref("lineages/" + line + "/latest"):
@@ -258,14 +259,14 @@ def fit(f, arm, until, guard):
                     line, step, {p.name: p for p in path.iterdir()}, meta
                 )
                 save(
-                    OUT / "fit" / f"{arm}-{step}.json",
+                    OUT / "fit" / f"{lineage}-{step}.json",
                     dict(**meta, records=records, manifest=pub["manifest"]),
                 )
                 if step == 192 or (
                     limit is not None and (step == until or elapsed >= limit)
                 ):
                     RELEASE.mkdir(parents=True, exist_ok=True)
-                    tag = f"{arm}-192" if step == 192 else "time-twin"
+                    tag = f"{lineage}-192" if step == 192 else "time-twin"
                     target = RELEASE / (tag + ".safetensors")
                     shutil.copyfile(path / "adapter.safetensors", target)
                     save(
@@ -277,9 +278,9 @@ def fit(f, arm, until, guard):
         guard()
 
 
-def evaluate(f, arm, guard):
+def evaluate(f, arm, guard, *, panel="development", directory="predictions"):
     text, tok = f.text, f.tokenizer
-    schedules = SCHEDULES if arm == "recurrent-192" else [(1, 1)]
+    schedules = SCHEDULES if arm.startswith("recurrent-") else [(1, 1)]
     if arm != "base":
         install(text)
         if arm == "r1-k1":
@@ -292,8 +293,8 @@ def evaluate(f, arm, guard):
             raise ValueError(weights)
         text.load_weights(str(weights), strict=False)
     text.eval()
-    for world in read(ROOT / "development.json"):
-        file = OUT / "predictions" / arm / (world["id"] + ".json")
+    for world in read(ROOT / (panel + ".json")):
+        file = OUT / directory / arm / (world["id"] + ".json")
         if file.exists():
             continue
         results = []

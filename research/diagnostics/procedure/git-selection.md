@@ -1,0 +1,5 @@
+# Final Git domain selection
+
+The common 480-update ordinary, input-mixing and half-residual releases all solved 0/12 purchasing groups and 0/12 SQLite groups. Every model answered accept on all 48 purchasing requests. Each solved all 12 explicit-fact groups. For the held-out Git fork comparison enroll unchanged Base and the ordinary 480-update checkpoint (weight hash in its release manifest), with the same completion template, greedy cap of 12, and 16 independent repositories with swapped parent orders. Also run the shared input-mixing release as the prespecified architecture comparison. Native Git execution is the practical comparator. Choose the bounded executable system for delivery on supported policy and revision-query workloads. This choice was made before model scoring on Git. The transfer-reference program already tested Git semantics during benchmark construction.
+
+The open 32-world pilot is too small to confirm a five-point gain at zero discordances. Keep second-seed and public-probe estimates descriptive. Any assertion of a positive general model gain requires a fresh powered confirmation; the present pilot did not earn that study.

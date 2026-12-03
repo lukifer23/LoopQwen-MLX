@@ -75,7 +75,12 @@ def read_prefix(text, writer, bank, ids, cache=None):
 
 def generate(text, tok, writer, bank, query_ids, cap=6):
     cache = text.make_cache()
-    h = read_prefix(text, writer, bank, query_ids, cache)
+    basis = isinstance(writer, CoefficientWriter)
+    h = (
+        writer.conditioned(text, bank, query_ids, cache)
+        if basis
+        else read_prefix(text, writer, bank, query_ids, cache)
+    )
     lg = project(text, h)[:, -1]
     ids = []
     stop = "length"
@@ -86,13 +91,17 @@ def generate(text, tok, writer, bank, query_ids, cap=6):
             stop = "eos" if t == tok.eos_token_id else "newline"
             break
         if step + 1 < cap:
-            lg = text(mx.array([[t]]), cache=cache)[:, -1]
+            lg = (
+                project(text, writer.conditioned(text, bank, [t], cache))[:, -1]
+                if basis
+                else text(mx.array([[t]]), cache=cache)[:, -1]
+            )
     raw = tok.decode(ids[:-1] if stop == "eos" else ids)
     return dict(ids=ids, text=raw, stop=stop, cache_bytes=sum(c.nbytes for c in cache))
 
 
-def publish_bank(path, bank, weights_sha):
-    if bank.shape != (SLOTS, WIDTH) or bank.dtype != mx.bfloat16:
+def publish_bank(path, bank, weights_sha, *, basis=False):
+    if bank.shape != ((16,) if basis else (SLOTS, WIDTH)) or bank.dtype != mx.bfloat16:
         raise ValueError("bank has incompatible type or shape")
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -101,7 +110,10 @@ def publish_bank(path, bank, weights_sha):
         mx.save_safetensors(
             str(f),
             {"bank": bank},
-            metadata={"format": "p1-bank-1", "weights": weights_sha},
+            metadata={
+                "format": "p1-basis-1" if basis else "p1-bank-1",
+                "weights": weights_sha,
+            },
         )
         # Immutable publication. An existing revision can be reused after byte verification.
         try:
@@ -114,14 +126,15 @@ def publish_bank(path, bank, weights_sha):
     return digest(path)
 
 
-def restore_bank(path, weights_sha):
+def restore_bank(path, weights_sha, *, basis=False):
     values, metadata = mx.load(str(path), return_metadata=True)
-    if metadata != {"format": "p1-bank-1", "weights": weights_sha} or set(values) != {
-        "bank"
-    }:
+    if metadata != {
+        "format": "p1-basis-1" if basis else "p1-bank-1",
+        "weights": weights_sha,
+    } or set(values) != {"bank"}:
         raise ValueError("stale or incompatible bank")
     bank = values["bank"]
-    if bank.shape != (SLOTS, WIDTH) or bank.dtype != mx.bfloat16:
+    if bank.shape != ((16,) if basis else (SLOTS, WIDTH)) or bank.dtype != mx.bfloat16:
         raise ValueError("invalid bank payload")
     return bank
 
@@ -173,3 +186,25 @@ def command(args):
         source_open=False,
         revision=revision,
     )
+
+
+class CoefficientWriter(nn.Module):
+    """Generate 16 coefficients of a shared rank-one residual basis at the final hidden row."""
+
+    def __init__(self, hidden_size):
+        super().__init__()
+        self.summary = nn.Linear(hidden_size, 128)
+        self.recurrent = nn.Linear(128, 128, bias=False)
+        self.coefficients = nn.Linear(128, 16)
+        self.down = nn.Linear(hidden_size, 16, bias=False)
+        self.up = nn.Linear(16, hidden_size, bias=False)
+
+    def __call__(self, chunks):
+        summary = mx.zeros((128,))
+        for rows in chunks:
+            summary = mx.tanh(self.summary(rows.mean(axis=0)) + self.recurrent(summary))
+        return self.coefficients(summary).astype(mx.bfloat16)
+
+    def conditioned(self, text, coefficients, ids, cache=None):
+        h = text.model(mx.array([ids]), cache=cache)
+        return h + self.up(self.down(h) * coefficients).astype(h.dtype)

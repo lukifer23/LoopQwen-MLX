@@ -32,7 +32,11 @@ def objectives(writer, text, editions, questions, labels, *, dense=False):
         currents = []
         for q, query in enumerate(questions):
             answer = labels[e][q]
-            if dense:
+            if isinstance(writer, mem.CoefficientWriter):
+                h = writer.conditioned(text, bank, query + answer[:-1])[
+                    :, len(query) - 1 :
+                ]
+            elif dense:
                 seq = chunks + query + answer[:-1]
                 h = text.model(mx.array([seq]))[:, len(chunks) + len(query) - 1 :]
             else:
@@ -73,7 +77,9 @@ def fit(f, arm, guard):
         install(text)
         writer = text
     else:
-        writer = mem.EpisodicWriter(f.hidden_size)
+        writer = (
+            mem.CoefficientWriter if arm == "basis-paired" else mem.EpisodicWriter
+        )(f.hidden_size)
     opt = optim.AdamW(learning_rate=3e-4, weight_decay=0)
     opt.init(writer.trainable_parameters())
     identity = dict(
@@ -186,7 +192,9 @@ def prepare():
 
 def evaluate(f, arm, action, guard):
     text, tok = f.text, f.tokenizer
-    writer = mem.EpisodicWriter(f.hidden_size)
+    writer = (mem.CoefficientWriter if arm == "basis-paired" else mem.EpisodicWriter)(
+        f.hidden_size
+    )
     path = RELEASE / f"bank-{arm}.safetensors"
     sha = digest(path)
     if sha != read(path.with_suffix(".json"))["sha256"]:
@@ -202,7 +210,7 @@ def evaluate(f, arm, action, guard):
             bank = writer(mem.middle_rows(text, tok.encode(row["document"])))
             mx.eval(bank)
             wrote = time.perf_counter()
-            h = mem.publish_bank(p, bank, sha)
+            h = mem.publish_bank(p, bank, sha, basis=arm == "basis-paired")
             records.append(
                 dict(
                     label=row["label"],
@@ -224,7 +232,11 @@ def evaluate(f, arm, action, guard):
                         "unrelated": panel[(i + 1) % len(panel)]["paths"][e],
                     }.get(mode, local)
                     start = time.perf_counter()
-                    bank = mem.restore_bank(BANKS / arm / (label + ".safetensors"), sha)
+                    bank = mem.restore_bank(
+                        BANKS / arm / (label + ".safetensors"),
+                        sha,
+                        basis=arm == "basis-paired",
+                    )
                     if mode == "zero":
                         bank = mx.zeros_like(bank)
                     elif mode == "permute":
@@ -260,7 +272,7 @@ def main():
     p.add_argument("action", choices=("prepare", "fit", "write", "read"))
     p.add_argument(
         "--arm",
-        choices=("answer", "paired", "dense-answer", "dense-paired"),
+        choices=("answer", "paired", "dense-answer", "dense-paired", "basis-paired"),
         default="answer",
     )
     a = p.parse_args()
