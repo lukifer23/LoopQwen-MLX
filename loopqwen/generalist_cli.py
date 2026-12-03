@@ -26,6 +26,11 @@ def add_command(sub):
         choices=[4, 8, 16],
         help="Deployment precision (adapter default 4, Base default 16)",
     )
+    p.add_argument(
+        "--single-visit",
+        action="store_true",
+        help="Use one physical visit at the trained weights for a within-checkpoint comparison",
+    )
     p.add_argument("--max-tokens", type=int, default=384)
 
 
@@ -44,12 +49,17 @@ def run(args):
         raise ValueError("empty request")
     start = time.monotonic()
     trained = args.weights is not None
+    single = getattr(args, "single_visit", False)
+    if single and not trained:
+        raise ValueError("The single-visit diagnostic requires --weights")
     bits = args.bits or (4 if trained else 16)
     model, tok = load_native(
         candidate=trained,
         weights=args.weights,
         bits=None if bits == 16 else bits,
     )
+    if single:
+        model = model.text
     template, stop = render(tok, prompt, True)
     tok.eos_token_ids = [tok.eos_token_id, *stop]
     ids = tok.encode(template)
@@ -68,6 +78,7 @@ def run(args):
     return {
         "release": digest(args.weights) if trained else REVISION,
         "bits": bits,
+        "attention_layer_19_visits": 2 if trained and not single else 1,
         "answer": raw.partition("</think>")[2].strip(),
         "text": raw,
         "finished": len(result.token_ids[0]) < args.max_tokens,

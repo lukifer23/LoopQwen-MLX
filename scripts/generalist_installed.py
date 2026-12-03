@@ -29,17 +29,22 @@ CASES = [
 ]
 
 
-def run(arm, comparison_build=False):
-    suffix = "-comparison" if comparison_build else ""
+def run(arm, comparison_build=False, visits_build=False):
+    suffix = "-visits" if visits_build else "-comparison" if comparison_build else ""
     cli = (Path("outputs/generalist-demo-env" + suffix) / "bin/loopqwen").resolve()
     python = cli.with_name("python")
     wheel = (
         Path("outputs/generalist-wheel" + suffix) / "loopqwen-0.1.0-py3-none-any.whl"
     )
-    release, bits = serving_arm(arm)
-    if release is None and not comparison_build:
+    single = arm.endswith("-once")
+    if single and not visits_build:
+        raise ValueError("The single visit requires the installed --visits-build")
+    release, bits = serving_arm(arm.removesuffix("-once"))
+    if release is None and not (comparison_build or visits_build):
         raise ValueError("Use --comparison-build to run the installed Base control")
     selection = ["--weights", str(release.resolve())] if release else ["--base"]
+    if single:
+        selection.append("--single-visit")
     identity = digest(release) if release else REVISION
     env = dict(os.environ)
     env.pop("PYTHONPATH", None)
@@ -76,9 +81,13 @@ def run(arm, comparison_build=False):
             )
             v = json.loads(proc.stdout)
             if v["release"] != identity or (
-                comparison_build and v["bits"] != (bits or 16)
+                (comparison_build or visits_build) and v["bits"] != (bits or 16)
             ):
                 raise ValueError("Loaded release differs")
+            if visits_build and v["attention_layer_19_visits"] != (
+                1 if single or not release else 2
+            ):
+                raise ValueError("Installed runtime used a different visit schedule")
             observations.append(
                 {
                     "id": label,
@@ -88,9 +97,7 @@ def run(arm, comparison_build=False):
                 }
             )
     save(
-        OUT
-        / ("installed-comparison" if comparison_build else "installed")
-        / (arm + ".json"),
+        OUT / ("installed" + suffix) / (arm + ".json"),
         {
             "arm": arm,
             "wheel_sha256": digest(wheel),
@@ -107,5 +114,7 @@ def run(arm, comparison_build=False):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("arm")
-    p.add_argument("--comparison-build", action="store_true")
+    build = p.add_mutually_exclusive_group()
+    build.add_argument("--comparison-build", action="store_true")
+    build.add_argument("--visits-build", action="store_true")
     run(**vars(p.parse_args()))
