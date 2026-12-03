@@ -344,5 +344,61 @@
     "returncode": 0,
     "elapsed": 0.8019850839991705,
     "local_log": "outputs/generalist-decision-controls/finance-base---protocol-thinking-reserve.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "preference-12031-2048-q8-once",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 124.11700141599431,
+    "local_log": "outputs/generalist-decision-controls/evaluate-preference-12031-2048-q8-once-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "preference-12031-2048-q8-once",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 2.287920834001852,
+    "local_log": "outputs/generalist-decision-controls/score-preference-12031-2048-q8-once-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "preference-12031-2048-q8-once",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7245389579984476,
+    "local_log": "outputs/generalist-decision-controls/content-preference-12031-2048-q8-once-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "preference-12031-2048-q8",
+      "development",
+      "--control",
+      "preference-12031-2048-q8-once"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7620995000033872,
+    "local_log": "outputs/generalist-decision-controls/compare-preference-12031-2048-q8-development---control-preference-12031-2048-q8-once.log"
   }
 ]

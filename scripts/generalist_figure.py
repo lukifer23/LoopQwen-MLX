@@ -365,7 +365,12 @@ def delivered_answers(dest):
         ax.spines[["top", "right"]].set_visible(False)
         ax.tick_params(axis="y", labelsize=8)
         ax.title.set_fontsize(10)
-    fig.savefig(dest, metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(
+        dest,
+        bbox_inches="tight",
+        pad_inches=0.08,
+        metadata={"CreationDate": None, "ModDate": None},
+    )
     plt.close(fig)
 
 

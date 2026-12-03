@@ -1,0 +1,89 @@
+"""Estimate the change in the effect of an extra attention visit after preference fitting."""
+
+import numpy as np
+
+from loopqwen.io import digest, read, save
+from scripts.generalist_material import OUT
+
+
+def main():
+    names = ["distilled-12031-4096-q8", "preference-12031-2048-q8"]
+    cells = []
+    sources = {}
+    reference = None
+    for name in names:
+        for suffix in ("-once", ""):
+            arm = name + suffix
+            score = OUT / "scores/development/thinking/batch-8" / (arm + ".json")
+            content = OUT / "content/development/thinking" / (arm + ".json")
+            sources[arm] = {"scores": digest(score), "content": digest(content)}
+            rows = read(score)["rows"]
+            audit = read(content)["rows"]
+            outcomes = {r["id"]: r["screen"] for r in audit}
+            ids = {r["id"]: (r["family"], r["group"]) for r in rows}
+            if (
+                len(ids) != len(rows)
+                or len(outcomes) != len(audit)
+                or outcomes.keys()
+                != {r["id"] for r in rows if r["family"] != "instruction-following"}
+            ):
+                raise ValueError("Missing or duplicate enrolled request")
+            if reference is None:
+                reference = ids
+            if ids != reference or len(set(ids.values())) != len(ids):
+                raise ValueError(
+                    "The four schedules must preserve independent source groups"
+                )
+            cells.append(
+                {
+                    r["id"]: (
+                        int(r["primary"]),
+                        int(
+                            r["strict_checker"]
+                            if r["family"] == "instruction-following"
+                            else outcomes[r["id"]]
+                        ),
+                    )
+                    for r in rows
+                }
+            )
+
+    rng = np.random.default_rng(60279)
+    draws = []
+    totals = []
+    signed = []
+    for family in sorted({f for f, _ in reference.values()}):
+        keys = sorted(k for k, (f, _) in reference.items() if f == family)
+        x = np.array([[c[k] for k in keys] for c in cells])
+        interaction = (x[3] - x[2]) - (x[1] - x[0])
+        sampled = rng.integers(len(keys), size=(10000, len(keys)))
+        draws.append(interaction[sampled].mean(axis=1))
+        totals.append(x.sum(axis=1))
+        signed.append(interaction.mean(axis=0))
+    result = {
+        "scope": "Open development, fixed training seed, one enrolled request per family/source group",
+        "formula": "(preference repeated - preference once) - (distilled repeated - distilled once)",
+        "arm_order": list(sources),
+        "metric_order": ["completed_exact", "visible_content_screen"],
+        "group_count": len(reference),
+        "inputs": sources,
+        "cell_counts": np.sum(totals, axis=0).tolist(),
+        "interaction": np.mean(signed, axis=0).tolist(),
+        "paired_family_stratified_95pct": np.quantile(
+            np.mean(draws, axis=0), [0.025, 0.975], axis=0
+        ).T.tolist(),
+        "source_bootstrap_replicates": 10000,
+        "bootstrap_seed": 60279,
+    }
+    save(
+        OUT / "comparison/development/thinking/visit-training-interaction.json", result
+    )
+    print(
+        result["cell_counts"],
+        result["interaction"],
+        result["paired_family_stratified_95pct"],
+    )
+
+
+if __name__ == "__main__":
+    main()
