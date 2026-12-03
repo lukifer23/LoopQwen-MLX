@@ -54,19 +54,29 @@ def rebuild(checkout, repo, env, commit, setup_costs):
             cwd=checkout,
         )
     )
-    actors = (
+    parent = "preference-12031-2048-q8"
+    contrast = "revision-contrast-12031-2048-q8"
+    preserve = "revision-preserve-12031-2048-q8"
+    transfer = "procedure-transfer-12031-q8"
+    exact = "procedure-exact-12031-q8"
+    complete_rank = (repo / OUT / "procedure-transfer/exact-result.json").is_file()
+    complete_direct = (repo / OUT / "revision-campaign/native-direct.json").is_file()
+    actors = [
         "base",
         "base-q8",
         "instruct-q4",
         "average-seed-3072-q8",
-        "preference-12031-2048-q8",
-        "revision-contrast-12031-2048-q8",
-        "procedure-transfer-12031-q8",
-    )
-    for mode, models in (
-        ("thinking", actors),
-        ("thinking-long", (actors[0], actors[4], actors[5])),
-    ):
+        parent,
+        contrast,
+        preserve,
+        transfer,
+    ]
+    if complete_rank:
+        actors.append(exact)
+    panels = {"thinking": actors, "thinking-long": ["base", parent, contrast, preserve]}
+    if complete_direct:
+        panels["native-direct"] = ["base", "instruct-q4", parent]
+    for mode, models in panels.items():
         for arm in models:
             for stage, path in (
                 (
@@ -81,23 +91,44 @@ def rebuild(checkout, repo, env, commit, setup_costs):
                     )
                 run(stage, arm, "development", "--protocol", mode)
                 verify(path)
-        for arm, control in (
-            [(a, "base") for a in models if a != "base"]
-            + [(actors[5], actors[4])]
-            + (
-                [(actors[6], actors[4]), (actors[4], actors[2]), (actors[4], actors[1])]
-                if mode == "thinking"
-                else []
+        pairs = [(a, "base") for a in models if a != "base"]
+        if mode == "native-direct":
+            pairs.append((parent, "instruct-q4"))
+        else:
+            pairs.extend([(contrast, parent), (preserve, parent), (contrast, preserve)])
+        if mode == "thinking":
+            pairs.extend(
+                [(transfer, parent), (parent, "instruct-q4"), (parent, "base-q8")]
             )
-        ):
+            if complete_rank:
+                pairs.extend([(exact, parent), (exact, transfer)])
+        for arm, control in pairs:
             run("compare", arm, "development", "--protocol", mode, "--control", control)
             name = arm if control == "base" else arm + "-vs-" + control
             verify(OUT / "comparison/development" / mode / (name + ".json"))
-    for actor in (actors[4], actors[5]):
-        args = ("--against", actors[4]) if actor == actors[5] else ()
+        if mode == "native-direct":
+            for arm in models:
+                run(
+                    "compare",
+                    arm,
+                    "development",
+                    "--protocol",
+                    mode,
+                    "--control",
+                    arm,
+                    "--control-protocol",
+                    "thinking",
+                )
+                name = arm if arm == "base" else arm + "-vs-" + arm
+                verify(
+                    OUT / "comparison/development" / mode / (name + "-vs-thinking.json")
+                )
+    for actor in (parent, contrast, preserve):
+        args = ("--against", parent) if actor != parent else ()
         run("allowance", actor, *args)
         verify(OUT / "allowance-intervention" / (actor + ".json"))
-    verify(OUT / "allowance-intervention" / (actors[5] + "-vs-" + actors[4] + ".json"))
+        if actor != parent:
+            verify(OUT / "allowance-intervention" / (actor + "-vs-" + parent + ".json"))
     paths = [
         p
         for folder, name in (
@@ -137,6 +168,15 @@ def rebuild(checkout, repo, env, commit, setup_costs):
     ):
         run("procedure_evaluation", step)
         verify(OUT / "procedure-transfer" / filename)
+    run("rule_overlap")
+    for name in ("training-overlap.json", "training-lookup-index.json"):
+        verify(OUT / "procedure-transfer" / name)
+    if complete_rank:
+        run("procedure_exact", "merge")
+        for suffix in (".json", ".safetensors"):
+            verify(Path("adapters/generalist") / (exact.removesuffix("-q8") + suffix))
+        run("procedure_evaluation", "report-exact")
+        verify(OUT / "procedure-transfer/exact-result.json")
     figure = Path("paper/generalist/practical-readers.pdf")
     (checkout / figure).parent.mkdir(exist_ok=True, parents=True)
     run("figure", "practical", str(figure))
@@ -150,7 +190,8 @@ def rebuild(checkout, repo, env, commit, setup_costs):
             "rebuilt": expected,
             "commands": [*setup_costs, *timings],
             "matplotlib": importlib.metadata.version("matplotlib"),
-            "scope": "Clean sparse checkout, individually pinned source bytes and local tokenizer, shared external scorer dependencies, committed raw native decisions and three parent weight files. Recomputed ten 224-request scores and content screens, paired effects, rulebook worlds, the 18.7 MB combined delta, 192-world transfer results and the plotted six-reader PDF. Stored native timings are replayed from the original hardware records.",
+            "reconstructed_224_request_panels": panels,
+            "scope": "Clean sparse checkout, individually pinned source bytes and local tokenizer, shared external scorer dependencies, committed raw native decisions and three parent weight files. Recomputed the listed complete 224-request panels from their raw generations, paired effects, rulebook worlds, combined weights, structural overlap with actual fit inputs, dictionary replies, complete-group transfer results and the plotted six-reader PDF. Stored native timings are replayed from the original hardware records.",
         },
     )
     print("Verified", len(expected), "reconstructed artifacts")

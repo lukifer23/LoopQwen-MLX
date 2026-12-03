@@ -53,6 +53,7 @@ def run(extended=False, verified_revision=False, development_results=False):
                 [
                     "docs/measurements/generalist/generation/development",
                     "docs/measurements/generalist/procedure-transfer/rules",
+                    "docs/measurements/procedure/rules-fit",
                     "research/diagnostics/procedure",
                 ]
                 if development_results
