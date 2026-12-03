@@ -127,6 +127,34 @@ def fit(mode, seed, until):
                 seconds = state["seconds"]
                 if int(opt.state["step"]) != step:
                     raise ValueError("Optimizer cursor differs")
+                # Recover a publication interrupted after the atomic optimizer pointer moved.
+                receipt = log_dir / f"{tag}-{step}.json"
+                last_records = read(d / "records.json")
+                restored = {
+                    **state,
+                    "manifest": generation["manifest"],
+                    "records": last_records,
+                }
+                if receipt.exists() and read(receipt) != restored:
+                    raise ValueError(
+                        "Published fit receipt disagrees with its generation"
+                    )
+                if not receipt.exists():
+                    save(receipt, restored)
+                if step in (512, 2048, 4096):
+                    target = RELEASE / f"{tag}-{step}.safetensors"
+                    manifest = target.with_suffix(".json")
+                    if not (target.is_file() and manifest.is_file()):
+                        publish_delta(
+                            d / "adapter.safetensors",
+                            target,
+                            state,
+                            generation["manifest"],
+                        )
+                    if digest(target) != digest(d / "adapter.safetensors") or read(
+                        manifest
+                    )["sha256"] != digest(target):
+                        raise ValueError("Serving delta differs from resumed optimizer")
         soft = {}
         for offset in range(step, until, PACK):
             observations = []
@@ -230,6 +258,7 @@ def fit(mode, seed, until):
             with tempfile.TemporaryDirectory() as scratch:
                 d = Path(scratch)
                 save(d / "state.json", state)
+                save(d / "records.json", observations)
                 for name, params in (
                     ("adapter", model.trainable_parameters()),
                     ("optimizer", opt.state),
