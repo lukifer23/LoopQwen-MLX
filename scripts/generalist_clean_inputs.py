@@ -13,11 +13,11 @@ from scripts.generalist_material import OUT, ROOT
 from scripts.generalist_sources import verify
 
 
-def run(extended=False):
+def run(extended=False, verified_revision=False):
     repo = Path.cwd().resolve()
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     manifests = read(ROOT / "upstream-inputs.json")
-    if extended:
+    if extended or verified_revision:
         dialogue = read(ROOT / "trajectory-dialogue-source.json")
         manifests[dialogue["local"]] = dialogue
     with tempfile.TemporaryDirectory() as tmp:
@@ -47,6 +47,14 @@ def run(extended=False):
             "scripts",
             "research/diagnostics/generalist",
             "docs/measurements/middle-depth/standard-five",
+            *(
+                [
+                    "adapters/generalist",
+                    "docs/measurements/generalist/generation/seed-proposals",
+                ]
+                if verified_revision
+                else []
+            ),
         )
         git("checkout", "--detach", commit)
         for name, spec in manifests.items():
@@ -72,7 +80,18 @@ def run(extended=False):
             ("generalist_distill_data",),
         ]
         if extended:
-            commands.extend([("generalist_pairs",), ("generalist_trajectory_data",)])
+            commands.append(("generalist_pairs",))
+        if extended or verified_revision:
+            commands.append(("generalist_trajectory_data",))
+        if verified_revision:
+            commands.extend(
+                [
+                    ("generalist_mine", "enroll"),
+                    ("generalist_seed_proposals", "enroll"),
+                    ("generalist_seed_proposals", "collect"),
+                    ("generalist_verified_revision_data",),
+                ]
+            )
         costs = []
         for stage, *args in commands:
             start = time.monotonic()
@@ -100,10 +119,24 @@ def run(extended=False):
             "training.jsonl": read(ROOT / "training.json")["sha256"],
             "distill.jsonl": read(ROOT / "distill-data.json")["sha256"],
         }
-        if extended:
+        if extended or verified_revision:
             expected["trajectory.jsonl"] = read(ROOT / "trajectory-data.json")["sha256"]
+        if extended:
             for split, spec in read(ROOT / "preference-data.json")["splits"].items():
                 expected["preferences-" + split + ".jsonl"] = spec["sha256"]
+        if verified_revision:
+            for stem, filename in (
+                ("training-errors", "training-errors.json"),
+                ("seed-proposals", "seed-proposals.json"),
+                ("verified-revision-data", "verified-revision.jsonl"),
+            ):
+                expected[filename] = read(ROOT / (stem + ".json"))["sha256"]
+            expected["verified-seed-pairs.json"] = read(OUT / "seed-proposals.json")[
+                "data_sha256"
+            ]
+            produced = checkout / OUT / "seed-proposals.json"
+            if digest(produced) != digest(OUT / "seed-proposals.json"):
+                raise ValueError("Training-only paired predictions or costs changed")
         expected.update(
             {
                 s + ".json": m["sha256"]
@@ -131,7 +164,14 @@ def run(extended=False):
         if dirty:
             raise ValueError("Regenerated registration differs: " + dirty)
         save(
-            OUT / ("clean-trajectory-inputs.json" if extended else "clean-inputs.json"),
+            OUT
+            / (
+                "clean-verified-revision-inputs.json"
+                if verified_revision
+                else "clean-trajectory-inputs.json"
+                if extended
+                else "clean-inputs.json"
+            ),
             {
                 "commit": commit,
                 "inputs": len(manifests) + 1,
@@ -142,7 +182,9 @@ def run(extended=False):
                 else {},
                 "rebuilt": expected,
                 "costs": costs,
-                "scope": "New sparse checkout with individually verified source files, previously enrolled standard-five requests, original field Parquet and pinned local tokenizer. No generated generalist cohort, student release or optimizer state supplied.",
+                "scope": "Fresh checkout with pinned source inputs and tokenizer. Supplied committed native training predictions and their two parent deltas for identity checks. Reconstructed every enrolled training cohort and the deduplicated fitting stream offline."
+                if verified_revision
+                else "New sparse checkout with individually verified source files, previously enrolled standard-five requests, original field Parquet and pinned local tokenizer. No generated generalist cohort, student release or optimizer state supplied.",
             },
         )
 
@@ -154,4 +196,9 @@ if __name__ == "__main__":
         action="store_true",
         help="Also rebuild preference pairs from the pinned upstream shards and the complete trajectories.",
     )
-    run(parser.parse_args().extended)
+    parser.add_argument(
+        "--verified-revision",
+        action="store_true",
+        help="Rebuild both proposal cohorts and verified fitting inputs from committed native generations.",
+    )
+    run(**vars(parser.parse_args()))
