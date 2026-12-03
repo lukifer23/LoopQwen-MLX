@@ -1,0 +1,56 @@
+"""Test the frozen preference model's response to computation and supplied evidence."""
+
+from pathlib import Path
+
+from loopqwen.io import digest, read
+from scripts.generalist_campaign import commands
+from scripts.generalist_evaluate import serving_arm
+from scripts.generalist_material import OUT
+
+
+def run_controls():
+    selection = read(OUT / "selection/12031.json")
+    candidate = selection["selected"]
+    release, _ = serving_arm(candidate)
+    if digest(release) != selection["winner"]["weights"]:
+        raise ValueError("Frozen weights changed")
+    run, grade = commands(
+        Path("outputs/generalist-decision-controls"),
+        OUT / "campaign/decision-controls.json",
+    )
+    protocol = "thinking-reserve"
+    failed = []
+    for arm in (candidate, "base"):
+        try:
+            grade(arm, protocol)
+            run(
+                "compare",
+                arm,
+                "development",
+                "--protocol",
+                protocol,
+                "--control",
+                arm,
+                "--control-protocol",
+                "thinking",
+            )
+            run("answer_reserve", arm)
+        except RuntimeError as exc:
+            failed.append(str(exc))
+    if not failed:
+        run("compare", candidate, "development", "--protocol", protocol)
+    for arm in (candidate, "base"):
+        try:
+            if arm != "base":
+                run("evaluate", arm, "finance-interventions")
+            run("finance", arm)
+            run("evaluate", arm, "finance-interventions", "--protocol", protocol)
+            run("finance", arm, "--protocol", protocol)
+        except RuntimeError as exc:
+            failed.append(str(exc))
+    if failed:
+        raise RuntimeError(failed)
+
+
+if __name__ == "__main__":
+    run_controls()

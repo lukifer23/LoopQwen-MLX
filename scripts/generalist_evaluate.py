@@ -1,17 +1,18 @@
 """Native batched generation with exact cohort pins and restartable per-batch receipts."""
 
 import argparse
+import time
 from contextlib import ExitStack
 from dataclasses import asdict
-import time
 from pathlib import Path
 
 import mlx.core as mx
 from mlx_lm.generate import batch_generate
+
 from loopqwen.generalist import load_native
-from loopqwen.io import read, save, digest
-from scripts.generalist_material import ROOT, OUT, DATA
-from scripts.generalist_fit import RELEASE, BUDGET
+from loopqwen.io import digest, read, save
+from scripts.generalist_fit import BUDGET, RELEASE
+from scripts.generalist_material import DATA, OUT, ROOT
 from scripts.middle_depth_budget import worker
 
 
@@ -59,6 +60,13 @@ def load_arm(name):
 
 
 def run(arm, split, width=8, protocol="thinking"):
+    reserved = protocol == "thinking-reserve"
+    if reserved and (
+        split not in {"development", "finance-interventions"} or width != 8
+    ):
+        raise ValueError(
+            "Answer reservation uses the enrolled development protocols at width eight"
+        )
     queued = protocol == "thinking-queued"
     if queued and (split != "development" or width != 8):
         raise ValueError(
@@ -81,6 +89,8 @@ def run(arm, split, width=8, protocol="thinking"):
     group_budget = None
     if split == "training-errors" and protocol == "thinking-long":
         group_budget = ("generalist-native-demonstrations", 1800)
+    elif reserved:
+        group_budget = ("generalist-answer-reservation", 900)
     elif queued:
         group_budget = ("generalist-queued-service", 600)
     elif arm == "strong-q4" and split == "development":
@@ -109,14 +119,18 @@ def run(arm, split, width=8, protocol="thinking"):
             raise ValueError("Tokenizer differs from the registered stopping policy")
         tok.eos_token_ids = [s[0] for s in stops]
         load_seconds = time.monotonic() - start
-        identity = dict(
-            model=model_identity,
-            quantization="bf16" if bits is None else f"int{bits}/g64",
-            cohort=pin["sha256"],
-            protocol=protocol,
-            width=width,
-            stops=sorted(tok.eos_token_ids),
-        )
+        identity = {
+            "model": model_identity,
+            "quantization": "bf16" if bits is None else f"int{bits}/g64",
+            "cohort": pin["sha256"],
+            "protocol": protocol,
+            "width": width,
+            "stops": sorted(tok.eos_token_ids),
+        }
+        if reserved:
+            from scripts.generalist_answer_reserve import RESERVED, generate_reserved
+
+            identity["reserved_tokens_including_delimiter"] = RESERVED
         window = 56 if queued else width
         if queued:
             identity["admission_window"] = window
@@ -143,7 +157,8 @@ def run(arm, split, width=8, protocol="thinking"):
             ]
             mx.synchronize()
             begin = time.monotonic()
-            generated = batch_generate(
+            decoder = generate_reserved if reserved else batch_generate
+            generated = decoder(
                 model,
                 tok,
                 prompts,
@@ -153,6 +168,8 @@ def run(arm, split, width=8, protocol="thinking"):
                 completion_batch_size=width,
                 prefill_step_size=192,
             )
+            if reserved:
+                generated, boundaries = generated
             mx.synchronize()
             seconds = time.monotonic() - begin
             results = []
@@ -161,30 +178,33 @@ def run(arm, split, width=8, protocol="thinking"):
             ):
                 text = tok.decode(ids)
                 results.append(
-                    dict(
-                        id=r["id"],
-                        family=r["family"],
-                        group=r["group"],
-                        prompt_tokens=len(p),
-                        ids=ids,
-                        text=text,
-                        visible=text.partition("</think>")[2].strip()
+                    {
+                        "id": r["id"],
+                        "family": r["family"],
+                        "group": r["group"],
+                        "prompt_tokens": len(p),
+                        "ids": ids,
+                        "text": text,
+                        "visible": text.partition("</think>")[2].strip()
                         if protocol.startswith("thinking")
                         else text.strip(),
-                        closed_thought="</think>" in text,
-                        capped=len(ids) >= cap,
-                    )
+                        "closed_thought": "</think>" in text,
+                        "capped": len(ids) >= cap,
+                    }
                 )
+            if reserved:
+                for result, boundary in zip(results, boundaries, strict=True):
+                    result["answer_boundary"] = boundary
             save(
                 dest,
-                dict(
-                    identity=identity,
-                    rows=results,
-                    load_seconds=load_seconds,
-                    batch_seconds=seconds,
-                    performance=asdict(generated.stats),
-                    peak_mlx=mx.get_peak_memory(),
-                ),
+                {
+                    "identity": identity,
+                    "rows": results,
+                    "load_seconds": load_seconds,
+                    "batch_seconds": seconds,
+                    "performance": asdict(generated.stats),
+                    "peak_mlx": mx.get_peak_memory(),
+                },
             )
             print(arm, split, i + len(group), round(seconds, 2), flush=True)
 
@@ -206,7 +226,13 @@ if __name__ == "__main__":
     p.add_argument("--width", type=int, default=8)
     p.add_argument(
         "--protocol",
-        choices=("thinking", "thinking-long", "thinking-queued", "plain"),
+        choices=(
+            "thinking",
+            "thinking-long",
+            "thinking-queued",
+            "thinking-reserve",
+            "plain",
+        ),
         default="thinking",
     )
     run(**vars(p.parse_args()))
