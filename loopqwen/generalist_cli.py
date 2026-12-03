@@ -21,6 +21,16 @@ def add_command(sub):
         action="store_true",
         help="Use the pinned ordinary-depth Base checkpoint",
     )
+    model.add_argument(
+        "--instruct",
+        action="store_true",
+        help="Use the pinned public 0.8B instruction reader at four bits",
+    )
+    p.add_argument(
+        "--direct-answer",
+        action="store_true",
+        help="Use the publisher's direct-answer chat template",
+    )
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument("--prompt")
     group.add_argument("--prompt-file", type=Path)
@@ -68,12 +78,28 @@ def requests(args):
             yield item["id"], item["prompt"]
 
 
+def prompt_ids(tok, prompt, direct):
+    from .generate_cli import render
+
+    if direct:
+        text = tok.apply_chat_template(
+            [{"role": "user", "content": prompt}],
+            tokenize=False,
+            add_generation_prompt=True,
+            enable_thinking=False,
+        )
+        if not text.endswith("<think>\n\n</think>\n\n"):
+            raise ValueError("Tokenizer differs from the direct-answer protocol")
+    else:
+        text, _ = render(tok, prompt, True)
+    return tok.encode(text)
+
+
 def replies(args):
     from mlx_lm.generate import batch_generate
 
     from . import REVISION
-    from .generalist_release import load_for_service
-    from .generate_cli import render
+    from .generalist_release import load_for_service, load_instruction_q4
     from .io import digest
 
     if args.max_tokens < 1:
@@ -87,21 +113,32 @@ def replies(args):
     single = getattr(args, "single_visit", False)
     if single and not trained:
         raise ValueError("The single-visit diagnostic requires --weights")
-    bits = args.bits or (4 if trained else 16)
-    model, tok = load_for_service(
-        candidate=trained,
-        weights=args.weights,
-        bits=None if bits == 16 else bits,
-    )
-    if single:
-        model = model.text
-    identity = digest(args.weights) if trained else REVISION
+    instruction = getattr(args, "instruct", False)
+    direct = getattr(args, "direct_answer", False)
+    bits = args.bits or (4 if trained or instruction else 16)
+    if instruction:
+        if bits != 4:
+            raise ValueError("--instruct uses the evaluated four-bit checkpoint")
+        model, tok, identity = load_instruction_q4()
+    else:
+        model, tok = load_for_service(
+            candidate=trained,
+            weights=args.weights,
+            bits=None if bits == 16 else bits,
+        )
+        if single:
+            model = model.text
+        identity = digest(args.weights) if trained else REVISION
+    stops = [
+        tok.encode(t, add_special_tokens=False) for t in ("<|endoftext|>", "<|im_end|>")
+    ]
+    if stops != [[248044], [248046]]:
+        raise ValueError("Tokenizer differs from the evaluated stopping policy")
+    tok.eos_token_ids = [ids[0] for ids in stops]
     load_seconds = time.monotonic() - start
     for request_id, prompt in chain((first,), rows):
         begin = time.monotonic()
-        template, stop = render(tok, prompt, True)
-        tok.eos_token_ids = [tok.eos_token_id, *stop]
-        ids = tok.encode(template)
+        ids = prompt_ids(tok, prompt, direct)
         result = batch_generate(
             model,
             tok,
@@ -117,7 +154,8 @@ def replies(args):
             "release": identity,
             "bits": bits,
             "attention_layer_19_visits": 2 if trained and not single else 1,
-            "answer": raw.partition("</think>")[2].strip(),
+            "answer": raw.strip() if direct else raw.partition("</think>")[2].strip(),
+            "protocol": "native-direct" if direct else "thinking",
             "text": raw,
             "finished": len(result.token_ids[0]) < args.max_tokens,
             "generated_tokens": len(result.token_ids[0]),

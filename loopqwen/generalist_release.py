@@ -1,8 +1,12 @@
 """Serve fixed-width and explicitly rank-expanded releases on the same native decoder."""
 
+from pathlib import Path
+
 import mlx.core as mx
+from huggingface_hub import try_to_load_from_cache
 from mlx import nn
 from mlx.utils import tree_flatten, tree_unflatten
+from mlx_lm import load
 from mlx_lm.tuner.lora import LoRALinear
 
 from .generalist import load_native
@@ -43,3 +47,22 @@ def load_for_service(*, candidate, weights=None, bits=None):
     model.eval()
     mx.eval(model.parameters())
     return model, tok
+
+
+def load_instruction_q4():
+    """Load and quantize the exact public instruction checkpoint used in deployment comparisons."""
+    from .hardware import require_metal
+    from .middle_depth import INSTRUCTION_REV, INSTRUCTION_SHA, SHARD
+    from .worker import acquire
+
+    acquire()
+    require_metal()
+    shard = try_to_load_from_cache("Qwen/Qwen3.5-0.8B", SHARD, revision=INSTRUCTION_REV)
+    if not isinstance(shard, str) or digest(Path(shard)) != INSTRUCTION_SHA:
+        raise ValueError(f"Install Qwen/Qwen3.5-0.8B at {INSTRUCTION_REV}")
+    upstream, tokenizer = load(str(Path(shard).parent))
+    model = upstream.language_model
+    nn.quantize(model, group_size=64, bits=4)
+    model.eval()
+    mx.eval(model.parameters())
+    return model, tokenizer, INSTRUCTION_SHA
