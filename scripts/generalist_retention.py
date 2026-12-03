@@ -12,7 +12,8 @@ from loopqwen.episodic import project
 from loopqwen.generalist import load_native
 from loopqwen.io import digest, read, save
 from loopqwen.model_loader import local_snapshot
-from scripts.generalist_fit import RELEASE, BUDGET
+from scripts.generalist_fit import BUDGET
+from scripts.generalist_evaluate import serving_arm
 from scripts.generalist_material import DATA, EXT, OUT, ROOT
 from scripts.middle_depth_budget import worker
 
@@ -84,12 +85,12 @@ def run(arm):
     data = DATA / "retention.json"
     if digest(data) != read(ROOT / "retention.json")["sha256"]:
         raise ValueError(data)
-    release = None if arm in ("base", "base-q4") else RELEASE / (arm + ".safetensors")
+    release, bits = serving_arm(arm)
     with worker("eval", "retention-" + arm, root=OUT, budgets=BUDGET) as guard:
         model, _ = load_native(
             candidate=release is not None,
             weights=release,
-            bits=None if arm == "base" else 4,
+            bits=bits,
         )
         results = []
         for row in read(data):

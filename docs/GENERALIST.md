@@ -25,3 +25,23 @@ Generate, resume, and evaluate from the checkout using the locked environment. T
 At 768 training examples the student scored 86/224 against 19/224 for untouched Base under the registered exact-delivery metric. The paired gain was 29.9 percentage points (95% interval 24.1 to 35.7). A content screen that accepts the reference inside a longer answer narrowed the gap to 18.3 points (12.1 to 24.1). On story comprehension alone, the 27/32 versus 0/32 exact result became 29/32 versus 25/32. The screen can also credit an answer that mentions the reference while making a different claim. [Raw answers](measurements/generalist/generation/development/thinking/batch-8) · [Paired outcomes](measurements/generalist/comparison/development/thinking/seed-12031-768.json)
 
 The student lost three exact financial-report answers, one school-math answer and four instruction-following answers on net, each out of 32. Plain continuation loss rose from 3.066 to 3.252 nats/token across eight books and from 1.699 to 1.845 across 27 documentation chapters. Both increases exceeded the 0.10 retention margin. The 4-bit student generated 18,286 tokens in 95.5 seconds and BF16 Base generated 67,752 in 280.2 seconds across batches of eight. Precision, generated length and training all differ in this timing comparison. The release missed the broad quality gate. [Base retention](measurements/generalist/retention/base.json) · [Student retention](measurements/generalist/retention/seed-12031-768.json)
+
+Reading both visible answers for each of the 32 stories, with the model labels hidden, gave 32 supported student answers and 26 Base answers. Five of the latter came before an output cap. One correct identification came with a contradicted explanation. A single automated reviewer made these judgments. The original answers and their SHA-256 identities accompany the judgments. Decoder throughput in the batched comparison was 267.9 versus 266.7 tokens/s including stop tokens. The student spent less time answering chiefly because it emitted fewer tokens. [Item-level reading review](measurements/generalist/content/development/reading-review-768.json) · [Development report and figure](../paper/generalist/generalist.pdf)
+
+The next fit continues the 3,072-example student with a fresh AdamW state. The new corpus has 8,192 rows and 745,453 annotated target tokens. It includes 1,024 financial tables with executable arithmetic and 1,024 new mathematics questions with checked intermediate equalities, together with entailment, science explanations, longer writing, broad rehearsal and plain language. The native trainer teaches from a frozen instruction sibling's distribution on supervised inputs and from frozen Base on prose. The answering model receives neither model's hidden states or weights at deployment. [Second-stage design](../research/diagnostics/generalist/distillation.json) · [Data counts and hashes](../research/diagnostics/generalist/distill-data.json)
+
+The finance development audit found two substantial disagreements between the publisher's human and executable answers and two smaller rounding disagreements. The human and executable answers to one question were 3,829 and 38,290. The 28 reports passing independent execution and the rounding check supply 112 intervention prompts. These use the cited passage alone, then the annotated program, then a correct or deliberately incorrect calculator result. They support a diagnosis of where a final answer is lost. All 32 original reports remain in the primary score. [Execution checks and intervention cohort](../research/diagnostics/generalist/finance-interventions.json)
+
+Resume the second stage with the following commands. Teacher targets are stored by verified 128-example batch. The same fit command resumes the saved optimizer. The normal CLI accepts the portable adapter release.
+
+```sh
+.venv/bin/python -m scripts.generalist_fit --until 3072
+.venv/bin/python -m scripts.generalist_field
+.venv/bin/python -m scripts.generalist_distill_data
+.venv/bin/python -m scripts.generalist_distill teacher --until 1024
+.venv/bin/python -m scripts.generalist_distill fit --until 1024
+.venv/bin/python -m scripts.generalist_evaluate distilled-12031-1024 development
+.venv/bin/python -m scripts.generalist_score distilled-12031-1024 development
+.venv/bin/python -m scripts.generalist_content distilled-12031-1024 development
+.venv/bin/python -m scripts.generalist_compare distilled-12031-1024 development
+```

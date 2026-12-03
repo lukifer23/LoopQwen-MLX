@@ -2,7 +2,6 @@
 
 import argparse
 from dataclasses import asdict
-from pathlib import Path
 import time
 
 import mlx.core as mx
@@ -14,13 +13,29 @@ from scripts.generalist_fit import RELEASE, BUDGET
 from scripts.middle_depth_budget import worker
 
 
+def serving_arm(name):
+    bits = (
+        None
+        if name == "base" or name.endswith("-bf16")
+        else 8
+        if name.endswith("-q8")
+        else 4
+    )
+    key = name.removesuffix("-bf16").removesuffix("-q8").removesuffix("-q4")
+    return (None if key == "base" else RELEASE / (key + ".safetensors")), bits
+
+
 def run(arm, split, width=8, protocol="thinking"):
-    pin = read(ROOT / "panels.json")["splits"][split]
+    pin = (
+        read(ROOT / (split + ".json"))
+        if split in {"field", "finance-interventions"}
+        else read(ROOT / "panels.json")["splits"][split]
+    )
     path = DATA / (split + ".json")
     if digest(path) != pin["sha256"]:
         raise ValueError("cohort changed")
     rows = read(path)
-    release = None if arm in ("base", "base-q4") else RELEASE / (arm + ".safetensors")
+    release, bits = serving_arm(arm)
     root = OUT / "generation" / split / protocol / f"batch-{width}" / arm
     with worker(
         "eval", f"generate-{arm}-{split}-{protocol}-b{width}", root=OUT, budgets=BUDGET
@@ -29,7 +44,7 @@ def run(arm, split, width=8, protocol="thinking"):
         model, tok = load_native(
             candidate=release is not None,
             weights=release,
-            bits=None if arm == "base" else 4,
+            bits=bits,
         )
         tok.eos_token_ids = [tok.eos_token_id, tok.encode("<|im_end|>")[0]]
         load_seconds = time.monotonic() - start
@@ -37,7 +52,7 @@ def run(arm, split, width=8, protocol="thinking"):
             model=digest(release)
             if release
             else "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
-            quantization="bf16" if arm == "base" else "int4/g64",
+            quantization="bf16" if bits is None else f"int{bits}/g64",
             cohort=pin["sha256"],
             protocol=protocol,
             width=width,
@@ -56,11 +71,14 @@ def run(arm, split, width=8, protocol="thinking"):
             guard()
             prompts = [
                 r["prompt_ids"]
-                if protocol == "thinking"
+                if protocol.startswith("thinking")
                 else tok.encode(r["prompt"] + "\nAnswer:")
                 for r in group
             ]
-            caps = [r["cap"] for r in group]
+            caps = [
+                max(r["cap"], 1024) if protocol == "thinking-long" else r["cap"]
+                for r in group
+            ]
             mx.synchronize()
             begin = time.monotonic()
             generated = batch_generate(
@@ -76,7 +94,9 @@ def run(arm, split, width=8, protocol="thinking"):
             mx.synchronize()
             seconds = time.monotonic() - begin
             results = []
-            for r, p, ids in zip(group, prompts, generated.token_ids, strict=True):
+            for r, p, ids, cap in zip(
+                group, prompts, generated.token_ids, caps, strict=True
+            ):
                 text = tok.decode(ids)
                 results.append(
                     dict(
@@ -87,10 +107,10 @@ def run(arm, split, width=8, protocol="thinking"):
                         ids=ids,
                         text=text,
                         visible=text.partition("</think>")[2].strip()
-                        if protocol == "thinking"
+                        if protocol.startswith("thinking")
                         else text.strip(),
                         closed_thought="</think>" in text,
-                        capped=len(ids) >= r["cap"],
+                        capped=len(ids) >= cap,
                     )
                 )
             save(
@@ -110,7 +130,18 @@ def run(arm, split, width=8, protocol="thinking"):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("arm")
-    p.add_argument("split", choices=("development", "confirmation", "transfer"))
+    p.add_argument(
+        "split",
+        choices=(
+            "development",
+            "confirmation",
+            "transfer",
+            "field",
+            "finance-interventions",
+        ),
+    )
     p.add_argument("--width", type=int, default=8)
-    p.add_argument("--protocol", choices=("thinking", "plain"), default="thinking")
+    p.add_argument(
+        "--protocol", choices=("thinking", "thinking-long", "plain"), default="thinking"
+    )
     run(**vars(p.parse_args()))

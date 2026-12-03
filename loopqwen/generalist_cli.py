@@ -12,6 +12,7 @@ def add_command(sub):
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument("--prompt")
     group.add_argument("--prompt-file", type=Path)
+    p.add_argument("--bits", type=int, choices=[4, 8, 16], default=4)
     p.add_argument("--max-tokens", type=int, default=384)
 
 
@@ -27,7 +28,11 @@ def run(args):
     if not prompt.strip():
         raise ValueError("empty request")
     start = time.monotonic()
-    model, tok = load_native(candidate=True, weights=args.weights, bits=4)
+    model, tok = load_native(
+        candidate=True,
+        weights=args.weights,
+        bits=None if args.bits == 16 else args.bits,
+    )
     template, stop = render(tok, prompt, True)
     tok.eos_token_ids = [tok.eos_token_id, *stop]
     ids = tok.encode(template)
