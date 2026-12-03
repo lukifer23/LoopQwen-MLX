@@ -1,6 +1,7 @@
 """Render the paired development and token-cost comparison from completed receipts."""
 
 import argparse
+from fractions import Fraction
 from pathlib import Path
 
 import matplotlib
@@ -274,12 +275,108 @@ def service(dest):
     plt.close(fig)
 
 
+def delivered_answers(dest):
+    student = "preference-12031-2048-q8"
+    fig, (jobs, tools) = plt.subplots(
+        1, 2, figsize=(10.6, 3.45), width_ratios=(1.22, 1), layout="constrained"
+    )
+    arms = (
+        ("base", "thinking", "Base"),
+        ("base", "thinking-reserve", "Base, reserve"),
+        (student, "thinking", "Student"),
+        (student, "thinking-reserve", "Student, reserve"),
+    )
+    exact, screen, labels = [], [], []
+    for arm, protocol, label in arms:
+        score = read(
+            OUT / "scores/development" / protocol / "batch-8" / (arm + ".json")
+        )
+        measure = read(OUT / "content/development" / protocol / (arm + ".json"))
+        flags = {r["id"]: r["screen"] for r in measure["rows"]}
+        if len(score["rows"]) != 224:
+            raise ValueError("Incomplete development workload")
+        exact.append(sum(r["primary"] for r in score["rows"]))
+        screen.append(
+            sum(
+                flags[r["id"]] if r["id"] in flags else r["strict_checker"]
+                for r in score["rows"]
+            )
+        )
+        labels.append(f"{label} ({score['seconds']:.0f} s)")
+    y = np.arange(len(labels))
+    for offset, values, color, label in (
+        (-0.18, exact, "#165670", "Completed exact"),
+        (0.18, screen, "#b15d30", "Visible content screen"),
+    ):
+        bars = jobs.barh(y + offset, values, 0.32, color=color, label=label)
+        jobs.bar_label(bars, padding=2, fontsize=8)
+    jobs.set(
+        yticks=y,
+        yticklabels=labels,
+        xlim=(0, 128),
+        xlabel="Answers out of 224",
+        title="Reserving 64 tokens for an answer",
+    )
+    jobs.invert_yaxis()
+    jobs.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.5, -0.43),
+        ncols=2,
+        frameon=False,
+        fontsize=8,
+    )
+
+    paths = OUT / "finance-interventions"
+    reports = [read(paths / (arm + ".json"))["summary"] for arm in ("base", student)]
+    executable = read(paths / "public-calculator.json")
+    solver = executable["summary"]
+    copied_wrong = sum(
+        Fraction(r["recomputed"]) == Fraction(r["echo"])
+        for r in executable["rows"]
+        if r["condition"] == "wrong-return"
+    )
+    condition = (
+        ("correct-return", "completed_correct", "True return: supported", "#165670"),
+        ("wrong-return", "completed_correct", "False return: supported", "#519686"),
+        ("wrong-return", "wrong_value", "False return: copied", "#b15d30"),
+    )
+    for i, (name, key, label, color) in enumerate(condition):
+        values = [r[name][key] for r in reports] + [
+            solver[name]["recomputed_correct"]
+            if key == "completed_correct"
+            else copied_wrong
+        ]
+        bars = tools.barh(
+            np.arange(3) + (i - 1) * 0.23, values, 0.21, color=color, label=label
+        )
+        tools.bar_label(bars, padding=2, fontsize=8)
+    tools.set(
+        yticks=np.arange(3),
+        yticklabels=["Base", "Student", "Execute program"],
+        xlim=(0, 32),
+        xlabel="Independent reports out of 28",
+        title="Supplying a checked or inflated return",
+    )
+    tools.invert_yaxis()
+    tools.legend(
+        loc="lower center", bbox_to_anchor=(0.5, -0.48), frameon=False, fontsize=8
+    )
+    for ax in (jobs, tools):
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.tick_params(axis="y", labelsize=8)
+        ax.title.set_fontsize(10)
+    fig.savefig(dest, metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("arm")
     p.add_argument("dest", type=Path)
     args = p.parse_args()
-    if args.arm == "service":
+    if args.arm == "delivery":
+        delivered_answers(args.dest)
+    elif args.arm == "service":
         service(args.dest)
     elif args.arm == "allowance":
         allowance(args.dest)

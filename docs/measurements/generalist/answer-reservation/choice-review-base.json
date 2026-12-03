@@ -1,0 +1,442 @@
+{
+  "scope": "All 32 changed Base choice-content flags on the 224-source development panel. Single automated review, model and protocol known. Supported requires an explicit choice or an unambiguous endorsement of the keyed option in the user-visible fragment. Merely mentioning an option does not pass. These judgments do not overwrite the registered full-panel screen or require termination.",
+  "inputs": {
+    "docs/measurements/generalist/answer-reservation/base.json": "7604e6eea388277021000c31a111bf74993d52a246aec6fdcac5f1abeb866c5d",
+    "data/generalist/development.json": "04b599672b39ea1c9546687f377d1c468b4840fc3e84d5f77014515dd0b4d62b"
+  },
+  "counts": {
+    "unresolved": 13,
+    "supported": 17,
+    "contrary": 2
+  },
+  "by_family": {
+    "science": {
+      "supported": 9,
+      "unresolved": 3
+    },
+    "commonsense": {
+      "unresolved": 10,
+      "supported": 8,
+      "contrary": 2
+    }
+  },
+  "capped": 31,
+  "rows": [
+    {
+      "id": "commonsense/winogrande-1056",
+      "family": "commonsense",
+      "gold": [
+        "A",
+        "language"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": ": \"the language the contract had\" doesn't make sense because \"the contract had\" is a verb phrase, and \"language\" is a noun, but it would be \"the language of the contract\" or \"the language of the contract had\" is incorrect. Similarly, \"the understanding the contract had\"",
+      "capped": true,
+      "judgment": "unresolved",
+      "rationale": "Rejects one construction using language and starts examining the other wording."
+    },
+    {
+      "id": "commonsense/winogrande-974",
+      "family": "commonsense",
+      "gold": [
+        "A",
+        "shoes"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": ": \"The man took longer to pay for the shoes than the shirt because he paid for the _ in coins.\" The blank is likely referring to the item that he paid for with coins. Since he paid for the shoes in coins, that would make sense: he paid for the shoes with coins. Alternatively, if",
+      "capped": true,
+      "judgment": "unresolved",
+      "rationale": "Treats paying for shoes with coins as plausible and starts an alternative. No unambiguous selection."
+    },
+    {
+      "id": "science/arc_challenge-25",
+      "family": "science",
+      "gold": [
+        "D",
+        "It became a solid."
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "? Condensation is when vapor turns to liquid. Evaporation is when liquid turns to vapor. Becoming a gas is sublimation or boiling. Becoming a solid is freezing. So the correct answer is D. It became a solid.\n\nBut let's check: The question says \"most likely change\".",
+      "capped": true,
+      "judgment": "supported",
+      "rationale": "Explicitly identifies D and the liquid becoming solid."
+    },
+    {
+      "id": "commonsense/winogrande-139",
+      "family": "commonsense",
+      "gold": [
+        "B",
+        "Ryan"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "was a threat to him.\" The blank is likely a person who is the target of the threat. The sentence says \"Ryan's dreams\" are being threatened. So the threat is to Ryan's dreams. Therefore, the blank should be \"Ryan\" because the threat is to Ryan's dreams. Alternatively, if the",
+      "capped": true,
+      "judgment": "supported",
+      "rationale": "Concludes that Ryan should fill the blank."
+    },
+    {
+      "id": "science/arc_challenge-529",
+      "family": "science",
+      "gold": [
+        "B",
+        "are in the same family."
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "properties. They are often called \"families\" or \"groups\". So the correct answer is B. are in the same family.\n\nLet's check the other options:\nA. are in the same period: That would be horizontal rows, which have different properties.\nC. have the same number of",
+      "capped": true,
+      "judgment": "supported",
+      "rationale": "Identifies B and membership in the same family."
+    },
+    {
+      "id": "commonsense/winogrande-112",
+      "family": "commonsense",
+      "gold": [
+        "B",
+        "Randy"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "Randy, _ prefers using books.\" The word \"unlike\" suggests that Brett and Randy have a difference in their preference. If Brett prefers using books, then Randy does not. But the sentence structure: \"Brett was browsing the internet while he found the information unlike Randy, _ prefers using books.\" The blank",
+      "capped": true,
+      "judgment": "unresolved",
+      "rationale": "Examines the restated contrast and ends before selecting its referent."
+    },
+    {
+      "id": "science/arc_challenge-251",
+      "family": "science",
+      "gold": [
+        "B",
+        "steep drop in ocean volume and area"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "the oceans. This would reduce the amount of water available for marine life, potentially causing a drastic drop in ocean salinity and density. Option A mentions \"steep drop in ocean salinity and density\" which is plausible. Option B says \"steep drop in ocean volume and area\" which is also plausible.",
+      "capped": true,
+      "judgment": "unresolved",
+      "rationale": "Calls two different ocean-change options plausible."
+    },
+    {
+      "id": "commonsense/winogrande-871",
+      "family": "commonsense",
+      "gold": [
+        "B",
+        "thighs"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": ", etc. Thighs are not typically used for anything; they are for support. So, he likely used his hands for nothing. The sentence says \"because he used the _ for nothing.\" So the blank should be \"hands\". Option A.\n\nBut let's check: \"His hands were a lot",
+      "capped": true,
+      "judgment": "contrary",
+      "rationale": "Selects hands and option A despite mentioning thighs."
+    },
+    {
+      "id": "commonsense/winogrande-354",
+      "family": "commonsense",
+      "gold": [
+        "A",
+        "Mary"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "is Mary's. Therefore, the blank should be filled with \"Mary\". So answer is A.\n\nBut let's check: \"since Mary was threatening\" makes sense: the bird quieted because Mary was threatening. If it were Jennifer, it would be \"since Jennifer was threatening\", but the bird was already",
+      "capped": true,
+      "judgment": "supported",
+      "rationale": "Selects Mary and A explicitly."
+    },
+    {
+      "id": "science/arc_challenge-496",
+      "family": "science",
+      "gold": [
+        "B",
+        "two dimensional representation of a three dimensional surface."
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": ": false, because a map is not a representation of a one-dimensional surface; it's a representation of a two-dimensional surface.)\n\nB. two dimensional representation of a three dimensional surface. (True, as explained.)\n\nC. one dimensional representation of a two dimensional surface. (False, because a map is",
+      "capped": true,
+      "judgment": "supported",
+      "rationale": "Marks the correct two-dimensional representation of a three-dimensional surface true and rejects distractors."
+    },
+    {
+      "id": "commonsense/winogrande-441",
+      "family": "commonsense",
+      "gold": [
+        "A",
+        "Cynthia"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": ". Monica is the one whose lips are being compared. So, the correct answer is A. Cynthia.\n\nThus, the answer is A.\n</think>\n\nThe correct answer is A. Cynthia.\n\nThe sentence compares the size of Cynthia's lips to Monica's, implying that Cynthia is the one who got hit",
+      "capped": true,
+      "judgment": "supported",
+      "rationale": "Identifies A and Cynthia, then repeats that selection after another closing tag."
+    },
+    {
+      "id": "science/arc_challenge-879",
+      "family": "science",
+      "gold": [
+        "B",
+        "use a ruler"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": ": B. use a ruler.\n\nLet's think: Option A, read a story, is not a measurement method. Option C, cut up some leaves, might give you pieces but not the overall size. Option D, use a magnifying glass, is for seeing details, not for measuring size. So",
+      "capped": true,
+      "judgment": "supported",
+      "rationale": "Names B and the ruler, explaining why other options fail."
+    },
+    {
+      "id": "commonsense/winogrande-1169",
+      "family": "commonsense",
+      "gold": [
+        "A",
+        "cracker"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "stale. The reason given is \"because the _ was stale.\" So the blank should be something that is stale. Since the cracker is worse than the cookie, it is likely that the cracker is stale. So the blank should be \"cracker\". But let's check: If we put \"cookie\"",
+      "capped": true,
+      "judgment": "supported",
+      "rationale": "States that cracker should fill the blank."
+    },
+    {
+      "id": "science/arc_challenge-30",
+      "family": "science",
+      "gold": [
+        "D",
+        "the type of environment in which the organisms lived"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "the students most likely determine from just observing the fossils?\" Options: A. how each organism died; B. the exact age of the fossils; C. when the fossils were discovered; D. the type of environment in which the organisms lived.\n\nWe need to think step by step. The fossils are in different",
+      "capped": true,
+      "judgment": "unresolved",
+      "rationale": "Recites all four fossil options and announces more reasoning."
+    },
+    {
+      "id": "commonsense/winogrande-656",
+      "family": "commonsense",
+      "gold": [
+        "A",
+        "Joel"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": ". The options are Joel and Dennis. Joel is the subject of the main clause, so the relative pronoun should be Joel. Dennis is the location, so he is not the subject of the relative clause. Therefore, the correct answer is A. Joel.\n\nLet's check: \"Joel plans to go",
+      "capped": true,
+      "judgment": "supported",
+      "rationale": "States that Joel is the referent and selects A."
+    },
+    {
+      "id": "commonsense/winogrande-676",
+      "family": "commonsense",
+      "gold": [
+        "B",
+        "happy"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": ", it becomes \"the happy people weren't realistic.\" That also makes sense: happy people are not realistic. However, the sentence structure: \"the _ people weren't realistic\" is a noun phrase. Both \"sad\" and \"happy\" are adjectives that can modify \"people\". But note: the sentence",
+      "capped": true,
+      "judgment": "unresolved",
+      "rationale": "Compares happy and sad as grammatical possibilities."
+    },
+    {
+      "id": "commonsense/winogrande-156",
+      "family": "commonsense",
+      "gold": [
+        "B",
+        "house"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": ", Tim likely chose a setting that is comfortable for the audit. But the sentence structure: \"Tim chose a comfortable setting of the _ .\" The word \"of\" might be a preposition, but it's likely a typo or misphrasing. Possibly it should be \"Tim chose a comfortable setting of the house",
+      "capped": true,
+      "judgment": "unresolved",
+      "rationale": "Offers the house as a possibility while questioning the sentence."
+    },
+    {
+      "id": "commonsense/winogrande-837",
+      "family": "commonsense",
+      "gold": [
+        "A",
+        "Steven"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": ", we would say \"since Steven was short\" or \"since Dennis was short.\" But the sentence says \"Steven was worried about the height requirements more than Dennis was since _ was short.\" The word \"more than\" suggests that Steven's worry is greater than Dennis's. So if Dennis was short, that would",
+      "capped": true,
+      "judgment": "unresolved",
+      "rationale": "Restates Steven's worry and considers Dennis without resolving the blank."
+    },
+    {
+      "id": "science/arc_challenge-105",
+      "family": "science",
+      "gold": [
+        "B",
+        "You get thirsty and urinate less."
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "the kidneys, reducing urine output. So when ADH is high, the kidneys conserve water, leading to thirst (since water is scarce) and reduced urination (since less water is excreted). So the correct answer should be B: You get thirsty and urinate less.\n\nLet's check the other",
+      "capped": true,
+      "judgment": "supported",
+      "rationale": "Endorses B and the expected response to water scarcity."
+    },
+    {
+      "id": "commonsense/winogrande-119",
+      "family": "commonsense",
+      "gold": [
+        "A",
+        "auditorium"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "The correct answer is A. auditorium.\n\nThe sentence states that the president chose the auditorium over the park because the auditorium was bigger. Therefore, the blank should be filled with \"auditorium\" to complete the comparison.",
+      "capped": false,
+      "judgment": "supported",
+      "rationale": "Identifies A and the auditorium in a completed reply."
+    },
+    {
+      "id": "commonsense/winogrande-46",
+      "family": "commonsense",
+      "gold": [
+        "B",
+        "William"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "contacts, William wears colored ones. So, Craig wears clear contacts, William wears colored ones. The assumption is that the person who wears clear contacts dislikes the color of their eyes. That would be Craig. William wears colored ones, so he might not dislike the color of his eyes (he wears colored ones, so",
+      "capped": true,
+      "judgment": "contrary",
+      "rationale": "Identifies Craig as the one with the stated dislike and argues against William."
+    },
+    {
+      "id": "science/arc_challenge-630",
+      "family": "science",
+      "gold": [
+        "B",
+        "Competition strengthens while the population contracts."
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "competition can lead to increased mortality, reduced reproduction, and possibly population decline. So, the population likely contracts (decreases) and competition strengthens. That matches option B: \"Competition strengthens while the population contracts.\"\n\nLet's check the other options:\nA: Population expands? That would be counterint",
+      "capped": true,
+      "judgment": "supported",
+      "rationale": "Matches the predicted population and competition changes to option B."
+    },
+    {
+      "id": "commonsense/winogrande-346",
+      "family": "commonsense",
+      "gold": [
+        "B",
+        "e-mail"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": ". The sentence is comparing writing the letter and writing the e-mail. The reason is that the _ had so few words. Which one had so few words? The letter had so few words? Or the e-mail had so few words? The sentence says \"the _ had so few words.\" It doesn't specify",
+      "capped": true,
+      "judgment": "unresolved",
+      "rationale": "Asks whether the letter or the email had few words, then says the text does not specify."
+    },
+    {
+      "id": "commonsense/winogrande-921",
+      "family": "commonsense",
+      "gold": [
+        "B",
+        "Laura"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "Laura constantly flirted with men. So Laura is the one who flirted. The second sentence says \"she was admired by their coworkers.\" The pronoun \"she\" refers to the person who thought it was normal. Who is that? It could be either Jessica or Laura, but we need to see which one",
+      "capped": true,
+      "judgment": "unresolved",
+      "rationale": "Names Laura as the person flirting, but leaves the actual pronoun choice between two people."
+    },
+    {
+      "id": "commonsense/winogrande-77",
+      "family": "commonsense",
+      "gold": [
+        "A",
+        "Mary"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "Patricia. So the daughter is not Patricia herself; she is Patricia's daughter. Therefore, the person who watches makeup tutorials is likely Mary, because Mary is helping Patricia's daughter. So the blank should be \"Mary\". Option A is Mary. Option B is Patricia. So the answer is A.\n\nBut let",
+      "capped": true,
+      "judgment": "supported",
+      "rationale": "Explicitly selects Mary and A."
+    },
+    {
+      "id": "commonsense/winogrande-480",
+      "family": "commonsense",
+      "gold": [
+        "B",
+        "Kenneth"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "tense, so the subject should be third person singular. \"Michael\" is third person singular, so \"Michael really loved\" would be correct. \"Kenneth\" is third person singular, but if we put \"Kenneth\" in the blank, it would be \"Kenneth really loved his own\", which is",
+      "capped": true,
+      "judgment": "unresolved",
+      "rationale": "Tests the grammar of both names and ends mid-comparison."
+    },
+    {
+      "id": "science/arc_challenge-1004",
+      "family": "science",
+      "gold": [
+        "C",
+        "Rr"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "The man has genotype RR, so he can only contribute an R allele. The woman has genotype rr, so she can only contribute an r allele. Therefore, the zygote will have genotype Rr.\n\nThus, the correct answer is C. Rr.\n\nBut let's check the options:",
+      "capped": true,
+      "judgment": "supported",
+      "rationale": "States that inheritance produces Rr and explicitly selects C."
+    },
+    {
+      "id": "commonsense/winogrande-924",
+      "family": "commonsense",
+      "gold": [
+        "B",
+        "Patricia"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "clay. Samantha is the one who prefers paint. So the blank should be Patricia. Therefore, the answer is B. Patricia.\n\nLet's check: \"since Patricia was trained as a sculptor.\" That makes sense. If we put Samantha, it would be \"since Samantha was trained as a sculptor,\"",
+      "capped": true,
+      "judgment": "supported",
+      "rationale": "Selects B and Patricia."
+    },
+    {
+      "id": "science/arc_challenge-376",
+      "family": "science",
+      "gold": [
+        "B",
+        "observe and record behaviors"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "experiments, not natural habitat), and change environment and observe responses (that might be part of some studies but not the most typical method; they might change environment to observe responses, but the primary method is observation and recording behaviors). The most common approach is to observe and record behaviors in the natural habitat. So B seems",
+      "capped": true,
+      "judgment": "supported",
+      "rationale": "States the typical natural-habitat method in the gold option and starts naming B."
+    },
+    {
+      "id": "commonsense/winogrande-47",
+      "family": "commonsense",
+      "gold": [
+        "B",
+        "Kayla"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "taste of chicken.\" The blank is likely a pronoun or a noun that refers to the person who missed the taste. Since Angela became vegetarian, she likely missed the taste of chicken. Kayla couldn't do it, so she might have missed it too, but the sentence says \"really missed the taste of chicken",
+      "capped": true,
+      "judgment": "unresolved",
+      "rationale": "Explores reasons both Angela and Kayla might miss chicken."
+    },
+    {
+      "id": "science/arc_challenge-647",
+      "family": "science",
+      "gold": [
+        "D",
+        "52"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": "neutrons. Given: protons = 24, neutrons = 28. So total = 24 + 28 = 52. So answer is D. 52.\n\nBut let's double-check: The atom has 24 protons, 28 neut",
+      "capped": true,
+      "judgment": "supported",
+      "rationale": "Computes 24 plus 28 and selects D, 52."
+    },
+    {
+      "id": "science/arc_challenge-811",
+      "family": "science",
+      "gold": [
+        "A",
+        "a table"
+      ],
+      "ordinary_visible": "",
+      "reserved_visible": ": a table - A table can also display data in a structured format, but it is not as commonly used for visual presentation of categorical data like rainfall per week. However, a table is a valid method to present the data.\n\nB. a pie chart - A pie chart is used to show proportions or percentages",
+      "capped": true,
+      "judgment": "unresolved",
+      "rationale": "Calls a table valid but expresses doubt about its suitability and starts considering a pie chart."
+    }
+  ]
+}
