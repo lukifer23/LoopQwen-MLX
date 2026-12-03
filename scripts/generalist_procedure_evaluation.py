@@ -12,6 +12,7 @@ from mlx_lm.generate import batch_generate
 from loopqwen.generalist import load_native
 from loopqwen.io import digest, read, save
 from loopqwen.procedure_depth import install_adapter
+from loopqwen.procedure_generalist import first_line
 from scripts.generalist_campaign import commands
 from scripts.generalist_evaluate import PROCEDURE_TRANSFER, load_arm
 from scripts.generalist_fit import BUDGET
@@ -97,12 +98,7 @@ def run_rules(arm):
             seconds = time.monotonic() - start
             rows = []
             for (w, e, q), tokens in zip(requests, replies.token_ids, strict=True):
-                delivered = tok.decode(tokens)
-                for j in range(1, len(tokens) + 1):
-                    prefix = tok.decode(tokens[:j])
-                    if "\n" in prefix:
-                        delivered = prefix
-                        break
+                delivered = first_line(tok, tokens)
                 pick = delivered.strip()
                 gold = w["answers"][e][q]
                 rows.append(

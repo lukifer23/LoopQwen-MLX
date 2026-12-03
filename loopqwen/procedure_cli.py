@@ -57,16 +57,24 @@ def add_commands(parser):
     q = sub.add_parser("ask")
     q.add_argument("revision")
     q.add_argument("question")
-    q.add_argument(
-        "--reader", choices=("executable", "bm25-base"), default="executable"
-    )
-    q.add_argument(
-        "--base", type=Path, default=Path("exports/standalone-middle-576/base")
-    )
     diff = sub.add_parser("compare")
     diff.add_argument("before")
     diff.add_argument("after")
     diff.add_argument("question")
+    for action in (q, diff):
+        action.add_argument(
+            "--reader",
+            choices=("executable", "bm25-base", "generalist"),
+            default="executable",
+        )
+        action.add_argument(
+            "--base", type=Path, default=Path("exports/standalone-middle-576/base")
+        )
+        action.add_argument(
+            "--weights",
+            type=Path,
+            help="Generalist release for raw rulebook completion at eight bits",
+        )
 
 
 def artifact(store, revision):
@@ -278,12 +286,21 @@ def run(args):
         raise ValueError("--store is required for versioned source documents")
     if args.operation in ("ingest", "revise"):
         return ingest(args.store, args.document, getattr(args, "parent", None))
-    if args.operation == "ask" and args.reader == "bm25-base":
+    revisions = (
+        [args.revision] if args.operation == "ask" else [args.before, args.after]
+    )
+    reader = getattr(args, "reader", "executable")
+    if reader == "generalist":
+        from .procedure_generalist import read_revisions
+
+        results = read_revisions(args.store, revisions, args.question, args.weights)
+    elif reader == "bm25-base":
         from . import procedure_retrieval
 
-        return procedure_retrieval.answer(
-            args.store, args.revision, args.question, args.base
-        )
-    if args.operation == "ask":
-        return answer(args.store, args.revision, args.question)
-    return [answer(args.store, v, args.question) for v in (args.before, args.after)]
+        results = [
+            procedure_retrieval.answer(args.store, rev, args.question, args.base)
+            for rev in revisions
+        ]
+    else:
+        results = [answer(args.store, rev, args.question) for rev in revisions]
+    return results[0] if args.operation == "ask" else results
