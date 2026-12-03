@@ -1,0 +1,47 @@
+{
+  "examples_per_seed": 768,
+  "optimizer_steps_per_seed": 384,
+  "source_order_positions_changed": 760,
+  "common_identity": {
+    "data": "9cc6ea657dca702518cad35a1c9d303c9dd138a412314ba91e9e36c8b4940832",
+    "design": "7ea79c4b509873ba86181c5c268fca42e5606e9ce3a2d1cb44e096ee96f97e8f",
+    "donor": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "runtime": "6d72a88b769f09881df3586b284925dad30fb4ca90c764673c92f0f76da5e3c0",
+    "objective": "f048b613f1c99b8055e78d012eaa0f1958a537e335f4b9c2d98929ef2b484f8d"
+  },
+  "seeds": {
+    "12031": {
+      "order_sha256": "1278adf6d23060899df6625ebbe8dc700d9e8219cdba6b93a78db79fb6dfd131",
+      "target_tokens": 33466,
+      "seconds": 280.51885921894427,
+      "activated_gate": 0.0038882505614310503,
+      "manifest": "3499422bd023eb1a82b6691c6d50c1089b3bdbe702a9d692a15d583f18c81d89"
+    },
+    "28019": {
+      "order_sha256": "accb534726fb56a8cb6efda9a7b49dcfa721a20a5ef6496cb3d93d219e02c14a",
+      "target_tokens": 33466,
+      "seconds": 269.0892630019662,
+      "activated_gate": 0.0008933354984037578,
+      "manifest": "b53b6aaf7c6b750a47f9b7b6b04809705f97952e23bbc8f534307c18ca351263"
+    }
+  },
+  "fit_receipts": {
+    "docs/measurements/generalist/fit/12031-96.json": "ff52eca8992aadb5b667eef1dab3705f2a1bf8b36a04dc04d44b7ffc53bb5c61",
+    "docs/measurements/generalist/fit/12031-192.json": "ddfc6904d75956c3ad2a931d21fb09a0b9e3131b10f89b866f5e5e23e0c45ef1",
+    "docs/measurements/generalist/fit/12031-288.json": "d7a1e0efebd9dba255c1bbeab8d1e9119dd802deb936a730d6e8232f7f307cd8",
+    "docs/measurements/generalist/fit/12031-384.json": "e9d441c6546ca56d931c902872b00b099f0e75e9f5447d31e50f615c7aa8cbe6",
+    "docs/measurements/generalist/fit/12031-480.json": "315b0b7325dc7190c7ffeb856604404a853379140452a257d1dbdd2af48589f6",
+    "docs/measurements/generalist/fit/12031-576.json": "564fbafebdb400cc8d20866269630e86f7e25e2e6686ea8fd50f4b5355936e6a",
+    "docs/measurements/generalist/fit/12031-672.json": "b78224995d02f9ba745af06eab965dceb666624a47004be09ffa1065fce5c3b6",
+    "docs/measurements/generalist/fit/12031-768.json": "0c62e9a0dfb6eebe401ed496e02f49adff9f1e079b215b934557b1099316b90f",
+    "docs/measurements/generalist/fit/28019-96.json": "d284b6d6b85465f042397785814553e7b29bf3f5d873eb058bd32f5becffe411",
+    "docs/measurements/generalist/fit/28019-192.json": "d93962e86556473bf6d824f0b933058b48d37ed91fd6478d32782501d6d41ee1",
+    "docs/measurements/generalist/fit/28019-288.json": "717b3e01efa7bb6d5971f414f55a9bd5deb4dc731d07ff8c24ee6d775acebcf0",
+    "docs/measurements/generalist/fit/28019-384.json": "8e29ecc6173c3ee2d54fedad06374324fbbc1a6e6e4448e502194cebcf01cdd6",
+    "docs/measurements/generalist/fit/28019-480.json": "fc6158f13b094559665d06eab8685730409e8cca051af9312b486e5f38ea96ec",
+    "docs/measurements/generalist/fit/28019-576.json": "0b47a6d7722e114306ded86d6d0155190dd5cfe4eb96cea540f532784af74f4b",
+    "docs/measurements/generalist/fit/28019-672.json": "5befd63b601c1aaca90ee8be2ef72eaa8c28ccafb8390ec64b9fb5660f90ee40",
+    "docs/measurements/generalist/fit/28019-768.json": "f099591f12cc7810532539c3ee973aebc105b9ab254e618d58b65ce910e46ec1"
+  },
+  "scope": "Reconstruct per-seed data order from the immutable corpus, compare both row identities and the actual supervised token count of every recorded batch, and verify the same source positions enter both fits. No second-seed evaluation answers enter this audit."
+}

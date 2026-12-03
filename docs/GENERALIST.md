@@ -263,3 +263,14 @@ The practical comparison also enrolls the pinned four-bit Qwen3.5-4B instruction
 .venv/bin/python -m scripts.generalist_content strong-q4 development
 .venv/bin/python -m scripts.generalist_compare preference-12031-2048-q8 development --control strong-q4
 ```
+
+### Independent fit from Base
+
+Seed 28019 completed the first 768 supervised examples in 269.09 training seconds, versus 280.52 for seed 12031. Both runs took 384 native AdamW steps on the same 33,466 target tokens. Comparing the optimizer receipts with the frozen corpus placed 760 examples at different positions in the two orders. The second fit reached a peak MLX allocation of 5.12 GB and its trained residual gate was 0.000893, versus 0.003888 on the first fit. The 768-example release has SHA-256 `300cf97ff22d15d6d22e2a2e2c66fdc590b0da8db9ed5f5178c0ad58e7a6c8cd`. Selection uses first-seed predictions. The second fit's user-visible accuracy is still unknown. [Paired source audit](measurements/generalist/replication/supervised-768.json) · [Native worker charge](measurements/generalist/charges/ef484ee680164628a2ac583aa907df09.json) · [Fresh-process recovery of generations 672 and 768](measurements/generalist/verified-resume/seed-28019-768.json)
+
+```sh
+.venv/bin/python -m scripts.generalist_replication_audit --supervised-examples 768
+.venv/bin/python -m scripts.generalist_recovery seed-28019-768
+```
+
+The normal fit command resumes the latest local optimizer generation if the selected training horizon requires continuation. The portable deltas at 96 and 768 examples serve inference independently of that local state.

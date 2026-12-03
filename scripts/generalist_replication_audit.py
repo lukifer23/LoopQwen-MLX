@@ -1,9 +1,11 @@
 """Verify historical fit compatibility and exact training-data matching across seeds."""
 
+import argparse
 import ast
 import hashlib
 import importlib.util
 import json
+import random
 import subprocess
 import tempfile
 from collections import Counter
@@ -11,7 +13,7 @@ from pathlib import Path
 
 from loopqwen.io import digest, read, save
 from scripts import generalist_preference_fit as current
-from scripts.generalist_material import OUT, ROOT
+from scripts.generalist_material import DATA, OUT, ROOT, lines
 
 
 def row_hash(row):
@@ -115,5 +117,75 @@ def audit():
     print(len(packs), len(first), len(fitted), costs)
 
 
+def supervised(until):
+    if until <= 0 or until % 96:
+        raise ValueError("Expected a complete supervised checkpoint")
+    corpus = DATA / "training.jsonl"
+    sha = digest(corpus)
+    rows = list(lines(corpus))[:until]
+    if len(rows) != until:
+        raise ValueError("Training horizon exceeds the source")
+    provenance = {}
+    inputs = {}
+    expected_identity = None
+    schedules = []
+    for seed in (12031, 28019):
+        order = list(range(until))
+        rng = random.Random(seed)
+        tokens = 0
+        for i in range(0, until, 96):
+            block = order[i : i + 96]
+            if seed != 12031:
+                rng.shuffle(block)
+                order[i : i + 96] = block
+            path = OUT / "fit" / f"{seed}-{i + 96}.json"
+            report = read(path)
+            inputs[str(path)] = digest(path)
+            identity = dict(report["identity"])
+            if identity.pop("seed") != seed or identity["data"] != sha:
+                raise ValueError(path)
+            if expected_identity is None:
+                expected_identity = identity
+            if identity != expected_identity or len(report["records"]) != 48:
+                raise ValueError("Ordinary fit identities or batch counts differ")
+            for j, rec in enumerate(report["records"]):
+                pair = [rows[x] for x in block[j * 2 : j * 2 + 2]]
+                if (
+                    rec["start"] != i + j * 2
+                    or rec["rows"] != [[r["family"], r["source_id"]] for r in pair]
+                    or rec["tokens"] != sum(len(r["a"]) for r in pair)
+                ):
+                    raise ValueError(f"Fitted batch differs at {path}, index {j}")
+                tokens += rec["tokens"]
+        schedules.append(order)
+        provenance[str(seed)] = {
+            "order_sha256": row_hash(order),
+            "target_tokens": tokens,
+            "seconds": report["seconds"],
+            "activated_gate": report["gate"],
+            "manifest": report["manifest"],
+        }
+    positions = sum(x != y for x, y in zip(*schedules, strict=True))
+    if not positions or sorted(schedules[0]) != sorted(schedules[1]):
+        raise ValueError("Expected independently ordered, identical exposures")
+    result = {
+        "examples_per_seed": until,
+        "optimizer_steps_per_seed": until // 2,
+        "source_order_positions_changed": positions,
+        "common_identity": expected_identity,
+        "seeds": provenance,
+        "fit_receipts": inputs,
+        "scope": "Reconstruct per-seed data order from the immutable corpus, compare both row identities and the actual supervised token count of every recorded batch, and verify the same source positions enter both fits. No second-seed evaluation answers enter this audit.",
+    }
+    save(OUT / "replication" / f"supervised-{until}.json", result)
+    print(until, positions, provenance)
+
+
 if __name__ == "__main__":
-    audit()
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--supervised-examples", type=int)
+    args = cli.parse_args()
+    if args.supervised_examples is None:
+        audit()
+    else:
+        supervised(args.supervised_examples)

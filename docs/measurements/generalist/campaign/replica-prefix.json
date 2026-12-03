@@ -1,0 +1,27 @@
+[
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_fit",
+      "--seed",
+      "28019",
+      "--until",
+      "768"
+    ],
+    "returncode": 0,
+    "elapsed": 273.23455774999456,
+    "local_log": "outputs/generalist-campaign/28019/prefix/fit---seed-28019---until-768.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_recovery",
+      "seed-28019-768"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8862985420055338,
+    "local_log": "outputs/generalist-campaign/28019/prefix/recovery-seed-28019-768.log"
+  }
+]
