@@ -477,6 +477,20 @@ def paired(a, b):
 
 
 def report():
+    from scripts.generalist_exhibit_agreement import measure
+    from scripts.generalist_exhibit_plan_effects import analyze
+    from scripts.generalist_exhibit_revision_errors import analyze as revision_errors
+    from scripts.generalist_ordinary_agreement import run as ordinary_check
+    from scripts.generalist_exhibit_switches import compare as switch_counts
+
+    # The two controls were archived before the fitted arms generated any replies.
+    # Fill the same descriptive reports for the two complete new readers.
+    for reader in ACTORS[2:]:
+        measure(reader, False)
+        analyze(reader)
+        switch_counts(reader)
+        revision_errors(reader)
+        ordinary_check(reader, "thinking")
     rec = {a: read(FOLDER / "exhibits" / (a + ".json")) for a in ACTORS}
     arm = ACTORS[-1]
     effects = {a: paired(rec[arm]["complete"], rec[a]["complete"]) for a in ACTORS[:-1]}

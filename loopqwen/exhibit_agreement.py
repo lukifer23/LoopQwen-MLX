@@ -80,6 +80,38 @@ def decide(db, prompt, generated, delivery):
     }
 
 
+def ordinary(db, prompt, generated):
+    """Select a delivered answer using only the public request and native completion."""
+    from .exhibit_retrieval import report_exhibit
+    from .generalist_calculator import deliver
+
+    finished = not generated["capped"]
+    delivery = deliver(generated["visible"], finished=finished)
+    exhibit = report_exhibit(prompt)
+    if exhibit is not None:
+        try:
+            table_query(exhibit)
+        except ValueError:
+            exhibit = None
+    if exhibit is not None:
+        result = decide(db, exhibit, generated, delivery)
+        if result["grounded"] or result["retrieval"]["method"] in {
+            "executed",
+            "named-cell",
+        }:
+            return (
+                result["choices"]["grounded"],
+                "native-grounded" if result["grounded"] else "retrieved",
+                result,
+            )
+    if delivery["status"] != "ordinary":
+        return delivery["answer"], delivery["status"], delivery
+    answer, proof = check(generated["text"], finished)
+    if proof:
+        return answer, "checked", proof
+    return generated["visible"], "ordinary", None
+
+
 def read_revisions(store, revisions, question, index, weights, cap):
     """Read each source edition. Unique named cells finish before a native reader is loaded."""
     from argparse import Namespace

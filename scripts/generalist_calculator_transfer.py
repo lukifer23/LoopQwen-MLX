@@ -114,6 +114,9 @@ def campaign():
         try:
             run("evaluate", arm, SPLIT)
             run("calculator_results", "transfer", "--arm", arm)
+            run("exhibit_agreement", arm, "--transfer")
+            run("exhibit_plan_effects", arm, "--transfer")
+            run("exhibit_switches", arm, "--transfer")
         except RuntimeError as exc:
             errors[arm] = str(exc)
     compare()

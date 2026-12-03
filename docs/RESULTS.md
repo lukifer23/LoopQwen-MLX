@@ -1,5 +1,7 @@
 # Local results on Apple M3 Pro
 
+A locally trained reader wrote calculations that executed to the correct value on 64 of 128 original and revised report questions. Checking its operands against the source and falling back to retrieval solved **33/64 complete companies**, versus **25/64** for retrieval alone. The combined replay took 41.55 seconds versus about 0.14 seconds for retrieval across 256 requests. On the ordinary seven-domain panel both preference seeds kept their original exact scores. [Native programs, paired errors and costs](GENERALIST.md#when-the-preference-reader-writes-a-usable-calculation)
+
 On the seven-domain development panel, the 2,048-update trajectory and answer-only fits tied at 88/224 exact in 161.58 and 84.35 seconds. At 1,024 output tokens they delivered 91 and 89 exact, with 92 and 91 screened answers. Base delivered 56 exact and 104 screened at that allowance. The registered decision closed this training comparison. [Every matched operating point and stage decision](GENERALIST.md#price-of-extending-both-matched-objectives)
 
 Extending full-trajectory training from 512 to 2,048 updates raised the short score from 85 to **88/224** with 22 rescues and 19 spoils. Story F1 rose from 55.60 to 73.09. Giving the earlier model a longer decode already reached 72.87. [Source-paired outcomes, timing crossover and retention](GENERALIST.md#price-of-extending-both-matched-objectives)

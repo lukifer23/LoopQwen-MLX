@@ -13,7 +13,7 @@ from scripts.generalist_material import OUT, ROOT
 from scripts.generalist_sources import verify
 
 
-def rebuild_calculator(checkout, repo, commit):
+def rebuild_calculator(checkout, repo, commit, *, native_results=False):
     pin = read(ROOT / "calculator-learning.json")
     supplied = {
         **pin["sources"],
@@ -176,6 +176,10 @@ def rebuild_calculator(checkout, repo, commit):
     if interventions[0] != interventions[1]:
         raise ValueError("Component interventions changed")
     compared_rows["aligned-program-interventions"] = len(interventions[0]["rows"])
+    if native_results:
+        from scripts.generalist_rebuild_exhibit_results import rebuild
+        rebuild(checkout, repo, commit, env, costs)
+        return
     save(
         OUT / "calculator-learning/clean-inputs.json",
         {
@@ -266,8 +270,10 @@ def run(
     development_results=False,
     calculator_inputs=False,
     delivery_inputs=False,
+    calculator_results=False,
 ):
     # The trajectory enrollment excludes earlier public preference sources.
+    calculator_inputs = calculator_inputs or calculator_results
     extended = extended or verified_revision
     repo = Path.cwd().resolve()
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -302,6 +308,7 @@ def run(
             "scripts",
             "research/diagnostics/generalist",
             "docs/measurements/middle-depth/standard-five",
+            *(["docs/measurements/generalist/generation/calculator-exhibits"] if calculator_results else []),
             *(["experiments", "research/experiments"] if calculator_inputs or delivery_inputs else []),
             *(
                 [
@@ -343,7 +350,7 @@ def run(
             rebuild_delivery(checkout, repo, commit)
             return
         if calculator_inputs:
-            rebuild_calculator(checkout, repo, commit)
+            rebuild_calculator(checkout, repo, commit, native_results=calculator_results)
             return
         for name, spec in manifests.items():
             orig = repo / name
@@ -522,7 +529,10 @@ if __name__ == "__main__":
         action="store_true",
         help="Rebuild the paired human training data, source forks and executable controls.",
     )
+    parser.add_argument("--calculator-results", action="store_true", help="Rebuild the revised financial exhibits, score frozen native replies, and regenerate the program figure.")
     args = parser.parse_args()
+    if args.calculator_results and any((args.extended, args.verified_revision, args.development_results, args.calculator_inputs, args.delivery_inputs)):
+        parser.error("--calculator-results is a standalone clean reproduction")
     if args.delivery_inputs and any(
         (
             args.calculator_inputs,

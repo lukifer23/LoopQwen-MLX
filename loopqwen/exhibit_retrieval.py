@@ -235,8 +235,8 @@ def execute_bound(table, plan, source, rows, cols, *, transpose=False):
     }
 
 
-def route_report(db, prompt, *, reader=ask):
-    """Try the single public table in a longer report without consulting source metadata."""
+def report_exhibit(prompt):
+    """Extract a single contiguous printed table and its public question."""
     if "\n\n" not in prompt:
         return None
     document, question = prompt.rsplit("\n\n", 1)
@@ -250,7 +250,14 @@ def route_report(db, prompt, *, reader=ask):
             active = []
     if len(blocks) != 1 or len(blocks[0]) < 2:
         return None
-    text = "Use this exhibit as printed.\n" + "\n".join(blocks[0]) + "\n\n" + question
+    return "Use this exhibit as printed.\n" + "\n".join(blocks[0]) + "\n\n" + question
+
+
+def route_report(db, prompt, *, reader=ask):
+    """Try the single public table in a longer report without consulting source metadata."""
+    text = report_exhibit(prompt)
+    if text is None:
+        return None
     try:
         result = reader(db, text)
     except ValueError:
