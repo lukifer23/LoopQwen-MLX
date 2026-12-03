@@ -1,0 +1,146 @@
+"""Fit and compare both predeclared verified-answer objectives on identical material."""
+
+import argparse
+from pathlib import Path
+
+from loopqwen.io import digest, read, save
+from scripts.generalist_campaign import commands
+from scripts.generalist_fit import RELEASE
+from scripts.generalist_material import OUT, ROOT
+from scripts.generalist_qualification import confirmations
+from scripts.generalist_select import evidence
+
+
+def campaign(phase):
+    enrolled = read(ROOT / "verified-revision-data.json")
+    if (
+        enrolled["design"] != digest(ROOT / "verified-revision.md")
+        or not read(OUT / "seed-proposals.json")["training_eligible"]
+    ):
+        raise ValueError("Verified study did not qualify")
+    folder = OUT / "revision-campaign"
+    run, grade = commands(
+        Path("outputs/generalist-verified-revision") / phase,
+        folder / (phase + "-commands.json"),
+    )
+
+    def arm_name(mode, seed):
+        return f"revision-{mode}-{seed}-2048-q8"
+
+    def fit(mode, seed):
+        name = arm_name(mode, seed).removesuffix("-q8")
+        target = RELEASE / (name + ".safetensors")
+        if not target.exists():
+            run("trajectory_fit", mode, "--seed", seed, "--until", 2048)
+        release = read(target.with_suffix(".json"))
+        if (
+            digest(target) != release["sha256"]
+            or release["identity"]["data"] != enrolled["sha256"]
+        ):
+            raise ValueError("Derived training release differs")
+        path = OUT / "verified-resume" / (name + ".json")
+        if not path.exists() or read(path)["release"] != release["sha256"]:
+            run("recovery", name)
+
+    def evaluate(arm, seed):
+        parent = f"preference-{seed}-2048-q8"
+        for policy in ("thinking", "thinking-long"):
+            grade(arm, policy)
+            for control in ("base", parent):
+                run(
+                    "compare",
+                    arm,
+                    "development",
+                    "--control",
+                    control,
+                    "--protocol",
+                    policy,
+                )
+        run("retention", arm)
+        run("retention_effects", arm, "base")
+        run("coqa", arm)
+
+    if phase == "fit":
+        for mode in ("contrast", "preserve"):
+            fit(mode, 12031)
+        return
+    arms = [arm_name(mode, 12031) for mode in ("contrast", "preserve")]
+    if phase == "evaluate":
+        for name in arms:
+            evaluate(name, 12031)
+        for policy in ("thinking", "thinking-long"):
+            run(
+                "compare",
+                arms[0],
+                "development",
+                "--control",
+                arms[1],
+                "--protocol",
+                policy,
+            )
+        short = read(
+            OUT
+            / "comparison/development/thinking"
+            / (arms[0] + "-vs-" + arms[1] + ".json")
+        )["primary"]
+        use = (
+            short["macro_gain"] >= 0.05
+            and short["interval"][0] > 0
+            and min(x["gain"] for x in short["families"].values()) >= -0.03
+        )
+        selected = arms[0] if use else arms[1]
+        record = evidence(selected)
+        repl = selected.replace("-12031-", "-28019-")
+        screens = confirmations([selected, repl])["arms"][selected]
+        long = read(OUT / "comparison/development/thinking-long" / (selected + ".json"))
+        save(
+            folder / "selection.json",
+            {
+                "selected": record,
+                "extra_contrastive_term_pass": use,
+                "arms": [evidence(a) for a in arms],
+                "eligible_for_replication": record["development_pass"]
+                and long["primary"]["quality_threshold"]
+                and all(x["qualified"] for x in screens.values()),
+                "content": screens,
+            },
+        )
+        return
+    decision = read(folder / "selection.json")
+    if not decision["eligible_for_replication"]:
+        print(
+            "Neither an unqualified selection nor its shared sources can open independent evaluation."
+        )
+        return
+    first = decision["selected"]["arm"]
+    mode = first.split("-")[1]
+    fit(mode, 28019)
+    second = arm_name(mode, 28019)
+    evaluate(second, 28019)
+    record = evidence(second)
+    long = read(OUT / "comparison/development/thinking-long" / (second + ".json"))
+    passes = (
+        record["development_pass"]
+        and long["primary"]["quality_threshold"]
+        and confirmations([first, second])["passed"]
+    )
+    save(
+        folder / "replication.json",
+        {"arm": record, "eligible_for_independent_endpoints": passes},
+    )
+    if passes:
+        for split in ("confirmation", "transfer"):
+            for arm in ("base", first, second):
+                grade(arm, split=split)
+            for arm in (first, second):
+                run("compare", arm, split)
+        for arm in ("base", first, second):
+            run("evaluate", arm, "field")
+        for arm in (first, second):
+            run("judge", "field", "--candidate", arm)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser()
+    cli.add_argument("phase", choices=("fit", "evaluate", "replicate"))
+    campaign(cli.parse_args().phase)

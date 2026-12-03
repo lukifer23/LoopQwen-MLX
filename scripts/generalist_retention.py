@@ -109,14 +109,14 @@ def run(arm, repeat=False):
     expected = frozen_digest(arm, target)
     if expected is not None and not repeat:
         if not target.is_file() or digest(target) != expected:
-            raise ValueError(
-                "Retention receipt differs from the frozen measurement"
-            )
+            raise ValueError("Retention receipt differs from the frozen measurement")
         print("Verified frozen retention", arm, expected)
         return
     if repeat:
         target = OUT / "retention-repeat" / (arm + ".json")
     budget = SUPERVISED_REPLICA if arm == "seed-28019-3072-q8" else None
+    if arm.startswith("revision-") and "-12031-" in arm:
+        budget = ("generalist-verified-revision-first-eval", 2000)
     if arm.startswith("average-"):
         budget = WEIGHT_AVERAGE
     with worker(

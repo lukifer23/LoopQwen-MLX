@@ -43,25 +43,48 @@ def trajectory_loss(model, x, select, labels, weights):
     return mx.sum(ce * weights)
 
 
+def revision_loss(model, x, start, labels, position, competing_token, coefficient):
+    hidden = model.hidden(x)[0, start:]
+    logits = project(model.text, hidden).astype(mx.float32)
+    positive = nn.losses.cross_entropy(logits, labels).mean()
+    gap = logits[position, labels[position]] - logits[position, competing_token]
+    penalty = mx.logaddexp(mx.array(0.0), 1.0 - gap)
+    return positive + coefficient * penalty, positive, gap
+
+
 def fit(mode, seed, until):
-    dataset = DATA / "trajectory.jsonl"
-    pin = read(ROOT / "trajectory-data.json")
-    if digest(dataset) != pin["sha256"] or until not in (128, 512, 2048, 4096):
+    revision = mode in ("preserve", "contrast")
+    kind = "verified-revision" if revision else "trajectory"
+    dataset = DATA / (kind + ".jsonl")
+    pin = read(ROOT / (kind + "-data.json"))
+    horizons = (128, 512, 2048) if revision else (128, 512, 2048, 4096)
+    if digest(dataset) != pin["sha256"] or until not in horizons:
         raise ValueError("Unknown corpus or horizon")
     if pin["rehearsal_source"] != read(ROOT / "distill-data.json")["sha256"]:
         raise ValueError("Prose rehearsal differs from the pinned teacher corpus")
     rows = list(lines(dataset))
-    parent = RELEASE / f"distilled-{seed}-4096.safetensors"
+    if until > len(rows):
+        raise ValueError("Requested more training rows than enrolled")
+    parent_name = f"preference-{seed}-2048" if revision else f"distilled-{seed}-4096"
+    parent = RELEASE / (parent_name + ".safetensors")
+    design = ROOT / ("verified-revision.md" if revision else "trajectory-study.md")
+    if revision and (
+        pin["design"] != digest(design)
+        or not read(OUT / "seed-proposals.json")["training_eligible"]
+    ):
+        raise ValueError("Verified preference material failed its registered gate")
     identity = {
         "mode": mode,
         "seed": seed,
         "parent": digest(parent),
         "data": pin["sha256"],
         "method": digest(Path(__file__)),
-        "design": digest(ROOT / "trajectory-study.md"),
+        "design": digest(design),
         "runtime": digest(Path("loopqwen/generalist.py")),
     }
-    tag = f"trajectory-{mode}-{seed}"
+    tag = f"revision-{mode}-{seed}" if revision else f"trajectory-{mode}-{seed}"
+    log_dir = OUT / ("revision-fit" if revision else "trajectory-fit")
+    supervise_work = mode != "answer"
     lineage = "generalist/" + tag
     store = Store(root=STORE)
     if seed != 12031:
@@ -69,7 +92,14 @@ def fit(mode, seed, until):
             group = rows[i : i + PACK]
             random.Random(f"trajectory/{seed}/{i}").shuffle(group)
             rows[i : i + PACK] = group
-    with worker("fit", f"{tag}-{until}", root=OUT, budgets=BUDGET) as guard:
+    group_budget = (
+        ("generalist-verified-revision-first-fit", 3600)
+        if revision and seed == 12031
+        else None
+    )
+    with worker(
+        "fit", f"{tag}-{until}", root=OUT, budgets=BUDGET, group_budget=group_budget
+    ) as guard:
         model, _ = load_native(candidate=True, weights=parent, seed=seed)
         model.train()
         opt = optim.AdamW(
@@ -78,6 +108,7 @@ def fit(mode, seed, until):
         opt.init(model.trainable_parameters())
         grad_turn = nn.value_and_grad(model, trajectory_loss)
         grad_prose = nn.value_and_grad(model, retained_loss)
+        grad_revision = nn.value_and_grad(model, revision_loss) if revision else None
         step = 0
         seconds = 0.0
         if store.get_ref("lineages/" + lineage + "/latest"):
@@ -103,7 +134,29 @@ def fit(mode, seed, until):
                 begin = time.monotonic()
                 p, a = row["p"], row["a"]
                 x = mx.array([p + a[:-1]])
-                if row["boundary"] is None:
+                diagnostic = {}
+                if "competing_token" in row:
+                    if grad_revision is None:
+                        raise ValueError(
+                            "Unexpected competing answer in the trajectory corpus"
+                        )
+                    (loss, positive, gap), grad = grad_revision(
+                        model,
+                        x,
+                        len(p) - 1,
+                        mx.array(a),
+                        row["difference_at"],
+                        row["competing_token"],
+                        0.25 if mode == "contrast" else 0.0,
+                    )
+                    mx.eval(positive, gap)
+                    nw, nf = 0, len(a)
+                    diagnostic = {
+                        "proposal": row["proposal"],
+                        "positive_ce": float(positive),
+                        "correct_minus_wrong_logit": float(gap),
+                    }
+                elif row["boundary"] is None:
                     j = row["distill_index"]
                     start = j // PACK * PACK
                     if start not in soft:
@@ -131,7 +184,7 @@ def fit(mode, seed, until):
                 else:
                     work, final = positions_by_part(row)
                     nw, nf = len(work), len(final)
-                    portion = 0.5 if mode == "full" else 0.0
+                    portion = 0.5 if supervise_work else 0.0
                     select = work + final
                     weights = mx.array(
                         [portion / nw] * nw + [(1.0 - portion) / nf] * nf,
@@ -158,10 +211,11 @@ def fit(mode, seed, until):
                         "hash": row["prompt_hash"],
                         "family": row["family"],
                         "work_projected": nw,
-                        "work_supervised": nw if mode == "full" else 0,
+                        "work_supervised": nw if supervise_work else 0,
                         "answer_or_prose_supervised": nf,
                         "sequence": x.shape[1],
                         "loss": float(loss),
+                        **diagnostic,
                         "gradient_norm": float(norm),
                         "seconds": dt,
                     }
@@ -194,7 +248,7 @@ def fit(mode, seed, until):
                         gen["manifest"],
                     )
             save(
-                OUT / "trajectory-fit" / f"{tag}-{step}.json",
+                log_dir / f"{tag}-{step}.json",
                 {**state, "manifest": gen["manifest"], "records": observations},
             )
             print(tag, step, round(seconds, 2), flush=True)
@@ -203,7 +257,7 @@ def fit(mode, seed, until):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("mode", choices=("full", "answer"))
+    p.add_argument("mode", choices=("full", "answer", "preserve", "contrast"))
     p.add_argument("--seed", type=int, default=12031)
     p.add_argument("--until", type=int, required=True)
     fit(**vars(p.parse_args()))

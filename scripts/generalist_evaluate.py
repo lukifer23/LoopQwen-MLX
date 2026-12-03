@@ -116,6 +116,8 @@ def run(arm, split, width=8, protocol="thinking"):
         and protocol == "thinking"
     ):
         group_budget = ("generalist-visit-replication", 660)
+    elif arm.startswith("revision-") and "-12031-" in arm:
+        group_budget = ("generalist-verified-revision-first-eval", 2000)
     elif arm.startswith("average-"):
         group_budget = WEIGHT_AVERAGE
     elif reserved:
