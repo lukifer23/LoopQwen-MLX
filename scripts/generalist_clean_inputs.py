@@ -190,11 +190,82 @@ def rebuild_calculator(checkout, repo, commit):
     )
 
 
+def rebuild_delivery(checkout, repo, commit):
+    from scripts.generalist_delivery_data import PIN, TRAIN
+    from scripts.generalist_delivery_pairs import FOLDER, KEYS
+
+    data = Path("data/generalist")
+    delivered = read(PIN)
+    supplied = {
+        Path(k): v for k, v in delivered["sources"].items() if k.startswith("data/")
+    }
+    for name in ("training", "distill"):
+        pin = ROOT / ("training.json" if name == "training" else "distill-data.json")
+        supplied[data / (name + ".jsonl")] = read(pin)["sha256"]
+    for split, spec in read(ROOT / "preference-data.json")["splits"].items():
+        supplied[data / f"preferences-{split}.jsonl"] = spec["sha256"]
+    for split, spec in read(ROOT / "panels.json")["splits"].items():
+        supplied[data / (split + ".json")] = spec["sha256"]
+    supplied[data / "field.json"] = read(ROOT / "field.json")["sha256"]
+    for path, sha in supplied.items():
+        if digest(repo / path) != sha:
+            raise ValueError(path)
+        destination = checkout / path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.symlink_to(repo / path)
+    expected = [
+        TRAIN,
+        KEYS,
+        data / "delivery-pairs.json",
+        data / "service-forks.json",
+        FOLDER / "service-forks.json",
+        FOLDER / "pair-shortcuts.json",
+        FOLDER / "verified-training.json",
+    ]
+    if any((checkout / p).exists() for p in expected):
+        raise ValueError("Clean checkout already contained generated decisions")
+    env = dict(os.environ, PYTHONPATH=str(checkout), HF_HUB_OFFLINE="1")
+    seconds = {}
+    for stage, args in (
+        ("delivery_data", []),
+        ("delivery_verify", []),
+        ("delivery_pairs", ["enroll"]),
+        ("service_forks", ["enroll"]),
+    ):
+        start = time.monotonic()
+        subprocess.run(
+            [sys.executable, "-m", "scripts.generalist_" + stage, *args],
+            cwd=checkout,
+            env=env,
+            check=True,
+        )
+        seconds[stage] = time.monotonic() - start
+    expected.extend((PIN, ROOT / "delivery-pairs.json", ROOT / "service-forks.json"))
+    checked = {}
+    for path in expected:
+        generated = checkout / path
+        sha = digest(generated)
+        if generated.is_symlink() or sha != digest(repo / path):
+            raise ValueError(f"Clean reconstruction differed: {path}")
+        checked[str(path)] = sha
+    save(
+        FOLDER / "clean-inputs.json",
+        {
+            "commit": commit,
+            "supplied": {str(k): v for k, v in supplied.items()},
+            "regenerated": checked,
+            "seconds": seconds,
+            "scope": "Fresh sparse checkout, local frozen tokenizer, previous training and exclusion corpora supplied. No trained weights, new fitting examples, service requests, or scorer results supplied.",
+        },
+    )
+
+
 def run(
     extended=False,
     verified_revision=False,
     development_results=False,
     calculator_inputs=False,
+    delivery_inputs=False,
 ):
     # The trajectory enrollment excludes earlier public preference sources.
     extended = extended or verified_revision
@@ -234,6 +305,20 @@ def run(
             *(["experiments", "research/experiments"] if calculator_inputs else []),
             *(
                 [
+                    "research/sources/" + name
+                    for name in (
+                        "contrastive-worlds",
+                        "multiworld-programs",
+                        "grounded-service-turns",
+                        "qualitative-pairs",
+                        "human-assistance",
+                    )
+                ]
+                if delivery_inputs
+                else []
+            ),
+            *(
+                [
                     "docs/measurements/generalist/generation/development",
                     "docs/measurements/generalist/procedure-transfer/rules",
                     "docs/measurements/procedure/rules-fit",
@@ -254,6 +339,9 @@ def run(
             ),
         )
         git("checkout", "--detach", commit)
+        if delivery_inputs:
+            rebuild_delivery(checkout, repo, commit)
+            return
         if calculator_inputs:
             rebuild_calculator(checkout, repo, commit)
             return
@@ -429,7 +517,21 @@ if __name__ == "__main__":
         action="store_true",
         help="Rebuild and execute the exhibit and school targets using verified upstream corpora.",
     )
+    parser.add_argument(
+        "--delivery-inputs",
+        action="store_true",
+        help="Rebuild the paired human training data, source forks and executable controls.",
+    )
     args = parser.parse_args()
+    if args.delivery_inputs and any(
+        (
+            args.calculator_inputs,
+            args.extended,
+            args.verified_revision,
+            args.development_results,
+        )
+    ):
+        parser.error("--delivery-inputs is a separate clean reproduction")
     if args.calculator_inputs and (
         args.development_results or args.extended or args.verified_revision
     ):
