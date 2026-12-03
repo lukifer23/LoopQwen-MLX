@@ -58,6 +58,16 @@ def rebuild(checkout, repo, env, commit, setup_costs):
     replica = "preference-28019-2048-q8"
     contrast = "revision-contrast-12031-2048-q8"
     preserve = "revision-preserve-12031-2048-q8"
+    practical = OUT / "practical-direct/frontier.json"
+    larger_reader_complete = (
+        subprocess.run(
+            ["git", "cat-file", "-e", commit + ":" + str(practical)],
+            cwd=repo,
+            capture_output=True,
+            check=False,
+        ).returncode
+        == 0
+    )
     transfer = "procedure-transfer-12031-q8"
     exact = "procedure-exact-12031-q8"
     complete_rank = (repo / OUT / "procedure-transfer/exact-result.json").is_file()
@@ -77,6 +87,9 @@ def rebuild(checkout, repo, env, commit, setup_costs):
     panels = {"thinking": actors, "thinking-long": ["base", parent, contrast, preserve]}
     if complete_direct:
         panels["native-direct"] = ["base", "instruct-q4", parent]
+    if larger_reader_complete:
+        panels["thinking"].extend(("base-q4", "strong-q4"))
+        panels["native-direct"].append("strong-q4")
     matched = {}
     for mode in ("thinking", "thinking-long"):
         folder = OUT / "comparison/development" / mode
@@ -121,6 +134,8 @@ def rebuild(checkout, repo, env, commit, setup_costs):
         pairs = [(a, "base") for a in models if a != "base"]
         if mode == "native-direct":
             pairs.append((parent, "instruct-q4"))
+            if larger_reader_complete:
+                pairs.extend([("strong-q4", parent), (parent, "strong-q4")])
         else:
             pairs.extend([(contrast, parent), (preserve, parent), (contrast, preserve)])
         if mode == "thinking":
@@ -202,6 +217,14 @@ def rebuild(checkout, repo, env, commit, setup_costs):
                 / "comparison/development/thinking"
                 / (name + "-vs-native-direct.json")
             )
+    if larger_reader_complete:
+        run("practical_direct", "--frontier-only")
+        verify(practical)
+        verify(
+            OUT
+            / "comparison/development/thinking"
+            / (parent + "-vs-strong-q4-vs-native-direct.json")
+        )
     for actor in (parent, contrast, preserve):
         args = ("--against", parent) if actor != parent else ()
         run("allowance", actor, *args)

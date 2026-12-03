@@ -4,7 +4,6 @@ import argparse
 from pathlib import Path
 
 from loopqwen.io import digest, read, save
-from scripts.generalist_campaign import commands
 from scripts.generalist_material import OUT, ROOT
 
 ARM = "strong-q4"
@@ -97,6 +96,8 @@ def frontier():
 
 
 def run():
+    from scripts.generalist_campaign import commands
+
     folder = OUT / "practical-direct"
     invoke, grade = commands(
         Path("outputs/generalist-practical-direct"), folder / "commands.json"
