@@ -48,6 +48,8 @@ def rebuild_calculator(checkout, repo, commit):
     for stage, args in (
         ("generalist_calculator_data", []),
         ("generalist_calculator_results", ["qualification"]),
+        ("generalist_exhibit_retrieval", []),
+        ("generalist_exhibit_boundaries", []),
     ):
         start = time.monotonic()
         subprocess.run(
@@ -63,6 +65,42 @@ def rebuild_calculator(checkout, repo, commit):
     for p in ("calculator-learning.json", "calculator-exhibits.json"):
         if digest(checkout / ROOT / p) != digest(ROOT / p):
             raise ValueError(f"Enrollment differs: {p}")
+    index = Path("data/generalist/exhibit-examples.sqlite")
+    if digest(checkout / index) != digest(
+        repo / "research/data/generalist-exhibit-examples.sqlite"
+    ):
+        raise ValueError("Rebuilt exemplar index differs from the released bytes")
+    paths[str(index)] = digest(checkout / index)
+    compared_rows = {}
+    for name in ("retrieved-programs", "retrieved-program-interventions"):
+        path = OUT / "calculator-learning" / (name + ".json")
+        original, rebuilt = read(repo / path), read(checkout / path)
+        if name == "retrieved-programs":
+            for value in (original, rebuilt):
+                for key in (
+                    "build_seconds",
+                    "restore_seconds",
+                    "query_seconds",
+                    "median_query_seconds",
+                    "p95_query_seconds",
+                ):
+                    value.pop(key)
+                for row in value["predictions"]:
+                    row.pop("seconds")
+        else:
+            # This digest includes original wall times. Validate each dependency in its own checkout.
+            for value, root in ((original, repo), (rebuilt, checkout)):
+                if value.pop("frozen_answers") != digest(
+                    root / OUT / "calculator-learning/retrieved-programs.json"
+                ):
+                    raise ValueError(
+                        "Counterfactuals refer to different retrieval answers"
+                    )
+        if original != rebuilt:
+            raise ValueError(f"Recomputed decisions or interventions differ: {path}")
+        compared_rows[name] = len(
+            rebuilt["predictions"] if name == "retrieved-programs" else rebuilt["rows"]
+        )
     save(
         OUT / "calculator-learning/clean-inputs.json",
         {
@@ -70,6 +108,7 @@ def rebuild_calculator(checkout, repo, commit):
             "verified_supplied": supplied,
             "historical_git_inputs": pin["historical_panels"],
             "regenerated": paths,
+            "verified_decision_rows_excluding_wall_times": compared_rows,
             "seconds": costs,
             "scope": "Fresh checkout. Supplied the pinned tokenizer, public source files and verified prior training and exclusion cohorts. Built both new training representations, all exhibit queries, reference bindings, teacher executions and split hashes without model outputs or fitted weights.",
         },

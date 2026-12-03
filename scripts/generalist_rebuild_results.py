@@ -55,6 +55,7 @@ def rebuild(checkout, repo, env, commit, setup_costs):
         )
     )
     parent = "preference-12031-2048-q8"
+    replica = "preference-28019-2048-q8"
     contrast = "revision-contrast-12031-2048-q8"
     preserve = "revision-preserve-12031-2048-q8"
     transfer = "procedure-transfer-12031-q8"
@@ -76,6 +77,10 @@ def rebuild(checkout, repo, env, commit, setup_costs):
     panels = {"thinking": actors, "thinking-long": ["base", parent, contrast, preserve]}
     if complete_direct:
         panels["native-direct"] = ["base", "instruct-q4", parent]
+    for mode in ("thinking", "thinking-long"):
+        joined = OUT / "replication" / mode / (parent + "-and-" + replica + ".json")
+        if (repo / joined).is_file():
+            panels[mode].append(replica)
     for mode, models in panels.items():
         for arm in models:
             for stage, path in (
@@ -102,10 +107,44 @@ def rebuild(checkout, repo, env, commit, setup_costs):
             )
             if complete_rank:
                 pairs.extend([(exact, parent), (exact, transfer)])
+        if replica in models:
+            pairs.append((replica, parent))
+            if mode == "thinking":
+                pairs.append((replica, "base-q8"))
         for arm, control in pairs:
             run("compare", arm, "development", "--protocol", mode, "--control", control)
             name = arm if control == "base" else arm + "-vs-" + control
             verify(OUT / "comparison/development" / mode / (name + ".json"))
+        if replica in models:
+            stem = parent + "-and-" + replica
+            run("seed_comparison", parent, replica, "--protocol", mode)
+            verify(OUT / "replication" / mode / (stem + ".json"))
+            sensitivity = (
+                OUT / "replication" / mode / (stem + "-source-disjoint-lineages.json")
+            )
+            if (repo / sensitivity).is_file():
+                subprocess.run(
+                    [
+                        "git",
+                        "checkout",
+                        "--ignore-skip-worktree-bits",
+                        "HEAD",
+                        "--",
+                        str(OUT / "source-exposure.json"),
+                    ],
+                    cwd=checkout,
+                    check=True,
+                    capture_output=True,
+                )
+                run(
+                    "seed_comparison",
+                    parent,
+                    replica,
+                    "--protocol",
+                    mode,
+                    "--lineage-sensitivity",
+                )
+                verify(sensitivity)
         if mode == "native-direct":
             for arm in models:
                 run(
