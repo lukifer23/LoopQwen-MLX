@@ -9,7 +9,7 @@ from loopqwen.io import digest, read, save
 from scripts.generalist_material import DATA, OUT, ROOT
 
 
-def compare(first, second, protocol):
+def compare(first, second, protocol, lineage_sensitivity=False):
     if "-12031-" not in first or first.replace("-12031-", "-28019-", 1) != second:
         raise ValueError(
             "Expected one model recipe and precision at both independent seeds"
@@ -48,6 +48,74 @@ def compare(first, second, protocol):
                 for r in s["rows"]
             ]
         )
+    if lineage_sensitivity:
+        exposure = OUT / "source-exposure.json"
+        audit = read(exposure)["splits"][split]
+        keep = set(audit["retained_ids"])
+        if keep | {v["id"] for v in audit["excluded"]} != set(ids):
+            raise ValueError("Exposure audit differs from generation")
+        inputs[str(exposure)] = digest(exposure)
+        # Give an individual company one vote even if multiple fiscal years occur.
+        lineages = defaultdict(list)
+        for i, g in enumerate(cases):
+            if g["id"] in keep:
+                source = (
+                    g["group"].split("/")[0]
+                    if g["family"] == "financial-reports"
+                    else g["group"]
+                )
+                lineages[(g["family"], source)].append(i)
+        scores = np.asarray(rows, dtype=np.int8)
+        family_scores = defaultdict(list)
+        for (family, _), ix in lineages.items():
+            family_scores[family].append(scores[:, ix, :].mean(axis=1))
+        rng = np.random.default_rng(12031)
+        sensitivity = {}
+        for k, endpoint in enumerate(("exact", "content")):
+            draws = []
+            means = []
+            counts = {}
+            for family, v in sorted(family_scores.items()):
+                a, b, base = np.array(v)[:, :, k].T
+                d = (a + b) / 2 - base
+                draws.append(rng.choice(d, (10000, len(d))).mean(axis=1))
+                means.append(d.mean())
+                counts[family] = {
+                    "lineages": len(v),
+                    "first": float(a.mean()),
+                    "second": float(b.mean()),
+                    "base": float(base.mean()),
+                }
+            sensitivity[endpoint] = {
+                "families": counts,
+                "macro_gain": float(np.mean(means)),
+                "conditional_95_interval": np.quantile(
+                    np.mean(draws, axis=0), [0.025, 0.975]
+                ).tolist(),
+            }
+        result = {
+            "cohort": cohort,
+            "arms": [first, second, "base"],
+            "inputs": inputs,
+            "requests": len(keep),
+            "lineages": len(lineages),
+            "results": sensitivity,
+            "scope": "Open sensitivity. Exclude known source overlap, weight each surviving company or other source equally within family, then average over families. Intervals resample lineages conditional on the two fixed fits.",
+        }
+        save(
+            OUT
+            / "replication"
+            / protocol
+            / (first + "-and-" + second + "-source-disjoint-lineages.json"),
+            result,
+        )
+        print(
+            {
+                k: (v["macro_gain"], v["conditional_95_interval"])
+                for k, v in sensitivity.items()
+            }
+        )
+        return
     scores = np.asarray(rows, dtype=np.int8)
     families = defaultdict(list)
     for i, g in enumerate(cases):
@@ -104,4 +172,5 @@ if __name__ == "__main__":
     cli.add_argument("first")
     cli.add_argument("second")
     cli.add_argument("--protocol", default="thinking")
+    cli.add_argument("--lineage-sensitivity", action="store_true")
     compare(**vars(cli.parse_args()))

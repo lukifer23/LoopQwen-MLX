@@ -1,0 +1,124 @@
+{
+  "cohort": "04b599672b39ea1c9546687f377d1c468b4840fc3e84d5f77014515dd0b4d62b",
+  "arms": [
+    "preference-12031-2048-q8",
+    "preference-28019-2048-q8",
+    "base"
+  ],
+  "inputs": {
+    "docs/measurements/generalist/scores/development/thinking/batch-8/preference-12031-2048-q8.json": "411df702d9d86e08d13994c7892564a20243eee2308a96b5fae915eae1cde6e2",
+    "docs/measurements/generalist/content/development/thinking/preference-12031-2048-q8.json": "db8801dedec33f14f1fdeea80134775e98330509ff427a3bbcb209e01f33789b",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/preference-28019-2048-q8.json": "447217fe8c2e415addbc46530374164627a90fd6c5cc946c679b1f5ce00f7a8c",
+    "docs/measurements/generalist/content/development/thinking/preference-28019-2048-q8.json": "b320933cb80b91ec80a71935e61a8461904dca07234801f71461fcbd12650225",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/base.json": "9f85bb9d3058b6684f503d8efee64b131c6c62df8a1ad9bc4564b53be9b6d975",
+    "docs/measurements/generalist/content/development/thinking/base.json": "9f4134fc22402d125e6bc9a2686bc3d5dd304ac91611820dd847d51b8082b0e0",
+    "docs/measurements/generalist/source-exposure.json": "67c657e150f3831fdee876b9202536f0479581f22c38273630148087bb327bfc"
+  },
+  "requests": 208,
+  "lineages": 206,
+  "results": {
+    "exact": {
+      "families": {
+        "commonsense": {
+          "lineages": 31,
+          "first": 0.6451612903225806,
+          "second": 0.5161290322580645,
+          "base": 0.03225806451612903
+        },
+        "deduction": {
+          "lineages": 32,
+          "first": 0.28125,
+          "second": 0.375,
+          "base": 0.0
+        },
+        "financial-reports": {
+          "lineages": 22,
+          "first": 0.11363636363636363,
+          "second": 0.06818181818181818,
+          "base": 0.06818181818181818
+        },
+        "grade-school-math": {
+          "lineages": 31,
+          "first": 0.25806451612903225,
+          "second": 0.22580645161290322,
+          "base": 0.16129032258064516
+        },
+        "instruction-following": {
+          "lineages": 32,
+          "first": 0.40625,
+          "second": 0.4375,
+          "base": 0.3125
+        },
+        "science": {
+          "lineages": 32,
+          "first": 0.75,
+          "second": 0.71875,
+          "base": 0.0
+        },
+        "story-comprehension": {
+          "lineages": 26,
+          "first": 0.6538461538461539,
+          "second": 0.7307692307692307,
+          "base": 0.0
+        }
+      },
+      "macro_gain": 0.35942031758564014,
+      "conditional_95_interval": [
+        0.30343878651590345,
+        0.41276573728690663
+      ]
+    },
+    "content": {
+      "families": {
+        "commonsense": {
+          "lineages": 31,
+          "first": 0.6451612903225806,
+          "second": 0.5161290322580645,
+          "base": 0.0967741935483871
+        },
+        "deduction": {
+          "lineages": 32,
+          "first": 0.28125,
+          "second": 0.375,
+          "base": 0.0
+        },
+        "financial-reports": {
+          "lineages": 22,
+          "first": 0.11363636363636363,
+          "second": 0.06818181818181818,
+          "base": 0.06818181818181818
+        },
+        "grade-school-math": {
+          "lineages": 31,
+          "first": 0.25806451612903225,
+          "second": 0.22580645161290322,
+          "base": 0.16129032258064516
+        },
+        "instruction-following": {
+          "lineages": 32,
+          "first": 0.59375,
+          "second": 0.65625,
+          "base": 0.4375
+        },
+        "science": {
+          "lineages": 32,
+          "first": 0.78125,
+          "second": 0.78125,
+          "base": 0.03125
+        },
+        "story-comprehension": {
+          "lineages": 26,
+          "first": 0.8076923076923077,
+          "second": 0.8076923076923077,
+          "base": 0.7692307692307693
+        }
+      },
+      "macro_gain": 0.27018999146015277,
+      "conditional_95_interval": [
+        0.21724282521913568,
+        0.32380575573619935
+      ]
+    }
+  },
+  "scope": "Open sensitivity. Exclude known source overlap, weight each surviving company or other source equally within family, then average over families. Intervals resample lineages conditional on the two fixed fits."
+}
