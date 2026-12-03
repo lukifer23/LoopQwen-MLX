@@ -41,6 +41,11 @@ def add_commands(parser):
         else:
             state.add_argument("question")
             state.add_argument("--expected-sha")
+            state.add_argument(
+                "--stepwise-signals",
+                action="store_true",
+                help="Carry the generated station into each subsequent signal request",
+            )
         state.add_argument("--depth", choices=[1, 2], type=int, required=True)
         state.add_argument("--weights", type=Path, required=True)
         state.add_argument("--base", type=Path, required=True)

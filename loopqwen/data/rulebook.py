@@ -55,6 +55,16 @@ def execute(doc, start, operations):
     return path
 
 
+def parse_request(question):
+    match = re.fullmatch(
+        r"Start at ([A-H])\. Apply (\w+(?: then \w+)*)\. Where do you finish\?(?:\nFINAL:)?",
+        question.strip(),
+    )
+    if not match:
+        return None
+    return match[1], match[2].split(" then ")
+
+
 def answer(document, question):
     lines = document.splitlines()
     if (
@@ -63,15 +73,12 @@ def answer(document, question):
         or any(not line.startswith("On ") for line in lines[1:])
     ):
         return None
-    match = re.fullmatch(
-        r"Start at ([A-H])\. Apply (\w+(?: then \w+)*)\. Where do you finish\?(?:\nFINAL:)?",
-        question.strip(),
-    )
-    if not match:
+    parsed = parse_request(question)
+    if parsed is None:
         return None
-    operations = match[2].split(" then ")
+    start, operations = parsed
     try:
-        path = execute(document, match[1], operations)
+        path = execute(document, start, operations)
     except (ValueError, KeyError):
         return None
     latest = {line.split()[1].removesuffix(":"): line for line in lines[1:]}

@@ -143,6 +143,35 @@ def ask(text, tok, cache, w, r, ids):
     )
 
 
+def ask_steps(text, tokenizer, cache, writer, reader, question):
+    """Carry only a generated station between independent reads of the same evidence."""
+    from .data.rulebook import parse_request
+
+    begin = time.monotonic()
+    parsed = parse_request(question)
+    if parsed is None:
+        raise ValueError("expected an ordered signal request starting at a station")
+    station, operations = parsed
+    steps = []
+    for operation in operations:
+        prompt = f"Start at {station}. Apply {operation}. Where do you finish?\nFINAL:"
+        ids = tokenizer.encode(prompt)
+        result = ask(text, tokenizer, cache, writer, reader, ids)
+        steps.append(dict(prompt=prompt, prompt_ids=ids, **result))
+        station = result["pick"]
+        if station not in tuple("ABCDEFGH"):
+            break
+    return dict(
+        text=result["text"],
+        ids=result["ids"],
+        pick=station,
+        stop=result["stop"],
+        completed=len(steps) == len(operations) and station in tuple("ABCDEFGH"),
+        steps=steps,
+        seconds=time.monotonic() - begin,
+    )
+
+
 def command(args):
     from .v3.features import Frozen
 
@@ -207,7 +236,11 @@ def command(args):
     ids = f.tokenizer.encode(args.question)
     if not ids:
         raise ValueError("empty question")
-    prediction = ask(f.text, f.tokenizer, c, w, args.depth, ids)
+    prediction = (
+        ask_steps(f.text, f.tokenizer, c, w, args.depth, args.question)
+        if args.stepwise_signals
+        else ask(f.text, f.tokenizer, c, w, args.depth, ids)
+    )
     return dict(
         revision=revision,
         writer=w,
