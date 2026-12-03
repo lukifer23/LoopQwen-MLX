@@ -170,3 +170,19 @@ The new model passed both prose limits, at +0.042 and +0.049 nats/token relative
 #figure(image("practical-readers.pdf",width:100%),caption:[All readers received the same thinking-enabled prompt tokens and original per-request caps. Each bar accounts for every development request. Actual service time includes the different numbers of generated tokens.])
 
 Eight-bit untouched Base tied BF16 Base at 19 exact deliveries, exchanging seven correct and seven incorrect decisions, and took 29.0% less time. The first preference model's time gain against Base narrows from 52.9% at mixed precision to 33.7% at matched eight-bit precision. The quantized instruction checkpoint generated 75,776 tokens in 183.88 seconds. All 224 traces reached their caps during reasoning. None delivered a visible final answer. Direct-answer performance requires a separate native-template comparison.
+
+= Can a proven procedure update transfer into the same reader?
+
+We added the effective low-rank changes from a previously trained rule specialist to the preference model at the 22 projection sites shared by the two adapters. We subtracted the specialist's actual routing initialization, applied unit weight and projected each combined update to rank 16. Eighty-nine other parameter tensors, including the learned visit gate, remained byte-identical. The adapter took 0.135 CPU seconds to construct. Rank truncation lost 13.66% of the combined squared norm at affected sites. We evaluated the same resulting weights on fresh rulebooks and all ordinary requests.
+
+#table(columns: (1.7fr, 1fr, 1fr, 1fr, 1.3fr), stroke: .4pt,
+  [Reader], [Depth 1 /64], [Depth 2 /64], [Depth 3 /64], [Ordinary exact /224],
+  [Base, BF16], [0], [0], [2], [19],
+  [Rule specialist, BF16], [59], [1], [2], [unmeasured],
+  [Preference, int8], [0], [0], [0], [97],
+  [Combined, int8], [60], [1], [0], [30],
+)
+
+Rule scores require correct answers to both an affected and an unaffected question before and after the edit. The combined reader rescued 61 complete groups (31.77 points, world-paired 95% interval 29.69 to 33.85). Crediting the first station letter of any malformed answer moved the parent to two groups and left the combined reader at 61. On the ordinary workload the same change rescued six and spoiled 73. It reduced exact delivery by 29.91 points (−35.71 to −23.66) and increased service time from 131.99 to 183.40 seconds. The complete-group gain replicates a one-operation skill within a new checkpoint. Its large language cost precludes deployment as the new generalist.
+
+In a fresh installed process the researcher-authored signal *marlow* changed the model's first answer from B to A. The independent *selden* answer remained B. The original input file was overwritten with unrelated text before either query. Both revisions were reopened from versioned source artifacts. In the first illustrated two-operation failure the same program delivered A on all four requests.

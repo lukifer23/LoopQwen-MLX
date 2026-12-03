@@ -1,0 +1,147 @@
+[
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_procedure_evaluation",
+      "rules",
+      "--arm",
+      "base"
+    ],
+    "returncode": 0,
+    "elapsed": 42.292623625005945,
+    "local_log": "outputs/generalist-procedure-transfer/procedure_evaluation-rules---arm-base.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_procedure_evaluation",
+      "rules",
+      "--arm",
+      "rule-specialist"
+    ],
+    "returncode": 0,
+    "elapsed": 43.77650437500415,
+    "local_log": "outputs/generalist-procedure-transfer/procedure_evaluation-rules---arm-rule-specialist.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_procedure_evaluation",
+      "rules",
+      "--arm",
+      "preference-12031-2048-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 41.436217249996844,
+    "local_log": "outputs/generalist-procedure-transfer/procedure_evaluation-rules---arm-preference-12031-2048-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_procedure_evaluation",
+      "rules",
+      "--arm",
+      "procedure-transfer-12031-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 40.76244004099863,
+    "local_log": "outputs/generalist-procedure-transfer/procedure_evaluation-rules---arm-procedure-transfer-12031-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "procedure-transfer-12031-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 185.14859691700258,
+    "local_log": "outputs/generalist-procedure-transfer/evaluate-procedure-transfer-12031-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "procedure-transfer-12031-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 2.2420357079972746,
+    "local_log": "outputs/generalist-procedure-transfer/score-procedure-transfer-12031-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "procedure-transfer-12031-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7056327910031541,
+    "local_log": "outputs/generalist-procedure-transfer/content-procedure-transfer-12031-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "procedure-transfer-12031-q8",
+      "development",
+      "--control",
+      "base"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7341748750041006,
+    "local_log": "outputs/generalist-procedure-transfer/compare-procedure-transfer-12031-q8-development---control-base.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "procedure-transfer-12031-q8",
+      "development",
+      "--control",
+      "preference-12031-2048-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7296910419972846,
+    "local_log": "outputs/generalist-procedure-transfer/compare-procedure-transfer-12031-q8-development---control-preference-12031-2048-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention",
+      "procedure-transfer-12031-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 32.217275625000184,
+    "local_log": "outputs/generalist-procedure-transfer/retention-procedure-transfer-12031-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention_effects",
+      "procedure-transfer-12031-q8",
+      "base"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7714255840037367,
+    "local_log": "outputs/generalist-procedure-transfer/retention_effects-procedure-transfer-12031-q8-base.log"
+  }
+]

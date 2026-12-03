@@ -1,0 +1,579 @@
+{
+  "wheel": "4caa109f77f83786d8d9706ebab47b9032fd06d4bd01b908f9409d9050df8dc0",
+  "dependencies": "422b83a5f6f2d8a169370a09af092a93452d051cf84b490c2ebf886dba152774",
+  "installed": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-demo-env-procedure/lib/python3.12/site-packages/loopqwen/__init__.py",
+  "cases": [
+    {
+      "id": "generalist-transfer-68413-0-1",
+      "documents": [
+        "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn opal: B becomes B; A becomes A; C becomes C.\nOn brisk: B becomes B; A becomes A; C becomes C.\n",
+        "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn opal: B becomes B; A becomes A; C becomes C.\nOn brisk: B becomes B; A becomes A; C becomes C.\nOn opal: B becomes C; A becomes A; C becomes B.\n"
+      ],
+      "versions": [
+        {
+          "revision": "c8401f8e1f2d12975065c7f97366c56e51919580bd738d2959a1be6d574b706e",
+          "parent": null,
+          "artifact_bytes": 276,
+          "seconds": 0.0008521670024492778
+        },
+        {
+          "revision": "6691c80b285e3208d12c344b5670b8255c54584d85f1a561d38307e6924588a5",
+          "parent": "c8401f8e1f2d12975065c7f97366c56e51919580bd738d2959a1be6d574b706e",
+          "artifact_bytes": 387,
+          "seconds": 0.000885666006070096
+        }
+      ],
+      "ingest_process_seconds": [
+        0.027971415998763405,
+        0.028025416999298614
+      ],
+      "forks": [
+        {
+          "reader": "preference-12031-2048",
+          "question": "Start at B. Apply opal. Where do you finish?\nFINAL:",
+          "gold": [
+            "B",
+            "C"
+          ],
+          "deliveries": [
+            {
+              "revision": "c8401f8e1f2d12975065c7f97366c56e51919580bd738d2959a1be6d574b706e",
+              "question": "Start at B. Apply opal. Where do you finish?\nFINAL:",
+              "release": "653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+              "bits": 8,
+              "source_open": true,
+              "artifact_bytes": 276,
+              "request_tokens": 77,
+              "generated_ids": [
+                417,
+                198,
+                3367,
+                506,
+                357,
+                13
+              ],
+              "raw": " B\nStart at A.",
+              "delivered": " B\n",
+              "result": {
+                "value": "B"
+              },
+              "status": "answered",
+              "load_seconds": 0.6374315419961931,
+              "service_seconds": 1.1484260829965933
+            },
+            {
+              "revision": "6691c80b285e3208d12c344b5670b8255c54584d85f1a561d38307e6924588a5",
+              "question": "Start at B. Apply opal. Where do you finish?\nFINAL:",
+              "release": "653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+              "bits": 8,
+              "source_open": true,
+              "artifact_bytes": 387,
+              "request_tokens": 94,
+              "generated_ids": [
+                417,
+                8772,
+                351,
+                26,
+                357,
+                8772
+              ],
+              "raw": " B becomes C; A becomes",
+              "delivered": " B becomes C; A becomes",
+              "result": null,
+              "status": "malformed",
+              "load_seconds": 0,
+              "service_seconds": 0.0982680419983808
+            }
+          ],
+          "process_seconds": 4.428356415999588,
+          "correct_pair": false
+        },
+        {
+          "reader": "procedure-transfer-12031",
+          "question": "Start at B. Apply opal. Where do you finish?\nFINAL:",
+          "gold": [
+            "B",
+            "C"
+          ],
+          "deliveries": [
+            {
+              "revision": "c8401f8e1f2d12975065c7f97366c56e51919580bd738d2959a1be6d574b706e",
+              "question": "Start at B. Apply opal. Where do you finish?\nFINAL:",
+              "release": "3dedb242e79e0d8600fcbbf086f61e85f659c6484db6c399dc538de61b31efb4",
+              "bits": 8,
+              "source_open": true,
+              "artifact_bytes": 276,
+              "request_tokens": 77,
+              "generated_ids": [
+                417,
+                198,
+                33,
+                198,
+                33,
+                198
+              ],
+              "raw": " B\nB\nB\n",
+              "delivered": " B\n",
+              "result": {
+                "value": "B"
+              },
+              "status": "answered",
+              "load_seconds": 0.6225190000041039,
+              "service_seconds": 0.10178395899856696
+            },
+            {
+              "revision": "6691c80b285e3208d12c344b5670b8255c54584d85f1a561d38307e6924588a5",
+              "question": "Start at B. Apply opal. Where do you finish?\nFINAL:",
+              "release": "3dedb242e79e0d8600fcbbf086f61e85f659c6484db6c399dc538de61b31efb4",
+              "bits": 8,
+              "source_open": true,
+              "artifact_bytes": 387,
+              "request_tokens": 94,
+              "generated_ids": [
+                351,
+                198,
+                34,
+                198,
+                33,
+                198
+              ],
+              "raw": " C\nC\nB\n",
+              "delivered": " C\n",
+              "result": {
+                "value": "C"
+              },
+              "status": "answered",
+              "load_seconds": 0,
+              "service_seconds": 0.09983233399543678
+            }
+          ],
+          "process_seconds": 1.5358271660006722,
+          "correct_pair": true
+        },
+        {
+          "reader": "preference-12031-2048",
+          "question": "Start at A. Apply brisk. Where do you finish?\nFINAL:",
+          "gold": [
+            "A",
+            "A"
+          ],
+          "deliveries": [
+            {
+              "revision": "c8401f8e1f2d12975065c7f97366c56e51919580bd738d2959a1be6d574b706e",
+              "question": "Start at A. Apply brisk. Where do you finish?\nFINAL:",
+              "release": "653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+              "bits": 8,
+              "source_open": true,
+              "artifact_bytes": 276,
+              "request_tokens": 76,
+              "generated_ids": [
+                357,
+                8772,
+                357,
+                26,
+                417,
+                8772
+              ],
+              "raw": " A becomes A; B becomes",
+              "delivered": " A becomes A; B becomes",
+              "result": null,
+              "status": "malformed",
+              "load_seconds": 0.6198872499953723,
+              "service_seconds": 0.1011608749977313
+            },
+            {
+              "revision": "6691c80b285e3208d12c344b5670b8255c54584d85f1a561d38307e6924588a5",
+              "question": "Start at A. Apply brisk. Where do you finish?\nFINAL:",
+              "release": "653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+              "bits": 8,
+              "source_open": true,
+              "artifact_bytes": 387,
+              "request_tokens": 93,
+              "generated_ids": [
+                357,
+                8772,
+                357,
+                26,
+                417,
+                8772
+              ],
+              "raw": " A becomes A; B becomes",
+              "delivered": " A becomes A; B becomes",
+              "result": null,
+              "status": "malformed",
+              "load_seconds": 0,
+              "service_seconds": 0.09921437499724561
+            }
+          ],
+          "process_seconds": 1.5355960419983603,
+          "correct_pair": false
+        },
+        {
+          "reader": "procedure-transfer-12031",
+          "question": "Start at A. Apply brisk. Where do you finish?\nFINAL:",
+          "gold": [
+            "A",
+            "A"
+          ],
+          "deliveries": [
+            {
+              "revision": "c8401f8e1f2d12975065c7f97366c56e51919580bd738d2959a1be6d574b706e",
+              "question": "Start at A. Apply brisk. Where do you finish?\nFINAL:",
+              "release": "3dedb242e79e0d8600fcbbf086f61e85f659c6484db6c399dc538de61b31efb4",
+              "bits": 8,
+              "source_open": true,
+              "artifact_bytes": 276,
+              "request_tokens": 76,
+              "generated_ids": [
+                357,
+                198,
+                32,
+                198,
+                32,
+                198
+              ],
+              "raw": " A\nA\nA\n",
+              "delivered": " A\n",
+              "result": {
+                "value": "A"
+              },
+              "status": "answered",
+              "load_seconds": 0.6193878749982105,
+              "service_seconds": 0.10166641700197943
+            },
+            {
+              "revision": "6691c80b285e3208d12c344b5670b8255c54584d85f1a561d38307e6924588a5",
+              "question": "Start at A. Apply brisk. Where do you finish?\nFINAL:",
+              "release": "3dedb242e79e0d8600fcbbf086f61e85f659c6484db6c399dc538de61b31efb4",
+              "bits": 8,
+              "source_open": true,
+              "artifact_bytes": 387,
+              "request_tokens": 93,
+              "generated_ids": [
+                357,
+                198,
+                32,
+                198,
+                32,
+                198
+              ],
+              "raw": " A\nA\nA\n",
+              "delivered": " A\n",
+              "result": {
+                "value": "A"
+              },
+              "status": "answered",
+              "load_seconds": 0,
+              "service_seconds": 0.09952508300193585
+            }
+          ],
+          "process_seconds": 1.5322391250010696,
+          "correct_pair": true
+        }
+      ]
+    },
+    {
+      "id": "outside-generator-names",
+      "documents": [
+        "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn marlow: C becomes A; A becomes B; B becomes C.\nOn selden: A becomes C; C becomes B; B becomes A.\n",
+        "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn marlow: C becomes A; A becomes B; B becomes C.\nOn selden: A becomes C; C becomes B; B becomes A.\nOn marlow: C becomes B; A becomes A; B becomes C.\n"
+      ],
+      "versions": [
+        {
+          "revision": "1ee858d83816c0e25213da1185890778ec9eb2f3f87122e1875fb7c53ae483cc",
+          "parent": null,
+          "artifact_bytes": 279,
+          "seconds": 0.0007880829944042489
+        },
+        {
+          "revision": "277d75a3f9963cac91e8ff6441cf7aab087c77a6117dae5144d52e1bb55a6ed0",
+          "parent": "1ee858d83816c0e25213da1185890778ec9eb2f3f87122e1875fb7c53ae483cc",
+          "artifact_bytes": 392,
+          "seconds": 0.0009258749996661209
+        }
+      ],
+      "ingest_process_seconds": [
+        0.028768334006599616,
+        0.028493749996414408
+      ],
+      "forks": [
+        {
+          "reader": "procedure-transfer-12031",
+          "question": "Start at A. Apply marlow. Where do you finish?",
+          "gold": [
+            "B",
+            "A"
+          ],
+          "deliveries": [
+            {
+              "revision": "1ee858d83816c0e25213da1185890778ec9eb2f3f87122e1875fb7c53ae483cc",
+              "question": "Start at A. Apply marlow. Where do you finish?",
+              "release": "3dedb242e79e0d8600fcbbf086f61e85f659c6484db6c399dc538de61b31efb4",
+              "bits": 8,
+              "source_open": true,
+              "artifact_bytes": 279,
+              "request_tokens": 78,
+              "generated_ids": [
+                417,
+                198,
+                33,
+                1411,
+                351,
+                198
+              ],
+              "raw": " B\nB -> C\n",
+              "delivered": " B\n",
+              "result": {
+                "value": "B"
+              },
+              "status": "answered",
+              "load_seconds": 0.6225240830026451,
+              "service_seconds": 0.10187337499519344
+            },
+            {
+              "revision": "277d75a3f9963cac91e8ff6441cf7aab087c77a6117dae5144d52e1bb55a6ed0",
+              "question": "Start at A. Apply marlow. Where do you finish?",
+              "release": "3dedb242e79e0d8600fcbbf086f61e85f659c6484db6c399dc538de61b31efb4",
+              "bits": 8,
+              "source_open": true,
+              "artifact_bytes": 392,
+              "request_tokens": 95,
+              "generated_ids": [
+                357,
+                198,
+                32,
+                198,
+                32,
+                198
+              ],
+              "raw": " A\nA\nA\n",
+              "delivered": " A\n",
+              "result": {
+                "value": "A"
+              },
+              "status": "answered",
+              "load_seconds": 0,
+              "service_seconds": 0.09992795799917076
+            }
+          ],
+          "process_seconds": 1.5544703749983455,
+          "correct_pair": true
+        },
+        {
+          "reader": "procedure-transfer-12031",
+          "question": "Start at C. Apply selden. Where do you finish?",
+          "gold": [
+            "B",
+            "B"
+          ],
+          "deliveries": [
+            {
+              "revision": "1ee858d83816c0e25213da1185890778ec9eb2f3f87122e1875fb7c53ae483cc",
+              "question": "Start at C. Apply selden. Where do you finish?",
+              "release": "3dedb242e79e0d8600fcbbf086f61e85f659c6484db6c399dc538de61b31efb4",
+              "bits": 8,
+              "source_open": true,
+              "artifact_bytes": 279,
+              "request_tokens": 78,
+              "generated_ids": [
+                417,
+                198,
+                32,
+                198,
+                32,
+                198
+              ],
+              "raw": " B\nA\nA\n",
+              "delivered": " B\n",
+              "result": {
+                "value": "B"
+              },
+              "status": "answered",
+              "load_seconds": 0.613322999997763,
+              "service_seconds": 0.10121362499921815
+            },
+            {
+              "revision": "277d75a3f9963cac91e8ff6441cf7aab087c77a6117dae5144d52e1bb55a6ed0",
+              "question": "Start at C. Apply selden. Where do you finish?",
+              "release": "3dedb242e79e0d8600fcbbf086f61e85f659c6484db6c399dc538de61b31efb4",
+              "bits": 8,
+              "source_open": true,
+              "artifact_bytes": 392,
+              "request_tokens": 95,
+              "generated_ids": [
+                417,
+                198,
+                32,
+                198,
+                32,
+                198
+              ],
+              "raw": " B\nA\nA\n",
+              "delivered": " B\n",
+              "result": {
+                "value": "B"
+              },
+              "status": "answered",
+              "load_seconds": 0,
+              "service_seconds": 0.09953754099842627
+            }
+          ],
+          "process_seconds": 1.529453667004418,
+          "correct_pair": true
+        }
+      ]
+    },
+    {
+      "id": "generalist-transfer-68413-1-2",
+      "documents": [
+        "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: B becomes C; A becomes B; C becomes A.\nOn vine: A becomes B; C becomes A; B becomes C.\n",
+        "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: B becomes C; A becomes B; C becomes A.\nOn vine: A becomes B; C becomes A; B becomes C.\nOn vine: A becomes C; C becomes A; B becomes B.\n"
+      ],
+      "versions": [
+        {
+          "revision": "4cd8b67a30b836f3c0b4d103f73be5b62884175ecc3bab16cafdc0e5d0100119",
+          "parent": null,
+          "artifact_bytes": 276,
+          "seconds": 0.0008783750017755665
+        },
+        {
+          "revision": "30a2fb45651499bc2b7ffaa1300f568e06c40c07660a62b43b8723feb48113d0",
+          "parent": "4cd8b67a30b836f3c0b4d103f73be5b62884175ecc3bab16cafdc0e5d0100119",
+          "artifact_bytes": 387,
+          "seconds": 0.0009800000043469481
+        }
+      ],
+      "ingest_process_seconds": [
+        0.028527125003165565,
+        0.02813616700586863
+      ],
+      "forks": [
+        {
+          "reader": "procedure-transfer-12031",
+          "question": "Start at A. Apply drift then drift. Where do you finish?\nFINAL:",
+          "gold": [
+            "C",
+            "C"
+          ],
+          "deliveries": [
+            {
+              "revision": "4cd8b67a30b836f3c0b4d103f73be5b62884175ecc3bab16cafdc0e5d0100119",
+              "question": "Start at A. Apply drift then drift. Where do you finish?\nFINAL:",
+              "release": "3dedb242e79e0d8600fcbbf086f61e85f659c6484db6c399dc538de61b31efb4",
+              "bits": 8,
+              "source_open": true,
+              "artifact_bytes": 276,
+              "request_tokens": 77,
+              "generated_ids": [
+                357,
+                198,
+                32,
+                198,
+                32,
+                198
+              ],
+              "raw": " A\nA\nA\n",
+              "delivered": " A\n",
+              "result": {
+                "value": "A"
+              },
+              "status": "answered",
+              "load_seconds": 0.619515958998818,
+              "service_seconds": 0.10203612499753945
+            },
+            {
+              "revision": "30a2fb45651499bc2b7ffaa1300f568e06c40c07660a62b43b8723feb48113d0",
+              "question": "Start at A. Apply drift then drift. Where do you finish?\nFINAL:",
+              "release": "3dedb242e79e0d8600fcbbf086f61e85f659c6484db6c399dc538de61b31efb4",
+              "bits": 8,
+              "source_open": true,
+              "artifact_bytes": 387,
+              "request_tokens": 93,
+              "generated_ids": [
+                357,
+                198,
+                32,
+                198,
+                32,
+                198
+              ],
+              "raw": " A\nA\nA\n",
+              "delivered": " A\n",
+              "result": {
+                "value": "A"
+              },
+              "status": "answered",
+              "load_seconds": 0,
+              "service_seconds": 0.09994066700164694
+            }
+          ],
+          "process_seconds": 1.5318841250045807,
+          "correct_pair": false
+        },
+        {
+          "reader": "procedure-transfer-12031",
+          "question": "Start at A. Apply vine then vine. Where do you finish?\nFINAL:",
+          "gold": [
+            "C",
+            "A"
+          ],
+          "deliveries": [
+            {
+              "revision": "4cd8b67a30b836f3c0b4d103f73be5b62884175ecc3bab16cafdc0e5d0100119",
+              "question": "Start at A. Apply vine then vine. Where do you finish?\nFINAL:",
+              "release": "3dedb242e79e0d8600fcbbf086f61e85f659c6484db6c399dc538de61b31efb4",
+              "bits": 8,
+              "source_open": true,
+              "artifact_bytes": 276,
+              "request_tokens": 77,
+              "generated_ids": [
+                357,
+                198,
+                32,
+                198,
+                32,
+                198
+              ],
+              "raw": " A\nA\nA\n",
+              "delivered": " A\n",
+              "result": {
+                "value": "A"
+              },
+              "status": "answered",
+              "load_seconds": 0.610161832999438,
+              "service_seconds": 0.10200995799823431
+            },
+            {
+              "revision": "30a2fb45651499bc2b7ffaa1300f568e06c40c07660a62b43b8723feb48113d0",
+              "question": "Start at A. Apply vine then vine. Where do you finish?\nFINAL:",
+              "release": "3dedb242e79e0d8600fcbbf086f61e85f659c6484db6c399dc538de61b31efb4",
+              "bits": 8,
+              "source_open": true,
+              "artifact_bytes": 387,
+              "request_tokens": 93,
+              "generated_ids": [
+                357,
+                198,
+                32,
+                198,
+                34,
+                198
+              ],
+              "raw": " A\nA\nC\n",
+              "delivered": " A\n",
+              "result": {
+                "value": "A"
+              },
+              "status": "answered",
+              "load_seconds": 0,
+              "service_seconds": 0.09938666700327303
+            }
+          ],
+          "process_seconds": 1.526032750000013,
+          "correct_pair": false
+        }
+      ]
+    }
+  ],
+  "scope": "First enrolled source, authored nonce names outside the generator, and the first longer failure in the first measured batch. Fresh consumer processes, source-open replay of verified immutable editions, six generated tokens at batch one."
+}
