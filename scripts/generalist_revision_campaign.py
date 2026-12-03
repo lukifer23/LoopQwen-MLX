@@ -43,6 +43,16 @@ def campaign(phase):
             run("recovery", name)
 
     def evaluate(arm, seed):
+        completion = folder / (arm + "-development.json")
+        weights = digest(RELEASE / (arm.removesuffix("-q8") + ".safetensors"))
+        if completion.exists():
+            old = read(completion)
+            if old["weights"] != weights or any(
+                digest(Path(k)) != expected
+                for k, expected in old["measurements"].items()
+            ):
+                raise ValueError("Completed development evidence has changed")
+            return
         parent = f"preference-{seed}-2048-q8"
         for policy in ("thinking", "thinking-long"):
             grade(arm, policy)
@@ -59,7 +69,43 @@ def campaign(phase):
         run("retention", arm)
         run("retention_effects", arm, "base")
         run("coqa", arm)
+        paths = [
+            OUT / "retention" / (arm + ".json"),
+            OUT / "retention-effects" / (arm + "-vs-base.json"),
+            OUT / "coqa/development/thinking" / (arm + ".json"),
+        ]
+        for protocol in ("thinking", "thinking-long"):
+            paths.extend(
+                [
+                    OUT / "scores/development" / protocol / "batch-8" / (arm + ".json"),
+                    OUT / "content/development" / protocol / (arm + ".json"),
+                    OUT / "comparison/development" / protocol / (arm + ".json"),
+                    OUT
+                    / "comparison/development"
+                    / protocol
+                    / (arm + "-vs-" + parent + ".json"),
+                ]
+            )
+            batches = sorted(
+                (OUT / "generation/development" / protocol / "batch-8" / arm).glob(
+                    "*.json"
+                )
+            )
+            if len(batches) != 28 or sum(len(read(p)["rows"]) for p in batches) != 224:
+                raise ValueError("Incomplete raw development streams")
+            paths.extend(batches)
+        save(
+            completion,
+            {"weights": weights, "measurements": {str(p): digest(p) for p in paths}},
+        )
 
+    if phase in ("serve-contrast", "serve-preserve"):
+        mode = phase.removeprefix("serve-")
+        name = arm_name(mode, 12031)
+        if not (RELEASE / (name.removesuffix("-q8") + ".safetensors")).exists():
+            raise ValueError("A full fitted release is required for development")
+        evaluate(name, 12031)
+        return
     if phase == "fit":
         for mode in ("contrast", "preserve"):
             fit(mode, 12031)
@@ -142,5 +188,8 @@ def campaign(phase):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("phase", choices=("fit", "evaluate", "replicate"))
+    cli.add_argument(
+        "phase",
+        choices=("fit", "serve-contrast", "serve-preserve", "evaluate", "replicate"),
+    )
     campaign(cli.parse_args().phase)
