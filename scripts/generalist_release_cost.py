@@ -224,13 +224,61 @@ def revision_cost(mode):
     print(arm, dict(by_stage), total)
 
 
+def preference_replica_cost():
+    arm = "preference-28019-2048-q8"
+    parent_bill = OUT / "release-cost/preference-12031-2048-q8.json"
+    joint_bill = OUT / "release-cost/average-preference-2048.json"
+    primary, joint = read(parent_bill), read(joint_bill)
+    shared = {
+        k: primary["stages"][k]
+        for k in ("supervised", "soft_targets", "distillation", "native_mining")
+    }
+    incremental = joint["second_parent_incremental_native_seconds"]
+    total = sum(shared.values()) + incremental
+    inputs = {str(p): digest(p) for p in (parent_bill, joint_bill)}
+    service = {}
+    for mode, control in (
+        ("thinking", "base"),
+        ("thinking", "base-q8"),
+        ("thinking-long", "base"),
+    ):
+        name = arm if control == "base" else arm + "-vs-" + control
+        p = OUT / "comparison/development" / mode / (name + ".json")
+        comparison = read(p)["service"]
+        inputs[str(p)] = digest(p)
+        saving = comparison["base_seconds"] - comparison["candidate_seconds"]
+        service[mode + "/" + control] = {
+            "workload_requests": 224,
+            "service_seconds_saved": saving,
+            "from_scratch_workloads": math.ceil(total / saving) if saving > 0 else None,
+            "incremental_workloads": math.ceil(incremental / saving)
+            if saving > 0
+            else None,
+        }
+    save(
+        OUT / "release-cost" / (arm + ".json"),
+        {
+            "shared_native_preparation": shared,
+            "second_lineage_incremental_seconds": incremental,
+            "from_scratch_native_seconds": total,
+            "service": service,
+            "sources": inputs,
+            "scope": "The shared miner is the first distilled parent. Charge its teacher preparation, supervised and distillation fits and mined decodes once. The first preference fit and averaging are outside this replica's dependency chain. Crossovers count repetitions of the measured mix, excluding data preparation, selection and external costs. Task success differs between deployments.",
+        },
+    )
+    print(arm, total, incremental, service)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     modes = p.add_mutually_exclusive_group()
     modes.add_argument("--average", choices=("seed", "preference"))
     modes.add_argument("--revision", choices=("contrast", "preserve"))
+    modes.add_argument("--preference-replica", action="store_true")
     args = p.parse_args()
-    if args.average:
+    if args.preference_replica:
+        preference_replica_cost()
+    elif args.average:
         average_cost(args.average)
     elif args.revision:
         revision_cost(args.revision)

@@ -1,0 +1,38 @@
+{
+  "shared_native_preparation": {
+    "supervised": 1111.2935475830054,
+    "soft_targets": 382.8720496249989,
+    "distillation": 1098.083812207995,
+    "native_mining": 180.4580088329967
+  },
+  "second_lineage_incremental_seconds": 3443.182750542008,
+  "from_scratch_native_seconds": 6215.890168791004,
+  "service": {
+    "thinking/base": {
+      "workload_requests": 224,
+      "service_seconds_saved": 152.5747961639754,
+      "from_scratch_workloads": 41,
+      "incremental_workloads": 23
+    },
+    "thinking/base-q8": {
+      "workload_requests": 224,
+      "service_seconds_saved": 71.3725434149892,
+      "from_scratch_workloads": 88,
+      "incremental_workloads": 49
+    },
+    "thinking-long/base": {
+      "workload_requests": 224,
+      "service_seconds_saved": 273.51800658300635,
+      "from_scratch_workloads": 23,
+      "incremental_workloads": 13
+    }
+  },
+  "sources": {
+    "docs/measurements/generalist/release-cost/preference-12031-2048-q8.json": "ba4b19037a4a6a9833ed6f5b854980107eee408d8d5a72409a8cc76824728995",
+    "docs/measurements/generalist/release-cost/average-preference-2048.json": "68f5a4198a8130f44008c1aa85234d553b691d77bd349cf8c829e25837f29ff6",
+    "docs/measurements/generalist/comparison/development/thinking/preference-28019-2048-q8.json": "abd1daffbc3d2cd94222ebe7a3f9dfe46c3afcdacb13801530e60a2de7b02f7a",
+    "docs/measurements/generalist/comparison/development/thinking/preference-28019-2048-q8-vs-base-q8.json": "a68ce29f10ca205ebc171ed9c0d89f4cddc6cf1d646d4d5b56e21c0e418256a9",
+    "docs/measurements/generalist/comparison/development/thinking-long/preference-28019-2048-q8.json": "bc461488c63176d0aa2688ce68ced03a83983aa805922e09d7f48da36b6e4856"
+  },
+  "scope": "The shared miner is the first distilled parent. Charge its teacher preparation, supervised and distillation fits and mined decodes once. The first preference fit and averaging are outside this replica's dependency chain. Crossovers count repetitions of the measured mix, excluding data preparation, selection and external costs. Task success differs between deployments."
+}
