@@ -1,0 +1,175 @@
+[
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_magnitude"
+    ],
+    "returncode": 0,
+    "elapsed": 0.897684167000989,
+    "local_log": "outputs/generalist-campaign/12031/magnitude/magnitude.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention",
+      "half-preference-12031-512-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 32.29660537500604,
+    "local_log": "outputs/generalist-campaign/12031/magnitude/retention-half-preference-12031-512-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention_effects",
+      "half-preference-12031-512-q8",
+      "base"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7777427499968326,
+    "local_log": "outputs/generalist-campaign/12031/magnitude/retention_effects-half-preference-12031-512-q8-base.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention_effects",
+      "half-preference-12031-512-q8",
+      "base-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7582561669987626,
+    "local_log": "outputs/generalist-campaign/12031/magnitude/retention_effects-half-preference-12031-512-q8-base-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention_effects",
+      "half-preference-12031-512-q8",
+      "preference-12031-512-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7595650000002934,
+    "local_log": "outputs/generalist-campaign/12031/magnitude/retention_effects-half-preference-12031-512-q8-preference-12031-512-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "half-preference-12031-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 129.98952754100173,
+    "local_log": "outputs/generalist-campaign/12031/magnitude/evaluate-half-preference-12031-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "half-preference-12031-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 2.2762980420011445,
+    "local_log": "outputs/generalist-campaign/12031/magnitude/score-half-preference-12031-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "half-preference-12031-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7211539589989115,
+    "local_log": "outputs/generalist-campaign/12031/magnitude/content-half-preference-12031-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "half-preference-12031-512-q8",
+      "development"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7491903330010246,
+    "local_log": "outputs/generalist-campaign/12031/magnitude/compare-half-preference-12031-512-q8-development.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "half-preference-12031-512-q8",
+      "development",
+      "--control",
+      "preference-12031-512-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7449247920012567,
+    "local_log": "outputs/generalist-campaign/12031/magnitude/compare-half-preference-12031-512-q8-development---control-preference-12031-512-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_installed",
+      "base",
+      "--comparison-build"
+    ],
+    "returncode": 0,
+    "elapsed": 17.13099229100044,
+    "local_log": "outputs/generalist-campaign/12031/magnitude/installed-base---comparison-build.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_installed",
+      "preference-12031-512-q8",
+      "--comparison-build"
+    ],
+    "returncode": 0,
+    "elapsed": 7.279344624999794,
+    "local_log": "outputs/generalist-campaign/12031/magnitude/installed-preference-12031-512-q8---comparison-build.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_installed",
+      "preference-12031-2048-q8",
+      "--comparison-build"
+    ],
+    "returncode": 0,
+    "elapsed": 6.01702458300133,
+    "local_log": "outputs/generalist-campaign/12031/magnitude/installed-preference-12031-2048-q8---comparison-build.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_installed",
+      "half-preference-12031-512-q8",
+      "--comparison-build"
+    ],
+    "returncode": 0,
+    "elapsed": 5.92959208299726,
+    "local_log": "outputs/generalist-campaign/12031/magnitude/installed-half-preference-12031-512-q8---comparison-build.log"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "arm": "half-preference-12031-512-q8",
+  "wheel_sha256": "19409cbafa14603a009bea45db2f09bfd0cda9533b8a410add7a86e3206731d5",
+  "installed_module": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-demo-env-comparison/lib/python3.12/site-packages/loopqwen/__init__.py",
+  "locked_requirements_sha256": "fed32ddd60fb9ae190f49f3a144d349a45b0336b6b93c52a535b4cfb7d5ea4b4",
+  "hf_offline": true,
+  "cases": [
+    {
+      "id": "reschedule",
+      "prompt": "The committee moved its orientation meeting from May 4 to May 7. The room is still Cedar. Write a one-sentence notice giving the new date and room.",
+      "process_seconds": 1.5728458339945064,
+      "release": "99727f33cee5fab71fb4fa17d3d075f152a0a3e03071b5ec2017117ad2907e7a",
+      "bits": 8,
+      "answer": "The committee moved its orientation meeting to May 7 in the Cedar room.",
+      "text": "</think>\n\nThe committee moved its orientation meeting to May 7 in the Cedar room.",
+      "finished": true,
+      "generated_tokens": 17,
+      "prompt_tokens": 44,
+      "load_seconds": 0.6446571670021513,
+      "service_seconds": 0.19302820799930487
+    },
+    {
+      "id": "remaining-time",
+      "prompt": "I booked a room for 90 minutes. Set aside 12 minutes for setup and 18 for cleanup. Four speakers share the rest equally. How many minutes does each speaker get?",
+      "process_seconds": 1.868169499997748,
+      "release": "99727f33cee5fab71fb4fa17d3d075f152a0a3e03071b5ec2017117ad2907e7a",
+      "bits": 8,
+      "answer": "16.5 minutes",
+      "text": "The user is asking: 90 minutes - 12 setup - 18 cleanup = 66 minutes total. Four speakers share equally, so each gets 66/4 = 16.5 minutes.\n</think>\n\n16.5 minutes",
+      "finished": true,
+      "generated_tokens": 55,
+      "prompt_tokens": 50,
+      "load_seconds": 0.6316465420022723,
+      "service_seconds": 0.4935495419995277
+    },
+    {
+      "id": "open-question",
+      "prompt": "Maintenance log: the pump was inspected in April. No repair date has been entered. Has a repair been scheduled? Answer only from the log and identify any missing information.",
+      "process_seconds": 1.6940219169991906,
+      "release": "99727f33cee5fab71fb4fa17d3d075f152a0a3e03071b5ec2017117ad2907e7a",
+      "bits": 8,
+      "answer": "**Answer:**  \nNo repair date has been entered in the maintenance log.  \n\n**Missing information:**  \n- A repair date has not been scheduled.",
+      "text": "</think>\n\n**Answer:**  \nNo repair date has been entered in the maintenance log.  \n\n**Missing information:**  \n- A repair date has not been scheduled.",
+      "finished": true,
+      "generated_tokens": 32,
+      "prompt_tokens": 44,
+      "load_seconds": 0.6375152909968165,
+      "service_seconds": 0.3115027090025251
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "arm": "preference-12031-512-q8",
+  "wheel_sha256": "19409cbafa14603a009bea45db2f09bfd0cda9533b8a410add7a86e3206731d5",
+  "installed_module": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-demo-env-comparison/lib/python3.12/site-packages/loopqwen/__init__.py",
+  "locked_requirements_sha256": "fed32ddd60fb9ae190f49f3a144d349a45b0336b6b93c52a535b4cfb7d5ea4b4",
+  "hf_offline": true,
+  "cases": [
+    {
+      "id": "reschedule",
+      "prompt": "The committee moved its orientation meeting from May 4 to May 7. The room is still Cedar. Write a one-sentence notice giving the new date and room.",
+      "process_seconds": 1.653925208003784,
+      "release": "60531f31e1ad702f62278adda783107cdb268377c1562d267c6dbb79d2110d93",
+      "bits": 8,
+      "answer": "The committee moved its orientation meeting to May 7 in the Cedar room.",
+      "text": "</think>\n\nThe committee moved its orientation meeting to May 7 in the Cedar room.",
+      "finished": true,
+      "generated_tokens": 17,
+      "prompt_tokens": 44,
+      "load_seconds": 0.6397910409941687,
+      "service_seconds": 0.2818721670046216
+    },
+    {
+      "id": "remaining-time",
+      "prompt": "I booked a room for 90 minutes. Set aside 12 minutes for setup and 18 for cleanup. Four speakers share the rest equally. How many minutes does each speaker get?",
+      "process_seconds": 2.071358165994752,
+      "release": "60531f31e1ad702f62278adda783107cdb268377c1562d267c6dbb79d2110d93",
+      "bits": 8,
+      "answer": "7.5 minutes",
+      "text": "The user is asking for the total time for the speakers to be set up and cleaned, which is 12 + 18 = 30 minutes.\nThe total time for the speakers is 30 - 90 = -60 minutes.\nEach speaker gets 30 / 4 = 7.5 minutes.\n</think>\n\n7.5 minutes",
+      "finished": true,
+      "generated_tokens": 78,
+      "prompt_tokens": 50,
+      "load_seconds": 0.6443664589969558,
+      "service_seconds": 0.6737579160035239
+    },
+    {
+      "id": "open-question",
+      "prompt": "Maintenance log: the pump was inspected in April. No repair date has been entered. Has a repair been scheduled? Answer only from the log and identify any missing information.",
+      "process_seconds": 2.7467774169999757,
+      "release": "60531f31e1ad702f62278adda783107cdb268377c1562d267c6dbb79d2110d93",
+      "bits": 8,
+      "answer": "**Answer:**  \n- **Repair Date:** Not entered in the maintenance log.  \n- **Repair Scheduled:** No repair date has been entered.  \n\n**Missing Information:**  \n- **Repair Date:** The log lacks a specific date for when a repair was scheduled.  \n- **Repair Status:** The log does not indicate whether a repair was actually performed or scheduled.  \n- **Repair Type:** The log does not specify the type of repair (e.g., leak, wear, etc.).  \n- **Repair Cost:** No cost information is provided.  \n- **Repair Location:** The log does not mention where the repair was performed.  \n- **Repair Duration:** No time frame for the repair is recorded.  \n- **Repair Documentation:** No records of the repair are included in the log.",
+      "text": "</think>\n\n**Answer:**  \n- **Repair Date:** Not entered in the maintenance log.  \n- **Repair Scheduled:** No repair date has been entered.  \n\n**Missing Information:**  \n- **Repair Date:** The log lacks a specific date for when a repair was scheduled.  \n- **Repair Status:** The log does not indicate whether a repair was actually performed or scheduled.  \n- **Repair Type:** The log does not specify the type of repair (e.g., leak, wear, etc.).  \n- **Repair Cost:** No cost information is provided.  \n- **Repair Location:** The log does not mention where the repair was performed.  \n- **Repair Duration:** No time frame for the repair is recorded.  \n- **Repair Documentation:** No records of the repair are included in the log.",
+      "finished": true,
+      "generated_tokens": 161,
+      "prompt_tokens": 44,
+      "load_seconds": 0.6440115410005092,
+      "service_seconds": 1.3239587919961195
+    }
+  ]
+}

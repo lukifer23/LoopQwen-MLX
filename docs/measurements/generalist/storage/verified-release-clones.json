@@ -1,0 +1,34 @@
+{
+  "before_volume_free": 158578655232,
+  "after_volume_free": 158634688512,
+  "files": [
+    {
+      "release": "adapters/generalist/seed-12031-3072.safetensors",
+      "donor": "checkpoints/generalist/store/blobs/c1/c1e3cc83cded7099adcc34f001291b6b5c05af0c64b195fb9d968c80200cc10d",
+      "sha256": "c1e3cc83cded7099adcc34f001291b6b5c05af0c64b195fb9d968c80200cc10d",
+      "manifest": "a3f1abe5d49a5bcf58aeaf268eccc3bdfbd2f19e9807ae9713e43d1317108c82",
+      "size": 18692941,
+      "private_before": 18694144,
+      "private_after": 0
+    },
+    {
+      "release": "adapters/generalist/distilled-12031-4096.safetensors",
+      "donor": "checkpoints/generalist/store/blobs/3c/3c744f2cc23de81acb9b413779e4e7123a0cad8ef1879e94d17f46abe8612b04",
+      "sha256": "3c744f2cc23de81acb9b413779e4e7123a0cad8ef1879e94d17f46abe8612b04",
+      "manifest": "5dcb0bd0025bf5be9d7fe4cec94099426424161f143fc1c75fb4144e7118e609",
+      "size": 18692941,
+      "private_before": 18694144,
+      "private_after": 0
+    },
+    {
+      "release": "adapters/generalist/preference-12031-2048.safetensors",
+      "donor": "checkpoints/generalist/store/blobs/65/653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+      "sha256": "653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+      "manifest": "8c9277456dc41725093d5f1cc4436b774260e4b2acf76c3bb5db377dfacf79d9",
+      "size": 18692941,
+      "private_before": 18694144,
+      "private_after": 0
+    }
+  ],
+  "scope": "Existing portable releases were atomically replaced with byte-identical independently writable APFS clones of verified store blobs. The active researcher-facing paths and contents were preserved. Volume free space was sampled during ongoing inference."
+}

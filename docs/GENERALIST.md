@@ -176,3 +176,43 @@ The installed generalist command also accepts `--base`. This loads untouched ord
 outputs/generalist-demo-env-comparison/bin/loopqwen generalist --base --prompt-file request.txt --max-tokens 384
 outputs/generalist-demo-env-comparison/bin/loopqwen generalist --weights adapters/generalist/preference-12031-512.safetensors --bits 8 --prompt-file request.txt --max-tokens 384
 ```
+
+## Continuing preference training to 2,048 updates
+
+With the same split, optimizer and objective, the first seed reached 97/224 exact answers in 131.99 seconds at eight bits. Untouched BF16 Base completed 19/224 in 280.16 seconds. The student rescued 84 and spoiled six. Correct jobs per minute rose from 4.07 to 44.09. The paired exact gain was 34.82 percentage points (95% interval 29.02 to 40.63). This is the first release to clear the registered exact-delivery, service and prose thresholds on this development panel. [Paired decisions and times](measurements/generalist/comparison/development/thinking/preference-12031-2048-q8.json)
+
+| Complete exact deliveries | Base | Distilled parent | Preference 512 | Preference 2,048 |
+|---|---:|---:|---:|---:|
+| Commonsense | 1 | 14 | 19 | 21 |
+| Deduction | 0 | 9 | 10 | 9 |
+| Financial reports | 3 | 2 | 3 | 3 |
+| School math | 5 | 5 | 6 | 8 |
+| Instruction following | 10 | 11 | 9 | 13 |
+| Science | 0 | 21 | 24 | 24 |
+| Story comprehension | 0 | 15 | 18 | 19 |
+
+Each row has 32 distinct source groups per model. Against its distilled parent the longer fit rescued 33 and spoiled 13 exact deliveries, a gain of 8.93 points (3.13 to 14.73). Its content screen gained 21 against the parent, 33 rescues and 12 spoils. Against Base, content passed on 111 versus 53 items, including 3 versus 4 financial reports. Losing one of 32 exceeds the three-point domain margin. Books and documentation penalties were 0.033 and 0.052 nats per token against Base. On the 50-item ARC construction the model recovered two answers net relative to the 512-update fit and still scored 21 against Base’s 25. [Distilled-parent comparison](measurements/generalist/comparison/development/thinking/preference-12031-2048-q8-vs-distilled-12031-4096-q8.json) · [Prose and discrimination](measurements/generalist/retention-effects/preference-12031-2048-q8-vs-base.json)
+
+The fit used 947.55 synchronized optimizer seconds and 287.28 seconds for frozen-reference evaluation across this preference stage. It consumed 1,024 public pairs, 512 mined exposures and 512 rehearsal examples. The 18.69 MB release loads directly in the installed command. The local optimizer generations at 1,920 and 2,048 passed fresh-process verification. The derived half-strength release described below has a portable delta and can trace its parent to an optimizer generation. [Fit receipt](measurements/generalist/preference-fit/12031-2048.json) · [Restored file hashes and optimizer steps](measurements/generalist/verified-resume/preference-12031-2048.json)
+
+On the unseen room-booking request all four clean installed processes finished. Base subtracted 12 and 18 from 90 and divided the remaining 60 by four, correctly delivering 15. The 512-update model gave 7.5. The 2,048-update model added the two overheads to 90 and gave 30. The half-strength variant gave 16.5. Every arm gave the changed meeting date and correct room on a separate request. The 2,048-update model also identified the missing repair date, then inferred that a repair had never been scheduled. The log supports only the missing date. [All prompts, generation traces and clean process timings](measurements/generalist/installed-comparison)
+
+### Scaling the trained update
+
+At fixed eight-bit serving we halved all LoRA output factors of the 512-update model and its activated gate. Closed-book ARC improved from 19 to 23 out of 50, with five rescues and one spoil. Across all five choice panels the total rose by five. Both prose losses decreased. Exact answers fell from 89 to 84 of 224, and the content screen from 107 to 106. Generation took 128.21 versus 142.56 seconds. This meets the prespecified aggregate diagnostic trade-off. It conceals a redistribution across tasks. School math gained five exact answers and instruction following three, while deduction lost six and science lost five. Eight-bit rounding after fusion enters this intervention. It has no effect on original checkpoint selection. [Registered intervention](../research/diagnostics/generalist/magnitude.md) · [Paired development outputs](measurements/generalist/comparison/development/thinking/half-preference-12031-512-q8-vs-preference-12031-512-q8.json) · [Paired choice and prose results](measurements/generalist/retention-effects/half-preference-12031-512-q8-vs-preference-12031-512-q8.json)
+
+To verify the latest optimizer generations, repeat the installed comparison, and regenerate the paired report from the archived continuations, use the pinned environment.
+
+```sh
+.venv/bin/python -m scripts.generalist_recovery preference-12031-2048
+.venv/bin/python -m scripts.generalist_installed preference-12031-2048-q8 --comparison-build
+.venv/bin/python -m scripts.generalist_compare preference-12031-2048-q8 development
+```
+
+The native fit command restores its optimizer and cursor when the requested horizon exceeds the latest saved step. Preparing the frozen-reference targets uses the same parent, miner, fitting seed and requested horizon.
+
+```sh
+for operation in reference fit; do
+  .venv/bin/python -m scripts.generalist_preference_fit "$operation" --parent distilled-12031-4096 --miner distilled-12031-4096-q8 --seed 12031 --until 2048
+done
+```

@@ -106,6 +106,8 @@ def trajectory(dest):
         "distilled-12031-1024-q8": "Distill 1,024\nint8",
         "distilled-12031-4096": "Distill 4,096\nint4",
         "distilled-12031-4096-q8": "Distill 4,096\nint8",
+        "preference-12031-512-q8": "Pref. 512\nint8",
+        "preference-12031-2048-q8": "Pref. 2,048\nint8",
     }
     labels = {
         "commonsense": "Commonsense",
@@ -126,7 +128,7 @@ def trajectory(dest):
         matrix.append([data[f]["correct"] for f in labels])
     data = np.array(matrix).T
     colors = data - data[:, :1]
-    fig, ax = plt.subplots(figsize=(7.7, 3.05), layout="constrained")
+    fig, ax = plt.subplots(figsize=(9.0, 3.35), layout="constrained")
     image = ax.imshow(colors, cmap="RdBu", vmin=-24, vmax=24, aspect="auto")
     for (i, j), n in np.ndenumerate(data):
         ax.text(

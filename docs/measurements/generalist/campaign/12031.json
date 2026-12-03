@@ -489,5 +489,78 @@
     "returncode": 0,
     "elapsed": 472.34712408299674,
     "local_log": "outputs/generalist-campaign/12031/preference_fit-reference---parent-distilled-12031-4096---miner-distilled-12031-4096-q8---seed-12031---until-2048.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_preference_fit",
+      "fit",
+      "--parent",
+      "distilled-12031-4096",
+      "--miner",
+      "distilled-12031-4096-q8",
+      "--seed",
+      "12031",
+      "--until",
+      "2048"
+    ],
+    "returncode": 0,
+    "elapsed": 725.493075624996,
+    "local_log": "outputs/generalist-campaign/12031/preference_fit-fit---parent-distilled-12031-4096---miner-distilled-12031-4096-q8---seed-12031---until-2048.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "preference-12031-2048-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 133.9735819169946,
+    "local_log": "outputs/generalist-campaign/12031/evaluate-preference-12031-2048-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "preference-12031-2048-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 2.737655375000031,
+    "local_log": "outputs/generalist-campaign/12031/score-preference-12031-2048-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "preference-12031-2048-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7182357920028153,
+    "local_log": "outputs/generalist-campaign/12031/content-preference-12031-2048-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "preference-12031-2048-q8",
+      "development"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7521822089984198,
+    "local_log": "outputs/generalist-campaign/12031/compare-preference-12031-2048-q8-development.log"
   }
 ]
