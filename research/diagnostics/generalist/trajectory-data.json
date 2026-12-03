@@ -1,0 +1,123 @@
+{
+  "sha256": "f11f3d8a40798963f143089eb5f9f9317b33c39eddee8ba57eaa6503dac6b4bb",
+  "source_files": {
+    "data/smoltalk2-fc6cc210/multi_turn_reasoning_if_think.parquet": "3319a3987192cd92eb72a3b1b44b61cb653c9e2f19335baf7dd377c6f574ada4",
+    "data/smoltalk2-fc6cc210/table_gpt_Qwen3_32B_think.parquet": "b5298a70e2ac9486ba8451c2be1a4dfd966817b0da0281b46c3ba14d703dc7ab",
+    "data/smoltalk2-fc6cc210/smoltalk_everyday_convs_reasoning_Qwen3_32B_think.parquet": "baa621d326f4a884627be17aae8fab29418897bc4af110760d690fa0cd85c5e1",
+    "data/research_external/gsm-train.jsonl": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+    "data/research_external/tatqa/tatqa_dataset_train.json": "2df6e722cdbaaa37efcbfb280f5c9a15be29a6ec18f618ef936fe63cc6d07c69",
+    "data/research_external/hotpotqa/train-00000-of-00002.parquet": "76d3bb3048a7cc73c1958107c0c5872a00d7e7d00c105b81e92f6769e7822e68",
+    "data/research_external/esnli_train_1.csv": "7311c7bc16ad9f6a9adcd116a62ef991e1803dc0d71e253ce66b975c2aba8ee5"
+  },
+  "counts": {
+    "written-instructions": {
+      "rows": 512,
+      "distinct_sources": 512,
+      "input_tokens": 37162,
+      "target_tokens": 477201,
+      "reasoning_tokens": 254368,
+      "sequence_p10_median_p90": [
+        630.5,
+        1024.5,
+        1364.1000000000004
+      ],
+      "max_sequence": 1534
+    },
+    "table-reasoning": {
+      "rows": 512,
+      "distinct_sources": 512,
+      "input_tokens": 242878,
+      "target_tokens": 332571,
+      "reasoning_tokens": 294038,
+      "sequence_p10_median_p90": [
+        714.7,
+        1174.0,
+        1460.8000000000002
+      ],
+      "max_sequence": 1535
+    },
+    "everyday-conversations": {
+      "rows": 512,
+      "distinct_sources": 512,
+      "input_tokens": 25571,
+      "target_tokens": 465599,
+      "reasoning_tokens": 197320,
+      "sequence_p10_median_p90": [
+        570.9,
+        1006.0,
+        1267.9
+      ],
+      "max_sequence": 1527
+    },
+    "worked-arithmetic": {
+      "rows": 512,
+      "distinct_sources": 512,
+      "input_tokens": 35506,
+      "target_tokens": 47040,
+      "reasoning_tokens": 44325,
+      "sequence_p10_median_p90": [
+        100.1,
+        148.0,
+        246.90000000000003
+      ],
+      "max_sequence": 370
+    },
+    "report-arithmetic": {
+      "rows": 512,
+      "distinct_sources": 512,
+      "input_tokens": 126107,
+      "target_tokens": 15783,
+      "reasoning_tokens": 11499,
+      "sequence_p10_median_p90": [
+        157.1,
+        246.0,
+        446.7000000000001
+      ],
+      "max_sequence": 813
+    },
+    "grounded-reading": {
+      "rows": 512,
+      "distinct_sources": 512,
+      "input_tokens": 206313,
+      "target_tokens": 58909,
+      "reasoning_tokens": 55321,
+      "sequence_p10_median_p90": [
+        357.1,
+        507.0,
+        698.3000000000002
+      ],
+      "max_sequence": 1076
+    },
+    "inference": {
+      "rows": 512,
+      "distinct_sources": 512,
+      "input_tokens": 25443,
+      "target_tokens": 10219,
+      "reasoning_tokens": 7998,
+      "sequence_p10_median_p90": [
+        57.0,
+        68.0,
+        84.0
+      ],
+      "max_sequence": 139
+    },
+    "prose-rehearsal": {
+      "rows": 512,
+      "distinct_sources": 64,
+      "input_tokens": 49152,
+      "target_tokens": 32768,
+      "reasoning_tokens": 0,
+      "sequence_p10_median_p90": [
+        160.0,
+        160.0,
+        160.0
+      ],
+      "max_sequence": 160
+    }
+  },
+  "rejected": {
+    "length": 1782
+  },
+  "rehearsal_source": "c1cb35975f3211ad0a0254b9fb02947aa2452952212df6d6602f301ab0cc22fc",
+  "seed": 303421
+}

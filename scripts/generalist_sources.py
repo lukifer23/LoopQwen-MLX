@@ -33,6 +33,8 @@ def fetch(path, meta):
 
 def run(restore):
     sources = read(ROOT / "upstream-inputs.json")
+    dialogue = read(ROOT / "trajectory-dialogue-source.json")
+    sources[dialogue["local"]] = dialogue
     # Recreate published upstream files before invoking the pinned choice-task harness.
     for name, m in sources.items():
         p = Path(name)
