@@ -175,6 +175,15 @@ The new model passed both prose limits, at +0.042 and +0.049 nats/token relative
 
 Eight-bit untouched Base tied BF16 Base at 19 exact deliveries, exchanging seven correct and seven incorrect decisions, and took 29.0% less time. The first preference model's time gain against Base narrows from 52.9% at mixed precision to 33.7% at matched eight-bit precision. The quantized instruction checkpoint generated 75,776 tokens in 183.88 seconds. All 224 traces reached their caps during reasoning. None delivered a visible final answer. Direct-answer performance requires a separate native-template comparison.
 
+= Delivering the answer under the publisher's direct template
+
+The publisher tokenizer can close the thought before the first generated token. We froze the resulting 224 sequences, then ran the same greedy requests and caps. Each cell below gives exact answers, screened answers and total seconds.
+
+#table(columns: (1.5fr,1fr,1fr), table.header([Reader], [Thinking], [Direct]), [Untouched BF16 Base], [19 / 53 / 280.16], [35 / 106 / 184.31], [Public four-bit instruction], [0 / 0 / 183.88], [42 / 95 / 124.17], [Eight-bit preference reader], [97 / 111 / 131.99], [89 / 107 / 124.13])
+
+With the same direct prompts, the preference reader gained 24.11 exact points over Base (paired 95% interval 17.86 to 30.36). On the visible-content screen the difference was 0.45 points (−5.80 to 6.70). All three readers identified Ryan as the father in the first enrolled story, but only the trained model delivered the reference as a single word. Direct Base solved 12/32 arithmetic problems versus eight for the preference model. The two stock readers met the registered direct-template improvement in quality and latency. The trained reader saved 6.0% of its workload time while losing eight exact answers. Our results support exact response delivery more strongly than they support broadly better reasoning.
+
+
 = Can a proven procedure update transfer into the same reader?
 
 We added the effective low-rank changes from a previously trained rule specialist to the preference model at the 22 projection sites shared by the two adapters. We subtracted the specialist's actual routing initialization, applied unit weight and projected each combined update to rank 16. Eighty-nine other parameter tensors, including the learned visit gate, remained byte-identical. The adapter took 0.135 CPU seconds to construct. Rank truncation lost 13.66% of the combined squared norm at affected sites. We evaluated the same resulting weights on fresh rulebooks and all ordinary requests.
