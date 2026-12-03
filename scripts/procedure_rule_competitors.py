@@ -79,3 +79,7 @@ if __name__ == "__main__":
         "procedure", "rules-practical-" + a.arm, root=OUT, budgets=BUDGET
     ) as guard:
         run(a.arm, guard)
+    if a.arm == "strong-4bit":
+        from scripts.loopqwen_storage_usage import measure
+
+        measure(OUT / "storage-with-strong.json")

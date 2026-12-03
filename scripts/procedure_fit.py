@@ -2,7 +2,6 @@
 
 import argparse
 import math
-import shutil
 import tempfile
 import time
 from pathlib import Path
@@ -15,6 +14,7 @@ from loopqwen.procedure_depth import fork, write, sync_cache, ask
 from loopqwen.io import read, save, digest
 from loopqwen.store import Store
 from loopqwen.v3 import features
+from scripts.procedure_release import publish_delta
 from scripts.middle_depth_budget import worker
 from scripts.native_pair_probe import fingerprint
 from scripts.routing_successor import install, hidden, new_cache
@@ -199,10 +199,8 @@ def fit(f, arm, until, guard, seed=62117):
                     RELEASE.mkdir(parents=True, exist_ok=True)
                     tag = f"{lineage}-192" if step == 192 else "time-twin"
                     target = RELEASE / (tag + ".safetensors")
-                    shutil.copyfile(path / "adapter.safetensors", target)
-                    save(
-                        RELEASE / (tag + ".json"),
-                        dict(**meta, sha256=digest(target), manifest=pub["manifest"]),
+                    publish_delta(
+                        path / "adapter.safetensors", target, meta, pub["manifest"]
                     )
             print(arm, step, elapsed, flush=True)
             records = []

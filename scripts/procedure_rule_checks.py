@@ -8,6 +8,14 @@ from scripts.procedure_layout import ROOT, OUT
 
 
 def summarize():
+    prior = Counter()
+    by_depth = defaultdict(Counter)
+    for old in read(ROOT / "rules-training.json"):
+        for labels in old["answers"]:
+            prior.update(labels)
+            by_depth[old["depth"]].update(labels)
+    mode = max(sorted(prior), key=prior.get)
+    depth_modes = {d: max(sorted(c), key=c.get) for d, c in by_depth.items()}
     result = {}
     for panel, folder in (
         ("evaluation", "rules-eval"),
@@ -31,7 +39,9 @@ def summarize():
                         raise ValueError(w["id"])
                     for tag, pick in {
                         "executor": actual,
-                        "modal_A": "A",
+                        "fixed_A": "A",
+                        "training_modal": mode,
+                        "operation_count": depth_modes.get(len(ops), mode),
                         "start": start,
                         "last_mentioned": doc.rstrip()[-2],
                         "last_operation_only": execute(doc, start, ops[-1:])[-1],

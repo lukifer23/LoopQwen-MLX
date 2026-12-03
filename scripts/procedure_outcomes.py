@@ -193,6 +193,31 @@ def collect():
                     x = dict(x, correct=x["complete"])
                 grouped[mode][world].append(x)
             table[p.stem] = {mode: summarize(v) for mode, v in grouped.items()}
+            if domain == "tool-boundaries":
+                for mode, groups in grouped.items():
+                    rows = [r for g in groups.values() for r in g]
+                    table[p.stem][mode]["components"] = dict(
+                        source_rows_located=sum(all(r["located"]) for r in rows)
+                        if mode == "retrieval"
+                        else len(rows),
+                        operation=sum(r["operation_present"] for r in rows),
+                        operands=sum(r["operands_present"] for r in rows),
+                        returned=sum(r["execution_error"] is None for r in rows),
+                        execution_correct=sum(r["execution_correct"] for r in rows),
+                        followed_return=sum(r["followed_supplied"] for r in rows),
+                    )
+            if domain == "policy-jobs":
+                table[p.stem]["all"]["components"] = {
+                    field: sum(r[field] for r in obj["rows"])
+                    for field in (
+                        "cap",
+                        "action",
+                        "clauses",
+                        "rationale",
+                        "complete",
+                        "malformed",
+                    )
+                }
         report[domain] = table
     save(OUT / "outcomes.json", report)
     return report

@@ -1,0 +1,158 @@
+{
+  "k1": {
+    "release_sha": "0893216582b62608c6a3571183648407fc2e90aade623716fbe55b0b49fc9d5e",
+    "fresh": {
+      "item": "development-ed0adce51dbced7538feb2a3e6746649501685ffc040b8b3fb2f06dc2fee8cb1",
+      "adapter": "0893216582b62608c6a3571183648407fc2e90aade623716fbe55b0b49fc9d5e",
+      "gold": "E",
+      "prediction": {
+        "text": "FINAL: E\n",
+        "ids": [
+          95429,
+          25,
+          458,
+          198
+        ],
+        "times": [
+          0.35991350000040256,
+          0.3777215830014029,
+          0.3954354580018844,
+          0.4131781249998312
+        ],
+        "seconds": 0.4132041660013783,
+        "stop": "newline",
+        "prompt_tokens": 671
+      },
+      "score": {
+        "pick": "E",
+        "correct": true,
+        "trace": [],
+        "trace_exact": false,
+        "first_wrong": 0
+      }
+    }
+  },
+  "k2": {
+    "release_sha": "3dd868c1b70a1ae9d64be58fa6240270e530c134fa153bd258b66ed6bf74bf35",
+    "fresh": {
+      "item": "development-ed0adce51dbced7538feb2a3e6746649501685ffc040b8b3fb2f06dc2fee8cb1",
+      "adapter": "3dd868c1b70a1ae9d64be58fa6240270e530c134fa153bd258b66ed6bf74bf35",
+      "gold": "E",
+      "prediction": {
+        "text": "FINAL: E\n",
+        "ids": [
+          95429,
+          25,
+          458,
+          198
+        ],
+        "times": [
+          0.3993148330009717,
+          0.41958395799883874,
+          0.43883137500233715,
+          0.45730354199986323
+        ],
+        "seconds": 0.457325999999739,
+        "stop": "newline",
+        "prompt_tokens": 671
+      },
+      "score": {
+        "pick": "E",
+        "correct": true,
+        "trace": [],
+        "trace_exact": false,
+        "first_wrong": 0
+      }
+    }
+  },
+  "charges": [
+    {
+      "job": "release-k2",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "routing",
+      "dispatch": 1796270041.8931131,
+      "pid": 29408,
+      "process_start": 1796270041.170485,
+      "initial_process_disk_io": {
+        "read": 6234112,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 7729643520,
+        "swap": 1475149824,
+        "free": 151526187008,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 1.6015261669999745,
+      "last": {
+        "pressure": 1,
+        "available": 6256787456,
+        "swap": 1475149824,
+        "free": 151524036608,
+        "active": 1511017162,
+        "peak": 1855826336
+      },
+      "final": {
+        "pressure": 1,
+        "available": 6256869376,
+        "swap": 1475149824,
+        "free": 151524036608,
+        "active": 1511017162,
+        "peak": 1855826336
+      },
+      "final_process_disk_io": {
+        "read": 6234112,
+        "written": 8192
+      }
+    },
+    {
+      "job": "release-k1",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "routing",
+      "dispatch": 1796270039.3954198,
+      "pid": 29348,
+      "process_start": 1796270038.673244,
+      "initial_process_disk_io": {
+        "read": 6311936,
+        "written": 8192
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 7911866368,
+        "swap": 1475149824,
+        "free": 151522848768,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 1.6513647499996296,
+      "last": {
+        "pressure": 1,
+        "available": 5973327872,
+        "swap": 1475149824,
+        "free": 151522942976,
+        "active": 1511017162,
+        "peak": 1849133474
+      },
+      "final": {
+        "pressure": 1,
+        "available": 5973327872,
+        "swap": 1475149824,
+        "free": 151522938880,
+        "active": 1511017162,
+        "peak": 1849133474
+      },
+      "final_process_disk_io": {
+        "read": 6569984,
+        "written": 16384
+      }
+    }
+  ]
+}

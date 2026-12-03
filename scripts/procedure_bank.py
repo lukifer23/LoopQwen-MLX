@@ -17,6 +17,7 @@ from loopqwen.io import digest, read, save
 from loopqwen.kernels.gdn_backend import select
 from loopqwen.store import Store
 from loopqwen.v3 import features
+from scripts.procedure_release import publish_delta
 from scripts.middle_depth_budget import worker
 from scripts.native_pair_probe import fingerprint
 from scripts.procedure_attempts import BUDGET, ROOT, OUT
@@ -172,12 +173,8 @@ def fit(f, arm, guard):
                 )
                 if step == 96:
                     target = RELEASE / f"bank-{arm}.safetensors"
-                    mx.save_safetensors(
-                        str(target), dict(tree_flatten(writer.trainable_parameters()))
-                    )
-                    save(
-                        RELEASE / f"bank-{arm}.json",
-                        dict(**state, sha256=digest(target), manifest=gen["manifest"]),
+                    publish_delta(
+                        p / "weights.safetensors", target, state, gen["manifest"]
                     )
             records = []
             print(arm, step, duration, flush=True)

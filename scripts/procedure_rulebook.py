@@ -13,6 +13,7 @@ from loopqwen.data.rulebook import world
 from loopqwen.io import read, save, digest
 from loopqwen.store import Store
 from loopqwen.v3 import features
+from scripts.procedure_release import publish_rule_generation
 from scripts.procedure_fit import target_loss, write, sync_cache, ask, RELEASE, STORE
 from scripts.procedure_attempts import ROOT, OUT, BUDGET
 from scripts.middle_depth_budget import worker
@@ -240,22 +241,9 @@ def run():
                 g = store.generations("p2/rules-" + arm)[0]
                 if g["step"] != horizon:
                     raise ValueError("wrong selected horizon")
-                with tempfile.TemporaryDirectory() as tmp:
-                    import shutil
-
-                    p = Path(tmp) / "gen"
-                    store.materialize(g["manifest"], p)
-                    delta = RELEASE / f"rules-{arm}.safetensors"
-                    shutil.copyfile(p / "adapter.safetensors", delta)
-                    f.text.load_weights(str(delta), strict=False)
-                    save(
-                        delta.with_suffix(".json"),
-                        dict(
-                            **read(p / "state.json"),
-                            manifest=g["manifest"],
-                            sha256=digest(delta),
-                        ),
-                    )
+                delta = RELEASE / f"rules-{arm}.safetensors"
+                publish_rule_generation(store, g, delta)
+                f.text.load_weights(str(delta), strict=False)
             save(path, evaluate(f, arm, "evaluation", guard))
             del f
 

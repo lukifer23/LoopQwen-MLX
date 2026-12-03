@@ -1,13 +1,11 @@
 """Independent fitting order, future queries, and source-level evaluation of learned rules."""
 
 import argparse
-import tempfile
-from pathlib import Path
-from shutil import copyfile
-from loopqwen.io import read, save, digest
+from loopqwen.io import read, save
 from loopqwen.store import Store
 from loopqwen.data.rulebook import world
 from loopqwen.v3.features import Frozen
+from scripts.procedure_release import publish_rule_generation
 from scripts.procedure_attempts import ROOT, OUT, BUDGET
 from scripts.procedure_fit import RELEASE, STORE
 from scripts.procedure_rulebook import train, model, evaluate
@@ -55,19 +53,9 @@ def run():
                 train(f, arm, horizon, guard, seed=SEED)
                 store = Store(root=STORE)
                 generation = store.generations(f"p2/rules-{arm}-seed{SEED}")[0]
-                with tempfile.TemporaryDirectory() as scratch:
-                    p = Path(scratch) / "generation"
-                    store.materialize(generation["manifest"], p)
-                    delta = RELEASE / f"rules-{arm}-seed{SEED}.safetensors"
-                    copyfile(p / "adapter.safetensors", delta)
-                    save(
-                        delta.with_suffix(".json"),
-                        dict(
-                            **read(p / "state.json"),
-                            manifest=generation["manifest"],
-                            sha256=digest(delta),
-                        ),
-                    )
+                publish_rule_generation(
+                    store, generation, RELEASE / f"rules-{arm}-seed{SEED}.safetensors"
+                )
             save(dest, evaluate(f, arm, f"seed{SEED}", guard))
 
 

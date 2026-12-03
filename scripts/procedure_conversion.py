@@ -13,6 +13,7 @@ from mlx_lm.models.base import create_attention_mask, create_ssm_mask
 from loopqwen.io import digest, save, read
 from loopqwen.store import Store
 from loopqwen.v3 import features
+from scripts.procedure_release import publish_delta
 from scripts.procedure_attempts import ROOT, OUT, BUDGET
 from scripts.procedure_fit import STORE, RELEASE
 from scripts.middle_depth_budget import worker
@@ -175,13 +176,9 @@ def fit(f, arm, guard):
                     dict(**meta, records=records, manifest=pub["manifest"]),
                 )
                 if step == len(rows):
-                    import shutil
-
                     target = RELEASE / ("conversion-" + arm + ".safetensors")
-                    shutil.copyfile(p / "adapter.safetensors", target)
-                    save(
-                        target.with_suffix(".json"),
-                        dict(**meta, sha256=digest(target), manifest=pub["manifest"]),
+                    publish_delta(
+                        p / "adapter.safetensors", target, meta, pub["manifest"]
                     )
             records = []
             print(arm, step, duration, flush=True)

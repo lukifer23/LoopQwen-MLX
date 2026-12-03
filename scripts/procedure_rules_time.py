@@ -1,11 +1,9 @@
 """Continue the frozen rulebook twin until it spends the W2 writer's optimizer seconds."""
 
-import tempfile
-from pathlib import Path
-from shutil import copyfile
-from loopqwen.io import read, save, digest
+from loopqwen.io import read, save
 from loopqwen.store import Store
 from loopqwen.v3.features import Frozen
+from scripts.procedure_release import publish_rule_generation
 from scripts.procedure_attempts import OUT, BUDGET
 from scripts.procedure_fit import RELEASE, STORE
 from scripts.procedure_rulebook import model, train, evaluate
@@ -22,25 +20,15 @@ def run():
         line = "p2/rules-k1-time"
         train(f, "k1", parent["step"] * 2, guard, time_target=target)
         generation = store.generations(line)[0]
-        with tempfile.TemporaryDirectory() as scratch:
-            p = Path(scratch) / "generation"
-            store.materialize(generation["manifest"], p)
-            dest = RELEASE / "rules-time.safetensors"
-            copyfile(p / "adapter.safetensors", dest)
-            data = read(p / "state.json")
-            if data["seconds"] < target:
-                raise ValueError("time allowance not consumed")
-            save(
-                dest.with_suffix(".json"),
-                dict(
-                    **data,
-                    target=target,
-                    parent=parent["manifest"],
-                    sha256=digest(dest),
-                    manifest=generation["manifest"],
-                ),
-            )
-            f.text.load_weights(str(dest), strict=False)
+        dest = RELEASE / "rules-time.safetensors"
+        publish_rule_generation(
+            store,
+            generation,
+            dest,
+            minimum_seconds=target,
+            extra=dict(target=target, parent=parent["manifest"]),
+        )
+        f.text.load_weights(str(dest), strict=False)
         save(OUT / "rules-eval" / "time.json", evaluate(f, "k1", "evaluation", guard))
 
 

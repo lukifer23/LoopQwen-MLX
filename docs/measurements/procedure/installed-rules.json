@@ -1,0 +1,239 @@
+{
+  "adapter": "3c9e9d4201296ec3a12c3c78d26bb4eabf7a1c7b5298a3adfe0764b1e73dc19f",
+  "worlds": [
+    {
+      "id": "evaluation-20-1",
+      "documents": [
+        "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: B becomes C; C becomes B; A becomes A.\nOn tide: B becomes A; A becomes B; C becomes C.\n",
+        "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn drift: B becomes C; C becomes B; A becomes A.\nOn tide: B becomes A; A becomes B; C becomes C.\nOn tide: B becomes B; A becomes A; C becomes C.\n"
+      ],
+      "questions": [
+        "Start at B. Apply drift. Where do you finish?\nFINAL:",
+        "Start at B. Apply tide. Where do you finish?\nFINAL:"
+      ],
+      "writes": [
+        {
+          "process_seconds": 2.411417583000002,
+          "revision": "0fd8302a330eefabec781ee6a331695267b012f4d8d695d051a2ae547da4eb41",
+          "writer": 2,
+          "write_seconds": 0.07512295799824642,
+          "load_seconds": 1.2173033750004834,
+          "save_seconds": 0.01706091700179968,
+          "serialized_bytes": 26474433
+        },
+        {
+          "process_seconds": 2.1302259170006437,
+          "revision": "65df6db757935ea3abba7acca215a0473a59d432f9028ad97d7120f90becedd5",
+          "writer": 2,
+          "write_seconds": 0.07591787500132341,
+          "load_seconds": 1.2348696250010107,
+          "save_seconds": 0.01842045900048106,
+          "serialized_bytes": 26474433
+        }
+      ],
+      "answers": [
+        {
+          "edition": 0,
+          "question": 0,
+          "gold": "C",
+          "process_seconds": 2.014369333999639,
+          "revision": "0fd8302a330eefabec781ee6a331695267b012f4d8d695d051a2ae547da4eb41",
+          "writer": 2,
+          "reader": 1,
+          "load_seconds": 1.1797036249990924,
+          "restore_seconds": 0.012890165999124292,
+          "text": " C\n",
+          "ids": [
+            351,
+            198
+          ],
+          "stop": "newline",
+          "pick": "C",
+          "copy_seconds": 0.004946958000800805,
+          "query_prefill_seconds": 0.04437754199898336,
+          "seconds": 0.06644337499892572
+        },
+        {
+          "edition": 0,
+          "question": 1,
+          "gold": "A",
+          "process_seconds": 2.034407082999678,
+          "revision": "0fd8302a330eefabec781ee6a331695267b012f4d8d695d051a2ae547da4eb41",
+          "writer": 2,
+          "reader": 1,
+          "load_seconds": 1.169614875001571,
+          "restore_seconds": 0.01335766599731869,
+          "text": " A\n",
+          "ids": [
+            357,
+            198
+          ],
+          "stop": "newline",
+          "pick": "A",
+          "copy_seconds": 0.004774958000780316,
+          "query_prefill_seconds": 0.04220470899963402,
+          "seconds": 0.06534016700243228
+        },
+        {
+          "edition": 1,
+          "question": 0,
+          "gold": "C",
+          "process_seconds": 2.0477289999980712,
+          "revision": "65df6db757935ea3abba7acca215a0473a59d432f9028ad97d7120f90becedd5",
+          "writer": 2,
+          "reader": 1,
+          "load_seconds": 1.205072167002072,
+          "restore_seconds": 0.01262545799909276,
+          "text": " C\n",
+          "ids": [
+            351,
+            198
+          ],
+          "stop": "newline",
+          "pick": "C",
+          "copy_seconds": 0.005203792003158014,
+          "query_prefill_seconds": 0.04703720799807343,
+          "seconds": 0.06990537500314531
+        },
+        {
+          "edition": 1,
+          "question": 1,
+          "gold": "B",
+          "process_seconds": 2.069297624999308,
+          "revision": "65df6db757935ea3abba7acca215a0473a59d432f9028ad97d7120f90becedd5",
+          "writer": 2,
+          "reader": 1,
+          "load_seconds": 1.203117958000803,
+          "restore_seconds": 0.013117332997353515,
+          "text": " B\n",
+          "ids": [
+            417,
+            198
+          ],
+          "stop": "newline",
+          "pick": "B",
+          "copy_seconds": 0.004858958000113489,
+          "query_prefill_seconds": 0.042654208999010734,
+          "seconds": 0.06393779200152494
+        }
+      ]
+    },
+    {
+      "id": "evaluation-13-2",
+      "documents": [
+        "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn vine: B becomes C; C becomes B; A becomes A.\nOn reed: A becomes A; C becomes B; B becomes C.\n",
+        "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn vine: B becomes C; C becomes B; A becomes A.\nOn reed: A becomes A; C becomes B; B becomes C.\nOn vine: B becomes B; C becomes C; A becomes A.\n"
+      ],
+      "questions": [
+        "Start at C. Apply reed then vine. Where do you finish?\nFINAL:",
+        "Start at C. Apply vine then vine. Where do you finish?\nFINAL:"
+      ],
+      "writes": [
+        {
+          "process_seconds": 2.0836866669997107,
+          "revision": "057d90620020692c963c5b30d3ce3756f121585e632e7fab9449300a65983ef1",
+          "writer": 2,
+          "write_seconds": 0.05495525000151247,
+          "load_seconds": 1.2603013339976314,
+          "save_seconds": 0.015876582998316735,
+          "serialized_bytes": 26474433
+        },
+        {
+          "process_seconds": 1.9649249169997347,
+          "revision": "b28808ce36edade6baf7b9ae540e34e36e12362a5ba2e2341ff3e74f6aa12549",
+          "writer": 2,
+          "write_seconds": 0.07707370799835189,
+          "load_seconds": 1.152175208000699,
+          "save_seconds": 0.0174303339990729,
+          "serialized_bytes": 26474433
+        }
+      ],
+      "answers": [
+        {
+          "edition": 0,
+          "question": 0,
+          "gold": "C",
+          "process_seconds": 1.9730860839990783,
+          "revision": "057d90620020692c963c5b30d3ce3756f121585e632e7fab9449300a65983ef1",
+          "writer": 2,
+          "reader": 1,
+          "load_seconds": 1.1390993750028429,
+          "restore_seconds": 0.021375666998210363,
+          "text": " B\n",
+          "ids": [
+            417,
+            198
+          ],
+          "stop": "newline",
+          "pick": "B",
+          "copy_seconds": 0.004405375002534129,
+          "query_prefill_seconds": 0.0473667909973301,
+          "seconds": 0.06818212500002119
+        },
+        {
+          "edition": 0,
+          "question": 1,
+          "gold": "C",
+          "process_seconds": 1.9800012080013403,
+          "revision": "057d90620020692c963c5b30d3ce3756f121585e632e7fab9449300a65983ef1",
+          "writer": 2,
+          "reader": 1,
+          "load_seconds": 1.1531387909999467,
+          "restore_seconds": 0.02667262500108336,
+          "text": " C\n",
+          "ids": [
+            351,
+            198
+          ],
+          "stop": "newline",
+          "pick": "C",
+          "copy_seconds": 0.010492458000953775,
+          "query_prefill_seconds": 0.05556725000133156,
+          "seconds": 0.0826043330016546
+        },
+        {
+          "edition": 1,
+          "question": 0,
+          "gold": "B",
+          "process_seconds": 1.9653699580012471,
+          "revision": "b28808ce36edade6baf7b9ae540e34e36e12362a5ba2e2341ff3e74f6aa12549",
+          "writer": 2,
+          "reader": 1,
+          "load_seconds": 1.142645583000558,
+          "restore_seconds": 0.01221958299720427,
+          "text": " B\n",
+          "ids": [
+            417,
+            198
+          ],
+          "stop": "newline",
+          "pick": "B",
+          "copy_seconds": 0.004777165999257704,
+          "query_prefill_seconds": 0.052930292000382906,
+          "seconds": 0.07476374999896507
+        },
+        {
+          "edition": 1,
+          "question": 1,
+          "gold": "C",
+          "process_seconds": 2.0781017920016893,
+          "revision": "b28808ce36edade6baf7b9ae540e34e36e12362a5ba2e2341ff3e74f6aa12549",
+          "writer": 2,
+          "reader": 1,
+          "load_seconds": 1.2255957089982985,
+          "restore_seconds": 0.01290658300058567,
+          "text": " C\n",
+          "ids": [
+            351,
+            198
+          ],
+          "stop": "newline",
+          "pick": "C",
+          "copy_seconds": 0.004303916997741908,
+          "query_prefill_seconds": 0.051913041999796405,
+          "seconds": 0.07375670900000841
+        }
+      ]
+    }
+  ]
+}
