@@ -82,6 +82,13 @@ def build():
 
 
 def frozen_digest(arm, target):
+    replica_receipts = {
+        "seed-28019-3072-q8": OUT / "replication/supervised-28019-retention.json",
+        "preference-28019-2048-q8": OUT / "replication/selected-28019.json",
+    }
+    replica = replica_receipts.get(arm)
+    if replica is not None and replica.exists():
+        return read(replica)["measurement_hashes"][str(target)]
     selection = OUT / "selection/12031.json"
     if not selection.exists():
         return None
@@ -103,7 +110,7 @@ def run(arm, repeat=False):
     if expected is not None and not repeat:
         if not target.is_file() or digest(target) != expected:
             raise ValueError(
-                "Retention receipt differs from the frozen first-seed selection"
+                "Retention receipt differs from the frozen measurement"
             )
         print("Verified frozen retention", arm, expected)
         return
