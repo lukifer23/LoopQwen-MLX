@@ -9,6 +9,23 @@ from loopqwen.io import digest, read, save
 from scripts.generalist_material import DATA, OUT, ROOT
 
 
+def retained_lineages(cases, audit):
+    keep = set(audit["retained_ids"])
+    if keep | {v["id"] for v in audit["excluded"]} != {c["id"] for c in cases}:
+        raise ValueError("Exposure audit differs from generation")
+    # Give an individual company one vote even if multiple fiscal years occur.
+    lineages = defaultdict(list)
+    for i, g in enumerate(cases):
+        if g["id"] in keep:
+            source = (
+                g["group"].split("/")[0]
+                if g["family"] == "financial-reports"
+                else g["group"]
+            )
+            lineages[(g["family"], source)].append(i)
+    return keep, lineages
+
+
 def compare(first, second, protocol, lineage_sensitivity=False):
     if "-12031-" not in first or first.replace("-12031-", "-28019-", 1) != second:
         raise ValueError(
@@ -51,20 +68,8 @@ def compare(first, second, protocol, lineage_sensitivity=False):
     if lineage_sensitivity:
         exposure = OUT / "source-exposure.json"
         audit = read(exposure)["splits"][split]
-        keep = set(audit["retained_ids"])
-        if keep | {v["id"] for v in audit["excluded"]} != set(ids):
-            raise ValueError("Exposure audit differs from generation")
+        keep, lineages = retained_lineages(cases, audit)
         inputs[str(exposure)] = digest(exposure)
-        # Give an individual company one vote even if multiple fiscal years occur.
-        lineages = defaultdict(list)
-        for i, g in enumerate(cases):
-            if g["id"] in keep:
-                source = (
-                    g["group"].split("/")[0]
-                    if g["family"] == "financial-reports"
-                    else g["group"]
-                )
-                lineages[(g["family"], source)].append(i)
         scores = np.asarray(rows, dtype=np.int8)
         family_scores = defaultdict(list)
         for (family, _), ix in lineages.items():

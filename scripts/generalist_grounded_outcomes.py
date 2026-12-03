@@ -3,11 +3,42 @@
 import argparse
 from collections import Counter, defaultdict
 
+import numpy as np
+
 from loopqwen.io import digest, read, save
 from scripts.generalist_grounded_work import FOLDER
 from scripts.generalist_material import DATA, OUT
+from scripts.generalist_seed_comparison import retained_lineages
 
 NAMES = ("full", "answer", "grounded")
+
+
+def source_sensitivity(rows):
+    source = OUT / "source-exposure.json"
+    keep, lineages = retained_lineages(rows, read(source)["splits"]["development"])
+    family_differences = defaultdict(list)
+    for (family, _), indices in lineages.items():
+        values = np.array([[int(bit) for bit in rows[i]["outcome"]] for i in indices])
+        family_differences[family].append((values[:, 2:] - values[:, :2]).mean(axis=0))
+    draws = []
+    means = []
+    rng = np.random.default_rng(12031)
+    for family in sorted(family_differences):
+        differences = np.array(family_differences[family])
+        n = len(differences)
+        draws.append(differences[rng.integers(n, size=(12000, n))].mean(axis=1))
+        means.append(differences.mean(axis=0))
+    gains = np.mean(means, axis=0)
+    intervals = np.quantile(np.mean(draws, axis=0), [0.025, 0.975], axis=0)
+    return {
+        "exposure_sha256": digest(source),
+        "requests": len(keep),
+        "lineages": len(lineages),
+        "grounded_minus": {
+            name: {"gain": float(gains[i]), "paired_interval": intervals[:, i].tolist()}
+            for i, name in enumerate(NAMES[:2])
+        },
+    }
 
 
 def load_decisions(arm, protocol):
@@ -118,6 +149,7 @@ def analyze(horizon, protocol):
             "order": NAMES,
             "sources": sources,
             "summary": summary,
+            "source_disjoint_lineage_sensitivity": source_sensitivity(rows),
             "family_patterns": families,
             "decode_tokens": lengths,
             "rows": rows,
