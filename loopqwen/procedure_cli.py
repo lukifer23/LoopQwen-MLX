@@ -71,6 +71,7 @@ def add_commands(parser):
                 "generalist-chat",
                 "exhibit-examples",
                 "exhibit-aligned",
+                "exhibit-grounded",
             ),
             default="executable",
         )
@@ -95,7 +96,7 @@ def add_commands(parser):
         action.add_argument(
             "--max-tokens",
             type=int,
-            help="Generation allowance for the generalist chat reader (default 384)",
+            help="Generation allowance for chat (default 384) or the grounded exhibit reader (default 192)",
         )
         action.add_argument(
             "--example-index",
@@ -320,7 +321,10 @@ def run(args):
     if reader != "generalist-chat" and (
         getattr(args, "calculator", False)
         or getattr(args, "check_equation", False)
-        or getattr(args, "max_tokens", None) is not None
+        or (
+            getattr(args, "max_tokens", None) is not None
+            and reader != "exhibit-grounded"
+        )
     ):
         raise ValueError(
             "--calculator, --check-equation and --max-tokens apply to the generalist chat reader"
@@ -341,6 +345,19 @@ def run(args):
         from .procedure_generalist import read_revisions
 
         results = read_revisions(args.store, revisions, args.question, args.weights)
+    elif reader == "exhibit-grounded":
+        from .exhibit_agreement import read_revisions
+
+        if args.example_index is None:
+            raise ValueError("The grounded exhibit reader requires --example-index")
+        results = read_revisions(
+            args.store,
+            revisions,
+            args.question,
+            args.example_index,
+            args.weights,
+            192 if args.max_tokens is None else args.max_tokens,
+        )
     elif reader in {"exhibit-examples", "exhibit-aligned"}:
         from .exhibit_alignment import ask as aligned
         from .exhibit_retrieval import ask as nearest

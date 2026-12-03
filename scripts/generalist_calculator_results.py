@@ -1,7 +1,6 @@
 """Score emitted actions, ordinary answers and complete changed-and-stable exhibit groups."""
 
 import argparse
-import ast
 import hashlib
 import json
 import math
@@ -15,6 +14,7 @@ from pathlib import Path
 import numpy as np
 from mlx_lm.tokenizer_utils import load
 
+from loopqwen.calculation_evidence import program_shape
 from loopqwen.calculator_tool import execute
 from loopqwen.exhibit_retrieval import public_lookup
 from loopqwen.generalist_calculator import deliver
@@ -104,31 +104,6 @@ def ordinary(arm):
         )
     if count != 224:
         raise ValueError(f"Expected 224 original requests for {arm}")
-
-
-def program_shape(steps):
-    operands = []
-    operations = []
-
-    def visit(node, expression, sign=1):
-        if isinstance(node, ast.Constant):
-            operands.append(
-                str(sign * Fraction(ast.get_source_segment(expression, node)))
-            )
-        elif isinstance(node, ast.UnaryOp):
-            visit(
-                node.operand,
-                expression,
-                -sign if isinstance(node.op, ast.USub) else sign,
-            )
-        elif isinstance(node, ast.BinOp):
-            operations.append(type(node.op).__name__)
-            visit(node.left, expression)
-            visit(node.right, expression)
-
-    for s in steps:
-        visit(ast.parse(s, mode="eval").body, s)
-    return sorted(operands), sorted(operations)
 
 
 def verify_published_exhibit(world, source):
