@@ -109,13 +109,25 @@ def ordinary(arm):
 def program_shape(steps):
     operands = []
     operations = []
+
+    def visit(node, expression, sign=1):
+        if isinstance(node, ast.Constant):
+            operands.append(
+                str(sign * Fraction(ast.get_source_segment(expression, node)))
+            )
+        elif isinstance(node, ast.UnaryOp):
+            visit(
+                node.operand,
+                expression,
+                -sign if isinstance(node.op, ast.USub) else sign,
+            )
+        elif isinstance(node, ast.BinOp):
+            operations.append(type(node.op).__name__)
+            visit(node.left, expression)
+            visit(node.right, expression)
+
     for s in steps:
-        t = ast.parse(s, mode="eval")
-        for node in ast.walk(t):
-            if isinstance(node, ast.Constant):
-                operands.append(str(Fraction(ast.get_source_segment(s, node))))
-            elif isinstance(node, ast.BinOp):
-                operations.append(type(node.op).__name__)
+        visit(ast.parse(s, mode="eval").body, s)
     return sorted(operands), sorted(operations)
 
 
@@ -468,6 +480,9 @@ def report():
     effects["same_weights_without_execution"] = paired(
         rec[arm]["complete"], rec[arm]["plain_complete"]
     )
+    retrieval = read(FOLDER / "retrieved-programs.json")
+    if retrieval["public_queries"] != read(PIN)["requests"]:
+        raise ValueError("Different exhibit cohort for the retrieval comparator")
     lang = read(
         OUT
         / "comparison/development/thinking-calculator"
@@ -485,6 +500,9 @@ def report():
         {
             "exhibit_counts": {a: sum(r["complete"].values()) for a, r in rec.items()},
             "effects": effects,
+            "paired_vs_source_open_retrieval": {
+                a: paired(r["complete"], retrieval["complete"]) for a, r in rec.items()
+            },
             "procedural_threshold": transfer_ok,
             "ordinary_noninferiority": ordinary_ok,
             "retention": retained,

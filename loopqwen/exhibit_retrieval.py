@@ -5,6 +5,8 @@ import json
 import math
 import re
 import sqlite3
+import time
+from contextlib import closing
 from decimal import Decimal
 from pathlib import Path
 
@@ -212,6 +214,38 @@ def ask(db, prompt):
 
 def open_index(path):
     return sqlite3.connect(path.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
+
+
+def read_revisions(store, revisions, question, index):
+    from .io import digest
+    from .procedure_cli import artifact
+
+    start = time.perf_counter()
+    index_sha = digest(index)
+    results = []
+    with closing(open_index(index)) as db:
+        sources, design = db.execute(
+            "SELECT sources,design FROM registration"
+        ).fetchone()
+        ready = time.perf_counter()
+        for rev in revisions:
+            begin = time.perf_counter()
+            doc, size = artifact(store, rev)
+            answer = ask(db, doc["text"].rstrip() + "\n\n" + question)
+            results.append(
+                {
+                    "revision": rev,
+                    "artifact_bytes": size,
+                    "delivery": answer,
+                    "index_sha256": index_sha,
+                    "index_bytes": index.stat().st_size,
+                    "training_examples_sha256": sources,
+                    "design_sha256": design,
+                    "shared_index_open_and_hash_seconds": ready - start,
+                    "restore_and_query_seconds": time.perf_counter() - begin,
+                }
+            )
+    return results
 
 
 if __name__ == "__main__":

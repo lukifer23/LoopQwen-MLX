@@ -64,7 +64,7 @@ def add_commands(parser):
     for action in (q, diff):
         action.add_argument(
             "--reader",
-            choices=("executable", "bm25-base", "generalist"),
+            choices=("executable", "bm25-base", "generalist", "exhibit-examples"),
             default="executable",
         )
         action.add_argument(
@@ -74,6 +74,11 @@ def add_commands(parser):
             "--weights",
             type=Path,
             help="Generalist release for raw rulebook completion at eight bits",
+        )
+        action.add_argument(
+            "--example-index",
+            type=Path,
+            help="SQLite index of worked exhibit questions",
         )
 
 
@@ -294,6 +299,14 @@ def run(args):
         from .procedure_generalist import read_revisions
 
         results = read_revisions(args.store, revisions, args.question, args.weights)
+    elif reader == "exhibit-examples":
+        from .exhibit_retrieval import read_revisions
+
+        if args.example_index is None:
+            raise ValueError("The worked exhibit reader requires --example-index")
+        results = read_revisions(
+            args.store, revisions, args.question, args.example_index
+        )
     elif reader == "bm25-base":
         from . import procedure_retrieval
 

@@ -98,6 +98,65 @@ def plot(arm, dest):
     plt.close(fig)
 
 
+def exhibit_grounding(dest):
+    report = read(OUT / "calculator-learning/retrieved-program-interventions.json")
+    conditions = [
+        ("deployed", "Retrieved example"),
+        ("source_program", "Supply the program"),
+        ("source_cells", "Supply the cell bindings"),
+        ("both", "Supply both"),
+    ]
+    # Each world contributes both editions. Both named lookup forks must also pass.
+    rows = report["rows"]
+    worlds = sorted({r["id"].rsplit("/", 2)[0] for r in rows})
+    if len(worlds) != 64 or len(rows) != 128:
+        raise ValueError("Incomplete exhibit intervention")
+    fig, (groups, effects) = plt.subplots(
+        1, 2, figsize=(7.4, 2.5), layout="constrained"
+    )
+    for i, (key, label) in enumerate(conditions):
+        n = sum(
+            all(
+                r["conditions"][key]["correct"]
+                for r in rows
+                if r["id"].rsplit("/", 2)[0] == w
+            )
+            for w in worlds
+        )
+        if n != report["complete"][key]:
+            raise ValueError("Computed exhibit groups differ")
+        groups.barh(i, n, height=0.54, color="#165670" if i == 0 else "#92b9b4")
+        groups.text(n + 0.9, i, str(n), va="center", fontsize=8)
+        if i:
+            d = report["paired_vs_deployment"][key]
+            lo, hi = np.array(d["interval"]) * 100
+            gain = d["gain"] * 100
+            effects.errorbar(
+                gain,
+                i,
+                xerr=[[gain - lo], [hi - gain]],
+                fmt="o",
+                ms=4,
+                color="#8e4d2c",
+                capsize=3,
+            )
+    groups.set(
+        yticks=range(4),
+        yticklabels=[x[1] for x in conditions],
+        xlim=(0, 71),
+        xlabel="Complete four-answer groups / 64",
+    )
+    effects.axvline(0, lw=0.7, color="gray")
+    effects.set(
+        yticks=[], xlim=(-4, 100), xlabel="Gain over retrieval (points, 95% interval)"
+    )
+    for ax in (groups, effects):
+        ax.set_ylim(3.55, -0.55)
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.savefig(dest, bbox_inches="tight", metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+
+
 def trajectory(dest):
     arms = {
         "base": "Base\nBF16",
@@ -563,7 +622,9 @@ if __name__ == "__main__":
     p.add_argument("arm")
     p.add_argument("dest", type=Path)
     args = p.parse_args()
-    if args.arm == "practical":
+    if args.arm == "exhibit-grounding":
+        exhibit_grounding(args.dest)
+    elif args.arm == "practical":
         practical_readers(args.dest)
     elif args.arm == "independent":
         independent_visits(args.dest)
