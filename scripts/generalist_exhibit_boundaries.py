@@ -1,5 +1,6 @@
 """Reexecute the fixed retrieval graph with separately intervened cell bindings."""
 
+import argparse
 import json
 from collections import Counter
 
@@ -35,7 +36,7 @@ def bindings(plan, table, question):
     return [(rows[r], cols[c]) for r, c in cell_roles(plan)]
 
 
-def intervention(plan, cells, table, original):
+def intervention(plan, cells, table, original, *, keep_steps=False):
     roles = cell_roles(plan)
     if cells is None:
         return {"status": "unbound", "answer": original}
@@ -53,13 +54,19 @@ def intervention(plan, cells, table, original):
                 else:
                     values.append(arg)
             steps.append(f"({values[0]}) {SYMBOL[op]} ({values[1]})")
-        return {"status": "executed", "answer": decimal_answer(execute(steps)[-1])}
+        return {
+            "status": "executed",
+            "answer": decimal_answer(execute(steps)[-1]),
+            **({"steps": steps} if keep_steps else {}),
+        }
     except (ValueError, ArithmeticError, SyntaxError) as exc:
         return {"status": "invalid", "answer": "", "reason": str(exc)}
 
 
-def main():
-    p = FOLDER / "retrieved-programs.json"
+def main(aligned=False):
+    p = FOLDER / (
+        "heading-alignment-development.json" if aligned else "retrieved-programs.json"
+    )
     raw = read(p)
     if digest(INDEX) != raw["index_sha256"]:
         raise ValueError("Different demonstration index")
@@ -74,13 +81,18 @@ def main():
         name: {} for name in ("deployed", "source_cells", "source_program", "both")
     }
     counts = {key: Counter() for key in reports}
-    for i, w in enumerate(worlds):
+    predictions = (
+        raw["records"]["eight_aligned"]
+        if aligned
+        else {r["id"]: r for r in raw["predictions"]}
+    )
+    for w in worlds:
         _, _, gold = compile_example(w)
         gold = json.loads(gold)
         flags = {key: [] for key in reports}
-        for f, r in zip(w["forks"], raw["predictions"][i * 4 : i * 4 + 4], strict=True):
-            if r["id"] != f"{w['id']}/{f['edition']}/{f['query']}":
-                raise ValueError("Mismatched fork")
+        for f in w["forks"]:
+            request_id = f"{w['id']}/{f['edition']}/{f['query']}"
+            r = predictions[request_id]
             delivery = r["delivery"]
             original = delivery["answer"]
             if f["query"]:
@@ -89,10 +101,14 @@ def main():
                 continue
             table, q = table_query(f["prompt"])
             retrieved = plans[delivery["source"]]
-            own = bindings(retrieved, table, q)
+            if aligned:
+                # The frozen service records unique coordinates in operand first-use order.
+                own = [tuple(map(int, k.split(","))) for k in delivery["evidence"]]
+            else:
+                own = bindings(retrieved, table, q)
             source = bindings(gold, table, q)
             row = {
-                "id": r["id"],
+                "id": request_id,
                 "retrieved_source": delivery["source"],
                 "public_selected_cells": own,
                 "publisher_cells": source,
@@ -105,8 +121,11 @@ def main():
                 ("source_program", gold, own),
                 ("both", gold, source),
             ):
-                o = intervention(plan, cells, table, original)
-                if key == "deployed" and o["answer"] != original:
+                o = intervention(plan, cells, table, original, keep_steps=aligned)
+                if key == "deployed" and (
+                    o["answer"] != original
+                    or (aligned and o.get("steps") != delivery["steps"])
+                ):
                     raise ValueError("The frozen delivery changed")
                 hit = correct(o["answer"], f["gold"], True)
                 if key == "both" and not hit:
@@ -132,9 +151,19 @@ def main():
         },
         "rows": rows,
     }
-    save(FOLDER / "retrieved-program-interventions.json", result)
+    save(
+        FOLDER
+        / (
+            "aligned-program-interventions.json"
+            if aligned
+            else "retrieved-program-interventions.json"
+        ),
+        result,
+    )
     print(result["complete"], counts)
 
 
 if __name__ == "__main__":
-    main()
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--aligned", action="store_true")
+    main(cli.parse_args().aligned)

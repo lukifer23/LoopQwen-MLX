@@ -47,7 +47,11 @@ def demo(cli, index, reader="exhibit-examples"):
             )
             return json.loads(p.stdout), time.perf_counter() - t
 
-        for case in read(examples):
+        cases = read(examples)
+        failure = Path("examples/procedure/exhibit-alignment-failure.json")
+        if reader == "exhibit-aligned":
+            cases.append(read(failure))
+        for case in cases:
             source = root / "exhibit.txt"
             old = case["original"]
             a, b = case["edit"]
@@ -104,6 +108,11 @@ def demo(cli, index, reader="exhibit-examples"):
             "wheel_sha256": digest(wheel) if wheel else None,
             "index_sha256": digest(index),
             "examples_sha256": digest(examples),
+            **(
+                {"additional_failure_sha256": digest(failure)}
+                if reader == "exhibit-aligned"
+                else {}
+            ),
             "results": output,
         },
     )

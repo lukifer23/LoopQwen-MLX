@@ -17,24 +17,31 @@ EPOCH = 1796298008
 DEFAULT = Path("outputs/generalist-checked-documents")
 
 
-def install(destination, offline=True):
+def install(destination, offline=True, *, aligned=False):
     destination = destination.resolve()
     destination.mkdir(exist_ok=True, parents=True)
     recorded = read(OUT / "checked-equations/installed-documents.json")
+    revision, epoch = REVISION, EPOCH
+    sources = ("pyproject.toml", "loopqwen")
+    if aligned:
+        recorded = read(OUT / "calculator-learning/alignment-install.json")
+        revision, epoch = recorded["revision"], recorded["epoch"]
+        sources = ("pyproject.toml", "README.md", "LICENSE", "loopqwen")
+    dependencies = recorded["requirements"] if aligned else recorded["dependencies"]
     mode = ["--offline"] if offline else []
     with tempfile.TemporaryDirectory() as scratch:
         root = Path(scratch)
         for name in ("uv.lock", "pyproject.toml"):
             (root / name).write_bytes(
                 subprocess.check_output(
-                    ["git", "show", REVISION + ":" + name], cwd=ROOT
+                    ["git", "show", revision + ":" + name], cwd=ROOT
                 )
             )
         wheel = build(
             root,
-            REVISION,
-            epoch=EPOCH,
-            sources=("pyproject.toml", "loopqwen"),
+            revision,
+            epoch=epoch,
+            sources=sources,
             offline=offline,
         )
         if digest(wheel) != recorded["wheel"]:
@@ -64,7 +71,7 @@ def install(destination, offline=True):
             check=True,
             stdout=subprocess.DEVNULL,
         )
-        if digest(root / relative) != recorded["dependencies"]:
+        if digest(root / relative) != dependencies:
             raise ValueError("Dependency lock differs from the measured install")
         lock = destination / "requirements.txt"
         shutil.copyfile(root / relative, lock)
@@ -121,11 +128,19 @@ with zipfile.ZipFile(sys.argv[1]) as w:
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--directory", type=Path, default=DEFAULT)
+    p.add_argument("--directory", type=Path)
+    p.add_argument(
+        "--aligned",
+        action="store_true",
+        help="Install the frozen worked-program comparison.",
+    )
     p.add_argument(
         "--online",
         action="store_true",
         help="Allow fetching the pinned dependencies into an empty uv cache.",
     )
     a = p.parse_args()
-    install(a.directory, offline=not a.online)
+    dest = a.directory or (
+        Path("outputs/generalist-exhibit-aligned") if a.aligned else DEFAULT
+    )
+    install(dest, offline=not a.online, aligned=a.aligned)

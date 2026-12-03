@@ -370,20 +370,44 @@ def audit():
     print(dict(counts), exposure)
 
 
-def exhibits(arm):
-    pin = read(PIN)
-    if digest(PANEL) != pin["evaluation"] or read(FOLDER / "qualification.json")[
-        "pin"
-    ] != digest(PIN):
-        raise ValueError("Exhibit qualification changed")
-    worlds = read(PANEL)["worlds"]
-    batches = list(rows_for(arm, "calculator-exhibits"))
+def exhibits(arm, transfer=False):
+    if transfer:
+        from scripts import generalist_calculator_transfer as target
+
+        pin = read(target.PIN)
+        unit = "sampling_unit"
+        path, requests, split, output = (
+            target.TRANSFER,
+            target.PUBLIC,
+            target.SPLIT,
+            target.SPLIT,
+        )
+        cohort, request_hash, expected = pin["worlds"], pin["sha256"], pin["requests"]
+        if pin["design"] != digest(target.DESIGN):
+            raise ValueError("Cross-publisher design changed")
+    else:
+        pin = read(PIN)
+        if read(FOLDER / "qualification.json")["pin"] != digest(PIN):
+            raise ValueError("Exhibit qualification changed")
+        unit = "company"
+        path, requests, split, output = (
+            PANEL,
+            REQUESTS,
+            "calculator-exhibits",
+            "exhibits",
+        )
+        cohort, request_hash, expected = pin["evaluation"], pin["requests"], 256
+    if digest(path) != cohort or digest(requests) != request_hash:
+        raise ValueError("Public or private exhibit material changed")
+    worlds = read(path)["worlds"]
+    batches = list(rows_for(arm, split))
     generated = [r for _, b in batches for r in b["rows"]]
-    ordered = read(REQUESTS)
+    ordered = read(requests)
     if (
-        len(ordered) != 256
+        len(ordered) != expected
+        or len(worlds) * 4 != expected
         or [r["id"] for r in generated] != [r["id"] for r in ordered]
-        or any(b["identity"]["cohort"] != pin["requests"] for _, b in batches)
+        or any(b["identity"]["cohort"] != request_hash for _, b in batches)
     ):
         raise ValueError("Incomplete or unmatched native exhibit runs")
     rows = []
@@ -399,10 +423,14 @@ def exhibits(arm):
             start = time.perf_counter()
             action = deliver(r["visible"], finished=not r["capped"])
             cpu_seconds += time.perf_counter() - start
-            hit = correct(action["answer"], f["gold"], not f["query"])
-            before = correct(r["visible"], f["gold"], not f["query"])
+            hit = not r["capped"] and correct(
+                action["answer"], f["gold"], not f["query"]
+            )
+            before = not r["capped"] and correct(
+                r["visible"], f["gold"], not f["query"]
+            )
             shape = None
-            if action["status"] == "executed" and f["steps"]:
+            if action["status"] == "executed" and f.get("steps"):
                 x, y = program_shape(action["steps"]), program_shape(f["steps"])
                 shape = {
                     "literal_multiset": x[0] == y[0],
@@ -416,7 +444,7 @@ def exhibits(arm):
             rows.append(
                 {
                     "id": r["id"],
-                    "company": w["company"],
+                    unit: w[unit],
                     "gold": f["gold"],
                     "assistant_visible": r["visible"],
                     "delivery": action,
@@ -425,8 +453,8 @@ def exhibits(arm):
                     "raw_scalar_correct": before,
                 }
             )
-        complete[w["company"]] = all(flags)
-        plain[w["company"]] = all(raw_flags)
+        complete[w[unit]] = all(flags)
+        plain[w[unit]] = all(raw_flags)
         group = w.get("question_origin", "publisher wording")
         subset = by_wording.setdefault(group, Counter())
         subset.update(
@@ -438,9 +466,9 @@ def exhibits(arm):
             stable_requests=2,
         )
     save(
-        FOLDER / "exhibits" / (arm + ".json"),
+        FOLDER / output / (arm + ".json"),
         {
-            "cohort": pin["evaluation"],
+            "cohort": cohort,
             "raw": {str(p): digest(p) for p, _ in batches},
             "native_service_seconds": sum(b["batch_seconds"] for _, b in batches),
             "cpu_delivery_seconds": cpu_seconds,
@@ -503,6 +531,18 @@ def report():
             "paired_vs_source_open_retrieval": {
                 a: paired(r["complete"], retrieval["complete"]) for a, r in rec.items()
             },
+            "paired_vs_aligned_source_open": {
+                a: paired(
+                    r["complete"],
+                    {
+                        v["company"]: v["complete"]
+                        for v in read(FOLDER / "heading-alignment-development.json")[
+                            "reports"
+                        ]["eight_aligned"]["groups"]
+                    },
+                )
+                for a, r in rec.items()
+            },
             "procedural_threshold": transfer_ok,
             "ordinary_noninferiority": ordinary_ok,
             "retention": retained,
@@ -517,7 +557,7 @@ def report():
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument(
-        "phase", choices=["qualification", "exhibits", "ordinary", "report"]
+        "phase", choices=["qualification", "exhibits", "transfer", "ordinary", "report"]
     )
     cli.add_argument("--arm", choices=ACTORS)
     a = cli.parse_args()
@@ -530,4 +570,4 @@ if __name__ == "__main__":
     elif a.phase == "ordinary":
         ordinary(a.arm)
     else:
-        exhibits(a.arm)
+        exhibits(a.arm, transfer=a.phase == "transfer")

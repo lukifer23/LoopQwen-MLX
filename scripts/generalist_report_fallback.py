@@ -1,12 +1,14 @@
 """Test a label-blind executable fallback against all genuine ordinary model answers."""
 
+import argparse
 import math
 import sqlite3
 import time
 from collections import Counter
 from contextlib import closing
 
-from loopqwen.exhibit_retrieval import open_index, route_report
+from loopqwen.exhibit_alignment import ask as aligned
+from loopqwen.exhibit_retrieval import ask, open_index, route_report
 from loopqwen.io import digest, read, save
 from scripts.generalist_calculator_results import FOLDER, PARENT, correct
 from scripts.generalist_content import content
@@ -20,7 +22,7 @@ def agrees(text, target, tolerance):
     return value is not None and abs(value - target) <= tolerance + 1e-9
 
 
-def calibrate():
+def calibrate(reader=ask):
     with closing(open_index(INDEX)) as db:
         examples = db.execute(
             "SELECT terms,source,plan FROM examples ORDER BY rowid"
@@ -44,7 +46,9 @@ def calibrate():
                 "INSERT INTO examples VALUES (?,?,?)",
                 (r for r in examples if companies[r[1]] != company),
             )
-            outputs = [route_report(temp, f["prompt"]) for f in w["forks"][::2]]
+            outputs = [
+                route_report(temp, f["prompt"], reader=reader) for f in w["forks"][::2]
+            ]
         valid = all(r is not None for r in outputs)
         predictions.append(
             {
@@ -79,8 +83,9 @@ def calibrate():
     return {"cutoffs": cutoffs, "selected": cut, "rows": predictions}
 
 
-def main():
-    calib = calibrate()
+def main(use_alignment=False):
+    reader = aligned if use_alignment else ask
+    calib = calibrate(reader)
     pin = read(ROOT / "panels.json")["splits"]["development"]["sha256"]
     panel = DATA / "development.json"
     if digest(panel) != pin:
@@ -88,7 +93,9 @@ def main():
     questions = read(panel)
     tick = time.perf_counter()
     with closing(open_index(INDEX)) as db:
-        routed = {r["id"]: route_report(db, r["prompt"]) for r in questions}
+        routed = {
+            r["id"]: route_report(db, r["prompt"], reader=reader) for r in questions
+        }
     sec = time.perf_counter() - tick
     verified = {
         r["id"]: r
@@ -184,12 +191,22 @@ def main():
                     }
                 )
     save(
-        FOLDER / "ordinary-fallback.json",
+        FOLDER
+        / (
+            "ordinary-fallback-aligned.json"
+            if use_alignment
+            else "ordinary-fallback.json"
+        ),
         {
             "design": digest(ROOT / "report-fallback.md"),
             "panel": pin,
             "index": digest(INDEX),
             "calibration": calib,
+            **(
+                {"alignment_design": digest(ROOT / "exhibit-alignment.md")}
+                if use_alignment
+                else {}
+            ),
             "route_cpu_seconds": sec,
             "routed_outputs": {k: v for k, v in routed.items() if v is not None},
             "results": results,
@@ -218,4 +235,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--aligned", action="store_true")
+    main(parser.parse_args().aligned)

@@ -17,6 +17,9 @@ def rebuild_calculator(checkout, repo, commit):
     pin = read(ROOT / "calculator-learning.json")
     supplied = {
         **pin["sources"],
+        "data/research_external/tatqa/tatqa_dataset_dev.json": read(
+            ROOT / "exhibit-alignment-transfer.json"
+        )["source"],
         **{k: v for k, v in pin["protected"].items() if ":" not in k},
         "data/generalist/training.jsonl": read(ROOT / "training.json")["sha256"],
         "data/generalist/distill.jsonl": read(ROOT / "distill-data.json")["sha256"],
@@ -101,6 +104,78 @@ def rebuild_calculator(checkout, repo, commit):
         compared_rows[name] = len(
             rebuilt["predictions"] if name == "retrieved-programs" else rebuilt["rows"]
         )
+    # Give the second reader the index rebuilt in this checkout, after verifying its
+    # bytes against the shipped index. None of the new evaluation receipts are inputs.
+    deployed = checkout / "research/data/generalist-exhibit-examples.sqlite"
+    deployed.parent.mkdir(parents=True, exist_ok=True)
+    os.link(checkout / index, deployed)
+    (checkout / "paper/generalist").mkdir(parents=True, exist_ok=True)
+    additional = [
+        ("exhibit_transfer", []),
+        ("calculator_transfer", ["enroll"]),
+        *(
+            ("exhibit_alignment", [split])
+            for split in ("training", "development", "transfer")
+        ),
+        ("exhibit_boundaries", ["--aligned"]),
+        ("exhibit_transfer", ["--overlap"]),
+        ("exhibit_figure", []),
+    ]
+    for module, args in additional:
+        start = time.monotonic()
+        subprocess.run(
+            [sys.executable, "-m", "scripts.generalist_" + module, *args],
+            cwd=checkout,
+            env=env,
+            check=True,
+        )
+        costs[" ".join([module, *args])] = time.monotonic() - start
+    folder = OUT / "calculator-learning"
+    for item in (
+        folder / "heading-transfer-worlds.json",
+        folder / "heading-transfer-overlap.json",
+        ROOT / "calculator-tatqa.json",
+        Path("data/generalist/calculator-tatqa.json"),
+        Path("paper/generalist/exhibit-alignment.pdf"),
+    ):
+        before = digest(repo / item)
+        if (checkout / item).is_symlink() or digest(checkout / item) != before:
+            raise ValueError(f"Changed reconstructed artifact {item}")
+        paths[str(item)] = before
+    for split in ("training", "development", "transfer"):
+        path = folder / ("heading-alignment-" + split + ".json")
+        results = []
+        for directory in (repo, checkout):
+            value = read(directory / path)
+            for k in (
+                "setup_before_open_seconds",
+                "total_command_work_seconds",
+                "original_index_build_seconds",
+            ):
+                value.pop(k)
+            for report in value["reports"].values():
+                for k in ("median_seconds", "p95_seconds", "service_seconds"):
+                    report.pop(k)
+            for records in value["records"].values():
+                for row in records.values():
+                    row.pop("seconds")
+            results.append(value)
+        if results[0] != results[1]:
+            raise ValueError(
+                f"Changed coordinates, programs, decisions or intervals on {split}"
+            )
+        compared_rows[path.stem] = sum(len(v) for v in results[0]["records"].values())
+    interventions = []
+    for directory in (repo, checkout):
+        value = read(directory / folder / "aligned-program-interventions.json")
+        if value.pop("frozen_answers") != digest(
+            directory / folder / "heading-alignment-development.json"
+        ):
+            raise ValueError("Changed source of program intervention")
+        interventions.append(value)
+    if interventions[0] != interventions[1]:
+        raise ValueError("Component interventions changed")
+    compared_rows["aligned-program-interventions"] = len(interventions[0]["rows"])
     save(
         OUT / "calculator-learning/clean-inputs.json",
         {

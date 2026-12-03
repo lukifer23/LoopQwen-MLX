@@ -6,6 +6,7 @@ import collections
 import hashlib
 import json
 import math
+import re
 import sqlite3
 from decimal import Decimal
 from fractions import Fraction
@@ -94,8 +95,11 @@ def build_world(record, q, db):
     bind(tree.body)
     if not bounds:
         raise ValueError("no bound cell")
-    rng = lambda xy: fingerprint(q["uid"] + str(xy))
-    locations = sorted({xy for _, _, xy in bounds}, key=rng)
+
+    def cell_order(xy):
+        return fingerprint(q["uid"] + str(xy))
+
+    locations = sorted({xy for _, _, xy in bounds}, key=cell_order)
     neighbors = sorted(cells)
     symbols = []
     for i, j in locations:
@@ -103,7 +107,7 @@ def build_world(record, q, db):
         if not n:
             continue
         tick = Decimal(1).scaleb(min(0, n.as_tuple().exponent))
-        for direction in (1, -1) if int(rng((i, j)), 16) % 2 else (-1, 1):
+        for direction in (1, -1) if int(cell_order((i, j)), 16) % 2 else (-1, 1):
             delta = max(tick, (abs(n) * Decimal(".03")).quantize(tick))
             new = n + direction * delta
             if new * n <= 0 or any(
@@ -131,7 +135,7 @@ def build_world(record, q, db):
                 and table[xy[0]][0].strip()
                 and labels[table[xy[0]][0]] == 1
             ),
-            key=rng,
+            key=cell_order,
         )
         if not stable:
             raise ValueError("no unique stable heading")
@@ -256,6 +260,70 @@ def enroll():
     print(len(worlds), "tables", digest(TRANSFER), reasons)
 
 
+def overlap():
+    from scripts.generalist_exhibit_retrieval import TRAINING
+
+    def normalized(text):
+        return tuple(re.findall(r"\w+(?:[.,]\d+)*", text.casefold()))
+
+    def parse(world):
+        table, question = table_query(world["forks"][0]["prompt"])
+        tokens = normalized(" ".join(" ".join(row) for row in table))
+        return tokens, normalized(question)
+
+    demos = [(w["id"], *parse(w)) for w in read(TRAINING)["worlds"]]
+    tables, questions = {}, {}
+    blocks = collections.defaultdict(set)
+    for name, table, question in demos:
+        tables.setdefault(table, []).append(name)
+        questions.setdefault(question, []).append(name)
+        for i in range(len(table) - 15):
+            blocks[table[i : i + 16]].add(name)
+    reports = read(FOLDER / "heading-alignment-transfer.json")["reports"]
+    outcomes = {
+        name: {r["id"]: r["complete"] for r in model["groups"]}
+        for name, model in reports.items()
+    }
+    rows = []
+    for w in read(TRANSFER)["worlds"]:
+        table, question = parse(w)
+        common = set().union(
+            *(blocks.get(table[i : i + 16], set()) for i in range(len(table) - 15))
+        )
+        rows.append(
+            {
+                "id": w["id"],
+                "exact_table": tables.get(table, []),
+                "exact_question": questions.get(question, []),
+                "shared_16_token_table_spans": sorted(common),
+            }
+        )
+    clean = [
+        r
+        for r in rows
+        if not (
+            r["exact_table"] or r["exact_question"] or r["shared_16_token_table_spans"]
+        )
+    ]
+    report = {
+        "training": digest(TRAINING),
+        "transfer": digest(TRANSFER),
+        "index_examples": len(demos),
+        "transfer_tables": len(rows),
+        "without_any_match": len(clean),
+        "complete_on_unmatched": {
+            name: sum(byid[r["id"]] for r in clean) for name, byid in outcomes.items()
+        },
+        "rows": rows,
+    }
+    save(FOLDER / "heading-transfer-overlap.json", report)
+    print({k: v for k, v in report.items() if k != "rows"})
+
+
 if __name__ == "__main__":
-    argparse.ArgumentParser(description=__doc__).parse_args()
-    enroll()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--overlap", action="store_true")
+    if p.parse_args().overlap:
+        overlap()
+    else:
+        enroll()

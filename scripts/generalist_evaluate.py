@@ -117,6 +117,7 @@ def run(arm, split, width=8, protocol="thinking"):
             "seed-proposals",
             "strong-content-training",
             "calculator-exhibits",
+            "calculator-tatqa",
         }
         else read(ROOT / "panels.json")["splits"][split]
     )
@@ -130,6 +131,19 @@ def run(arm, split, width=8, protocol="thinking"):
         if pin["design"] != digest(proposals.DESIGN):
             raise ValueError("Training proposal design changed")
         group_budget = proposals.BUDGET
+    elif split == "calculator-tatqa":
+        from scripts import generalist_calculator_transfer as cross_publisher
+
+        if (
+            width != 8
+            or protocol != "thinking"
+            or arm not in pin["actors"]
+            or pin["design"] != digest(cross_publisher.DESIGN)
+        ):
+            raise ValueError(
+                "Unregistered cross-publisher reader, protocol, width or design"
+            )
+        group_budget = cross_publisher.BUDGET
     elif arm.startswith("grounded-"):
         from scripts.generalist_grounded_work import EVAL_BUDGET
 
@@ -345,6 +359,7 @@ if __name__ == "__main__":
             "field",
             "finance-interventions",
             "calculator-exhibits",
+            "calculator-tatqa",
             "training-errors",
             "seed-proposals",
             "strong-content-training",
