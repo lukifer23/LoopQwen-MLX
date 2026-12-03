@@ -73,7 +73,7 @@ def run(arm, split, width=8, protocol="thinking"):
     if direct and (
         split != "development"
         or width != 8
-        or arm not in {"base", "instruct-q4", "preference-12031-2048-q8"}
+        or arm not in {"base", "instruct-q4", "strong-q4", "preference-12031-2048-q8"}
     ):
         raise ValueError(
             "Native direct-answer evaluation requires an enrolled development reader"
@@ -153,6 +153,8 @@ def run(arm, split, width=8, protocol="thinking"):
         group_budget = PROCEDURE_TRANSFER
     elif arm.startswith("average-"):
         group_budget = WEIGHT_AVERAGE
+    elif direct and arm == "strong-q4":
+        group_budget = ("generalist-strong-direct", 900)
     elif direct:
         group_budget = ("generalist-native-direct", 660)
     elif reserved:
@@ -221,6 +223,8 @@ def run(arm, split, width=8, protocol="thinking"):
                 )
             identity["prompt_ids_sha256"] = fingerprint
             identity["design"] = digest(ROOT / "native-direct.md")
+            if arm == "strong-q4":
+                identity["practical_extension"] = digest(ROOT / "strong-direct.md")
         if reserved:
             from scripts.generalist_answer_reserve import RESERVED, generate_reserved
 

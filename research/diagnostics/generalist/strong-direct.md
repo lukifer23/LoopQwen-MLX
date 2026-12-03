@@ -1,0 +1,7 @@
+# Practical four-billion-parameter reader on direct prompts
+
+Complete the prompt sensitivity comparison for the larger practical reader. Use the same pinned four-bit Qwen3.5-4B instruction weights, 224 development requests, seven families, batch width eight, greedy stops and original per-request budgets as the thinking comparison. Use the publisher's direct template, checked against the existing common direct token-ID hash. This extends the original three-reader direct study before opening any direct responses from the larger reader.
+
+Compare to its own common thinking prompt, the directly prompted preference-12031-2048 reader and ordinary Base under the same direct template. Report exact delivery, the permissive visible-content screen, paired intervals and rescues and spoils, caps, wall time and correct answers per minute. A materially better practical choice requires at least five exact points with a paired lower bound above zero, no per-domain loss exceeding three points, a positive content interval and at least 20% lower service time. Report narrower tradeoffs even when no reader meets that conjunction. One development cohort cannot establish transfer.
+
+Allocate up to 900 additional evaluation-worker seconds inside the existing six-hour evaluation ledger. Stop at that limit or a pressure, weight or prompt-identity failure. Keep partial native batches and all completed comparisons. Account for checkpoint restoration and remove only a tensor temporarily restored for the comparison.
