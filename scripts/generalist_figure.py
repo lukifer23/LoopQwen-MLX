@@ -374,12 +374,101 @@ def delivered_answers(dest):
     plt.close(fig)
 
 
+def independent_visits(dest):
+    colors = {
+        "Base": "#59646b",
+        "First supervised": "#35807c",
+        "Second supervised": "#35807c",
+        "Average": "#9b4a16",
+        "Preference": "#433e81",
+    }
+    scores = OUT / "scores/development/thinking/batch-8"
+    comparison = OUT / "comparison/development/thinking"
+    fig, (speed, effect) = plt.subplots(
+        1, 2, figsize=(10.2, 3.2), width_ratios=(1.05, 1.22), layout="constrained"
+    )
+    offsets = {
+        "Base": (-9, 9),
+        "First supervised": (3, -15),
+        "Second supervised": (7, -3),
+        "Average": (-4, 8),
+        "Preference": (8, 3),
+    }
+    readers = [
+        ("base", "Base"),
+        ("seed-12031-3072-q8", "First supervised"),
+        ("seed-28019-3072-q8", "Second supervised"),
+        ("average-seed-3072-q8", "Average"),
+        ("preference-12031-2048-q8", "Preference"),
+    ]
+    for arm, label in readers:
+        report = read(scores / (arm + ".json"))
+        n = sum(row["primary"] for row in report["rows"])
+        speed.scatter(report["seconds"], n, c=colors[label], s=37, zorder=3)
+        speed.annotate(
+            label,
+            (report["seconds"], n),
+            xytext=offsets[label],
+            textcoords="offset points",
+            ha="right" if label == "Base" else "left",
+            fontsize=8,
+        )
+    speed.set(
+        xlim=(78, 297),
+        ylim=(12, 106),
+        xlabel="Batch service time (seconds)",
+        ylabel="Completed exact answers out of 224",
+        title="One deployed reader",
+    )
+    rows = [
+        ("distilled-12031-4096-q8", "Distilled, first seed"),
+        ("distilled-28019-4096-q8", "Distilled, second seed"),
+        ("preference-12031-2048-q8", "Preference, first seed"),
+    ]
+    secondary = "preference-28019-2048-q8"
+    if (comparison / (secondary + "-vs-" + secondary + "-once.json")).exists():
+        rows.append((secondary, "Preference, second seed"))
+    effect.axvline(0, color="0.45", linewidth=0.8)
+    for i, (arm, name) in enumerate(rows):
+        values = read(comparison / (arm + "-vs-" + arm + "-once.json"))["primary"]
+        point = 100 * values["macro_gain"]
+        lo, hi = [100 * x for x in values["interval"]]
+        effect.errorbar(
+            point,
+            i,
+            xerr=[[point - lo], [hi - point]],
+            fmt="o",
+            capsize=3,
+            color="#35807c" if arm.startswith("distilled") else "#433e81",
+        )
+    effect.set(
+        yticks=range(len(rows)),
+        yticklabels=[name for _, name in rows],
+        xlabel="Gain from second visit (percentage points)",
+        title="Changing computation at fixed weights",
+    )
+    effect.set_ylim(len(rows) - 0.45, -0.65)
+    for ax in (speed, effect):
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(axis="x", linewidth=0.4, color="0.86")
+        ax.set_axisbelow(True)
+    fig.savefig(
+        dest,
+        bbox_inches="tight",
+        pad_inches=0.08,
+        metadata={"CreationDate": None, "ModDate": None},
+    )
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("arm")
     p.add_argument("dest", type=Path)
     args = p.parse_args()
-    if args.arm == "delivery":
+    if args.arm == "independent":
+        independent_visits(args.dest)
+    elif args.arm == "delivery":
         delivered_answers(args.dest)
     elif args.arm == "service":
         service(args.dest)

@@ -145,6 +145,8 @@ At the earlier first-seed distilled weights the registered visit effect had been
 
 = Averaging the two independent supervised fits
 
+#figure(image("independent-readers.pdf",width:100%),caption:[Left: time and exact answers for the same 224 development requests. The two parents and their average use a single recurrent reader at eight bits. Right: change in registered exact delivery when enabling the additional attention visit at fixed weights, with source-paired 95% intervals.])
+
 We took the arithmetic mean of each effective matrix update, reduced each rank-32 sum to the original rank 16 by singular-value decomposition, and averaged the activated gates. The resulting delta retained 76.46% of the squared Frobenius norm of the mean. Production required 2,200.88 native worker seconds for both parents and 0.22 CPU seconds for assembly. Inference loads one 18.69 MB delta and uses the same recurrent schedule.
 
 The average delivered 97 of 224 answers in 95.46 seconds, against 84 and 89 in 108.16 and 111.66 seconds for its parents. It kept all 71 shared successes and 24 of the 31 successes unique to one parent. It also solved two problems both parents missed. Against the stronger parent it rescued 12 and spoiled four, gaining 3.57 points (0.45 to 7.14), below the registered five-point target. School mathematics improved to five but all 32 financial answers still failed. The book and documentation loss penalties against Base were 0.011 and 0.014 nats per token. Closed-book ARC was 22/50 versus 25/50.
