@@ -147,6 +147,8 @@ def main():
     cmd = args.command
     if cmd == "generalist":
         result = generalist_cli.run(args)
+        if args.requests_jsonl is not None:
+            return
     elif cmd == "procedure":
         result = procedure_cli.run(args)
     elif cmd == "resources":

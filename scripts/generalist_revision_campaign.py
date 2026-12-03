@@ -133,6 +133,17 @@ def campaign(phase):
         if not (RELEASE / (name.removesuffix("-q8") + ".safetensors")).exists():
             raise ValueError("A full fitted release is required for development")
         evaluate(name, 12031)
+        for installed in [name, "base"] if mode == "contrast" else [name]:
+            try:
+                run("stream_service", installed)
+            except RuntimeError as exc:
+                save(
+                    folder / (installed + "-installed-incomplete.json"),
+                    {
+                        "error": str(exc),
+                        "retry": f"python -m scripts.generalist_stream_service {installed}",
+                    },
+                )
         if phase == "serve-contrast":
             try:
                 practical_readers()
