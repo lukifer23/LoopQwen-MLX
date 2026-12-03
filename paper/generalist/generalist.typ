@@ -241,3 +241,6 @@ Serving the independent preference weights with one physical visit delivered 98/
 
 
 On 28 executable financial reports the preference model and its distilled parent each delivered seven answers within the reported numerical precision from the full source. When given a correct calculator return, the parent delivered 15 correct answers and the preference model 18. Under the deliberately inflated return the same models delivered ten and five correct numbers. The count that copied the inflated value rose from seven to 13 after preference training. On the MSI report, the distilled parent lost the negative sign in both conditions. The preference model returned −83.33 with the correct result and −97.5 with the false result. These observations motivate learning and executing grounded operands.
+
+
+With a plain-text answer cue the same distilled parent delivered 33/224 exact in 160.97 seconds and Base delivered 23 in 249.62. There were 24 rescues and 14 spoils (difference 4.46 points, −0.45 to 9.38). The visible-content screen gave 87 versus 82 (2.23 points, −4.02 to 8.48). On the native thinking template these two readers had delivered 77 and 19 exact answers. The measured delivery advantage depends on the prompt.
