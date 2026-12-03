@@ -270,10 +270,10 @@ Seed 28019 completed the first 768 supervised examples in 269.09 training second
 
 ```sh
 .venv/bin/python -m scripts.generalist_replication_audit --supervised-examples 768
-.venv/bin/python -m scripts.generalist_recovery seed-28019-768
+.venv/bin/python -m scripts.generalist_recovery seed-28019-3072
 ```
 
-The normal fit command resumes the latest local optimizer generation if the selected training horizon requires continuation. The portable deltas at 96 and 768 examples serve inference independently of that local state.
+The supervised lineage now retains optimizer generations 2,976 and 3,072. The 672/768 recovery receipt records the earlier verification. Portable deltas at 96, 768 and 3,072 examples still serve inference. The 3,072-example release shares APFS extents with its stored blob and showed zero private data bytes on both paths immediately after verification. The 768-example delta occupies 18,694,144 private bytes after its optimizer horizon aged out.
 
 At eight bits the first-seed 768-example checkpoint delivered 92/224 in 109.79 seconds against its own four-bit release's 86 in 95.50 seconds (16 rescues, 10 spoils). It failed all 32 exact finance requests. The later preference release at the same eight-bit precision delivered 97 in 131.99 seconds, rescuing 26 and spoiling 21 relative to the early model. The difference was 2.23 points (95% interval −3.57 to 8.04). The early supervised model delivered 50.28 correct answers per minute and the preference model delivered 44.09. [Serving precision at the early checkpoint](measurements/generalist/comparison/development/thinking/seed-12031-768-q8-vs-seed-12031-768.json) · [Paired training stages at the same precision](measurements/generalist/comparison/development/thinking/preference-12031-2048-q8-vs-seed-12031-768-q8.json)
 
