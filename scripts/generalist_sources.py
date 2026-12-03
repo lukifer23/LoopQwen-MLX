@@ -31,10 +31,19 @@ def fetch(path, meta):
             staging.replace(path)
 
 
-def run(restore):
+def run(restore, calculator=False):
     sources = read(ROOT / "upstream-inputs.json")
     dialogue = read(ROOT / "trajectory-dialogue-source.json")
     sources[dialogue["local"]] = dialogue
+    if calculator:
+        from scripts.shared_query_material import RAW
+
+        url, sha = RAW["finqa/train.json"]
+        sources["data/research_external/finqa/train.json"] = {
+            "source": url,
+            "sha256": sha,
+            "bytes": 78216616,
+        }
     # Recreate published upstream files before invoking the pinned choice-task harness.
     for name, m in sources.items():
         p = Path(name)
@@ -64,4 +73,10 @@ if __name__ == "__main__":
         action="store_true",
         help="Download missing source files and regenerate the choice requests",
     )
-    run(parser.parse_args().restore)
+    parser.add_argument(
+        "--calculator",
+        action="store_true",
+        help="Include the original FinQA training exhibits",
+    )
+    args = parser.parse_args()
+    run(args.restore, args.calculator)
