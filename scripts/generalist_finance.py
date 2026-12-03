@@ -322,5 +322,8 @@ if __name__ == "__main__":
     p.add_argument(
         "arm", help="Use build to enroll, or give the name of a decoded release"
     )
+    p.add_argument(
+        "--protocol", choices=("thinking", "thinking-reserve"), default="thinking"
+    )
     arg = p.parse_args()
-    build() if arg.arm == "build" else summarize(arg.arm)
+    build() if arg.arm == "build" else summarize(arg.arm, arg.protocol)

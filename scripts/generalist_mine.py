@@ -17,6 +17,38 @@ from scripts.report_calculation_material import scalar
 FAMILIES = ("checked-report", "checked-math", "grounded-inference", "explained-science")
 
 
+def training_item(r, tok, namespace):
+    prompt = tok.decode(r["p"])
+    answer = tok.decode(r["a"])
+    if prompt.endswith("<think>\n"):
+        question = prompt.split("<|im_start|>user\n", 1)[1].rsplit("<|im_end|>", 1)[0]
+        reason, sep, final = answer.partition("</think>")
+        if not sep:
+            raise ValueError("Missing target boundary")
+        final = final.removesuffix("<|im_end|>").strip()
+    else:
+        if not prompt.endswith("\nAnswer:"):
+            raise ValueError("Unknown plain prompt")
+        question = prompt.removesuffix("\nAnswer:")
+        parts = answer.removesuffix("<|endoftext|>").strip().splitlines()
+        final = parts[-1].strip()
+        reason = "\n".join(parts[:-1])
+    ids = tok.encode(render(tok, question, True)[0])
+    target = tok.encode(reason.strip() + "\n</think>\n\n" + final + "<|im_end|>")
+    if len(ids) + len(target) > 1024:
+        return None
+    return {
+        "id": namespace + "/" + r["prompt_hash"],
+        "group": str(r["source_id"]),
+        "family": r["family"],
+        "prompt": question,
+        "prompt_ids": ids,
+        "gold": final,
+        "correct_ids": target,
+        "cap": 384,
+    }
+
+
 def enroll():
     tok = load(local_snapshot())
     pool = sorted(
@@ -29,41 +61,12 @@ def enroll():
         f = r["family"]
         if f not in FAMILIES or counts[f] >= 128 or (f, r["source_id"]) in seen:
             continue
-        prompt = tok.decode(r["p"])
-        answer = tok.decode(r["a"])
-        if prompt.endswith("<think>\n"):
-            question = prompt.split("<|im_start|>user\n", 1)[1].rsplit("<|im_end|>", 1)[
-                0
-            ]
-            reason, sep, final = answer.partition("</think>")
-            if not sep:
-                raise ValueError("Missing target boundary")
-            final = final.removesuffix("<|im_end|>").strip()
-        else:
-            if not prompt.endswith("\nAnswer:"):
-                raise ValueError("Unknown plain prompt")
-            question = prompt.removesuffix("\nAnswer:")
-            parts = answer.removesuffix("<|endoftext|>").strip().splitlines()
-            final = parts[-1].strip()
-            reason = "\n".join(parts[:-1])
-        ids = tok.encode(render(tok, question, True)[0])
-        target = tok.encode(reason.strip() + "\n</think>\n\n" + final + "<|im_end|>")
-        if len(ids) + len(target) > 1024:
+        parsed = training_item(r, tok, "mine")
+        if parsed is None:
             continue
         counts[f] += 1
         seen.add((f, r["source_id"]))
-        rows.append(
-            {
-                "id": "mine/" + r["prompt_hash"],
-                "group": str(r["source_id"]),
-                "family": f,
-                "prompt": question,
-                "prompt_ids": ids,
-                "gold": final,
-                "correct_ids": target,
-                "cap": 384,
-            }
-        )
+        rows.append(parsed)
     if any(counts[f] != 128 for f in FAMILIES):
         raise ValueError(counts)
     path = DATA / "training-errors.json"

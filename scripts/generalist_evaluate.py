@@ -70,9 +70,9 @@ def run(arm, split, width=8, protocol="thinking"):
             "Answer reservation uses the enrolled development protocols at width eight"
         )
     queued = protocol == "thinking-queued"
-    if queued and (split != "development" or width != 8):
+    if queued and (split not in {"development", "seed-proposals"} or width != 8):
         raise ValueError(
-            "Queued service uses the fixed development panel and eight decode slots"
+            "Queued service requires an enrolled panel and eight decode slots"
         )
     if split in ("confirmation", "transfer", "field"):
         from scripts.generalist_qualification import require_pair
@@ -80,7 +80,8 @@ def run(arm, split, width=8, protocol="thinking"):
         require_pair(arm)
     pin = (
         read(ROOT / (split + ".json"))
-        if split in {"field", "finance-interventions", "training-errors"}
+        if split
+        in {"field", "finance-interventions", "training-errors", "seed-proposals"}
         else read(ROOT / "panels.json")["splits"][split]
     )
     path = DATA / (split + ".json")
@@ -105,6 +106,8 @@ def run(arm, split, width=8, protocol="thinking"):
         group_budget = ("generalist-selected-single-visit", 210)
     elif reserved:
         group_budget = ("generalist-answer-reservation", 900)
+    elif split == "seed-proposals":
+        group_budget = ("generalist-independent-proposals", 900)
     elif queued:
         group_budget = ("generalist-queued-service", 600)
     elif arm == "strong-q4" and split == "development":
@@ -235,6 +238,7 @@ if __name__ == "__main__":
             "field",
             "finance-interventions",
             "training-errors",
+            "seed-proposals",
         ),
     )
     p.add_argument("--width", type=int, default=8)
