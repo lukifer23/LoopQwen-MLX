@@ -70,10 +70,23 @@ def load_arm(name):
 
 def run(arm, split, width=8, protocol="thinking"):
     direct = protocol == "native-direct"
-    if direct and (
-        split != "development"
-        or width != 8
-        or arm not in {"base", "instruct-q4", "strong-q4", "preference-12031-2048-q8"}
+    teaching = split == "strong-content-training"
+    if teaching:
+        from scripts import generalist_strong_content as proposals
+
+        if arm not in proposals.ARMS or width != 8 or not direct:
+            raise ValueError(
+                "Training proposals require both enrolled direct-template readers at width eight"
+            )
+    if (
+        direct
+        and not teaching
+        and (
+            split != "development"
+            or width != 8
+            or arm
+            not in {"base", "instruct-q4", "strong-q4", "preference-12031-2048-q8"}
+        )
     ):
         raise ValueError(
             "Native direct-answer evaluation requires an enrolled development reader"
@@ -102,6 +115,7 @@ def run(arm, split, width=8, protocol="thinking"):
             "finance-interventions",
             "training-errors",
             "seed-proposals",
+            "strong-content-training",
             "calculator-exhibits",
         }
         else read(ROOT / "panels.json")["splits"][split]
@@ -112,7 +126,11 @@ def run(arm, split, width=8, protocol="thinking"):
     rows = read(path)
     root = OUT / "generation" / split / protocol / f"batch-{width}" / arm
     group_budget = None
-    if arm.startswith("grounded-"):
+    if teaching:
+        if pin["design"] != digest(proposals.DESIGN):
+            raise ValueError("Training proposal design changed")
+        group_budget = proposals.BUDGET
+    elif arm.startswith("grounded-"):
         from scripts.generalist_grounded_work import EVAL_BUDGET
 
         group_budget = EVAL_BUDGET
@@ -167,7 +185,7 @@ def run(arm, split, width=8, protocol="thinking"):
         group_budget = ("generalist-strong-development", 900)
     with (
         worker(
-            "eval",
+            "fit" if teaching else "eval",
             f"generate-{arm}-{split}-{protocol}-b{width}",
             root=OUT,
             budgets=BUDGET,
@@ -214,16 +232,20 @@ def run(arm, split, width=8, protocol="thinking"):
                     list(direct_prompts.values()), separators=(",", ":")
                 ).encode()
             ).hexdigest()
-            if (
-                fingerprint
-                != "99ea243bc7bc2016179900f3a5791abf5455b73e02b7071d9c24c78d29e57c41"
-            ):
+            expected = (
+                pin["direct_prompt_ids_sha256"]
+                if teaching
+                else "99ea243bc7bc2016179900f3a5791abf5455b73e02b7071d9c24c78d29e57c41"
+            )
+            if fingerprint != expected:
                 raise ValueError(
                     "Direct token cohort differs from the independently rendered native templates"
                 )
             identity["prompt_ids_sha256"] = fingerprint
-            identity["design"] = digest(ROOT / "native-direct.md")
-            if arm == "strong-q4":
+            identity["design"] = digest(
+                proposals.DESIGN if teaching else ROOT / "native-direct.md"
+            )
+            if arm == "strong-q4" and not teaching:
                 identity["practical_extension"] = digest(ROOT / "strong-direct.md")
         if reserved:
             from scripts.generalist_answer_reserve import RESERVED, generate_reserved
@@ -325,6 +347,7 @@ if __name__ == "__main__":
             "calculator-exhibits",
             "training-errors",
             "seed-proposals",
+            "strong-content-training",
         ),
     )
     p.add_argument("--width", type=int, default=8)
