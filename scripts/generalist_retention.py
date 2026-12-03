@@ -129,6 +129,10 @@ def run(arm, repeat=False):
         budget = PROCEDURE_TRANSFER
     if arm.startswith("average-"):
         budget = WEIGHT_AVERAGE
+    if arm.startswith("calculator-"):
+        from scripts.generalist_calculator_fit import EVAL_BUDGET
+
+        budget = EVAL_BUDGET
     with worker(
         "eval", "retention-" + arm, root=OUT, budgets=BUDGET, group_budget=budget
     ) as guard:

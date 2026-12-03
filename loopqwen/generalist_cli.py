@@ -50,6 +50,11 @@ def add_command(sub):
         action="store_true",
         help="Use one physical visit at the trained weights for a within-checkpoint comparison",
     )
+    p.add_argument(
+        "--calculator",
+        action="store_true",
+        help="Execute a completed calculate action and return its computed value",
+    )
     p.add_argument("--max-tokens", type=int, default=384)
 
 
@@ -163,6 +168,14 @@ def replies(args):
             "load_seconds": load_seconds,
             "service_seconds": time.monotonic() - begin,
         }
+        if getattr(args, "calculator", False):
+            from .generalist_calculator import deliver
+
+            action = deliver(reply["answer"], finished=reply["finished"])
+            reply["assistant_answer"] = reply["answer"]
+            reply["calculator"] = action
+            reply["answer"] = action["answer"]
+            reply["service_seconds"] = time.monotonic() - begin
         if request_id is not None:
             reply["id"] = request_id
         yield reply

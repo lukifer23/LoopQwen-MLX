@@ -97,7 +97,13 @@ def run(arm, split, width=8, protocol="thinking"):
     pin = (
         read(ROOT / (split + ".json"))
         if split
-        in {"field", "finance-interventions", "training-errors", "seed-proposals"}
+        in {
+            "field",
+            "finance-interventions",
+            "training-errors",
+            "seed-proposals",
+            "calculator-exhibits",
+        }
         else read(ROOT / "panels.json")["splits"][split]
     )
     path = DATA / (split + ".json")
@@ -106,7 +112,11 @@ def run(arm, split, width=8, protocol="thinking"):
     rows = read(path)
     root = OUT / "generation" / split / protocol / f"batch-{width}" / arm
     group_budget = None
-    if split == "training-errors" and protocol == "thinking-long":
+    if split == "calculator-exhibits" or arm.startswith("calculator-"):
+        from scripts.generalist_calculator_fit import EVAL_BUDGET
+
+        group_budget = EVAL_BUDGET
+    elif split == "training-errors" and protocol == "thinking-long":
         group_budget = ("generalist-native-demonstrations", 1800)
     elif (
         arm == "seed-28019-3072-q8"
@@ -304,6 +314,7 @@ if __name__ == "__main__":
             "transfer",
             "field",
             "finance-interventions",
+            "calculator-exhibits",
             "training-errors",
             "seed-proposals",
         ),
