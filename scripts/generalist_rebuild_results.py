@@ -77,9 +77,31 @@ def rebuild(checkout, repo, env, commit, setup_costs):
     panels = {"thinking": actors, "thinking-long": ["base", parent, contrast, preserve]}
     if complete_direct:
         panels["native-direct"] = ["base", "instruct-q4", parent]
+    matched = {}
     for mode in ("thinking", "thinking-long"):
+        folder = OUT / "comparison/development" / mode
+        frozen = subprocess.check_output(
+            ["git", "ls-tree", "--name-only", commit + ":" + str(folder)],
+            cwd=repo,
+            text=True,
+        ).splitlines()
+        # A frozen comparison, including its complete control and candidate,
+        # is the enrollment unit. A partly written native batch is insufficient.
+        matched[mode] = []
+        for name in frozen:
+            stem = Path(name).stem
+            if not stem.startswith(("trajectory-", "grounded-")):
+                continue
+            arm, _, control = stem.partition("-vs-")
+            if not arm.endswith("-q8") or (control and not control.endswith("-q8")):
+                continue
+            for reader in (arm, control):
+                if reader and reader not in panels[mode]:
+                    panels[mode].append(reader)
+            if control:
+                matched[mode].append((arm, control))
         joined = OUT / "replication" / mode / (parent + "-and-" + replica + ".json")
-        if (repo / joined).is_file():
+        if (repo / joined).is_file() and replica not in panels[mode]:
             panels[mode].append(replica)
     for mode, models in panels.items():
         for arm in models:
@@ -111,7 +133,8 @@ def rebuild(checkout, repo, env, commit, setup_costs):
             pairs.append((replica, parent))
             if mode == "thinking":
                 pairs.append((replica, "base-q8"))
-        for arm, control in pairs:
+        pairs.extend(matched.get(mode, []))
+        for arm, control in dict.fromkeys(pairs):
             run("compare", arm, "development", "--protocol", mode, "--control", control)
             name = arm if control == "base" else arm + "-vs-" + control
             verify(OUT / "comparison/development" / mode / (name + ".json"))
@@ -237,6 +260,12 @@ def rebuild(checkout, repo, env, commit, setup_costs):
     (checkout / figure).parent.mkdir(exist_ok=True, parents=True)
     run("figure", "practical", str(figure))
     verify(figure)
+    if ("trajectory-full-12031-512-q8", "trajectory-answer-12031-512-q8") in matched[
+        "thinking"
+    ]:
+        figure = figure.with_name("trajectory-512-objectives.pdf")
+        run("figure", "trajectory-512-objectives", str(figure))
+        verify(figure)
     save(
         OUT / "clean-development-results.json",
         {
