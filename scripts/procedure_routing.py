@@ -3,9 +3,7 @@
 from collections import defaultdict
 from scripts.routing_successor_data import OUT as R1, rows, score
 from loopqwen.io import read, save
-from pathlib import Path
-
-OUT = Path("docs/measurements/procedure")
+from scripts.procedure_layout import OUT
 
 
 def accepts(instance, trace, endpoint, full):

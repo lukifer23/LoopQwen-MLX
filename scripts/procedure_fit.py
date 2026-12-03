@@ -21,9 +21,7 @@ from scripts.routing_successor import install, hidden, new_cache
 from scripts.loopqwen_n1_train import logits_of
 from scripts.procedure_attempts import ROOT, OUT, BUDGET
 
-SCHEDULES = ((1, 1), (2, 1), (1, 2), (2, 2))
-STORE = Path("checkpoints/procedure-p1/store")
-RELEASE = Path("adapters/procedure-p1")
+from scripts.procedure_layout import SCHEDULES, STORE, RELEASE
 
 
 def target_loss(text, doc, question, answer, w, r):

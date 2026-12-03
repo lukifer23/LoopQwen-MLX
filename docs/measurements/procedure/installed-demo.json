@@ -1,15 +1,101 @@
 {
+  "signal_book": {
+    "A": [
+      {
+        "revision": "da79c7a36b1db779d766af1c6dada513a5bb73ab21fe9febeda796c5ed692603",
+        "question": "Start at A. Apply bell then whistle. Where do you finish?",
+        "result": {
+          "value": "A",
+          "path": [
+            "A",
+            "C",
+            "A"
+          ],
+          "evidence": [
+            "On bell: A becomes C; B becomes A; C becomes D; D becomes B.",
+            "On whistle: D becomes D; A becomes B; B becomes C; C becomes A."
+          ]
+        },
+        "status": "answered",
+        "source_open": true,
+        "artifact_bytes": 304,
+        "seconds": 0.0002629170012369286
+      },
+      {
+        "revision": "df2449af199e03e0a1dcef4168e14f14f413c9dd8f5620e724049a087e141986",
+        "question": "Start at A. Apply bell then whistle. Where do you finish?",
+        "result": {
+          "value": "D",
+          "path": [
+            "A",
+            "D",
+            "D"
+          ],
+          "evidence": [
+            "On bell: A becomes D; B becomes A; C becomes C; D becomes B.",
+            "On whistle: D becomes D; A becomes B; B becomes C; C becomes A."
+          ]
+        },
+        "status": "answered",
+        "source_open": true,
+        "artifact_bytes": 428,
+        "seconds": 8.283399802166969e-05
+      }
+    ],
+    "B": [
+      {
+        "revision": "da79c7a36b1db779d766af1c6dada513a5bb73ab21fe9febeda796c5ed692603",
+        "question": "Start at B. Apply bell then whistle. Where do you finish?",
+        "result": {
+          "value": "B",
+          "path": [
+            "B",
+            "A",
+            "B"
+          ],
+          "evidence": [
+            "On bell: A becomes C; B becomes A; C becomes D; D becomes B.",
+            "On whistle: D becomes D; A becomes B; B becomes C; C becomes A."
+          ]
+        },
+        "status": "answered",
+        "source_open": true,
+        "artifact_bytes": 304,
+        "seconds": 0.0002873330013244413
+      },
+      {
+        "revision": "df2449af199e03e0a1dcef4168e14f14f413c9dd8f5620e724049a087e141986",
+        "question": "Start at B. Apply bell then whistle. Where do you finish?",
+        "result": {
+          "value": "B",
+          "path": [
+            "B",
+            "A",
+            "B"
+          ],
+          "evidence": [
+            "On bell: A becomes D; B becomes A; C becomes C; D becomes B.",
+            "On whistle: D becomes D; A becomes B; B becomes C; C becomes A."
+          ]
+        },
+        "status": "answered",
+        "source_open": true,
+        "artifact_bytes": 428,
+        "seconds": 8.225000055972487e-05
+      }
+    ]
+  },
   "first": {
     "revision": "634c0cda60f71118702a913414ef2d687e896fd726e15521695ba4622c36eaf1",
     "parent": null,
     "artifact_bytes": 520,
-    "seconds": 0.0012740000020130537
+    "seconds": 0.0008640830019430723
   },
   "revised": {
     "revision": "cc78bd4788ac592ea3f354a1fcb80cf1a0129046038275c64cc35ee158113ae5",
     "parent": "634c0cda60f71118702a913414ef2d687e896fd726e15521695ba4622c36eaf1",
     "artifact_bytes": 633,
-    "seconds": 0.0012629580014618114
+    "seconds": 0.0009907089988701046
   },
   "paired": {
     "Ash": [
@@ -44,7 +130,7 @@
         "status": "answered",
         "source_open": true,
         "artifact_bytes": 520,
-        "seconds": 0.00033016700035659596
+        "seconds": 0.0002835000013874378
       },
       {
         "revision": "cc78bd4788ac592ea3f354a1fcb80cf1a0129046038275c64cc35ee158113ae5",
@@ -80,7 +166,7 @@
         "status": "answered",
         "source_open": true,
         "artifact_bytes": 633,
-        "seconds": 0.00010687499889172614
+        "seconds": 9.000000136438757e-05
       }
     ],
     "Birch": [
@@ -115,7 +201,7 @@
         "status": "answered",
         "source_open": true,
         "artifact_bytes": 520,
-        "seconds": 0.0003174580015183892
+        "seconds": 0.000270874999841908
       },
       {
         "revision": "cc78bd4788ac592ea3f354a1fcb80cf1a0129046038275c64cc35ee158113ae5",
@@ -148,7 +234,7 @@
         "status": "answered",
         "source_open": true,
         "artifact_bytes": 633,
-        "seconds": 7.558299694210291e-05
+        "seconds": 6.983300045249052e-05
       }
     ]
   },
@@ -186,7 +272,7 @@
     "status": "answered",
     "source_open": true,
     "artifact_bytes": 633,
-    "seconds": 0.00027354099802323617
+    "seconds": 0.00026354199872002937
   },
   "unsupported": {
     "revision": "cc78bd4788ac592ea3f354a1fcb80cf1a0129046038275c64cc35ee158113ae5",
@@ -195,7 +281,7 @@
     "status": "unsupported",
     "source_open": true,
     "artifact_bytes": 633,
-    "seconds": 0.00022499999977299012
+    "seconds": 0.00021804100106237456
   },
   "git": {
     "id": "git-77",
@@ -215,14 +301,14 @@
         "query": "367abc140069e5799bdab23e40568e6693fae2cd^1:press.txt",
         "actual": "D",
         "reference": "D",
-        "seconds": 0.008544709002308082,
+        "seconds": 0.008988541998405708,
         "installed": {
           "revision": "367abc140069e5799bdab23e40568e6693fae2cd",
           "parent": "a224e06ace536e2a4628b492e1f7b6a523835037",
           "rank": 1,
           "path": "press.txt",
           "content": "D\n",
-          "seconds": 0.016195457999856444
+          "seconds": 0.016799041997728636
         }
       },
       {
@@ -235,14 +321,14 @@
         "query": "367abc140069e5799bdab23e40568e6693fae2cd^1:oven.txt",
         "actual": "F",
         "reference": "F",
-        "seconds": 0.00821820800047135,
+        "seconds": 0.011594916999456473,
         "installed": {
           "revision": "367abc140069e5799bdab23e40568e6693fae2cd",
           "parent": "a224e06ace536e2a4628b492e1f7b6a523835037",
           "rank": 1,
           "path": "oven.txt",
           "content": "F\n",
-          "seconds": 0.015453500000148779
+          "seconds": 0.014457958001003135
         }
       },
       {
@@ -255,14 +341,14 @@
         "query": "367abc140069e5799bdab23e40568e6693fae2cd^2:press.txt",
         "actual": "B",
         "reference": "B",
-        "seconds": 0.00878720900072949,
+        "seconds": 0.012773250000464031,
         "installed": {
           "revision": "367abc140069e5799bdab23e40568e6693fae2cd",
           "parent": "38590db153e9ea9db3a78cd26fce33c8ea9947c8",
           "rank": 2,
           "path": "press.txt",
           "content": "B\n",
-          "seconds": 0.016601499999524094
+          "seconds": 0.014001458999700844
         }
       },
       {
@@ -275,14 +361,14 @@
         "query": "367abc140069e5799bdab23e40568e6693fae2cd^2:oven.txt",
         "actual": "F",
         "reference": "F",
-        "seconds": 0.008804375000181608,
+        "seconds": 0.017726333000609884,
         "installed": {
           "revision": "367abc140069e5799bdab23e40568e6693fae2cd",
           "parent": "38590db153e9ea9db3a78cd26fce33c8ea9947c8",
           "rank": 2,
           "path": "oven.txt",
           "content": "F\n",
-          "seconds": 0.017141833999630762
+          "seconds": 0.015056292002554983
         }
       },
       {
@@ -295,14 +381,14 @@
         "query": "13cf26a4d87e369cf674eeff03803b58cbaf38bc^1:press.txt",
         "actual": "B",
         "reference": "B",
-        "seconds": 0.00821262499812292,
+        "seconds": 0.009902916997816646,
         "installed": {
           "revision": "13cf26a4d87e369cf674eeff03803b58cbaf38bc",
           "parent": "38590db153e9ea9db3a78cd26fce33c8ea9947c8",
           "rank": 1,
           "path": "press.txt",
           "content": "B\n",
-          "seconds": 0.019435582998994505
+          "seconds": 0.015251624998199986
         }
       },
       {
@@ -315,14 +401,14 @@
         "query": "13cf26a4d87e369cf674eeff03803b58cbaf38bc^1:oven.txt",
         "actual": "F",
         "reference": "F",
-        "seconds": 0.008719542001927039,
+        "seconds": 0.010050916000182042,
         "installed": {
           "revision": "13cf26a4d87e369cf674eeff03803b58cbaf38bc",
           "parent": "38590db153e9ea9db3a78cd26fce33c8ea9947c8",
           "rank": 1,
           "path": "oven.txt",
           "content": "F\n",
-          "seconds": 0.01723058299830882
+          "seconds": 0.014985791000071913
         }
       },
       {
@@ -335,14 +421,14 @@
         "query": "13cf26a4d87e369cf674eeff03803b58cbaf38bc^2:press.txt",
         "actual": "D",
         "reference": "D",
-        "seconds": 0.009709750000183703,
+        "seconds": 0.009819082999456441,
         "installed": {
           "revision": "13cf26a4d87e369cf674eeff03803b58cbaf38bc",
           "parent": "a224e06ace536e2a4628b492e1f7b6a523835037",
           "rank": 2,
           "path": "press.txt",
           "content": "D\n",
-          "seconds": 0.017737416001182282
+          "seconds": 0.015701915999670746
         }
       },
       {
@@ -355,14 +441,14 @@
         "query": "13cf26a4d87e369cf674eeff03803b58cbaf38bc^2:oven.txt",
         "actual": "F",
         "reference": "F",
-        "seconds": 0.00885441699938383,
+        "seconds": 0.009400374998222105,
         "installed": {
           "revision": "13cf26a4d87e369cf674eeff03803b58cbaf38bc",
           "parent": "a224e06ace536e2a4628b492e1f7b6a523835037",
           "rank": 2,
           "path": "oven.txt",
           "content": "F\n",
-          "seconds": 0.016464917000121204
+          "seconds": 0.015045125001051929
         }
       }
     ]

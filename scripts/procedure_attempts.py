@@ -11,9 +11,8 @@ from scripts.loopqwen_n1 import exemplars
 from scripts.middle_depth_budget import worker
 from scripts.routing_successor import decode, install
 from scripts.routing_successor_data import generate, rows, score
-from scripts.procedure_routing import OUT
+from scripts.procedure_layout import ROOT, OUT
 
-ROOT = Path("research/diagnostics/procedure")
 BUDGET = {"procedure": read(ROOT / "pilot.json")["native_worker_seconds_max"]}
 
 

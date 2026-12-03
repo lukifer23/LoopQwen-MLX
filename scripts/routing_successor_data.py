@@ -1,13 +1,10 @@
 """Independent full-history routing worlds and strict final-line/trace scoring."""
 
-import copy
 import json
 import random
 import re
 from pathlib import Path
-from loopqwen.v3 import corpus, diagset, native, render, worlds
-from scripts.loopqwen_n1 import exemplars
-from scripts.native_handoff_panel import identity
+from loopqwen.v3 import corpus, render, worlds
 
 ROOT = Path("research/diagnostics/routing-successor")
 OUT = Path("docs/measurements/routing-successor")
@@ -46,6 +43,8 @@ def reversal(inst, rng):
 
 
 def generate(tag, depth, count, banned):
+    from scripts.native_handoff_panel import identity
+
     rows = []
     rng = random.Random(f"r1-A12-{tag}-{depth}")
     for i in range(count):
@@ -84,6 +83,8 @@ def generate(tag, depth, count, banned):
 
 
 def main():
+    from loopqwen.v3 import diagset
+
     ROOT.mkdir(parents=True, exist_ok=True)
     banned, _ = diagset.prior_groups_and_effective()
     for tag, count in [

@@ -1,9 +1,13 @@
-"""Two editable, independently sampled three-state transitions in a local rulebook."""
+"""Execute and generate local signal rulebooks with independently editable transitions."""
 
 from itertools import product
 import random
 import re
 
+INTRO = (
+    "This workshop defines its own signals. Each signal changes the current station. "
+    "The latest rule for a signal supersedes its previous rule."
+)
 STATES = ("A", "B", "C")
 WORDS = (
     "amber",
@@ -51,6 +55,33 @@ def execute(doc, start, operations):
     return path
 
 
+def answer(document, question):
+    lines = document.splitlines()
+    if (
+        not lines
+        or lines[0] != INTRO
+        or any(not line.startswith("On ") for line in lines[1:])
+    ):
+        return None
+    match = re.fullmatch(
+        r"Start at ([A-H])\. Apply (\w+(?: then \w+)*)\. Where do you finish\?(?:\nFINAL:)?",
+        question.strip(),
+    )
+    if not match:
+        return None
+    operations = match[2].split(" then ")
+    try:
+        path = execute(document, match[1], operations)
+    except (ValueError, KeyError):
+        return None
+    latest = {line.split()[1].removesuffix(":"): line for line in lines[1:]}
+    return dict(
+        value=path[-1],
+        path=path,
+        evidence=[latest[k] for k in dict.fromkeys(operations)],
+    )
+
+
 def world(split, index, depth, states=STATES):
     n = len(states)
     rng = random.Random(f"p2/{split}/{index}")
@@ -67,10 +98,7 @@ def world(split, index, depth, states=STATES):
         entries = [f"{states[k]} becomes {table[k]}" for k in inputs[j]]
         return f"On {names[j]}: " + "; ".join(entries) + ".\n"
 
-    original = (
-        "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\n"
-        + "".join(line(j, tables[j]) for j in order)
-    )
+    original = INTRO + "\n" + "".join(line(j, tables[j]) for j in order)
     docs = [original, original + line(target, changes[target])]
     # Source is frozen first. Enroll one changed and one preserved future request.
     forks = {True: [], False: []}

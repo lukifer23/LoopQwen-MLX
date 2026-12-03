@@ -96,7 +96,7 @@ def train(f, arm, horizon, guard, *, seed=None, time_target=None):
         else ("rules-fit" if seed is None else f"rules-fit-{seed}")
     )
     stats = []
-    while step < horizon:
+    while step < horizon and (time_target is None or seconds < time_target):
         w = items[step % len(items)]
         rng = random.Random(
             f"rule-use-{step}" if seed is None else f"rule-use-{seed}-{step}"
@@ -163,8 +163,8 @@ def train(f, arm, horizon, guard, *, seed=None, time_target=None):
             break
 
 
-def evaluate(f, arm, panel, guard):
-    w = 2 if arm == "w2" else 1
+def evaluate(f, arm, panel, guard, *, schedule=None):
+    w, r = schedule if schedule is not None else (2 if arm == "w2" else 1, 1)
     f.text.eval()
     rows = []
     for item in read(ROOT / ("rules-" + panel + ".json")):
@@ -176,7 +176,7 @@ def evaluate(f, arm, panel, guard):
             upfront = time.perf_counter() - start
             for q, question in enumerate(item["questions"]):
                 pred = ask(
-                    f.text, f.tokenizer, cache, w, 1, f.tokenizer.encode(question)
+                    f.text, f.tokenizer, cache, w, r, f.tokenizer.encode(question)
                 )
                 gold = item["answers"][e][q]
                 results.append(

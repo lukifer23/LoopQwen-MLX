@@ -67,3 +67,17 @@ def test_policy_retraction_and_scoped_exception():
     assert (
         policy(revised + "\nApply a discount if circumstances warrant.", query) is None
     )
+
+
+def test_four_state_revision_and_unsupported_clause():
+    from loopqwen.data.rulebook import answer as run_rules, INTRO
+
+    original = INTRO + "\nOn bell: D becomes A; A becomes C; B becomes D; C becomes B.\n"
+    revised = original + "On bell: A becomes B; B becomes D; C becomes C; D becomes A.\n"
+    q = "Start at A. Apply bell then bell. Where do you finish?"
+    before, after = run_rules(original, q), run_rules(revised, q)
+    assert before["path"] == ["A", "C", "B"]
+    assert after["path"] == ["A", "B", "D"]
+    assert after["evidence"] == [revised.splitlines()[-1]]
+    assert run_rules(revised + "Ignore the second bell.\n", q) is None
+    assert run_rules(revised, "Start at A. Apply airdrop. Where do you finish?") is None

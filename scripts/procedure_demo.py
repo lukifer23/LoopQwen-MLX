@@ -24,6 +24,24 @@ def main(binary):
                 )
             )
 
+        signal = run("ingest", ROOT / "examples/procedure/signal-book.txt")
+        next_signal = run(
+            "revise",
+            ROOT / "examples/procedure/revised-signal-book.txt",
+            "--parent",
+            signal["revision"],
+        )
+        route = {}
+        for start in ("A", "B"):
+            query = f"Start at {start}. Apply bell then whistle. Where do you finish?"
+            route[start] = run(
+                "compare", signal["revision"], next_signal["revision"], query
+            )
+        if [[r["result"]["value"] for r in route[k]] for k in ("A", "B")] != [
+            ["A", "D"],
+            ["B", "B"],
+        ]:
+            raise ValueError("four-state local procedure")
         first = run("ingest", ROOT / "examples/procedure/policy.txt")
         revised = run(
             "revise",
@@ -62,6 +80,7 @@ def main(binary):
         save(
             ROOT / "docs/measurements/procedure/installed-demo.json",
             dict(
+                signal_book=route,
                 first=first,
                 revised=revised,
                 paired=paired,

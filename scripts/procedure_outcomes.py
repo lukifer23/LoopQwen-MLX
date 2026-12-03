@@ -4,21 +4,45 @@ from collections import defaultdict
 import math
 import numpy as np
 from loopqwen.io import read, save
-from scripts.procedure_attempts import OUT
+from scripts.procedure_layout import OUT
 
 
 def summarize(groups):
     rows = [x for world in groups.values() for x in world]
     valid = [x for x in rows if "pick" in x]
+    structured = [x for x in rows if "malformed" in x]
+    delivered = [x for x in rows if "delivered" in x]
+    query_seconds = sum(x.get("seconds", 0) for x in rows)
+    startup = sum(
+        x.get("write_seconds", 0)
+        for x in rows
+        if x.get("query", x.get("question")) == 0
+    )
+    total = query_seconds + startup
     return dict(
         worlds=len(groups),
         complete=sum(all(x["correct"] for x in g) for g in groups.values()),
         correct=sum(x["correct"] for x in rows),
         answers=len(rows),
-        malformed=sum(x["pick"] is None for x in valid) if valid else None,
-        abstained=sum(x["pick"] == "unknown" for x in valid) if valid else None,
+        malformed=sum(x["pick"] is None for x in valid)
+        if valid
+        else (sum(x["malformed"] for x in structured) if structured else None),
+        abstained=sum(x["pick"] == "unknown" for x in valid)
+        if valid
+        else (
+            sum(x["delivered"].strip().lower() == "unknown" for x in delivered)
+            if delivered
+            else None
+        ),
         capped=sum(x.get("stop") == "length" for x in rows),
-        seconds=sum(x.get("seconds", 0) for x in rows),
+        query_seconds=query_seconds,
+        write_seconds=startup,
+        seconds=total,
+        correct_jobs_per_minute=60
+        * sum(all(x["correct"] for x in g) for g in groups.values())
+        / total
+        if total
+        else None,
     )
 
 
@@ -70,7 +94,12 @@ def collect():
             paired=paired(*groups), twin=summarize(groups[1])
         )
     report["material_edits"] = dict(by_fit=seed_results, combined=paired(*pooled))
-    for source in ("rules-eval", "rules-eval-71093", "four-state"):
+    for source in (
+        "rules-eval",
+        "rules-eval-71093",
+        "four-state",
+        "shared-confirmation",
+    ):
         books = {
             p.stem: {r["id"]: r for r in read(p)}
             for p in sorted((OUT / source).glob("*.json"))
@@ -82,6 +111,8 @@ def collect():
             ("all", {1, 2, 3}),
             ("trained_depth", {1, 2}),
             ("unseen_depth", {3}),
+            ("one_operation", {1}),
+            ("two_operations", {2}),
         ):
             groups = {
                 arm: {k: v["results"] for k, v in rows.items() if v["depth"] in depth}
@@ -94,6 +125,16 @@ def collect():
                 loop_vs_initial=paired(groups["w2"], groups["r1"]),
                 loop_vs_base=paired(groups["w2"], groups["base"]),
             )
+            if {"k1-seed71093", "w2-seed71093"}.issubset(groups):
+                primary[label]["replication_k1_vs_initial"] = paired(
+                    groups["k1-seed71093"], groups["r1"]
+                )
+                primary[label]["replication_loop_vs_initial"] = paired(
+                    groups["w2-seed71093"], groups["r1"]
+                )
+                primary[label]["replication_vs_twin"] = paired(
+                    groups["w2-seed71093"], groups["k1-seed71093"]
+                )
         report[source] = primary
     dev = read(OUT / "rules-dev" / "k1-400.json")
     other = read(OUT / "rules-dev" / "w2-400.json")
@@ -107,14 +148,17 @@ def collect():
         pilot_worlds=len(dev),
         sample_sd=float(pilot.std(ddof=1)),
         approximate_n_for_5pp_at_80pct_power=math.ceil(
-            (2.80 * pilot.std(ddof=1) / 0.05) ** 2
+            (2.80 / 0.05) ** 2
+            * (pilot.var(ddof=1) if pilot.any() else 1 - 0.025 ** (1 / len(pilot)))
         ),
-        note="Normal approximation for independent worlds, pilot variance measured at 400 steps. Fixed budget 64 worlds per fit.",
+        degenerate_pilot=not bool(pilot.any()),
+        note="Normal approximation for independent worlds. If no discordances at 400 updates, bound variance using the exact 95% upper discordance bound. The initial 64 worlds per fit are below this quantity. The subsequent cohort enrolls 360.",
     )
     for domain in (
         "git-holdout",
         "nested-sql",
         "reading",
+        "longmem",
         "policy-jobs",
         "tool-boundaries",
         "prompt-calibration",
@@ -137,6 +181,14 @@ def collect():
                 world = x.get("world", x.get("id", x.get("source")))
                 if world is None:
                     raise ValueError((domain, list(x)))
+                if domain == "tool-boundaries":
+                    x = dict(
+                        x,
+                        seconds=x["prediction"]["seconds"]
+                        + (x["call"] or {}).get("seconds", 0),
+                        stop=x["prediction"]["stop"],
+                        delivered=x["prediction"]["delivered"],
+                    )
                 if domain == "policy-jobs":
                     x = dict(x, correct=x["complete"])
                 grouped[mode][world].append(x)

@@ -1,6 +1,6 @@
 # Local results on Apple M3 Pro
 
-The new procedure-learning pilot trained matched one- and two-visit adapters. All schedules solved 0/32 complete material-edit groups. On fresh routing requests, checking a complete proposed path rescued four errors and spoiled zero short answers. The earlier native-state recall result remains supported. [Current procedure experiment and artifacts](PROCEDURE.md)
+**Procedure acquisition and revision.** On a fresh 64-world rulebook cohort, the trained W2/R1 writer solved all 16 one-operation changed-and-stable groups and only one of 48 composed groups. The matched one-pass student solved 15 and one. Untouched Base solved one and one. The typed executor solved all 64. The ordinary and recurrent students both learned one-step rules, while the measured difference between them was one group. Both failed the eight-valued dial instrument across two fit seeds. [Measurements and restore commands](PROCEDURE.md)
 
 **Memory pilot paused at the owner’s request.** The last verified optimizer checkpoints are mixed carry at 1,850/5,000 updates and the full-cache twin at 1,750/5,000. Both adapter releases are from the same 1,750-update horizon. The six-fact confirmation and ordinary-retention panels remain sealed. The only matched development check at step 1,000 gave both arms 4/4 full-cache and 0/4 state-only. The acquisition question remains open. [Checkpoint identities, cost and resume command](PAIRED_SUCCESSOR.md#owner-requested-pause)
 

@@ -81,7 +81,7 @@ done
 
 A fresh virtual environment installed the built wheel and ran the executable policy CLI from outside the checkout. Its Ash cap fell from $14,700 to $14,300, changing a $14,500 offer to decline. Birch kept its $14,700 cap and accepted. A question about an unspecified departure returned unsupported. Each answer identifies its immutable source revision and supporting clauses. [Installed transcript](measurements/procedure/installed-demo.json) · [Sample documents](../examples/procedure)
 
-For a researcher-supplied text file, ingest the UTF-8 document, then ask a natural-language question with `--reader bm25-base`. This source-open path stores and charges the source plus an SQLite FTS5 index. The executable reader accepts the explicit policy and dial grammars in the examples. For source-closed prediction use `loopqwen procedure write-bank BANK DOCUMENT --weights WEIGHTS --base BASE` and, from a fresh process, `loopqwen procedure read-bank BANK QUESTION --weights WEIGHTS --base BASE`. It returns generated text and costs. No source citation accompanies a closed bank.
+For a researcher-supplied text file, ingest the UTF-8 document, then ask a natural-language question with `--reader bm25-base`. This source-open path stores and charges the source plus an SQLite FTS5 index. The executable reader accepts the explicit policy, dial and editable signal rulebook grammars. For source-closed prediction use `loopqwen procedure write-bank BANK DOCUMENT --weights WEIGHTS --base BASE` and, from a fresh process, `loopqwen procedure read-bank BANK QUESTION --weights WEIGHTS --base BASE`. It returns generated text and costs. No source citation accompanies a closed bank.
 
 ## Mixed-stream conversion
 
@@ -122,3 +122,42 @@ Run the following additional commands after materializing the registered cohorts
 .venv/bin/loopqwen procedure write-state state.safetensors document.txt --depth 2 --weights adapters/procedure-p1/recurrent-192.safetensors --base exports/standalone-middle-576/base
 .venv/bin/loopqwen procedure read-state state.safetensors 'Where does Oak finish?' --depth 1 --weights adapters/procedure-p1/recurrent-192.safetensors --base exports/standalone-middle-576/base
 ```
+
+## What supervised local rules changed
+
+Each workshop rulebook assigns two freshly named signals independent permutations of A, B and C. The final clause changes one mapping. Both questions arrive after writing, one chosen to change and one chosen to stay. A text interpreter and an indexed transition reference agree on every intermediate step. Both students start at precisely the published R1 K1 delta. They see 1,200 distinct pairs of rendered source editions. One quarter of training requests require the verified sequence of visited stations. The evaluation requests only a final letter. Equal table pairs can occur across the three-state split because only 36 ordered permutation pairs exist. A second transfer family uses a four-symbol alphabet that appears in no training procedure.
+
+| Open development complete /32 | 400 updates | 800 | 1,200 |
+|---|---:|---:|---:|
+| Ordinary K1 | 1 | 12 | 16 |
+| W2/R1 | 1 | 13 | 16 |
+
+The first evaluation cohort contains 16 new one-operation worlds, 16 two-operation worlds and 32 three-operation worlds. K1 solved 15, 1 and 0 complete groups. W2/R1 solved 16, 0 and 1. Their starting checkpoint solved 2, 0 and 2. Untouched Base solved 1, 0 and 1. W2/R1 rescued two and spoiled one versus K1, an overall gain of 1.56 points with paired 95% bootstrap interval −3.13 to +7.81. A program using only the last named operation solved 20/64. Ignoring the amendment delivered 192/256 individual answers and failed all 64 groups. The complete-group requirement distinguishes copying an old procedure from selectively updating it. [Raw rulebook continuations](measurements/procedure/rules-eval) · [Training curve](measurements/procedure/rules-dev) · [Shortcut and edit scores](measurements/procedure/rule-behavior.json)
+
+On the compact paired bank, a query-name-conditioned linear diagnostic got the initial setting right for 29/256 requests and the consequence right for 25/256. A zero-feature control using the same trained readout got 40 and 34. Neither readout demonstrated accessible settings on new sources. This localizes an interface bottleneck while leaving nonlinear encodings possible. On one real material revision, gradients from the vocabulary, changed-pair hinge and unchanged-pair KL had weighted L2 norms 1.824, 1.089 and 0.0252. The change objective supplied substantial gradient to the writer. [Readout predictions and gradient norms](measurements/procedure/bank-diagnosis.json)
+
+The abbreviated GNU Make and Tar passage intervention used six editions from two actual manuals. Supplying operands or a verified answer under the thinking prompt yielded no strict numeric deliveries within the 192-token budget for Base, ordinary or mixed conversion. Using a short completion with a live calculator changed the result. Base delivered 1/6 on its own retrieved evidence and 6/6 with the verified calculator call. Changing that return by one dropped it to 0/6. The ordinary conversion went from 1/6 to 4/6 and then 0/6. The evidence and operation bottlenecks are distinguishable from the ability to deliver a short, already computed result. [Capped reasoning traces](measurements/procedure/manual-intervention) · [Live calls, operands, returns and final responses](measurements/procedure/tool-boundaries)
+
+The 400-update pilot had zero discordant paired groups. Treating that variance estimate as zero would suggest an empty evaluation. Substituting the exact two-sided 95% upper bound on discordance in a normal 80%-power, five-point calculation gives 342 worlds. A later shared-acquisition test enrolled 360 distinct worlds, 120 at each depth. It freezes the prompt, both fits, hardware, endpoint, scorer, resource exclusions and executable comparator before decoding. Its depth-specific intervals are wider than its pooled contrast. [Registration](../research/diagnostics/procedure/shared-confirmation.json) · [Frozen input hash](../research/diagnostics/procedure/rules-confirmation-sha.json)
+
+The smaller public-reading panel takes eight first eligible HotpotQA validation bridge questions. Base delivered 4/8 with BM25 and 4/8 with the annotated supporting passages. Both mixed-stream trained checkpoints delivered 0/8 under both conditions. All three delivered 0/8 after removing the evidence. This is a material counterexample to interpreting the 48-item choice score as general retention. The capped generation protocol, alternative strict grader, and eight items preclude an official benchmark comparison. [Raw answers and retrieved token counts](measurements/procedure/reading) · [Source and license](../research/licenses/HOTPOTQA-NOTICE.txt)
+
+### Installed examples
+
+`examples/procedure/signal-book.txt` is a handwritten four-station rulebook with two named signals. The revision changes one signal. Starting at A, applying bell then whistle changes the final station from A to D. Starting at B with the same operations still ends at B. Both calls return the actual intermediate stations and the stored operative clauses. This fixture was written independently of the training generator. The two-minute demo also exercises ordered Git parents and a purchasing policy, and shows the response to a request outside the supported grammar.
+
+```sh
+uv sync --frozen --all-groups
+uv build --wheel --out-dir outputs/procedure-wheel
+uv venv --python 3.12 outputs/procedure-demo-env
+uv export --frozen --no-dev --no-emit-project -o outputs/procedure-wheel/requirements.txt
+uv pip sync --python outputs/procedure-demo-env/bin/python outputs/procedure-wheel/requirements.txt
+uv pip install --no-deps --python outputs/procedure-demo-env/bin/python outputs/procedure-wheel/loopqwen-0.1.0-py3-none-any.whl
+.venv/bin/python -m scripts.procedure_demo --binary outputs/procedure-demo-env/bin/loopqwen
+```
+
+The stored-record analysis works without MLX. From a checkout with Python, NumPy and Matplotlib, run `python -m scripts.procedure_routing`, `python -m scripts.procedure_report`, `python -m scripts.procedure_rule_checks`, `python -m scripts.procedure_outcomes` and `python -m scripts.procedure_frontier`. The native fits, timing and generated predictions require the registered Mac and model export. [Demo transcript](measurements/procedure/installed-demo.json) · [Wheel and dependency identity](measurements/procedure/installed-wheel.json)
+
+The installed hybrid CLI wrote 22,692,349 bytes at W1 and 26,474,433 at W2 for the same source. Each producer exited. Eight independent reader processes matched every enrolled generated token across the four schedules and two future questions. All 248,320 next-token logits were exactly equal after serializing and restoring each qualified in-memory cache. Chunked and tokenwise recomputation earlier exhibited finite BF16 numerical differences. The separately installed compact reader rejected a stale digest and delivered identical token IDs after an unrelated file with the evidence basename was replaced. [Installed schedule checks](measurements/procedure/installed-depth.json) · [All-logit restoration](measurements/procedure/restored-logits.json) · [Compact producer and consumer](measurements/procedure/installed-bank.json)
+
+The 4-bit 4B instruction model restored from the project's pinned upstream digest. Under its 48-token native instruction allowance it delivered 14/16 new facts and exhausted the output budget on 16/16 policy questions. Calibrating an explicit output-format instruction on independent policy examples moved it from 0/16 on the plain instruction template to 12/16 on a separate four-world sensitivity panel. The 0.8B instruction model moved from 0/16 to 4/16. Base got 12/16 with either the formatted instruction or plain completion. Ordinary conversion got 12/16 only under plain completion. These are prompt-sensitive, small practical comparisons. [Pinned checkpoint predictions](measurements/procedure/transfer) · [Calibration and common-prompt results](measurements/procedure/prompt-calibration)

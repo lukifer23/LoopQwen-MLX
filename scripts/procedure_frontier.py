@@ -7,7 +7,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from loopqwen.io import read, save
-from scripts.procedure_attempts import OUT
+from scripts.procedure_layout import OUT
 from scripts.procedure_report import FIG, bank_results
 
 
@@ -128,37 +128,64 @@ def serving():
 def interventions():
     banks = bank_results()
     labels = ["own", "donor", "zero", "permute", "unrelated"]
-    fig, axes = plt.subplots(1, 2, figsize=(9, 3.7))
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.6))
     x = np.arange(len(labels))
-    for i, arm in enumerate(("answer", "paired")):
-        axes[0].bar(
-            x + (i - 0.5) * 0.36,
+    for i, arm in enumerate(("answer", "paired", "basis-paired")):
+        axes[1].bar(
+            x + (i - 1) * 0.25,
             [banks[arm][m]["correct"] / banks[arm][m]["n"] for m in labels],
-            0.36,
+            0.25,
+            label=arm,
+        )
+    axes[1].set(
+        xticks=x,
+        xticklabels=labels,
+        ylabel="Fraction correct, 64 answers",
+        ylim=(0, 1),
+        title="Saved bank",
+    )
+    axes[1].tick_params(axis="x", rotation=24)
+    axes[1].legend(fontsize=7)
+    rules = read(OUT / "rule-behavior.json")["evaluation"]["models"]
+    for i, arm in enumerate(("r1", "k1", "w2")):
+        buckets = ["affected", "unchanged"]
+        axes[0].bar(
+            np.arange(2) + (i - 1) * 0.25,
+            [rules[arm][k]["both_correct"] / rules[arm][k]["pairs"] for k in buckets],
+            0.25,
             label=arm,
         )
     axes[0].set(
-        xticks=x, xticklabels=labels, ylabel="Correct / 64 answers", ylim=(0, 1)
+        xticks=[0, 1],
+        xticklabels=["affected", "unchanged"],
+        ylim=(0, 1),
+        ylabel="Both editions correct, 64 pairs",
+        title="Source clause edit",
     )
-    axes[0].tick_params(axis="x", rotation=20)
-    axes[0].legend(fontsize=8)
-    stages = ["passage", "operands", "return", "wrong-return"]
+    axes[0].legend(fontsize=7)
+    stages = [
+        "retrieval",
+        "gold-passage",
+        "gold-operands",
+        "verified-call",
+        "wrong-return",
+    ]
     for i, arm in enumerate(("base", "conversion-ordinary", "conversion-mix")):
-        rows = read(OUT / "manual-intervention" / (arm + ".json"))["rows"]
-        ys = [
-            sum(r["correct"] for r in rows if r["stage"] == s)
-            / sum(r["stage"] == s for r in rows)
-            for s in stages
-        ]
-        axes[1].plot(range(4), ys, marker=["o", "+", "x"][i], label=arm)
-    axes[1].set(
-        xticks=range(4),
-        xticklabels=stages,
-        ylim=(-0.05, 1),
-        ylabel="Correct / 6 manual editions",
+        path = OUT / "tool-boundaries" / (arm + ".json")
+        if not path.exists():
+            continue
+        rows = read(path)["rows"]
+        ys = [np.mean([r["correct"] for r in rows if r["mode"] == k]) for k in stages]
+        axes[2].plot(range(len(stages)), ys, marker=["o", "+", "x"][i], label=arm)
+    axes[2].set(
+        xticks=range(len(stages)),
+        xticklabels=["retrieved", "passage", "operands", "true return", "false return"],
+        ylim=(-0.04, 1.04),
+        ylabel="Fraction correct, 6 editions",
+        title="Tool intervention",
     )
-    axes[1].tick_params(axis="x", rotation=20)
-    axes[1].legend(fontsize=8)
+    axes[2].tick_params(axis="x", rotation=28)
+    axes[2].legend(fontsize=7)
     fig.tight_layout()
     fig.savefig(FIG / "interventions.pdf")
     plt.close(fig)

@@ -20,15 +20,7 @@ def run():
         model(f, "k1")
         store = Store(root=STORE)
         line = "p2/rules-k1-time"
-        generations = store.generations(line)
-        if (
-            not generations
-            or read(OUT / "rules-fit-time" / f"k1-{generations[0]['step']}.json")[
-                "seconds"
-            ]
-            < target
-        ):
-            train(f, "k1", parent["step"] * 2, guard, time_target=target)
+        train(f, "k1", parent["step"] * 2, guard, time_target=target)
         generation = store.generations(line)[0]
         with tempfile.TemporaryDirectory() as scratch:
             p = Path(scratch) / "generation"

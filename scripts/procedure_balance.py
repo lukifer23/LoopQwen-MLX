@@ -4,7 +4,7 @@ from collections import Counter
 from itertools import product
 from loopqwen.data.procedure import HEADER, VALUES, execute
 from loopqwen.io import save
-from scripts.procedure_attempts import OUT, ROOT
+from scripts.procedure_layout import OUT, ROOT
 
 
 def main():

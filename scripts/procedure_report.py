@@ -4,8 +4,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import numpy as np
 from loopqwen.io import read, save
-from scripts.procedure_attempts import ROOT, OUT
-from scripts.procedure_fit import SCHEDULES
+from scripts.procedure_layout import ROOT, OUT
+from scripts.procedure_layout import SCHEDULES
 
 FIG = Path("paper/procedure")
 

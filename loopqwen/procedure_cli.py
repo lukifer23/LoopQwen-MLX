@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 
 from .data.procedure import HEADER, execute
+from .data import rulebook
 
 
 def add_commands(parser):
@@ -215,6 +216,8 @@ def answer(store, revision, question):
                 value=value,
                 evidence=[s for s in doc.splitlines() if s.startswith(key + ": ")],
             )
+    elif doc.startswith(rulebook.INTRO):
+        result = rulebook.answer(doc, question)
     else:
         result = policy(doc, question)
     return dict(
