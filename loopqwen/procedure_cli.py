@@ -83,6 +83,11 @@ def add_commands(parser):
             help="Trained eight-bit generalist release. The chat reader uses ordinary BF16 Base when omitted",
         )
         action.add_argument(
+            "--calculator",
+            action="store_true",
+            help="Execute the chat reader's completed calculate action against its generated operands",
+        )
+        action.add_argument(
             "--check-equation",
             action="store_true",
             help="Recompute the chat reader's explicit arithmetic when it matches a scalar reply",
@@ -313,11 +318,12 @@ def run(args):
     )
     reader = getattr(args, "reader", "executable")
     if reader != "generalist-chat" and (
-        getattr(args, "check_equation", False)
+        getattr(args, "calculator", False)
+        or getattr(args, "check_equation", False)
         or getattr(args, "max_tokens", None) is not None
     ):
         raise ValueError(
-            "--check-equation and --max-tokens apply to the generalist chat reader"
+            "--calculator, --check-equation and --max-tokens apply to the generalist chat reader"
         )
     if reader == "generalist-chat":
         from .procedure_generalist import chat_revisions
@@ -329,6 +335,7 @@ def run(args):
             args.weights,
             384 if args.max_tokens is None else args.max_tokens,
             args.check_equation,
+            calculator=getattr(args, "calculator", False),
         )
     elif reader == "generalist":
         from .procedure_generalist import read_revisions

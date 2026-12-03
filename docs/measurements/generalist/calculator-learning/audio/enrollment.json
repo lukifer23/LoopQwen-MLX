@@ -1,0 +1,61 @@
+{
+  "documents": [
+    {
+      "text_sha256": "ed37a867e35b7398a0f403fe71bc7dfaf34428acc5545b403d130f970e03e653",
+      "Marimba": {
+        "duration": "3.75",
+        "source": "d96ee43e1ebcdf13396877a220d191b75a5e27347354f82b70358e51f07975d4",
+        "export": "b090fd02fd9624574b876429b1eeaa05f371e5a7ef47758bdd7c609b87ee32ab",
+        "frames": 45000,
+        "rate": 12000
+      },
+      "Reed": {
+        "duration": "2.5",
+        "source": "089d379afcb090c5cff0947c6add9d7cdbf12a71b2d5d359d6b2c5f9a85431ee",
+        "export": "68bbb28cf42e38d02a12753b9218d916461e4e6e3ee16a27a9878efa0dbaeade",
+        "frames": 20000,
+        "rate": 8000
+      },
+      "answers": [
+        "3.75",
+        "2.5",
+        "NO"
+      ]
+    },
+    {
+      "text_sha256": "763a9f907620034fb8eb2be8431d2a247be7538a39bc23a18bc710f4b03ad645",
+      "Marimba": {
+        "duration": "3.25",
+        "source": "d96ee43e1ebcdf13396877a220d191b75a5e27347354f82b70358e51f07975d4",
+        "export": "116623714056465c39d137f326b875cd76a2818dacc7069df088a3c916f94aeb",
+        "frames": 39000,
+        "rate": 12000
+      },
+      "Reed": {
+        "duration": "2.5",
+        "source": "089d379afcb090c5cff0947c6add9d7cdbf12a71b2d5d359d6b2c5f9a85431ee",
+        "export": "68bbb28cf42e38d02a12753b9218d916461e4e6e3ee16a27a9878efa0dbaeade",
+        "frames": 20000,
+        "rate": 8000
+      },
+      "answers": [
+        "3.25",
+        "2.5",
+        "YES"
+      ]
+    }
+  ],
+  "questions": [
+    "How long is the exported Marimba ident in seconds? Return the number.",
+    "How long is the exported Reed ident in seconds? Return the number.",
+    "Does the exported Marimba ident fit the short slot? Answer YES or NO."
+  ],
+  "allowance": 192,
+  "actors": [
+    "base",
+    "preference-12031-2048-q8",
+    "calculator-scalar-12031-2048-q8",
+    "calculator-program-12031-2048-q8"
+  ],
+  "scope": "One authored audio work order. PCM input creation, trimming and duration measurement are actual executions. The model receives the written transfer log and the later question."
+}
