@@ -1,0 +1,48 @@
+[
+  {
+    "name": "warehouse-lease",
+    "source": "Invented warehouse commitments, created outside the report generator.",
+    "original": "Use this warehouse commitments exhibit as printed.\nObligation | total\nNoncancelable operating leases | $144\nPurchase obligations | $300\nOther obligations | $156\nTotal | $600",
+    "edit": [
+      "Noncancelable operating leases | $144",
+      "Noncancelable operating leases | $180"
+    ],
+    "questions": [
+      "What percentage of total contractual obligations is due to noncancelable operating leases? Give the numerical answer in percentage points.",
+      "What number appears in row \"Purchase obligations\" under \"total\"?"
+    ],
+    "expected": [
+      [
+        "24",
+        "30"
+      ],
+      [
+        "300",
+        "300"
+      ]
+    ]
+  },
+  {
+    "name": "dated-return",
+    "source": "FinQA DISCA/2008/page_141.pdf-4, with a constructed what-if edition. This measured failure was selected after evaluation.",
+    "original": "Use this what-if exhibit as printed.\n | september 18 2008 | september 30 2008 | december 31 2008\ndisca | $ 100.00 | $ 103.19 | $ 102.53\ndiscb | $ 100.00 | $ 105.54 | $ 78.53\ndisck | $ 100.00 | $ 88.50 | $ 83.69\ns&p 500 | $ 100.00 | $ 96.54 | $ 74.86\npeer group | $ 100.00 | $ 92.67 | $ 68.79",
+    "edit": [
+      "disca | $ 100.00 | $ 103.19 | $ 102.53",
+      "disca | $ 100.00 | $ 103.19 | $ 89.20"
+    ],
+    "questions": [
+      "what was the percentage cumulative total shareholder return on disca common stock from september 18 , 2008 to december 31 , 2008? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+      "What number appears in row \"peer group\" under \"september 30 2008\"?"
+    ],
+    "expected": [
+      [
+        "2.53",
+        "-10.8"
+      ],
+      [
+        "92.67",
+        "92.67"
+      ]
+    ]
+  }
+]

@@ -212,6 +212,41 @@ def ask(db, prompt):
     }
 
 
+def route_report(db, prompt):
+    """Try the single public table in a longer report without consulting source metadata."""
+    if "\n\n" not in prompt:
+        return None
+    document, question = prompt.rsplit("\n\n", 1)
+    blocks = []
+    active = []
+    for line in [*document.splitlines(), ""]:
+        if " | " in line:
+            active.append(line)
+        elif active:
+            blocks.append(active)
+            active = []
+    if len(blocks) != 1 or len(blocks[0]) < 2:
+        return None
+    text = "Use this exhibit as printed.\n" + "\n".join(blocks[0]) + "\n\n" + question
+    try:
+        result = ask(db, text)
+    except ValueError:
+        return None
+    if result["method"] not in {"executed", "named-cell"}:
+        return None
+    if result["method"] == "named-cell":
+        return {**result, "question_overlap": 1.0}
+    row = db.execute(
+        "SELECT plan FROM examples WHERE source=?", (result["source"],)
+    ).fetchone()
+    original = json.loads(row[0])["question"]
+    q = table_query(text)[1]
+    return {
+        **result,
+        "question_overlap": similarity(terms(q, q), terms(original, original)),
+    }
+
+
 def open_index(path):
     return sqlite3.connect(path.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
 

@@ -1,0 +1,278 @@
+{
+  "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-example-reader/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+  "wheel_sha256": "8daa8c1064360f06cd3210a7b98acd500766669e64f20ffbffcc57086c90a248",
+  "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+  "examples_sha256": "052b4fda992ef9464a3af7c3b8b4f82c2a73ed9d6c335b8873ed301f91ac1bba",
+  "results": {
+    "warehouse-lease": {
+      "source": "Invented warehouse commitments, created outside the report generator.",
+      "ingested": {
+        "revision": "f40cc328775a27dfb924e12d00c50e8769926be59b489322b002b70a1b9cbc7d",
+        "parent": null,
+        "artifact_bytes": 215,
+        "seconds": 0.0008508329992764629
+      },
+      "revised": {
+        "revision": "3b6057b121350da0e5765ab9c18afd34a50eb370d30de10d00a66b18ad9b6a3d",
+        "parent": "f40cc328775a27dfb924e12d00c50e8769926be59b489322b002b70a1b9cbc7d",
+        "artifact_bytes": 277,
+        "seconds": 0.0010469170010765083
+      },
+      "write_process_seconds": [
+        0.03170762499939883,
+        0.03272875000402564
+      ],
+      "checks": [
+        {
+          "question": "What percentage of total contractual obligations is due to noncancelable operating leases? Give the numerical answer in percentage points.",
+          "expected": [
+            "24",
+            "30"
+          ],
+          "result": [
+            {
+              "revision": "f40cc328775a27dfb924e12d00c50e8769926be59b489322b002b70a1b9cbc7d",
+              "artifact_bytes": 215,
+              "delivery": {
+                "method": "executed",
+                "answer": "24",
+                "source": "GRMN/2007/page_76.pdf-1",
+                "steps": [
+                  "(144) / (600)",
+                  "(r1) * (100)"
+                ],
+                "evidence": {
+                  "1,1": [
+                    "Noncancelable operating leases",
+                    "total",
+                    "$144"
+                  ],
+                  "4,1": [
+                    "Total",
+                    "total",
+                    "$600"
+                  ]
+                }
+              },
+              "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+              "index_bytes": 102400,
+              "training_examples_sha256": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+              "design_sha256": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+              "shared_index_open_and_hash_seconds": 0.0007044580052024685,
+              "restore_and_query_seconds": 0.000854874997457955
+            },
+            {
+              "revision": "3b6057b121350da0e5765ab9c18afd34a50eb370d30de10d00a66b18ad9b6a3d",
+              "artifact_bytes": 277,
+              "delivery": {
+                "method": "executed",
+                "answer": "30",
+                "source": "GRMN/2007/page_76.pdf-1",
+                "steps": [
+                  "(180) / (600)",
+                  "(r1) * (100)"
+                ],
+                "evidence": {
+                  "1,1": [
+                    "Noncancelable operating leases",
+                    "total",
+                    "$180"
+                  ],
+                  "4,1": [
+                    "Total",
+                    "total",
+                    "$600"
+                  ]
+                }
+              },
+              "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+              "index_bytes": 102400,
+              "training_examples_sha256": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+              "design_sha256": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+              "shared_index_open_and_hash_seconds": 0.0007044580052024685,
+              "restore_and_query_seconds": 0.0003443750028964132
+            }
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "fresh_process_seconds": 0.5214969169974211
+        },
+        {
+          "question": "What number appears in row \"Purchase obligations\" under \"total\"?",
+          "expected": [
+            "300",
+            "300"
+          ],
+          "result": [
+            {
+              "revision": "f40cc328775a27dfb924e12d00c50e8769926be59b489322b002b70a1b9cbc7d",
+              "artifact_bytes": 215,
+              "delivery": {
+                "method": "named-cell",
+                "answer": "$300"
+              },
+              "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+              "index_bytes": 102400,
+              "training_examples_sha256": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+              "design_sha256": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+              "shared_index_open_and_hash_seconds": 0.000540458997420501,
+              "restore_and_query_seconds": 0.00016454100114060566
+            },
+            {
+              "revision": "3b6057b121350da0e5765ab9c18afd34a50eb370d30de10d00a66b18ad9b6a3d",
+              "artifact_bytes": 277,
+              "delivery": {
+                "method": "named-cell",
+                "answer": "$300"
+              },
+              "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+              "index_bytes": 102400,
+              "training_examples_sha256": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+              "design_sha256": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+              "shared_index_open_and_hash_seconds": 0.000540458997420501,
+              "restore_and_query_seconds": 6.595799641218036e-05
+            }
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "fresh_process_seconds": 0.10453629199764691
+        }
+      ]
+    },
+    "dated-return": {
+      "source": "FinQA DISCA/2008/page_141.pdf-4, with a constructed what-if edition. This measured failure was selected after evaluation.",
+      "ingested": {
+        "revision": "d5c9811e8d21bc7a21171c37008123d670e9b359715c42b3502c33f55909ee1e",
+        "parent": null,
+        "artifact_bytes": 334,
+        "seconds": 0.0009067080027307384
+      },
+      "revised": {
+        "revision": "31ece6e240353ecc94a7c592534405a265bccba2951d04298c55fb827e73b5bb",
+        "parent": "d5c9811e8d21bc7a21171c37008123d670e9b359715c42b3502c33f55909ee1e",
+        "artifact_bytes": 395,
+        "seconds": 0.0009064159967238083
+      },
+      "write_process_seconds": [
+        0.03473808400303824,
+        0.03230325000185985
+      ],
+      "checks": [
+        {
+          "question": "what was the percentage cumulative total shareholder return on disca common stock from september 18 , 2008 to december 31 , 2008? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "expected": [
+            "2.53",
+            "-10.8"
+          ],
+          "result": [
+            {
+              "revision": "d5c9811e8d21bc7a21171c37008123d670e9b359715c42b3502c33f55909ee1e",
+              "artifact_bytes": 334,
+              "delivery": {
+                "method": "executed",
+                "answer": "0",
+                "source": "C/2015/page_314.pdf-1",
+                "steps": [
+                  "(100.00) - (100)",
+                  "(r1) / (100)",
+                  "(r2) * (100)"
+                ],
+                "evidence": {
+                  "1,1": [
+                    "disca",
+                    "september 18 2008",
+                    "$ 100.00"
+                  ]
+                }
+              },
+              "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+              "index_bytes": 102400,
+              "training_examples_sha256": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+              "design_sha256": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+              "shared_index_open_and_hash_seconds": 0.0008724590006750077,
+              "restore_and_query_seconds": 0.0010185419960180297
+            },
+            {
+              "revision": "31ece6e240353ecc94a7c592534405a265bccba2951d04298c55fb827e73b5bb",
+              "artifact_bytes": 395,
+              "delivery": {
+                "method": "executed",
+                "answer": "0",
+                "source": "C/2015/page_314.pdf-1",
+                "steps": [
+                  "(100.00) - (100)",
+                  "(r1) / (100)",
+                  "(r2) * (100)"
+                ],
+                "evidence": {
+                  "1,1": [
+                    "disca",
+                    "september 18 2008",
+                    "$ 100.00"
+                  ]
+                }
+              },
+              "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+              "index_bytes": 102400,
+              "training_examples_sha256": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+              "design_sha256": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+              "shared_index_open_and_hash_seconds": 0.0008724590006750077,
+              "restore_and_query_seconds": 0.0004849169999943115
+            }
+          ],
+          "correct": [
+            false,
+            false
+          ],
+          "fresh_process_seconds": 0.1039617080023163
+        },
+        {
+          "question": "What number appears in row \"peer group\" under \"september 30 2008\"?",
+          "expected": [
+            "92.67",
+            "92.67"
+          ],
+          "result": [
+            {
+              "revision": "d5c9811e8d21bc7a21171c37008123d670e9b359715c42b3502c33f55909ee1e",
+              "artifact_bytes": 334,
+              "delivery": {
+                "method": "named-cell",
+                "answer": "$ 92.67"
+              },
+              "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+              "index_bytes": 102400,
+              "training_examples_sha256": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+              "design_sha256": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+              "shared_index_open_and_hash_seconds": 0.0005169579962966964,
+              "restore_and_query_seconds": 0.0001692079968051985
+            },
+            {
+              "revision": "31ece6e240353ecc94a7c592534405a265bccba2951d04298c55fb827e73b5bb",
+              "artifact_bytes": 395,
+              "delivery": {
+                "method": "named-cell",
+                "answer": "$ 92.67"
+              },
+              "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+              "index_bytes": 102400,
+              "training_examples_sha256": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+              "design_sha256": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+              "shared_index_open_and_hash_seconds": 0.0005169579962966964,
+              "restore_and_query_seconds": 6.041699816705659e-05
+            }
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "fresh_process_seconds": 0.10348949999752222
+        }
+      ]
+    }
+  }
+}
