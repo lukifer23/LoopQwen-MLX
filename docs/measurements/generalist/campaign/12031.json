@@ -470,5 +470,24 @@
     "returncode": 0,
     "elapsed": 62.09693295800389,
     "local_log": "outputs/generalist-campaign/12031/pair_eval-preference-12031-512---parent-distilled-12031-4096.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_preference_fit",
+      "reference",
+      "--parent",
+      "distilled-12031-4096",
+      "--miner",
+      "distilled-12031-4096-q8",
+      "--seed",
+      "12031",
+      "--until",
+      "2048"
+    ],
+    "returncode": 0,
+    "elapsed": 472.34712408299674,
+    "local_log": "outputs/generalist-campaign/12031/preference_fit-reference---parent-distilled-12031-4096---miner-distilled-12031-4096-q8---seed-12031---until-2048.log"
   }
 ]

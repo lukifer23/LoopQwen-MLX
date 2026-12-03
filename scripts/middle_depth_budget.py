@@ -96,13 +96,17 @@ def recover_charge(path, ended=None):
 
 
 @contextmanager
-def worker(stage, job, *, root=ROOT, budgets=None):
+def worker(stage, job, *, root=ROOT, budgets=None, group_budget=None):
     require_metal()
     acquire()
     ledger = root / "charges"
     ledger.mkdir(exist_ok=True, parents=True)
     past = [recover_charge(p) for p in ledger.glob("*.json")]
     credit = (BUDGET if budgets is None else budgets)[stage] - sum(r["seconds"] for r in past if r["stage"] == stage)
+    if group_budget is not None:
+        group, limit = group_budget
+        used = sum(r["seconds"] for r in past if r.get("budget_group") == group)
+        credit = min(credit, limit - used)
     if job.startswith("middle-read/"):
         limits_by_stage = {"profile": 180, "fit": 1200, "short": 360}
         used = sum(
@@ -191,6 +195,8 @@ def worker(stage, job, *, root=ROOT, budgets=None):
         status="running",
         seconds=0,
     )
+    if group_budget is not None:
+        record["budget_group"] = group_budget[0]
     save(path, record)
     last = 0.0
     heartbeat = start

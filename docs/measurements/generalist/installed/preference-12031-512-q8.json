@@ -1,0 +1,48 @@
+{
+  "arm": "preference-12031-512-q8",
+  "wheel_sha256": "27c364b66ac53a51cc222d6d760d1b1a5f684f41d117ab16f6d6d2ccac46059e",
+  "installed_module": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-demo-env/lib/python3.12/site-packages/loopqwen/__init__.py",
+  "locked_requirements_sha256": "a73cd66aec9ea6e80a2a4f3a751c44a82da6017961eb5f2428cb8a11517b45a4",
+  "hf_offline": true,
+  "cases": [
+    {
+      "id": "reschedule",
+      "prompt": "The committee moved its orientation meeting from May 4 to May 7. The room is still Cedar. Write a one-sentence notice giving the new date and room.",
+      "process_seconds": 1.9186920419961098,
+      "release": "60531f31e1ad702f62278adda783107cdb268377c1562d267c6dbb79d2110d93",
+      "answer": "The committee moved its orientation meeting to May 7 in the Cedar room.",
+      "text": "</think>\n\nThe committee moved its orientation meeting to May 7 in the Cedar room.",
+      "finished": true,
+      "generated_tokens": 17,
+      "prompt_tokens": 44,
+      "load_seconds": 0.6714845409951522,
+      "service_seconds": 0.19753858400508761
+    },
+    {
+      "id": "remaining-time",
+      "prompt": "I booked a room for 90 minutes. Set aside 12 minutes for setup and 18 for cleanup. Four speakers share the rest equally. How many minutes does each speaker get?",
+      "process_seconds": 2.0793452500001877,
+      "release": "60531f31e1ad702f62278adda783107cdb268377c1562d267c6dbb79d2110d93",
+      "answer": "7.5 minutes",
+      "text": "The user is asking for the total time for the speakers to be set up and cleaned, which is 12 + 18 = 30 minutes.\nThe total time for the speakers is 30 - 90 = -60 minutes.\nEach speaker gets 30 / 4 = 7.5 minutes.\n</think>\n\n7.5 minutes",
+      "finished": true,
+      "generated_tokens": 78,
+      "prompt_tokens": 50,
+      "load_seconds": 0.6449502090035821,
+      "service_seconds": 0.6728434999968158
+    },
+    {
+      "id": "open-question",
+      "prompt": "Maintenance log: the pump was inspected in April. No repair date has been entered. Has a repair been scheduled? Answer only from the log and identify any missing information.",
+      "process_seconds": 2.7486447080009384,
+      "release": "60531f31e1ad702f62278adda783107cdb268377c1562d267c6dbb79d2110d93",
+      "answer": "**Answer:**  \n- **Repair Date:** Not entered in the maintenance log.  \n- **Repair Scheduled:** No repair date has been entered.  \n\n**Missing Information:**  \n- **Repair Date:** The log lacks a specific date for when a repair was scheduled.  \n- **Repair Status:** The log does not indicate whether a repair was actually performed or scheduled.  \n- **Repair Type:** The log does not specify the type of repair (e.g., leak, wear, etc.).  \n- **Repair Cost:** No cost information is provided.  \n- **Repair Location:** The log does not mention where the repair was performed.  \n- **Repair Duration:** No time frame for the repair is recorded.  \n- **Repair Documentation:** No records of the repair are included in the log.",
+      "text": "</think>\n\n**Answer:**  \n- **Repair Date:** Not entered in the maintenance log.  \n- **Repair Scheduled:** No repair date has been entered.  \n\n**Missing Information:**  \n- **Repair Date:** The log lacks a specific date for when a repair was scheduled.  \n- **Repair Status:** The log does not indicate whether a repair was actually performed or scheduled.  \n- **Repair Type:** The log does not specify the type of repair (e.g., leak, wear, etc.).  \n- **Repair Cost:** No cost information is provided.  \n- **Repair Location:** The log does not mention where the repair was performed.  \n- **Repair Duration:** No time frame for the repair is recorded.  \n- **Repair Documentation:** No records of the repair are included in the log.",
+      "finished": true,
+      "generated_tokens": 161,
+      "prompt_tokens": 44,
+      "load_seconds": 0.6476049170014448,
+      "service_seconds": 1.3240312080015428
+    }
+  ]
+}

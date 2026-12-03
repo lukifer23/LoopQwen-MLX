@@ -8,6 +8,7 @@ import tempfile
 import time
 from pathlib import Path
 
+from loopqwen import REVISION
 from loopqwen.io import digest, save
 from scripts.generalist_evaluate import serving_arm
 from scripts.generalist_material import OUT
@@ -28,11 +29,18 @@ CASES = [
 ]
 
 
-def run(arm):
-    cli = Path("outputs/generalist-demo-env/bin/loopqwen").resolve()
+def run(arm, comparison_build=False):
+    suffix = "-comparison" if comparison_build else ""
+    cli = (Path("outputs/generalist-demo-env" + suffix) / "bin/loopqwen").resolve()
     python = cli.with_name("python")
-    wheel = Path("outputs/generalist-wheel/loopqwen-0.1.0-py3-none-any.whl")
+    wheel = (
+        Path("outputs/generalist-wheel" + suffix) / "loopqwen-0.1.0-py3-none-any.whl"
+    )
     release, bits = serving_arm(arm)
+    if release is None and not comparison_build:
+        raise ValueError("Use --comparison-build to run the installed Base control")
+    selection = ["--weights", str(release.resolve())] if release else ["--base"]
+    identity = digest(release) if release else REVISION
     env = dict(os.environ)
     env.pop("PYTHONPATH", None)
     env["HF_HUB_OFFLINE"] = "1"
@@ -50,8 +58,7 @@ def run(arm):
             args = [
                 str(cli),
                 "generalist",
-                "--weights",
-                str(release.resolve()),
+                *selection,
                 "--bits",
                 str(bits or 16),
                 "--max-tokens",
@@ -68,7 +75,9 @@ def run(arm):
                 args, cwd=tmp, env=env, check=True, capture_output=True, text=True
             )
             v = json.loads(proc.stdout)
-            if v["release"] != digest(release):
+            if v["release"] != identity or (
+                comparison_build and v["bits"] != (bits or 16)
+            ):
                 raise ValueError("Loaded release differs")
             observations.append(
                 {
@@ -79,7 +88,9 @@ def run(arm):
                 }
             )
     save(
-        OUT / "installed" / (arm + ".json"),
+        OUT
+        / ("installed-comparison" if comparison_build else "installed")
+        / (arm + ".json"),
         {
             "arm": arm,
             "wheel_sha256": digest(wheel),
@@ -96,4 +107,5 @@ def run(arm):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("arm")
-    run(p.parse_args().arm)
+    p.add_argument("--comparison-build", action="store_true")
+    run(**vars(p.parse_args()))

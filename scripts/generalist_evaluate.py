@@ -66,8 +66,15 @@ def run(arm, split, width=8, protocol="thinking"):
         raise ValueError("cohort changed")
     rows = read(path)
     root = OUT / "generation" / split / protocol / f"batch-{width}" / arm
+    acquisition = split == "training-errors" and protocol == "thinking-long"
     with worker(
-        "eval", f"generate-{arm}-{split}-{protocol}-b{width}", root=OUT, budgets=BUDGET
+        "eval",
+        f"generate-{arm}-{split}-{protocol}-b{width}",
+        root=OUT,
+        budgets=BUDGET,
+        group_budget=("generalist-native-demonstrations", 1800)
+        if acquisition
+        else None,
     ) as guard:
         start = time.monotonic()
         model, tok, model_identity, bits, _ = load_arm(arm)
