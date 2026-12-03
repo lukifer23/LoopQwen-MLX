@@ -1,0 +1,122 @@
+[
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_procedure_evaluation",
+      "rules",
+      "--arm",
+      "procedure-exact-12031-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 40.77761208400625,
+    "local_log": "outputs/generalist-procedure-exact/procedure_evaluation-rules---arm-procedure-exact-12031-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "procedure-exact-12031-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 176.75506729100016,
+    "local_log": "outputs/generalist-procedure-exact/evaluate-procedure-exact-12031-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "procedure-exact-12031-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 2.2366867910022847,
+    "local_log": "outputs/generalist-procedure-exact/score-procedure-exact-12031-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "procedure-exact-12031-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7057825420051813,
+    "local_log": "outputs/generalist-procedure-exact/content-procedure-exact-12031-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "procedure-exact-12031-q8",
+      "development",
+      "--control",
+      "base"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7318339589983225,
+    "local_log": "outputs/generalist-procedure-exact/compare-procedure-exact-12031-q8-development---control-base.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "procedure-exact-12031-q8",
+      "development",
+      "--control",
+      "preference-12031-2048-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7325393329956569,
+    "local_log": "outputs/generalist-procedure-exact/compare-procedure-exact-12031-q8-development---control-preference-12031-2048-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "procedure-exact-12031-q8",
+      "development",
+      "--control",
+      "procedure-transfer-12031-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7309119579949765,
+    "local_log": "outputs/generalist-procedure-exact/compare-procedure-exact-12031-q8-development---control-procedure-transfer-12031-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention",
+      "procedure-exact-12031-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 31.998208958997566,
+    "local_log": "outputs/generalist-procedure-exact/retention-procedure-exact-12031-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention_effects",
+      "procedure-exact-12031-q8",
+      "base"
+    ],
+    "returncode": 0,
+    "elapsed": 0.779524333003792,
+    "local_log": "outputs/generalist-procedure-exact/retention_effects-procedure-exact-12031-q8-base.log"
+  }
+]
