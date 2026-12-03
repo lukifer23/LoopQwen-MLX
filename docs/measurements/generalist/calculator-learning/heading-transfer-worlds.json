@@ -1,0 +1,2721 @@
+{
+  "design": "130a3f226ed612f1709904eb8ba2d2621f91c104fc8edea3952435c7f7f938f0",
+  "source": "8da095a819af6db3c14877c6df2d4d29960e41d1a63dd1fa853507bd2a616af5",
+  "tables": 278,
+  "attempted_question_rejections": {
+    "requires non-table evidence or non-arithmetic answer": 1056,
+    "unusable first-row column names": 330,
+    "Invalid calculation text": 15,
+    "source operand lacks one labeled printed cell": 29,
+    "ineffective amendment": 2,
+    "publisher value disagreement": 1,
+    "InvalidOperation": 2,
+    "no unique stable heading": 4
+  },
+  "worlds": [
+    {
+      "id": "78fc6d55-c20c-4f71-99fe-bc40a16e61d0",
+      "table_id": "e9a946ce-72a9-4b42-86d6-4d91fceb14db",
+      "sampling_unit": "9f4ebb32bfc3b0446ec80c1b5b55b47a51ef96e81001520d6d38f8db8825d52a",
+      "publisher_answer": "-361",
+      "precision": "1",
+      "expression": "2664 - 3025",
+      "cells": [
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          9,
+          2
+        ],
+        "before": "$3,025",
+        "after": "$2,934"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nAs of | 2019 | 2018\nAssets |  | \nCash and equivalents | $130 | $91\nReceivables | 128 | 126\nInventories | 124 | 114\nOther current assets | 9 | 8\nTotal current assets | 391 | 339\nProperty, plant, and equipment | 2,235 | 2,641\nOther noncurrent assets | 38 | 45\nTotal assets | $2,664 | $3,025\nLiabilities |  | \nAccounts payable and accrued expenses | $118 | $138\nCurrent debt | 696 | 20\nOther current liabilities | 37 | 9\nTotal current liabilities | 851 | 167\nLong-term debt | 53 | 1,064\nOther noncurrent liabilities | 5 | 74\nTotal liabilities | $909 | $1,305\n\nWhat is the change of IMFT\u2019s total assets from 2018 to 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "-361"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nAs of | 2019 | 2018\nAssets |  | \nCash and equivalents | $130 | $91\nReceivables | 128 | 126\nInventories | 124 | 114\nOther current assets | 9 | 8\nTotal current assets | 391 | 339\nProperty, plant, and equipment | 2,235 | 2,641\nOther noncurrent assets | 38 | 45\nTotal assets | $2,664 | $3,025\nLiabilities |  | \nAccounts payable and accrued expenses | $118 | $138\nCurrent debt | 696 | 20\nOther current liabilities | 37 | 9\nTotal current liabilities | 851 | 167\nLong-term debt | 53 | 1,064\nOther noncurrent liabilities | 5 | 74\nTotal liabilities | $909 | $1,305\n\nWhat number appears in row \"Receivables\" under \"2018\"?",
+          "gold": "126"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nAs of | 2019 | 2018\nAssets |  | \nCash and equivalents | $130 | $91\nReceivables | 128 | 126\nInventories | 124 | 114\nOther current assets | 9 | 8\nTotal current assets | 391 | 339\nProperty, plant, and equipment | 2,235 | 2,641\nOther noncurrent assets | 38 | 45\nTotal assets | $2,664 | $2,934\nLiabilities |  | \nAccounts payable and accrued expenses | $118 | $138\nCurrent debt | 696 | 20\nOther current liabilities | 37 | 9\nTotal current liabilities | 851 | 167\nLong-term debt | 53 | 1,064\nOther noncurrent liabilities | 5 | 74\nTotal liabilities | $909 | $1,305\n\nWhat is the change of IMFT\u2019s total assets from 2018 to 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "-270"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nAs of | 2019 | 2018\nAssets |  | \nCash and equivalents | $130 | $91\nReceivables | 128 | 126\nInventories | 124 | 114\nOther current assets | 9 | 8\nTotal current assets | 391 | 339\nProperty, plant, and equipment | 2,235 | 2,641\nOther noncurrent assets | 38 | 45\nTotal assets | $2,664 | $2,934\nLiabilities |  | \nAccounts payable and accrued expenses | $118 | $138\nCurrent debt | 696 | 20\nOther current liabilities | 37 | 9\nTotal current liabilities | 851 | 167\nLong-term debt | 53 | 1,064\nOther noncurrent liabilities | 5 | 74\nTotal liabilities | $909 | $1,305\n\nWhat number appears in row \"Receivables\" under \"2018\"?",
+          "gold": "126"
+        }
+      ]
+    },
+    {
+      "id": "7cd3aedf-1291-4fea-bc9d-a25c65727b7b",
+      "table_id": "403df8e0-6045-4dba-90b3-5c9d8ca55bfb",
+      "sampling_unit": "1f66ef95278aadc8438284003a5253d7ab695b6472b6b50a41cc00c55cb982e4",
+      "publisher_answer": "3680",
+      "precision": "1",
+      "expression": "(4044+3316)/2",
+      "cells": [
+        [
+          16,
+          3
+        ],
+        [
+          16,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          16,
+          3
+        ],
+        "before": "3,316",
+        "after": "3,217"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018 | 2017\n | \u20acm | \u20acm | \u20acm\nCash generated by operations (refer to note 18) | 14,182 | 13,860 | 13,781\nCapital additions | (7,227) | (7,321) | (7,675)\nWorking capital movement in respect of capital additions | (89) | 171 | (822)\nDisposal of property, plant and equipment | 45 | 41 | 43\nRestructuring payments | 195 | 250 | 266\nOther | (35) | \u2013 | 34\nOperating free cash flow | 7,071 | 7,001 | 5,627\nTaxation | (1,040) | (1,010) | (761)\nDividends received from associates and investments | 498 | 489 | 433\nDividends paid to non-controlling shareholders in subsidiaries | (584) | (310) | (413)\nInterest received and paid | (502) | (753) | (830)\nFree cash flow (pre-spectrum) | 5,443 | 5,417 | 4,056\nLicence and spectrum payments | (837) | (1,123) | (474)\nRestructuring payments | (195) | (250) | (266)\nFree cash flow | 4,411 | 4,044 | 3,316\n\nWhat is the 2018 average free cash flow? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "3680"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018 | 2017\n | \u20acm | \u20acm | \u20acm\nCash generated by operations (refer to note 18) | 14,182 | 13,860 | 13,781\nCapital additions | (7,227) | (7,321) | (7,675)\nWorking capital movement in respect of capital additions | (89) | 171 | (822)\nDisposal of property, plant and equipment | 45 | 41 | 43\nRestructuring payments | 195 | 250 | 266\nOther | (35) | \u2013 | 34\nOperating free cash flow | 7,071 | 7,001 | 5,627\nTaxation | (1,040) | (1,010) | (761)\nDividends received from associates and investments | 498 | 489 | 433\nDividends paid to non-controlling shareholders in subsidiaries | (584) | (310) | (413)\nInterest received and paid | (502) | (753) | (830)\nFree cash flow (pre-spectrum) | 5,443 | 5,417 | 4,056\nLicence and spectrum payments | (837) | (1,123) | (474)\nRestructuring payments | (195) | (250) | (266)\nFree cash flow | 4,411 | 4,044 | 3,316\n\nWhat number appears in row \"Capital additions\" under \"2018\"?",
+          "gold": "-7321"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018 | 2017\n | \u20acm | \u20acm | \u20acm\nCash generated by operations (refer to note 18) | 14,182 | 13,860 | 13,781\nCapital additions | (7,227) | (7,321) | (7,675)\nWorking capital movement in respect of capital additions | (89) | 171 | (822)\nDisposal of property, plant and equipment | 45 | 41 | 43\nRestructuring payments | 195 | 250 | 266\nOther | (35) | \u2013 | 34\nOperating free cash flow | 7,071 | 7,001 | 5,627\nTaxation | (1,040) | (1,010) | (761)\nDividends received from associates and investments | 498 | 489 | 433\nDividends paid to non-controlling shareholders in subsidiaries | (584) | (310) | (413)\nInterest received and paid | (502) | (753) | (830)\nFree cash flow (pre-spectrum) | 5,443 | 5,417 | 4,056\nLicence and spectrum payments | (837) | (1,123) | (474)\nRestructuring payments | (195) | (250) | (266)\nFree cash flow | 4,411 | 4,044 | 3,217\n\nWhat is the 2018 average free cash flow? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "3630.5"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018 | 2017\n | \u20acm | \u20acm | \u20acm\nCash generated by operations (refer to note 18) | 14,182 | 13,860 | 13,781\nCapital additions | (7,227) | (7,321) | (7,675)\nWorking capital movement in respect of capital additions | (89) | 171 | (822)\nDisposal of property, plant and equipment | 45 | 41 | 43\nRestructuring payments | 195 | 250 | 266\nOther | (35) | \u2013 | 34\nOperating free cash flow | 7,071 | 7,001 | 5,627\nTaxation | (1,040) | (1,010) | (761)\nDividends received from associates and investments | 498 | 489 | 433\nDividends paid to non-controlling shareholders in subsidiaries | (584) | (310) | (413)\nInterest received and paid | (502) | (753) | (830)\nFree cash flow (pre-spectrum) | 5,443 | 5,417 | 4,056\nLicence and spectrum payments | (837) | (1,123) | (474)\nRestructuring payments | (195) | (250) | (266)\nFree cash flow | 4,411 | 4,044 | 3,217\n\nWhat number appears in row \"Capital additions\" under \"2018\"?",
+          "gold": "-7321"
+        }
+      ]
+    },
+    {
+      "id": "64c902c6-f426-4432-84b3-c10b3065716f",
+      "table_id": "77d8e381-01d0-4cf9-882e-e1162db2cff2",
+      "sampling_unit": "50fe14247a93db3e74c045ed558eea79f0506ecf1c62821f35fa3b65b87803e0",
+      "publisher_answer": "-16458",
+      "precision": "1",
+      "expression": "-9819 - 6639",
+      "cells": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          2,
+          2
+        ],
+        "before": "6,639",
+        "after": "6,440"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 30 June 2019 | 30 June 2018 | Change\n | $\u2019000 | $\u2019000 | %\nNet profit/(loss) after tax | (9,819) | 6,639 | (248%)\nAdd: finance costs | 54,897 | 25,803 | 113%\nLess: interest income | (8,220) | (5,778) | 42%\nAdd/(less): income tax expense/(benefit) | (6,254) | 4,252 | (247%)\nAdd: depreciation and amortisation | 48,442 | 33,038 | 47%\nEBITDA | 79,046 | 63,954 | 24%\nLess: gain on extinguishment of B1 lease | (1,068) | - | \nLess: gain on extinguishment of APDC leases | (1,291) | - | \nLess: distribution income | (1,344) | (3,191) | (58%)\nAdd: APDC transaction costs | 5,459 | 1,812 | 201%\nAdd: landholder duty on acquisition of APDC properties | 3,498 | - | \nAdd: Singapore and Japan costs | 823 | - | \nUnderlying EBITDA | 85,123 | 62,575 | 36%\n\nWhat was the difference in net profit between both FYs? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "-16458"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 30 June 2019 | 30 June 2018 | Change\n | $\u2019000 | $\u2019000 | %\nNet profit/(loss) after tax | (9,819) | 6,639 | (248%)\nAdd: finance costs | 54,897 | 25,803 | 113%\nLess: interest income | (8,220) | (5,778) | 42%\nAdd/(less): income tax expense/(benefit) | (6,254) | 4,252 | (247%)\nAdd: depreciation and amortisation | 48,442 | 33,038 | 47%\nEBITDA | 79,046 | 63,954 | 24%\nLess: gain on extinguishment of B1 lease | (1,068) | - | \nLess: gain on extinguishment of APDC leases | (1,291) | - | \nLess: distribution income | (1,344) | (3,191) | (58%)\nAdd: APDC transaction costs | 5,459 | 1,812 | 201%\nAdd: landholder duty on acquisition of APDC properties | 3,498 | - | \nAdd: Singapore and Japan costs | 823 | - | \nUnderlying EBITDA | 85,123 | 62,575 | 36%\n\nWhat number appears in row \"Add: depreciation and amortisation\" under \"30 June 2019\"?",
+          "gold": "48442"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 30 June 2019 | 30 June 2018 | Change\n | $\u2019000 | $\u2019000 | %\nNet profit/(loss) after tax | (9,819) | 6,440 | (248%)\nAdd: finance costs | 54,897 | 25,803 | 113%\nLess: interest income | (8,220) | (5,778) | 42%\nAdd/(less): income tax expense/(benefit) | (6,254) | 4,252 | (247%)\nAdd: depreciation and amortisation | 48,442 | 33,038 | 47%\nEBITDA | 79,046 | 63,954 | 24%\nLess: gain on extinguishment of B1 lease | (1,068) | - | \nLess: gain on extinguishment of APDC leases | (1,291) | - | \nLess: distribution income | (1,344) | (3,191) | (58%)\nAdd: APDC transaction costs | 5,459 | 1,812 | 201%\nAdd: landholder duty on acquisition of APDC properties | 3,498 | - | \nAdd: Singapore and Japan costs | 823 | - | \nUnderlying EBITDA | 85,123 | 62,575 | 36%\n\nWhat was the difference in net profit between both FYs? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "-16259"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 30 June 2019 | 30 June 2018 | Change\n | $\u2019000 | $\u2019000 | %\nNet profit/(loss) after tax | (9,819) | 6,440 | (248%)\nAdd: finance costs | 54,897 | 25,803 | 113%\nLess: interest income | (8,220) | (5,778) | 42%\nAdd/(less): income tax expense/(benefit) | (6,254) | 4,252 | (247%)\nAdd: depreciation and amortisation | 48,442 | 33,038 | 47%\nEBITDA | 79,046 | 63,954 | 24%\nLess: gain on extinguishment of B1 lease | (1,068) | - | \nLess: gain on extinguishment of APDC leases | (1,291) | - | \nLess: distribution income | (1,344) | (3,191) | (58%)\nAdd: APDC transaction costs | 5,459 | 1,812 | 201%\nAdd: landholder duty on acquisition of APDC properties | 3,498 | - | \nAdd: Singapore and Japan costs | 823 | - | \nUnderlying EBITDA | 85,123 | 62,575 | 36%\n\nWhat number appears in row \"Add: depreciation and amortisation\" under \"30 June 2019\"?",
+          "gold": "48442"
+        }
+      ]
+    },
+    {
+      "id": "a1912c87-d68c-42ea-b0da-98908097d227",
+      "table_id": "13bb283b-4b9c-42b9-9b02-f1b2e1a87abf",
+      "sampling_unit": "7684b6fcc6b8ba5351a8321651d4c56fdcb300bcb39a696a36e04f39361291a3",
+      "publisher_answer": "61.6",
+      "precision": "0.1",
+      "expression": "183.2-121.6",
+      "cells": [
+        [
+          14,
+          2
+        ],
+        [
+          14,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          14,
+          2
+        ],
+        "before": "121.6",
+        "after": "118.0"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n$ million | 2019 | 2018 | Change (%)\nOrder intake1 | 532.0 | 470.0 | 13.2\nRevenue | 503.6 | 476.9 | 5.6\nGross profit | 368.6 | 344.5 | 7.0\nGross margin (%) | 73.2 | 72.2 | 1.0\nAdjusted operating costs2 | 275.7 | 267.4 | 3.1\nAdjusted operating profit2 | 92.9 | 77.1 | 20.5\nAdjusted operating margin3 (%) | 18.4 | 16.2 | 2.2\nReported operating profit | 88.6 | 57.5 | 54.1\nEffective tax rate4 (%) | 13.0 | 15.4 | (2.4)\nReported profit before tax | 89.6 | 61.2 | 46.4\nAdjusted basic earnings per share5 (cents) | 13.40 | 10.86 | 23.4\nBasic earnings per share (cents) | 12.79 | 9.14 | 39.9\nFree cash flow6 | 100.1 | 50.9 | 96.7\nClosing cash | 183.2 | 121.6 | 50.7\nFinal dividend per share7 (cents) | 3.45 | 2.73 | 26.4\n\nWhat was the change in closing cash? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "61.6"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n$ million | 2019 | 2018 | Change (%)\nOrder intake1 | 532.0 | 470.0 | 13.2\nRevenue | 503.6 | 476.9 | 5.6\nGross profit | 368.6 | 344.5 | 7.0\nGross margin (%) | 73.2 | 72.2 | 1.0\nAdjusted operating costs2 | 275.7 | 267.4 | 3.1\nAdjusted operating profit2 | 92.9 | 77.1 | 20.5\nAdjusted operating margin3 (%) | 18.4 | 16.2 | 2.2\nReported operating profit | 88.6 | 57.5 | 54.1\nEffective tax rate4 (%) | 13.0 | 15.4 | (2.4)\nReported profit before tax | 89.6 | 61.2 | 46.4\nAdjusted basic earnings per share5 (cents) | 13.40 | 10.86 | 23.4\nBasic earnings per share (cents) | 12.79 | 9.14 | 39.9\nFree cash flow6 | 100.1 | 50.9 | 96.7\nClosing cash | 183.2 | 121.6 | 50.7\nFinal dividend per share7 (cents) | 3.45 | 2.73 | 26.4\n\nWhat number appears in row \"Basic earnings per share (cents)\" under \"Change (%)\"?",
+          "gold": "39.9"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n$ million | 2019 | 2018 | Change (%)\nOrder intake1 | 532.0 | 470.0 | 13.2\nRevenue | 503.6 | 476.9 | 5.6\nGross profit | 368.6 | 344.5 | 7.0\nGross margin (%) | 73.2 | 72.2 | 1.0\nAdjusted operating costs2 | 275.7 | 267.4 | 3.1\nAdjusted operating profit2 | 92.9 | 77.1 | 20.5\nAdjusted operating margin3 (%) | 18.4 | 16.2 | 2.2\nReported operating profit | 88.6 | 57.5 | 54.1\nEffective tax rate4 (%) | 13.0 | 15.4 | (2.4)\nReported profit before tax | 89.6 | 61.2 | 46.4\nAdjusted basic earnings per share5 (cents) | 13.40 | 10.86 | 23.4\nBasic earnings per share (cents) | 12.79 | 9.14 | 39.9\nFree cash flow6 | 100.1 | 50.9 | 96.7\nClosing cash | 183.2 | 118.0 | 50.7\nFinal dividend per share7 (cents) | 3.45 | 2.73 | 26.4\n\nWhat was the change in closing cash? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "65.2"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n$ million | 2019 | 2018 | Change (%)\nOrder intake1 | 532.0 | 470.0 | 13.2\nRevenue | 503.6 | 476.9 | 5.6\nGross profit | 368.6 | 344.5 | 7.0\nGross margin (%) | 73.2 | 72.2 | 1.0\nAdjusted operating costs2 | 275.7 | 267.4 | 3.1\nAdjusted operating profit2 | 92.9 | 77.1 | 20.5\nAdjusted operating margin3 (%) | 18.4 | 16.2 | 2.2\nReported operating profit | 88.6 | 57.5 | 54.1\nEffective tax rate4 (%) | 13.0 | 15.4 | (2.4)\nReported profit before tax | 89.6 | 61.2 | 46.4\nAdjusted basic earnings per share5 (cents) | 13.40 | 10.86 | 23.4\nBasic earnings per share (cents) | 12.79 | 9.14 | 39.9\nFree cash flow6 | 100.1 | 50.9 | 96.7\nClosing cash | 183.2 | 118.0 | 50.7\nFinal dividend per share7 (cents) | 3.45 | 2.73 | 26.4\n\nWhat number appears in row \"Basic earnings per share (cents)\" under \"Change (%)\"?",
+          "gold": "39.9"
+        }
+      ]
+    },
+    {
+      "id": "74183d5d-7633-43b5-bd7b-f0894fbe2299",
+      "table_id": "ba26cd64-e448-4ffb-bfaa-c6ad4760fba7",
+      "sampling_unit": "37c2a34680bab0aed1de64528b96ba07045b45d53f950263ef531709d14e2ff8",
+      "publisher_answer": "-6.38",
+      "precision": "0.01",
+      "expression": "((828.8-885.3)/885.3) * 100",
+      "cells": [
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          8,
+          1
+        ],
+        "before": "828.8",
+        "after": "853.7"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nUSDm | 2019 | 2018 | 2017\nVessel values including newbuildings (broker values) | 1,801.5 | 1,675.1 | 1,661.1\nTotal (value) | 1,801.5 | 1,675.1 | 1,661.1\nBorrowings | 863.4 | 754.7 | 753.9\n- Hereof debt regarding Land and buildings & Other plant and operating equipment | -8.7 | - | -\nCommitted CAPEX on newbuildings | 51.2 | 258.0 | 306.9\nLoans receivables | -4.6 | - | -\nCash and cash equivalents, including restricted cash | -72.5 | -127.4 | -134.2\nTotal (loan) | 828.8 | 885.3 | 926.6\nLoan-to-value (LTV) ratio | 46.0% | 52.9% | 55.8%\n\nWhat was the percentage change in Total (loan) in 2019 from 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "-6.382017395233254"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nUSDm | 2019 | 2018 | 2017\nVessel values including newbuildings (broker values) | 1,801.5 | 1,675.1 | 1,661.1\nTotal (value) | 1,801.5 | 1,675.1 | 1,661.1\nBorrowings | 863.4 | 754.7 | 753.9\n- Hereof debt regarding Land and buildings & Other plant and operating equipment | -8.7 | - | -\nCommitted CAPEX on newbuildings | 51.2 | 258.0 | 306.9\nLoans receivables | -4.6 | - | -\nCash and cash equivalents, including restricted cash | -72.5 | -127.4 | -134.2\nTotal (loan) | 828.8 | 885.3 | 926.6\nLoan-to-value (LTV) ratio | 46.0% | 52.9% | 55.8%\n\nWhat number appears in row \"- Hereof debt regarding Land and buildings & Other plant and operating equipment\" under \"2019\"?",
+          "gold": "-8.7"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nUSDm | 2019 | 2018 | 2017\nVessel values including newbuildings (broker values) | 1,801.5 | 1,675.1 | 1,661.1\nTotal (value) | 1,801.5 | 1,675.1 | 1,661.1\nBorrowings | 863.4 | 754.7 | 753.9\n- Hereof debt regarding Land and buildings & Other plant and operating equipment | -8.7 | - | -\nCommitted CAPEX on newbuildings | 51.2 | 258.0 | 306.9\nLoans receivables | -4.6 | - | -\nCash and cash equivalents, including restricted cash | -72.5 | -127.4 | -134.2\nTotal (loan) | 853.7 | 885.3 | 926.6\nLoan-to-value (LTV) ratio | 46.0% | 52.9% | 55.8%\n\nWhat was the percentage change in Total (loan) in 2019 from 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "-3.569411498926917"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nUSDm | 2019 | 2018 | 2017\nVessel values including newbuildings (broker values) | 1,801.5 | 1,675.1 | 1,661.1\nTotal (value) | 1,801.5 | 1,675.1 | 1,661.1\nBorrowings | 863.4 | 754.7 | 753.9\n- Hereof debt regarding Land and buildings & Other plant and operating equipment | -8.7 | - | -\nCommitted CAPEX on newbuildings | 51.2 | 258.0 | 306.9\nLoans receivables | -4.6 | - | -\nCash and cash equivalents, including restricted cash | -72.5 | -127.4 | -134.2\nTotal (loan) | 853.7 | 885.3 | 926.6\nLoan-to-value (LTV) ratio | 46.0% | 52.9% | 55.8%\n\nWhat number appears in row \"- Hereof debt regarding Land and buildings & Other plant and operating equipment\" under \"2019\"?",
+          "gold": "-8.7"
+        }
+      ]
+    },
+    {
+      "id": "8b6a4479-3b77-4db7-a90c-8b1ca41a8997",
+      "table_id": "b05fde22-386f-442b-a606-0ef9db39ff51",
+      "sampling_unit": "1d59b699127a4247c22ac07e2bfb026bf055f2ce05233d3ac023c7511dd79a3e",
+      "publisher_answer": "59.4",
+      "precision": "0.1",
+      "expression": "295.2-235.8",
+      "cells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          5,
+          1
+        ],
+        "before": "295.2",
+        "after": "286.3"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | \u00a3m | \u00a3m\nAdjusted operating profit | 282.7 | 264.9\nDepreciation and amortisation of property, plant and equipment, software and development | 34.3 | 32.9\nEarnings before interest, tax, depreciation and amortisation | 317.0 | 297.8\nNet debt | 295.2 | 235.8\nNet debt to EBITDA | 0.9 | 0.8\n\nWhat was the change in net debt from 2018 to 2019? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "59.4"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | \u00a3m | \u00a3m\nAdjusted operating profit | 282.7 | 264.9\nDepreciation and amortisation of property, plant and equipment, software and development | 34.3 | 32.9\nEarnings before interest, tax, depreciation and amortisation | 317.0 | 297.8\nNet debt | 295.2 | 235.8\nNet debt to EBITDA | 0.9 | 0.8\n\nWhat number appears in row \"Depreciation and amortisation of property, plant and equipment, software and development\" under \"2018\"?",
+          "gold": "32.9"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | \u00a3m | \u00a3m\nAdjusted operating profit | 282.7 | 264.9\nDepreciation and amortisation of property, plant and equipment, software and development | 34.3 | 32.9\nEarnings before interest, tax, depreciation and amortisation | 317.0 | 297.8\nNet debt | 286.3 | 235.8\nNet debt to EBITDA | 0.9 | 0.8\n\nWhat was the change in net debt from 2018 to 2019? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "50.5"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | \u00a3m | \u00a3m\nAdjusted operating profit | 282.7 | 264.9\nDepreciation and amortisation of property, plant and equipment, software and development | 34.3 | 32.9\nEarnings before interest, tax, depreciation and amortisation | 317.0 | 297.8\nNet debt | 286.3 | 235.8\nNet debt to EBITDA | 0.9 | 0.8\n\nWhat number appears in row \"Depreciation and amortisation of property, plant and equipment, software and development\" under \"2018\"?",
+          "gold": "32.9"
+        }
+      ]
+    },
+    {
+      "id": "0d0c77cf-d32c-4b0e-8da0-dcaa3f681f59",
+      "table_id": "bcbd7783-86ad-430d-aa96-48808bb0426c",
+      "sampling_unit": "de71c7eb992825b2a4d1359ad1ec368cb14fc49bb947c35ec2c4f5d5db52555c",
+      "publisher_answer": "39.47",
+      "precision": "0.01",
+      "expression": "(2493/6316) * 100",
+      "cells": [
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          1,
+          1
+        ],
+        "before": "2,493",
+        "after": "2,568"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nOPERATING REVENUES | Q4 2019 | Q4 2018 | $ CHANGE | % CHANGE\nBell Wireless | 2,493 | 2,407 | 86 | 3.6%\nBell Wireline | 3,138 | 3,137 | 1 | \u2013\nBell Media | 879 | 850 | 29 | 3.4%\nInter-segment eliminations | (194) | (179) | (15) | (8.4%)\nTotal BCE operating revenues | 6,316 | 6,215 | 101 | 1.6%\n\nWhat is the percentage of Bell Wireless out of the Total BCE operating revenues in Q4 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "39.47118429385687"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nOPERATING REVENUES | Q4 2019 | Q4 2018 | $ CHANGE | % CHANGE\nBell Wireless | 2,493 | 2,407 | 86 | 3.6%\nBell Wireline | 3,138 | 3,137 | 1 | \u2013\nBell Media | 879 | 850 | 29 | 3.4%\nInter-segment eliminations | (194) | (179) | (15) | (8.4%)\nTotal BCE operating revenues | 6,316 | 6,215 | 101 | 1.6%\n\nWhat number appears in row \"Total BCE operating revenues\" under \"Q4 2018\"?",
+          "gold": "6215"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nOPERATING REVENUES | Q4 2019 | Q4 2018 | $ CHANGE | % CHANGE\nBell Wireless | 2,568 | 2,407 | 86 | 3.6%\nBell Wireline | 3,138 | 3,137 | 1 | \u2013\nBell Media | 879 | 850 | 29 | 3.4%\nInter-segment eliminations | (194) | (179) | (15) | (8.4%)\nTotal BCE operating revenues | 6,316 | 6,215 | 101 | 1.6%\n\nWhat is the percentage of Bell Wireless out of the Total BCE operating revenues in Q4 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "40.65864471184294"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nOPERATING REVENUES | Q4 2019 | Q4 2018 | $ CHANGE | % CHANGE\nBell Wireless | 2,568 | 2,407 | 86 | 3.6%\nBell Wireline | 3,138 | 3,137 | 1 | \u2013\nBell Media | 879 | 850 | 29 | 3.4%\nInter-segment eliminations | (194) | (179) | (15) | (8.4%)\nTotal BCE operating revenues | 6,316 | 6,215 | 101 | 1.6%\n\nWhat number appears in row \"Total BCE operating revenues\" under \"Q4 2018\"?",
+          "gold": "6215"
+        }
+      ]
+    },
+    {
+      "id": "741f8b2e-9312-4426-893d-69b99fab247b",
+      "table_id": "a9ddf64a-2806-4476-b341-05d7d06fdcf6",
+      "sampling_unit": "cc0d6f3fee862ae6c39481223c75792da8dc4aa107cc335d650f9b98be9626c8",
+      "publisher_answer": "11808314",
+      "precision": "1",
+      "expression": "1686902*7.00",
+      "cells": [
+        [
+          13,
+          1
+        ],
+        [
+          13,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          13,
+          1
+        ],
+        "before": "1,686,902",
+        "after": "1,636,295"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | Number of Shares | Weighted-Average Exercise Price Per Share | Weighted-Average Remaining Contractual Term (in Years)\nOutstanding at September 30, 2016 | 3,015,374 | $3.95 | 6.4\nGranted | 147,800 | $7.06 | \nExercised | (235,514) | $2.92 | \nCanceled | (81,794) | $3.59 | \nOutstanding at September 30, 2017 | 2,845,866 | $4.21 | 5.4\nGranted | 299,397 | $8.60 | \nExercised | (250,823) | $2.96 | \nCanceled | (88,076) | $5.23 | \nOutstanding at September 30, 2018 | 2,806,364 | $4.75 | 4.6\nGranted | 409,368 | $9.59 | \nExercised | (1,384,647) | $3.25 | \nCanceled | (144,183) | $6.62 | \nOutstanding at September 30, 2019 | 1,686,902 | 7.00 | 5.4\n\nWhat is the price of outstanding shares on September 30, 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "11808314"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | Number of Shares | Weighted-Average Exercise Price Per Share | Weighted-Average Remaining Contractual Term (in Years)\nOutstanding at September 30, 2016 | 3,015,374 | $3.95 | 6.4\nGranted | 147,800 | $7.06 | \nExercised | (235,514) | $2.92 | \nCanceled | (81,794) | $3.59 | \nOutstanding at September 30, 2017 | 2,845,866 | $4.21 | 5.4\nGranted | 299,397 | $8.60 | \nExercised | (250,823) | $2.96 | \nCanceled | (88,076) | $5.23 | \nOutstanding at September 30, 2018 | 2,806,364 | $4.75 | 4.6\nGranted | 409,368 | $9.59 | \nExercised | (1,384,647) | $3.25 | \nCanceled | (144,183) | $6.62 | \nOutstanding at September 30, 2019 | 1,686,902 | 7.00 | 5.4\n\nWhat number appears in row \"Outstanding at September 30, 2019\" under \"Weighted-Average Remaining Contractual Term (in Years)\"?",
+          "gold": "5.4"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | Number of Shares | Weighted-Average Exercise Price Per Share | Weighted-Average Remaining Contractual Term (in Years)\nOutstanding at September 30, 2016 | 3,015,374 | $3.95 | 6.4\nGranted | 147,800 | $7.06 | \nExercised | (235,514) | $2.92 | \nCanceled | (81,794) | $3.59 | \nOutstanding at September 30, 2017 | 2,845,866 | $4.21 | 5.4\nGranted | 299,397 | $8.60 | \nExercised | (250,823) | $2.96 | \nCanceled | (88,076) | $5.23 | \nOutstanding at September 30, 2018 | 2,806,364 | $4.75 | 4.6\nGranted | 409,368 | $9.59 | \nExercised | (1,384,647) | $3.25 | \nCanceled | (144,183) | $6.62 | \nOutstanding at September 30, 2019 | 1,636,295 | 7.00 | 5.4\n\nWhat is the price of outstanding shares on September 30, 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "11454065"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | Number of Shares | Weighted-Average Exercise Price Per Share | Weighted-Average Remaining Contractual Term (in Years)\nOutstanding at September 30, 2016 | 3,015,374 | $3.95 | 6.4\nGranted | 147,800 | $7.06 | \nExercised | (235,514) | $2.92 | \nCanceled | (81,794) | $3.59 | \nOutstanding at September 30, 2017 | 2,845,866 | $4.21 | 5.4\nGranted | 299,397 | $8.60 | \nExercised | (250,823) | $2.96 | \nCanceled | (88,076) | $5.23 | \nOutstanding at September 30, 2018 | 2,806,364 | $4.75 | 4.6\nGranted | 409,368 | $9.59 | \nExercised | (1,384,647) | $3.25 | \nCanceled | (144,183) | $6.62 | \nOutstanding at September 30, 2019 | 1,636,295 | 7.00 | 5.4\n\nWhat number appears in row \"Outstanding at September 30, 2019\" under \"Weighted-Average Remaining Contractual Term (in Years)\"?",
+          "gold": "5.4"
+        }
+      ]
+    },
+    {
+      "id": "f1034ee7-b182-48d5-bad8-1d9902500f57",
+      "table_id": "d873a0cf-2e57-46f3-b9a5-2596808ffa00",
+      "sampling_unit": "9a5380a8e3335e6a487eb6fcd457993b5a60a896c7bb072130d7f4c180a3fbc0",
+      "publisher_answer": "1226114",
+      "precision": "1",
+      "expression": "5691731 - 4465617",
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          3,
+          2
+        ],
+        "before": "5,691,731",
+        "after": "5,862,483"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | NO. OF RIGHTS | NO. OF RIGHTS\nOutstanding at start of period | 10,692,594 | 6,737,076\nGranted during the period | 4,465,617 | 5,691,731\nVested during the period | (182,601) | (586,663)\nLapsed during the period | (1,497,852) | (1,149,550)\nOutstanding at end of period | 13,477,758 | 10,692,594\n\nWhat is the difference in the number of rights 'granted during the period' between 2018 and 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "1226114"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | NO. OF RIGHTS | NO. OF RIGHTS\nOutstanding at start of period | 10,692,594 | 6,737,076\nGranted during the period | 4,465,617 | 5,691,731\nVested during the period | (182,601) | (586,663)\nLapsed during the period | (1,497,852) | (1,149,550)\nOutstanding at end of period | 13,477,758 | 10,692,594\n\nWhat number appears in row \"Outstanding at start of period\" under \"2018\"?",
+          "gold": "6737076"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | NO. OF RIGHTS | NO. OF RIGHTS\nOutstanding at start of period | 10,692,594 | 6,737,076\nGranted during the period | 4,465,617 | 5,862,483\nVested during the period | (182,601) | (586,663)\nLapsed during the period | (1,497,852) | (1,149,550)\nOutstanding at end of period | 13,477,758 | 10,692,594\n\nWhat is the difference in the number of rights 'granted during the period' between 2018 and 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "1396866"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | NO. OF RIGHTS | NO. OF RIGHTS\nOutstanding at start of period | 10,692,594 | 6,737,076\nGranted during the period | 4,465,617 | 5,862,483\nVested during the period | (182,601) | (586,663)\nLapsed during the period | (1,497,852) | (1,149,550)\nOutstanding at end of period | 13,477,758 | 10,692,594\n\nWhat number appears in row \"Outstanding at start of period\" under \"2018\"?",
+          "gold": "6737076"
+        }
+      ]
+    },
+    {
+      "id": "f12806ca-aa4c-4fe6-84fc-10cefca76a9e",
+      "table_id": "9989ca79-5332-47be-a08e-85f2648cdde7",
+      "sampling_unit": "64da69c5902232175ef23e32cd220832d7ea09b369accdf75d4e6a237e23e3f3",
+      "publisher_answer": "-22772",
+      "precision": "1",
+      "expression": "154159-176931",
+      "cells": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          2,
+          2
+        ],
+        "before": "176,931",
+        "after": "171,623"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019  $\u2019000 | 2018 $\u2019000 RESTATED3 | CHANGE\nContinuing Operations |  |  | \nOperating revenue | 154,159 | 176,931 | (13%)\nGross profit | 52,963 | 45,139 | 17%\nEBITDA | 7,202 | 10,878 | (34%)\nEBIT | (1,040) | 1,405 | (174%)\nNPAT | (2,003) | 1,089 | (284%)\nReported Results (including discontinued operations) |  |  | \nOperating revenue | 154,585 | 178,139 | (13%)\nGross profit | 53,225 | 45,944 | 16\nEBITDA | 6,062 | (5,700) | 206\nEBIT | (2,252) | (15,278) | 85\nNPAT | (4,360) | (15,640) | 72\nEPS (cents) | (1.7) | (7.0) | 76\nUnderlying Results |  |  | \nUnderlying EBITDA2 | 22,866 | 15,739 | 45\nUnderlying EBIT2 | 15,151 | 8,537 | 77\nUnderlying NPAT2 | 11,062 | 6,732 | 64\nUnderlying EPS2 | 5.1 | 3.1 | 65\n\nWhat is the change in the operating revenue under continuing operations from 2018 to 2019? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "-22772"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019  $\u2019000 | 2018 $\u2019000 RESTATED3 | CHANGE\nContinuing Operations |  |  | \nOperating revenue | 154,159 | 176,931 | (13%)\nGross profit | 52,963 | 45,139 | 17%\nEBITDA | 7,202 | 10,878 | (34%)\nEBIT | (1,040) | 1,405 | (174%)\nNPAT | (2,003) | 1,089 | (284%)\nReported Results (including discontinued operations) |  |  | \nOperating revenue | 154,585 | 178,139 | (13%)\nGross profit | 53,225 | 45,944 | 16\nEBITDA | 6,062 | (5,700) | 206\nEBIT | (2,252) | (15,278) | 85\nNPAT | (4,360) | (15,640) | 72\nEPS (cents) | (1.7) | (7.0) | 76\nUnderlying Results |  |  | \nUnderlying EBITDA2 | 22,866 | 15,739 | 45\nUnderlying EBIT2 | 15,151 | 8,537 | 77\nUnderlying NPAT2 | 11,062 | 6,732 | 64\nUnderlying EPS2 | 5.1 | 3.1 | 65\n\nWhat number appears in row \"EPS (cents)\" under \"2018 $\u2019000 RESTATED3\"?",
+          "gold": "-7.0"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019  $\u2019000 | 2018 $\u2019000 RESTATED3 | CHANGE\nContinuing Operations |  |  | \nOperating revenue | 154,159 | 171,623 | (13%)\nGross profit | 52,963 | 45,139 | 17%\nEBITDA | 7,202 | 10,878 | (34%)\nEBIT | (1,040) | 1,405 | (174%)\nNPAT | (2,003) | 1,089 | (284%)\nReported Results (including discontinued operations) |  |  | \nOperating revenue | 154,585 | 178,139 | (13%)\nGross profit | 53,225 | 45,944 | 16\nEBITDA | 6,062 | (5,700) | 206\nEBIT | (2,252) | (15,278) | 85\nNPAT | (4,360) | (15,640) | 72\nEPS (cents) | (1.7) | (7.0) | 76\nUnderlying Results |  |  | \nUnderlying EBITDA2 | 22,866 | 15,739 | 45\nUnderlying EBIT2 | 15,151 | 8,537 | 77\nUnderlying NPAT2 | 11,062 | 6,732 | 64\nUnderlying EPS2 | 5.1 | 3.1 | 65\n\nWhat is the change in the operating revenue under continuing operations from 2018 to 2019? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "-17464"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019  $\u2019000 | 2018 $\u2019000 RESTATED3 | CHANGE\nContinuing Operations |  |  | \nOperating revenue | 154,159 | 171,623 | (13%)\nGross profit | 52,963 | 45,139 | 17%\nEBITDA | 7,202 | 10,878 | (34%)\nEBIT | (1,040) | 1,405 | (174%)\nNPAT | (2,003) | 1,089 | (284%)\nReported Results (including discontinued operations) |  |  | \nOperating revenue | 154,585 | 178,139 | (13%)\nGross profit | 53,225 | 45,944 | 16\nEBITDA | 6,062 | (5,700) | 206\nEBIT | (2,252) | (15,278) | 85\nNPAT | (4,360) | (15,640) | 72\nEPS (cents) | (1.7) | (7.0) | 76\nUnderlying Results |  |  | \nUnderlying EBITDA2 | 22,866 | 15,739 | 45\nUnderlying EBIT2 | 15,151 | 8,537 | 77\nUnderlying NPAT2 | 11,062 | 6,732 | 64\nUnderlying EPS2 | 5.1 | 3.1 | 65\n\nWhat number appears in row \"EPS (cents)\" under \"2018 $\u2019000 RESTATED3\"?",
+          "gold": "-7.0"
+        }
+      ]
+    },
+    {
+      "id": "d13b3204-0428-41af-8e4a-771dde352c50",
+      "table_id": "d8568399-5323-490a-9ea9-90968abca2f4",
+      "sampling_unit": "a46fbf4476b051c1aa10c9d6dd9ed5b3dbf149f0b2caf45995e0655d60cbe26a",
+      "publisher_answer": "8.64",
+      "precision": "0.01",
+      "expression": "(36675/424561) * 100",
+      "cells": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          4,
+          1
+        ],
+        "before": "424,561",
+        "after": "411,824"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | Total | Less Than 1 Year | 1-3 Years | Years3-5 | More Than 5 Years\n |  |  | (inthousands) |  | \nOperating leases | $98,389 | $37,427 | $36,581 | $12,556 | $11,825\nCapital leases (1) | 50,049 | 7,729 | 17,422 | 10,097 | 14,801\nPurchase obligations | 424,561 | 345,498 | 28,946 | 13,442 | 36,675\nLong-term debt and interest expense (2) | 6,468,517 | 660,840 | 1,079,096 | 257,630 | 4,470,951\nOne-time transition tax on accumulated unrepatriated foreign earnings (3) | 798,892 | 69,469 | 138,938 | 199,723 | 390,762\nOther long-term liabilities (4) | 190,821 | 4,785 | 13,692 | 7,802 | 164,542\nTotal | $8,031,229 | $1,125,748 | $1,314,675 | $501,250 | $5,089,556\n\nWhat is the percentage of the purchase obligations of more than 5 years in the total purchase obligations? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "8.638334656268475"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | Total | Less Than 1 Year | 1-3 Years | Years3-5 | More Than 5 Years\n |  |  | (inthousands) |  | \nOperating leases | $98,389 | $37,427 | $36,581 | $12,556 | $11,825\nCapital leases (1) | 50,049 | 7,729 | 17,422 | 10,097 | 14,801\nPurchase obligations | 424,561 | 345,498 | 28,946 | 13,442 | 36,675\nLong-term debt and interest expense (2) | 6,468,517 | 660,840 | 1,079,096 | 257,630 | 4,470,951\nOne-time transition tax on accumulated unrepatriated foreign earnings (3) | 798,892 | 69,469 | 138,938 | 199,723 | 390,762\nOther long-term liabilities (4) | 190,821 | 4,785 | 13,692 | 7,802 | 164,542\nTotal | $8,031,229 | $1,125,748 | $1,314,675 | $501,250 | $5,089,556\n\nWhat number appears in row \"Capital leases (1)\" under \"1-3 Years\"?",
+          "gold": "17422"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | Total | Less Than 1 Year | 1-3 Years | Years3-5 | More Than 5 Years\n |  |  | (inthousands) |  | \nOperating leases | $98,389 | $37,427 | $36,581 | $12,556 | $11,825\nCapital leases (1) | 50,049 | 7,729 | 17,422 | 10,097 | 14,801\nPurchase obligations | 411,824 | 345,498 | 28,946 | 13,442 | 36,675\nLong-term debt and interest expense (2) | 6,468,517 | 660,840 | 1,079,096 | 257,630 | 4,470,951\nOne-time transition tax on accumulated unrepatriated foreign earnings (3) | 798,892 | 69,469 | 138,938 | 199,723 | 390,762\nOther long-term liabilities (4) | 190,821 | 4,785 | 13,692 | 7,802 | 164,542\nTotal | $8,031,229 | $1,125,748 | $1,314,675 | $501,250 | $5,089,556\n\nWhat is the percentage of the purchase obligations of more than 5 years in the total purchase obligations? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "8.905503321807374"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | Total | Less Than 1 Year | 1-3 Years | Years3-5 | More Than 5 Years\n |  |  | (inthousands) |  | \nOperating leases | $98,389 | $37,427 | $36,581 | $12,556 | $11,825\nCapital leases (1) | 50,049 | 7,729 | 17,422 | 10,097 | 14,801\nPurchase obligations | 411,824 | 345,498 | 28,946 | 13,442 | 36,675\nLong-term debt and interest expense (2) | 6,468,517 | 660,840 | 1,079,096 | 257,630 | 4,470,951\nOne-time transition tax on accumulated unrepatriated foreign earnings (3) | 798,892 | 69,469 | 138,938 | 199,723 | 390,762\nOther long-term liabilities (4) | 190,821 | 4,785 | 13,692 | 7,802 | 164,542\nTotal | $8,031,229 | $1,125,748 | $1,314,675 | $501,250 | $5,089,556\n\nWhat number appears in row \"Capital leases (1)\" under \"1-3 Years\"?",
+          "gold": "17422"
+        }
+      ]
+    },
+    {
+      "id": "61451090-3f7b-4fb1-b405-64a786d937d8",
+      "table_id": "c29582f8-d95d-480c-8daf-320273546471",
+      "sampling_unit": "2471ba6e6be90c5ed34ad56ade7b2af76fe7af08e4b73d23e16aa42f3c93839f",
+      "publisher_answer": "100",
+      "precision": "1",
+      "expression": "250-150",
+      "cells": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "edit": {
+        "cell": [
+          3,
+          4
+        ],
+        "before": "250",
+        "after": "258"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n(In thousands) | Total | 2020 | 2021-2022 | 2023-2024 | Thereafter\nOperating leases (1) | $19,437 | $4,143 | $7,111 | $3,686 | $4,497\nCapital leases | 65 | 27 | 38 | \u2014 | \u2014\nAsset retirement obligation | 400 | \u2014 | 150 | 250 | \nTotal contractual obligations (2) | $19,902 | $4,170 | $7,299 | $3,936 | $4,497\n\nWhat was the increase / (decrease) in the asset retirement obligation from 2021-2022 to 2022-2023? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "100"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n(In thousands) | Total | 2020 | 2021-2022 | 2023-2024 | Thereafter\nOperating leases (1) | $19,437 | $4,143 | $7,111 | $3,686 | $4,497\nCapital leases | 65 | 27 | 38 | \u2014 | \u2014\nAsset retirement obligation | 400 | \u2014 | 150 | 250 | \nTotal contractual obligations (2) | $19,902 | $4,170 | $7,299 | $3,936 | $4,497\n\nWhat number appears in row \"Total contractual obligations (2)\" under \"2020\"?",
+          "gold": "4170"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n(In thousands) | Total | 2020 | 2021-2022 | 2023-2024 | Thereafter\nOperating leases (1) | $19,437 | $4,143 | $7,111 | $3,686 | $4,497\nCapital leases | 65 | 27 | 38 | \u2014 | \u2014\nAsset retirement obligation | 400 | \u2014 | 150 | 258 | \nTotal contractual obligations (2) | $19,902 | $4,170 | $7,299 | $3,936 | $4,497\n\nWhat was the increase / (decrease) in the asset retirement obligation from 2021-2022 to 2022-2023? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "108"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n(In thousands) | Total | 2020 | 2021-2022 | 2023-2024 | Thereafter\nOperating leases (1) | $19,437 | $4,143 | $7,111 | $3,686 | $4,497\nCapital leases | 65 | 27 | 38 | \u2014 | \u2014\nAsset retirement obligation | 400 | \u2014 | 150 | 258 | \nTotal contractual obligations (2) | $19,902 | $4,170 | $7,299 | $3,936 | $4,497\n\nWhat number appears in row \"Total contractual obligations (2)\" under \"2020\"?",
+          "gold": "4170"
+        }
+      ]
+    },
+    {
+      "id": "7df5635a-6f79-4fd2-8dc4-a5040e04cf4c",
+      "table_id": "d476a981-e201-4b5f-9e39-a7b941bfac18",
+      "sampling_unit": "25125ad1a23bf28e7e79968663b581c9dc825abb21b42b0e069aed44c4d5fa5c",
+      "publisher_answer": "-6.7",
+      "precision": "0.1",
+      "expression": "((668 - 716)/716) * 100",
+      "cells": [
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          5,
+          2
+        ],
+        "before": "716",
+        "after": "737"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | December 29, 2019 | December 30, 2018\n |  | (in thousands)\nInventories: |  | \nRaw material | $222 | $191\nWork-in-process | 2,370 | 2,929\nFinished goods | 668 | 716\n | $3,260 | $3,836\nOther current assets: |  | \nPrepaid expenses | $1,296 | $1,483\nOther | 269 | 292\n | $1,565 | $1,775\nProperty and equipment: |  | \nEquipment | $10,694 | $10,607\nSoftware | 1,789 | 2,788\nFurniture and fixtures | 36 | 42\nLeasehold improvements | 474 | 712\n | 12,993 | 14,149\nAccumulated depreciation and amortization | (12,163) | (12,700)\n | $830 | $1,449\nCapitalized internal-use software: |  | \nCapitalized during the year | $365 | \u2014\nAccumulated amortization | (32) | \u2014\n | $333 | \u2014\nAccrued liabilities: |  | \nEmployee compensation related accruals | 713 | 1,154\nOther | 420 | 749\n | $1,133 | $1,903\n\nWhat is the percentage change in the value of finished goods between 2018 and 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "-6.70391061452514"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | December 29, 2019 | December 30, 2018\n |  | (in thousands)\nInventories: |  | \nRaw material | $222 | $191\nWork-in-process | 2,370 | 2,929\nFinished goods | 668 | 716\n | $3,260 | $3,836\nOther current assets: |  | \nPrepaid expenses | $1,296 | $1,483\nOther | 269 | 292\n | $1,565 | $1,775\nProperty and equipment: |  | \nEquipment | $10,694 | $10,607\nSoftware | 1,789 | 2,788\nFurniture and fixtures | 36 | 42\nLeasehold improvements | 474 | 712\n | 12,993 | 14,149\nAccumulated depreciation and amortization | (12,163) | (12,700)\n | $830 | $1,449\nCapitalized internal-use software: |  | \nCapitalized during the year | $365 | \u2014\nAccumulated amortization | (32) | \u2014\n | $333 | \u2014\nAccrued liabilities: |  | \nEmployee compensation related accruals | 713 | 1,154\nOther | 420 | 749\n | $1,133 | $1,903\n\nWhat number appears in row \"Work-in-process\" under \"December 29, 2019\"?",
+          "gold": "2370"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | December 29, 2019 | December 30, 2018\n |  | (in thousands)\nInventories: |  | \nRaw material | $222 | $191\nWork-in-process | 2,370 | 2,929\nFinished goods | 668 | 737\n | $3,260 | $3,836\nOther current assets: |  | \nPrepaid expenses | $1,296 | $1,483\nOther | 269 | 292\n | $1,565 | $1,775\nProperty and equipment: |  | \nEquipment | $10,694 | $10,607\nSoftware | 1,789 | 2,788\nFurniture and fixtures | 36 | 42\nLeasehold improvements | 474 | 712\n | 12,993 | 14,149\nAccumulated depreciation and amortization | (12,163) | (12,700)\n | $830 | $1,449\nCapitalized internal-use software: |  | \nCapitalized during the year | $365 | \u2014\nAccumulated amortization | (32) | \u2014\n | $333 | \u2014\nAccrued liabilities: |  | \nEmployee compensation related accruals | 713 | 1,154\nOther | 420 | 749\n | $1,133 | $1,903\n\nWhat is the percentage change in the value of finished goods between 2018 and 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "-9.362279511533243"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | December 29, 2019 | December 30, 2018\n |  | (in thousands)\nInventories: |  | \nRaw material | $222 | $191\nWork-in-process | 2,370 | 2,929\nFinished goods | 668 | 737\n | $3,260 | $3,836\nOther current assets: |  | \nPrepaid expenses | $1,296 | $1,483\nOther | 269 | 292\n | $1,565 | $1,775\nProperty and equipment: |  | \nEquipment | $10,694 | $10,607\nSoftware | 1,789 | 2,788\nFurniture and fixtures | 36 | 42\nLeasehold improvements | 474 | 712\n | 12,993 | 14,149\nAccumulated depreciation and amortization | (12,163) | (12,700)\n | $830 | $1,449\nCapitalized internal-use software: |  | \nCapitalized during the year | $365 | \u2014\nAccumulated amortization | (32) | \u2014\n | $333 | \u2014\nAccrued liabilities: |  | \nEmployee compensation related accruals | 713 | 1,154\nOther | 420 | 749\n | $1,133 | $1,903\n\nWhat number appears in row \"Work-in-process\" under \"December 29, 2019\"?",
+          "gold": "2370"
+        }
+      ]
+    },
+    {
+      "id": "3561fe2c-d1b1-4968-9d89-b6fa2d24bbe7",
+      "table_id": "e6e7a1b1-07ba-4347-83df-8137dd88fd81",
+      "sampling_unit": "a15e536ccb2f19f5c0ada5feea1782114c5a0f527761685b8caf6d94e43447b8",
+      "publisher_answer": "15.99",
+      "precision": "0.01",
+      "expression": "((28200-24312)/24312) * 100",
+      "cells": [
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          5,
+          2
+        ],
+        "before": "24,312",
+        "after": "23,583"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018 | 2017\n |  | (inthousands) | \nLong-lived assets: |  |  | \nUnited States | $933,054 | $784,469 | $575,264\nEurope | 72,928 | 73,336 | 77,211\nKorea | 28,200 | 24,312 | 19,982\nChina | 6,844 | 5,466 | 1,906\nTaiwan | 6,759 | 7,922 | 7,970\nJapan | 5,750 | 3,327 | 1,083\nSoutheast Asia | 5,542 | 3,715 | 2,179\n | $1,059,077 | $902,547 | $685,595\n\nWhat is the percentage change in the long-lived assets in Korea from 2018 to 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "15.99210266535044"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018 | 2017\n |  | (inthousands) | \nLong-lived assets: |  |  | \nUnited States | $933,054 | $784,469 | $575,264\nEurope | 72,928 | 73,336 | 77,211\nKorea | 28,200 | 24,312 | 19,982\nChina | 6,844 | 5,466 | 1,906\nTaiwan | 6,759 | 7,922 | 7,970\nJapan | 5,750 | 3,327 | 1,083\nSoutheast Asia | 5,542 | 3,715 | 2,179\n | $1,059,077 | $902,547 | $685,595\n\nWhat number appears in row \"Japan\" under \"2019\"?",
+          "gold": "5750"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018 | 2017\n |  | (inthousands) | \nLong-lived assets: |  |  | \nUnited States | $933,054 | $784,469 | $575,264\nEurope | 72,928 | 73,336 | 77,211\nKorea | 28,200 | 23,583 | 19,982\nChina | 6,844 | 5,466 | 1,906\nTaiwan | 6,759 | 7,922 | 7,970\nJapan | 5,750 | 3,327 | 1,083\nSoutheast Asia | 5,542 | 3,715 | 2,179\n | $1,059,077 | $902,547 | $685,595\n\nWhat is the percentage change in the long-lived assets in Korea from 2018 to 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "19.57766187507951"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018 | 2017\n |  | (inthousands) | \nLong-lived assets: |  |  | \nUnited States | $933,054 | $784,469 | $575,264\nEurope | 72,928 | 73,336 | 77,211\nKorea | 28,200 | 23,583 | 19,982\nChina | 6,844 | 5,466 | 1,906\nTaiwan | 6,759 | 7,922 | 7,970\nJapan | 5,750 | 3,327 | 1,083\nSoutheast Asia | 5,542 | 3,715 | 2,179\n | $1,059,077 | $902,547 | $685,595\n\nWhat number appears in row \"Japan\" under \"2019\"?",
+          "gold": "5750"
+        }
+      ]
+    },
+    {
+      "id": "568f039b-5753-4e91-b3aa-17cbcbe9b259",
+      "table_id": "2f655c5a-3936-48e6-aa15-4145a5c12c3f",
+      "sampling_unit": "e9c65ad6f4c3b7368bb7436835f23817b26b949dec14dc45de4abbfb071e8264",
+      "publisher_answer": "-35",
+      "precision": "1",
+      "expression": "6 - 41",
+      "cells": [
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          4,
+          1
+        ],
+        "before": "6",
+        "after": "5"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n Balance Sheet | January 3, 2020 | December 28, 2018\n | (in millions) | \nOther current assets:   |  | \nTransition costs and project assets(1) | $98 | $145\nPre-contract costs | 6 | 41\nOther(2) | 306 | 357\n | $410 | $543\nOther assets: |  | \nTransition costs and project assets(1) | $207 | $22\nEquity method investments(3) | 19 | 26\nOther(2) | 200 | 134\n | $426 | $182\nAccounts payable and accrued liabilities:   |  | \nAccrued liabilities | $822 | $650\nAccounts payable | 592 | 547\nDeferred revenue | 400 | 276\nOther(2)(4) | 23 | 18\n | $1,837 | $1,491\nAccrued payroll and employee benefits:   |  | \nAccrued vacation | $232 | $225\nSalaries, bonuses and amounts withheld from employees\u2019 compensation | 203 | 248\n | $435 | $473\n\nWhat was the change in the Pre-contract costs from 2018 to 2020? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "-35"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n Balance Sheet | January 3, 2020 | December 28, 2018\n | (in millions) | \nOther current assets:   |  | \nTransition costs and project assets(1) | $98 | $145\nPre-contract costs | 6 | 41\nOther(2) | 306 | 357\n | $410 | $543\nOther assets: |  | \nTransition costs and project assets(1) | $207 | $22\nEquity method investments(3) | 19 | 26\nOther(2) | 200 | 134\n | $426 | $182\nAccounts payable and accrued liabilities:   |  | \nAccrued liabilities | $822 | $650\nAccounts payable | 592 | 547\nDeferred revenue | 400 | 276\nOther(2)(4) | 23 | 18\n | $1,837 | $1,491\nAccrued payroll and employee benefits:   |  | \nAccrued vacation | $232 | $225\nSalaries, bonuses and amounts withheld from employees\u2019 compensation | 203 | 248\n | $435 | $473\n\nWhat number appears in row \"Deferred revenue\" under \"December 28, 2018\"?",
+          "gold": "276"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n Balance Sheet | January 3, 2020 | December 28, 2018\n | (in millions) | \nOther current assets:   |  | \nTransition costs and project assets(1) | $98 | $145\nPre-contract costs | 5 | 41\nOther(2) | 306 | 357\n | $410 | $543\nOther assets: |  | \nTransition costs and project assets(1) | $207 | $22\nEquity method investments(3) | 19 | 26\nOther(2) | 200 | 134\n | $426 | $182\nAccounts payable and accrued liabilities:   |  | \nAccrued liabilities | $822 | $650\nAccounts payable | 592 | 547\nDeferred revenue | 400 | 276\nOther(2)(4) | 23 | 18\n | $1,837 | $1,491\nAccrued payroll and employee benefits:   |  | \nAccrued vacation | $232 | $225\nSalaries, bonuses and amounts withheld from employees\u2019 compensation | 203 | 248\n | $435 | $473\n\nWhat was the change in the Pre-contract costs from 2018 to 2020? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "-36"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n Balance Sheet | January 3, 2020 | December 28, 2018\n | (in millions) | \nOther current assets:   |  | \nTransition costs and project assets(1) | $98 | $145\nPre-contract costs | 5 | 41\nOther(2) | 306 | 357\n | $410 | $543\nOther assets: |  | \nTransition costs and project assets(1) | $207 | $22\nEquity method investments(3) | 19 | 26\nOther(2) | 200 | 134\n | $426 | $182\nAccounts payable and accrued liabilities:   |  | \nAccrued liabilities | $822 | $650\nAccounts payable | 592 | 547\nDeferred revenue | 400 | 276\nOther(2)(4) | 23 | 18\n | $1,837 | $1,491\nAccrued payroll and employee benefits:   |  | \nAccrued vacation | $232 | $225\nSalaries, bonuses and amounts withheld from employees\u2019 compensation | 203 | 248\n | $435 | $473\n\nWhat number appears in row \"Deferred revenue\" under \"December 28, 2018\"?",
+          "gold": "276"
+        }
+      ]
+    },
+    {
+      "id": "f4abaf73-faa0-430f-8a7c-c499b84550bf",
+      "table_id": "1b2ca134-09ae-4936-bc3d-453699823f6e",
+      "sampling_unit": "ef7c75ddf4bf7876d8fdc58e0de486aff2f76044766d1e9b13ac2a79ee58782e",
+      "publisher_answer": "4071",
+      "precision": "1",
+      "expression": "2450.8+1620.2",
+      "cells": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          5,
+          1
+        ],
+        "before": "$2,450.8",
+        "after": "$2,524.3"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n(in million) | January 31, 2019 | January 31, 2018\nGoodwill, beginning of the year | $1,769.4 | $1,710.3\nLess: accumulated impairment losses, beginning of the year | (149.2) | (149.2)\nAdditions arising from acquisitions during the year | 866.9 | \u2014\nEffect of foreign currency translation, measurement period adjustments, and other (1) | (36.3) | 59.1\nGoodwill, end of the year | $2,450.8 | $1,620.2\n\nWhat is the total ending goodwill for the years 2018 and 2019? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "4071"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n(in million) | January 31, 2019 | January 31, 2018\nGoodwill, beginning of the year | $1,769.4 | $1,710.3\nLess: accumulated impairment losses, beginning of the year | (149.2) | (149.2)\nAdditions arising from acquisitions during the year | 866.9 | \u2014\nEffect of foreign currency translation, measurement period adjustments, and other (1) | (36.3) | 59.1\nGoodwill, end of the year | $2,450.8 | $1,620.2\n\nWhat number appears in row \"Goodwill, beginning of the year\" under \"January 31, 2019\"?",
+          "gold": "1769.4"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n(in million) | January 31, 2019 | January 31, 2018\nGoodwill, beginning of the year | $1,769.4 | $1,710.3\nLess: accumulated impairment losses, beginning of the year | (149.2) | (149.2)\nAdditions arising from acquisitions during the year | 866.9 | \u2014\nEffect of foreign currency translation, measurement period adjustments, and other (1) | (36.3) | 59.1\nGoodwill, end of the year | $2,524.3 | $1,620.2\n\nWhat is the total ending goodwill for the years 2018 and 2019? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "4144.5"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n(in million) | January 31, 2019 | January 31, 2018\nGoodwill, beginning of the year | $1,769.4 | $1,710.3\nLess: accumulated impairment losses, beginning of the year | (149.2) | (149.2)\nAdditions arising from acquisitions during the year | 866.9 | \u2014\nEffect of foreign currency translation, measurement period adjustments, and other (1) | (36.3) | 59.1\nGoodwill, end of the year | $2,524.3 | $1,620.2\n\nWhat number appears in row \"Goodwill, beginning of the year\" under \"January 31, 2019\"?",
+          "gold": "1769.4"
+        }
+      ]
+    },
+    {
+      "id": "20092aeb-d39f-4b50-b927-0602b8a95c08",
+      "table_id": "6abeb5d3-0dfa-497f-a7db-bda257756a99",
+      "sampling_unit": "78ba6aea4640be32814da991341c5f77f816a6b3b6be02d39b68f05d9b8399c4",
+      "publisher_answer": "29.17",
+      "precision": "0.01",
+      "expression": "((3.1-2.4)/2.4) * 100",
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          3,
+          2
+        ],
+        "before": "2.4",
+        "after": "2.3"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | \u00a3m | \u00a3m\nAt beginning of the period | 1,212.9 | 1,210.5\nAdditions | 3.1 | 2.4\nAt end of the period | 1,216.0 | 1,212.9\n\nWhat was the percentage change in Additions in 2019 from 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "29.16666666666667"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | \u00a3m | \u00a3m\nAt beginning of the period | 1,212.9 | 1,210.5\nAdditions | 3.1 | 2.4\nAt end of the period | 1,216.0 | 1,212.9\n\nWhat number appears in row \"At beginning of the period\" under \"2019\"?",
+          "gold": "1212.9"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | \u00a3m | \u00a3m\nAt beginning of the period | 1,212.9 | 1,210.5\nAdditions | 3.1 | 2.3\nAt end of the period | 1,216.0 | 1,212.9\n\nWhat was the percentage change in Additions in 2019 from 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "34.78260869565217"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | \u00a3m | \u00a3m\nAt beginning of the period | 1,212.9 | 1,210.5\nAdditions | 3.1 | 2.3\nAt end of the period | 1,216.0 | 1,212.9\n\nWhat number appears in row \"At beginning of the period\" under \"2019\"?",
+          "gold": "1212.9"
+        }
+      ]
+    },
+    {
+      "id": "405f18a8-803b-4f68-be49-7490b74b3697",
+      "table_id": "65cde743-18a6-418f-8f5a-000660a38cdf",
+      "sampling_unit": "e9aa40077d6b821efce32b21ce4c18962f49ba46a798e461f0218ef7386b1a17",
+      "publisher_answer": "115",
+      "precision": "1",
+      "expression": "828-713",
+      "cells": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          1,
+          2
+        ],
+        "before": "828",
+        "after": "853"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n\u20ac million | 2017/2018 | 2018/2019\nEarnings before interest and taxes EBIT | 713 | 828\nEarnings share of non-operating companies recognised at equity | 0 | 0\nOther investment result | 0 | \u22121\nInterest income/expenses (interest result) | \u2212136 | \u2212119\nOther financial result | \u22122 | 1\nNet financial result | \u2212137 | \u2212119\nEarnings before taxes EBT | 576 | 709\nIncome taxes | \u2212216 | \u2212298\nProfit or loss for the period from continuing operations | 359 | 411\nProfit or loss for the period from discontinued operations after taxes | \u221222 | \u2212526\nProfit or loss for the period | 337 | \u2212115\n\nWhat was the change in Earnings before interest and taxes EBIT in 2018/2019 from 2017/2018? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "115"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n\u20ac million | 2017/2018 | 2018/2019\nEarnings before interest and taxes EBIT | 713 | 828\nEarnings share of non-operating companies recognised at equity | 0 | 0\nOther investment result | 0 | \u22121\nInterest income/expenses (interest result) | \u2212136 | \u2212119\nOther financial result | \u22122 | 1\nNet financial result | \u2212137 | \u2212119\nEarnings before taxes EBT | 576 | 709\nIncome taxes | \u2212216 | \u2212298\nProfit or loss for the period from continuing operations | 359 | 411\nProfit or loss for the period from discontinued operations after taxes | \u221222 | \u2212526\nProfit or loss for the period | 337 | \u2212115\n\nWhat number appears in row \"Profit or loss for the period from continuing operations\" under \"2018/2019\"?",
+          "gold": "411"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n\u20ac million | 2017/2018 | 2018/2019\nEarnings before interest and taxes EBIT | 713 | 853\nEarnings share of non-operating companies recognised at equity | 0 | 0\nOther investment result | 0 | \u22121\nInterest income/expenses (interest result) | \u2212136 | \u2212119\nOther financial result | \u22122 | 1\nNet financial result | \u2212137 | \u2212119\nEarnings before taxes EBT | 576 | 709\nIncome taxes | \u2212216 | \u2212298\nProfit or loss for the period from continuing operations | 359 | 411\nProfit or loss for the period from discontinued operations after taxes | \u221222 | \u2212526\nProfit or loss for the period | 337 | \u2212115\n\nWhat was the change in Earnings before interest and taxes EBIT in 2018/2019 from 2017/2018? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "140"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n\u20ac million | 2017/2018 | 2018/2019\nEarnings before interest and taxes EBIT | 713 | 853\nEarnings share of non-operating companies recognised at equity | 0 | 0\nOther investment result | 0 | \u22121\nInterest income/expenses (interest result) | \u2212136 | \u2212119\nOther financial result | \u22122 | 1\nNet financial result | \u2212137 | \u2212119\nEarnings before taxes EBT | 576 | 709\nIncome taxes | \u2212216 | \u2212298\nProfit or loss for the period from continuing operations | 359 | 411\nProfit or loss for the period from discontinued operations after taxes | \u221222 | \u2212526\nProfit or loss for the period | 337 | \u2212115\n\nWhat number appears in row \"Profit or loss for the period from continuing operations\" under \"2018/2019\"?",
+          "gold": "411"
+        }
+      ]
+    },
+    {
+      "id": "07148f97-1ced-46e4-a141-5cdffe6e6528",
+      "table_id": "dace18a6-701f-49d4-a16d-078e5b62fc94",
+      "sampling_unit": "f94292cc0779b683b7919e6e21bd0354b1afcb68ce049bd3942cbe141c9a2e8b",
+      "publisher_answer": "-63.6",
+      "precision": "0.1",
+      "expression": "-42.7 - 20.9",
+      "cells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          1,
+          1
+        ],
+        "before": "(42.7)",
+        "after": "(41.4)"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 52 weeks ended 30 Mar 2019 \u00a3m | 52 weeks ended 31 Mar 2018 \u00a3m\n(Loss)/profit before taxation | (42.7) | 20.9\nTax credit/(charge) at the domestic income tax rate of 19.0% (2017/18: 19.0%) | 8.2 | (4.0)\nTax effect of: |  | \nNon-deductible items | (0.9) | (0.1)\nOther disallowable items | - | (0.4)\nImpairment of goodwill | - | (0.8)\nAdjustment for share-based payments | (0.4) | (0.6)\nAdjustment due to current period deferred tax being provided at 17.0% (2017/18: 17.0%) | (0.8) | 0.7\nMovements in losses recognised | - | 1.1\nAdjustment to restate opening deferred tax at 17.0% (2017/18: 17.0%) | - | (2.3)\nAdjustments to prior periods | 1.7 | (8.1)\nCurrent tax relating to overseas business | 1.1 | 0.8\nIncome tax credit/(charge) | 8.9 | (13.7)\n\nWhat was the change in the (Loss)/profit before taxation from 2018 to 2019? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "-63.6"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 52 weeks ended 30 Mar 2019 \u00a3m | 52 weeks ended 31 Mar 2018 \u00a3m\n(Loss)/profit before taxation | (42.7) | 20.9\nTax credit/(charge) at the domestic income tax rate of 19.0% (2017/18: 19.0%) | 8.2 | (4.0)\nTax effect of: |  | \nNon-deductible items | (0.9) | (0.1)\nOther disallowable items | - | (0.4)\nImpairment of goodwill | - | (0.8)\nAdjustment for share-based payments | (0.4) | (0.6)\nAdjustment due to current period deferred tax being provided at 17.0% (2017/18: 17.0%) | (0.8) | 0.7\nMovements in losses recognised | - | 1.1\nAdjustment to restate opening deferred tax at 17.0% (2017/18: 17.0%) | - | (2.3)\nAdjustments to prior periods | 1.7 | (8.1)\nCurrent tax relating to overseas business | 1.1 | 0.8\nIncome tax credit/(charge) | 8.9 | (13.7)\n\nWhat number appears in row \"Tax credit/(charge) at the domestic income tax rate of 19.0% (2017/18: 19.0%)\" under \"52 weeks ended 30 Mar 2019 \u00a3m\"?",
+          "gold": "8.2"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 52 weeks ended 30 Mar 2019 \u00a3m | 52 weeks ended 31 Mar 2018 \u00a3m\n(Loss)/profit before taxation | (41.4) | 20.9\nTax credit/(charge) at the domestic income tax rate of 19.0% (2017/18: 19.0%) | 8.2 | (4.0)\nTax effect of: |  | \nNon-deductible items | (0.9) | (0.1)\nOther disallowable items | - | (0.4)\nImpairment of goodwill | - | (0.8)\nAdjustment for share-based payments | (0.4) | (0.6)\nAdjustment due to current period deferred tax being provided at 17.0% (2017/18: 17.0%) | (0.8) | 0.7\nMovements in losses recognised | - | 1.1\nAdjustment to restate opening deferred tax at 17.0% (2017/18: 17.0%) | - | (2.3)\nAdjustments to prior periods | 1.7 | (8.1)\nCurrent tax relating to overseas business | 1.1 | 0.8\nIncome tax credit/(charge) | 8.9 | (13.7)\n\nWhat was the change in the (Loss)/profit before taxation from 2018 to 2019? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "-62.3"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 52 weeks ended 30 Mar 2019 \u00a3m | 52 weeks ended 31 Mar 2018 \u00a3m\n(Loss)/profit before taxation | (41.4) | 20.9\nTax credit/(charge) at the domestic income tax rate of 19.0% (2017/18: 19.0%) | 8.2 | (4.0)\nTax effect of: |  | \nNon-deductible items | (0.9) | (0.1)\nOther disallowable items | - | (0.4)\nImpairment of goodwill | - | (0.8)\nAdjustment for share-based payments | (0.4) | (0.6)\nAdjustment due to current period deferred tax being provided at 17.0% (2017/18: 17.0%) | (0.8) | 0.7\nMovements in losses recognised | - | 1.1\nAdjustment to restate opening deferred tax at 17.0% (2017/18: 17.0%) | - | (2.3)\nAdjustments to prior periods | 1.7 | (8.1)\nCurrent tax relating to overseas business | 1.1 | 0.8\nIncome tax credit/(charge) | 8.9 | (13.7)\n\nWhat number appears in row \"Tax credit/(charge) at the domestic income tax rate of 19.0% (2017/18: 19.0%)\" under \"52 weeks ended 30 Mar 2019 \u00a3m\"?",
+          "gold": "8.2"
+        }
+      ]
+    },
+    {
+      "id": "5f282807-f3fe-4efd-a4ef-b88a3d580bf9",
+      "table_id": "a7a7ede0-4575-4ace-8d5b-371db74ef3c1",
+      "sampling_unit": "e90479854dbaa726612877662f15b70651fbf3d8f3af931ad7e6030da7f2dbe0",
+      "publisher_answer": "9.7",
+      "precision": "0.1",
+      "expression": "83.2-73.5",
+      "cells": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          2,
+          2
+        ],
+        "before": "73.5",
+        "after": "71.3"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | Year-ended 31 March 2019 | Year-ended 31 March 2018 Restated See note 2\nRevenue from external customers by country | $M | $M\nUK | 83.2 | 73.5\nUSA | 222.2 | 199.0\nGermany | 143.5 | 128.4\nOther countries | 261.7 | 238.1\nTotal revenue from external customers by country | 710.6 | 639.0\n\nWhat was the change in revenue from external customers from UK in 2019 from 2018? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "9.7"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | Year-ended 31 March 2019 | Year-ended 31 March 2018 Restated See note 2\nRevenue from external customers by country | $M | $M\nUK | 83.2 | 73.5\nUSA | 222.2 | 199.0\nGermany | 143.5 | 128.4\nOther countries | 261.7 | 238.1\nTotal revenue from external customers by country | 710.6 | 639.0\n\nWhat number appears in row \"USA\" under \"Year-ended 31 March 2019\"?",
+          "gold": "222.2"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | Year-ended 31 March 2019 | Year-ended 31 March 2018 Restated See note 2\nRevenue from external customers by country | $M | $M\nUK | 83.2 | 71.3\nUSA | 222.2 | 199.0\nGermany | 143.5 | 128.4\nOther countries | 261.7 | 238.1\nTotal revenue from external customers by country | 710.6 | 639.0\n\nWhat was the change in revenue from external customers from UK in 2019 from 2018? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "11.9"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | Year-ended 31 March 2019 | Year-ended 31 March 2018 Restated See note 2\nRevenue from external customers by country | $M | $M\nUK | 83.2 | 71.3\nUSA | 222.2 | 199.0\nGermany | 143.5 | 128.4\nOther countries | 261.7 | 238.1\nTotal revenue from external customers by country | 710.6 | 639.0\n\nWhat number appears in row \"USA\" under \"Year-ended 31 March 2019\"?",
+          "gold": "222.2"
+        }
+      ]
+    },
+    {
+      "id": "8c13eea0-3bc9-44d4-9352-e8380333a791",
+      "table_id": "53eec737-630e-4915-afbb-8c20cdd01263",
+      "sampling_unit": "abc68b202cfc0840bd087d0201af116bae84878f3ebf280d8ce7233364e1b004",
+      "publisher_answer": "881",
+      "precision": "1",
+      "expression": "5660-4779",
+      "cells": [
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          5,
+          2
+        ],
+        "before": "4,779",
+        "after": "4,922"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n(In thousands) | 2019 | 2018\nDeferred tax assets |  | \nInventory | $7,144 | $6,609\nAccrued expenses | 2,330 | 2,850\nInvestments | \u2014 | 1,122\nDeferred compensation | 5,660 | 4,779\nStock-based compensation | 2,451 | 3,069\nUncertain tax positions related to state taxes and related interest | 241 | 326\nPensions | 7,074 | 5,538\nForeign losses | 2,925 | 3,097\nState losses and credit carry-forwards | 3,995 | 8,164\nFederal loss and research carry-forwards | 12,171 | 17,495\nLease liabilities | 2,496 | \u2014\nCapitalized research and development expenditures | 22,230 | \u2014\nValuation allowance | (48,616) | (5,816)\nTotal Deferred Tax Assets | 20,101 | 47,233\nDeferred tax liabilities |  | \nProperty, plant and equipment | (2,815) | (3,515)\nIntellectual property | (5,337) | (6,531)\nRight of use lease assets | (2,496) | \u2014\nInvestments | (1,892) | \u2014\nTotal Deferred Tax Liabilities | (12,540) | (10,046)\nNet Deferred Tax Assets | $7,561 | $37,187\n\nWhat was the change in deferred compensation between 2018 and 2019? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "881"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n(In thousands) | 2019 | 2018\nDeferred tax assets |  | \nInventory | $7,144 | $6,609\nAccrued expenses | 2,330 | 2,850\nInvestments | \u2014 | 1,122\nDeferred compensation | 5,660 | 4,779\nStock-based compensation | 2,451 | 3,069\nUncertain tax positions related to state taxes and related interest | 241 | 326\nPensions | 7,074 | 5,538\nForeign losses | 2,925 | 3,097\nState losses and credit carry-forwards | 3,995 | 8,164\nFederal loss and research carry-forwards | 12,171 | 17,495\nLease liabilities | 2,496 | \u2014\nCapitalized research and development expenditures | 22,230 | \u2014\nValuation allowance | (48,616) | (5,816)\nTotal Deferred Tax Assets | 20,101 | 47,233\nDeferred tax liabilities |  | \nProperty, plant and equipment | (2,815) | (3,515)\nIntellectual property | (5,337) | (6,531)\nRight of use lease assets | (2,496) | \u2014\nInvestments | (1,892) | \u2014\nTotal Deferred Tax Liabilities | (12,540) | (10,046)\nNet Deferred Tax Assets | $7,561 | $37,187\n\nWhat number appears in row \"Capitalized research and development expenditures\" under \"2019\"?",
+          "gold": "22230"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n(In thousands) | 2019 | 2018\nDeferred tax assets |  | \nInventory | $7,144 | $6,609\nAccrued expenses | 2,330 | 2,850\nInvestments | \u2014 | 1,122\nDeferred compensation | 5,660 | 4,922\nStock-based compensation | 2,451 | 3,069\nUncertain tax positions related to state taxes and related interest | 241 | 326\nPensions | 7,074 | 5,538\nForeign losses | 2,925 | 3,097\nState losses and credit carry-forwards | 3,995 | 8,164\nFederal loss and research carry-forwards | 12,171 | 17,495\nLease liabilities | 2,496 | \u2014\nCapitalized research and development expenditures | 22,230 | \u2014\nValuation allowance | (48,616) | (5,816)\nTotal Deferred Tax Assets | 20,101 | 47,233\nDeferred tax liabilities |  | \nProperty, plant and equipment | (2,815) | (3,515)\nIntellectual property | (5,337) | (6,531)\nRight of use lease assets | (2,496) | \u2014\nInvestments | (1,892) | \u2014\nTotal Deferred Tax Liabilities | (12,540) | (10,046)\nNet Deferred Tax Assets | $7,561 | $37,187\n\nWhat was the change in deferred compensation between 2018 and 2019? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "738"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n(In thousands) | 2019 | 2018\nDeferred tax assets |  | \nInventory | $7,144 | $6,609\nAccrued expenses | 2,330 | 2,850\nInvestments | \u2014 | 1,122\nDeferred compensation | 5,660 | 4,922\nStock-based compensation | 2,451 | 3,069\nUncertain tax positions related to state taxes and related interest | 241 | 326\nPensions | 7,074 | 5,538\nForeign losses | 2,925 | 3,097\nState losses and credit carry-forwards | 3,995 | 8,164\nFederal loss and research carry-forwards | 12,171 | 17,495\nLease liabilities | 2,496 | \u2014\nCapitalized research and development expenditures | 22,230 | \u2014\nValuation allowance | (48,616) | (5,816)\nTotal Deferred Tax Assets | 20,101 | 47,233\nDeferred tax liabilities |  | \nProperty, plant and equipment | (2,815) | (3,515)\nIntellectual property | (5,337) | (6,531)\nRight of use lease assets | (2,496) | \u2014\nInvestments | (1,892) | \u2014\nTotal Deferred Tax Liabilities | (12,540) | (10,046)\nNet Deferred Tax Assets | $7,561 | $37,187\n\nWhat number appears in row \"Capitalized research and development expenditures\" under \"2019\"?",
+          "gold": "22230"
+        }
+      ]
+    },
+    {
+      "id": "e314bfab-8cd6-4bb3-b0e6-df664300c380",
+      "table_id": "e6c3cb87-13e2-49c8-81dc-d913b2071499",
+      "sampling_unit": "5a859170e34b0fb6ea990a787ee78c69a52ac2fc512642926e9d8ebd3b708702",
+      "publisher_answer": "-1859",
+      "precision": "1",
+      "expression": "-16664-(-14805)",
+      "cells": [
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          7,
+          1
+        ],
+        "before": "(16,664)",
+        "after": "(17,164)"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | RMB\u2019Million | RMB\u2019Million\nAt beginning of the year | 97,877 | \u2013\nAdjustment on adoption of IFRS 9 | \u2013 | 95,497\nAdditions (Note (a)) | 44,618 | 60,807\nTransfers (Note (b)) | (1,421) | (78,816)\nChanges in fair value (Note 7(b)) | 9,511 | 28,738\nDisposals (Note (c)) | (16,664) | (14,805)\nCurrency translation differences | 2,015 | 6,456\nAt end of the year | 135,936 | 97,877\n\nHow much is the change in disposals between 2018 year end and 2019 year end? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "-1859"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | RMB\u2019Million | RMB\u2019Million\nAt beginning of the year | 97,877 | \u2013\nAdjustment on adoption of IFRS 9 | \u2013 | 95,497\nAdditions (Note (a)) | 44,618 | 60,807\nTransfers (Note (b)) | (1,421) | (78,816)\nChanges in fair value (Note 7(b)) | 9,511 | 28,738\nDisposals (Note (c)) | (16,664) | (14,805)\nCurrency translation differences | 2,015 | 6,456\nAt end of the year | 135,936 | 97,877\n\nWhat number appears in row \"Transfers (Note (b))\" under \"2019\"?",
+          "gold": "-1421"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | RMB\u2019Million | RMB\u2019Million\nAt beginning of the year | 97,877 | \u2013\nAdjustment on adoption of IFRS 9 | \u2013 | 95,497\nAdditions (Note (a)) | 44,618 | 60,807\nTransfers (Note (b)) | (1,421) | (78,816)\nChanges in fair value (Note 7(b)) | 9,511 | 28,738\nDisposals (Note (c)) | (17,164) | (14,805)\nCurrency translation differences | 2,015 | 6,456\nAt end of the year | 135,936 | 97,877\n\nHow much is the change in disposals between 2018 year end and 2019 year end? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "-2359"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | RMB\u2019Million | RMB\u2019Million\nAt beginning of the year | 97,877 | \u2013\nAdjustment on adoption of IFRS 9 | \u2013 | 95,497\nAdditions (Note (a)) | 44,618 | 60,807\nTransfers (Note (b)) | (1,421) | (78,816)\nChanges in fair value (Note 7(b)) | 9,511 | 28,738\nDisposals (Note (c)) | (17,164) | (14,805)\nCurrency translation differences | 2,015 | 6,456\nAt end of the year | 135,936 | 97,877\n\nWhat number appears in row \"Transfers (Note (b))\" under \"2019\"?",
+          "gold": "-1421"
+        }
+      ]
+    },
+    {
+      "id": "f96cce90-9703-4b6b-9ea4-1a650ac8765a",
+      "table_id": "e8877535-8ade-4ba3-aae2-cd4db2b5c59c",
+      "sampling_unit": "411c21148746c2d5e629dac555e6f2673c7edfaf34f13f55350ea6cb49398126",
+      "publisher_answer": "9.9",
+      "precision": "0.1",
+      "expression": "7.6-(-2.3)",
+      "cells": [
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          6,
+          2
+        ],
+        "before": "(2.3)",
+        "after": "(2.2)"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nCurrency | Weightage (%) | FY 2019 ` | FY 2018 ` | % Change YoY\nUSD | 53.6 | 70.07 | 64.49 | 8.7\nGBP | 13.9 | 91.60 | 86.05 | 6.5\nEUR | 10.1 | 80.82 | 76.16 | 6.1\nBreakup of revenue growth | FY 2019 (%) | FY 2018 (%) |  | \nBusiness growth | 11.4 | 6.7 |  | \nImpact of exchange rate | 7.6 | (2.3) |  | \nTotal growth | 19.0 | 4.4 |  | \n\nWhat is the change in \"impact of exchange rate\" from FY 2018 to FY 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "9.9"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nCurrency | Weightage (%) | FY 2019 ` | FY 2018 ` | % Change YoY\nUSD | 53.6 | 70.07 | 64.49 | 8.7\nGBP | 13.9 | 91.60 | 86.05 | 6.5\nEUR | 10.1 | 80.82 | 76.16 | 6.1\nBreakup of revenue growth | FY 2019 (%) | FY 2018 (%) |  | \nBusiness growth | 11.4 | 6.7 |  | \nImpact of exchange rate | 7.6 | (2.3) |  | \nTotal growth | 19.0 | 4.4 |  | \n\nWhat number appears in row \"EUR\" under \"FY 2018 `\"?",
+          "gold": "76.16"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nCurrency | Weightage (%) | FY 2019 ` | FY 2018 ` | % Change YoY\nUSD | 53.6 | 70.07 | 64.49 | 8.7\nGBP | 13.9 | 91.60 | 86.05 | 6.5\nEUR | 10.1 | 80.82 | 76.16 | 6.1\nBreakup of revenue growth | FY 2019 (%) | FY 2018 (%) |  | \nBusiness growth | 11.4 | 6.7 |  | \nImpact of exchange rate | 7.6 | (2.2) |  | \nTotal growth | 19.0 | 4.4 |  | \n\nWhat is the change in \"impact of exchange rate\" from FY 2018 to FY 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "9.8"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nCurrency | Weightage (%) | FY 2019 ` | FY 2018 ` | % Change YoY\nUSD | 53.6 | 70.07 | 64.49 | 8.7\nGBP | 13.9 | 91.60 | 86.05 | 6.5\nEUR | 10.1 | 80.82 | 76.16 | 6.1\nBreakup of revenue growth | FY 2019 (%) | FY 2018 (%) |  | \nBusiness growth | 11.4 | 6.7 |  | \nImpact of exchange rate | 7.6 | (2.2) |  | \nTotal growth | 19.0 | 4.4 |  | \n\nWhat number appears in row \"EUR\" under \"FY 2018 `\"?",
+          "gold": "76.16"
+        }
+      ]
+    },
+    {
+      "id": "4cee3e03-ed30-4e2c-8718-e65ad795d4e8",
+      "table_id": "82aee0df-7345-4452-afdf-a23a280d64ae",
+      "sampling_unit": "b3d1b94bb2fdaff7f55e3f0ac387caa1731e275f2d606290c76f5c4512235e05",
+      "publisher_answer": "-138187",
+      "precision": "1",
+      "expression": "222859 - 361046",
+      "cells": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          2,
+          2
+        ],
+        "before": "361,046",
+        "after": "350,215"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nFiscal Year ended | June 1, 2019 | June 2, 2018 | June 3, 2017\nNet income (loss) attributable to Cal-Maine Foods, Inc. - (in thousands) | $54,229 | $125,932 | $(74,278)\nGross profit (in thousands) | 222,859 | 361,046 | 45,550\nNet average shell egg selling price (rounded) | 1.27 | 1.40 | 1.01\nAverage Urner Barry Spot Egg Market Quotations 1 | 1.23 | 1.49 | 0.85\nFeed cost per dozen produced | 0.415 | 0.394 | 0.399\n\nWhat is the increase / (decrease) in the Gross Profit from 2018 to 2019? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "-138187"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nFiscal Year ended | June 1, 2019 | June 2, 2018 | June 3, 2017\nNet income (loss) attributable to Cal-Maine Foods, Inc. - (in thousands) | $54,229 | $125,932 | $(74,278)\nGross profit (in thousands) | 222,859 | 361,046 | 45,550\nNet average shell egg selling price (rounded) | 1.27 | 1.40 | 1.01\nAverage Urner Barry Spot Egg Market Quotations 1 | 1.23 | 1.49 | 0.85\nFeed cost per dozen produced | 0.415 | 0.394 | 0.399\n\nWhat number appears in row \"Net income (loss) attributable to Cal-Maine Foods, Inc. - (in thousands)\" under \"June 1, 2019\"?",
+          "gold": "54229"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nFiscal Year ended | June 1, 2019 | June 2, 2018 | June 3, 2017\nNet income (loss) attributable to Cal-Maine Foods, Inc. - (in thousands) | $54,229 | $125,932 | $(74,278)\nGross profit (in thousands) | 222,859 | 350,215 | 45,550\nNet average shell egg selling price (rounded) | 1.27 | 1.40 | 1.01\nAverage Urner Barry Spot Egg Market Quotations 1 | 1.23 | 1.49 | 0.85\nFeed cost per dozen produced | 0.415 | 0.394 | 0.399\n\nWhat is the increase / (decrease) in the Gross Profit from 2018 to 2019? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "-127356"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nFiscal Year ended | June 1, 2019 | June 2, 2018 | June 3, 2017\nNet income (loss) attributable to Cal-Maine Foods, Inc. - (in thousands) | $54,229 | $125,932 | $(74,278)\nGross profit (in thousands) | 222,859 | 350,215 | 45,550\nNet average shell egg selling price (rounded) | 1.27 | 1.40 | 1.01\nAverage Urner Barry Spot Egg Market Quotations 1 | 1.23 | 1.49 | 0.85\nFeed cost per dozen produced | 0.415 | 0.394 | 0.399\n\nWhat number appears in row \"Net income (loss) attributable to Cal-Maine Foods, Inc. - (in thousands)\" under \"June 1, 2019\"?",
+          "gold": "54229"
+        }
+      ]
+    },
+    {
+      "id": "54dd0e9e-c525-4bea-8bd7-b292e9dd9be3",
+      "table_id": "e573a09b-3053-4c6e-9766-3cce1d2c087d",
+      "sampling_unit": "a66fde2d813c512a36477c7c8a7c8c4655d3d340eed5652cd1b96f52993f48b7",
+      "publisher_answer": "-33.33",
+      "precision": "0.01",
+      "expression": "((0.8-1.2)/1.2) * 100",
+      "cells": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          1,
+          2
+        ],
+        "before": "1.2",
+        "after": "1.1"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n\u00a3m | 2019 | 2018\nNet investment in finance lease | 0.8 | 1.2\nAmounts owed by members of Peel | 0.3 | 0.3\nAmounts owed to members of Peel | (0.1) | (0.1)\n\nWhat is the percentage change in the net investment in finance lease from 2018 to 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "-33.33333333333333"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n\u00a3m | 2019 | 2018\nNet investment in finance lease | 0.8 | 1.2\nAmounts owed by members of Peel | 0.3 | 0.3\nAmounts owed to members of Peel | (0.1) | (0.1)\n\nWhat number appears in row \"Amounts owed by members of Peel\" under \"2019\"?",
+          "gold": "0.3"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n\u00a3m | 2019 | 2018\nNet investment in finance lease | 0.8 | 1.1\nAmounts owed by members of Peel | 0.3 | 0.3\nAmounts owed to members of Peel | (0.1) | (0.1)\n\nWhat is the percentage change in the net investment in finance lease from 2018 to 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "-27.27272727272727"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n\u00a3m | 2019 | 2018\nNet investment in finance lease | 0.8 | 1.1\nAmounts owed by members of Peel | 0.3 | 0.3\nAmounts owed to members of Peel | (0.1) | (0.1)\n\nWhat number appears in row \"Amounts owed by members of Peel\" under \"2019\"?",
+          "gold": "0.3"
+        }
+      ]
+    },
+    {
+      "id": "d5656a8c-6ef7-4e56-a3d4-8e3dc2bd5bed",
+      "table_id": "7d228e82-671c-4b83-aad1-405493c0aa0c",
+      "sampling_unit": "90cc381294ef815d59a70d294bb8e3535a4acba0718121bbc5d913add0856592",
+      "publisher_answer": "-5.93",
+      "precision": "0.01",
+      "expression": "((4785.7-5087.6)/5087.6) * 100",
+      "cells": [
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          5,
+          2
+        ],
+        "before": "5,087.6",
+        "after": "5,240.2"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | Tonnes of CO2e | Tonnes of CO2e\nEmissions from: |  | \nCombustion of fuel and operation of facilities (Scope 1) | 144.7 | 137.2\nElectricity, heat, steam and cooling purchased for own use (Scope 2) | 4,641.0 | 4,950.4\nTotal emissions | 4,785.7 | 5,087.6\nEmissions intensity metrics: |  | \nNormalised per FTE employee | 3.46 | 3.57\nNormalised per square metre of gross internal area of our facilities | 0.114 | 0.125\nNormalised per $ million of revenues | 9.50 | 10.67\n\nWhat was the percentage change in total emissions? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "-5.934035694630081"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | Tonnes of CO2e | Tonnes of CO2e\nEmissions from: |  | \nCombustion of fuel and operation of facilities (Scope 1) | 144.7 | 137.2\nElectricity, heat, steam and cooling purchased for own use (Scope 2) | 4,641.0 | 4,950.4\nTotal emissions | 4,785.7 | 5,087.6\nEmissions intensity metrics: |  | \nNormalised per FTE employee | 3.46 | 3.57\nNormalised per square metre of gross internal area of our facilities | 0.114 | 0.125\nNormalised per $ million of revenues | 9.50 | 10.67\n\nWhat number appears in row \"Combustion of fuel and operation of facilities (Scope 1)\" under \"2018\"?",
+          "gold": "137.2"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | Tonnes of CO2e | Tonnes of CO2e\nEmissions from: |  | \nCombustion of fuel and operation of facilities (Scope 1) | 144.7 | 137.2\nElectricity, heat, steam and cooling purchased for own use (Scope 2) | 4,641.0 | 4,950.4\nTotal emissions | 4,785.7 | 5,240.2\nEmissions intensity metrics: |  | \nNormalised per FTE employee | 3.46 | 3.57\nNormalised per square metre of gross internal area of our facilities | 0.114 | 0.125\nNormalised per $ million of revenues | 9.50 | 10.67\n\nWhat was the percentage change in total emissions? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "-8.673333078890119"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | Tonnes of CO2e | Tonnes of CO2e\nEmissions from: |  | \nCombustion of fuel and operation of facilities (Scope 1) | 144.7 | 137.2\nElectricity, heat, steam and cooling purchased for own use (Scope 2) | 4,641.0 | 4,950.4\nTotal emissions | 4,785.7 | 5,240.2\nEmissions intensity metrics: |  | \nNormalised per FTE employee | 3.46 | 3.57\nNormalised per square metre of gross internal area of our facilities | 0.114 | 0.125\nNormalised per $ million of revenues | 9.50 | 10.67\n\nWhat number appears in row \"Combustion of fuel and operation of facilities (Scope 1)\" under \"2018\"?",
+          "gold": "137.2"
+        }
+      ]
+    },
+    {
+      "id": "e10133f7-0579-4a1d-b41c-c12210fc7559",
+      "table_id": "5e60c056-5073-441d-8525-7f834deb5c64",
+      "sampling_unit": "2dcf4c2c04f940bd1a8e175063973092f359f50100fa891a9b36f1254c7f5cad",
+      "publisher_answer": "11.45",
+      "precision": "0.01",
+      "expression": "((39.9-35.8)/35.8) * 100",
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          3,
+          2
+        ],
+        "before": "35.8",
+        "after": "36.9"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n\u00a3m | 2019 | 2018\nUp to three months | 29.9 | 32.1\nThree to six months | 10.0 | 3.7\nTrade receivables | 39.9 | 35.8\n\nWhat is the percentage change in the total trade receivables from 2018 to 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "11.45251396648045"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n\u00a3m | 2019 | 2018\nUp to three months | 29.9 | 32.1\nThree to six months | 10.0 | 3.7\nTrade receivables | 39.9 | 35.8\n\nWhat number appears in row \"Up to three months\" under \"2018\"?",
+          "gold": "32.1"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n\u00a3m | 2019 | 2018\nUp to three months | 29.9 | 32.1\nThree to six months | 10.0 | 3.7\nTrade receivables | 39.9 | 36.9\n\nWhat is the percentage change in the total trade receivables from 2018 to 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "8.130081300813008"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n\u00a3m | 2019 | 2018\nUp to three months | 29.9 | 32.1\nThree to six months | 10.0 | 3.7\nTrade receivables | 39.9 | 36.9\n\nWhat number appears in row \"Up to three months\" under \"2018\"?",
+          "gold": "32.1"
+        }
+      ]
+    },
+    {
+      "id": "c72f2f6d-3d88-406d-a482-0736ae4846b0",
+      "table_id": "aea0cfae-19e9-4aec-a577-de0230696ce0",
+      "sampling_unit": "a64b7ccbb631d9b26c03087b989494df3a71c79247ec74a6d634248944613b65",
+      "publisher_answer": "-4.9",
+      "precision": "0.1",
+      "expression": "98.7-103.6",
+      "cells": [
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          4,
+          1
+        ],
+        "before": "98.7",
+        "after": "101.7"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 31 March 2019 | 31 March 2018\n | $M | $M\nAmericas | 273.6 | 288.2\nEMEA | 413.0 | 434.2\nAPJ | 98.7 | 103.6\n | 785.3 | 826.0\n\nWhat was the change in the amount in APJ in 2019 from 2018? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "-4.9"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 31 March 2019 | 31 March 2018\n | $M | $M\nAmericas | 273.6 | 288.2\nEMEA | 413.0 | 434.2\nAPJ | 98.7 | 103.6\n | 785.3 | 826.0\n\nWhat number appears in row \"Americas\" under \"31 March 2018\"?",
+          "gold": "288.2"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 31 March 2019 | 31 March 2018\n | $M | $M\nAmericas | 273.6 | 288.2\nEMEA | 413.0 | 434.2\nAPJ | 101.7 | 103.6\n | 785.3 | 826.0\n\nWhat was the change in the amount in APJ in 2019 from 2018? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "-1.9"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 31 March 2019 | 31 March 2018\n | $M | $M\nAmericas | 273.6 | 288.2\nEMEA | 413.0 | 434.2\nAPJ | 101.7 | 103.6\n | 785.3 | 826.0\n\nWhat number appears in row \"Americas\" under \"31 March 2018\"?",
+          "gold": "288.2"
+        }
+      ]
+    },
+    {
+      "id": "4608c69d-d134-4d16-b639-731f5d3b03cd",
+      "table_id": "6aa15859-a841-47eb-ad04-a441599cf05c",
+      "sampling_unit": "0e933249b98b611f058ab2b1ffa4154ba019a1d93d5efebe5abc083fa3b505ba",
+      "publisher_answer": "-596",
+      "precision": "1",
+      "expression": "2322-2918",
+      "cells": [
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          7,
+          2
+        ],
+        "before": "2,918",
+        "after": "2,830"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n(In thousands) | 2018 | 2017\nMajor classes of line items constituting pretax profit (loss) of discontinued operations for Horizon Clinicals and Series2000 Revenue Cycle: |  | \nRevenue: |  | \nSoftware delivery, support and maintenance | $9,441 | $10,949\nClient services | 404 | 1,044\nTotal revenue | 9,845 | 11,993\nCost of revenue: |  | \nSoftware delivery, support and maintenance | 2,322 | 2,918\nClient services | 830 | 261\nTotal cost of revenue | 3,152 | 3,179\nGross profit | 6,693 | 8,814\nResearch and development | 1,651 | 1,148\nIncome from discontinued operations for Horizon Clinicals and Series2000 Revenue Cycle before income taxes | 5,042 | 7,666\nIncome tax provision | (1,311) | (2,990)\nIncome from discontinued operations, net of tax for Horizon Clinicals and Series2000 Revenue Cycle | $3,731 | $4,676\n\nWhat is the change in Cost of revenue of Software delivery, support and maintenance between 2018 and 2017? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "-596"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n(In thousands) | 2018 | 2017\nMajor classes of line items constituting pretax profit (loss) of discontinued operations for Horizon Clinicals and Series2000 Revenue Cycle: |  | \nRevenue: |  | \nSoftware delivery, support and maintenance | $9,441 | $10,949\nClient services | 404 | 1,044\nTotal revenue | 9,845 | 11,993\nCost of revenue: |  | \nSoftware delivery, support and maintenance | 2,322 | 2,918\nClient services | 830 | 261\nTotal cost of revenue | 3,152 | 3,179\nGross profit | 6,693 | 8,814\nResearch and development | 1,651 | 1,148\nIncome from discontinued operations for Horizon Clinicals and Series2000 Revenue Cycle before income taxes | 5,042 | 7,666\nIncome tax provision | (1,311) | (2,990)\nIncome from discontinued operations, net of tax for Horizon Clinicals and Series2000 Revenue Cycle | $3,731 | $4,676\n\nWhat number appears in row \"Income from discontinued operations, net of tax for Horizon Clinicals and Series2000 Revenue Cycle\" under \"2017\"?",
+          "gold": "4676"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n(In thousands) | 2018 | 2017\nMajor classes of line items constituting pretax profit (loss) of discontinued operations for Horizon Clinicals and Series2000 Revenue Cycle: |  | \nRevenue: |  | \nSoftware delivery, support and maintenance | $9,441 | $10,949\nClient services | 404 | 1,044\nTotal revenue | 9,845 | 11,993\nCost of revenue: |  | \nSoftware delivery, support and maintenance | 2,322 | 2,830\nClient services | 830 | 261\nTotal cost of revenue | 3,152 | 3,179\nGross profit | 6,693 | 8,814\nResearch and development | 1,651 | 1,148\nIncome from discontinued operations for Horizon Clinicals and Series2000 Revenue Cycle before income taxes | 5,042 | 7,666\nIncome tax provision | (1,311) | (2,990)\nIncome from discontinued operations, net of tax for Horizon Clinicals and Series2000 Revenue Cycle | $3,731 | $4,676\n\nWhat is the change in Cost of revenue of Software delivery, support and maintenance between 2018 and 2017? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "-508"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n(In thousands) | 2018 | 2017\nMajor classes of line items constituting pretax profit (loss) of discontinued operations for Horizon Clinicals and Series2000 Revenue Cycle: |  | \nRevenue: |  | \nSoftware delivery, support and maintenance | $9,441 | $10,949\nClient services | 404 | 1,044\nTotal revenue | 9,845 | 11,993\nCost of revenue: |  | \nSoftware delivery, support and maintenance | 2,322 | 2,830\nClient services | 830 | 261\nTotal cost of revenue | 3,152 | 3,179\nGross profit | 6,693 | 8,814\nResearch and development | 1,651 | 1,148\nIncome from discontinued operations for Horizon Clinicals and Series2000 Revenue Cycle before income taxes | 5,042 | 7,666\nIncome tax provision | (1,311) | (2,990)\nIncome from discontinued operations, net of tax for Horizon Clinicals and Series2000 Revenue Cycle | $3,731 | $4,676\n\nWhat number appears in row \"Income from discontinued operations, net of tax for Horizon Clinicals and Series2000 Revenue Cycle\" under \"2017\"?",
+          "gold": "4676"
+        }
+      ]
+    },
+    {
+      "id": "22ea63c7-2e41-48d8-8133-1fd9acebbb5b",
+      "table_id": "0027cf6e-f6e8-4d8b-b4ee-0b9f9aeb1f54",
+      "sampling_unit": "4c93a3635016f6ab00978c21600134c2b1492aedc695c9e1c46d31d0a12175b8",
+      "publisher_answer": "0.53",
+      "precision": "0.01",
+      "expression": "((3777 - 3757)/3757) * 100",
+      "cells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "edit": {
+        "cell": [
+          3,
+          1
+        ],
+        "before": "3,757",
+        "after": "3,644"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | Estimated at June 30, 2019 | Adjustments | Final as of December 31, 2019\nCash | $3,795 | $ - | $3,795\nWorking capital adjustment to purchase price | (38) | 20 | (18)\nTotal fair value of consideration transferred | 3,757 | 20 | 3,777\nAccounts receivable | 591 | - | 591\nInventories | 149 | - | 149\nDeposits and other current assets | 4 | 8 | 12\nProperty and equipment | 1,560 | - | 1,560\nCustomer relationship | 930 | - | 930\nOther finite-lived intangible assets | 35 | - | 35\nAccounts payable | (219) | - | (219)\nFinance lease liabilities | (18) | - | (18)\nNet recognized amounts of identifiable assets acquired and liabilities assumed | 3,032 | 8 | 3,040\nGoodwill | $                          725 | $                            12 | $                          737\n\nWhat is the percentage change in the total fair value of consideration transferred at June 30 and December 31, 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "0.5323396326856534"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | Estimated at June 30, 2019 | Adjustments | Final as of December 31, 2019\nCash | $3,795 | $ - | $3,795\nWorking capital adjustment to purchase price | (38) | 20 | (18)\nTotal fair value of consideration transferred | 3,757 | 20 | 3,777\nAccounts receivable | 591 | - | 591\nInventories | 149 | - | 149\nDeposits and other current assets | 4 | 8 | 12\nProperty and equipment | 1,560 | - | 1,560\nCustomer relationship | 930 | - | 930\nOther finite-lived intangible assets | 35 | - | 35\nAccounts payable | (219) | - | (219)\nFinance lease liabilities | (18) | - | (18)\nNet recognized amounts of identifiable assets acquired and liabilities assumed | 3,032 | 8 | 3,040\nGoodwill | $                          725 | $                            12 | $                          737\n\nWhat number appears in row \"Finance lease liabilities\" under \"Final as of December 31, 2019\"?",
+          "gold": "-18"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | Estimated at June 30, 2019 | Adjustments | Final as of December 31, 2019\nCash | $3,795 | $ - | $3,795\nWorking capital adjustment to purchase price | (38) | 20 | (18)\nTotal fair value of consideration transferred | 3,644 | 20 | 3,777\nAccounts receivable | 591 | - | 591\nInventories | 149 | - | 149\nDeposits and other current assets | 4 | 8 | 12\nProperty and equipment | 1,560 | - | 1,560\nCustomer relationship | 930 | - | 930\nOther finite-lived intangible assets | 35 | - | 35\nAccounts payable | (219) | - | (219)\nFinance lease liabilities | (18) | - | (18)\nNet recognized amounts of identifiable assets acquired and liabilities assumed | 3,032 | 8 | 3,040\nGoodwill | $                          725 | $                            12 | $                          737\n\nWhat is the percentage change in the total fair value of consideration transferred at June 30 and December 31, 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "3.649835345773875"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | Estimated at June 30, 2019 | Adjustments | Final as of December 31, 2019\nCash | $3,795 | $ - | $3,795\nWorking capital adjustment to purchase price | (38) | 20 | (18)\nTotal fair value of consideration transferred | 3,644 | 20 | 3,777\nAccounts receivable | 591 | - | 591\nInventories | 149 | - | 149\nDeposits and other current assets | 4 | 8 | 12\nProperty and equipment | 1,560 | - | 1,560\nCustomer relationship | 930 | - | 930\nOther finite-lived intangible assets | 35 | - | 35\nAccounts payable | (219) | - | (219)\nFinance lease liabilities | (18) | - | (18)\nNet recognized amounts of identifiable assets acquired and liabilities assumed | 3,032 | 8 | 3,040\nGoodwill | $                          725 | $                            12 | $                          737\n\nWhat number appears in row \"Finance lease liabilities\" under \"Final as of December 31, 2019\"?",
+          "gold": "-18"
+        }
+      ]
+    },
+    {
+      "id": "d374633d-d7ff-41b7-9982-f0388c3d0323",
+      "table_id": "f50c6b84-25c9-418a-aba1-6cd025b904e3",
+      "sampling_unit": "1c5016190c8e735ad3772d16d09efcb1d73c25570021976b404a1c267637febd",
+      "publisher_answer": "53.08",
+      "precision": "0.01",
+      "expression": "((1690-1104)/1104) * 100",
+      "cells": [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          4,
+          2
+        ],
+        "before": "1,104",
+        "after": "1,137"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018 | 2017\n | \u00a3000 | \u00a3000 | \u00a3000\nAudit fees | 1,092 | 823 | 789\nNon-audit fees | 598 | 281 | 49\nTotal fees paid to auditor | 1,690 | 1,104 | 838\nRatio of non-audit fees to audit fees | 55% | 34% | 6%\n\nWhat is the percentage change in the total fees paid to auditor from 2018 to 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "53.07971014492754"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018 | 2017\n | \u00a3000 | \u00a3000 | \u00a3000\nAudit fees | 1,092 | 823 | 789\nNon-audit fees | 598 | 281 | 49\nTotal fees paid to auditor | 1,690 | 1,104 | 838\nRatio of non-audit fees to audit fees | 55% | 34% | 6%\n\nWhat number appears in row \"Ratio of non-audit fees to audit fees\" under \"2018\"?",
+          "gold": "34"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018 | 2017\n | \u00a3000 | \u00a3000 | \u00a3000\nAudit fees | 1,092 | 823 | 789\nNon-audit fees | 598 | 281 | 49\nTotal fees paid to auditor | 1,690 | 1,137 | 838\nRatio of non-audit fees to audit fees | 55% | 34% | 6%\n\nWhat is the percentage change in the total fees paid to auditor from 2018 to 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "48.63676341248901"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018 | 2017\n | \u00a3000 | \u00a3000 | \u00a3000\nAudit fees | 1,092 | 823 | 789\nNon-audit fees | 598 | 281 | 49\nTotal fees paid to auditor | 1,690 | 1,137 | 838\nRatio of non-audit fees to audit fees | 55% | 34% | 6%\n\nWhat number appears in row \"Ratio of non-audit fees to audit fees\" under \"2018\"?",
+          "gold": "34"
+        }
+      ]
+    },
+    {
+      "id": "9fa0bb46-4243-4629-81c2-3ba6e549fee0",
+      "table_id": "ff281ea5-25cf-4e1d-b7f5-f0dc51a40f25",
+      "sampling_unit": "d0deb9060e3ce724bdddd83372eab8d125bc1fdbbc3051d4e7065c357640d752",
+      "publisher_answer": "2.9",
+      "precision": "0.1",
+      "expression": "3.7 - 0.8",
+      "cells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          1,
+          1
+        ],
+        "before": "$3.7",
+        "after": "$3.6"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n(Dollars in Millions) | April 27, 2019 | April 28, 2018\nLand | $3.7 | $0.8\nBuildings and Building Improvements | 81.2 | 69.2\nMachinery and Equipment | 390.7 | 364.7\nTotal Property, Plant and Equipment, Gross | 475.6 | 434.7\nLess: Accumulated Depreciation | 283.7 | 272.5\nProperty, Plant and Equipment, Net | $191.9 | $162.2\n\nWhat was the change in the land value from 2018 to 2019? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "2.9"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n(Dollars in Millions) | April 27, 2019 | April 28, 2018\nLand | $3.7 | $0.8\nBuildings and Building Improvements | 81.2 | 69.2\nMachinery and Equipment | 390.7 | 364.7\nTotal Property, Plant and Equipment, Gross | 475.6 | 434.7\nLess: Accumulated Depreciation | 283.7 | 272.5\nProperty, Plant and Equipment, Net | $191.9 | $162.2\n\nWhat number appears in row \"Machinery and Equipment\" under \"April 27, 2019\"?",
+          "gold": "390.7"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n(Dollars in Millions) | April 27, 2019 | April 28, 2018\nLand | $3.6 | $0.8\nBuildings and Building Improvements | 81.2 | 69.2\nMachinery and Equipment | 390.7 | 364.7\nTotal Property, Plant and Equipment, Gross | 475.6 | 434.7\nLess: Accumulated Depreciation | 283.7 | 272.5\nProperty, Plant and Equipment, Net | $191.9 | $162.2\n\nWhat was the change in the land value from 2018 to 2019? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "2.8"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n(Dollars in Millions) | April 27, 2019 | April 28, 2018\nLand | $3.6 | $0.8\nBuildings and Building Improvements | 81.2 | 69.2\nMachinery and Equipment | 390.7 | 364.7\nTotal Property, Plant and Equipment, Gross | 475.6 | 434.7\nLess: Accumulated Depreciation | 283.7 | 272.5\nProperty, Plant and Equipment, Net | $191.9 | $162.2\n\nWhat number appears in row \"Machinery and Equipment\" under \"April 27, 2019\"?",
+          "gold": "390.7"
+        }
+      ]
+    },
+    {
+      "id": "f2f39c26-9c31-4b39-b9c1-d5b4508736d6",
+      "table_id": "05b0f8ce-bea5-402b-b9e5-8455c9b16e99",
+      "sampling_unit": "f0fb9eb8205051f7696a92a46added7d97deeffb68eb73b89ce6d7027ace46e5",
+      "publisher_answer": "0.76",
+      "precision": "0.01",
+      "expression": "65.53-64.77",
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          3,
+          2
+        ],
+        "before": "$ 65.53",
+        "after": "$ 67.50"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nPeriod | Total Number of Shares Purchased | Average Price Paid per Share | Total Number of Shares Purchased as Part of Publicly Announced Program | Approximate Dollar Value of Shares That May Yet Be Purchased Under The Repurchased Program\n | (Shares in thousands) |  | (Shares in thousands) | (Dollars in millions)\nJanuary 26, 2019 - February 22, 2019 | 262 | $ 64.77 | 306,255 | $ 2,372\nFebruary 23, 2019 - March 22, 2019 | 3,380 | $ 65.53 | 309,635 | $ 2,150\nMarch 23, 2019 - April 26, 2019 | 3,608 | $72.49 | 313,244 | $ 1,889\nTotal | 7,250 | $68.97 |  | \n\nWhat was the change in average price paid per share between the first to second month period? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "0.76"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nPeriod | Total Number of Shares Purchased | Average Price Paid per Share | Total Number of Shares Purchased as Part of Publicly Announced Program | Approximate Dollar Value of Shares That May Yet Be Purchased Under The Repurchased Program\n | (Shares in thousands) |  | (Shares in thousands) | (Dollars in millions)\nJanuary 26, 2019 - February 22, 2019 | 262 | $ 64.77 | 306,255 | $ 2,372\nFebruary 23, 2019 - March 22, 2019 | 3,380 | $ 65.53 | 309,635 | $ 2,150\nMarch 23, 2019 - April 26, 2019 | 3,608 | $72.49 | 313,244 | $ 1,889\nTotal | 7,250 | $68.97 |  | \n\nWhat number appears in row \"January 26, 2019 - February 22, 2019\" under \"Total Number of Shares Purchased\"?",
+          "gold": "262"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nPeriod | Total Number of Shares Purchased | Average Price Paid per Share | Total Number of Shares Purchased as Part of Publicly Announced Program | Approximate Dollar Value of Shares That May Yet Be Purchased Under The Repurchased Program\n | (Shares in thousands) |  | (Shares in thousands) | (Dollars in millions)\nJanuary 26, 2019 - February 22, 2019 | 262 | $ 64.77 | 306,255 | $ 2,372\nFebruary 23, 2019 - March 22, 2019 | 3,380 | $ 67.50 | 309,635 | $ 2,150\nMarch 23, 2019 - April 26, 2019 | 3,608 | $72.49 | 313,244 | $ 1,889\nTotal | 7,250 | $68.97 |  | \n\nWhat was the change in average price paid per share between the first to second month period? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "2.73"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nPeriod | Total Number of Shares Purchased | Average Price Paid per Share | Total Number of Shares Purchased as Part of Publicly Announced Program | Approximate Dollar Value of Shares That May Yet Be Purchased Under The Repurchased Program\n | (Shares in thousands) |  | (Shares in thousands) | (Dollars in millions)\nJanuary 26, 2019 - February 22, 2019 | 262 | $ 64.77 | 306,255 | $ 2,372\nFebruary 23, 2019 - March 22, 2019 | 3,380 | $ 67.50 | 309,635 | $ 2,150\nMarch 23, 2019 - April 26, 2019 | 3,608 | $72.49 | 313,244 | $ 1,889\nTotal | 7,250 | $68.97 |  | \n\nWhat number appears in row \"January 26, 2019 - February 22, 2019\" under \"Total Number of Shares Purchased\"?",
+          "gold": "262"
+        }
+      ]
+    },
+    {
+      "id": "9df4e7cf-9a10-40e2-b52e-9278948fce53",
+      "table_id": "d0810768-44f6-454b-b29c-5816dcad0158",
+      "sampling_unit": "8d604ce567491abfd14bf67ebff2d11981cf58be1f02ae2ca286dfa278e7d69f",
+      "publisher_answer": "4313",
+      "precision": "1",
+      "expression": "2338 + 1975",
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          3,
+          2
+        ],
+        "before": "1,975",
+        "after": "2,034"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | December 31, 2019 | December 31, 2018\nRight of use assets | $33,014 | $\u2014\nDeferred contract acquisition costs | 3,297 | 3,184\nDeposits | 2,338 | 1,975\nOther | 3,197 | 3,461\nTotal other non-current assets | 41,846 | $8,620\n\nWhat is the total deposits in 2018 and 2019? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "4313"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | December 31, 2019 | December 31, 2018\nRight of use assets | $33,014 | $\u2014\nDeferred contract acquisition costs | 3,297 | 3,184\nDeposits | 2,338 | 1,975\nOther | 3,197 | 3,461\nTotal other non-current assets | 41,846 | $8,620\n\nWhat number appears in row \"Deferred contract acquisition costs\" under \"December 31, 2019\"?",
+          "gold": "3297"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | December 31, 2019 | December 31, 2018\nRight of use assets | $33,014 | $\u2014\nDeferred contract acquisition costs | 3,297 | 3,184\nDeposits | 2,338 | 2,034\nOther | 3,197 | 3,461\nTotal other non-current assets | 41,846 | $8,620\n\nWhat is the total deposits in 2018 and 2019? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "4372"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | December 31, 2019 | December 31, 2018\nRight of use assets | $33,014 | $\u2014\nDeferred contract acquisition costs | 3,297 | 3,184\nDeposits | 2,338 | 2,034\nOther | 3,197 | 3,461\nTotal other non-current assets | 41,846 | $8,620\n\nWhat number appears in row \"Deferred contract acquisition costs\" under \"December 31, 2019\"?",
+          "gold": "3297"
+        }
+      ]
+    },
+    {
+      "id": "5f289981-f13d-4160-8879-c81dc0b7381e",
+      "table_id": "8b2c7a63-0dc5-4a6f-83f1-6f9b27a8016c",
+      "sampling_unit": "764a889c2f82f21e609ea95ebf8b999c8f46f02e0831697cd279e964729a6a25",
+      "publisher_answer": "6.05",
+      "precision": "0.01",
+      "expression": "((4556-4296)/4296) * 100",
+      "cells": [
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          7,
+          2
+        ],
+        "before": "4,296",
+        "after": "4,425"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n(in thousands of U.S. dollars) | Year Ended December 31, 2018 | Year Ended December 31, 2017\nNet loss | $(265,511) | $(164,787)\nAdjustments to reconcile net loss to net cash provided by operating activities: |  | \nDepreciation and amortization | 102,839 | 104,112\nAmortization and write-off of deferred financing costs | 7,880 | 6,391\nAmortization of deferred drydock and special survey costs | 13,828 | 14,727\nProvision for losses on accounts receivable | 575 | 269\nShare based compensation | 4,556 | 4,296\nGain on bond and debt extinguishment | (6,464) | (185)\nBargain gain upon obtaining control | (58,313) | \u2014\nIncome tax benefit | (1,108) | (3,192)\nImpairment losses | 200,657 | 50,565\nGain on sale of assets | (894) | (1,064)\nLoss/(equity) in affiliates, net of dividends received | 84,317 | 4,610\nNet income adjusted for non-cash items | $82,362 | $15,742\n\nWhat was the percentage change in the Share based compensation between 2017 and 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "6.052141527001862"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n(in thousands of U.S. dollars) | Year Ended December 31, 2018 | Year Ended December 31, 2017\nNet loss | $(265,511) | $(164,787)\nAdjustments to reconcile net loss to net cash provided by operating activities: |  | \nDepreciation and amortization | 102,839 | 104,112\nAmortization and write-off of deferred financing costs | 7,880 | 6,391\nAmortization of deferred drydock and special survey costs | 13,828 | 14,727\nProvision for losses on accounts receivable | 575 | 269\nShare based compensation | 4,556 | 4,296\nGain on bond and debt extinguishment | (6,464) | (185)\nBargain gain upon obtaining control | (58,313) | \u2014\nIncome tax benefit | (1,108) | (3,192)\nImpairment losses | 200,657 | 50,565\nGain on sale of assets | (894) | (1,064)\nLoss/(equity) in affiliates, net of dividends received | 84,317 | 4,610\nNet income adjusted for non-cash items | $82,362 | $15,742\n\nWhat number appears in row \"Income tax benefit\" under \"Year Ended December 31, 2017\"?",
+          "gold": "-3192"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n(in thousands of U.S. dollars) | Year Ended December 31, 2018 | Year Ended December 31, 2017\nNet loss | $(265,511) | $(164,787)\nAdjustments to reconcile net loss to net cash provided by operating activities: |  | \nDepreciation and amortization | 102,839 | 104,112\nAmortization and write-off of deferred financing costs | 7,880 | 6,391\nAmortization of deferred drydock and special survey costs | 13,828 | 14,727\nProvision for losses on accounts receivable | 575 | 269\nShare based compensation | 4,556 | 4,425\nGain on bond and debt extinguishment | (6,464) | (185)\nBargain gain upon obtaining control | (58,313) | \u2014\nIncome tax benefit | (1,108) | (3,192)\nImpairment losses | 200,657 | 50,565\nGain on sale of assets | (894) | (1,064)\nLoss/(equity) in affiliates, net of dividends received | 84,317 | 4,610\nNet income adjusted for non-cash items | $82,362 | $15,742\n\nWhat was the percentage change in the Share based compensation between 2017 and 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "2.96045197740113"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n(in thousands of U.S. dollars) | Year Ended December 31, 2018 | Year Ended December 31, 2017\nNet loss | $(265,511) | $(164,787)\nAdjustments to reconcile net loss to net cash provided by operating activities: |  | \nDepreciation and amortization | 102,839 | 104,112\nAmortization and write-off of deferred financing costs | 7,880 | 6,391\nAmortization of deferred drydock and special survey costs | 13,828 | 14,727\nProvision for losses on accounts receivable | 575 | 269\nShare based compensation | 4,556 | 4,425\nGain on bond and debt extinguishment | (6,464) | (185)\nBargain gain upon obtaining control | (58,313) | \u2014\nIncome tax benefit | (1,108) | (3,192)\nImpairment losses | 200,657 | 50,565\nGain on sale of assets | (894) | (1,064)\nLoss/(equity) in affiliates, net of dividends received | 84,317 | 4,610\nNet income adjusted for non-cash items | $82,362 | $15,742\n\nWhat number appears in row \"Income tax benefit\" under \"Year Ended December 31, 2017\"?",
+          "gold": "-3192"
+        }
+      ]
+    },
+    {
+      "id": "90f9af10-77ac-441c-a53d-3167c15ad61b",
+      "table_id": "1f631856-89ba-471a-b65d-86801ec07401",
+      "sampling_unit": "710fdc9d8d201d1bdd6f643a3101fb33a9edd42b6e2d1f6dca7033b5e81b6937",
+      "publisher_answer": "8995",
+      "precision": "1",
+      "expression": "(11328 + 6662) / 2",
+      "cells": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          2,
+          2
+        ],
+        "before": "6,662",
+        "after": "6,462"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nYears ended August 31, | 2019 | 2018\nOutstanding, beginning of the year | 42,607 | 40,446\nIssued | 11,328 | 6,662\nRedeemed | (12,351) | (5,549)\nDividend equivalents | 1,095 | 1,048\nOutstanding, end of the year | 42,679 | 42,607\n\nWhat was the average Issued from 2018 to 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "8995"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nYears ended August 31, | 2019 | 2018\nOutstanding, beginning of the year | 42,607 | 40,446\nIssued | 11,328 | 6,662\nRedeemed | (12,351) | (5,549)\nDividend equivalents | 1,095 | 1,048\nOutstanding, end of the year | 42,679 | 42,607\n\nWhat number appears in row \"Redeemed\" under \"2018\"?",
+          "gold": "-5549"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nYears ended August 31, | 2019 | 2018\nOutstanding, beginning of the year | 42,607 | 40,446\nIssued | 11,328 | 6,462\nRedeemed | (12,351) | (5,549)\nDividend equivalents | 1,095 | 1,048\nOutstanding, end of the year | 42,679 | 42,607\n\nWhat was the average Issued from 2018 to 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "8895"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nYears ended August 31, | 2019 | 2018\nOutstanding, beginning of the year | 42,607 | 40,446\nIssued | 11,328 | 6,462\nRedeemed | (12,351) | (5,549)\nDividend equivalents | 1,095 | 1,048\nOutstanding, end of the year | 42,679 | 42,607\n\nWhat number appears in row \"Redeemed\" under \"2018\"?",
+          "gold": "-5549"
+        }
+      ]
+    },
+    {
+      "id": "d547e798-a829-4b95-af68-e50705558993",
+      "table_id": "704b5994-6fee-43b2-a9c9-e5676eac92a1",
+      "sampling_unit": "aef2fe7ad56fef0ece1817ca8ebf11dc0a83ece3537a0f9e6eeefbc4918f8d86",
+      "publisher_answer": "77718",
+      "precision": "1",
+      "expression": "(80404 + 75032) / 2",
+      "cells": [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          4,
+          2
+        ],
+        "before": "75,032",
+        "after": "77,283"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | (in thousands) | \nDeferred tax assets: |  | \nNet operating loss carryforwards | $65,477 | $64,887\nResearch and development credits | 80,404 | 75,032\nAccrued expenses and other | 7,768 | 7,965\nLease obligation | 2,047 | \u2014\nAccrued compensation | 1,441 | 2,504\nStock-based compensation | 3,460 | 2,550\n | 160,597 | 152,938\nLess valuation allowance | (77,957) | (79,196)\n | 82,640 | 73,742\nDeferred tax liabilities: |  | \nFixed assets | (246) | (1,391)\nLeased right-of-use assets | (1,483) | \u2014\nIntangible assets | (13,627) | (20,833)\nNet deferred tax assets | $67,284 | 51,518\n\nWhat was the average of Research and development credits in 2018 and 2019? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "77718"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | (in thousands) | \nDeferred tax assets: |  | \nNet operating loss carryforwards | $65,477 | $64,887\nResearch and development credits | 80,404 | 75,032\nAccrued expenses and other | 7,768 | 7,965\nLease obligation | 2,047 | \u2014\nAccrued compensation | 1,441 | 2,504\nStock-based compensation | 3,460 | 2,550\n | 160,597 | 152,938\nLess valuation allowance | (77,957) | (79,196)\n | 82,640 | 73,742\nDeferred tax liabilities: |  | \nFixed assets | (246) | (1,391)\nLeased right-of-use assets | (1,483) | \u2014\nIntangible assets | (13,627) | (20,833)\nNet deferred tax assets | $67,284 | 51,518\n\nWhat number appears in row \"Accrued expenses and other\" under \"2019\"?",
+          "gold": "7768"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | (in thousands) | \nDeferred tax assets: |  | \nNet operating loss carryforwards | $65,477 | $64,887\nResearch and development credits | 80,404 | 77,283\nAccrued expenses and other | 7,768 | 7,965\nLease obligation | 2,047 | \u2014\nAccrued compensation | 1,441 | 2,504\nStock-based compensation | 3,460 | 2,550\n | 160,597 | 152,938\nLess valuation allowance | (77,957) | (79,196)\n | 82,640 | 73,742\nDeferred tax liabilities: |  | \nFixed assets | (246) | (1,391)\nLeased right-of-use assets | (1,483) | \u2014\nIntangible assets | (13,627) | (20,833)\nNet deferred tax assets | $67,284 | 51,518\n\nWhat was the average of Research and development credits in 2018 and 2019? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "78843.5"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | (in thousands) | \nDeferred tax assets: |  | \nNet operating loss carryforwards | $65,477 | $64,887\nResearch and development credits | 80,404 | 77,283\nAccrued expenses and other | 7,768 | 7,965\nLease obligation | 2,047 | \u2014\nAccrued compensation | 1,441 | 2,504\nStock-based compensation | 3,460 | 2,550\n | 160,597 | 152,938\nLess valuation allowance | (77,957) | (79,196)\n | 82,640 | 73,742\nDeferred tax liabilities: |  | \nFixed assets | (246) | (1,391)\nLeased right-of-use assets | (1,483) | \u2014\nIntangible assets | (13,627) | (20,833)\nNet deferred tax assets | $67,284 | 51,518\n\nWhat number appears in row \"Accrued expenses and other\" under \"2019\"?",
+          "gold": "7768"
+        }
+      ]
+    },
+    {
+      "id": "ab50c5ce-cf88-45c7-acc8-2b73faa97d99",
+      "table_id": "f84f55c4-6ede-4bb6-9c24-49956f6e232a",
+      "sampling_unit": "7bca5bcc2984e91814b48ec040e8fc5cac5c30a5ca4de5ac7f20f441a426a3dc",
+      "publisher_answer": "93.8",
+      "precision": "0.1",
+      "expression": "1001.1-907.3",
+      "cells": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          2,
+          1
+        ],
+        "before": "1,001.1",
+        "after": "1,031.1"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nNumber of shares (1,000) | 2019 | 2018 | 2017\nOutstanding as of 1 January | 2,719.1 | 2,611.2 | 1,999.8\nGranted during the period | 1,001.1 | 907.3 | 866.6\nExercised during the period | -529.4 | - | -\nExpired during the period | -785.3 | -764.0 | -233.9\nForfeited during the period | -177.2 | -35.4 | -21.3\nOutstanding as of 31 December | 2,228.3 | 2,719.1 | 2,611.2\nExercisable as of 31 December | - | 255.3 | 255.3\n\nWhat was the change in the number of shares granted in 2019 from 2018? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "93.8"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nNumber of shares (1,000) | 2019 | 2018 | 2017\nOutstanding as of 1 January | 2,719.1 | 2,611.2 | 1,999.8\nGranted during the period | 1,001.1 | 907.3 | 866.6\nExercised during the period | -529.4 | - | -\nExpired during the period | -785.3 | -764.0 | -233.9\nForfeited during the period | -177.2 | -35.4 | -21.3\nOutstanding as of 31 December | 2,228.3 | 2,719.1 | 2,611.2\nExercisable as of 31 December | - | 255.3 | 255.3\n\nWhat number appears in row \"Expired during the period\" under \"2017\"?",
+          "gold": "-233.9"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nNumber of shares (1,000) | 2019 | 2018 | 2017\nOutstanding as of 1 January | 2,719.1 | 2,611.2 | 1,999.8\nGranted during the period | 1,031.1 | 907.3 | 866.6\nExercised during the period | -529.4 | - | -\nExpired during the period | -785.3 | -764.0 | -233.9\nForfeited during the period | -177.2 | -35.4 | -21.3\nOutstanding as of 31 December | 2,228.3 | 2,719.1 | 2,611.2\nExercisable as of 31 December | - | 255.3 | 255.3\n\nWhat was the change in the number of shares granted in 2019 from 2018? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "123.8"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nNumber of shares (1,000) | 2019 | 2018 | 2017\nOutstanding as of 1 January | 2,719.1 | 2,611.2 | 1,999.8\nGranted during the period | 1,031.1 | 907.3 | 866.6\nExercised during the period | -529.4 | - | -\nExpired during the period | -785.3 | -764.0 | -233.9\nForfeited during the period | -177.2 | -35.4 | -21.3\nOutstanding as of 31 December | 2,228.3 | 2,719.1 | 2,611.2\nExercisable as of 31 December | - | 255.3 | 255.3\n\nWhat number appears in row \"Expired during the period\" under \"2017\"?",
+          "gold": "-233.9"
+        }
+      ]
+    },
+    {
+      "id": "c45b4b2a-bfb7-4b05-af7c-2c0d31dbe7dd",
+      "table_id": "736d8572-272b-4cab-8062-9012ec6e7fe9",
+      "sampling_unit": "7714d040cd9e08f7581dc41ef09776d29fee6c1075e1e04ddeee016d1e08cd0c",
+      "publisher_answer": "456",
+      "precision": "1",
+      "expression": "1347-891",
+      "cells": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          2,
+          1
+        ],
+        "before": "891",
+        "after": "918"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nDays past due | 1\u201390 | 91\u2013180 | 181\u2013360 | >360 | Total\nCountry risk: Low | 1,347 | 125 | 127 | 313 | 1,912\nCountry risk: Medium | 891 | 725 | 600 | 819 | 3,035\nCountry risk: High | 583 | 365 | 217 | 1,315 | 2,480\nTotal past due | 2,821 | 1,215 | 944 | 2,447 | 7,427\n\nWhat is the difference in low and medium country risk due for 1-90 days past due? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "456"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nDays past due | 1\u201390 | 91\u2013180 | 181\u2013360 | >360 | Total\nCountry risk: Low | 1,347 | 125 | 127 | 313 | 1,912\nCountry risk: Medium | 891 | 725 | 600 | 819 | 3,035\nCountry risk: High | 583 | 365 | 217 | 1,315 | 2,480\nTotal past due | 2,821 | 1,215 | 944 | 2,447 | 7,427\n\nWhat number appears in row \"Country risk: Low\" under \">360\"?",
+          "gold": "313"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nDays past due | 1\u201390 | 91\u2013180 | 181\u2013360 | >360 | Total\nCountry risk: Low | 1,347 | 125 | 127 | 313 | 1,912\nCountry risk: Medium | 918 | 725 | 600 | 819 | 3,035\nCountry risk: High | 583 | 365 | 217 | 1,315 | 2,480\nTotal past due | 2,821 | 1,215 | 944 | 2,447 | 7,427\n\nWhat is the difference in low and medium country risk due for 1-90 days past due? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "429"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nDays past due | 1\u201390 | 91\u2013180 | 181\u2013360 | >360 | Total\nCountry risk: Low | 1,347 | 125 | 127 | 313 | 1,912\nCountry risk: Medium | 918 | 725 | 600 | 819 | 3,035\nCountry risk: High | 583 | 365 | 217 | 1,315 | 2,480\nTotal past due | 2,821 | 1,215 | 944 | 2,447 | 7,427\n\nWhat number appears in row \"Country risk: Low\" under \">360\"?",
+          "gold": "313"
+        }
+      ]
+    },
+    {
+      "id": "6315382f-6dba-46d9-adc5-08a0ad6efb7a",
+      "table_id": "fe20d447-868a-42f1-8073-843cb3a1e3e8",
+      "sampling_unit": "c2910cb2d55b60ac3039a312881b3cd288bdaa189c020cb9ca085cf2bf14d2e0",
+      "publisher_answer": "80",
+      "precision": "1",
+      "expression": "160-80",
+      "cells": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          2,
+          1
+        ],
+        "before": "$  160",
+        "after": "$  165"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | Total Expected Charges | Cumulative Charges Incurred | Remaining Expected Charges\n |  | (in millions) | \nTransportation Solutions | $  160 | $  144 | $  16\nIndustrial Solutions | 80 | 66 | 14\nCommunications Solutions | 49 | 44 | 5\nTotal | $  289 | $  254 | $  35\n\nWhat was the difference in total expected charges between Transportation Solutions and Industrial Solutions? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "80"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | Total Expected Charges | Cumulative Charges Incurred | Remaining Expected Charges\n |  | (in millions) | \nTransportation Solutions | $  160 | $  144 | $  16\nIndustrial Solutions | 80 | 66 | 14\nCommunications Solutions | 49 | 44 | 5\nTotal | $  289 | $  254 | $  35\n\nWhat number appears in row \"Transportation Solutions\" under \"Remaining Expected Charges\"?",
+          "gold": "16"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | Total Expected Charges | Cumulative Charges Incurred | Remaining Expected Charges\n |  | (in millions) | \nTransportation Solutions | $  165 | $  144 | $  16\nIndustrial Solutions | 80 | 66 | 14\nCommunications Solutions | 49 | 44 | 5\nTotal | $  289 | $  254 | $  35\n\nWhat was the difference in total expected charges between Transportation Solutions and Industrial Solutions? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "85"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | Total Expected Charges | Cumulative Charges Incurred | Remaining Expected Charges\n |  | (in millions) | \nTransportation Solutions | $  165 | $  144 | $  16\nIndustrial Solutions | 80 | 66 | 14\nCommunications Solutions | 49 | 44 | 5\nTotal | $  289 | $  254 | $  35\n\nWhat number appears in row \"Transportation Solutions\" under \"Remaining Expected Charges\"?",
+          "gold": "16"
+        }
+      ]
+    },
+    {
+      "id": "c2c0704d-355b-45d8-ac15-d315be9f3c57",
+      "table_id": "736f65a8-7b6b-47bc-8c6a-3a2d641695bc",
+      "sampling_unit": "13fad3b1306b7e6dd74a18feb6d5829b98efd1f644eea5bd7d76869f498a53f5",
+      "publisher_answer": "4558",
+      "precision": "1",
+      "expression": "28320-23762",
+      "cells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "edit": {
+        "cell": [
+          3,
+          1
+        ],
+        "before": "23,762",
+        "after": "24,475"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n30 June 2019 | Current | 0 to 30 days past due | 31 to 60 days past due | More than 60 days past due | Total\n | $'000 | $'000 | $'000 | $'000 | $'000\nExpected loss rate | 1% | 5% | 7.5% | 20% | -\nGross carrying amount | 23,762 | 2,068 | 787 | 1,703 | 28,320\nLoss allowance provision | 238 | 103 | 59 | 341 | 741\nNet receivables | 23,524 | 1,965 | 728 | 1,362 | 27,579\n\nWhat is the difference in the gross carrying amount between the current and the total? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "4558"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n30 June 2019 | Current | 0 to 30 days past due | 31 to 60 days past due | More than 60 days past due | Total\n | $'000 | $'000 | $'000 | $'000 | $'000\nExpected loss rate | 1% | 5% | 7.5% | 20% | -\nGross carrying amount | 23,762 | 2,068 | 787 | 1,703 | 28,320\nLoss allowance provision | 238 | 103 | 59 | 341 | 741\nNet receivables | 23,524 | 1,965 | 728 | 1,362 | 27,579\n\nWhat number appears in row \"Net receivables\" under \"Current\"?",
+          "gold": "23524"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n30 June 2019 | Current | 0 to 30 days past due | 31 to 60 days past due | More than 60 days past due | Total\n | $'000 | $'000 | $'000 | $'000 | $'000\nExpected loss rate | 1% | 5% | 7.5% | 20% | -\nGross carrying amount | 24,475 | 2,068 | 787 | 1,703 | 28,320\nLoss allowance provision | 238 | 103 | 59 | 341 | 741\nNet receivables | 23,524 | 1,965 | 728 | 1,362 | 27,579\n\nWhat is the difference in the gross carrying amount between the current and the total? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "3845"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n30 June 2019 | Current | 0 to 30 days past due | 31 to 60 days past due | More than 60 days past due | Total\n | $'000 | $'000 | $'000 | $'000 | $'000\nExpected loss rate | 1% | 5% | 7.5% | 20% | -\nGross carrying amount | 24,475 | 2,068 | 787 | 1,703 | 28,320\nLoss allowance provision | 238 | 103 | 59 | 341 | 741\nNet receivables | 23,524 | 1,965 | 728 | 1,362 | 27,579\n\nWhat number appears in row \"Net receivables\" under \"Current\"?",
+          "gold": "23524"
+        }
+      ]
+    },
+    {
+      "id": "8414474d-b00d-4231-8973-9c76f29d3e1c",
+      "table_id": "1ca5293d-2ea9-4a14-88a1-641795d7e142",
+      "sampling_unit": "44b5f4b6dea6fa158f77afc6e21f74c2f415f37f9958d932a0634fccdb871618",
+      "publisher_answer": "-5260",
+      "precision": "1",
+      "expression": "4518-9778",
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          3,
+          2
+        ],
+        "before": "9,778",
+        "after": "9,485"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | Number | Number\nOutstanding at 1 April | 690,791 | 776,045\nDividend shares awarded | 4,518 | 9,778\nForfeited | (9,275) | (75,986)\nReleased | (365,162) | (19,046)\nOutstanding at 31 March | 320,872 | 690,791\nVested and outstanding at 31 March | 320,872 | \u2013\n\nWhat was the change in the dividend shares awarded in 2019 from 2018? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "-5260"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | Number | Number\nOutstanding at 1 April | 690,791 | 776,045\nDividend shares awarded | 4,518 | 9,778\nForfeited | (9,275) | (75,986)\nReleased | (365,162) | (19,046)\nOutstanding at 31 March | 320,872 | 690,791\nVested and outstanding at 31 March | 320,872 | \u2013\n\nWhat number appears in row \"Forfeited\" under \"2018\"?",
+          "gold": "-75986"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | Number | Number\nOutstanding at 1 April | 690,791 | 776,045\nDividend shares awarded | 4,518 | 9,485\nForfeited | (9,275) | (75,986)\nReleased | (365,162) | (19,046)\nOutstanding at 31 March | 320,872 | 690,791\nVested and outstanding at 31 March | 320,872 | \u2013\n\nWhat was the change in the dividend shares awarded in 2019 from 2018? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "-4967"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | Number | Number\nOutstanding at 1 April | 690,791 | 776,045\nDividend shares awarded | 4,518 | 9,485\nForfeited | (9,275) | (75,986)\nReleased | (365,162) | (19,046)\nOutstanding at 31 March | 320,872 | 690,791\nVested and outstanding at 31 March | 320,872 | \u2013\n\nWhat number appears in row \"Forfeited\" under \"2018\"?",
+          "gold": "-75986"
+        }
+      ]
+    },
+    {
+      "id": "639b5703-5b0a-4089-a94c-29ef5f406a23",
+      "table_id": "ed571eb6-d635-44a0-84c3-1d21115db374",
+      "sampling_unit": "ffa62c197e1a0400dcdf394cb2d667a28bcce29f1edb27a0635186e0f2eeac32",
+      "publisher_answer": "45947",
+      "precision": "1",
+      "expression": "661214-615267",
+      "cells": [
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          4,
+          1
+        ],
+        "before": "661,214",
+        "after": "681,050"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nYears ended August 31, | 2019 | 2018\n(In thousands of Canadian dollars) | $ | $\n |  | (restated, Note 3)\nSalaries, employee benefits and outsourced services | 345,041 | 317,118\nService delivery costs(1) | 661,214 | 615,267\nCustomer related costs(2) | 83,401 | 68,744\nOther external purchases(3) | 114,324 | 120,496\n | 1,203,980 | 1,121,625\n\nWhat is the increase/ (decrease) in Service delivery costs from 2018 to 2019? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "45947"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nYears ended August 31, | 2019 | 2018\n(In thousands of Canadian dollars) | $ | $\n |  | (restated, Note 3)\nSalaries, employee benefits and outsourced services | 345,041 | 317,118\nService delivery costs(1) | 661,214 | 615,267\nCustomer related costs(2) | 83,401 | 68,744\nOther external purchases(3) | 114,324 | 120,496\n | 1,203,980 | 1,121,625\n\nWhat number appears in row \"Other external purchases(3)\" under \"2018\"?",
+          "gold": "120496"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nYears ended August 31, | 2019 | 2018\n(In thousands of Canadian dollars) | $ | $\n |  | (restated, Note 3)\nSalaries, employee benefits and outsourced services | 345,041 | 317,118\nService delivery costs(1) | 681,050 | 615,267\nCustomer related costs(2) | 83,401 | 68,744\nOther external purchases(3) | 114,324 | 120,496\n | 1,203,980 | 1,121,625\n\nWhat is the increase/ (decrease) in Service delivery costs from 2018 to 2019? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+          "gold": "65783"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nYears ended August 31, | 2019 | 2018\n(In thousands of Canadian dollars) | $ | $\n |  | (restated, Note 3)\nSalaries, employee benefits and outsourced services | 345,041 | 317,118\nService delivery costs(1) | 681,050 | 615,267\nCustomer related costs(2) | 83,401 | 68,744\nOther external purchases(3) | 114,324 | 120,496\n | 1,203,980 | 1,121,625\n\nWhat number appears in row \"Other external purchases(3)\" under \"2018\"?",
+          "gold": "120496"
+        }
+      ]
+    },
+    {
+      "id": "03613059-6978-437c-ba63-bd30acaf1440",
+      "table_id": "d670b78b-9130-4fa3-aa11-2e5b4925c743",
+      "sampling_unit": "a269f3edc3e355a9d465a1d1dd1879b55788ab05791d8d965093b60b96985623",
+      "publisher_answer": "104",
+      "precision": "1",
+      "expression": "1396-1292",
+      "cells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          1,
+          1
+        ],
+        "before": "1,396",
+        "after": "1,438"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | December 31, 2019 | December 31, 2018\nTrade accounts receivable | 1,396 | 1,292\nAllowance for doubtful accounts | (16) | (15)\nTotal | 1,380 | 1,277\n\nWhat is the increase/ (decrease) in Trade accounts receivable from 2018 to 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "104"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | December 31, 2019 | December 31, 2018\nTrade accounts receivable | 1,396 | 1,292\nAllowance for doubtful accounts | (16) | (15)\nTotal | 1,380 | 1,277\n\nWhat number appears in row \"Allowance for doubtful accounts\" under \"December 31, 2019\"?",
+          "gold": "-16"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | December 31, 2019 | December 31, 2018\nTrade accounts receivable | 1,438 | 1,292\nAllowance for doubtful accounts | (16) | (15)\nTotal | 1,380 | 1,277\n\nWhat is the increase/ (decrease) in Trade accounts receivable from 2018 to 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "146"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | December 31, 2019 | December 31, 2018\nTrade accounts receivable | 1,438 | 1,292\nAllowance for doubtful accounts | (16) | (15)\nTotal | 1,380 | 1,277\n\nWhat number appears in row \"Allowance for doubtful accounts\" under \"December 31, 2019\"?",
+          "gold": "-16"
+        }
+      ]
+    },
+    {
+      "id": "565fb688-b453-46ce-ba8f-bfe2375a80d8",
+      "table_id": "04b25f9b-a271-4b2c-86ff-3e94f9cfb6ad",
+      "sampling_unit": "cffb740bf981a1695718f5129929bb63a1c01915300b0fafe1c13b336c878f52",
+      "publisher_answer": "1861.5",
+      "precision": "0.1",
+      "expression": "(1911 + 1812) / 2",
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          3,
+          2
+        ],
+        "before": "1,812",
+        "after": "1,866"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n(dollars in millions) | At December 31, 2019 | At December 31, 2018\nAssets |  | \nPrepaid expenses and other | $2,578 | $ 2,083\nOther assets | 1,911 | 1,812\nTotal | $ 4,489 | $ 3,895\n\nWhat was the average of other assets for 2018 and 2019? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "1861.5"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n(dollars in millions) | At December 31, 2019 | At December 31, 2018\nAssets |  | \nPrepaid expenses and other | $2,578 | $ 2,083\nOther assets | 1,911 | 1,812\nTotal | $ 4,489 | $ 3,895\n\nWhat number appears in row \"Total\" under \"At December 31, 2019\"?",
+          "gold": "4489"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n(dollars in millions) | At December 31, 2019 | At December 31, 2018\nAssets |  | \nPrepaid expenses and other | $2,578 | $ 2,083\nOther assets | 1,911 | 1,866\nTotal | $ 4,489 | $ 3,895\n\nWhat was the average of other assets for 2018 and 2019? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+          "gold": "1888.5"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n(dollars in millions) | At December 31, 2019 | At December 31, 2018\nAssets |  | \nPrepaid expenses and other | $2,578 | $ 2,083\nOther assets | 1,911 | 1,866\nTotal | $ 4,489 | $ 3,895\n\nWhat number appears in row \"Total\" under \"At December 31, 2019\"?",
+          "gold": "4489"
+        }
+      ]
+    },
+    {
+      "id": "475616e0-6449-444e-8087-f9afc6da36be",
+      "table_id": "fdcb153a-f69b-4cb5-946f-6b2be434d5e6",
+      "sampling_unit": "cc85457830c105831944bada620cdd45bb82528f5250dc782487c449b34710a4",
+      "publisher_answer": "35.47",
+      "precision": "0.01",
+      "expression": "(1046/2949) * 100",
+      "cells": [
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          9,
+          1
+        ],
+        "before": "$1,046",
+        "after": "$1,015"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nFiscal 2017 Restructuring Plan | Workforce reduction | Facility costs | Total\nBalance payable as at June 30, 2017 | $10,045 | $1,369 | $11,414\nAccruals and adjustments | 3,432 | 3,775 | 7,207\nCash payments | (12,342) | (1,627) | (13,969)\nForeign exchange and other non-cash adjustments | 455 | (86) | 369\nBalance payable as at June 30, 2018 | $1,590 | $3,431 | $5,021\nAccruals and adjustments | (254) | 1,152 | 898\nCash payments | (213) | (1,290) | (1,503)\nForeign exchange and other non-cash adjustments | (77) | (344) | (421)\nBalance payable as at June 30, 2019 | $1,046 | $2,949 | $3,995\n\nFor Balance payable as at June 30, 2019, what is Workforce reduction expressed as a percentage of Facility costs? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "35.4696507290607"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nFiscal 2017 Restructuring Plan | Workforce reduction | Facility costs | Total\nBalance payable as at June 30, 2017 | $10,045 | $1,369 | $11,414\nAccruals and adjustments | 3,432 | 3,775 | 7,207\nCash payments | (12,342) | (1,627) | (13,969)\nForeign exchange and other non-cash adjustments | 455 | (86) | 369\nBalance payable as at June 30, 2018 | $1,590 | $3,431 | $5,021\nAccruals and adjustments | (254) | 1,152 | 898\nCash payments | (213) | (1,290) | (1,503)\nForeign exchange and other non-cash adjustments | (77) | (344) | (421)\nBalance payable as at June 30, 2019 | $1,046 | $2,949 | $3,995\n\nWhat number appears in row \"Balance payable as at June 30, 2017\" under \"Workforce reduction\"?",
+          "gold": "10045"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nFiscal 2017 Restructuring Plan | Workforce reduction | Facility costs | Total\nBalance payable as at June 30, 2017 | $10,045 | $1,369 | $11,414\nAccruals and adjustments | 3,432 | 3,775 | 7,207\nCash payments | (12,342) | (1,627) | (13,969)\nForeign exchange and other non-cash adjustments | 455 | (86) | 369\nBalance payable as at June 30, 2018 | $1,590 | $3,431 | $5,021\nAccruals and adjustments | (254) | 1,152 | 898\nCash payments | (213) | (1,290) | (1,503)\nForeign exchange and other non-cash adjustments | (77) | (344) | (421)\nBalance payable as at June 30, 2019 | $1,015 | $2,949 | $3,995\n\nFor Balance payable as at June 30, 2019, what is Workforce reduction expressed as a percentage of Facility costs? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "34.41844693116311"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nFiscal 2017 Restructuring Plan | Workforce reduction | Facility costs | Total\nBalance payable as at June 30, 2017 | $10,045 | $1,369 | $11,414\nAccruals and adjustments | 3,432 | 3,775 | 7,207\nCash payments | (12,342) | (1,627) | (13,969)\nForeign exchange and other non-cash adjustments | 455 | (86) | 369\nBalance payable as at June 30, 2018 | $1,590 | $3,431 | $5,021\nAccruals and adjustments | (254) | 1,152 | 898\nCash payments | (213) | (1,290) | (1,503)\nForeign exchange and other non-cash adjustments | (77) | (344) | (421)\nBalance payable as at June 30, 2019 | $1,015 | $2,949 | $3,995\n\nWhat number appears in row \"Balance payable as at June 30, 2017\" under \"Workforce reduction\"?",
+          "gold": "10045"
+        }
+      ]
+    },
+    {
+      "id": "fb2036af-5359-4b80-975f-3604f1ad67d5",
+      "table_id": "abba843f-be4e-4905-8bab-19942dbfedef",
+      "sampling_unit": "aa1e3eee2906c3b26c8ef0352ffe4f0008baed08a790963f933272d735b3cfbc",
+      "publisher_answer": "15.53",
+      "precision": "0.01",
+      "expression": "((115.9-97.9)/115.9) * 100",
+      "cells": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "edit": {
+        "cell": [
+          3,
+          1
+        ],
+        "before": "115.9",
+        "after": "112.4"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | Total | Fixed rate financial assets | Floating rate financial assets | Financial assets on which no interest is earned\n2019 | \u00a3m | \u00a3m | \u00a3m | \u00a3m\nSterling | 29.1 | \u2013 | 0.2 | 28.9\nEuro | 115.9 | 1.4 | 16.6 | 97.9\nUS dollar | 98.4 | 0.1 | 16.7 | 81.6\nRenminbi | 42.0 | \u2013 | 11.9 | 30.1\nOther | 146.5 | 5.3 | 10.5 | 130.7\nGroup total | 431.9 | 6.8 | 55.9 | 369.2\n\nWhat was the percentage of financial assets on which interest is earned over the total financial assets forEuro? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "15.53062985332183"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | Total | Fixed rate financial assets | Floating rate financial assets | Financial assets on which no interest is earned\n2019 | \u00a3m | \u00a3m | \u00a3m | \u00a3m\nSterling | 29.1 | \u2013 | 0.2 | 28.9\nEuro | 115.9 | 1.4 | 16.6 | 97.9\nUS dollar | 98.4 | 0.1 | 16.7 | 81.6\nRenminbi | 42.0 | \u2013 | 11.9 | 30.1\nOther | 146.5 | 5.3 | 10.5 | 130.7\nGroup total | 431.9 | 6.8 | 55.9 | 369.2\n\nWhat number appears in row \"Sterling\" under \"Financial assets on which no interest is earned\"?",
+          "gold": "28.9"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | Total | Fixed rate financial assets | Floating rate financial assets | Financial assets on which no interest is earned\n2019 | \u00a3m | \u00a3m | \u00a3m | \u00a3m\nSterling | 29.1 | \u2013 | 0.2 | 28.9\nEuro | 112.4 | 1.4 | 16.6 | 97.9\nUS dollar | 98.4 | 0.1 | 16.7 | 81.6\nRenminbi | 42.0 | \u2013 | 11.9 | 30.1\nOther | 146.5 | 5.3 | 10.5 | 130.7\nGroup total | 431.9 | 6.8 | 55.9 | 369.2\n\nWhat was the percentage of financial assets on which interest is earned over the total financial assets forEuro? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "12.90035587188612"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | Total | Fixed rate financial assets | Floating rate financial assets | Financial assets on which no interest is earned\n2019 | \u00a3m | \u00a3m | \u00a3m | \u00a3m\nSterling | 29.1 | \u2013 | 0.2 | 28.9\nEuro | 112.4 | 1.4 | 16.6 | 97.9\nUS dollar | 98.4 | 0.1 | 16.7 | 81.6\nRenminbi | 42.0 | \u2013 | 11.9 | 30.1\nOther | 146.5 | 5.3 | 10.5 | 130.7\nGroup total | 431.9 | 6.8 | 55.9 | 369.2\n\nWhat number appears in row \"Sterling\" under \"Financial assets on which no interest is earned\"?",
+          "gold": "28.9"
+        }
+      ]
+    },
+    {
+      "id": "edfd8e56-88a7-402a-bd78-b867bf509fa8",
+      "table_id": "a10e0909-77e4-40ba-bc71-94413b04e8ac",
+      "sampling_unit": "59b60cb64ce09b6ced721c821ea86b7085a40a37d26e3c4c12d2a731eb166e1b",
+      "publisher_answer": "-21.52",
+      "precision": "0.01",
+      "expression": "((361-460)/460) * 100",
+      "cells": [
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          3,
+          1
+        ],
+        "before": "361",
+        "after": "350"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | Operating Leases | Finance Leases\n | (Dollars in millions) | \n2020 | $460 | 47\n2021 | 361 | 28\n2022 | 308 | 22\n2023 | 265 | 22\n2024 | 194 | 21\nThereafter | 686 | 170\nTotal lease payments | 2,274 | 310\nLess: interest | (516) | (90)\nTotal | $1,758 | 220\nLess: current portion | (416) | (35)\nLong-term portion | $1,342 | 185\n\nWhat is the percentage change in the amount of operating leases in 2021 from 2020? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "-21.52173913043478"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | Operating Leases | Finance Leases\n | (Dollars in millions) | \n2020 | $460 | 47\n2021 | 361 | 28\n2022 | 308 | 22\n2023 | 265 | 22\n2024 | 194 | 21\nThereafter | 686 | 170\nTotal lease payments | 2,274 | 310\nLess: interest | (516) | (90)\nTotal | $1,758 | 220\nLess: current portion | (416) | (35)\nLong-term portion | $1,342 | 185\n\nWhat number appears in row \"2020\" under \"Finance Leases\"?",
+          "gold": "47"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | Operating Leases | Finance Leases\n | (Dollars in millions) | \n2020 | $460 | 47\n2021 | 350 | 28\n2022 | 308 | 22\n2023 | 265 | 22\n2024 | 194 | 21\nThereafter | 686 | 170\nTotal lease payments | 2,274 | 310\nLess: interest | (516) | (90)\nTotal | $1,758 | 220\nLess: current portion | (416) | (35)\nLong-term portion | $1,342 | 185\n\nWhat is the percentage change in the amount of operating leases in 2021 from 2020? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "-23.91304347826087"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | Operating Leases | Finance Leases\n | (Dollars in millions) | \n2020 | $460 | 47\n2021 | 350 | 28\n2022 | 308 | 22\n2023 | 265 | 22\n2024 | 194 | 21\nThereafter | 686 | 170\nTotal lease payments | 2,274 | 310\nLess: interest | (516) | (90)\nTotal | $1,758 | 220\nLess: current portion | (416) | (35)\nLong-term portion | $1,342 | 185\n\nWhat number appears in row \"2020\" under \"Finance Leases\"?",
+          "gold": "47"
+        }
+      ]
+    },
+    {
+      "id": "8cb754f8-8411-4846-b6f8-8e2467ce08f3",
+      "table_id": "2a704bb9-4bd3-4071-b8e6-212957b04ada",
+      "sampling_unit": "4ac0c8e91949f6cced4b180af408fb1f3c47c54674722c304d077ddd7c78b74b",
+      "publisher_answer": "0.5",
+      "precision": "0.1",
+      "expression": "2.10-1.60",
+      "cells": [
+        [
+          10,
+          1
+        ],
+        [
+          10,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          10,
+          1
+        ],
+        "before": "2.10%",
+        "after": "2.04%"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | RMB\u2019Million | RMB\u2019Million\nInterest rate swaps |  | \nCarrying amount (non-current (liabilities)/assets) | (494) | 1,663\nNotional amount | 29,423 | 77,630\nMaturity date | 30/7/2021~ | 28/6/2019~\n | 11/4/2024 | 8/12/2023\nHedge ratio | 1:1 | 1:1\nChange in fair value of outstanding hedging instruments since 1 January | (2,139) | 181\nChange in value of hedged item used to determine hedgeeffectiveness | (2,139) | 181\nWeighted average hedged rate for the year | 2.10% | 1.60%\n\nHow many percent did the weighted average hedged rate for the year change by from 2018 to 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "0.5"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | RMB\u2019Million | RMB\u2019Million\nInterest rate swaps |  | \nCarrying amount (non-current (liabilities)/assets) | (494) | 1,663\nNotional amount | 29,423 | 77,630\nMaturity date | 30/7/2021~ | 28/6/2019~\n | 11/4/2024 | 8/12/2023\nHedge ratio | 1:1 | 1:1\nChange in fair value of outstanding hedging instruments since 1 January | (2,139) | 181\nChange in value of hedged item used to determine hedgeeffectiveness | (2,139) | 181\nWeighted average hedged rate for the year | 2.10% | 1.60%\n\nWhat number appears in row \"Change in value of hedged item used to determine hedgeeffectiveness\" under \"2018\"?",
+          "gold": "181"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | RMB\u2019Million | RMB\u2019Million\nInterest rate swaps |  | \nCarrying amount (non-current (liabilities)/assets) | (494) | 1,663\nNotional amount | 29,423 | 77,630\nMaturity date | 30/7/2021~ | 28/6/2019~\n | 11/4/2024 | 8/12/2023\nHedge ratio | 1:1 | 1:1\nChange in fair value of outstanding hedging instruments since 1 January | (2,139) | 181\nChange in value of hedged item used to determine hedgeeffectiveness | (2,139) | 181\nWeighted average hedged rate for the year | 2.04% | 1.60%\n\nHow many percent did the weighted average hedged rate for the year change by from 2018 to 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "0.44"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | 2019 | 2018\n | RMB\u2019Million | RMB\u2019Million\nInterest rate swaps |  | \nCarrying amount (non-current (liabilities)/assets) | (494) | 1,663\nNotional amount | 29,423 | 77,630\nMaturity date | 30/7/2021~ | 28/6/2019~\n | 11/4/2024 | 8/12/2023\nHedge ratio | 1:1 | 1:1\nChange in fair value of outstanding hedging instruments since 1 January | (2,139) | 181\nChange in value of hedged item used to determine hedgeeffectiveness | (2,139) | 181\nWeighted average hedged rate for the year | 2.04% | 1.60%\n\nWhat number appears in row \"Change in value of hedged item used to determine hedgeeffectiveness\" under \"2018\"?",
+          "gold": "181"
+        }
+      ]
+    },
+    {
+      "id": "12a99674-3d7b-43b8-acce-98a83bd7c70e",
+      "table_id": "687d09ee-4aa8-402a-ae27-96ce063115a5",
+      "sampling_unit": "1d05a2b63e6e0cf67af635aa32273ab6b5a0d99a2896cfea6744e28f5ec1c869",
+      "publisher_answer": "23.23",
+      "precision": "0.01",
+      "expression": "((1761-1429)/1429) * 100",
+      "cells": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          4,
+          3
+        ],
+        "before": "1,429",
+        "after": "1,386"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nFor the year ended | 2019 | 2018 | 2017\nUnited States | $12,451 | $17,116 | $11,359\nMainland China (excluding Hong Kong) | 3,595 | 3,607 | 1,539\nTaiwan | 2,703 | 3,918 | 2,892\nHong Kong | 1,614 | 1,761 | 1,429\nOther Asia Pacific | 1,032 | 1,458 | 1,078\nJapan | 958 | 1,265 | 1,042\nOther | 1,053 | 1,266 | 983\n | $23,406 | $30,391 | $20,322\n\nWhat is the percentage change of revenue from Hong Kong from 2017 to 2018, based on the geographic location of the customer\u2019s headquarters? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "23.23303009097271"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nFor the year ended | 2019 | 2018 | 2017\nUnited States | $12,451 | $17,116 | $11,359\nMainland China (excluding Hong Kong) | 3,595 | 3,607 | 1,539\nTaiwan | 2,703 | 3,918 | 2,892\nHong Kong | 1,614 | 1,761 | 1,429\nOther Asia Pacific | 1,032 | 1,458 | 1,078\nJapan | 958 | 1,265 | 1,042\nOther | 1,053 | 1,266 | 983\n | $23,406 | $30,391 | $20,322\n\nWhat number appears in row \"Other\" under \"2017\"?",
+          "gold": "983"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nFor the year ended | 2019 | 2018 | 2017\nUnited States | $12,451 | $17,116 | $11,359\nMainland China (excluding Hong Kong) | 3,595 | 3,607 | 1,539\nTaiwan | 2,703 | 3,918 | 2,892\nHong Kong | 1,614 | 1,761 | 1,386\nOther Asia Pacific | 1,032 | 1,458 | 1,078\nJapan | 958 | 1,265 | 1,042\nOther | 1,053 | 1,266 | 983\n | $23,406 | $30,391 | $20,322\n\nWhat is the percentage change of revenue from Hong Kong from 2017 to 2018, based on the geographic location of the customer\u2019s headquarters? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "27.05627705627706"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nFor the year ended | 2019 | 2018 | 2017\nUnited States | $12,451 | $17,116 | $11,359\nMainland China (excluding Hong Kong) | 3,595 | 3,607 | 1,539\nTaiwan | 2,703 | 3,918 | 2,892\nHong Kong | 1,614 | 1,761 | 1,386\nOther Asia Pacific | 1,032 | 1,458 | 1,078\nJapan | 958 | 1,265 | 1,042\nOther | 1,053 | 1,266 | 983\n | $23,406 | $30,391 | $20,322\n\nWhat number appears in row \"Other\" under \"2017\"?",
+          "gold": "983"
+        }
+      ]
+    },
+    {
+      "id": "890e40b2-3009-449f-b806-49d0a4fa82cd",
+      "table_id": "a8559ad7-3e4c-41c5-a3de-d2927413484c",
+      "sampling_unit": "d6ba4178e84bbd13bd8301473172bfde84e539c698152e8a6bf3b571d720f973",
+      "publisher_answer": "49.92",
+      "precision": "0.01",
+      "expression": "((3933.5-2623.7)/2623.7) * 100",
+      "cells": [
+        [
+          6,
+          2
+        ],
+        [
+          10,
+          2
+        ]
+      ],
+      "edit": {
+        "cell": [
+          6,
+          2
+        ],
+        "before": "$ 2,623.7",
+        "after": "$ 2,702.4"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | Application Software | Network Software & Systems | Measurement & Analytical Solutions | Process Technologies | Total\nBalances at December 31, 2017 | $ 4,565.4 | $ 2,591.3 | $ 1,345.4 | $ 318.2 | $    8,820.3\nGoodwill acquired | 684.4 | 33.1 | \u2014 | \u2014 | 717.5\nGoodwill related to assets held for sale | \u2014 | \u2014 | (156.2) | \u2014 | (156.2)\nCurrency translation adjustments | (17.0) | (2.3) | (14.5) | (5.9) | (39.7)\nReclassifications and other | 3.3 | 1.6 | \u2014 | \u2014 | 4.9\nBalances at December 31, 2018 | $ 5,236.1 | $ 2,623.7 | $ 1,174.7 | $312.3 | $  9,346.8\nGoodwill acquired | 143.4 | 1,303.6 | \u2014 | \u2014 | 1,447.0\nCurrency translation adjustments | 8.3 | 8.8 | 3.3 | 2.2 | 22.6\nReclassifications and other | 1.6 | (2.6) | \u2014 | \u2014 | (1.0)\nBalances at December 31, 2019 | $ 5,389.4 | $ 3,933.5 | $ 1,178.0 | $ 314.5 | $ 10,815.4\n\nWhat is the percentage change in the total balance of goodwill of the Network Software & Systems segment in 2019 compared to 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "49.92186606700461"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | Application Software | Network Software & Systems | Measurement & Analytical Solutions | Process Technologies | Total\nBalances at December 31, 2017 | $ 4,565.4 | $ 2,591.3 | $ 1,345.4 | $ 318.2 | $    8,820.3\nGoodwill acquired | 684.4 | 33.1 | \u2014 | \u2014 | 717.5\nGoodwill related to assets held for sale | \u2014 | \u2014 | (156.2) | \u2014 | (156.2)\nCurrency translation adjustments | (17.0) | (2.3) | (14.5) | (5.9) | (39.7)\nReclassifications and other | 3.3 | 1.6 | \u2014 | \u2014 | 4.9\nBalances at December 31, 2018 | $ 5,236.1 | $ 2,623.7 | $ 1,174.7 | $312.3 | $  9,346.8\nGoodwill acquired | 143.4 | 1,303.6 | \u2014 | \u2014 | 1,447.0\nCurrency translation adjustments | 8.3 | 8.8 | 3.3 | 2.2 | 22.6\nReclassifications and other | 1.6 | (2.6) | \u2014 | \u2014 | (1.0)\nBalances at December 31, 2019 | $ 5,389.4 | $ 3,933.5 | $ 1,178.0 | $ 314.5 | $ 10,815.4\n\nWhat number appears in row \"Balances at December 31, 2017\" under \"Process Technologies\"?",
+          "gold": "318.2"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\n | Application Software | Network Software & Systems | Measurement & Analytical Solutions | Process Technologies | Total\nBalances at December 31, 2017 | $ 4,565.4 | $ 2,591.3 | $ 1,345.4 | $ 318.2 | $    8,820.3\nGoodwill acquired | 684.4 | 33.1 | \u2014 | \u2014 | 717.5\nGoodwill related to assets held for sale | \u2014 | \u2014 | (156.2) | \u2014 | (156.2)\nCurrency translation adjustments | (17.0) | (2.3) | (14.5) | (5.9) | (39.7)\nReclassifications and other | 3.3 | 1.6 | \u2014 | \u2014 | 4.9\nBalances at December 31, 2018 | $ 5,236.1 | $ 2,702.4 | $ 1,174.7 | $312.3 | $  9,346.8\nGoodwill acquired | 143.4 | 1,303.6 | \u2014 | \u2014 | 1,447.0\nCurrency translation adjustments | 8.3 | 8.8 | 3.3 | 2.2 | 22.6\nReclassifications and other | 1.6 | (2.6) | \u2014 | \u2014 | (1.0)\nBalances at December 31, 2019 | $ 5,389.4 | $ 3,933.5 | $ 1,178.0 | $ 314.5 | $ 10,815.4\n\nWhat is the percentage change in the total balance of goodwill of the Network Software & Systems segment in 2019 compared to 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "45.55580224985198"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\n | Application Software | Network Software & Systems | Measurement & Analytical Solutions | Process Technologies | Total\nBalances at December 31, 2017 | $ 4,565.4 | $ 2,591.3 | $ 1,345.4 | $ 318.2 | $    8,820.3\nGoodwill acquired | 684.4 | 33.1 | \u2014 | \u2014 | 717.5\nGoodwill related to assets held for sale | \u2014 | \u2014 | (156.2) | \u2014 | (156.2)\nCurrency translation adjustments | (17.0) | (2.3) | (14.5) | (5.9) | (39.7)\nReclassifications and other | 3.3 | 1.6 | \u2014 | \u2014 | 4.9\nBalances at December 31, 2018 | $ 5,236.1 | $ 2,702.4 | $ 1,174.7 | $312.3 | $  9,346.8\nGoodwill acquired | 143.4 | 1,303.6 | \u2014 | \u2014 | 1,447.0\nCurrency translation adjustments | 8.3 | 8.8 | 3.3 | 2.2 | 22.6\nReclassifications and other | 1.6 | (2.6) | \u2014 | \u2014 | (1.0)\nBalances at December 31, 2019 | $ 5,389.4 | $ 3,933.5 | $ 1,178.0 | $ 314.5 | $ 10,815.4\n\nWhat number appears in row \"Balances at December 31, 2017\" under \"Process Technologies\"?",
+          "gold": "318.2"
+        }
+      ]
+    },
+    {
+      "id": "5b48fea5-61de-401b-aea9-b2b90b7a0eeb",
+      "table_id": "bee68d71-44ca-4177-a1c7-8c127f6f9203",
+      "sampling_unit": "1b58b7cf6c77dca309bc35b80996125ecdbd1e6bb507bc6e4e1d1de5bd8bcb7e",
+      "publisher_answer": "36.9",
+      "precision": "0.1",
+      "expression": "(473550/1283281) * 100",
+      "cells": [
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "edit": {
+        "cell": [
+          2,
+          1
+        ],
+        "before": "473,550",
+        "after": "487,756"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nNon-vested awards | Shares | Weighted-Average Grant Date Fair Value\nNon-vested at December 31, 2018 | 1,187,586 | $41.12\nGranted | 473,550 | $53.53\nVested | (365,223) | $41.83\nForfeited | (12,632) | $50.49\nNon-vested at December 31, 2019 | 1,283,281 | $45.40\n\nWhat is the percentage of non-vested shares granted in 2019 as a percentage of the total non-vested shares at December 31, 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "36.90150481461192"
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nNon-vested awards | Shares | Weighted-Average Grant Date Fair Value\nNon-vested at December 31, 2018 | 1,187,586 | $41.12\nGranted | 473,550 | $53.53\nVested | (365,223) | $41.83\nForfeited | (12,632) | $50.49\nNon-vested at December 31, 2019 | 1,283,281 | $45.40\n\nWhat number appears in row \"Forfeited\" under \"Shares\"?",
+          "gold": "-12632"
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this exhibit as printed.\nNon-vested awards | Shares | Weighted-Average Grant Date Fair Value\nNon-vested at December 31, 2018 | 1,187,586 | $41.12\nGranted | 487,756 | $53.53\nVested | (365,223) | $41.83\nForfeited | (12,632) | $50.49\nNon-vested at December 31, 2019 | 1,283,281 | $45.40\n\nWhat is the percentage of non-vested shares granted in 2019 as a percentage of the total non-vested shares at December 31, 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "gold": "38.00851099642245"
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this exhibit as printed.\nNon-vested awards | Shares | Weighted-Average Grant Date Fair Value\nNon-vested at December 31, 2018 | 1,187,586 | $41.12\nGranted | 487,756 | $53.53\nVested | (365,223) | $41.83\nForfeited | (12,632) | $50.49\nNon-vested at December 31, 2019 | 1,283,281 | $45.40\n\nWhat number appears in row \"Forfeited\" under \"Shares\"?",
+          "gold": "-12632"
+        }
+      ]
+    }
+  ]
+}
