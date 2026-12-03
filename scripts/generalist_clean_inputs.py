@@ -13,7 +13,7 @@ from scripts.generalist_material import OUT, ROOT
 from scripts.generalist_sources import verify
 
 
-def run(extended=False, verified_revision=False):
+def run(extended=False, verified_revision=False, development_results=False):
     # The trajectory enrollment excludes earlier public preference sources.
     extended = extended or verified_revision
     repo = Path.cwd().resolve()
@@ -49,6 +49,15 @@ def run(extended=False, verified_revision=False):
             "scripts",
             "research/diagnostics/generalist",
             "docs/measurements/middle-depth/standard-five",
+            *(
+                [
+                    "docs/measurements/generalist/generation/development",
+                    "docs/measurements/generalist/procedure-transfer/rules",
+                    "research/diagnostics/procedure",
+                ]
+                if development_results
+                else []
+            ),
             *(
                 [
                     "adapters/generalist",
@@ -94,6 +103,8 @@ def run(extended=False, verified_revision=False):
             ("generalist_retention", "build"),
             ("generalist_distill_data",),
         ]
+        if development_results:
+            commands = commands[:2]
         if extended:
             commands.append(("generalist_pairs",))
         if extended or verified_revision:
@@ -130,6 +141,11 @@ def run(extended=False, verified_revision=False):
                 }
             )
             print(stage, flush=True)
+        if development_results:
+            from scripts.generalist_rebuild_results import rebuild
+
+            rebuild(checkout, repo, env, commit, costs)
+            return
         expected = {
             "training.jsonl": read(ROOT / "training.json")["sha256"],
             "distill.jsonl": read(ROOT / "distill-data.json")["sha256"],
@@ -216,4 +232,12 @@ if __name__ == "__main__":
         action="store_true",
         help="Rebuild both proposal cohorts and verified fitting inputs from committed native generations.",
     )
-    run(**vars(parser.parse_args()))
+    parser.add_argument(
+        "--development-results",
+        action="store_true",
+        help="Rebuild service and transfer results from released native generations in a new checkout.",
+    )
+    args = parser.parse_args()
+    if args.development_results and (args.extended or args.verified_revision):
+        parser.error("--development-results is a separate clean reproduction")
+    run(**vars(args))
