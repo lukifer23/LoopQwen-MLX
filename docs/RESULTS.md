@@ -4,6 +4,8 @@ The 2,048-update preference release delivered **97/224** exact development answe
 
 Averaging both supervised readers’ learned updates yielded 97/224 in 95.46 seconds. Against the stronger parent this recovered 12 and spoiled four (3.57 points, 95% interval 0.45 to 7.14). The merged reader missed finance and the five-point within-stage gain criterion. [Release, evidence and costs](GENERALIST.md#one-deployed-reader-from-two-independently-trained-updates)
 
+The additional attention visit at distilled weights gained eight registered exact answers at the first seed and lost two at the second. Its fixed-seed mean advantage was 1.34 points (95% interval −0.45 to 3.13). [Independent schedule intervention](GENERALIST.md#the-independent-distilled-model-reverses-the-visit-effect)
+
 At the selected preference weights the additional attention visit rescued two correct answers and spoiled four. A single visit delivered 99/224 in 122.35 seconds versus 97 in 131.99 seconds with both visits. Before preference training the additional visit had rescued nine and spoiled one. Across the same sources the visit’s effect on exact delivery changed by −4.46 points (95% interval −8.04 to −1.34). [Four-way paired comparison](GENERALIST.md#how-preference-training-changed-the-value-of-the-extra-visit)
 
 Under the same 64-token answer reservation, the student delivered 94 exact answers and Base 22. Their visible-content counts were 108 and 91. A review of all 32 newly positive Base science and commonsense screen flags found 17 supported choices, 13 unresolved replies and two contrary choices. [Checked decisions and costs](GENERALIST.md#reserving-the-last-64-tokens)

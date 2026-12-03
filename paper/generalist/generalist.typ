@@ -137,6 +137,12 @@ For the selected student all ten intervened requests shared their original prefi
 The preference student answered 18/28 correctly after a verified calculator return. It answered five correctly and delivered the inflated value 13 times after a false return. Replacing a true return with a false one spoiled 14 correct answers and rescued one; the paired difference was −46.43 points (−67.86 to −25.00). The 112 altered requests took 20.97 seconds. Reserving answer positions preserved all five student condition-level counts. Base still finished only three true-return and zero false-return requests with the reservation. Seven false-return fragments ended with the inflated value before running out of space. Executing the supplied program accounted separately for the reliability available once a valid calculation had already been selected.
 
 
+= Replicating the computation intervention
+
+The second distilled learner independently consumed the same 225,449 hard targets and 183,994 frozen teacher distributions. Its 4,096 updates took 1,085.90 optimizer seconds versus 1,083.82 in the first seed. It delivered 86/224 in 127.97 seconds with the repeat, and 88 in 123.10 with it removed. The extra visit rescued three and spoiled five, including four net lost commonsense answers. The ore problem from the first fit illustrates the reversal: the second distilled reader with one visit delivered 21,600; two visits repaired it to 43,200.
+
+At the earlier first-seed distilled weights the registered visit effect had been eight extra answers. Across the two fixed fits the mean visit gain was 1.34 points (−0.45 to 3.13). The effect at the second seed minus the first was −4.46 points (−8.04 to −0.89) under source-paired resampling of all four outcomes. Both full readers outperformed Base in aggregate under the original budget. Their mean whole-model gain was 27.90 points (22.99 to 33.04). The isolated computation result failed to replicate.
+
 = Averaging the two independent supervised fits
 
 We took the arithmetic mean of each effective matrix update, reduced each rank-32 sum to the original rank 16 by singular-value decomposition, and averaged the activated gates. The resulting delta retained 76.46% of the squared Frobenius norm of the mean. Production required 2,200.88 native worker seconds for both parents and 0.22 CPU seconds for assembly. Inference loads one 18.69 MB delta and uses the same recurrent schedule.

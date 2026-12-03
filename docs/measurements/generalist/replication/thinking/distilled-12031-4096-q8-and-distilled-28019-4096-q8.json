@@ -1,0 +1,280 @@
+{
+  "arms": [
+    "distilled-12031-4096-q8",
+    "distilled-28019-4096-q8",
+    "base"
+  ],
+  "cohort": "04b599672b39ea1c9546687f377d1c468b4840fc3e84d5f77014515dd0b4d62b",
+  "inputs": {
+    "docs/measurements/generalist/scores/development/thinking/batch-8/distilled-12031-4096-q8.json": "83fc0aa52badd67bacc8e856036ed4554996e21c15fee0cce3bdf447ae632cf3",
+    "docs/measurements/generalist/content/development/thinking/distilled-12031-4096-q8.json": "2f7347a83e8845854fdca3473114d68f3dae17bb9976f22c5de9d49dec4d4990",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/distilled-28019-4096-q8.json": "f7a2eba35e8cfbb543a0f856424158c2983387b76f4b8d09e510ed5cdd9fa62f",
+    "docs/measurements/generalist/content/development/thinking/distilled-28019-4096-q8.json": "8d3206bf0eb2f9e68c1d21aaa8af178868d98ca056251bd1a5db2115589b0b74",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/base.json": "9f85bb9d3058b6684f503d8efee64b131c6c62df8a1ad9bc4564b53be9b6d975",
+    "docs/measurements/generalist/content/development/thinking/base.json": "9f4134fc22402d125e6bc9a2686bc3d5dd304ac91611820dd847d51b8082b0e0"
+  },
+  "service_seconds": {
+    "distilled-12031-4096-q8": 146.5969840010148,
+    "distilled-28019-4096-q8": 127.97493937400577,
+    "base": 280.1560431659782
+  },
+  "results": {
+    "exact": {
+      "families": {
+        "commonsense": {
+          "sources": 32,
+          "first": 14,
+          "second": 15,
+          "base": 1,
+          "both_students_correct": 8,
+          "first_only": 6,
+          "second_only": 7,
+          "both_students_wrong": 11,
+          "both_rescue_base": 7,
+          "both_spoil_base": 0,
+          "mean_gain": 0.421875,
+          "interval": [
+            0.296875,
+            0.5625
+          ]
+        },
+        "deduction": {
+          "sources": 32,
+          "first": 9,
+          "second": 7,
+          "base": 0,
+          "both_students_correct": 5,
+          "first_only": 4,
+          "second_only": 2,
+          "both_students_wrong": 21,
+          "both_rescue_base": 5,
+          "both_spoil_base": 0,
+          "mean_gain": 0.25,
+          "interval": [
+            0.125,
+            0.375
+          ]
+        },
+        "financial-reports": {
+          "sources": 32,
+          "first": 2,
+          "second": 1,
+          "base": 3,
+          "both_students_correct": 1,
+          "first_only": 1,
+          "second_only": 0,
+          "both_students_wrong": 30,
+          "both_rescue_base": 0,
+          "both_spoil_base": 1,
+          "mean_gain": -0.046875,
+          "interval": [
+            -0.125,
+            0.0
+          ]
+        },
+        "grade-school-math": {
+          "sources": 32,
+          "first": 5,
+          "second": 7,
+          "base": 5,
+          "both_students_correct": 4,
+          "first_only": 1,
+          "second_only": 3,
+          "both_students_wrong": 24,
+          "both_rescue_base": 2,
+          "both_spoil_base": 1,
+          "mean_gain": 0.03125,
+          "interval": [
+            -0.09375,
+            0.15625
+          ]
+        },
+        "instruction-following": {
+          "sources": 32,
+          "first": 11,
+          "second": 13,
+          "base": 10,
+          "both_students_correct": 10,
+          "first_only": 1,
+          "second_only": 3,
+          "both_students_wrong": 18,
+          "both_rescue_base": 4,
+          "both_spoil_base": 2,
+          "mean_gain": 0.0625,
+          "interval": [
+            -0.09375,
+            0.21875
+          ]
+        },
+        "science": {
+          "sources": 32,
+          "first": 21,
+          "second": 21,
+          "base": 0,
+          "both_students_correct": 17,
+          "first_only": 4,
+          "second_only": 4,
+          "both_students_wrong": 7,
+          "both_rescue_base": 17,
+          "both_spoil_base": 0,
+          "mean_gain": 0.65625,
+          "interval": [
+            0.515625,
+            0.796875
+          ]
+        },
+        "story-comprehension": {
+          "sources": 32,
+          "first": 15,
+          "second": 22,
+          "base": 0,
+          "both_students_correct": 15,
+          "first_only": 0,
+          "second_only": 7,
+          "both_students_wrong": 10,
+          "both_rescue_base": 15,
+          "both_spoil_base": 0,
+          "mean_gain": 0.578125,
+          "interval": [
+            0.421875,
+            0.734375
+          ]
+        }
+      },
+      "macro_gain": 0.27901785714285715,
+      "conditional_95_interval": [
+        0.22991071428571427,
+        0.33035714285714285
+      ]
+    },
+    "content": {
+      "families": {
+        "commonsense": {
+          "sources": 32,
+          "first": 14,
+          "second": 15,
+          "base": 4,
+          "both_students_correct": 8,
+          "first_only": 6,
+          "second_only": 7,
+          "both_students_wrong": 11,
+          "both_rescue_base": 5,
+          "both_spoil_base": 0,
+          "mean_gain": 0.328125,
+          "interval": [
+            0.203125,
+            0.46875
+          ]
+        },
+        "deduction": {
+          "sources": 32,
+          "first": 9,
+          "second": 7,
+          "base": 0,
+          "both_students_correct": 5,
+          "first_only": 4,
+          "second_only": 2,
+          "both_students_wrong": 21,
+          "both_rescue_base": 5,
+          "both_spoil_base": 0,
+          "mean_gain": 0.25,
+          "interval": [
+            0.125,
+            0.375
+          ]
+        },
+        "financial-reports": {
+          "sources": 32,
+          "first": 2,
+          "second": 1,
+          "base": 4,
+          "both_students_correct": 1,
+          "first_only": 1,
+          "second_only": 0,
+          "both_students_wrong": 30,
+          "both_rescue_base": 0,
+          "both_spoil_base": 2,
+          "mean_gain": -0.078125,
+          "interval": [
+            -0.171875,
+            0.0
+          ]
+        },
+        "grade-school-math": {
+          "sources": 32,
+          "first": 5,
+          "second": 7,
+          "base": 5,
+          "both_students_correct": 4,
+          "first_only": 1,
+          "second_only": 3,
+          "both_students_wrong": 24,
+          "both_rescue_base": 2,
+          "both_spoil_base": 1,
+          "mean_gain": 0.03125,
+          "interval": [
+            -0.09375,
+            0.15625
+          ]
+        },
+        "instruction-following": {
+          "sources": 32,
+          "first": 15,
+          "second": 19,
+          "base": 14,
+          "both_students_correct": 15,
+          "first_only": 0,
+          "second_only": 4,
+          "both_students_wrong": 13,
+          "both_rescue_base": 6,
+          "both_spoil_base": 3,
+          "mean_gain": 0.09375,
+          "interval": [
+            -0.09375,
+            0.28125
+          ]
+        },
+        "science": {
+          "sources": 32,
+          "first": 21,
+          "second": 22,
+          "base": 1,
+          "both_students_correct": 17,
+          "first_only": 4,
+          "second_only": 5,
+          "both_students_wrong": 6,
+          "both_rescue_base": 16,
+          "both_spoil_base": 0,
+          "mean_gain": 0.640625,
+          "interval": [
+            0.5,
+            0.78125
+          ]
+        },
+        "story-comprehension": {
+          "sources": 32,
+          "first": 24,
+          "second": 26,
+          "base": 25,
+          "both_students_correct": 24,
+          "first_only": 0,
+          "second_only": 2,
+          "both_students_wrong": 6,
+          "both_rescue_base": 3,
+          "both_spoil_base": 2,
+          "mean_gain": 0.0,
+          "interval": [
+            -0.140625,
+            0.140625
+          ]
+        }
+      },
+      "macro_gain": 0.18080357142857142,
+      "conditional_95_interval": [
+        0.12946428571428573,
+        0.234375
+      ]
+    }
+  },
+  "scope": "One score per independent source, averaged over the two fixed fits before resampling sources within family. The interval describes source sampling conditional on these fitted seeds. Both arms are independent deployments; no answer selection or ensemble is used."
+}
