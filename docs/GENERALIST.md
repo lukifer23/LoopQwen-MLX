@@ -671,3 +671,5 @@ On a checkout with the previously verified generalist training inputs, the follo
 .venv/bin/python -m scripts.generalist_service_forks enroll
 .venv/bin/python -m scripts.generalist_delivery_campaign
 ```
+
+A fresh sparse checkout independently rebuilt the 2,048 training rows, both question cohorts, their source keys, every shortcut decision and the verified target inventory. All ten deterministic outputs matched byte for byte in 11.00 seconds of command time. The reproduction supplies the local tokenizer, the earlier hash-pinned fitting and exclusion cohorts, and the archived primary records. Run `.venv/bin/python -m scripts.generalist_clean_inputs --delivery-inputs`. [Clean reconstruction, dependency hashes and scope](measurements/generalist/grounded-delivery/clean-inputs.json)
