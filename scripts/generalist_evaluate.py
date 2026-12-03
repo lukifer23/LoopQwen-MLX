@@ -52,6 +52,11 @@ def load_arm(name):
 
 
 def run(arm, split, width=8, protocol="thinking"):
+    queued = protocol == "thinking-queued"
+    if queued and (split != "development" or width != 8):
+        raise ValueError(
+            "Queued service uses the fixed development panel and eight decode slots"
+        )
     if split in ("confirmation", "transfer", "field"):
         from scripts.generalist_qualification import require_pair
 
@@ -66,15 +71,17 @@ def run(arm, split, width=8, protocol="thinking"):
         raise ValueError("cohort changed")
     rows = read(path)
     root = OUT / "generation" / split / protocol / f"batch-{width}" / arm
-    acquisition = split == "training-errors" and protocol == "thinking-long"
+    group_budget = None
+    if split == "training-errors" and protocol == "thinking-long":
+        group_budget = ("generalist-native-demonstrations", 1800)
+    elif queued:
+        group_budget = ("generalist-queued-service", 600)
     with worker(
         "eval",
         f"generate-{arm}-{split}-{protocol}-b{width}",
         root=OUT,
         budgets=BUDGET,
-        group_budget=("generalist-native-demonstrations", 1800)
-        if acquisition
-        else None,
+        group_budget=group_budget,
     ) as guard:
         start = time.monotonic()
         model, tok, model_identity, bits, _ = load_arm(arm)
@@ -88,9 +95,12 @@ def run(arm, split, width=8, protocol="thinking"):
             width=width,
             stops=sorted(tok.eos_token_ids),
         )
-        for i in range(0, len(rows), width):
+        window = 56 if queued else width
+        if queued:
+            identity["admission_window"] = window
+        for i in range(0, len(rows), window):
             dest = root / f"{i:04d}.json"
-            group = rows[i : i + width]
+            group = rows[i : i + window]
             if dest.exists():
                 previous = read(dest)
                 if previous["identity"] != identity or [
@@ -173,6 +183,8 @@ if __name__ == "__main__":
     )
     p.add_argument("--width", type=int, default=8)
     p.add_argument(
-        "--protocol", choices=("thinking", "thinking-long", "plain"), default="thinking"
+        "--protocol",
+        choices=("thinking", "thinking-long", "thinking-queued", "plain"),
+        default="thinking",
     )
     run(**vars(p.parse_args()))

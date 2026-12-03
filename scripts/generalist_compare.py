@@ -7,12 +7,15 @@ from loopqwen.io import read, save
 from scripts.generalist_material import OUT
 
 
-def compare(candidate, split, protocol, control="base"):
-    folder = OUT / "scores" / split / protocol / "batch-8"
-    a, b = [read(folder / (name + ".json")) for name in (candidate, control)]
+def compare(candidate, split, protocol, control="base", control_protocol=None):
+    pair = [(candidate, protocol), (control, control_protocol or protocol)]
+    a, b = [
+        read(OUT / "scores" / split / policy / "batch-8" / (name + ".json"))
+        for name, policy in pair
+    ]
     ca, cb = [
-        read(OUT / "content" / split / protocol / (name + ".json"))
-        for name in (candidate, control)
+        read(OUT / "content" / split / policy / (name + ".json"))
+        for name, policy in pair
     ]
     side = []
     for report, audit in ((a, ca), (b, cb)):
@@ -83,6 +86,9 @@ def compare(candidate, split, protocol, control="base"):
     result["candidate"] = candidate
     result["control"] = control
     name = candidate if control == "base" else candidate + "-vs-" + control
+    if control_protocol and control_protocol != protocol:
+        result["control_protocol"] = control_protocol
+        name += "-vs-" + control_protocol
     save(OUT / "comparison" / split / protocol / (name + ".json"), result)
     print(
         candidate,
@@ -101,4 +107,8 @@ if __name__ == "__main__":
     p.add_argument("split")
     p.add_argument("--protocol", default="thinking")
     p.add_argument("--control", default="base")
+    p.add_argument(
+        "--control-protocol",
+        choices=("thinking", "thinking-long", "thinking-queued", "plain"),
+    )
     compare(**vars(p.parse_args()))
