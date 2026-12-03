@@ -1,6 +1,7 @@
 """Rebuild the serving, uncertainty and intervention figures using raw pilot records."""
 
 from collections import Counter, defaultdict
+import re
 import numpy as np
 import matplotlib
 
@@ -128,7 +129,8 @@ def serving():
 def interventions():
     banks = bank_results()
     labels = ["own", "donor", "zero", "permute", "unrelated"]
-    fig, axes = plt.subplots(1, 3, figsize=(11, 3.6))
+    fig, grid = plt.subplots(2, 2, figsize=(8.5, 5.8))
+    axes = grid.flat
     x = np.arange(len(labels))
     for i, arm in enumerate(("answer", "paired", "basis-paired")):
         axes[1].bar(
@@ -186,8 +188,28 @@ def interventions():
     )
     axes[2].tick_params(axis="x", rotation=28)
     axes[2].legend(fontsize=7)
+    for i, arm in enumerate(("base", "k1")):
+        rows = read(OUT / "intermediate" / (arm + ".json"))["rows"]
+        actual = [r for r in rows if r["condition"] == "verified"]
+        wrong = [r for r in rows if r["condition"] == "wrong"]
+        rates = [
+            np.mean([r["original_correct"] for r in actual]),
+            np.mean([r["pick"] == r["gold"] for r in actual]),
+            np.mean([r["pick"] == r["gold"] for r in wrong]),
+        ]
+        axes[3].bar(np.arange(3) + (i - 0.5) * 0.32, rates, 0.32, label=arm)
+    axes[3].set(
+        xticks=range(3),
+        xticklabels=["two operations", "true station", "false station"],
+        ylim=(0, 1.04),
+        ylabel="Fraction correct, 64 answers",
+        title="Intermediate station",
+    )
+    axes[3].legend(fontsize=7)
     fig.tight_layout()
-    fig.savefig(FIG / "interventions.pdf", metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(
+        FIG / "interventions.pdf", metadata={"CreationDate": None, "ModDate": None}
+    )
     plt.close(fig)
 
 
@@ -200,11 +222,57 @@ def capability():
             groups = defaultdict(list)
             for r in rows:
                 groups[r["world"]].append(r["correct"])
+            comparator = read(OUT / "transfer" / "base" / p.name)["rows"]
+            base = {(r["world"], r["edition"], r["query"]): r for r in comparator}
+            paired = []
+            events = Counter()
+            patterns = {
+                "dials": r"[a-h]|unknown",
+                "new-facts": r"\d+",
+                "sqlite": r"-?\d+",
+                "policy": r"accept|decline",
+                "gsm8k-thinking": r"-?\d+(?:\.\d+)?",
+            }
+            malformed = abstained = 0
+            baseline_groups = defaultdict(list)
+            for row in rows:
+                key = (row["world"], row["edition"], row["query"])
+                original = base[key]
+                if original["gold"] != row["gold"]:
+                    raise ValueError((p, key))
+                old = original["correct"]
+                new = row["correct"]
+                events["rescued"] += new and not old
+                events["spoiled"] += old and not new
+                events["both_wrong"] += not new and not old
+                events["both_correct"] += new and old
+                paired.append((row["world"], int(new) - int(old)))
+                baseline_groups[row["world"]].append(old)
+                final = row["delivered"].lower().strip().rstrip(".")
+                if p.stem == "gsm8k-thinking":
+                    lines = final.splitlines()
+                    final = lines[-1].strip().replace(",", "") if lines else ""
+                malformed += re.fullmatch(patterns[p.stem], final) is None
+                abstained += final == "unknown"
             arm[p.stem] = dict(
                 correct=sum(x["correct"] for x in rows),
                 n=len(rows),
                 complete=sum(all(x) for x in groups.values()),
                 worlds=len(groups),
+                malformed_diagnostic=malformed,
+                abstained=abstained,
+                aligned_with_base=dict(
+                    **events,
+                    paired_world_interval=bootstrap(paired),
+                    complete_rescued=sum(
+                        all(v) and not all(baseline_groups[k])
+                        for k, v in groups.items()
+                    ),
+                    complete_spoiled=sum(
+                        not all(v) and all(baseline_groups[k])
+                        for k, v in groups.items()
+                    ),
+                ),
                 capped=sum(x["stop"] == "length" for x in rows),
                 seconds=sum(x["seconds"] for x in rows),
             )
@@ -218,9 +286,19 @@ def capability():
             c["n"] += 1
             c["correct"] += r["correct"]
         retention[p.stem] = stats
+    prose = {}
+    for p in sorted((OUT / "prose").glob("*.json")):
+        rows = read(p)["rows"]
+        prose[p.stem] = dict(
+            books=len(rows),
+            target_tokens=sum(r["target_tokens"] for r in rows),
+            nats_per_target=sum(r["target_tokens"] * r["target_nll"] for r in rows)
+            / sum(r["target_tokens"] for r in rows),
+            generated_tokens=sum(len(r["ids"]) for r in rows),
+        )
     save(
         OUT / "capability.json",
-        dict(transfer=result, retention=retention, routing=routes()),
+        dict(transfer=result, retention=retention, routing=routes(), prose=prose),
     )
 
 

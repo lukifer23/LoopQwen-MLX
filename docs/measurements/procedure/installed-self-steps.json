@@ -1,0 +1,486 @@
+{
+  "adapter": "090dd3afb9f8aaa349396fd7960e15ca0489035bba2b2b108714948cd4a2c4d2",
+  "worlds": [
+    {
+      "id": "self-steps-2-3",
+      "documents": [
+        "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn linen: C becomes A; B becomes B; A becomes C.\nOn drift: B becomes B; C becomes C; A becomes A.\n",
+        "This workshop defines its own signals. Each signal changes the current station. The latest rule for a signal supersedes its previous rule.\nOn linen: C becomes A; B becomes B; A becomes C.\nOn drift: B becomes B; C becomes C; A becomes A.\nOn linen: C becomes A; B becomes C; A becomes B.\n"
+      ],
+      "questions": [
+        "Start at A. Apply linen then linen then linen. Where do you finish?\nFINAL:",
+        "Start at C. Apply drift then linen then drift. Where do you finish?\nFINAL:"
+      ],
+      "writes": [
+        {
+          "process_seconds": 2.3003477079982986,
+          "revision": "8d94ec6a608df99df3c0d1ecbaeb1e0fbd6a1ea2a578d1bb466739903105e808",
+          "writer": 1,
+          "write_seconds": 0.052797583000938175,
+          "load_seconds": 1.1385936669976218,
+          "save_seconds": 0.01444091699886485,
+          "serialized_bytes": 22692349
+        },
+        {
+          "process_seconds": 2.000194708998606,
+          "revision": "a1831c354b4b4c3e835ab844c131f5983a8801806d8d4c79c7e56e354f0e04ad",
+          "writer": 1,
+          "write_seconds": 0.06334658299965668,
+          "load_seconds": 1.2110514999985753,
+          "save_seconds": 0.013943750000180444,
+          "serialized_bytes": 22692349
+        }
+      ],
+      "answers": [
+        {
+          "edition": 0,
+          "question": 0,
+          "gold": "C",
+          "process_seconds": 1.996065292001731,
+          "revision": "8d94ec6a608df99df3c0d1ecbaeb1e0fbd6a1ea2a578d1bb466739903105e808",
+          "writer": 1,
+          "reader": 1,
+          "load_seconds": 1.124016167002992,
+          "restore_seconds": 0.010791374999826076,
+          "text": " C\n",
+          "ids": [
+            351,
+            198
+          ],
+          "pick": "C",
+          "stop": "newline",
+          "completed": true,
+          "steps": [
+            {
+              "prompt": "Start at A. Apply linen. Where do you finish?\nFINAL:",
+              "prompt_ids": [
+                3367,
+                506,
+                357,
+                13,
+                19927,
+                52202,
+                13,
+                10646,
+                635,
+                488,
+                6052,
+                30,
+                198,
+                95429,
+                25
+              ],
+              "text": " C\n",
+              "ids": [
+                351,
+                198
+              ],
+              "stop": "newline",
+              "pick": "C",
+              "copy_seconds": 0.004985750001651468,
+              "query_prefill_seconds": 0.0415136249976058,
+              "seconds": 0.06328329100142582
+            },
+            {
+              "prompt": "Start at C. Apply linen. Where do you finish?\nFINAL:",
+              "prompt_ids": [
+                3367,
+                506,
+                351,
+                13,
+                19927,
+                52202,
+                13,
+                10646,
+                635,
+                488,
+                6052,
+                30,
+                198,
+                95429,
+                25
+              ],
+              "text": " C\n",
+              "ids": [
+                351,
+                198
+              ],
+              "stop": "newline",
+              "pick": "C",
+              "copy_seconds": 0.0006291249992500525,
+              "query_prefill_seconds": 0.0191024589985318,
+              "seconds": 0.03523466700062272
+            },
+            {
+              "prompt": "Start at C. Apply linen. Where do you finish?\nFINAL:",
+              "prompt_ids": [
+                3367,
+                506,
+                351,
+                13,
+                19927,
+                52202,
+                13,
+                10646,
+                635,
+                488,
+                6052,
+                30,
+                198,
+                95429,
+                25
+              ],
+              "text": " C\n",
+              "ids": [
+                351,
+                198
+              ],
+              "stop": "newline",
+              "pick": "C",
+              "copy_seconds": 0.0006152079986350145,
+              "query_prefill_seconds": 0.019020874999114312,
+              "seconds": 0.035169540999049786
+            }
+          ],
+          "seconds": 0.13408591699771932
+        },
+        {
+          "edition": 0,
+          "question": 1,
+          "gold": "A",
+          "process_seconds": 1.9655316659991513,
+          "revision": "8d94ec6a608df99df3c0d1ecbaeb1e0fbd6a1ea2a578d1bb466739903105e808",
+          "writer": 1,
+          "reader": 1,
+          "load_seconds": 1.1115922499993758,
+          "restore_seconds": 0.010519499999645632,
+          "text": " C\n",
+          "ids": [
+            351,
+            198
+          ],
+          "pick": "C",
+          "stop": "newline",
+          "completed": true,
+          "steps": [
+            {
+              "prompt": "Start at C. Apply drift. Where do you finish?\nFINAL:",
+              "prompt_ids": [
+                3367,
+                506,
+                351,
+                13,
+                19927,
+                32524,
+                13,
+                10646,
+                635,
+                488,
+                6052,
+                30,
+                198,
+                95429,
+                25
+              ],
+              "text": " C\n",
+              "ids": [
+                351,
+                198
+              ],
+              "stop": "newline",
+              "pick": "C",
+              "copy_seconds": 0.004562166999676265,
+              "query_prefill_seconds": 0.04046591600126703,
+              "seconds": 0.06097187500199652
+            },
+            {
+              "prompt": "Start at C. Apply linen. Where do you finish?\nFINAL:",
+              "prompt_ids": [
+                3367,
+                506,
+                351,
+                13,
+                19927,
+                52202,
+                13,
+                10646,
+                635,
+                488,
+                6052,
+                30,
+                198,
+                95429,
+                25
+              ],
+              "text": " C\n",
+              "ids": [
+                351,
+                198
+              ],
+              "stop": "newline",
+              "pick": "C",
+              "copy_seconds": 0.0006070829986128956,
+              "query_prefill_seconds": 0.018966750001709443,
+              "seconds": 0.03485749999890686
+            },
+            {
+              "prompt": "Start at C. Apply drift. Where do you finish?\nFINAL:",
+              "prompt_ids": [
+                3367,
+                506,
+                351,
+                13,
+                19927,
+                32524,
+                13,
+                10646,
+                635,
+                488,
+                6052,
+                30,
+                198,
+                95429,
+                25
+              ],
+              "text": " C\n",
+              "ids": [
+                351,
+                198
+              ],
+              "stop": "newline",
+              "pick": "C",
+              "copy_seconds": 0.0007895419985288754,
+              "query_prefill_seconds": 0.01893387500240351,
+              "seconds": 0.03523016699909931
+            }
+          ],
+          "seconds": 0.13141962499867077
+        },
+        {
+          "edition": 1,
+          "question": 0,
+          "gold": "A",
+          "process_seconds": 2.033790624998801,
+          "revision": "a1831c354b4b4c3e835ab844c131f5983a8801806d8d4c79c7e56e354f0e04ad",
+          "writer": 1,
+          "reader": 1,
+          "load_seconds": 1.1101198329997715,
+          "restore_seconds": 0.011071083001297666,
+          "text": " A\n",
+          "ids": [
+            357,
+            198
+          ],
+          "pick": "A",
+          "stop": "newline",
+          "completed": true,
+          "steps": [
+            {
+              "prompt": "Start at A. Apply linen. Where do you finish?\nFINAL:",
+              "prompt_ids": [
+                3367,
+                506,
+                357,
+                13,
+                19927,
+                52202,
+                13,
+                10646,
+                635,
+                488,
+                6052,
+                30,
+                198,
+                95429,
+                25
+              ],
+              "text": " B\n",
+              "ids": [
+                417,
+                198
+              ],
+              "stop": "newline",
+              "pick": "B",
+              "copy_seconds": 0.004662082999857375,
+              "query_prefill_seconds": 0.04145508399960818,
+              "seconds": 0.062127082997903926
+            },
+            {
+              "prompt": "Start at B. Apply linen. Where do you finish?\nFINAL:",
+              "prompt_ids": [
+                3367,
+                506,
+                417,
+                13,
+                19927,
+                52202,
+                13,
+                10646,
+                635,
+                488,
+                6052,
+                30,
+                198,
+                95429,
+                25
+              ],
+              "text": " C\n",
+              "ids": [
+                351,
+                198
+              ],
+              "stop": "newline",
+              "pick": "C",
+              "copy_seconds": 0.0006889589967613574,
+              "query_prefill_seconds": 0.019166458001564024,
+              "seconds": 0.03541404199859244
+            },
+            {
+              "prompt": "Start at C. Apply linen. Where do you finish?\nFINAL:",
+              "prompt_ids": [
+                3367,
+                506,
+                351,
+                13,
+                19927,
+                52202,
+                13,
+                10646,
+                635,
+                488,
+                6052,
+                30,
+                198,
+                95429,
+                25
+              ],
+              "text": " A\n",
+              "ids": [
+                357,
+                198
+              ],
+              "stop": "newline",
+              "pick": "A",
+              "copy_seconds": 0.0006385830020008143,
+              "query_prefill_seconds": 0.01924608399713179,
+              "seconds": 0.03522437500214437
+            }
+          ],
+          "seconds": 0.13318270799936727
+        },
+        {
+          "edition": 1,
+          "question": 1,
+          "gold": "A",
+          "process_seconds": 1.960114124998654,
+          "revision": "a1831c354b4b4c3e835ab844c131f5983a8801806d8d4c79c7e56e354f0e04ad",
+          "writer": 1,
+          "reader": 1,
+          "load_seconds": 1.1106372920003196,
+          "restore_seconds": 0.010572540999419289,
+          "text": " A\n",
+          "ids": [
+            357,
+            198
+          ],
+          "pick": "A",
+          "stop": "newline",
+          "completed": true,
+          "steps": [
+            {
+              "prompt": "Start at C. Apply drift. Where do you finish?\nFINAL:",
+              "prompt_ids": [
+                3367,
+                506,
+                351,
+                13,
+                19927,
+                32524,
+                13,
+                10646,
+                635,
+                488,
+                6052,
+                30,
+                198,
+                95429,
+                25
+              ],
+              "text": " C\n",
+              "ids": [
+                351,
+                198
+              ],
+              "stop": "newline",
+              "pick": "C",
+              "copy_seconds": 0.004554707997158403,
+              "query_prefill_seconds": 0.037830000001122244,
+              "seconds": 0.05960120799863944
+            },
+            {
+              "prompt": "Start at C. Apply linen. Where do you finish?\nFINAL:",
+              "prompt_ids": [
+                3367,
+                506,
+                351,
+                13,
+                19927,
+                52202,
+                13,
+                10646,
+                635,
+                488,
+                6052,
+                30,
+                198,
+                95429,
+                25
+              ],
+              "text": " A\n",
+              "ids": [
+                357,
+                198
+              ],
+              "stop": "newline",
+              "pick": "A",
+              "copy_seconds": 0.0006479580006271135,
+              "query_prefill_seconds": 0.019525458999851253,
+              "seconds": 0.03623700000025565
+            },
+            {
+              "prompt": "Start at A. Apply drift. Where do you finish?\nFINAL:",
+              "prompt_ids": [
+                3367,
+                506,
+                357,
+                13,
+                19927,
+                32524,
+                13,
+                10646,
+                635,
+                488,
+                6052,
+                30,
+                198,
+                95429,
+                25
+              ],
+              "text": " A\n",
+              "ids": [
+                357,
+                198
+              ],
+              "stop": "newline",
+              "pick": "A",
+              "copy_seconds": 0.0005982500006211922,
+              "query_prefill_seconds": 0.018984166999871377,
+              "seconds": 0.03534633299932466
+            }
+          ],
+          "seconds": 0.13155799999731244
+        }
+      ]
+    }
+  ]
+}

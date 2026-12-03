@@ -2,6 +2,7 @@
 
 import hashlib
 import time
+import psutil
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier, Lock
 import mlx.core as mx
@@ -25,6 +26,50 @@ def run(f, guard):
     paths = [BANKS / "paired" / (k + ".safetensors") for k in row["paths"]]
     fingerprints = [digest(p) for p in paths]
     queries = [f.tokenizer.encode(q) for q in row["questions"]]
+    proc = psutil.Process()
+
+    def footprint():
+        return dict(active_mlx=mx.get_active_memory(), rss=proc.memory_info().rss)
+
+    mx.synchronize()
+    cost = {"before": footprint()}
+    start = time.perf_counter()
+    probe = mem.restore_bank(paths[0], sha)
+    mx.eval(probe)
+    cost.update(
+        restore_seconds=time.perf_counter() - start,
+        raw_bytes=probe.nbytes,
+        serialized_bytes=paths[0].stat().st_size,
+        after_restore=footprint(),
+    )
+    start = time.perf_counter()
+    suffix = f.text.model.embed_tokens(mx.array([queries[0]]))
+    prefix = net.expand(net.norm(probe))[None].astype(suffix.dtype)
+    mx.eval(prefix, suffix)
+    cost.update(
+        expansion_and_embedding_seconds=time.perf_counter() - start,
+        prefix_bytes=prefix.nbytes,
+        after_expand=footprint(),
+    )
+    start = time.perf_counter()
+    cache = f.text.make_cache()
+    h = f.text.model(
+        None, input_embeddings=mx.concatenate([prefix, suffix], axis=1), cache=cache
+    )
+    mx.eval(h)
+    cost.update(
+        prefill_seconds=time.perf_counter() - start,
+        reader_cache_bytes=sum(c.nbytes for c in cache),
+        after_prefill=footprint(),
+    )
+    start = time.perf_counter()
+    score = mem.project(f.text, h[:, -1])
+    mx.eval(score)
+    cost["projection_seconds"] = time.perf_counter() - start
+    start = time.perf_counter()
+    cost["first_id"] = int(mx.argmax(score))
+    cost["sample_seconds"] = time.perf_counter() - start
+    del probe, cache, h, score, prefix, suffix
     lock = Lock()
 
     def submit(edition, q, barrier=None):
@@ -72,6 +117,7 @@ def run(f, guard):
     save(
         OUT / "revision-isolation.json",
         dict(
+            component_profile=cost,
             serial=serial,
             concurrent=concurrent,
             serving="Concurrent callers, private immutable states, one in-process serialized Metal lane.",

@@ -158,7 +158,7 @@ uv pip install --no-deps --python outputs/procedure-demo-env/bin/python outputs/
 .venv/bin/python -m scripts.procedure_demo --binary outputs/procedure-demo-env/bin/loopqwen
 ```
 
-The stored-record analysis works without MLX. From a checkout with Python, NumPy and Matplotlib, run `python -m scripts.procedure_routing`, `python -m scripts.procedure_report`, `python -m scripts.procedure_rule_checks`, `python -m scripts.procedure_outcomes` and `python -m scripts.procedure_frontier`. The native fits, timing and generated predictions require the registered Mac and model export. [Demo transcript](measurements/procedure/installed-demo.json) · [Wheel and dependency identity](measurements/procedure/installed-wheel.json)
+The stored-record analysis works without MLX. From a checkout with Python, NumPy and Matplotlib, run `python -m scripts.procedure_routing`, `python -m scripts.procedure_report`, `python -m scripts.procedure_rule_checks`, `python -m scripts.procedure_outcomes`, `python -m scripts.procedure_primary_table` and `python -m scripts.procedure_frontier`. The native fits, timing and generated predictions require the registered Mac and model export. [Demo transcript](measurements/procedure/installed-demo.json) · [Wheel and dependency identity](measurements/procedure/installed-wheel.json)
 
 The installed hybrid CLI wrote 22,692,349 bytes at W1 and 26,474,433 at W2 for the same source. Each producer exited. Eight independent reader processes matched every enrolled generated token across the four schedules and two future questions. All 248,320 next-token logits were exactly equal after serializing and restoring each qualified in-memory cache. Chunked and tokenwise recomputation earlier exhibited finite BF16 numerical differences. The separately installed compact reader rejected a stale digest and delivered identical token IDs after an unrelated file with the evidence basename was replaced. [Installed schedule checks](measurements/procedure/installed-depth.json) · [All-logit restoration](measurements/procedure/restored-logits.json) · [Compact producer and consumer](measurements/procedure/installed-bank.json)
 
@@ -181,3 +181,66 @@ The installed model reproduces a success and a failure on opposite sides of the 
 For 16 paired rulebooks, sharing the real-token prefix between editions reduced median four-answer service from 282.89 to 268.13 ms. All 64 continuations matched independent ingestion. Changing the chunk boundary produced a maximum observed whole-vocabulary RMS deviation of 0.0706, and the 5.2% time gain fell below the systems threshold. The reference path is still available. [Per-world timings, complete-logit differences and outputs](measurements/procedure/shared-prefill.json)
 
 The LongMemEval diagnostic selected the first four knowledge-update targets of at most three words and the first four abstention IDs in the authors’ oracle-session release. Every full session history exceeded the 4,096-token input allowance and was truncated from the beginning. Both conversions delivered 3/4 updated answers from these histories and 2/4 using eight BM25 paragraphs. Neither delivered the stipulated unknown on any abstention case. Base delivered zero under either setup. The reader and grader differ from the official evaluator. [Raw outputs and input costs](measurements/procedure/longmem) · [Dataset and protocol identity](../research/diagnostics/procedure/longmem.json)
+
+## Held-out confirmation
+
+The frozen confirmation used 360 independent rulebooks and 8,640 generated responses. Each source has a material amendment, an affected question and an invariant neighboring question. All six model passes saw exactly the same documents and future queries. The first and second fits start from the same R1 checkpoint with independent training orders and independently sampled supervised forks.
+
+| Complete changed-and-stable groups | One move /120 | Two /120 | Three /120 | All /360 |
+|---|---:|---:|---:|---:|
+| Untouched Base | 0 | 1 | 0 | 1 |
+| Starting R1 K1 | 19 | 1 | 2 | 22 |
+| Trained K1, first fit | 110 | 4 | 0 | 114 |
+| W2/R1, first fit | 113 | 5 | 0 | 118 |
+| Trained K1, second fit | 112 | 1 | 1 | 114 |
+| W2/R1, second fit | 116 | 3 | 4 | 123 |
+| Direct interpreter | 120 | 120 | 120 | 360 |
+
+Across all depths, W2/R1 rescued 15 and spoiled 11 groups in the first fit, then rescued 15 and spoiled six in the second. Resampling worlds with both fits together gave a mean gain of 1.81 percentage points, interval 0.00 to 3.75. Both conditions of the registered architecture threshold were missed. Applying only the last operation scored 132/360, ahead of every trained model on this mixed workload. Both K1 fits scored 30/48 on reduced public retention against Base 31/48. W2/R1 scored 29 and 27. The positive claim is supervised use of a newly supplied single operation under a material edit. The practical release for the supported rule grammar is the interpreter. [Registered endpoints](../research/diagnostics/procedure/shared-confirmation.json) · [Every model continuation](measurements/procedure/shared-confirmation) · [Paired estimates by depth and fit](measurements/procedure/confirmation-results.json) · [Shortcut controls](measurements/procedure/rule-behavior.json)
+
+
+On the same 64 worlds and the same W2/R1-trained weights, W1/R1 solved 17 complete groups in a mean 255 ms per group. W2/R1 solved 17 in 268 ms, W1/R2 solved 16 in 287 ms and W2/R2 solved 17 in 297 ms. These timings charge both writes and four generated answers. The development-selected 4-bit instruction competitors on a separate eight-world panel solved zero complete groups. Their 4B and 0.8B models delivered 17 and 12 of 32 individual answers, versus ten for Base. [Schedule records](measurements/procedure/schedule-matrices.json) · [Instruction model predictions and calibration](measurements/procedure/rule-competitors)
+
+Replacing verified training paths with final answers on the same sources, sampled forks and 1,200 updates reduced K1 supervision from 3,000 to 2,400 target tokens. This took 168.91 seconds. The answer-only student solved 16/16 one-operation groups and 0/48 compositions on the open cohort. Using a fresh four-station alphabet it solved 9/11 one-operation groups, compared with 11/11 after path supervision. Both failed all 21 longer groups. This one-fit comparison establishes that one-step acquisition can occur with final labels alone. [Matched ablation](measurements/procedure/rules-eval/answers-only.json) · [New alphabet](measurements/procedure/four-state/answers-only.json)
+
+
+For eight held-out PG-19 books, the reference continuations contain 256 authentic next tokens. Base averaged 2.933 nats/token, ordinary mixed-stream training 2.970, fixed recurrence 2.964 and learned mixing 2.955. Rulebook-specialized K1 and the W2-trained release averaged 3.240 and 3.062. Closed-book retention and prose send only a reader request to the rulebook models, so both use reader depth one. Raw greedy continuations accompany the target likelihoods. [Source windows and protocol](../research/diagnostics/procedure/prose-continuation.json) · [Generated continuations](measurements/procedure/prose)
+
+Concurrent requests to two immutable compact revisions reproduced all four serial full-logit fingerprints and generated token sequences while sharing one serialized Metal lane. One bank restore increased active MLX allocation by 4,096 bytes and took 0.11 ms. Expansion and embedding took 11.96 ms and yielded a 32,768-byte prefix. Prefill took 31.12 ms and the query cache used 22,683,648 bytes. These component times come from one cold-profiled query. [Allocation, RSS and concurrent request records](measurements/procedure/revision-isolation.json)
+
+A diagnostic held the entire model fixed and optimized only the bank using both future gold answers. Across eight worlds, 16 editions and 32 generated answers, the original writer delivered 2/32 with zero complete worlds. After 24 updates per edition the frozen reader delivered 32/32 and 8/8 complete worlds. The same semantic questions in new wording fell to 16/32 and zero complete worlds. Per-edition target-aware fitting totaled 55.81 seconds. This demonstrates that the bank interface can control the decoder. Learning to write transferable state from the evidence remains unresolved. [Raw intervention, losses, generated answers and timings](measurements/procedure/oracle-bank.json)
+
+On sixteen two-operation open worlds, giving K1 the verified intermediate station and asking for the last operation raised delivery from 33/64 to 64/64 individual answers and 1/16 to 16/16 complete groups. A wrong station made it follow the wrong result on all 64 answers. Base delivered 22/64 either way and missed all groups under the correct-station intervention. This isolates successful final lookup once the preceding transition is resolved. [Intervention protocol](../research/diagnostics/procedure/intermediate.md) · [Matched true and false intermediate states](measurements/procedure/intermediate)
+
+## Spending another model call on an intermediate decision
+
+The optional `loopqwen procedure read-state --stepwise-signals` reader parses the starting station and operation names from the public query. For each operation it reads the same immutable document cache at ordinary depth. Its generated station becomes the public input to the next step. A malformed intermediate stops the job. The host has no source table or reference answer. The enrolled native runs counterbalance mode order and charge both editions and all four answers.
+
+| Fresh two- and three-operation worlds | Ordinary short /40 | Generated steps /40 | Mean seconds/group, short → steps |
+|---|---:|---:|---:|
+| Untouched Base | 0 | 1 | 0.290 → 0.471 |
+| First one-pass student | 0 | 32 | 0.266 → 0.485 |
+| Second one-pass student | 3 | 33 | 0.265 → 0.480 |
+
+First-fit paired rescues/spoils were 32/0, second-fit 32/2. The gain intervals were 67.5–92.5 and 57.5–90.0 points. On the held-out three-operation depth the same comparison went from zero to 16/20 and zero to 18/20. The direct system exactly executed 240/240 requests on all 60 enrolled worlds. It averaged 0.030 ms per four-answer group with the source open. Both neural conditions retain a full document cache, and the stepwise condition has an extra generation budget for each additional operation. [Frozen design](../research/diagnostics/procedure/self-steps.md) · [All intermediate model outputs](measurements/procedure/self-steps) · [Independent executable paths](measurements/procedure/self-steps-execution.json) · [Paired intervals and costs](measurements/procedure/outcomes.json)
+
+From this checkout, the following commands re-score the frozen output files and run the installed student on a three-operation amendment. The installed producer exits and deletes its source text before the consumer opens the saved version. Each generated intermediate is checked against its recorded native counterpart.
+
+```sh
+.venv/bin/python -m scripts.procedure_rule_demo --stepwise outputs/procedure-demo-env/bin/loopqwen
+.venv/bin/python -m scripts.procedure_clean_report
+```
+
+Native reproduction uses `scripts.procedure_rulebook build` and `run`, `scripts.procedure_rules_replication cohort` and `run`, and `scripts.procedure_confirmation build` and `run`. The final interface test uses `scripts.procedure_self_steps build`, then `reference`, `base`, `k1` and `k1-seed71093`. Each is a module invoked with the environment’s Python. Public release tensors support inference from their verified digests. Exact optimizer continuation additionally requires the local content-addressed generation listed in the recovery manifest. [Installed generated-step demo](measurements/procedure/installed-self-steps.json) · [Release weights and per-release hashes](../adapters/procedure-p1) · [Recovery inventory](measurements/procedure/recovery.json)
+
+The installed three-operation example is a counterexample to perfect assisted composition. It reproduced every enrolled intermediate from saved evidence, but delivered only three of four final answers. One original-edition answer was C where A was required. [Complete installed transcript](measurements/procedure/installed-self-steps.json)
+
+The full repository test run had 346 passes, 11 skips and one historical provenance failure. The phase-7 exact-resume check encountered two implementation hashes that already differed at the starting commit. Its archived weights, optimizer and metadata verified. Running the original test under its matching revision `0fda5c21` passed from the same physical checkpoint. Reproduce that check with `.venv/bin/python -m scripts.procedure_legacy_check`. The current procedure-specific suite passed all five tests after installing the new reader. [Suite result and source hashes](measurements/procedure/repo-validation.json) · [Isolated exact-resume test](measurements/procedure/historical-recovery.json)
+
+## Execution report
+
+The locally trained one-pass adapter gained 75.83 and 77.50 percentage points in complete one-operation groups versus its own initialization. A learned reader can apply a new table, revise the affected decision and preserve its neighbor. Free short generation rarely composed two tables correctly. Exposing the model’s generated intermediate to its next read raised composed-group success by 80 and 75 points on fresh worlds. A plausible false intermediate reliably produced a false final action. The paper’s assisted result assumes a parsed public sequence of operation names.
+
+Ordinary fits took 174.81 seconds on the first training order, versus 198.28 seconds for an additional writer visit. On the 40 composed follow-up worlds, generating each intermediate cost about 0.22 additional seconds per four-answer group. The entire campaign ledger settled 4,976.66 worker-seconds (1.38 hours) across 136 dispatches, including three stopped attempts. Sampled peak MLX allocation was 3.95 GB. Minimum available system RAM was 5.42 GB. The registered limit was five worker-hours. The ledger excludes activities such as environment setup, the full repository test run and standalone installed demo invocations. Raw per-process times accompany the demo. [Machine and throughput](measurements/procedure/resources.json) · [Worker receipts](measurements/procedure/charges) · [Archive disposition](STORAGE.md#procedure-campaign-cleanup)
+
+The extra writer visit missed the five-point architecture threshold. Compact banks exposed an interface through which a target-aware optimizer could drive every answer on eight diagnostic worlds, but the document-only writer failed. Ship the typed executor for its supported grammar and the optional generated-step reader for researchers. The next distinguishing experiment is to remove the supplied operation sequence: use independently authored work orders, ask the same checkpoint to identify the operations itself, and intervene separately on the proposed operation list and each generated intermediate.

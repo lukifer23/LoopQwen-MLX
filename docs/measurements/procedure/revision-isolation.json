@@ -1,0 +1,131 @@
+{
+  "component_profile": {
+    "before": {
+      "active_mlx": 1504791240,
+      "rss": 1876869120
+    },
+    "restore_seconds": 0.00010620799730531871,
+    "raw_bytes": 4096,
+    "serialized_bytes": 4285,
+    "after_restore": {
+      "active_mlx": 1504795336,
+      "rss": 1876951040
+    },
+    "expansion_and_embedding_seconds": 0.011958333998336457,
+    "prefix_bytes": 32768,
+    "after_expand": {
+      "active_mlx": 1505443560,
+      "rss": 1879179264
+    },
+    "prefill_seconds": 0.031123500000830973,
+    "reader_cache_bytes": 22683648,
+    "after_prefill": {
+      "active_mlx": 1533632202,
+      "rss": 1886961664
+    },
+    "projection_seconds": 0.0041010409986483864,
+    "first_id": 351,
+    "sample_seconds": 0.0003398749977350235
+  },
+  "serial": [
+    {
+      "edition": 0,
+      "query": 0,
+      "revision": "0b2623abe7abe6b204dfd007bb2350a8d806ba9a2b8d4ee2db46906dd4952e3e",
+      "logits": "f829d36d0e16786f6923a0321eccb4f69081715841520d57d6397d22e4e044f9",
+      "ids": [
+        351,
+        198
+      ],
+      "queue_seconds": 8.108299880404957e-05,
+      "total_seconds": 0.06470995799827506
+    },
+    {
+      "edition": 1,
+      "query": 0,
+      "revision": "7b80dd46d1e5e0f675b6ff6655e88ae4a11876efdd5e8e7c92fb1a5ab1eebd97",
+      "logits": "be520ac378e9a88114ca7216849e9ff5db5a84e0393e6cbcc25e6039f15050a4",
+      "ids": [
+        417,
+        198
+      ],
+      "queue_seconds": 6.42910017631948e-05,
+      "total_seconds": 0.06410758299898589
+    },
+    {
+      "edition": 0,
+      "query": 1,
+      "revision": "0b2623abe7abe6b204dfd007bb2350a8d806ba9a2b8d4ee2db46906dd4952e3e",
+      "logits": "2ffbc6575e1e14532885f952ef5a7209bb20c2ee814984b2296566a0cd3f7937",
+      "ids": [
+        351,
+        198
+      ],
+      "queue_seconds": 8.895899736671709e-05,
+      "total_seconds": 0.06582574999993085
+    },
+    {
+      "edition": 1,
+      "query": 1,
+      "revision": "7b80dd46d1e5e0f675b6ff6655e88ae4a11876efdd5e8e7c92fb1a5ab1eebd97",
+      "logits": "194f9effb5d9587debac6283c8218ba109f40e1934b0f83bc0c1227318d5cc7b",
+      "ids": [
+        351,
+        198
+      ],
+      "queue_seconds": 6.762500197510235e-05,
+      "total_seconds": 0.06365304100108915
+    }
+  ],
+  "concurrent": [
+    {
+      "edition": 0,
+      "query": 0,
+      "revision": "0b2623abe7abe6b204dfd007bb2350a8d806ba9a2b8d4ee2db46906dd4952e3e",
+      "logits": "f829d36d0e16786f6923a0321eccb4f69081715841520d57d6397d22e4e044f9",
+      "ids": [
+        351,
+        198
+      ],
+      "queue_seconds": 0.0645324580000306,
+      "total_seconds": 0.12888920800105552
+    },
+    {
+      "edition": 1,
+      "query": 0,
+      "revision": "7b80dd46d1e5e0f675b6ff6655e88ae4a11876efdd5e8e7c92fb1a5ab1eebd97",
+      "logits": "be520ac378e9a88114ca7216849e9ff5db5a84e0393e6cbcc25e6039f15050a4",
+      "ids": [
+        417,
+        198
+      ],
+      "queue_seconds": 9.654200039221905e-05,
+      "total_seconds": 0.06443579199913074
+    },
+    {
+      "edition": 0,
+      "query": 1,
+      "revision": "0b2623abe7abe6b204dfd007bb2350a8d806ba9a2b8d4ee2db46906dd4952e3e",
+      "logits": "2ffbc6575e1e14532885f952ef5a7209bb20c2ee814984b2296566a0cd3f7937",
+      "ids": [
+        351,
+        198
+      ],
+      "queue_seconds": 0.06518237500131363,
+      "total_seconds": 0.12861366700235521
+    },
+    {
+      "edition": 1,
+      "query": 1,
+      "revision": "7b80dd46d1e5e0f675b6ff6655e88ae4a11876efdd5e8e7c92fb1a5ab1eebd97",
+      "logits": "194f9effb5d9587debac6283c8218ba109f40e1934b0f83bc0c1227318d5cc7b",
+      "ids": [
+        351,
+        198
+      ],
+      "queue_seconds": 8.687500303494744e-05,
+      "total_seconds": 0.06513825000001816
+    }
+  ],
+  "serving": "Concurrent callers, private immutable states, one in-process serialized Metal lane."
+}

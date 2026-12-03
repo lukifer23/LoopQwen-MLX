@@ -4,7 +4,7 @@ The generated dials, workshop rules, synthetic publications, Git repositories, S
 
 | Material | Campaign use and modification | Publisher and terms |
 |---|---|---|
-| PG-19 | 80 distinct training windows from 64 books from the existing source-balanced corpus, tokenized short continuations | DeepMind and Project Gutenberg, books published before 1919, PG-19 release under Apache 2.0. [Dataset and citation](https://github.com/google-deepmind/pg19) |
+| PG-19 | 80 distinct training windows from 64 books and eight held-out test books from the existing source-balanced corpus, tokenized short continuations | DeepMind and Project Gutenberg, books published before 1919, PG-19 release under Apache 2.0. [Dataset and citation](https://github.com/google-deepmind/pg19) |
 | GSM8K | 80 public training questions with extracted numeric targets, first eight test questions in the reduced accuracy panel | OpenAI and Cobbe et al., MIT. [Dataset](https://huggingface.co/datasets/openai/gsm8k) · [Included notice](GSM8K-LICENSE.txt) |
 | ARC-Challenge | Sixteen registered answer-choice requests. The new result files store keys and choice scores. | Allen Institute for AI, CC BY-SA 4.0. [Dataset](https://huggingface.co/datasets/allenai/ai2_arc) |
 | WinoGrande | Sixteen registered answer-choice requests. The new result files store keys and choice scores. | Allen Institute for AI, dataset under CC BY. [Dataset and license distinction](https://github.com/allenai/winogrande#license) |

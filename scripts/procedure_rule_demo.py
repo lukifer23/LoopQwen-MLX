@@ -12,10 +12,17 @@ from scripts.procedure_attempts import ROOT, OUT
 from scripts.procedure_fit import RELEASE
 
 
-def run(binary):
-    docs = {w["id"]: w for w in read(ROOT / "rules-evaluation.json")}
+def run(binary, stepwise=False):
+    panel = "self-steps" if stepwise else "evaluation"
+    docs = {w["id"]: w for w in read(ROOT / f"rules-{panel}.json")}
+    keys = (
+        [next(k for k, v in docs.items() if v["depth"] == 3)]
+        if stepwise
+        else ["evaluation-20-1", "evaluation-13-2"]
+    )
     output = []
-    adapter = (RELEASE / "rules-w2.safetensors").resolve()
+    tag = "k1" if stepwise else "w2"
+    adapter = (RELEASE / f"rules-{tag}.safetensors").resolve()
     with tempfile.TemporaryDirectory() as scratch:
         root = Path(scratch)
 
@@ -41,18 +48,30 @@ def run(binary):
                 process_seconds=time.perf_counter() - start, **json.loads(result.stdout)
             )
 
-        for key in ("evaluation-20-1", "evaluation-13-2"):
+        for key in keys:
             w = docs[key]
-            ref = next(
-                x for x in read(OUT / "rules-eval" / "w2.json") if x["id"] == key
+            ref = (
+                [
+                    x
+                    for x in read(OUT / "self-steps/k1.json")["rows"]
+                    if x["world"] == key and x["mode"] == "stepwise"
+                ]
+                if stepwise
+                else next(
+                    x for x in read(OUT / "rules-eval" / "w2.json") if x["id"] == key
+                )
             )
+            if not stepwise:
+                ref = ref["results"]
             writes = []
             answers = []
             for e, source in enumerate(w["documents"]):
                 path = root / "rules.txt"
                 path.write_text(source)
                 artifact = root / f"{key}-{e}.safetensors"
-                proof = invoke("write-state", artifact, path, "--depth", "2")
+                proof = invoke(
+                    "write-state", artifact, path, "--depth", "1" if stepwise else "2"
+                )
                 writes.append(proof)
                 path.unlink()
                 for q, question in enumerate(w["questions"]):
@@ -64,14 +83,17 @@ def run(binary):
                         "1",
                         "--expected-sha",
                         proof["revision"],
+                        *(["--stepwise-signals"] if stepwise else []),
                     )
                     recorded = next(
-                        x
-                        for x in ref["results"]
-                        if x["edition"] == e and x["query"] == q
+                        x for x in ref if x["edition"] == e and x["query"] == q
                     )
                     if response["ids"] != recorded["ids"]:
                         raise ValueError((key, e, q, response["ids"], recorded["ids"]))
+                    if stepwise and [s["ids"] for s in response["steps"]] != [
+                        s["ids"] for s in recorded["steps"]
+                    ]:
+                        raise ValueError("generated intermediate path differs")
                     answers.append(
                         dict(edition=e, question=q, gold=w["answers"][e][q], **response)
                     )
@@ -84,10 +106,13 @@ def run(binary):
                     answers=answers,
                 )
             )
-    save(OUT / "installed-rules.json", dict(adapter=digest(adapter), worlds=output))
+    name = "installed-self-steps.json" if stepwise else "installed-rules.json"
+    save(OUT / name, dict(adapter=digest(adapter), worlds=output))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("binary", type=Path)
-    run(parser.parse_args().binary)
+    parser.add_argument("--stepwise", action="store_true")
+    args = parser.parse_args()
+    run(args.binary, args.stepwise)

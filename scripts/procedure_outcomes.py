@@ -157,6 +157,7 @@ def collect():
     for domain in (
         "git-holdout",
         "nested-sql",
+        "rule-competitors",
         "reading",
         "longmem",
         "policy-jobs",
@@ -219,6 +220,64 @@ def collect():
                     )
                 }
         report[domain] = table
+    oracle = OUT / "oracle-bank.json"
+    if oracle.exists():
+        records = read(oracle)["rows"]
+        report["oracle-bank"] = {}
+        for condition in ("original", "optimized", "paraphrase"):
+            groups = defaultdict(list)
+            for r in records:
+                for output, gold in zip(r[condition], r["gold"], strict=True):
+                    pick = output["text"].strip()
+                    groups[r["world"]].append(
+                        dict(
+                            correct=pick == gold,
+                            stop=output["stop"],
+                            pick=pick if pick in (*"ABCDEFGH", "unknown") else None,
+                        )
+                    )
+            report["oracle-bank"][condition] = summarize(groups)
+        report["oracle-bank"]["optimization_seconds"] = sum(
+            r["seconds"] for r in records
+        )
+    report["intermediate"] = {}
+    for p in sorted((OUT / "intermediate").glob("*.json")):
+        conditions = defaultdict(lambda: defaultdict(list))
+        for r in read(p)["rows"]:
+            conditions[r["condition"]][r["world"]].append(
+                dict(r, correct=r["pick"] == r["gold"])
+            )
+        results = {}
+        for condition, groups in conditions.items():
+            records = [r for g in groups.values() for r in g]
+            original = {
+                key: [dict(r, correct=r["original_correct"]) for r in g]
+                for key, g in groups.items()
+            }
+            results[condition] = dict(
+                paired_with_original=paired(groups, original),
+                follows_supplied=sum(r["pick"] == r["implied"] for r in records),
+            )
+        report["intermediate"][p.stem] = results
+    report["self-steps"] = {}
+    for p in sorted((OUT / "self-steps").glob("*.json")):
+        rows = read(p)["rows"]
+        by_depth = {}
+        for label, depths in (
+            ("one", {1}),
+            ("two", {2}),
+            ("three", {3}),
+            ("composed", {2, 3}),
+        ):
+            groups = {"short": defaultdict(list), "stepwise": defaultdict(list)}
+            for row in rows:
+                if row["depth"] in depths:
+                    groups[row["mode"]][row["world"]].append(row)
+            by_depth[label] = dict(
+                short=summarize(groups["short"]),
+                stepwise=paired(groups["stepwise"], groups["short"]),
+            )
+        report["self-steps"][p.stem] = by_depth
     save(OUT / "outcomes.json", report)
     return report
 

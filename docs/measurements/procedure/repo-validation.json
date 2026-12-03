@@ -1,0 +1,21 @@
+{
+  "command": ".venv/bin/python -m pytest -q",
+  "raw_log_sha256": "1f60f4fc7e97e8e6f97c75d9c9f3fd9399ed0399dde1f1b417b9f097e90889d1",
+  "passed": 346,
+  "skipped": 11,
+  "failed": 1,
+  "seconds": 88.02,
+  "failure": "tests/test_phase7.py::test_exact_parent_and_resumed_cursor",
+  "failure_reason": "The expected implementation hashes differ between the archived phase-6 parent and the starting main. The three persisted generation hashes match.",
+  "source_hashes": {
+    "loopqwen/looped_model.py": {
+      "0c7df4e228de9443de40bb5bb71a48113097fb2f": "6da1a34f316c6e5225ab089c222b0878e147cfb091b3a1d54c7bd90a368ee2cc",
+      "0fda5c2156791cf5de8064f7ca8555311922d4d3": "54e5369d40d4d37ae0f50fc9645ba018746fd1e124203286d6a262c9afa94e6c"
+    },
+    "loopqwen/recurrence.py": {
+      "0c7df4e228de9443de40bb5bb71a48113097fb2f": "3dd8f79e039ffbf2b7ee0765bbb7b6e16c1023f4e7d029d8fe5189a699f9cb57",
+      "0fda5c2156791cf5de8064f7ca8555311922d4d3": "7e6235a75981e66a16c616214b0c0efdb4a65b4ef18f23c287db9dfb5c345e03"
+    }
+  },
+  "qualified_historical_revision": "0fda5c2156791cf5de8064f7ca8555311922d4d3"
+}

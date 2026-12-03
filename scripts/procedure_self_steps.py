@@ -2,7 +2,7 @@
 
 import argparse
 import time
-from loopqwen.data.rulebook import world
+from loopqwen.data.rulebook import answer, world
 from loopqwen.io import read, save, digest
 from loopqwen.procedure_depth import ask, ask_steps, write, sync_cache
 from loopqwen.v3.features import Frozen
@@ -42,6 +42,22 @@ def build():
         seen.update(w["documents"])
     save(COHORT, data)
     save(PIN, dict(cohort=digest(COHORT), registration=digest(DESIGN)))
+
+
+def reference():
+    rows = []
+    for w in read(COHORT):
+        for e, document in enumerate(w["documents"]):
+            for q, question in enumerate(w["questions"]):
+                start = time.perf_counter()
+                result = answer(document, question)
+                seconds = time.perf_counter() - start
+                if result["path"] != w["paths"][e][q]:
+                    raise ValueError("independent intermediate paths disagree")
+                rows.append(
+                    dict(world=w["id"], edition=e, query=q, seconds=seconds, **result)
+                )
+    save(OUT / "self-steps-execution.json", dict(cohort=digest(COHORT), rows=rows))
 
 
 def evaluate(arm):
@@ -115,6 +131,13 @@ def evaluate(arm):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("action", choices=("build", "base", "k1", "k1-seed71093"))
+    p.add_argument(
+        "action", choices=("build", "reference", "base", "k1", "k1-seed71093")
+    )
     a = p.parse_args()
-    build() if a.action == "build" else evaluate(a.action)
+    if a.action == "build":
+        build()
+    elif a.action == "reference":
+        reference()
+    else:
+        evaluate(a.action)
