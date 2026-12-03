@@ -52,6 +52,8 @@ def run(extended=False, verified_revision=False):
             *(
                 [
                     "adapters/generalist",
+                    "experiments",
+                    "research/experiments",
                     "docs/measurements/generalist/generation/seed-proposals",
                 ]
                 if verified_revision
@@ -74,6 +76,17 @@ def run(extended=False, verified_revision=False):
         (checkout / wb).parent.mkdir(parents=True, exist_ok=True)
         (checkout / wb).symlink_to(repo / wb)
         env = dict(os.environ, PYTHONPATH=str(checkout), HF_HUB_OFFLINE="1")
+        if verified_revision:
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-c",
+                    "from scripts import generalist_mine, generalist_seed_proposals, generalist_verified_revision_data",
+                ],
+                cwd=checkout,
+                env=env,
+                check=True,
+            )
         commands = [
             ("generalist_material",),
             ("generalist_panel",),
