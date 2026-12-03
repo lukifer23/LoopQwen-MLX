@@ -1,0 +1,214 @@
+{
+  "control": [
+    "distilled-12031-4096-q8",
+    "thinking"
+  ],
+  "candidate": [
+    "base",
+    "thinking-long"
+  ],
+  "cohort": "1122bb63b24441aeb1ae2354cb4fbabb03ccaa1c28fa8dad28b9d375568d24f2",
+  "n": 512,
+  "inputs": {
+    "docs/measurements/generalist/marked-training-answers/thinking-long/base.json": "a6118f216467a182da9be52be55a2cc85b9168a31f91643a95dd236183519182",
+    "docs/measurements/generalist/marked-training-answers/thinking/distilled-12031-4096-q8.json": "4317c397a2d743e53624568f4b1a9cb3fd65941b2a17f643d92b03575cce44ea"
+  },
+  "counts_family_control_candidate": {
+    "checked-math/correct/correct": 8,
+    "checked-math/correct/unknown": 45,
+    "checked-math/correct/wrong": 1,
+    "checked-math/unknown/correct": 4,
+    "checked-math/unknown/unknown": 31,
+    "checked-math/wrong/correct": 2,
+    "checked-math/wrong/unknown": 37,
+    "checked-report/correct/correct": 1,
+    "checked-report/correct/unknown": 44,
+    "checked-report/unknown/unknown": 19,
+    "checked-report/wrong/unknown": 63,
+    "checked-report/wrong/wrong": 1,
+    "explained-science/correct/correct": 4,
+    "explained-science/correct/unknown": 45,
+    "explained-science/unknown/correct": 1,
+    "explained-science/unknown/unknown": 30,
+    "explained-science/wrong/unknown": 47,
+    "explained-science/wrong/wrong": 1,
+    "grounded-inference/correct/correct": 27,
+    "grounded-inference/correct/unknown": 44,
+    "grounded-inference/correct/wrong": 15,
+    "grounded-inference/unknown/correct": 1,
+    "grounded-inference/wrong/correct": 10,
+    "grounded-inference/wrong/unknown": 21,
+    "grounded-inference/wrong/wrong": 10
+  },
+  "disagreements": [
+    {
+      "id": "mine/1b8d57b7cdfe10300db7e9183dd7b17949f4194700211a7669ac137be3f0242d",
+      "family": "checked-math",
+      "first": "correct",
+      "second": "wrong"
+    },
+    {
+      "id": "mine/6d8f4f467350175bb012cd352a6765689ea60365a6b2ded433f18b9a0f314131",
+      "family": "grounded-inference",
+      "first": "wrong",
+      "second": "correct"
+    },
+    {
+      "id": "mine/0a070a07a6838242395f4422db59d945ebed0e05c097ea68741f6ff813bafde0",
+      "family": "grounded-inference",
+      "first": "correct",
+      "second": "wrong"
+    },
+    {
+      "id": "mine/d2ba813de5c2eb09fad54f748755948555ce66ac8b5c6432485b8f2fe5dadd33",
+      "family": "grounded-inference",
+      "first": "wrong",
+      "second": "correct"
+    },
+    {
+      "id": "mine/c30c8587c7aa90e6fbc96c7b80b7f909d4bbf171694832446287e98108f42852",
+      "family": "grounded-inference",
+      "first": "correct",
+      "second": "wrong"
+    },
+    {
+      "id": "mine/19904534921059a4ef0538de18e841a8cf470a730cb22aa658eedc1cca74bb17",
+      "family": "grounded-inference",
+      "first": "wrong",
+      "second": "correct"
+    },
+    {
+      "id": "mine/45af4e574f680db5ccaf61ee10eac4c5a1a549c026fc2e66c6f3fa701ddd44a1",
+      "family": "grounded-inference",
+      "first": "wrong",
+      "second": "correct"
+    },
+    {
+      "id": "mine/3a256fe16fc6b96fe06add2d4d6473895695cf3800b2de1064ab2b8338d00a85",
+      "family": "grounded-inference",
+      "first": "wrong",
+      "second": "correct"
+    },
+    {
+      "id": "mine/fe9e3a0791409ec9bee010ee58603a49822238e7fafd0f6df8f6d62ee4e7fc99",
+      "family": "checked-math",
+      "first": "wrong",
+      "second": "correct"
+    },
+    {
+      "id": "mine/5addb6624dcc21e6ff5a3e903a607d6fbc431278f0e8d79c63565a14d17c8d1a",
+      "family": "checked-math",
+      "first": "wrong",
+      "second": "correct"
+    },
+    {
+      "id": "mine/1aa6da8c9d61d66d468ba15fce04d2936e0c18c60e25d2e173ed525eadba230d",
+      "family": "grounded-inference",
+      "first": "correct",
+      "second": "wrong"
+    },
+    {
+      "id": "mine/b1ab9630ed11fc55535df2d60536b4ee5689ef2d04cf023b0913bef9ad77f648",
+      "family": "grounded-inference",
+      "first": "correct",
+      "second": "wrong"
+    },
+    {
+      "id": "mine/5c40fcd05ad43d01fca4b95df6e8dba4086bcf88a2bc4e161cd42603854a1a15",
+      "family": "grounded-inference",
+      "first": "correct",
+      "second": "wrong"
+    },
+    {
+      "id": "mine/ac49a2f6a94dab0a41530d2c303e2bba08c535e18a5539e5fee4f5f64d7c08a8",
+      "family": "grounded-inference",
+      "first": "wrong",
+      "second": "correct"
+    },
+    {
+      "id": "mine/9a971c20727feafa8f0ef0c8a48d18f72b40dcfb34d57d991978fdb7b4f11d04",
+      "family": "grounded-inference",
+      "first": "wrong",
+      "second": "correct"
+    },
+    {
+      "id": "mine/502b278f1db293b19fd83666d5a5f3b32146a4416e00bb138c5f701ce823a513",
+      "family": "grounded-inference",
+      "first": "correct",
+      "second": "wrong"
+    },
+    {
+      "id": "mine/2250e83d4f017085efd11bb584ddd1aee44c3bb106bf3be6c5215768869fd74b",
+      "family": "grounded-inference",
+      "first": "wrong",
+      "second": "correct"
+    },
+    {
+      "id": "mine/64398ab4fe9238fb7c4fade9df3290d9ef6a738ed0b02f4bb6679107a787a201",
+      "family": "grounded-inference",
+      "first": "correct",
+      "second": "wrong"
+    },
+    {
+      "id": "mine/1b1814d624aea30a6e5c3c9cbb64ac292ab0a06c4cf0e6f07be0d692a3ed0ac1",
+      "family": "grounded-inference",
+      "first": "correct",
+      "second": "wrong"
+    },
+    {
+      "id": "mine/effa623e5119fb134c91dd382c91acea7d2eddb7242dc7a2c3ada5b56d5ce42b",
+      "family": "grounded-inference",
+      "first": "correct",
+      "second": "wrong"
+    },
+    {
+      "id": "mine/9701a01fc836fc4cef81f5edab05994d7520697f337892f4ba1267c8f0a6c1a6",
+      "family": "grounded-inference",
+      "first": "correct",
+      "second": "wrong"
+    },
+    {
+      "id": "mine/8c96f7819d63f218c59d86057a835639ea3d860b16ef989ac90b0351e558da85",
+      "family": "grounded-inference",
+      "first": "correct",
+      "second": "wrong"
+    },
+    {
+      "id": "mine/cf562243c73a39db694510515a2b6845934c6f67d3285cd772723321f0fda933",
+      "family": "grounded-inference",
+      "first": "correct",
+      "second": "wrong"
+    },
+    {
+      "id": "mine/f6e3a482ecee2b72092ce02e6cd6554a5e5cf39c04d7635dc74626d147f0b2b9",
+      "family": "grounded-inference",
+      "first": "correct",
+      "second": "wrong"
+    },
+    {
+      "id": "mine/c20400d993442d63a76e59a158ccb3fad66afce0799ac2b3d973df2c0adfbd65",
+      "family": "grounded-inference",
+      "first": "wrong",
+      "second": "correct"
+    },
+    {
+      "id": "mine/75a0a96f01d324d4e3cbb459eca57ac9c7dfb9c308f107d540568d7761014724",
+      "family": "grounded-inference",
+      "first": "wrong",
+      "second": "correct"
+    },
+    {
+      "id": "mine/484e432a8868a84e685b5783a4d4f2ff38ddb4c9fbda72e4be8558c18a1aa28a",
+      "family": "grounded-inference",
+      "first": "correct",
+      "second": "wrong"
+    },
+    {
+      "id": "mine/23bbe48981b2fcf64adefca1f317da11cbf8d4ed71fd8389e2258f5b937e104b",
+      "family": "grounded-inference",
+      "first": "correct",
+      "second": "wrong"
+    }
+  ],
+  "scope": "Diagnostic labels only. Unknown responses retain their own category."
+}
