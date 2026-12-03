@@ -711,3 +711,7 @@ The installed versioned chat reader accepts `--calculator` on both `procedure as
 .venv/bin/python -m scripts.generalist_audio_work_order enroll
 .venv/bin/python -m scripts.generalist_audio_work_order preference-12031-2048-q8
 ```
+
+### The scalar calculation fit
+
+The scalar reader completed all 2,048 native updates, including the 512 annotated school problems, 512 queries about 128 report exhibits, and 1,024 language rehearsal rows. Its 726,773 input positions supervised 67,104 intermediate and 41,169 final positions. It consumed 962.35 synchronized optimizer seconds and 971.60 worker seconds, with a peak MLX allocation of 6,168,941,292 bytes. The portable delta and two optimizer generations account for 93,540,352 privately allocated APFS bytes. A fresh restore verified steps 2,048 and 1,984. The matched program fit started from the same preference release. [Scalar release](../adapters/generalist/calculator-scalar-12031-2048.json) · [Worker receipt](measurements/generalist/charges/c5e3cd5e356d417d90597d4d8d329054.json) · [Fresh recovery](measurements/generalist/verified-resume/calculator-scalar-12031-2048.json) · [APFS inventory](measurements/generalist/storage/calculator-scalar-12031-2048.json)
