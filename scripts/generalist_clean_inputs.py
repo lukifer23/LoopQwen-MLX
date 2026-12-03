@@ -117,6 +117,7 @@ def run(
             "scripts",
             "research/diagnostics/generalist",
             "docs/measurements/middle-depth/standard-five",
+            *(["experiments", "research/experiments"] if calculator_inputs else []),
             *(
                 [
                     "docs/measurements/generalist/generation/development",
