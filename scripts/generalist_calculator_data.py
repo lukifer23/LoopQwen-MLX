@@ -27,6 +27,7 @@ TRAIN = DATA / "calculator-learning.jsonl"
 PANEL = DATA / "calculator-exhibit-worlds.json"
 REQUESTS = DATA / "calculator-exhibits.json"
 PIN = ROOT / "calculator-learning.json"
+QUESTION_REVIEW = ROOT / "calculator-question-review.json"
 TOKENS = re.compile(r"(\w+)\(([^(),]+), ([^(),]+)\)")
 
 
@@ -296,7 +297,38 @@ def build():
             companies.add(w["company"])
         if len(panel) == 64:
             break
-    training = [w for w in worlds if w["company"] not in companies][:128]
+    reviewed = read(QUESTION_REVIEW)
+    sources[str(QUESTION_REVIEW)] = digest(QUESTION_REVIEW)
+    excluded = {k for k, v in reviewed.items() if v["question"] is None}
+    training = [
+        w for w in worlds if w["company"] not in companies and w["id"] not in excluded
+    ][:128]
+    applied = set()
+    for w in panel + training:
+        entry = reviewed.get(w["id"])
+        if entry is None:
+            continue
+        if w["id"] in excluded:
+            raise ValueError("Ineligible source in final panel")
+        for f in w["forks"]:
+            if f["query"] == 0:
+                doc, original = f["prompt"].rsplit("\n\n", 1)
+                suffix = original.removeprefix(entry["source_question"])
+                if suffix == original or not suffix.startswith(
+                    " Give the numerical answer"
+                ):
+                    raise ValueError(
+                        f"Review and original question differ for {w['id']}"
+                    )
+                f["prompt"] = doc + "\n\n" + entry["question"] + suffix
+                if not eligible(f["prompt"]) or len(tok.encode(f["prompt"])) > 1200:
+                    raise ValueError(
+                        "Reviewed question overlaps a protected prompt or exceeds the budget"
+                    )
+        w["question_origin"] = "constructed after operand and wording review"
+        applied.add(w["id"])
+    if applied | excluded != reviewed.keys():
+        raise ValueError("A reviewed example moved outside the registered cohorts")
     if len(training) != 128 or len(panel) != 64:
         raise ValueError(
             (
@@ -443,6 +475,8 @@ def build():
             "training_companies": sorted({r["company"] for r in training}),
             "evaluation_companies": sorted(companies),
             "eligible_report_pages": len(worlds),
+            "reviewed_rewrites": sorted(applied),
+            "excluded_source_questions": sorted(excluded),
             "school_source_hashes_in_prior_fit_pools": sum(
                 fingerprint(r["prompt"]) in prior for r in schools
             ),

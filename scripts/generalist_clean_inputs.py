@@ -13,7 +13,75 @@ from scripts.generalist_material import OUT, ROOT
 from scripts.generalist_sources import verify
 
 
-def run(extended=False, verified_revision=False, development_results=False):
+def rebuild_calculator(checkout, repo, commit):
+    pin = read(ROOT / "calculator-learning.json")
+    supplied = {
+        **pin["sources"],
+        **{k: v for k, v in pin["protected"].items() if ":" not in k},
+        "data/generalist/training.jsonl": read(ROOT / "training.json")["sha256"],
+        "data/generalist/distill.jsonl": read(ROOT / "distill-data.json")["sha256"],
+    }
+    for name, sha in supplied.items():
+        original = repo / name
+        new = checkout / name
+        if digest(original) != sha:
+            raise ValueError(f"Calculator dependency differs: {name}")
+        if new.exists():
+            if digest(new) != sha:
+                raise ValueError(f"Committed source differs: {name}")
+        else:
+            new.parent.mkdir(parents=True, exist_ok=True)
+            new.symlink_to(original)
+    paths = {
+        "data/generalist/calculator-learning.jsonl": pin["training"],
+        "data/generalist/calculator-exhibit-worlds.json": pin["evaluation"],
+        "data/generalist/calculator-exhibits.json": pin["requests"],
+        str(OUT / "calculator-learning/training-exhibits.json"): pin["training_worlds"],
+        str(OUT / "calculator-learning/qualification.json"): digest(
+            OUT / "calculator-learning/qualification.json"
+        ),
+    }
+    if any((checkout / p).exists() for p in paths):
+        raise ValueError("Preexisting calculator outputs in the fresh checkout")
+    env = dict(os.environ, PYTHONPATH=str(checkout), HF_HUB_OFFLINE="1")
+    costs = {}
+    for stage, args in (
+        ("generalist_calculator_data", []),
+        ("generalist_calculator_results", ["qualification"]),
+    ):
+        start = time.monotonic()
+        subprocess.run(
+            [sys.executable, "-m", "scripts." + stage, *args],
+            cwd=checkout,
+            env=env,
+            check=True,
+        )
+        costs[stage] = time.monotonic() - start
+    for p, sha in paths.items():
+        if (checkout / p).is_symlink() or digest(checkout / p) != sha:
+            raise ValueError(f"Regenerated artifact differs: {p}")
+    for p in ("calculator-learning.json", "calculator-exhibits.json"):
+        if digest(checkout / ROOT / p) != digest(ROOT / p):
+            raise ValueError(f"Enrollment differs: {p}")
+    save(
+        OUT / "calculator-learning/clean-inputs.json",
+        {
+            "commit": commit,
+            "verified_supplied": supplied,
+            "historical_git_inputs": pin["historical_panels"],
+            "regenerated": paths,
+            "seconds": costs,
+            "scope": "Fresh checkout. Supplied the pinned tokenizer, public source files and verified prior training and exclusion cohorts. Built both new training representations, all exhibit queries, reference bindings, teacher executions and split hashes without model outputs or fitted weights.",
+        },
+    )
+
+
+def run(
+    extended=False,
+    verified_revision=False,
+    development_results=False,
+    calculator_inputs=False,
+):
     # The trajectory enrollment excludes earlier public preference sources.
     extended = extended or verified_revision
     repo = Path.cwd().resolve()
@@ -71,6 +139,9 @@ def run(extended=False, verified_revision=False, development_results=False):
             ),
         )
         git("checkout", "--detach", commit)
+        if calculator_inputs:
+            rebuild_calculator(checkout, repo, commit)
+            return
         for name, spec in manifests.items():
             orig = repo / name
             verify(orig, spec)
@@ -238,7 +309,16 @@ if __name__ == "__main__":
         action="store_true",
         help="Rebuild service and transfer results from released native generations in a new checkout.",
     )
+    parser.add_argument(
+        "--calculator-inputs",
+        action="store_true",
+        help="Rebuild and execute the exhibit and school targets using verified upstream corpora.",
+    )
     args = parser.parse_args()
+    if args.calculator_inputs and (
+        args.development_results or args.extended or args.verified_revision
+    ):
+        parser.error("--calculator-inputs rebuilds the calculator study separately")
     if args.development_results and (args.extended or args.verified_revision):
         parser.error("--development-results is a separate clean reproduction")
     run(**vars(args))

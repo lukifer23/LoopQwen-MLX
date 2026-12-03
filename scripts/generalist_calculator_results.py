@@ -2,7 +2,10 @@
 
 import argparse
 import ast
+import hashlib
+import json
 import math
+import operator
 import re
 import time
 from collections import Counter
@@ -16,9 +19,15 @@ from loopqwen.calculator_tool import execute
 from loopqwen.generalist_calculator import deliver
 from loopqwen.io import digest, read, save
 from loopqwen.model_loader import local_snapshot
-from scripts.generalist_calculator_data import PANEL, PIN, REQUESTS, TRAIN
+from scripts.generalist_calculator_data import (
+    PANEL,
+    PIN,
+    QUESTION_REVIEW,
+    REQUESTS,
+    TRAIN,
+)
 from scripts.generalist_calculator_fit import targets
-from scripts.generalist_material import OUT, lines
+from scripts.generalist_material import EXT, OUT, lines
 from scripts.report_calculation_material import scalar
 
 FOLDER = OUT / "calculator-learning"
@@ -109,6 +118,145 @@ def program_shape(steps):
     return sorted(operands), sorted(operations)
 
 
+def verify_published_exhibit(world, source):
+    """Rebind the publication's operands to the two printed exhibits, without generated steps."""
+    qa = source["qa"]
+    tables = []
+    for edition in (0, 1):
+        forks = world["forks"][2 * edition : 2 * edition + 2]
+        bodies = [f["prompt"].rsplit("\n\n", 1)[0] for f in forks]
+        if bodies[0] != bodies[1] or [(f["edition"], f["query"]) for f in forks] != [
+            (edition, 0),
+            (edition, 1),
+        ]:
+            raise ValueError("Independent forks did not receive the same edition")
+        tables.append([s.split(" | ") for s in bodies[0].splitlines()[1:]])
+    if tables[0] != source["table"] or world["expert_program"] != qa["program"]:
+        raise ValueError("Original exhibit or program differs from the publisher")
+    diff = [
+        (i, j)
+        for i, (a, b) in enumerate(zip(*tables, strict=True))
+        for j, (u, v) in enumerate(zip(a, b, strict=True))
+        if u != v
+    ]
+    if diff != [tuple(world["edit"]["cell"])]:
+        raise ValueError("Wrong number or position of amended cells")
+    original, revised = world["forks"][::2]
+    if (
+        original["prompt"].rsplit("\n\n", 1)[1]
+        != revised["prompt"].rsplit("\n\n", 1)[1]
+    ):
+        raise ValueError("The question changed across editions")
+    locations = {}
+    for key in qa["gold_inds"]:
+        row = int(key.removeprefix("table_"))
+        for col, cell in enumerate(tables[0][row][1:], 1):
+            if "%" in cell:
+                continue
+            try:
+                value = Fraction(scalar(cell))
+            except ValueError:
+                continue
+            locations.setdefault(value, []).append((row, col))
+    ops = {
+        "add": operator.add,
+        "subtract": operator.sub,
+        "divide": operator.truediv,
+        "multiply": operator.mul,
+    }
+    procedures = qa["program"].split("), ")
+    answers = []
+    used = set()
+    for table in tables:
+        registers = []
+        for call in procedures:
+            name, operands = call.rstrip(")").split("(")
+            args = []
+            for arg in operands.split(", "):
+                if arg.startswith("#"):
+                    args.append(registers[int(arg[1:])])
+                elif arg.startswith("const_"):
+                    args.append(Fraction(arg[6:].replace("m", "-")))
+                else:
+                    [(row, col)] = locations[Fraction(arg.replace(",", ""))]
+                    args.append(Fraction(scalar(table[row][col])))
+                    used.add((row, col))
+            registers.append(ops[name](*args))
+        answers.append(registers[-1])
+    if diff[0] not in used or not math.isclose(
+        float(answers[0]), float(qa["exe_ans"]), rel_tol=1e-6, abs_tol=2e-5
+    ):
+        raise ValueError("Amendment misses evidence or original execution differs")
+    reported = scalar(qa["answer"])
+    tolerance = Fraction(1, 2 * 10 ** max(0, -reported.as_tuple().exponent))
+    scale = 1
+    if abs(answers[0] - Fraction(reported)) > tolerance:
+        if (
+            "%" not in str(qa["answer"])
+            or abs(100 * answers[0] - Fraction(reported)) > tolerance
+        ):
+            raise ValueError("Public execution and publication magnitude differ")
+        scale = 100
+    for answer, fork in zip(answers, (original, revised), strict=True):
+        if not math.isclose(
+            float(scale * answer), float(fork["gold"]), rel_tol=1e-14, abs_tol=1e-14
+        ):
+            raise ValueError("Source-grounded arithmetic differs from the target")
+    stable = []
+    for table, f in zip(tables, world["forks"][1::2], strict=True):
+        row_name, col_name = re.fullmatch(
+            r'What number appears in row "(.*)" under "(.*)"\?',
+            f["prompt"].rsplit("\n\n", 1)[1],
+        ).groups()
+        [row] = [r for r in table[1:] if r[0] == row_name]
+        [col] = [j for j, name in enumerate(table[0]) if name == col_name]
+        value = scalar(row[col])
+        if value != scalar(f["gold"]):
+            raise ValueError("Public lookup differs from the target")
+        stable.append(value)
+    if answers[0] == answers[1] or stable[0] != stable[1]:
+        raise ValueError("The edition failed the changed or stable control")
+    return len(used)
+
+
+def initial_panel_digest(worlds, review):
+    # Reconstruct every original byte to verify that wording was the sole panel intervention.
+    initial = json.loads(json.dumps(worlds))
+    for w in initial:
+        if w.pop("question_origin", None):
+            item = review[w["id"]]
+            for f in w["forks"][::2]:
+                doc, question = f["prompt"].rsplit("\n\n", 1)
+                if not question.startswith(item["question"]):
+                    raise ValueError("Revised question differs from its review")
+                f["prompt"] = (
+                    doc
+                    + "\n\n"
+                    + item["source_question"]
+                    + question[len(item["question"]) :]
+                )
+    encoded = (
+        json.dumps({"worlds": initial}, indent=2, allow_nan=False) + "\n"
+    ).encode()
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def public_lookup(prompt):
+    document, question = prompt.rsplit("\n\n", 1)
+    names = re.fullmatch(r'What number appears in row "(.*)" under "(.*)"\?', question)
+    if names is None:
+        return None
+    header, *rows = [line.split(" | ") for line in document.splitlines()[1:]]
+    cells = [
+        row[j]
+        for row in rows
+        if row[0] == names[1]
+        for j, column in enumerate(header)
+        if column == names[2]
+    ]
+    return cells[0] if len(cells) == 1 else None
+
+
 def audit():
     pin = read(PIN)
     if (
@@ -118,6 +266,31 @@ def audit():
     ):
         raise ValueError("Unregistered cohort")
     worlds = read(PANEL)["worlds"]
+    review = read(QUESTION_REVIEW)
+    prior_sha = initial_panel_digest(worlds, review)
+    if prior_sha != "db430eaf4f611e8153b71340ad41d17dd28e0aa0cebc1300927154a3cbe06397":
+        raise ValueError("The wording amendment altered the enrolled worlds or answers")
+    train_worlds = FOLDER / "training-exhibits.json"
+    source_path = EXT / "finqa/train.json"
+    if (
+        digest(train_worlds) != pin["training_worlds"]
+        or digest(source_path) != pin["sources"][str(source_path)]
+    ):
+        raise ValueError("Exhibit source identity differs")
+    sources = {s["id"]: s for s in read(source_path)}
+    bindings = {}
+    for split, items in (
+        ("fitting", read(train_worlds)["worlds"]),
+        ("evaluation", worlds),
+    ):
+        bindings[split] = {
+            "worlds": len(items),
+            "source_operands": sum(
+                verify_published_exhibit(w, sources[w["id"]]) for w in items
+            ),
+            "forks": 4 * len(items),
+            "constructed_questions": sum("question_origin" in w for w in items),
+        }
     flat = read(REQUESTS)
     if (
         len(worlds) != 64
@@ -129,43 +302,27 @@ def audit():
         raise ValueError("Shared training company")
     counts = Counter()
     for i, w in enumerate(worlds):
-        docs = []
-        answers = []
+        lookup_correct = []
         last_correct = []
         for f, r in zip(w["forks"], flat[4 * i : 4 * i + 4], strict=True):
-            doc, question = f["prompt"].rsplit("\n\n", 1)
-            table = [x.split(" | ") for x in doc.splitlines()[1:]]
             if f["prompt"] != r["prompt"] or f["gold"] != r["gold"][0]:
                 raise ValueError("Flat query differs")
-            if not f["query"]:
-                docs.append(table)
-                if not correct(str(float(execute(f["steps"])[-1])), f["gold"], True):
-                    raise ValueError("Arithmetic reference differs")
-                answers.append(f["gold"])
-            else:
-                row, col = re.fullmatch(
-                    r'What number appears in row "(.*)" under "(.*)"\?', question
-                ).groups()
-                value = next(l[table[0].index(col)] for l in table[1:] if l[0] == row)
-                if not correct(value, f["gold"], False):
-                    raise ValueError("Public cell selection failed")
-                counts["lexical_lookup_correct"] += 1
+            if f["steps"] and not correct(
+                str(float(execute(f["steps"])[-1])), f["gold"], True
+            ):
+                raise ValueError("Stored calculator action differs")
+            value = public_lookup(r["prompt"])
+            counts["lookup_abstained"] += value is None
+            lookup_correct.append(
+                value is not None and correct(value, f["gold"], not f["query"])
+            )
+            doc = r["prompt"].rsplit("\n\n", 1)[0]
             numbers = re.findall(r"-?\d[\d,]*(?:\.\d+)?", doc)
             last_correct.append(correct(numbers[-1], f["gold"], not f["query"]))
+        counts["lexical_lookup_correct"] += sum(lookup_correct)
+        counts["lookup_complete"] += all(lookup_correct)
         counts["last_number_correct"] += sum(last_correct)
         counts["last_number_complete"] += all(last_correct)
-        different = [
-            (x, y)
-            for x, (a, b) in enumerate(zip(*docs, strict=True))
-            for y, (u, v) in enumerate(zip(a, b, strict=True))
-            if u != v
-        ]
-        if (
-            different != [tuple(w["edit"]["cell"])]
-            or answers[0] == answers[1]
-            or w["forks"][1]["gold"] != w["forks"][3]["gold"]
-        ):
-            raise ValueError("Bad public edition fork")
     exposure = {}
     tok = load(local_snapshot())
     for mode in ("scalar", "program"):
@@ -203,9 +360,11 @@ def audit():
             "requests": 256,
             "one_cell_edits_checked": 64,
             "reference_actions_and_lookups": 256,
+            "source_grounded_checks": bindings,
+            "original_panel_reconstructed_sha256": prior_sha,
             "public_lookup_correct": counts["lexical_lookup_correct"],
-            "public_lookup_abstained": 128,
-            "public_lookup_complete_groups": 0,
+            "public_lookup_abstained": counts["lookup_abstained"],
+            "public_lookup_complete_groups": counts["lookup_complete"],
             "last_number_correct": counts["last_number_correct"],
             "last_number_complete": counts["last_number_complete"],
             "fit_exposure": exposure,
@@ -234,6 +393,7 @@ def exhibits(arm):
     counts = Counter()
     complete = {}
     plain = {}
+    by_wording = {}
     cpu_seconds = 0.0
     for i, w in enumerate(worlds):
         flags = []
@@ -270,6 +430,16 @@ def exhibits(arm):
             )
         complete[w["company"]] = all(flags)
         plain[w["company"]] = all(raw_flags)
+        group = w.get("question_origin", "publisher wording")
+        subset = by_wording.setdefault(group, Counter())
+        subset.update(
+            worlds=1,
+            complete=int(all(flags)),
+            affected_correct=sum(flags[::2]),
+            stable_correct=sum(flags[1::2]),
+            affected_requests=2,
+            stable_requests=2,
+        )
     save(
         FOLDER / "exhibits" / (arm + ".json"),
         {
@@ -282,6 +452,7 @@ def exhibits(arm):
             "counts": counts,
             "complete": complete,
             "plain_complete": plain,
+            "affected_question_origin": by_wording,
             "rows": rows,
         },
     )

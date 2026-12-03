@@ -1,0 +1,84 @@
+[
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_trajectory_fit",
+      "full",
+      "--seed",
+      "12031",
+      "--until",
+      "128"
+    ],
+    "returncode": 0,
+    "elapsed": 96.3018059160022,
+    "local_log": "outputs/generalist-trajectory/trajectory_fit-full---seed-12031---until-128.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_trajectory_fit",
+      "answer",
+      "--seed",
+      "12031",
+      "--until",
+      "128"
+    ],
+    "returncode": 0,
+    "elapsed": 96.68897766700684,
+    "local_log": "outputs/generalist-trajectory/trajectory_fit-answer---seed-12031---until-128.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_trajectory_fit",
+      "full",
+      "--seed",
+      "12031",
+      "--until",
+      "512"
+    ],
+    "returncode": 0,
+    "elapsed": 280.56099591699603,
+    "local_log": "outputs/generalist-trajectory/trajectory_fit-full---seed-12031---until-512.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_recovery",
+      "trajectory-full-12031-512"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8721374579981784,
+    "local_log": "outputs/generalist-trajectory/recovery-trajectory-full-12031-512.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_trajectory_fit",
+      "answer",
+      "--seed",
+      "12031",
+      "--until",
+      "512"
+    ],
+    "returncode": 0,
+    "elapsed": 280.4575485000023,
+    "local_log": "outputs/generalist-trajectory/trajectory_fit-answer---seed-12031---until-512.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_recovery",
+      "trajectory-answer-12031-512"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8938274579995777,
+    "local_log": "outputs/generalist-trajectory/recovery-trajectory-answer-12031-512.log"
+  }
+]

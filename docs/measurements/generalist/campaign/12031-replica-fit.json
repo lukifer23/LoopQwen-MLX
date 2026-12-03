@@ -1,0 +1,50 @@
+[
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_fit",
+      "--seed",
+      "28019",
+      "--until",
+      "3072"
+    ],
+    "returncode": 0,
+    "elapsed": 1660.4628361669966,
+    "local_log": "outputs/generalist-campaign/12031-replica-fit/fit---seed-28019---until-3072.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_distill",
+      "fit",
+      "--seed",
+      "28019",
+      "--until",
+      "4096"
+    ],
+    "returncode": 0,
+    "elapsed": 7052.741693625001,
+    "local_log": "outputs/generalist-campaign/12031-replica-fit/distill-fit---seed-28019---until-4096.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_preference_fit",
+      "reference",
+      "--parent",
+      "distilled-28019-4096",
+      "--miner",
+      "distilled-12031-4096-q8",
+      "--seed",
+      "28019",
+      "--until",
+      "2048"
+    ],
+    "returncode": 0,
+    "elapsed": 1050.4206401250049,
+    "local_log": "outputs/generalist-campaign/12031-replica-fit/preference_fit-reference---parent-distilled-28019-4096---miner-distilled-12031-4096-q8---seed-28019---until-2048.log"
+  }
+]

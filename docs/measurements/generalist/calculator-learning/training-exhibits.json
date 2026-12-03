@@ -18,7 +18,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | operating leases\n2011 | $ 9856\n2012 | 3803\n2013 | 2538\n2014 | 1580\n2015 | 928\nthereafter | 1428\ntotal future minimum lease payments | $ 20133\n\nat december 2010 what was the percent of the total future minimum lease payments for all noncancelable leases that was due in 2012 Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | operating leases\n2011 | $ 9856\n2012 | 3803\n2013 | 2538\n2014 | 1580\n2015 | 928\nthereafter | 1428\ntotal future minimum lease payments | $ 20133\n\nWhat share of the printed total future minimum lease payments falls due in 2011? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "48.95445288829285",
           "steps": [
             "(9856) / (20133)",
@@ -35,7 +35,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | operating leases\n2011 | $ 9856\n2012 | 3803\n2013 | 2538\n2014 | 1580\n2015 | 928\nthereafter | 1428\ntotal future minimum lease payments | $ 17516\n\nat december 2010 what was the percent of the total future minimum lease payments for all noncancelable leases that was due in 2012 Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | operating leases\n2011 | $ 9856\n2012 | 3803\n2013 | 2538\n2014 | 1580\n2015 | 928\nthereafter | 1428\ntotal future minimum lease payments | $ 17516\n\nWhat share of the printed total future minimum lease payments falls due in 2011? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "56.26855446448961",
           "steps": [
             "(9856) / (17516)",
@@ -49,7 +49,8 @@
           "gold": "3803",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "SLB/2009/page_46.pdf-1",
@@ -169,7 +170,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n2014: | high | low\njanuary 1 2014 to march 31 2014 | $ 67.16 | $ 57.99\napril 1 2014 to june 30 2014 | $ 59.65 | $ 50.30\njuly 1 2014 to september 30 2014 | $ 62.05 | $ 47.50\noctober 1 2014 to december 31 2014 | $ 73.25 | $ 61.15\n2013: | high | low\njanuary 1 2013 to march 31 2013 | $ 41.85 | $ 34.79\napril 1 2013 to june 30 2013 | $ 47.80 | $ 37.09\njuly 1 2013 to september 30 2013 | $ 61.47 | $ 47.59\noctober 1 2013 to december 31 2013 | $ 70.60 | $ 61.34\n\nby how much did the high of mktx stock increase from april 12 , 2014 to march 31 , 2014? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n2014: | high | low\njanuary 1 2014 to march 31 2014 | $ 67.16 | $ 57.99\napril 1 2014 to june 30 2014 | $ 59.65 | $ 50.30\njuly 1 2014 to september 30 2014 | $ 62.05 | $ 47.50\noctober 1 2014 to december 31 2014 | $ 73.25 | $ 61.15\n2013: | high | low\njanuary 1 2013 to march 31 2013 | $ 41.85 | $ 34.79\napril 1 2013 to june 30 2013 | $ 47.80 | $ 37.09\njuly 1 2013 to september 30 2013 | $ 61.47 | $ 47.59\noctober 1 2013 to december 31 2013 | $ 70.60 | $ 61.34\n\nBy what percentage does the high for the first quarter of 2014 exceed the high for the second quarter? Use the second quarter as the base. Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "12.59010896898575",
           "steps": [
             "(67.16) - (59.65)",
@@ -187,7 +188,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n2014: | high | low\njanuary 1 2014 to march 31 2014 | $ 67.16 | $ 57.99\napril 1 2014 to june 30 2014 | $ 51.90 | $ 50.30\njuly 1 2014 to september 30 2014 | $ 62.05 | $ 47.50\noctober 1 2014 to december 31 2014 | $ 73.25 | $ 61.15\n2013: | high | low\njanuary 1 2013 to march 31 2013 | $ 41.85 | $ 34.79\napril 1 2013 to june 30 2013 | $ 47.80 | $ 37.09\njuly 1 2013 to september 30 2013 | $ 61.47 | $ 47.59\noctober 1 2013 to december 31 2013 | $ 70.60 | $ 61.34\n\nby how much did the high of mktx stock increase from april 12 , 2014 to march 31 , 2014? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n2014: | high | low\njanuary 1 2014 to march 31 2014 | $ 67.16 | $ 57.99\napril 1 2014 to june 30 2014 | $ 51.90 | $ 50.30\njuly 1 2014 to september 30 2014 | $ 62.05 | $ 47.50\noctober 1 2014 to december 31 2014 | $ 73.25 | $ 61.15\n2013: | high | low\njanuary 1 2013 to march 31 2013 | $ 41.85 | $ 34.79\napril 1 2013 to june 30 2013 | $ 47.80 | $ 37.09\njuly 1 2013 to september 30 2013 | $ 61.47 | $ 47.59\noctober 1 2013 to december 31 2013 | $ 70.60 | $ 61.34\n\nBy what percentage does the high for the first quarter of 2014 exceed the high for the second quarter? Use the second quarter as the base. Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "29.40269749518304",
           "steps": [
             "(67.16) - (51.90)",
@@ -202,7 +203,8 @@
           "gold": "50.30",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "C/2009/page_48.pdf-2",
@@ -326,7 +328,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | december 282013 | december 292012\ninventories at fifo net | $ 2424795 | $ 2182419\nadjustments to state inventories at lifo | 131762 | 126190\ninventories at lifo net | $ 2556557 | $ 2308609\n\nwhat is the percentage increase in inventories balance due to the adoption of lifo in 2012? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | december 282013 | december 292012\ninventories at fifo net | $ 2424795 | $ 2182419\nadjustments to state inventories at lifo | 131762 | 126190\ninventories at lifo net | $ 2556557 | $ 2308609\n\nWhat percentage of net FIFO inventory is the printed LIFO adjustment in 2012? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "5.782116083116945",
           "steps": [
             "(126190) / (2182419)",
@@ -343,7 +345,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | december 282013 | december 292012\ninventories at fifo net | $ 2424795 | $ 2182419\nadjustments to state inventories at lifo | 131762 | 142595\ninventories at lifo net | $ 2556557 | $ 2308609\n\nwhat is the percentage increase in inventories balance due to the adoption of lifo in 2012? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | december 282013 | december 292012\ninventories at fifo net | $ 2424795 | $ 2182419\nadjustments to state inventories at lifo | 131762 | 142595\ninventories at lifo net | $ 2556557 | $ 2308609\n\nWhat percentage of net FIFO inventory is the printed LIFO adjustment in 2012? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "6.533804920136784",
           "steps": [
             "(142595) / (2182419)",
@@ -357,7 +359,8 @@
           "gold": "2308609",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "V/2013/page_116.pdf-2",
@@ -377,7 +380,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n( in millions ) | 2014 | 2015 | 2016 | 2017 | 2018 | thereafter | total\noperating leases | $ 100 | $ 77 | $ 43 | $ 35 | $ 20 | $ 82 | $ 357\nmarketing and sponsorships | 116 | 117 | 61 | 54 | 54 | 178 | 580\ntotal | $ 216 | $ 194 | $ 104 | $ 89 | $ 74 | $ 260 | $ 937\n\nin 2013 what was the percent of the future minimum payments on leases , and marketing and sponsorship for operating leases that was due in Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n( in millions ) | 2014 | 2015 | 2016 | 2017 | 2018 | thereafter | total\noperating leases | $ 100 | $ 77 | $ 43 | $ 35 | $ 20 | $ 82 | $ 357\nmarketing and sponsorships | 116 | 117 | 61 | 54 | 54 | 178 | 580\ntotal | $ 216 | $ 194 | $ 104 | $ 89 | $ 74 | $ 260 | $ 937\n\nWhat percentage of total operating lease payments is due in 2017? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "9.803921568627451",
           "steps": [
             "(35) / (357)",
@@ -394,7 +397,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n( in millions ) | 2014 | 2015 | 2016 | 2017 | 2018 | thereafter | total\noperating leases | $ 100 | $ 77 | $ 43 | $ 35 | $ 20 | $ 82 | $ 403\nmarketing and sponsorships | 116 | 117 | 61 | 54 | 54 | 178 | 580\ntotal | $ 216 | $ 194 | $ 104 | $ 89 | $ 74 | $ 260 | $ 937\n\nin 2013 what was the percent of the future minimum payments on leases , and marketing and sponsorship for operating leases that was due in Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n( in millions ) | 2014 | 2015 | 2016 | 2017 | 2018 | thereafter | total\noperating leases | $ 100 | $ 77 | $ 43 | $ 35 | $ 20 | $ 82 | $ 403\nmarketing and sponsorships | 116 | 117 | 61 | 54 | 54 | 178 | 580\ntotal | $ 216 | $ 194 | $ 104 | $ 89 | $ 74 | $ 260 | $ 937\n\nWhat percentage of total operating lease payments is due in 2017? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "8.684863523573201",
           "steps": [
             "(35) / (403)",
@@ -408,7 +411,8 @@
           "gold": "216",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "AON/2011/page_61.pdf-1",
@@ -532,7 +536,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\nproject costs ( in millions ) | project costs 2009 | 2008 | ( decrease )\narcalyst ae | $ 67.7 | $ 39.2 | $ 28.5\nvegf trap-eye | 109.8 | 82.7 | 27.1\naflibercept | 23.3 | 32.1 | -8.8 ( 8.8 )\nregn88 | 36.9 | 21.4 | 15.5\nother antibody candidates in clinical development | 74.4 | 27.4 | 47.0\nother research programs & unallocated costs | 86.7 | 72.1 | 14.6\ntotal research and development expenses | $ 398.8 | $ 274.9 | $ 123.9\n\nwhat was the percentage change in research and development costs related to vegf trap-eye from 2008 to 2009? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\nproject costs ( in millions ) | project costs 2009 | 2008 | ( decrease )\narcalyst ae | $ 67.7 | $ 39.2 | $ 28.5\nvegf trap-eye | 109.8 | 82.7 | 27.1\naflibercept | 23.3 | 32.1 | -8.8 ( 8.8 )\nregn88 | 36.9 | 21.4 | 15.5\nother antibody candidates in clinical development | 74.4 | 27.4 | 47.0\nother research programs & unallocated costs | 86.7 | 72.1 | 14.6\ntotal research and development expenses | $ 398.8 | $ 274.9 | $ 123.9\n\nExpress the printed VEGF Trap-Eye change in the last column as a percentage of its 2008 cost. Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "32.76904474002418",
           "steps": [
             "(27.1) / (82.7)",
@@ -549,7 +553,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\nproject costs ( in millions ) | project costs 2009 | 2008 | ( decrease )\narcalyst ae | $ 67.7 | $ 39.2 | $ 28.5\nvegf trap-eye | 109.8 | 71.9 | 27.1\naflibercept | 23.3 | 32.1 | -8.8 ( 8.8 )\nregn88 | 36.9 | 21.4 | 15.5\nother antibody candidates in clinical development | 74.4 | 27.4 | 47.0\nother research programs & unallocated costs | 86.7 | 72.1 | 14.6\ntotal research and development expenses | $ 398.8 | $ 274.9 | $ 123.9\n\nwhat was the percentage change in research and development costs related to vegf trap-eye from 2008 to 2009? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\nproject costs ( in millions ) | project costs 2009 | 2008 | ( decrease )\narcalyst ae | $ 67.7 | $ 39.2 | $ 28.5\nvegf trap-eye | 109.8 | 71.9 | 27.1\naflibercept | 23.3 | 32.1 | -8.8 ( 8.8 )\nregn88 | 36.9 | 21.4 | 15.5\nother antibody candidates in clinical development | 74.4 | 27.4 | 47.0\nother research programs & unallocated costs | 86.7 | 72.1 | 14.6\ntotal research and development expenses | $ 398.8 | $ 274.9 | $ 123.9\n\nExpress the printed VEGF Trap-Eye change in the last column as a percentage of its 2008 cost. Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "37.69123783031989",
           "steps": [
             "(27.1) / (71.9)",
@@ -563,7 +567,8 @@
           "gold": "32.1",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "ANSS/2008/page_89.pdf-2",
@@ -687,7 +692,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\nmillions of dollars except per share amounts | years ended september 30 2017 | years ended september 30 2016 | years ended september 30 2015 | years ended september 30 2014 | years ended september 30 2013\ntotal specified items | $ 1466 | $ 1261 | $ 1186 | $ 153 | $ 442\nafter-tax impact of specified items | $ 971 | $ 892 | $ 786 | $ 101 | $ 279\nimpact of specified items on diluted earnings per share | $ -4.34 ( 4.34 ) | $ -4.10 ( 4.10 ) | $ -3.79 ( 3.79 ) | $ -0.51 ( 0.51 ) | $ -1.40 ( 1.40 )\nimpact of dilution from share issuances | $ -0.54 ( 0.54 ) | $ 2014 | $ -0.02 ( 0.02 ) | $ 2014 | $ 2014\n\nbased on the management 2019s discussion and analysis of financial condition and results of operations what wa steh approximate tax expense of the total specified items in 2018 in millions Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\nmillions of dollars except per share amounts | years ended september 30 2017 | years ended september 30 2016 | years ended september 30 2015 | years ended september 30 2014 | years ended september 30 2013\ntotal specified items | $ 1466 | $ 1261 | $ 1186 | $ 153 | $ 442\nafter-tax impact of specified items | $ 971 | $ 892 | $ 786 | $ 101 | $ 279\nimpact of specified items on diluted earnings per share | $ -4.34 ( 4.34 ) | $ -4.10 ( 4.10 ) | $ -3.79 ( 3.79 ) | $ -0.51 ( 0.51 ) | $ -1.40 ( 1.40 )\nimpact of dilution from share issuances | $ -0.54 ( 0.54 ) | $ 2014 | $ -0.02 ( 0.02 ) | $ 2014 | $ 2014\n\nIn 2017, how much larger were total specified items than their after-tax impact, in millions of dollars? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
           "gold": "495",
           "steps": [
             "(1466) - (971)"
@@ -703,7 +708,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\nmillions of dollars except per share amounts | years ended september 30 2017 | years ended september 30 2016 | years ended september 30 2015 | years ended september 30 2014 | years ended september 30 2013\ntotal specified items | $ 1275 | $ 1261 | $ 1186 | $ 153 | $ 442\nafter-tax impact of specified items | $ 971 | $ 892 | $ 786 | $ 101 | $ 279\nimpact of specified items on diluted earnings per share | $ -4.34 ( 4.34 ) | $ -4.10 ( 4.10 ) | $ -3.79 ( 3.79 ) | $ -0.51 ( 0.51 ) | $ -1.40 ( 1.40 )\nimpact of dilution from share issuances | $ -0.54 ( 0.54 ) | $ 2014 | $ -0.02 ( 0.02 ) | $ 2014 | $ 2014\n\nbased on the management 2019s discussion and analysis of financial condition and results of operations what wa steh approximate tax expense of the total specified items in 2018 in millions Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\nmillions of dollars except per share amounts | years ended september 30 2017 | years ended september 30 2016 | years ended september 30 2015 | years ended september 30 2014 | years ended september 30 2013\ntotal specified items | $ 1275 | $ 1261 | $ 1186 | $ 153 | $ 442\nafter-tax impact of specified items | $ 971 | $ 892 | $ 786 | $ 101 | $ 279\nimpact of specified items on diluted earnings per share | $ -4.34 ( 4.34 ) | $ -4.10 ( 4.10 ) | $ -3.79 ( 3.79 ) | $ -0.51 ( 0.51 ) | $ -1.40 ( 1.40 )\nimpact of dilution from share issuances | $ -0.54 ( 0.54 ) | $ 2014 | $ -0.02 ( 0.02 ) | $ 2014 | $ 2014\n\nIn 2017, how much larger were total specified items than their after-tax impact, in millions of dollars? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
           "gold": "304",
           "steps": [
             "(1275) - (971)"
@@ -716,7 +721,8 @@
           "gold": "442",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "INTC/2016/page_33.pdf-1",
@@ -838,7 +844,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | u.k . | u.s . | other\nunrecognized actuarial gains and losses | $ 1511 | $ 1732 | $ 382\namortization period ( in years ) | 10 - 32 | 7 - 28 | 15 - 41\nestimated 2016 amortization of loss | $ 37 | $ 52 | $ 10\n\nwhat was the ratio of the uk unrecognized actuarial gains and losses to the us in 2016 Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | u.k . | u.s . | other\nunrecognized actuarial gains and losses | $ 1511 | $ 1732 | $ 382\namortization period ( in years ) | 10 - 32 | 7 - 28 | 15 - 41\nestimated 2016 amortization of loss | $ 37 | $ 52 | $ 10\n\nWhat is the ratio of U.K. to U.S. unrecognized actuarial gains and losses? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
           "gold": "0.8724018475750577",
           "steps": [
             "(1511) / (1732)"
@@ -854,7 +860,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | u.k . | u.s . | other\nunrecognized actuarial gains and losses | $ 1315 | $ 1732 | $ 382\namortization period ( in years ) | 10 - 32 | 7 - 28 | 15 - 41\nestimated 2016 amortization of loss | $ 37 | $ 52 | $ 10\n\nwhat was the ratio of the uk unrecognized actuarial gains and losses to the us in 2016 Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | u.k . | u.s . | other\nunrecognized actuarial gains and losses | $ 1315 | $ 1732 | $ 382\namortization period ( in years ) | 10 - 32 | 7 - 28 | 15 - 41\nestimated 2016 amortization of loss | $ 37 | $ 52 | $ 10\n\nWhat is the ratio of U.K. to U.S. unrecognized actuarial gains and losses? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
           "gold": "0.7592378752886836",
           "steps": [
             "(1315) / (1732)"
@@ -867,7 +873,8 @@
           "gold": "37",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "AMAT/2015/page_31.pdf-3",
@@ -1397,7 +1404,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | number | capacity ( mmbbl )\nliquids terminals ( a ) | 52 | 89.6\nbulk terminals | 34 | 2014\njones act tankers | 16 | 5.3\n\nwhat percent of storage facilities are liquid terminals Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | number | capacity ( mmbbl )\nliquids terminals ( a ) | 52 | 89.6\nbulk terminals | 34 | 2014\njones act tankers | 16 | 5.3\n\nOf the combined count of liquids terminals, bulk terminals and Jones Act tankers, what percentage are liquids terminals? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "50.98039215686275",
           "steps": [
             "(52) + (34)",
@@ -1416,7 +1423,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | number | capacity ( mmbbl )\nliquids terminals ( a ) | 45 | 89.6\nbulk terminals | 34 | 2014\njones act tankers | 16 | 5.3\n\nwhat percent of storage facilities are liquid terminals Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | number | capacity ( mmbbl )\nliquids terminals ( a ) | 45 | 89.6\nbulk terminals | 34 | 2014\njones act tankers | 16 | 5.3\n\nOf the combined count of liquids terminals, bulk terminals and Jones Act tankers, what percentage are liquids terminals? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "47.36842105263158",
           "steps": [
             "(45) + (34)",
@@ -1432,7 +1439,8 @@
           "gold": "89.6",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "MKTX/2009/page_79.pdf-3",
@@ -1554,7 +1562,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\ncompany index | november 17 2011 | december 31 2011 | december 31 2012 | december 31 2013\ndelphi automotive plc ( 1 ) | $ 100.00 | $ 100.98 | $ 179.33 | $ 285.81\ns&p 500 ( 2 ) | 100.00 | 100.80 | 116.93 | 154.80\nautomotive supplier peer group ( 3 ) | 100.00 | 89.27 | 110.41 | 166.46\n\nwhat was the percentage total return for delphi automotive plc for the three years ended december 31 2013?\\\\n Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\ncompany index | november 17 2011 | december 31 2011 | december 31 2012 | december 31 2013\ndelphi automotive plc ( 1 ) | $ 100.00 | $ 100.98 | $ 179.33 | $ 285.81\ns&p 500 ( 2 ) | 100.00 | 100.80 | 116.93 | 154.80\nautomotive supplier peer group ( 3 ) | 100.00 | 89.27 | 110.41 | 166.46\n\nWhat was Delphi Automotive\u2019s total percentage return from the initial index base of 100 through December 31, 2013? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "185.81",
           "steps": [
             "(285.81) - (100)",
@@ -1572,7 +1580,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\ncompany index | november 17 2011 | december 31 2011 | december 31 2012 | december 31 2013\ndelphi automotive plc ( 1 ) | $ 100.00 | $ 100.98 | $ 179.33 | $ 248.65\ns&p 500 ( 2 ) | 100.00 | 100.80 | 116.93 | 154.80\nautomotive supplier peer group ( 3 ) | 100.00 | 89.27 | 110.41 | 166.46\n\nwhat was the percentage total return for delphi automotive plc for the three years ended december 31 2013?\\\\n Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\ncompany index | november 17 2011 | december 31 2011 | december 31 2012 | december 31 2013\ndelphi automotive plc ( 1 ) | $ 100.00 | $ 100.98 | $ 179.33 | $ 248.65\ns&p 500 ( 2 ) | 100.00 | 100.80 | 116.93 | 154.80\nautomotive supplier peer group ( 3 ) | 100.00 | 89.27 | 110.41 | 166.46\n\nWhat was Delphi Automotive\u2019s total percentage return from the initial index base of 100 through December 31, 2013? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "148.65",
           "steps": [
             "(248.65) - (100)",
@@ -1587,7 +1595,8 @@
           "gold": "100.80",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "V/2012/page_28.pdf-2",
@@ -1787,55 +1796,6 @@
           "query": 1,
           "prompt": "Use this what-if exhibit as printed.\n | weighted averageuseful life ( years )\npurchased technology | 7\ncustomer contracts and relationships | 10\ntrademarks | 8\nacquired rights to use technology | 8\nlocalization | 1\nother intangibles | 3\n\nWhat number appears in row \"customer contracts and relationships\" under \"weighted averageuseful life ( years )\"?",
           "gold": "10",
-          "steps": null
-        }
-      ]
-    },
-    {
-      "id": "AMAT/2012/page_35.pdf-2",
-      "report": "AMAT/2012",
-      "company": "AMAT",
-      "expert_program": "add(320000, 930006000)",
-      "publisher_answer": "930326000",
-      "edit": {
-        "cell": [
-          12,
-          3
-        ],
-        "before": "930006000",
-        "after": "809105220"
-      },
-      "forks": [
-        {
-          "edition": 0,
-          "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\nlocation | type | principal use | squarefootage | ownership\nsanta clara ca | office plant & warehouse | headquarters ; marketing ; manufacturing ; distribution ; research developmentengineering ; customer support | 1512000150000 | ownedleased\naustin tx | office plant & warehouse | manufacturing | 1719000145000 | ownedleased\nrehovot israel | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 4170005000 | ownedleased\nalzenau germany | office plant & warehouse | manufacturing ; researchdevelopment andengineering | 281000 | leased\nkalispell mt | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 252000 | owned\ncheseaux switzerland | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 165000 | leased\ntreviso italy | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 150000 | leased\nsingapore | office plant & warehouse | manufacturing andcustomer support | 3920005000 | ownedleased\ngloucester ma | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 319000135000 | ownedleased\ntainan taiwan | office plant & warehouse | manufacturing andcustomer support | 320000 | owned\nxi 2019an china | office plant & warehouse | research development andengineering | 567000 | owned\nhsinchu taiwan | office & warehouse | customer support | 930006000 | ownedleased\nshanghai china | office & warehouse | customer support | 105000 | leased\n\nwhat is the total square footage of office & warehouse customer support 93000 leased in taiwan? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
-          "gold": "930326000",
-          "steps": [
-            "(320000) + (930006000)"
-          ]
-        },
-        {
-          "edition": 0,
-          "query": 1,
-          "prompt": "Use this what-if exhibit as printed.\nlocation | type | principal use | squarefootage | ownership\nsanta clara ca | office plant & warehouse | headquarters ; marketing ; manufacturing ; distribution ; research developmentengineering ; customer support | 1512000150000 | ownedleased\naustin tx | office plant & warehouse | manufacturing | 1719000145000 | ownedleased\nrehovot israel | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 4170005000 | ownedleased\nalzenau germany | office plant & warehouse | manufacturing ; researchdevelopment andengineering | 281000 | leased\nkalispell mt | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 252000 | owned\ncheseaux switzerland | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 165000 | leased\ntreviso italy | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 150000 | leased\nsingapore | office plant & warehouse | manufacturing andcustomer support | 3920005000 | ownedleased\ngloucester ma | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 319000135000 | ownedleased\ntainan taiwan | office plant & warehouse | manufacturing andcustomer support | 320000 | owned\nxi 2019an china | office plant & warehouse | research development andengineering | 567000 | owned\nhsinchu taiwan | office & warehouse | customer support | 930006000 | ownedleased\nshanghai china | office & warehouse | customer support | 105000 | leased\n\nWhat number appears in row \"tainan taiwan\" under \"squarefootage\"?",
-          "gold": "320000",
-          "steps": null
-        },
-        {
-          "edition": 1,
-          "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\nlocation | type | principal use | squarefootage | ownership\nsanta clara ca | office plant & warehouse | headquarters ; marketing ; manufacturing ; distribution ; research developmentengineering ; customer support | 1512000150000 | ownedleased\naustin tx | office plant & warehouse | manufacturing | 1719000145000 | ownedleased\nrehovot israel | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 4170005000 | ownedleased\nalzenau germany | office plant & warehouse | manufacturing ; researchdevelopment andengineering | 281000 | leased\nkalispell mt | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 252000 | owned\ncheseaux switzerland | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 165000 | leased\ntreviso italy | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 150000 | leased\nsingapore | office plant & warehouse | manufacturing andcustomer support | 3920005000 | ownedleased\ngloucester ma | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 319000135000 | ownedleased\ntainan taiwan | office plant & warehouse | manufacturing andcustomer support | 320000 | owned\nxi 2019an china | office plant & warehouse | research development andengineering | 567000 | owned\nhsinchu taiwan | office & warehouse | customer support | 809105220 | ownedleased\nshanghai china | office & warehouse | customer support | 105000 | leased\n\nwhat is the total square footage of office & warehouse customer support 93000 leased in taiwan? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
-          "gold": "809425220",
-          "steps": [
-            "(320000) + (809105220)"
-          ]
-        },
-        {
-          "edition": 1,
-          "query": 1,
-          "prompt": "Use this what-if exhibit as printed.\nlocation | type | principal use | squarefootage | ownership\nsanta clara ca | office plant & warehouse | headquarters ; marketing ; manufacturing ; distribution ; research developmentengineering ; customer support | 1512000150000 | ownedleased\naustin tx | office plant & warehouse | manufacturing | 1719000145000 | ownedleased\nrehovot israel | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 4170005000 | ownedleased\nalzenau germany | office plant & warehouse | manufacturing ; researchdevelopment andengineering | 281000 | leased\nkalispell mt | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 252000 | owned\ncheseaux switzerland | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 165000 | leased\ntreviso italy | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 150000 | leased\nsingapore | office plant & warehouse | manufacturing andcustomer support | 3920005000 | ownedleased\ngloucester ma | office plant & warehouse | manufacturing ; researchdevelopment engineering;customer support | 319000135000 | ownedleased\ntainan taiwan | office plant & warehouse | manufacturing andcustomer support | 320000 | owned\nxi 2019an china | office plant & warehouse | research development andengineering | 567000 | owned\nhsinchu taiwan | office & warehouse | customer support | 809105220 | ownedleased\nshanghai china | office & warehouse | customer support | 105000 | leased\n\nWhat number appears in row \"tainan taiwan\" under \"squarefootage\"?",
-          "gold": "320000",
           "steps": null
         }
       ]
@@ -2272,7 +2232,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n2018 period | total shares purchased ( a ) | average price paid per share | total shares purchased as part of publicly announced programs ( b ) | maximum number of shares that may yet be purchased under the programs ( b )\noctober 1 2013 31 | 1204 | $ 128.43 | 1189 | 25663\nnovember 1 2013 30 | 1491 | $ 133.79 | 1491 | 24172\ndecember 1 2013 31 | 3458 | $ 119.43 | 3458 | 20714\ntotal | 6153 | $ 124.67 |  | \n\nfor the period of october 1 2013 31 , what percent of share purchases were not shares purchased as part of publicly announced programs? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n2018 period | total shares purchased ( a ) | average price paid per share | total shares purchased as part of publicly announced programs ( b ) | maximum number of shares that may yet be purchased under the programs ( b )\noctober 1 2013 31 | 1204 | $ 128.43 | 1189 | 25663\nnovember 1 2013 30 | 1491 | $ 133.79 | 1491 | 24172\ndecember 1 2013 31 | 3458 | $ 119.43 | 3458 | 20714\ntotal | 6153 | $ 124.67 |  | \n\nIn the October row, what percentage of total shares purchased fell outside the publicly announced programs? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "1.245847176079734",
           "steps": [
             "(1204) - (1189)",
@@ -2290,7 +2250,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n2018 period | total shares purchased ( a ) | average price paid per share | total shares purchased as part of publicly announced programs ( b ) | maximum number of shares that may yet be purchased under the programs ( b )\noctober 1 2013 31 | 1204 | $ 128.43 | 1034 | 25663\nnovember 1 2013 30 | 1491 | $ 133.79 | 1491 | 24172\ndecember 1 2013 31 | 3458 | $ 119.43 | 3458 | 20714\ntotal | 6153 | $ 124.67 |  | \n\nfor the period of october 1 2013 31 , what percent of share purchases were not shares purchased as part of publicly announced programs? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n2018 period | total shares purchased ( a ) | average price paid per share | total shares purchased as part of publicly announced programs ( b ) | maximum number of shares that may yet be purchased under the programs ( b )\noctober 1 2013 31 | 1204 | $ 128.43 | 1034 | 25663\nnovember 1 2013 30 | 1491 | $ 133.79 | 1491 | 24172\ndecember 1 2013 31 | 3458 | $ 119.43 | 3458 | 20714\ntotal | 6153 | $ 124.67 |  | \n\nIn the October row, what percentage of total shares purchased fell outside the publicly announced programs? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "14.11960132890365",
           "steps": [
             "(1204) - (1034)",
@@ -2305,7 +2265,8 @@
           "gold": "25663",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "UA/2011/page_42.pdf-2",
@@ -2580,7 +2541,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n( in millions ) | payments due by period total | payments due by period less than1 year | payments due by period 1 20133 years | payments due by period 3 20135 years | payments due by period more than5 years\noperating lease obligations | $ 870 | $ 208 | $ 298 | $ 166 | $ 198\ncapital purchase obligations1 | 5503 | 5375 | 125 | 2014 | 3\nother purchase obligations and commitments2 | 1859 | 772 | 744 | 307 | 36\nlong-term debt obligations3 | 22372 | 429 | 2360 | 3761 | 15822\nother long-term liabilities4 5 | 1496 | 569 | 663 | 144 | 120\ntotal6 | $ 32100 | $ 7353 | $ 4190 | $ 4378 | $ 16179\n\nas of december 28 , 2013 capital purchase obligations to the total of the total Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n( in millions ) | payments due by period total | payments due by period less than1 year | payments due by period 1 20133 years | payments due by period 3 20135 years | payments due by period more than5 years\noperating lease obligations | $ 870 | $ 208 | $ 298 | $ 166 | $ 198\ncapital purchase obligations1 | 5503 | 5375 | 125 | 2014 | 3\nother purchase obligations and commitments2 | 1859 | 772 | 744 | 307 | 36\nlong-term debt obligations3 | 22372 | 429 | 2360 | 3761 | 15822\nother long-term liabilities4 5 | 1496 | 569 | 663 | 144 | 120\ntotal6 | $ 32100 | $ 7353 | $ 4190 | $ 4378 | $ 16179\n\nWhat percentage of the printed total obligations across all periods is for capital purchase obligations? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "17.14330218068536",
           "steps": [
             "(5503) / (32100)",
@@ -2597,7 +2558,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n( in millions ) | payments due by period total | payments due by period less than1 year | payments due by period 1 20133 years | payments due by period 3 20135 years | payments due by period more than5 years\noperating lease obligations | $ 870 | $ 208 | $ 298 | $ 166 | $ 198\ncapital purchase obligations1 | 5503 | 5375 | 125 | 2014 | 3\nother purchase obligations and commitments2 | 1859 | 772 | 744 | 307 | 36\nlong-term debt obligations3 | 22372 | 429 | 2360 | 3761 | 15822\nother long-term liabilities4 5 | 1496 | 569 | 663 | 144 | 120\ntotal6 | $ 36273 | $ 7353 | $ 4190 | $ 4378 | $ 16179\n\nas of december 28 , 2013 capital purchase obligations to the total of the total Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n( in millions ) | payments due by period total | payments due by period less than1 year | payments due by period 1 20133 years | payments due by period 3 20135 years | payments due by period more than5 years\noperating lease obligations | $ 870 | $ 208 | $ 298 | $ 166 | $ 198\ncapital purchase obligations1 | 5503 | 5375 | 125 | 2014 | 3\nother purchase obligations and commitments2 | 1859 | 772 | 744 | 307 | 36\nlong-term debt obligations3 | 22372 | 429 | 2360 | 3761 | 15822\nother long-term liabilities4 5 | 1496 | 569 | 663 | 144 | 120\ntotal6 | $ 36273 | $ 7353 | $ 4190 | $ 4378 | $ 16179\n\nWhat percentage of the printed total obligations across all periods is for capital purchase obligations? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "15.17106387671271",
           "steps": [
             "(5503) / (36273)",
@@ -2611,7 +2572,8 @@
           "gold": "208",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "LLY/2008/page_39.pdf-1",
@@ -2684,7 +2646,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | prior to application of sfas 158 | sfas 158 adoption adjustments | after application of sfas 158\ndeferred taxes ( current ) | $ 191 | $ -28 ( 28 ) | $ 163\ndeferred taxes ( long-term ) | $ 186 | $ 227 | $ 413\nother assets | $ 416 | $ -243 ( 243 ) | $ 173\naccounts payable and accrued liabilities | $ 3925 | $ -77 ( 77 ) | $ 3848\npostretirement benefits | $ 713 | $ 323 | $ 1036\naccumulated other comprehensive loss | $ -879 ( 879 ) | $ -290 ( 290 ) | $ -1169 ( 1169 )\n\nby how much did sfas 158 adoption adjustments increase postretirement benefits? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | prior to application of sfas 158 | sfas 158 adoption adjustments | after application of sfas 158\ndeferred taxes ( current ) | $ 191 | $ -28 ( 28 ) | $ 163\ndeferred taxes ( long-term ) | $ 186 | $ 227 | $ 413\nother assets | $ 416 | $ -243 ( 243 ) | $ 173\naccounts payable and accrued liabilities | $ 3925 | $ -77 ( 77 ) | $ 3848\npostretirement benefits | $ 713 | $ 323 | $ 1036\naccumulated other comprehensive loss | $ -879 ( 879 ) | $ -290 ( 290 ) | $ -1169 ( 1169 )\n\nWhat percentage of the pre-adoption postretirement benefits figure is the SFAS 158 adoption adjustment? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "45.3015427769986",
           "steps": [
             "(323) / (713)",
@@ -2701,7 +2663,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | prior to application of sfas 158 | sfas 158 adoption adjustments | after application of sfas 158\ndeferred taxes ( current ) | $ 191 | $ -28 ( 28 ) | $ 163\ndeferred taxes ( long-term ) | $ 186 | $ 227 | $ 413\nother assets | $ 416 | $ -243 ( 243 ) | $ 173\naccounts payable and accrued liabilities | $ 3925 | $ -77 ( 77 ) | $ 3848\npostretirement benefits | $ 713 | $ 365 | $ 1036\naccumulated other comprehensive loss | $ -879 ( 879 ) | $ -290 ( 290 ) | $ -1169 ( 1169 )\n\nby how much did sfas 158 adoption adjustments increase postretirement benefits? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | prior to application of sfas 158 | sfas 158 adoption adjustments | after application of sfas 158\ndeferred taxes ( current ) | $ 191 | $ -28 ( 28 ) | $ 163\ndeferred taxes ( long-term ) | $ 186 | $ 227 | $ 413\nother assets | $ 416 | $ -243 ( 243 ) | $ 173\naccounts payable and accrued liabilities | $ 3925 | $ -77 ( 77 ) | $ 3848\npostretirement benefits | $ 713 | $ 365 | $ 1036\naccumulated other comprehensive loss | $ -879 ( 879 ) | $ -290 ( 290 ) | $ -1169 ( 1169 )\n\nWhat percentage of the pre-adoption postretirement benefits figure is the SFAS 158 adoption adjustment? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "51.19214586255259",
           "steps": [
             "(365) / (713)",
@@ -2715,7 +2677,8 @@
           "gold": "416",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "WELL/2017/page_48.pdf-2",
@@ -3296,7 +3259,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | 12/13 | 12/14 | 12/15 | 12/16 | 12/17 | 12/18\nexpeditors international of washington inc . | $ 100.00 | $ 100.81 | $ 101.92 | $ 119.68 | $ 146.19 | $ 153.88\nstandard and poor's 500 index | 100.00 | 111.39 | 110.58 | 121.13 | 144.65 | 135.63\nnasdaq industrial transportation ( nqusb2770t ) | 100.00 | 121.41 | 93.55 | 120.89 | 154.19 | 140.25\n\nwhat is the highest return rate for the first year of the investment? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | 12/13 | 12/14 | 12/15 | 12/16 | 12/17 | 12/18\nexpeditors international of washington inc . | $ 100.00 | $ 100.81 | $ 101.92 | $ 119.68 | $ 146.19 | $ 153.88\nstandard and poor's 500 index | 100.00 | 111.39 | 110.58 | 121.13 | 144.65 | 135.63\nnasdaq industrial transportation ( nqusb2770t ) | 100.00 | 121.41 | 93.55 | 120.89 | 154.19 | 140.25\n\nFor the Nasdaq Industrial Transportation index, what percentage did the original investment of 100 gain or lose by December 2014? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "21.41",
           "steps": [
             "(121.41) - (100)"
@@ -3312,7 +3275,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | 12/13 | 12/14 | 12/15 | 12/16 | 12/17 | 12/18\nexpeditors international of washington inc . | $ 100.00 | $ 100.81 | $ 101.92 | $ 119.68 | $ 146.19 | $ 153.88\nstandard and poor's 500 index | 100.00 | 111.39 | 110.58 | 121.13 | 144.65 | 135.63\nnasdaq industrial transportation ( nqusb2770t ) | 100.00 | 105.63 | 93.55 | 120.89 | 154.19 | 140.25\n\nwhat is the highest return rate for the first year of the investment? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | 12/13 | 12/14 | 12/15 | 12/16 | 12/17 | 12/18\nexpeditors international of washington inc . | $ 100.00 | $ 100.81 | $ 101.92 | $ 119.68 | $ 146.19 | $ 153.88\nstandard and poor's 500 index | 100.00 | 111.39 | 110.58 | 121.13 | 144.65 | 135.63\nnasdaq industrial transportation ( nqusb2770t ) | 100.00 | 105.63 | 93.55 | 120.89 | 154.19 | 140.25\n\nFor the Nasdaq Industrial Transportation index, what percentage did the original investment of 100 gain or lose by December 2014? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "5.63",
           "steps": [
             "(105.63) - (100)"
@@ -3325,7 +3288,8 @@
           "gold": "153.88",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "GRMN/2007/page_76.pdf-1",
@@ -3598,7 +3562,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\nfor the years ended december 31 | 2013 | 2012 | 2011\nshares authorized for repurchase at january 1 | 63046682 | 19201518 | 19201518\nadditional authorizations ( a ) | 45541057 | 86269178 | -\nshare repurchases ( b ) | -65516126 ( 65516126 ) | -42424014 ( 42424014 ) | -\nshares authorized for repurchase at december 31 | 43071613 | 63046682 | 19201518\naverage price paid per share | $ 18.80 | $ 14.82 | n/a\n\nwhat is the total cash outflow spent for shares repurchased during 2013 , in millions? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\nfor the years ended december 31 | 2013 | 2012 | 2011\nshares authorized for repurchase at january 1 | 63046682 | 19201518 | 19201518\nadditional authorizations ( a ) | 45541057 | 86269178 | -\nshare repurchases ( b ) | -65516126 ( 65516126 ) | -42424014 ( 42424014 ) | -\nshares authorized for repurchase at december 31 | 43071613 | 63046682 | 19201518\naverage price paid per share | $ 18.80 | $ 14.82 | n/a\n\nWhat would it cost, in millions of dollars, to purchase all shares still authorized at year-end 2013 at the average 2013 price? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
           "gold": "809.7463244",
           "steps": [
             "(18.80) * (43071613)",
@@ -3615,7 +3579,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\nfor the years ended december 31 | 2013 | 2012 | 2011\nshares authorized for repurchase at january 1 | 63046682 | 19201518 | 19201518\nadditional authorizations ( a ) | 45541057 | 86269178 | -\nshare repurchases ( b ) | -65516126 ( 65516126 ) | -42424014 ( 42424014 ) | -\nshares authorized for repurchase at december 31 | 48670923 | 63046682 | 19201518\naverage price paid per share | $ 18.80 | $ 14.82 | n/a\n\nwhat is the total cash outflow spent for shares repurchased during 2013 , in millions? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\nfor the years ended december 31 | 2013 | 2012 | 2011\nshares authorized for repurchase at january 1 | 63046682 | 19201518 | 19201518\nadditional authorizations ( a ) | 45541057 | 86269178 | -\nshare repurchases ( b ) | -65516126 ( 65516126 ) | -42424014 ( 42424014 ) | -\nshares authorized for repurchase at december 31 | 48670923 | 63046682 | 19201518\naverage price paid per share | $ 18.80 | $ 14.82 | n/a\n\nWhat would it cost, in millions of dollars, to purchase all shares still authorized at year-end 2013 at the average 2013 price? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
           "gold": "915.0133524",
           "steps": [
             "(18.80) * (48670923)",
@@ -3629,7 +3593,8 @@
           "gold": "14.82",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "JKHY/2011/page_34.pdf-3",
@@ -3700,7 +3665,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n2008 | year ended june 30 2009 2008 | year ended june 30 2009 2008 | year ended june 30 2009\nnet income | $ 103102 | $ 104222 | $ 104681\nnon-cash expenses | 74397 | 70420 | 56348\nchange in receivables | 21214 | -2913 ( 2913 ) | -28853 ( 28853 )\nchange in deferred revenue | 21943 | 5100 | 24576\nchange in other assets and liabilities | -14068 ( 14068 ) | 4172 | 17495\nnet cash from operating activities | $ 206588 | $ 181001 | $ 174247\n\nwhat was the percentage change in the net cash from operating activities from 2008 to 2009 Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n2008 | year ended june 30 2009 2008 | year ended june 30 2009 2008 | year ended june 30 2009\nnet income | $ 103102 | $ 104222 | $ 104681\nnon-cash expenses | 74397 | 70420 | 56348\nchange in receivables | 21214 | -2913 ( 2913 ) | -28853 ( 28853 )\nchange in deferred revenue | 21943 | 5100 | 24576\nchange in other assets and liabilities | -14068 ( 14068 ) | 4172 | 17495\nnet cash from operating activities | $ 206588 | $ 181001 | $ 174247\n\nMoving from the second numeric column to the first, what is the percentage change in net cash from operating activities? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "14.13638598681775",
           "steps": [
             "(206588) - (181001)",
@@ -3718,7 +3683,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n2008 | year ended june 30 2009 2008 | year ended june 30 2009 2008 | year ended june 30 2009\nnet income | $ 103102 | $ 104222 | $ 104681\nnon-cash expenses | 74397 | 70420 | 56348\nchange in receivables | 21214 | -2913 ( 2913 ) | -28853 ( 28853 )\nchange in deferred revenue | 21943 | 5100 | 24576\nchange in other assets and liabilities | -14068 ( 14068 ) | 4172 | 17495\nnet cash from operating activities | $ 206588 | $ 157471 | $ 174247\n\nwhat was the percentage change in the net cash from operating activities from 2008 to 2009 Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n2008 | year ended june 30 2009 2008 | year ended june 30 2009 2008 | year ended june 30 2009\nnet income | $ 103102 | $ 104222 | $ 104681\nnon-cash expenses | 74397 | 70420 | 56348\nchange in receivables | 21214 | -2913 ( 2913 ) | -28853 ( 28853 )\nchange in deferred revenue | 21943 | 5100 | 24576\nchange in other assets and liabilities | -14068 ( 14068 ) | 4172 | 17495\nnet cash from operating activities | $ 206588 | $ 157471 | $ 174247\n\nMoving from the second numeric column to the first, what is the percentage change in net cash from operating activities? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "31.19113995592839",
           "steps": [
             "(206588) - (157471)",
@@ -3733,7 +3698,8 @@
           "gold": "56348",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "D/2002/page_39.pdf-3",
@@ -4357,7 +4323,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n( in millions ) | payments due by period total | payments due by period less than1 year | payments due by period 1 20133 years | payments due by period 3 20135 years | payments due by period more than5 years\noperating lease obligations | $ 835 | $ 229 | $ 314 | $ 171 | $ 121\ncapital purchase obligations1 | 9029 | 7888 | 795 | 345 | 1\nother purchase obligations and commitments2 | 3249 | 1272 | 1781 | 178 | 18\ntax obligations3 | 4732 | 143 | 426 | 1234 | 2929\nlong-term debt obligations4 | 40187 | 1518 | 7583 | 6173 | 24913\nother long-term liabilities5 | 1626 | 722 | 708 | 95 | 101\ntotal6 | $ 59658 | $ 11772 | $ 11607 | $ 8196 | $ 28083\n\nas of december 292018 what was the percent of the operating lease obligations due 1 20133 years to the total operating lease obligations Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n( in millions ) | payments due by period total | payments due by period less than1 year | payments due by period 1 20133 years | payments due by period 3 20135 years | payments due by period more than5 years\noperating lease obligations | $ 835 | $ 229 | $ 314 | $ 171 | $ 121\ncapital purchase obligations1 | 9029 | 7888 | 795 | 345 | 1\nother purchase obligations and commitments2 | 3249 | 1272 | 1781 | 178 | 18\ntax obligations3 | 4732 | 143 | 426 | 1234 | 2929\nlong-term debt obligations4 | 40187 | 1518 | 7583 | 6173 | 24913\nother long-term liabilities5 | 1626 | 722 | 708 | 95 | 101\ntotal6 | $ 59658 | $ 11772 | $ 11607 | $ 8196 | $ 28083\n\nWhat fraction of all operating lease obligations is assigned to the maturity bucket immediately after the less-than-one-year bucket? Express it as a percentage. Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "37.60479041916168",
           "steps": [
             "(314) / (835)",
@@ -4374,7 +4340,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n( in millions ) | payments due by period total | payments due by period less than1 year | payments due by period 1 20133 years | payments due by period 3 20135 years | payments due by period more than5 years\noperating lease obligations | $ 835 | $ 229 | $ 273 | $ 171 | $ 121\ncapital purchase obligations1 | 9029 | 7888 | 795 | 345 | 1\nother purchase obligations and commitments2 | 3249 | 1272 | 1781 | 178 | 18\ntax obligations3 | 4732 | 143 | 426 | 1234 | 2929\nlong-term debt obligations4 | 40187 | 1518 | 7583 | 6173 | 24913\nother long-term liabilities5 | 1626 | 722 | 708 | 95 | 101\ntotal6 | $ 59658 | $ 11772 | $ 11607 | $ 8196 | $ 28083\n\nas of december 292018 what was the percent of the operating lease obligations due 1 20133 years to the total operating lease obligations Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n( in millions ) | payments due by period total | payments due by period less than1 year | payments due by period 1 20133 years | payments due by period 3 20135 years | payments due by period more than5 years\noperating lease obligations | $ 835 | $ 229 | $ 273 | $ 171 | $ 121\ncapital purchase obligations1 | 9029 | 7888 | 795 | 345 | 1\nother purchase obligations and commitments2 | 3249 | 1272 | 1781 | 178 | 18\ntax obligations3 | 4732 | 143 | 426 | 1234 | 2929\nlong-term debt obligations4 | 40187 | 1518 | 7583 | 6173 | 24913\nother long-term liabilities5 | 1626 | 722 | 708 | 95 | 101\ntotal6 | $ 59658 | $ 11772 | $ 11607 | $ 8196 | $ 28083\n\nWhat fraction of all operating lease obligations is assigned to the maturity bucket immediately after the less-than-one-year bucket? Express it as a percentage. Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "32.69461077844311",
           "steps": [
             "(273) / (835)",
@@ -4388,7 +4354,8 @@
           "gold": "101",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "NWS/2019/page_120.pdf-1",
@@ -4459,7 +4426,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | december 30 2006 | december 31 2005\ninventories at fifo net | $ 1380573 | $ 1294310\nadjustments to state inventories at lifo | 82767 | 72789\ninventories at lifo net | $ 1463340 | $ 1367099\n\nwhat is the percentage increase in inventories due to the adoption of lifo in 2005? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | december 30 2006 | december 31 2005\ninventories at fifo net | $ 1380573 | $ 1294310\nadjustments to state inventories at lifo | 82767 | 72789\ninventories at lifo net | $ 1463340 | $ 1367099\n\nFor 2005, what is the printed LIFO adjustment as a percentage of net FIFO inventory? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "5.623768648932636",
           "steps": [
             "(72789) / (1294310)",
@@ -4476,7 +4443,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | december 30 2006 | december 31 2005\ninventories at fifo net | $ 1380573 | $ 1462570\nadjustments to state inventories at lifo | 82767 | 72789\ninventories at lifo net | $ 1463340 | $ 1367099\n\nwhat is the percentage increase in inventories due to the adoption of lifo in 2005? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | december 30 2006 | december 31 2005\ninventories at fifo net | $ 1380573 | $ 1462570\nadjustments to state inventories at lifo | 82767 | 72789\ninventories at lifo net | $ 1463340 | $ 1367099\n\nFor 2005, what is the printed LIFO adjustment as a percentage of net FIFO inventory? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "4.976787435815038",
           "steps": [
             "(72789) / (1462570)",
@@ -4490,7 +4457,8 @@
           "gold": "72789",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "GIS/2017/page_46.pdf-1",
@@ -4592,57 +4560,6 @@
           "query": 1,
           "prompt": "Use this what-if exhibit as printed.\nyear | gallons | average priceper gallon | aircraft fuelexpense | percent of totaloperating expenses\n2018 | 4447 | $ 2.23 | $ 8610 | 23.6% ( 23.6 % )\n2017 | 4352 | 1.73 | 7510 | 19.6% ( 19.6 % )\n2016 | 4347 | 1.42 | 6180 | 17.6% ( 17.6 % )\n\nWhat number appears in row \"2016\" under \"aircraft fuelexpense\"?",
           "gold": "6180",
-          "steps": null
-        }
-      ]
-    },
-    {
-      "id": "KIM/2010/page_94.pdf-2",
-      "report": "KIM/2010",
-      "company": "KIM",
-      "expert_program": "multiply(2200000, 2.2), divide(#0, const_1000000)",
-      "publisher_answer": "4.8",
-      "edit": {
-        "cell": [
-          1,
-          1
-        ],
-        "before": "2200000",
-        "after": "2486000"
-      },
-      "forks": [
-        {
-          "edition": 0,
-          "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\ntype | units redeemed | par value redeemed ( in millions ) | redemption type\npreferred a units | 2200000 | $ 2.2 | cash\nclass a preferred units | 2000 | $ 20.0 | cash\nclass b-1 preferred units | 2438 | $ 24.4 | cash\nclass b-2 preferred units | 5576 | $ 55.8 | cash/charitable contribution\nclass c downreit units | 61804 | $ 1.9 | cash\n\nwhat is the par value of the redeemed preferred a units , in millions? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
-          "gold": "4.84",
-          "steps": [
-            "(2200000) * (2.2)",
-            "(r1) / (1000000)"
-          ]
-        },
-        {
-          "edition": 0,
-          "query": 1,
-          "prompt": "Use this what-if exhibit as printed.\ntype | units redeemed | par value redeemed ( in millions ) | redemption type\npreferred a units | 2200000 | $ 2.2 | cash\nclass a preferred units | 2000 | $ 20.0 | cash\nclass b-1 preferred units | 2438 | $ 24.4 | cash\nclass b-2 preferred units | 5576 | $ 55.8 | cash/charitable contribution\nclass c downreit units | 61804 | $ 1.9 | cash\n\nWhat number appears in row \"class b-2 preferred units\" under \"par value redeemed ( in millions )\"?",
-          "gold": "55.8",
-          "steps": null
-        },
-        {
-          "edition": 1,
-          "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\ntype | units redeemed | par value redeemed ( in millions ) | redemption type\npreferred a units | 2486000 | $ 2.2 | cash\nclass a preferred units | 2000 | $ 20.0 | cash\nclass b-1 preferred units | 2438 | $ 24.4 | cash\nclass b-2 preferred units | 5576 | $ 55.8 | cash/charitable contribution\nclass c downreit units | 61804 | $ 1.9 | cash\n\nwhat is the par value of the redeemed preferred a units , in millions? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
-          "gold": "5.4692",
-          "steps": [
-            "(2486000) * (2.2)",
-            "(r1) / (1000000)"
-          ]
-        },
-        {
-          "edition": 1,
-          "query": 1,
-          "prompt": "Use this what-if exhibit as printed.\ntype | units redeemed | par value redeemed ( in millions ) | redemption type\npreferred a units | 2486000 | $ 2.2 | cash\nclass a preferred units | 2000 | $ 20.0 | cash\nclass b-1 preferred units | 2438 | $ 24.4 | cash\nclass b-2 preferred units | 5576 | $ 55.8 | cash/charitable contribution\nclass c downreit units | 61804 | $ 1.9 | cash\n\nWhat number appears in row \"class b-2 preferred units\" under \"par value redeemed ( in millions )\"?",
-          "gold": "55.8",
           "steps": null
         }
       ]
@@ -4818,7 +4735,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | 2010 | 2011 | 2012 | 2013 | 2014 | 2015\njkhy | 100.00 | 127.44 | 148.62 | 205.60 | 263.21 | 290.88\npeer group | 100.00 | 136.78 | 148.10 | 174.79 | 239.10 | 301.34\ns&p 500 | 100.00 | 130.69 | 137.81 | 166.20 | 207.10 | 222.47\n\nwhat was the percentage change in the 5 year annual performance of the peer group stock from 2010 to 2011 Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | 2010 | 2011 | 2012 | 2013 | 2014 | 2015\njkhy | 100.00 | 127.44 | 148.62 | 205.60 | 263.21 | 290.88\npeer group | 100.00 | 136.78 | 148.10 | 174.79 | 239.10 | 301.34\ns&p 500 | 100.00 | 130.69 | 137.81 | 166.20 | 207.10 | 222.47\n\nWhat percentage change did the peer group index record from 2011 to 2012? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "8.276063752010528",
           "steps": [
             "(148.10) - (136.78)",
@@ -4836,7 +4753,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | 2010 | 2011 | 2012 | 2013 | 2014 | 2015\njkhy | 100.00 | 127.44 | 148.62 | 205.60 | 263.21 | 290.88\npeer group | 100.00 | 136.78 | 128.85 | 174.79 | 239.10 | 301.34\ns&p 500 | 100.00 | 130.69 | 137.81 | 166.20 | 207.10 | 222.47\n\nwhat was the percentage change in the 5 year annual performance of the peer group stock from 2010 to 2011 Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | 2010 | 2011 | 2012 | 2013 | 2014 | 2015\njkhy | 100.00 | 127.44 | 148.62 | 205.60 | 263.21 | 290.88\npeer group | 100.00 | 136.78 | 128.85 | 174.79 | 239.10 | 301.34\ns&p 500 | 100.00 | 130.69 | 137.81 | 166.20 | 207.10 | 222.47\n\nWhat percentage change did the peer group index record from 2011 to 2012? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "-5.79763123263635",
           "steps": [
             "(128.85) - (136.78)",
@@ -4851,7 +4768,8 @@
           "gold": "136.78",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "C/2016/page_207.pdf-2",
@@ -5797,7 +5715,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\noptions outstanding atdecember 31shares in thousands | per option exercise price | per option weighted- average exercise price | shares\ndecember 31 2006 | $ 37.43 2013 $ 76.00 | $ 59.29 | 14950\ngranted | 68.06 2013 76.23 | 72.95 | 2170\nexercised | 37.43 2013 74.59 | 54.34 | -2625 ( 2625 )\ncancelled | 38.17 2013 75.85 | 69.15 | -169 ( 169 )\ndecember 31 2007 | $ 37.43 2013 $ 76.23 | $ 62.15 | 14326\n\nwhat was the net change in stock options outstanding for 2007? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\noptions outstanding atdecember 31shares in thousands | per option exercise price | per option weighted- average exercise price | shares\ndecember 31 2006 | $ 37.43 2013 $ 76.00 | $ 59.29 | 14950\ngranted | 68.06 2013 76.23 | 72.95 | 2170\nexercised | 37.43 2013 74.59 | 54.34 | -2625 ( 2625 )\ncancelled | 38.17 2013 75.85 | 69.15 | -169 ( 169 )\ndecember 31 2007 | $ 37.43 2013 $ 76.23 | $ 62.15 | 14326\n\nBy how many thousand shares did outstanding options decrease from December 2006 to December 2007? Use the two printed year-end balances. Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
           "gold": "624",
           "steps": [
             "(14950) - (14326)"
@@ -5813,7 +5731,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\noptions outstanding atdecember 31shares in thousands | per option exercise price | per option weighted- average exercise price | shares\ndecember 31 2006 | $ 37.43 2013 $ 76.00 | $ 59.29 | 16894\ngranted | 68.06 2013 76.23 | 72.95 | 2170\nexercised | 37.43 2013 74.59 | 54.34 | -2625 ( 2625 )\ncancelled | 38.17 2013 75.85 | 69.15 | -169 ( 169 )\ndecember 31 2007 | $ 37.43 2013 $ 76.23 | $ 62.15 | 14326\n\nwhat was the net change in stock options outstanding for 2007? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\noptions outstanding atdecember 31shares in thousands | per option exercise price | per option weighted- average exercise price | shares\ndecember 31 2006 | $ 37.43 2013 $ 76.00 | $ 59.29 | 16894\ngranted | 68.06 2013 76.23 | 72.95 | 2170\nexercised | 37.43 2013 74.59 | 54.34 | -2625 ( 2625 )\ncancelled | 38.17 2013 75.85 | 69.15 | -169 ( 169 )\ndecember 31 2007 | $ 37.43 2013 $ 76.23 | $ 62.15 | 14326\n\nBy how many thousand shares did outstanding options decrease from December 2006 to December 2007? Use the two printed year-end balances. Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
           "gold": "2568",
           "steps": [
             "(16894) - (14326)"
@@ -5826,7 +5744,8 @@
           "gold": "62.15",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "ADBE/2009/page_98.pdf-2",
@@ -5846,7 +5765,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | 2009 | 2008\nacquired rights to use technology | $ 84313 | $ 90643\ninvestments | 63526 | 76589\nsecurity and other deposits | 11692 | 16087\nprepaid royalties | 12059 | 9026\ndeferred compensation plan assets | 9045 | 7560\nrestricted cash | 4650 | 7361\nprepaid land lease | 3209 | 3185\nprepaid rent | 1377 | 2658\nother | 1394 | 3420\nother assets | $ 191265 | $ 216529\n\nwhat portion of the prepaid rent is used during 2009? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | 2009 | 2008\nacquired rights to use technology | $ 84313 | $ 90643\ninvestments | 63526 | 76589\nsecurity and other deposits | 11692 | 16087\nprepaid royalties | 12059 | 9026\ndeferred compensation plan assets | 9045 | 7560\nrestricted cash | 4650 | 7361\nprepaid land lease | 3209 | 3185\nprepaid rent | 1377 | 2658\nother | 1394 | 3420\nother assets | $ 191265 | $ 216529\n\nWhat was the signed change in prepaid rent from 2008 to 2009 in the table\u2019s units? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
           "gold": "-1281",
           "steps": [
             "(1377) - (2658)"
@@ -5862,7 +5781,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | 2009 | 2008\nacquired rights to use technology | $ 84313 | $ 90643\ninvestments | 63526 | 76589\nsecurity and other deposits | 11692 | 16087\nprepaid royalties | 12059 | 9026\ndeferred compensation plan assets | 9045 | 7560\nrestricted cash | 4650 | 7361\nprepaid land lease | 3209 | 3185\nprepaid rent | 1198 | 2658\nother | 1394 | 3420\nother assets | $ 191265 | $ 216529\n\nwhat portion of the prepaid rent is used during 2009? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | 2009 | 2008\nacquired rights to use technology | $ 84313 | $ 90643\ninvestments | 63526 | 76589\nsecurity and other deposits | 11692 | 16087\nprepaid royalties | 12059 | 9026\ndeferred compensation plan assets | 9045 | 7560\nrestricted cash | 4650 | 7361\nprepaid land lease | 3209 | 3185\nprepaid rent | 1198 | 2658\nother | 1394 | 3420\nother assets | $ 191265 | $ 216529\n\nWhat was the signed change in prepaid rent from 2008 to 2009 in the table\u2019s units? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
           "gold": "-1460",
           "steps": [
             "(1198) - (2658)"
@@ -5875,7 +5794,8 @@
           "gold": "9026",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "CME/2012/page_42.pdf-2",
@@ -5944,7 +5864,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\ndecember 31, | 2016 | 2015 | 2014\nbalance at beginning of year | $ 18 | $ 7 | $ 8\nadditions for tax positions of the current year | 12 | - | -\nadditions for tax positions of prior years | - | 14 | 4\nreductions for tax positions of prior years | - | -2 ( 2 ) | -3 ( 3 )\nsettlements with tax authorities | -1 ( 1 ) | - | -1 ( 1 )\nexpiration of the statute of limitations | -1 ( 1 ) | -1 ( 1 ) | -\nforeign currency translation | - | - | -1 ( 1 )\nbalance at end of year | $ 28 | $ 18 | $ 7\n\nconsidering the years 2014-2015 , what was the increase in the additions for tax positions of prior years , in dollars? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\ndecember 31, | 2016 | 2015 | 2014\nbalance at beginning of year | $ 18 | $ 7 | $ 8\nadditions for tax positions of the current year | 12 | - | -\nadditions for tax positions of prior years | - | 14 | 4\nreductions for tax positions of prior years | - | -2 ( 2 ) | -3 ( 3 )\nsettlements with tax authorities | -1 ( 1 ) | - | -1 ( 1 )\nexpiration of the statute of limitations | -1 ( 1 ) | -1 ( 1 ) | -\nforeign currency translation | - | - | -1 ( 1 )\nbalance at end of year | $ 28 | $ 18 | $ 7\n\nUsing the displayed figures, what was the increase in additions for tax positions of prior years from 2014 to 2015? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
           "gold": "10",
           "steps": [
             "(14) - (4)"
@@ -5960,7 +5880,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\ndecember 31, | 2016 | 2015 | 2014\nbalance at beginning of year | $ 18 | $ 7 | $ 8\nadditions for tax positions of the current year | 12 | - | -\nadditions for tax positions of prior years | - | 14 | 5\nreductions for tax positions of prior years | - | -2 ( 2 ) | -3 ( 3 )\nsettlements with tax authorities | -1 ( 1 ) | - | -1 ( 1 )\nexpiration of the statute of limitations | -1 ( 1 ) | -1 ( 1 ) | -\nforeign currency translation | - | - | -1 ( 1 )\nbalance at end of year | $ 28 | $ 18 | $ 7\n\nconsidering the years 2014-2015 , what was the increase in the additions for tax positions of prior years , in dollars? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\ndecember 31, | 2016 | 2015 | 2014\nbalance at beginning of year | $ 18 | $ 7 | $ 8\nadditions for tax positions of the current year | 12 | - | -\nadditions for tax positions of prior years | - | 14 | 5\nreductions for tax positions of prior years | - | -2 ( 2 ) | -3 ( 3 )\nsettlements with tax authorities | -1 ( 1 ) | - | -1 ( 1 )\nexpiration of the statute of limitations | -1 ( 1 ) | -1 ( 1 ) | -\nforeign currency translation | - | - | -1 ( 1 )\nbalance at end of year | $ 28 | $ 18 | $ 7\n\nUsing the displayed figures, what was the increase in additions for tax positions of prior years from 2014 to 2015? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
           "gold": "9",
           "steps": [
             "(14) - (5)"
@@ -5973,7 +5893,8 @@
           "gold": "8",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "C/2010/page_69.pdf-1",
@@ -6150,7 +6071,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\ncash and cash equivalents | $ 349615\nshort-term investments | 30906\nmerchandise inventories | 1368130\nincome taxes receivable | 40199\ndeferred income taxes | 57176\nprepaid expenses and other current assets | 63204\nproperty and equipment net | 1301119\ngoodwill | 4338589\nintangible assets | 1396612\nother assets net | 66537\ncurrent portion of long-term obligations | -7088 ( 7088 )\naccounts payable | -585518 ( 585518 )\naccrued expenses and other | -306394 ( 306394 )\nincome taxes payable | -84 ( 84 )\nlong-term obligations | -267927 ( 267927 )\ndeferred income taxes | -540675 ( 540675 )\nother liabilities | -208710 ( 208710 )\ntotal purchase price assigned | $ 7095691\n\nhow much of the purchase price was allocated to intangibles? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\ncash and cash equivalents | $ 349615\nshort-term investments | 30906\nmerchandise inventories | 1368130\nincome taxes receivable | 40199\ndeferred income taxes | 57176\nprepaid expenses and other current assets | 63204\nproperty and equipment net | 1301119\ngoodwill | 4338589\nintangible assets | 1396612\nother assets net | 66537\ncurrent portion of long-term obligations | -7088 ( 7088 )\naccounts payable | -585518 ( 585518 )\naccrued expenses and other | -306394 ( 306394 )\nincome taxes payable | -84 ( 84 )\nlong-term obligations | -267927 ( 267927 )\ndeferred income taxes | -540675 ( 540675 )\nother liabilities | -208710 ( 208710 )\ntotal purchase price assigned | $ 7095691\n\nHow much of the purchase price was allocated to goodwill and the separately listed intangible assets combined? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
           "gold": "5735201",
           "steps": [
             "(4338589) + (1396612)"
@@ -6166,7 +6087,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\ncash and cash equivalents | $ 349615\nshort-term investments | 30906\nmerchandise inventories | 1368130\nincome taxes receivable | 40199\ndeferred income taxes | 57176\nprepaid expenses and other current assets | 63204\nproperty and equipment net | 1301119\ngoodwill | 4338589\nintangible assets | 1578172\nother assets net | 66537\ncurrent portion of long-term obligations | -7088 ( 7088 )\naccounts payable | -585518 ( 585518 )\naccrued expenses and other | -306394 ( 306394 )\nincome taxes payable | -84 ( 84 )\nlong-term obligations | -267927 ( 267927 )\ndeferred income taxes | -540675 ( 540675 )\nother liabilities | -208710 ( 208710 )\ntotal purchase price assigned | $ 7095691\n\nhow much of the purchase price was allocated to intangibles? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\ncash and cash equivalents | $ 349615\nshort-term investments | 30906\nmerchandise inventories | 1368130\nincome taxes receivable | 40199\ndeferred income taxes | 57176\nprepaid expenses and other current assets | 63204\nproperty and equipment net | 1301119\ngoodwill | 4338589\nintangible assets | 1578172\nother assets net | 66537\ncurrent portion of long-term obligations | -7088 ( 7088 )\naccounts payable | -585518 ( 585518 )\naccrued expenses and other | -306394 ( 306394 )\nincome taxes payable | -84 ( 84 )\nlong-term obligations | -267927 ( 267927 )\ndeferred income taxes | -540675 ( 540675 )\nother liabilities | -208710 ( 208710 )\ntotal purchase price assigned | $ 7095691\n\nHow much of the purchase price was allocated to goodwill and the separately listed intangible assets combined? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
           "gold": "5916761",
           "steps": [
             "(4338589) + (1578172)"
@@ -6179,7 +6100,8 @@
           "gold": "1301119",
           "steps": null
         }
-      ]
+      ],
+      "question_origin": "constructed after operand and wording review"
     },
     {
       "id": "PNC/2017/page_168.pdf-1",
@@ -6511,7 +6433,7 @@
         {
           "edition": 0,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | 2011 | 2012 | 2013 | 2014 | 2015 | 2016\njkhy | 100.00 | 116.62 | 161.33 | 206.53 | 228.24 | 312.11\npeer group | 100.00 | 107.65 | 126.89 | 174.28 | 219.46 | 251.24\ns&p 500 | 100.00 | 105.45 | 127.17 | 158.46 | 170.22 | 177.02\n\nwhat was the percentage performance growth in the 5 year cumulative total return of peer group from 2014 to 2016 Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | 2011 | 2012 | 2013 | 2014 | 2015 | 2016\njkhy | 100.00 | 116.62 | 161.33 | 206.53 | 228.24 | 312.11\npeer group | 100.00 | 107.65 | 126.89 | 174.28 | 219.46 | 251.24\ns&p 500 | 100.00 | 105.45 | 127.17 | 158.46 | 170.22 | 177.02\n\nWhat was the percentage growth in the peer group index from 2014 to 2015? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "25.92380078035345",
           "steps": [
             "(219.46) - (174.28)",
@@ -6529,7 +6451,7 @@
         {
           "edition": 1,
           "query": 0,
-          "prompt": "Use this what-if exhibit as printed.\n | 2011 | 2012 | 2013 | 2014 | 2015 | 2016\njkhy | 100.00 | 116.62 | 161.33 | 206.53 | 228.24 | 312.11\npeer group | 100.00 | 107.65 | 126.89 | 174.28 | 190.93 | 251.24\ns&p 500 | 100.00 | 105.45 | 127.17 | 158.46 | 170.22 | 177.02\n\nwhat was the percentage performance growth in the 5 year cumulative total return of peer group from 2014 to 2016 Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+          "prompt": "Use this what-if exhibit as printed.\n | 2011 | 2012 | 2013 | 2014 | 2015 | 2016\njkhy | 100.00 | 116.62 | 161.33 | 206.53 | 228.24 | 312.11\npeer group | 100.00 | 107.65 | 126.89 | 174.28 | 190.93 | 251.24\ns&p 500 | 100.00 | 105.45 | 127.17 | 158.46 | 170.22 | 177.02\n\nWhat was the percentage growth in the peer group index from 2014 to 2015? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
           "gold": "9.553591921046592",
           "steps": [
             "(190.93) - (174.28)",
@@ -6542,6 +6464,106 @@
           "query": 1,
           "prompt": "Use this what-if exhibit as printed.\n | 2011 | 2012 | 2013 | 2014 | 2015 | 2016\njkhy | 100.00 | 116.62 | 161.33 | 206.53 | 228.24 | 312.11\npeer group | 100.00 | 107.65 | 126.89 | 174.28 | 190.93 | 251.24\ns&p 500 | 100.00 | 105.45 | 127.17 | 158.46 | 170.22 | 177.02\n\nWhat number appears in row \"s&p 500\" under \"2014\"?",
           "gold": "158.46",
+          "steps": null
+        }
+      ],
+      "question_origin": "constructed after operand and wording review"
+    },
+    {
+      "id": "V/2009/page_89.pdf-2",
+      "report": "V/2009",
+      "company": "V",
+      "expert_program": "subtract(18413, 10295)",
+      "publisher_answer": "8118",
+      "edit": {
+        "cell": [
+          7,
+          1
+        ],
+        "before": "10295",
+        "after": "11633"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this what-if exhibit as printed.\n | in millions\ntangible assets and liabilities | \ncurrent assets | $ 1733\nnon-current assets | 1122\ncurrent liabilities | -1194 ( 1194 )\nnon-current liabilities | -4426 ( 4426 )\nintangible assets | 10883\ngoodwill | 10295\nnet assets acquired | $ 18413\n\nIn millions, what is the printed value of net assets acquired after excluding goodwill? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "8118",
+          "steps": [
+            "(18413) - (10295)"
+          ]
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this what-if exhibit as printed.\n | in millions\ntangible assets and liabilities | \ncurrent assets | $ 1733\nnon-current assets | 1122\ncurrent liabilities | -1194 ( 1194 )\nnon-current liabilities | -4426 ( 4426 )\nintangible assets | 10883\ngoodwill | 10295\nnet assets acquired | $ 18413\n\nWhat number appears in row \"non-current assets\" under \"in millions\"?",
+          "gold": "1122",
+          "steps": null
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this what-if exhibit as printed.\n | in millions\ntangible assets and liabilities | \ncurrent assets | $ 1733\nnon-current assets | 1122\ncurrent liabilities | -1194 ( 1194 )\nnon-current liabilities | -4426 ( 4426 )\nintangible assets | 10883\ngoodwill | 11633\nnet assets acquired | $ 18413\n\nIn millions, what is the printed value of net assets acquired after excluding goodwill? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "6780",
+          "steps": [
+            "(18413) - (11633)"
+          ]
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this what-if exhibit as printed.\n | in millions\ntangible assets and liabilities | \ncurrent assets | $ 1733\nnon-current assets | 1122\ncurrent liabilities | -1194 ( 1194 )\nnon-current liabilities | -4426 ( 4426 )\nintangible assets | 10883\ngoodwill | 11633\nnet assets acquired | $ 18413\n\nWhat number appears in row \"non-current assets\" under \"in millions\"?",
+          "gold": "1122",
+          "steps": null
+        }
+      ],
+      "question_origin": "constructed after operand and wording review"
+    },
+    {
+      "id": "PNC/2008/page_32.pdf-2",
+      "report": "PNC/2008",
+      "company": "PNC",
+      "expert_program": "subtract(3823, 2915)",
+      "publisher_answer": "908",
+      "edit": {
+        "cell": [
+          1,
+          1
+        ],
+        "before": "3823",
+        "after": "3326"
+      },
+      "forks": [
+        {
+          "edition": 0,
+          "query": 0,
+          "prompt": "Use this what-if exhibit as printed.\nyear ended december 31 dollars in millions | 2008 | 2007\nnet interest income | $ 3823 | $ 2915\nnet interest margin | 3.37% ( 3.37 % ) | 3.00% ( 3.00 % )\n\nbetween 2008 and 2007 , what was the change in net interest income in millions? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "908",
+          "steps": [
+            "(3823) - (2915)"
+          ]
+        },
+        {
+          "edition": 0,
+          "query": 1,
+          "prompt": "Use this what-if exhibit as printed.\nyear ended december 31 dollars in millions | 2008 | 2007\nnet interest income | $ 3823 | $ 2915\nnet interest margin | 3.37% ( 3.37 % ) | 3.00% ( 3.00 % )\n\nWhat number appears in row \"net interest income\" under \"2007\"?",
+          "gold": "2915",
+          "steps": null
+        },
+        {
+          "edition": 1,
+          "query": 0,
+          "prompt": "Use this what-if exhibit as printed.\nyear ended december 31 dollars in millions | 2008 | 2007\nnet interest income | $ 3326 | $ 2915\nnet interest margin | 3.37% ( 3.37 % ) | 3.00% ( 3.00 % )\n\nbetween 2008 and 2007 , what was the change in net interest income in millions? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "gold": "411",
+          "steps": [
+            "(3326) - (2915)"
+          ]
+        },
+        {
+          "edition": 1,
+          "query": 1,
+          "prompt": "Use this what-if exhibit as printed.\nyear ended december 31 dollars in millions | 2008 | 2007\nnet interest income | $ 3326 | $ 2915\nnet interest margin | 3.37% ( 3.37 % ) | 3.00% ( 3.00 % )\n\nWhat number appears in row \"net interest income\" under \"2007\"?",
+          "gold": "2915",
           "steps": null
         }
       ]

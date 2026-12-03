@@ -1,13 +1,14 @@
 {
-  "design": "9bbca20fff6a08350ced89f255e7fe41a509c2a95ad2b10da05f867726a75678",
-  "training": "6bcefed0c640d4b1fa0fa4eec39e075f5978f0fe298a40dc8ae0a2b72b0f95af",
-  "evaluation": "db430eaf4f611e8153b71340ad41d17dd28e0aa0cebc1300927154a3cbe06397",
-  "requests": "802b5196bcf224c0ea3589722b339422071aafd5887d005a49689f5a9dfe06af",
-  "training_worlds": "247b2f6a62cc7a65fff19ce434276af04a528bee1756491d6f7cf782a78e5922",
+  "design": "3634d30cd7d455a44824b0aa4c581745f31dddcaf4b905bbc63dc518a6f80f03",
+  "training": "3a51910d4c662951c2b7d615bae0fd9416106070c94ce606a9239526b61a8b3d",
+  "evaluation": "063fe1e3432a7c779df158557ea7de64bfbdd3f2673e9e1eb77e7616c6cdc5d7",
+  "requests": "abb89b9edc0d4ab4a6e45abfd21f589c41378b98393f5dd6f2311c5ce41ba90b",
+  "training_worlds": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
   "sources": {
     "data/research_external/gsm-train.jsonl": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
     "data/research_external/finqa/train.json": "49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6",
-    "data/generalist/trajectory.jsonl": "f11f3d8a40798963f143089eb5f9f9317b33c39eddee8ba57eaa6503dac6b4bb"
+    "data/generalist/trajectory.jsonl": "f11f3d8a40798963f143089eb5f9f9317b33c39eddee8ba57eaa6503dac6b4bb",
+    "research/diagnostics/generalist/calculator-question-review.json": "71b383fb5fa4cd9167692da13f185297c41dcbd4df2fa32dc8da3415241ba8d9"
   },
   "protected": {
     "data/generalist/development.json": "04b599672b39ea1c9546687f377d1c468b4840fc3e84d5f77014515dd0b4d62b",
@@ -171,7 +172,6 @@
     "INTC",
     "JKHY",
     "K",
-    "KIM",
     "KMI",
     "LLY",
     "MAR",
@@ -262,11 +262,55 @@
     "ZBH"
   ],
   "eligible_report_pages": 410,
+  "reviewed_rewrites": [
+    "AAP/2006/page_85.pdf-2",
+    "AAP/2013/page_68.pdf-2",
+    "ABMD/2006/page_62.pdf-1",
+    "ADBE/2009/page_98.pdf-2",
+    "AON/2015/page_50.pdf-3",
+    "APTV/2013/page_48.pdf-2",
+    "BDX/2017/page_32.pdf-1",
+    "CE/2010/page_134.pdf-2",
+    "DG/2009/page_87.pdf-2",
+    "ETR/2003/page_96.pdf-2",
+    "EXPD/2018/page_27.pdf-3",
+    "FITB/2013/page_84.pdf-2",
+    "FRT/2011/page_115.pdf-1",
+    "GPN/2010/page_92.pdf-3",
+    "HII/2011/page_52.pdf-1",
+    "HWM/2016/page_119.pdf-2",
+    "ILMN/2017/page_23.pdf-2",
+    "INTC/2013/page_50.pdf-4",
+    "INTC/2018/page_50.pdf-2",
+    "IP/2015/page_51.pdf-1",
+    "JKHY/2009/page_28.pdf-3",
+    "JKHY/2015/page_20.pdf-2",
+    "JKHY/2016/page_25.pdf-1",
+    "KMI/2018/page_14.pdf-2",
+    "L/2008/page_120.pdf-1",
+    "MA/2009/page_123.pdf-4",
+    "MAA/2017/page_18.pdf-1",
+    "MKTX/2014/page_39.pdf-2",
+    "MMM/2012/page_105.pdf-1",
+    "PNC/2007/page_107.pdf-1",
+    "PNC/2018/page_45.pdf-5",
+    "REGN/2010/page_72.pdf-1",
+    "SLB/2006/page_82.pdf-3",
+    "SLG/2009/page_99.pdf-2",
+    "V/2009/page_89.pdf-2",
+    "V/2013/page_116.pdf-2",
+    "VLO/2013/page_24.pdf-1",
+    "WRK/2018/page_39.pdf-5"
+  ],
+  "excluded_source_questions": [
+    "AMAT/2012/page_35.pdf-2",
+    "KIM/2010/page_94.pdf-2"
+  ],
   "school_source_hashes_in_prior_fit_pools": 0,
-  "input_tokens": 336130,
+  "input_tokens": 334668,
   "target_tokens": {
-    "scalar": 392173,
-    "program": 409879
+    "scalar": 392105,
+    "program": 409783
   },
   "rejections": {
     "Expert program and human numeric answer disagree": 98,
