@@ -45,3 +45,7 @@ Resume the second stage with the following commands. Teacher targets are stored 
 .venv/bin/python -m scripts.generalist_content distilled-12031-1024 development
 .venv/bin/python -m scripts.generalist_compare distilled-12031-1024 development
 ```
+
+## Four times the original exposure
+
+After 3,072 examples and 1,536 updates, the first lineage had seen 552,481 input tokens and 131,371 supervised targets. Training took 1,098.48 optimizer seconds cumulatively. Exact delivery fell from 86/224 to 81/224 on the same requests. Thirteen answers improved and 18 previously correct answers failed. The inventory-change question from the Zimmer report now received the correct 270.1 million answer. Net school mathematics fell from four correct to two. At 107.37 batch seconds the release remained faster than Base's 280.16 seconds. The paired exact gain over Base was 27.68 points (95% interval 21.88 to 33.04), and the content screen gave 15.63 points (9.38 to 21.43). More exposure to this unchanged mixture failed to repair the weakest domains. The next fit adds verified numerical operands, broader explanatory supervision, and soft targets. [Paired comparison](measurements/generalist/comparison/development/thinking/seed-12031-3072.json) · [Portable weights and training identity](../adapters/generalist/seed-12031-3072.json) · [Verified optimizer generations and resume command](measurements/generalist/recovery/12031-3072.json)

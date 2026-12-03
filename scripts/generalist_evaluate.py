@@ -3,6 +3,7 @@
 import argparse
 from dataclasses import asdict
 import time
+from pathlib import Path
 
 import mlx.core as mx
 from mlx_lm.generate import batch_generate
@@ -25,6 +26,26 @@ def serving_arm(name):
     return (None if key == "base" else RELEASE / (key + ".safetensors")), bits
 
 
+def load_arm(name):
+    if name == "instruct-q4":
+        from scripts.procedure_panel import Reader
+
+        reader = Reader("instruct-4bit")
+        pin = read(Path("research/experiments/projected-distillation-01.json"))[
+            "teacher"
+        ]
+        if reader.identity.split("/")[-2] != pin["sha256"]:
+            raise ValueError("Instruction comparator differs from the frozen tutor")
+        mx.eval(reader.text.parameters())
+        return reader.text, reader.tok, pin["sha256"], 4, False
+    release, bits = serving_arm(name)
+    model, tok = load_native(candidate=release is not None, weights=release, bits=bits)
+    identity = (
+        digest(release) if release else "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68"
+    )
+    return model, tok, identity, bits, release is not None
+
+
 def run(arm, split, width=8, protocol="thinking"):
     pin = (
         read(ROOT / (split + ".json"))
@@ -35,23 +56,16 @@ def run(arm, split, width=8, protocol="thinking"):
     if digest(path) != pin["sha256"]:
         raise ValueError("cohort changed")
     rows = read(path)
-    release, bits = serving_arm(arm)
     root = OUT / "generation" / split / protocol / f"batch-{width}" / arm
     with worker(
         "eval", f"generate-{arm}-{split}-{protocol}-b{width}", root=OUT, budgets=BUDGET
     ) as guard:
         start = time.monotonic()
-        model, tok = load_native(
-            candidate=release is not None,
-            weights=release,
-            bits=bits,
-        )
+        model, tok, model_identity, bits, _ = load_arm(arm)
         tok.eos_token_ids = [tok.eos_token_id, tok.encode("<|im_end|>")[0]]
         load_seconds = time.monotonic() - start
         identity = dict(
-            model=digest(release)
-            if release
-            else "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+            model=model_identity,
             quantization="bf16" if bits is None else f"int{bits}/g64",
             cohort=pin["sha256"],
             protocol=protocol,

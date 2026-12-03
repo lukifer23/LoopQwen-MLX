@@ -9,11 +9,10 @@ import mlx.core as mx
 import mlx.nn as nn
 from mlx_lm.tokenizer_utils import load
 from loopqwen.episodic import project
-from loopqwen.generalist import load_native
 from loopqwen.io import digest, read, save
 from loopqwen.model_loader import local_snapshot
 from scripts.generalist_fit import BUDGET
-from scripts.generalist_evaluate import serving_arm
+from scripts.generalist_evaluate import load_arm
 from scripts.generalist_material import DATA, EXT, OUT, ROOT
 from scripts.middle_depth_budget import worker
 
@@ -85,13 +84,8 @@ def run(arm):
     data = DATA / "retention.json"
     if digest(data) != read(ROOT / "retention.json")["sha256"]:
         raise ValueError(data)
-    release, bits = serving_arm(arm)
     with worker("eval", "retention-" + arm, root=OUT, budgets=BUDGET) as guard:
-        model, _ = load_native(
-            candidate=release is not None,
-            weights=release,
-            bits=bits,
-        )
+        model, _, identity, bits, recurrent = load_arm(arm)
         results = []
         for row in read(data):
             scores = []
@@ -100,8 +94,8 @@ def run(arm):
             width = max(map(len, seq))
             begin = time.monotonic()
             x = mx.array([s + [0] * (width - len(s)) for s in seq])
-            h = model.hidden(x) if release else model.model(x)
-            head = model.text if release else model
+            h = model.hidden(x) if recurrent else model.model(x)
+            head = model.text if recurrent else model
             for i, (p, a) in enumerate(zip(contexts, row["answers"], strict=True)):
                 logits = project(head, h[i, len(p) - 1 : len(p) - 1 + len(a)]).astype(
                     mx.float32
@@ -139,7 +133,10 @@ def run(arm):
                 if "correct" not in rs[0]
                 else None,
             )
-        save(OUT / "retention" / (arm + ".json"), dict(summary=summary, rows=results))
+        save(
+            OUT / "retention" / (arm + ".json"),
+            dict(weights=identity, bits=bits or 16, summary=summary, rows=results),
+        )
         print(arm, summary, flush=True)
 
 
