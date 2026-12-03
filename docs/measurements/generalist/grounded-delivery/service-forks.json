@@ -1,0 +1,1202 @@
+[
+  {
+    "group": "51fe22a677e115f82997",
+    "source_ids": [
+      "sgd/88_00112/5",
+      "sgd/74_00047/3"
+    ],
+    "method": "GetEventDates",
+    "records": [
+      "{\"offers\":[{\"city\":\"San Francisco\",\"date\":\"2019-03-02\",\"event_name\":\"Thee Oh Sees\",\"time\":\"17:30\",\"venue\":\"The Chapel\",\"venue_address\":\"777 Valencia Street\"},{\"city\":\"San Francisco\",\"date\":\"2019-03-01\",\"event_name\":\"Cher\",\"time\":\"17:00\",\"venue\":\"Chase Center Experience\",\"venue_address\":\"500 Terry A Francois Boulevard Suite 73\"}],\"service\":\"GetEventDates\"}",
+      "{\"offers\":[{\"city\":\"San Francisco\",\"date\":\"2019-03-02\",\"event_name\":\"Thee Oh Sees\",\"time\":\"17:30\",\"venue\":\"Chase Center Experience\",\"venue_address\":\"777 Valencia Street\"},{\"city\":\"San Francisco\",\"date\":\"2019-03-01\",\"event_name\":\"Cher\",\"time\":\"17:00\",\"venue\":\"Chase Center Experience\",\"venue_address\":\"500 Terry A Francois Boulevard Suite 73\"}],\"service\":\"GetEventDates\"}"
+    ],
+    "document_sha256": [
+      "1297bbe7f13bbb6388cf89c51165898bb8f4939bc2ba8869d6643824cf97c97f",
+      "92aac31e86f738f1e171e2aca257002179894a696563306fce4fe4bc943ac19f"
+    ],
+    "key": "event_name",
+    "field": "venue",
+    "identities": [
+      "Thee Oh Sees",
+      "Cher"
+    ],
+    "edited_fork": 0,
+    "collision_after_edit": true,
+    "gold": {
+      "51fe22a677e115f82997/0/0": "The Chapel",
+      "51fe22a677e115f82997/0/1": "Chase Center Experience",
+      "51fe22a677e115f82997/1/0": "Chase Center Experience",
+      "51fe22a677e115f82997/1/1": "Chase Center Experience"
+    },
+    "shortcuts": {
+      "first": {
+        "51fe22a677e115f82997/0/0": true,
+        "51fe22a677e115f82997/0/1": false,
+        "51fe22a677e115f82997/1/0": true,
+        "51fe22a677e115f82997/1/1": true
+      },
+      "last": {
+        "51fe22a677e115f82997/0/0": false,
+        "51fe22a677e115f82997/0/1": true,
+        "51fe22a677e115f82997/1/0": true,
+        "51fe22a677e115f82997/1/1": true
+      },
+      "stale": {
+        "51fe22a677e115f82997/0/0": true,
+        "51fe22a677e115f82997/0/1": true,
+        "51fe22a677e115f82997/1/0": false,
+        "51fe22a677e115f82997/1/1": true
+      }
+    }
+  },
+  {
+    "group": "bc8f4f8937dca1a2dab5",
+    "source_ids": [
+      "sgd/117_00105/3",
+      "sgd/23_00066/5"
+    ],
+    "method": "GetCarsAvailable",
+    "records": [
+      "{\"offers\":[{\"car_name\":\"Altima\",\"dropoff_date\":\"2019-03-10\",\"pickup_city\":\"Philadelphia\",\"pickup_date\":\"2019-03-07\",\"pickup_location\":\"30th Street Station\",\"pickup_time\":\"15:30\",\"total_price\":\"87\",\"type\":\"Standard\"},{\"car_name\":\"Accord\",\"dropoff_date\":\"2019-03-07\",\"pickup_city\":\"Washington\",\"pickup_date\":\"2019-03-05\",\"pickup_location\":\"Union Station\",\"pickup_time\":\"16:30\",\"total_price\":\"70\",\"type\":\"Standard\"}],\"service\":\"GetCarsAvailable\"}",
+      "{\"offers\":[{\"car_name\":\"Altima\",\"dropoff_date\":\"2019-03-10\",\"pickup_city\":\"Philadelphia\",\"pickup_date\":\"2019-03-07\",\"pickup_location\":\"30th Street Station\",\"pickup_time\":\"15:30\",\"total_price\":\"87\",\"type\":\"Standard\"},{\"car_name\":\"Accord\",\"dropoff_date\":\"2019-03-07\",\"pickup_city\":\"Washington\",\"pickup_date\":\"2019-03-05\",\"pickup_location\":\"Dulles International Airport\",\"pickup_time\":\"16:30\",\"total_price\":\"70\",\"type\":\"Standard\"}],\"service\":\"GetCarsAvailable\"}"
+    ],
+    "document_sha256": [
+      "fda230cae21de6177304cd9aa4c8476fa70da4a8689b01c7e23f6d78dca45569",
+      "0399283a83300835b5707c187642d2b33867b2e3b2d94318a728af1a7e394499"
+    ],
+    "key": "car_name",
+    "field": "pickup_location",
+    "identities": [
+      "Altima",
+      "Accord"
+    ],
+    "edited_fork": 1,
+    "collision_after_edit": false,
+    "gold": {
+      "bc8f4f8937dca1a2dab5/0/0": "30th Street Station",
+      "bc8f4f8937dca1a2dab5/0/1": "Union Station",
+      "bc8f4f8937dca1a2dab5/1/0": "30th Street Station",
+      "bc8f4f8937dca1a2dab5/1/1": "Dulles International Airport"
+    },
+    "shortcuts": {
+      "first": {
+        "bc8f4f8937dca1a2dab5/0/0": true,
+        "bc8f4f8937dca1a2dab5/0/1": false,
+        "bc8f4f8937dca1a2dab5/1/0": true,
+        "bc8f4f8937dca1a2dab5/1/1": false
+      },
+      "last": {
+        "bc8f4f8937dca1a2dab5/0/0": false,
+        "bc8f4f8937dca1a2dab5/0/1": true,
+        "bc8f4f8937dca1a2dab5/1/0": false,
+        "bc8f4f8937dca1a2dab5/1/1": true
+      },
+      "stale": {
+        "bc8f4f8937dca1a2dab5/0/0": true,
+        "bc8f4f8937dca1a2dab5/0/1": true,
+        "bc8f4f8937dca1a2dab5/1/0": true,
+        "bc8f4f8937dca1a2dab5/1/1": false
+      }
+    }
+  },
+  {
+    "group": "9535245d8ea9bc5c73b4",
+    "source_ids": [
+      "sgd/1_00117/3",
+      "sgd/116_00087/3"
+    ],
+    "method": "FindRestaurants",
+    "records": [
+      "{\"offers\":[{\"city\":\"Palo Alto\",\"cuisine\":\"Breakfast\",\"has_live_music\":\"False\",\"phone_number\":\"650-323-1815\",\"price_range\":\"moderate\",\"restaurant_name\":\"Bistro Maxine\",\"serves_alcohol\":\"True\",\"street_address\":\"548 Ramona Street\"},{\"city\":\"Fremont\",\"cuisine\":\"Seafood\",\"has_live_music\":\"False\",\"phone_number\":\"510-797-3474\",\"price_range\":\"moderate\",\"restaurant_name\":\"Aniki's Sushi\",\"serves_alcohol\":\"True\",\"street_address\":\"3810 Mowry Avenue\"}],\"service\":\"FindRestaurants\"}",
+      "{\"offers\":[{\"city\":\"Palo Alto\",\"cuisine\":\"Breakfast\",\"has_live_music\":\"False\",\"phone_number\":\"650-323-1815\",\"price_range\":\"moderate\",\"restaurant_name\":\"Bistro Maxine\",\"serves_alcohol\":\"True\",\"street_address\":\"548 Ramona Street\"},{\"city\":\"Fremont\",\"cuisine\":\"Seafood\",\"has_live_music\":\"False\",\"phone_number\":\"510-797-3474\",\"price_range\":\"moderate\",\"restaurant_name\":\"Cut The Crab\",\"serves_alcohol\":\"True\",\"street_address\":\"3810 Mowry Avenue\"}],\"service\":\"FindRestaurants\"}"
+    ],
+    "document_sha256": [
+      "214bbd3b79b9652c831eb076e514f1738bf557c7686c1d1177fa0a6bfeabd8f0",
+      "77fe17bb7646910d905086f4ed6681318738d923acb49a84a557ef20a7d54e5e"
+    ],
+    "key": "city",
+    "field": "restaurant_name",
+    "identities": [
+      "Fremont",
+      "Palo Alto"
+    ],
+    "edited_fork": 0,
+    "collision_after_edit": false,
+    "gold": {
+      "9535245d8ea9bc5c73b4/0/0": "Aniki's Sushi",
+      "9535245d8ea9bc5c73b4/0/1": "Bistro Maxine",
+      "9535245d8ea9bc5c73b4/1/0": "Cut The Crab",
+      "9535245d8ea9bc5c73b4/1/1": "Bistro Maxine"
+    },
+    "shortcuts": {
+      "first": {
+        "9535245d8ea9bc5c73b4/0/0": false,
+        "9535245d8ea9bc5c73b4/0/1": true,
+        "9535245d8ea9bc5c73b4/1/0": false,
+        "9535245d8ea9bc5c73b4/1/1": true
+      },
+      "last": {
+        "9535245d8ea9bc5c73b4/0/0": true,
+        "9535245d8ea9bc5c73b4/0/1": false,
+        "9535245d8ea9bc5c73b4/1/0": true,
+        "9535245d8ea9bc5c73b4/1/1": false
+      },
+      "stale": {
+        "9535245d8ea9bc5c73b4/0/0": true,
+        "9535245d8ea9bc5c73b4/0/1": true,
+        "9535245d8ea9bc5c73b4/1/0": false,
+        "9535245d8ea9bc5c73b4/1/1": true
+      }
+    }
+  },
+  {
+    "group": "601d040ed0ad06ea4baa",
+    "source_ids": [
+      "sgd/10_00113/3",
+      "sgd/104_00040/3"
+    ],
+    "method": "FindEvents",
+    "records": [
+      "{\"offers\":[{\"category\":\"Basketball\",\"city\":\"Seattle\",\"date\":\"2019-03-14\",\"event_name\":\"Huskies Vs Cougars\",\"event_type\":\"Sports\",\"time\":\"18:30\",\"venue\":\"Husky Stadium\",\"venue_address\":\"3800 Montlake Boulevard Northeast\"},{\"category\":\"Hip Hop\",\"city\":\"Philadelphia\",\"date\":\"2019-03-01\",\"event_name\":\"Blueface\",\"event_type\":\"Music\",\"time\":\"17:00\",\"venue\":\"The Fillmore Philadelphia\",\"venue_address\":\"29 East Allen Street\"}],\"service\":\"FindEvents\"}",
+      "{\"offers\":[{\"category\":\"Basketball\",\"city\":\"Seattle\",\"date\":\"2019-03-14\",\"event_name\":\"Huskies Vs Cougars\",\"event_type\":\"Sports\",\"time\":\"18:30\",\"venue\":\"CenturyLink Field\",\"venue_address\":\"3800 Montlake Boulevard Northeast\"},{\"category\":\"Hip Hop\",\"city\":\"Philadelphia\",\"date\":\"2019-03-01\",\"event_name\":\"Blueface\",\"event_type\":\"Music\",\"time\":\"17:00\",\"venue\":\"The Fillmore Philadelphia\",\"venue_address\":\"29 East Allen Street\"}],\"service\":\"FindEvents\"}"
+    ],
+    "document_sha256": [
+      "c13476393bc8cdbaa4c7ca707153c77a60e699df7b06706fe7ec1883dd5e5afe",
+      "530bc7654d16fbb2063fd4cb8a41f720fd81f5c635343f28a8b9c29d44af4c95"
+    ],
+    "key": "event_name",
+    "field": "venue",
+    "identities": [
+      "Blueface",
+      "Huskies Vs Cougars"
+    ],
+    "edited_fork": 1,
+    "collision_after_edit": false,
+    "gold": {
+      "601d040ed0ad06ea4baa/0/0": "The Fillmore Philadelphia",
+      "601d040ed0ad06ea4baa/0/1": "Husky Stadium",
+      "601d040ed0ad06ea4baa/1/0": "The Fillmore Philadelphia",
+      "601d040ed0ad06ea4baa/1/1": "CenturyLink Field"
+    },
+    "shortcuts": {
+      "first": {
+        "601d040ed0ad06ea4baa/0/0": false,
+        "601d040ed0ad06ea4baa/0/1": true,
+        "601d040ed0ad06ea4baa/1/0": false,
+        "601d040ed0ad06ea4baa/1/1": true
+      },
+      "last": {
+        "601d040ed0ad06ea4baa/0/0": true,
+        "601d040ed0ad06ea4baa/0/1": false,
+        "601d040ed0ad06ea4baa/1/0": true,
+        "601d040ed0ad06ea4baa/1/1": false
+      },
+      "stale": {
+        "601d040ed0ad06ea4baa/0/0": true,
+        "601d040ed0ad06ea4baa/0/1": true,
+        "601d040ed0ad06ea4baa/1/0": true,
+        "601d040ed0ad06ea4baa/1/1": false
+      }
+    }
+  },
+  {
+    "group": "fda7a4509b29c879ac36",
+    "source_ids": [
+      "sgd/69_00067/1",
+      "sgd/91_00110/3"
+    ],
+    "method": "FindAttractions",
+    "records": [
+      "{\"offers\":[{\"attraction_name\":\"Alcatraz\",\"category\":\"Historical Landmark\",\"free_entry\":\"False\",\"good_for_kids\":\"False\",\"location\":\"San Francisco\",\"phone_number\":\"415-561-4900\"},{\"attraction_name\":\"Astoria Park\",\"category\":\"Park\",\"free_entry\":\"False\",\"good_for_kids\":\"True\",\"location\":\"New York\",\"phone_number\":\"212-639-9675\"}],\"service\":\"FindAttractions\"}",
+      "{\"offers\":[{\"attraction_name\":\"Alcatraz\",\"category\":\"Museum\",\"free_entry\":\"False\",\"good_for_kids\":\"False\",\"location\":\"San Francisco\",\"phone_number\":\"415-561-4900\"},{\"attraction_name\":\"Astoria Park\",\"category\":\"Park\",\"free_entry\":\"False\",\"good_for_kids\":\"True\",\"location\":\"New York\",\"phone_number\":\"212-639-9675\"}],\"service\":\"FindAttractions\"}"
+    ],
+    "document_sha256": [
+      "b536da26cad3f81e481ce873b34546d21265f516c3ed034961e4e1e95f1b8e79",
+      "374b93111ac7bc5ed0d54f4f340d8bc51f82971fae4836259dfb689fe7c29b1d"
+    ],
+    "key": "attraction_name",
+    "field": "category",
+    "identities": [
+      "Alcatraz",
+      "Astoria Park"
+    ],
+    "edited_fork": 0,
+    "collision_after_edit": false,
+    "gold": {
+      "fda7a4509b29c879ac36/0/0": "Historical Landmark",
+      "fda7a4509b29c879ac36/0/1": "Park",
+      "fda7a4509b29c879ac36/1/0": "Museum",
+      "fda7a4509b29c879ac36/1/1": "Park"
+    },
+    "shortcuts": {
+      "first": {
+        "fda7a4509b29c879ac36/0/0": true,
+        "fda7a4509b29c879ac36/0/1": false,
+        "fda7a4509b29c879ac36/1/0": true,
+        "fda7a4509b29c879ac36/1/1": false
+      },
+      "last": {
+        "fda7a4509b29c879ac36/0/0": false,
+        "fda7a4509b29c879ac36/0/1": true,
+        "fda7a4509b29c879ac36/1/0": false,
+        "fda7a4509b29c879ac36/1/1": true
+      },
+      "stale": {
+        "fda7a4509b29c879ac36/0/0": true,
+        "fda7a4509b29c879ac36/0/1": true,
+        "fda7a4509b29c879ac36/1/0": false,
+        "fda7a4509b29c879ac36/1/1": true
+      }
+    }
+  },
+  {
+    "group": "cb1c16356e9778568238",
+    "source_ids": [
+      "sgd/121_00083/3",
+      "sgd/72_00047/3"
+    ],
+    "method": "GetCarsAvailable",
+    "records": [
+      "{\"offers\":[{\"car_name\":\"Honda Accord\",\"car_type\":\"Standard\",\"dropoff_date\":\"2019-03-09\",\"pickup_city\":\"Portland\",\"pickup_date\":\"2019-03-03\",\"pickup_location\":\"PDX International Airport\",\"pickup_time\":\"12:30\",\"total_price\":\"204\"},{\"car_name\":\"Chevrolet Cruze\",\"car_type\":\"Standard\",\"dropoff_date\":\"2019-03-12\",\"pickup_city\":\"San Francisco\",\"pickup_date\":\"2019-03-10\",\"pickup_location\":\"SFO International Airport\",\"pickup_time\":\"16:30\",\"total_price\":\"58\"}],\"service\":\"GetCarsAvailable\"}",
+      "{\"offers\":[{\"car_name\":\"Honda Accord\",\"car_type\":\"Standard\",\"dropoff_date\":\"2019-03-09\",\"pickup_city\":\"Portland\",\"pickup_date\":\"2019-03-03\",\"pickup_location\":\"PDX International Airport\",\"pickup_time\":\"12:30\",\"total_price\":\"204\"},{\"car_name\":\"Chevrolet Cruze\",\"car_type\":\"Standard\",\"dropoff_date\":\"2019-03-12\",\"pickup_city\":\"San Francisco\",\"pickup_date\":\"2019-03-10\",\"pickup_location\":\"Portland Bus Station\",\"pickup_time\":\"16:30\",\"total_price\":\"58\"}],\"service\":\"GetCarsAvailable\"}"
+    ],
+    "document_sha256": [
+      "511b5afa1d4b050278fb7a3731cd7a513984495f78b7da6bb9420ca1ccb8c314",
+      "ca38d98a7976fc05347c9426dc34ec0db6025fd6c405e618fa074bf9092bb05c"
+    ],
+    "key": "car_name",
+    "field": "pickup_location",
+    "identities": [
+      "Honda Accord",
+      "Chevrolet Cruze"
+    ],
+    "edited_fork": 1,
+    "collision_after_edit": false,
+    "gold": {
+      "cb1c16356e9778568238/0/0": "PDX International Airport",
+      "cb1c16356e9778568238/0/1": "SFO International Airport",
+      "cb1c16356e9778568238/1/0": "PDX International Airport",
+      "cb1c16356e9778568238/1/1": "Portland Bus Station"
+    },
+    "shortcuts": {
+      "first": {
+        "cb1c16356e9778568238/0/0": true,
+        "cb1c16356e9778568238/0/1": false,
+        "cb1c16356e9778568238/1/0": true,
+        "cb1c16356e9778568238/1/1": false
+      },
+      "last": {
+        "cb1c16356e9778568238/0/0": false,
+        "cb1c16356e9778568238/0/1": true,
+        "cb1c16356e9778568238/1/0": false,
+        "cb1c16356e9778568238/1/1": true
+      },
+      "stale": {
+        "cb1c16356e9778568238/0/0": true,
+        "cb1c16356e9778568238/0/1": true,
+        "cb1c16356e9778568238/1/0": true,
+        "cb1c16356e9778568238/1/1": false
+      }
+    }
+  },
+  {
+    "group": "51c5b8a42ac5351972d5",
+    "source_ids": [
+      "sgd/49_00058/1",
+      "sgd/48_00024/3"
+    ],
+    "method": "GetWeather",
+    "records": [
+      "{\"offers\":[{\"city\":\"Paris\",\"date\":\"2019-03-14\",\"humidity\":\"30\",\"precipitation\":\"14\",\"temperature\":\"76\",\"wind\":\"8\"},{\"city\":\"Las Vegas\",\"date\":\"2019-03-11\",\"humidity\":\"19\",\"precipitation\":\"3\",\"temperature\":\"81\",\"wind\":\"10\"}],\"service\":\"GetWeather\"}",
+      "{\"offers\":[{\"city\":\"Paris\",\"date\":\"2019-03-14\",\"humidity\":\"30\",\"precipitation\":\"14\",\"temperature\":\"76\",\"wind\":\"8\"},{\"city\":\"Las Vegas\",\"date\":\"2019-03-11\",\"humidity\":\"19\",\"precipitation\":\"3\",\"temperature\":\"76\",\"wind\":\"10\"}],\"service\":\"GetWeather\"}"
+    ],
+    "document_sha256": [
+      "e795d4a2d70f19c6b59b074203778e88ac4acd01ca6e54d1ab0d33c07eb12eae",
+      "0fc72ef300eea9c84a2059fa71300c575e0a2a81513819b14a544c0a29774910"
+    ],
+    "key": "precipitation",
+    "field": "temperature",
+    "identities": [
+      "3",
+      "14"
+    ],
+    "edited_fork": 0,
+    "collision_after_edit": true,
+    "gold": {
+      "51c5b8a42ac5351972d5/0/0": "81",
+      "51c5b8a42ac5351972d5/0/1": "76",
+      "51c5b8a42ac5351972d5/1/0": "76",
+      "51c5b8a42ac5351972d5/1/1": "76"
+    },
+    "shortcuts": {
+      "first": {
+        "51c5b8a42ac5351972d5/0/0": false,
+        "51c5b8a42ac5351972d5/0/1": true,
+        "51c5b8a42ac5351972d5/1/0": true,
+        "51c5b8a42ac5351972d5/1/1": true
+      },
+      "last": {
+        "51c5b8a42ac5351972d5/0/0": true,
+        "51c5b8a42ac5351972d5/0/1": false,
+        "51c5b8a42ac5351972d5/1/0": true,
+        "51c5b8a42ac5351972d5/1/1": true
+      },
+      "stale": {
+        "51c5b8a42ac5351972d5/0/0": true,
+        "51c5b8a42ac5351972d5/0/1": true,
+        "51c5b8a42ac5351972d5/1/0": false,
+        "51c5b8a42ac5351972d5/1/1": true
+      }
+    }
+  },
+  {
+    "group": "1a24fe7c4ea205ec0875",
+    "source_ids": [
+      "sgd/113_00060/3",
+      "sgd/116_00005/5"
+    ],
+    "method": "FindRestaurants",
+    "records": [
+      "{\"offers\":[{\"city\":\"Half Moon Bay\",\"cuisine\":\"Indian\",\"has_live_music\":\"False\",\"phone_number\":\"650-712-7700\",\"price_range\":\"moderate\",\"restaurant_name\":\"India Beach\",\"serves_alcohol\":\"False\",\"street_address\":\"425 Avenue Alhambra\"},{\"city\":\"San Francisco\",\"cuisine\":\"Italian\",\"has_live_music\":\"False\",\"phone_number\":\"415-543-5100\",\"price_range\":\"moderate\",\"restaurant_name\":\"54 Mint Ristorante Italiano\",\"serves_alcohol\":\"True\",\"street_address\":\"16 Mint Plaza\"}],\"service\":\"FindRestaurants\"}",
+      "{\"offers\":[{\"city\":\"Half Moon Bay\",\"cuisine\":\"Indian\",\"has_live_music\":\"False\",\"phone_number\":\"650-712-7700\",\"price_range\":\"moderate\",\"restaurant_name\":\"A16\",\"serves_alcohol\":\"False\",\"street_address\":\"425 Avenue Alhambra\"},{\"city\":\"San Francisco\",\"cuisine\":\"Italian\",\"has_live_music\":\"False\",\"phone_number\":\"415-543-5100\",\"price_range\":\"moderate\",\"restaurant_name\":\"54 Mint Ristorante Italiano\",\"serves_alcohol\":\"True\",\"street_address\":\"16 Mint Plaza\"}],\"service\":\"FindRestaurants\"}"
+    ],
+    "document_sha256": [
+      "66fed7da8a4f63ac91388ca8df267c65cd8d7546416b69c7142e1a577ce91553",
+      "526d796696393822d7168112ee9b90bad4d49db1e6633abdbff38322ae080c3a"
+    ],
+    "key": "city",
+    "field": "restaurant_name",
+    "identities": [
+      "San Francisco",
+      "Half Moon Bay"
+    ],
+    "edited_fork": 1,
+    "collision_after_edit": false,
+    "gold": {
+      "1a24fe7c4ea205ec0875/0/0": "54 Mint Ristorante Italiano",
+      "1a24fe7c4ea205ec0875/0/1": "India Beach",
+      "1a24fe7c4ea205ec0875/1/0": "54 Mint Ristorante Italiano",
+      "1a24fe7c4ea205ec0875/1/1": "A16"
+    },
+    "shortcuts": {
+      "first": {
+        "1a24fe7c4ea205ec0875/0/0": false,
+        "1a24fe7c4ea205ec0875/0/1": true,
+        "1a24fe7c4ea205ec0875/1/0": false,
+        "1a24fe7c4ea205ec0875/1/1": true
+      },
+      "last": {
+        "1a24fe7c4ea205ec0875/0/0": true,
+        "1a24fe7c4ea205ec0875/0/1": false,
+        "1a24fe7c4ea205ec0875/1/0": true,
+        "1a24fe7c4ea205ec0875/1/1": false
+      },
+      "stale": {
+        "1a24fe7c4ea205ec0875/0/0": true,
+        "1a24fe7c4ea205ec0875/0/1": true,
+        "1a24fe7c4ea205ec0875/1/0": true,
+        "1a24fe7c4ea205ec0875/1/1": false
+      }
+    }
+  },
+  {
+    "group": "93d3292fc8ed847ba038",
+    "source_ids": [
+      "sgd/121_00001/3",
+      "sgd/119_00085/9"
+    ],
+    "method": "GetCarsAvailable",
+    "records": [
+      "{\"offers\":[{\"car_name\":\"Kia Forte\",\"car_type\":\"Compact\",\"dropoff_date\":\"2019-03-14\",\"pickup_city\":\"Sacramento\",\"pickup_date\":\"2019-03-08\",\"pickup_location\":\"SMF International Airport\",\"pickup_time\":\"13:00\",\"total_price\":\"156\"},{\"car_name\":\"Chevrolet Cruze\",\"car_type\":\"Standard\",\"dropoff_date\":\"2019-03-06\",\"pickup_city\":\"Concord\",\"pickup_date\":\"2019-03-04\",\"pickup_location\":\"Canterbury Village\",\"pickup_time\":\"14:00\",\"total_price\":\"72\"}],\"service\":\"GetCarsAvailable\"}",
+      "{\"offers\":[{\"car_name\":\"Kia Forte\",\"car_type\":\"Compact\",\"dropoff_date\":\"2019-03-14\",\"pickup_city\":\"Sacramento\",\"pickup_date\":\"2019-03-08\",\"pickup_location\":\"Clayton Valley\",\"pickup_time\":\"13:00\",\"total_price\":\"156\"},{\"car_name\":\"Chevrolet Cruze\",\"car_type\":\"Standard\",\"dropoff_date\":\"2019-03-06\",\"pickup_city\":\"Concord\",\"pickup_date\":\"2019-03-04\",\"pickup_location\":\"Canterbury Village\",\"pickup_time\":\"14:00\",\"total_price\":\"72\"}],\"service\":\"GetCarsAvailable\"}"
+    ],
+    "document_sha256": [
+      "84dbad257491905a25b4b9cc7bac1c45588fcdc949d5f4c61ecd36258cf7f624",
+      "739cb26d8245e26562c910fef6d1caacf6794ab57cfb6aa1b55ee7b7308f6d74"
+    ],
+    "key": "car_name",
+    "field": "pickup_location",
+    "identities": [
+      "Kia Forte",
+      "Chevrolet Cruze"
+    ],
+    "edited_fork": 0,
+    "collision_after_edit": false,
+    "gold": {
+      "93d3292fc8ed847ba038/0/0": "SMF International Airport",
+      "93d3292fc8ed847ba038/0/1": "Canterbury Village",
+      "93d3292fc8ed847ba038/1/0": "Clayton Valley",
+      "93d3292fc8ed847ba038/1/1": "Canterbury Village"
+    },
+    "shortcuts": {
+      "first": {
+        "93d3292fc8ed847ba038/0/0": true,
+        "93d3292fc8ed847ba038/0/1": false,
+        "93d3292fc8ed847ba038/1/0": true,
+        "93d3292fc8ed847ba038/1/1": false
+      },
+      "last": {
+        "93d3292fc8ed847ba038/0/0": false,
+        "93d3292fc8ed847ba038/0/1": true,
+        "93d3292fc8ed847ba038/1/0": false,
+        "93d3292fc8ed847ba038/1/1": true
+      },
+      "stale": {
+        "93d3292fc8ed847ba038/0/0": true,
+        "93d3292fc8ed847ba038/0/1": true,
+        "93d3292fc8ed847ba038/1/0": false,
+        "93d3292fc8ed847ba038/1/1": true
+      }
+    }
+  },
+  {
+    "group": "3960e6b0bb5f38438720",
+    "source_ids": [
+      "sgd/57_00089/5",
+      "sgd/37_00014/3"
+    ],
+    "method": "SearchOnewayFlight",
+    "records": [
+      "{\"offers\":[{\"airlines\":\"Southwest Airlines\",\"departure_date\":\"2019-03-01\",\"destination_airport\":\"PDX International Airport\",\"destination_city\":\"Portland\",\"number_stops\":\"1\",\"origin_airport\":\"McCarran International Airport\",\"origin_city\":\"Las Vegas\",\"outbound_arrival_time\":\"19:00\",\"outbound_departure_time\":\"14:35\",\"passengers\":\"3\",\"price\":\"202\",\"refundable\":\"False\",\"seating_class\":\"Economy\"},{\"airlines\":\"American Airlines\",\"departure_date\":\"2019-03-03\",\"destination_airport\":\"Seattle-Tacoma International Airport\",\"destination_city\":\"Seattle\",\"number_stops\":\"0\",\"origin_airport\":\"PDX International Airport\",\"origin_city\":\"Portland\",\"outbound_arrival_time\":\"06:58\",\"outbound_departure_time\":\"06:00\",\"passengers\":\"1\",\"price\":\"89\",\"refundable\":\"False\",\"seating_class\":\"Economy\"}],\"service\":\"SearchOnewayFlight\"}",
+      "{\"offers\":[{\"airlines\":\"Southwest Airlines\",\"departure_date\":\"2019-03-01\",\"destination_airport\":\"PDX International Airport\",\"destination_city\":\"Portland\",\"number_stops\":\"1\",\"origin_airport\":\"McCarran International Airport\",\"origin_city\":\"Las Vegas\",\"outbound_arrival_time\":\"19:00\",\"outbound_departure_time\":\"14:35\",\"passengers\":\"3\",\"price\":\"202\",\"refundable\":\"False\",\"seating_class\":\"Economy\"},{\"airlines\":\"American Airlines\",\"departure_date\":\"2019-03-03\",\"destination_airport\":\"Seattle-Tacoma International Airport\",\"destination_city\":\"Seattle\",\"number_stops\":\"0\",\"origin_airport\":\"PDX International Airport\",\"origin_city\":\"Portland\",\"outbound_arrival_time\":\"06:58\",\"outbound_departure_time\":\"06:00\",\"passengers\":\"1\",\"price\":\"68\",\"refundable\":\"False\",\"seating_class\":\"Economy\"}],\"service\":\"SearchOnewayFlight\"}"
+    ],
+    "document_sha256": [
+      "dbd0588b3227f658e642c3c507e616b89af94e481a137c440abcf57d17fa9c58",
+      "1cdf6baaab0617412732838ae63e916dc67e941036b82729be871a6ea4e46985"
+    ],
+    "key": "airlines",
+    "field": "price",
+    "identities": [
+      "Southwest Airlines",
+      "American Airlines"
+    ],
+    "edited_fork": 1,
+    "collision_after_edit": false,
+    "gold": {
+      "3960e6b0bb5f38438720/0/0": "202",
+      "3960e6b0bb5f38438720/0/1": "89",
+      "3960e6b0bb5f38438720/1/0": "202",
+      "3960e6b0bb5f38438720/1/1": "68"
+    },
+    "shortcuts": {
+      "first": {
+        "3960e6b0bb5f38438720/0/0": true,
+        "3960e6b0bb5f38438720/0/1": false,
+        "3960e6b0bb5f38438720/1/0": true,
+        "3960e6b0bb5f38438720/1/1": false
+      },
+      "last": {
+        "3960e6b0bb5f38438720/0/0": false,
+        "3960e6b0bb5f38438720/0/1": true,
+        "3960e6b0bb5f38438720/1/0": false,
+        "3960e6b0bb5f38438720/1/1": true
+      },
+      "stale": {
+        "3960e6b0bb5f38438720/0/0": true,
+        "3960e6b0bb5f38438720/0/1": true,
+        "3960e6b0bb5f38438720/1/0": true,
+        "3960e6b0bb5f38438720/1/1": false
+      }
+    }
+  },
+  {
+    "group": "f237660c510321a78c9f",
+    "source_ids": [
+      "sgd/9_00007/5",
+      "sgd/12_00057/5"
+    ],
+    "method": "FindEvents",
+    "records": [
+      "{\"offers\":[{\"category\":\"Baseball\",\"city\":\"Seattle\",\"date\":\"2019-03-07\",\"event_name\":\"Mariners Vs Angels\",\"event_type\":\"Sports\",\"time\":\"18:30\",\"venue\":\"T-Mobile Park\",\"venue_address\":\"1250 1st Avenue South\"},{\"category\":\"Pop\",\"city\":\"New York\",\"date\":\"2019-03-05\",\"event_name\":\"Amber Run Brooklyn\",\"event_type\":\"Music\",\"time\":\"19:30\",\"venue\":\"Warsaw\",\"venue_address\":\"261 Driggs Avenue, Brooklyn\"}],\"service\":\"FindEvents\"}",
+      "{\"offers\":[{\"category\":\"Baseball\",\"city\":\"Seattle\",\"date\":\"2019-03-07\",\"event_name\":\"Mariners Vs Angels\",\"event_type\":\"Sports\",\"time\":\"18:30\",\"venue\":\"T-Mobile Park\",\"venue_address\":\"1250 1st Avenue South\"},{\"category\":\"Pop\",\"city\":\"New York\",\"date\":\"2019-03-05\",\"event_name\":\"Amber Run Brooklyn\",\"event_type\":\"Music\",\"time\":\"19:30\",\"venue\":\"Forest Hills Stadium\",\"venue_address\":\"261 Driggs Avenue, Brooklyn\"}],\"service\":\"FindEvents\"}"
+    ],
+    "document_sha256": [
+      "535f6b92a3334b9323bc3093a1d44b0f22575efb57c40a2f69b9b12b830617eb",
+      "fe4c30e9f867fb89ed7e9783b29da07dee71c51c4a0d705d45be48ec86e77d6c"
+    ],
+    "key": "event_name",
+    "field": "venue",
+    "identities": [
+      "Amber Run Brooklyn",
+      "Mariners Vs Angels"
+    ],
+    "edited_fork": 0,
+    "collision_after_edit": false,
+    "gold": {
+      "f237660c510321a78c9f/0/0": "Warsaw",
+      "f237660c510321a78c9f/0/1": "T-Mobile Park",
+      "f237660c510321a78c9f/1/0": "Forest Hills Stadium",
+      "f237660c510321a78c9f/1/1": "T-Mobile Park"
+    },
+    "shortcuts": {
+      "first": {
+        "f237660c510321a78c9f/0/0": false,
+        "f237660c510321a78c9f/0/1": true,
+        "f237660c510321a78c9f/1/0": false,
+        "f237660c510321a78c9f/1/1": true
+      },
+      "last": {
+        "f237660c510321a78c9f/0/0": true,
+        "f237660c510321a78c9f/0/1": false,
+        "f237660c510321a78c9f/1/0": true,
+        "f237660c510321a78c9f/1/1": false
+      },
+      "stale": {
+        "f237660c510321a78c9f/0/0": true,
+        "f237660c510321a78c9f/0/1": true,
+        "f237660c510321a78c9f/1/0": false,
+        "f237660c510321a78c9f/1/1": true
+      }
+    }
+  },
+  {
+    "group": "250dbff9e00bcb844a40",
+    "source_ids": [
+      "sgd/2_00071/3",
+      "sgd/115_00016/3"
+    ],
+    "method": "FindRestaurants",
+    "records": [
+      "{\"offers\":[{\"city\":\"San Jose\",\"cuisine\":\"Steakhouse\",\"has_live_music\":\"False\",\"phone_number\":\"408-266-6602\",\"price_range\":\"moderate\",\"restaurant_name\":\"Black Angus Steakhouse\",\"serves_alcohol\":\"True\",\"street_address\":\"1011 Blossom Hill Road\"},{\"city\":\"San Francisco\",\"cuisine\":\"Peruvian\",\"has_live_music\":\"False\",\"phone_number\":\"415-552-4438\",\"price_range\":\"moderate\",\"restaurant_name\":\"Destino\",\"serves_alcohol\":\"False\",\"street_address\":\"1815 Market Street\"}],\"service\":\"FindRestaurants\"}",
+      "{\"offers\":[{\"city\":\"San Jose\",\"cuisine\":\"Steakhouse\",\"has_live_music\":\"False\",\"phone_number\":\"408-266-6602\",\"price_range\":\"moderate\",\"restaurant_name\":\"Citrus Restaurant\",\"serves_alcohol\":\"True\",\"street_address\":\"1011 Blossom Hill Road\"},{\"city\":\"San Francisco\",\"cuisine\":\"Peruvian\",\"has_live_music\":\"False\",\"phone_number\":\"415-552-4438\",\"price_range\":\"moderate\",\"restaurant_name\":\"Destino\",\"serves_alcohol\":\"False\",\"street_address\":\"1815 Market Street\"}],\"service\":\"FindRestaurants\"}"
+    ],
+    "document_sha256": [
+      "1a3b666e232b947bea1713d87ecd24f78ca0ac42e0925c1dabd81d3d9532660b",
+      "33e71f652d4c5a51d2e59b88f5cfde62121f1610f6fa97da445a396214ff8d10"
+    ],
+    "key": "city",
+    "field": "restaurant_name",
+    "identities": [
+      "San Francisco",
+      "San Jose"
+    ],
+    "edited_fork": 1,
+    "collision_after_edit": false,
+    "gold": {
+      "250dbff9e00bcb844a40/0/0": "Destino",
+      "250dbff9e00bcb844a40/0/1": "Black Angus Steakhouse",
+      "250dbff9e00bcb844a40/1/0": "Destino",
+      "250dbff9e00bcb844a40/1/1": "Citrus Restaurant"
+    },
+    "shortcuts": {
+      "first": {
+        "250dbff9e00bcb844a40/0/0": false,
+        "250dbff9e00bcb844a40/0/1": true,
+        "250dbff9e00bcb844a40/1/0": false,
+        "250dbff9e00bcb844a40/1/1": true
+      },
+      "last": {
+        "250dbff9e00bcb844a40/0/0": true,
+        "250dbff9e00bcb844a40/0/1": false,
+        "250dbff9e00bcb844a40/1/0": true,
+        "250dbff9e00bcb844a40/1/1": false
+      },
+      "stale": {
+        "250dbff9e00bcb844a40/0/0": true,
+        "250dbff9e00bcb844a40/0/1": true,
+        "250dbff9e00bcb844a40/1/0": true,
+        "250dbff9e00bcb844a40/1/1": false
+      }
+    }
+  },
+  {
+    "group": "5c4631bad6bd89eec25e",
+    "source_ids": [
+      "sgd/91_00008/1",
+      "sgd/46_00022/3"
+    ],
+    "method": "GetWeather",
+    "records": [
+      "{\"offers\":[{\"city\":\"Half Moon Bay\",\"date\":\"2019-03-11\",\"humidity\":\"20\",\"precipitation\":\"6\",\"temperature\":\"88\",\"wind\":\"10\"},{\"city\":\"Mill Valley\",\"date\":\"2019-03-04\",\"humidity\":\"18\",\"precipitation\":\"7\",\"temperature\":\"90\",\"wind\":\"5\"}],\"service\":\"GetWeather\"}",
+      "{\"offers\":[{\"city\":\"Half Moon Bay\",\"date\":\"2019-03-11\",\"humidity\":\"20\",\"precipitation\":\"6\",\"temperature\":\"90\",\"wind\":\"10\"},{\"city\":\"Mill Valley\",\"date\":\"2019-03-04\",\"humidity\":\"18\",\"precipitation\":\"7\",\"temperature\":\"90\",\"wind\":\"5\"}],\"service\":\"GetWeather\"}"
+    ],
+    "document_sha256": [
+      "33e9c414a7af511c17e6fffd058531723ad5a6f7ce582681cde15343a6fe714d",
+      "63310edd95754945daf8439c2cb7e636e70439c1fde844d96a4ca974e6770b49"
+    ],
+    "key": "precipitation",
+    "field": "temperature",
+    "identities": [
+      "6",
+      "7"
+    ],
+    "edited_fork": 0,
+    "collision_after_edit": true,
+    "gold": {
+      "5c4631bad6bd89eec25e/0/0": "88",
+      "5c4631bad6bd89eec25e/0/1": "90",
+      "5c4631bad6bd89eec25e/1/0": "90",
+      "5c4631bad6bd89eec25e/1/1": "90"
+    },
+    "shortcuts": {
+      "first": {
+        "5c4631bad6bd89eec25e/0/0": true,
+        "5c4631bad6bd89eec25e/0/1": false,
+        "5c4631bad6bd89eec25e/1/0": true,
+        "5c4631bad6bd89eec25e/1/1": true
+      },
+      "last": {
+        "5c4631bad6bd89eec25e/0/0": false,
+        "5c4631bad6bd89eec25e/0/1": true,
+        "5c4631bad6bd89eec25e/1/0": true,
+        "5c4631bad6bd89eec25e/1/1": true
+      },
+      "stale": {
+        "5c4631bad6bd89eec25e/0/0": true,
+        "5c4631bad6bd89eec25e/0/1": true,
+        "5c4631bad6bd89eec25e/1/0": false,
+        "5c4631bad6bd89eec25e/1/1": true
+      }
+    }
+  },
+  {
+    "group": "c060e7a97acc72681791",
+    "source_ids": [
+      "sgd/48_00052/1",
+      "sgd/46_00045/3"
+    ],
+    "method": "GetWeather",
+    "records": [
+      "{\"offers\":[{\"city\":\"Seattle\",\"date\":\"2019-03-01\",\"humidity\":\"25\",\"precipitation\":\"32\",\"temperature\":\"74\",\"wind\":\"15\"},{\"city\":\"Suisun City\",\"date\":\"2019-03-04\",\"humidity\":\"18\",\"precipitation\":\"3\",\"temperature\":\"75\",\"wind\":\"11\"}],\"service\":\"GetWeather\"}",
+      "{\"offers\":[{\"city\":\"Seattle\",\"date\":\"2019-03-01\",\"humidity\":\"25\",\"precipitation\":\"32\",\"temperature\":\"74\",\"wind\":\"15\"},{\"city\":\"Suisun City\",\"date\":\"2019-03-04\",\"humidity\":\"18\",\"precipitation\":\"3\",\"temperature\":\"74\",\"wind\":\"11\"}],\"service\":\"GetWeather\"}"
+    ],
+    "document_sha256": [
+      "cb150d4b24d1371aa3411d005b35a4a76ca6e04875e8449cd6e80ee538595a07",
+      "b3f57c099a9f856846fd83d60c8ae791463457596345902cb4c23cb1b2f2ebdd"
+    ],
+    "key": "precipitation",
+    "field": "temperature",
+    "identities": [
+      "32",
+      "3"
+    ],
+    "edited_fork": 1,
+    "collision_after_edit": true,
+    "gold": {
+      "c060e7a97acc72681791/0/0": "74",
+      "c060e7a97acc72681791/0/1": "75",
+      "c060e7a97acc72681791/1/0": "74",
+      "c060e7a97acc72681791/1/1": "74"
+    },
+    "shortcuts": {
+      "first": {
+        "c060e7a97acc72681791/0/0": true,
+        "c060e7a97acc72681791/0/1": false,
+        "c060e7a97acc72681791/1/0": true,
+        "c060e7a97acc72681791/1/1": true
+      },
+      "last": {
+        "c060e7a97acc72681791/0/0": false,
+        "c060e7a97acc72681791/0/1": true,
+        "c060e7a97acc72681791/1/0": true,
+        "c060e7a97acc72681791/1/1": true
+      },
+      "stale": {
+        "c060e7a97acc72681791/0/0": true,
+        "c060e7a97acc72681791/0/1": true,
+        "c060e7a97acc72681791/1/0": true,
+        "c060e7a97acc72681791/1/1": false
+      }
+    }
+  },
+  {
+    "group": "cfabeebef983637e076f",
+    "source_ids": [
+      "sgd/38_00047/5",
+      "sgd/74_00076/5"
+    ],
+    "method": "SearchRoundtripFlights",
+    "records": [
+      "{\"offers\":[{\"airlines\":\"American Airlines\",\"departure_date\":\"2019-03-08\",\"destination_airport\":\"Dulles International Airport\",\"destination_city\":\"Washington\",\"inbound_arrival_time\":\"19:31\",\"inbound_departure_time\":\"10:15\",\"number_stops\":\"1\",\"origin_airport\":\"Benito Juarez International Airport\",\"origin_city\":\"Mexico City\",\"outbound_arrival_time\":\"12:45\",\"outbound_departure_time\":\"02:35\",\"passengers\":\"1\",\"price\":\"323\",\"refundable\":\"False\",\"return_date\":\"2019-03-10\",\"seating_class\":\"Economy\"},{\"airlines\":\"American Airlines\",\"departure_date\":\"2019-03-05\",\"destination_airport\":\"Hartsfield-Jackson International Airport\",\"destination_city\":\"Atlanta\",\"inbound_arrival_time\":\"17:06\",\"inbound_departure_time\":\"11:40\",\"number_stops\":\"1\",\"origin_airport\":\"Seattle-Tacoma International Airport\",\"origin_city\":\"Seattle\",\"outbound_arrival_time\":\"06:17\",\"outbound_departure_time\":\"21:45\",\"passengers\":\"1\",\"price\":\"241\",\"refundable\":\"False\",\"return_date\":\"2019-03-14\",\"seating_class\":\"Economy\"}],\"service\":\"SearchRoundtripFlights\"}",
+      "{\"offers\":[{\"airlines\":\"American Airlines\",\"departure_date\":\"2019-03-08\",\"destination_airport\":\"Dulles International Airport\",\"destination_city\":\"Washington\",\"inbound_arrival_time\":\"19:31\",\"inbound_departure_time\":\"10:15\",\"number_stops\":\"1\",\"origin_airport\":\"Benito Juarez International Airport\",\"origin_city\":\"Mexico City\",\"outbound_arrival_time\":\"12:45\",\"outbound_departure_time\":\"02:35\",\"passengers\":\"1\",\"price\":\"323\",\"refundable\":\"False\",\"return_date\":\"2019-03-10\",\"seating_class\":\"Economy\"},{\"airlines\":\"American Airlines\",\"departure_date\":\"2019-03-05\",\"destination_airport\":\"Hartsfield-Jackson International Airport\",\"destination_city\":\"Atlanta\",\"inbound_arrival_time\":\"17:06\",\"inbound_departure_time\":\"11:40\",\"number_stops\":\"1\",\"origin_airport\":\"Seattle-Tacoma International Airport\",\"origin_city\":\"Seattle\",\"outbound_arrival_time\":\"06:17\",\"outbound_departure_time\":\"21:45\",\"passengers\":\"1\",\"price\":\"191\",\"refundable\":\"False\",\"return_date\":\"2019-03-14\",\"seating_class\":\"Economy\"}],\"service\":\"SearchRoundtripFlights\"}"
+    ],
+    "document_sha256": [
+      "a89d937f0c1d501649a418755549e2335beafc3f00c0e92056377e95131d046d",
+      "70613b02379552e0a3e2894192bae954a9d805fc8c5dad18e6ba3b15b21d390e"
+    ],
+    "key": "inbound_departure_time",
+    "field": "price",
+    "identities": [
+      "11:40",
+      "10:15"
+    ],
+    "edited_fork": 0,
+    "collision_after_edit": false,
+    "gold": {
+      "cfabeebef983637e076f/0/0": "241",
+      "cfabeebef983637e076f/0/1": "323",
+      "cfabeebef983637e076f/1/0": "191",
+      "cfabeebef983637e076f/1/1": "323"
+    },
+    "shortcuts": {
+      "first": {
+        "cfabeebef983637e076f/0/0": false,
+        "cfabeebef983637e076f/0/1": true,
+        "cfabeebef983637e076f/1/0": false,
+        "cfabeebef983637e076f/1/1": true
+      },
+      "last": {
+        "cfabeebef983637e076f/0/0": true,
+        "cfabeebef983637e076f/0/1": false,
+        "cfabeebef983637e076f/1/0": true,
+        "cfabeebef983637e076f/1/1": false
+      },
+      "stale": {
+        "cfabeebef983637e076f/0/0": true,
+        "cfabeebef983637e076f/0/1": true,
+        "cfabeebef983637e076f/1/0": false,
+        "cfabeebef983637e076f/1/1": true
+      }
+    }
+  },
+  {
+    "group": "7aaba409e4fbba39f534",
+    "source_ids": [
+      "sgd/118_00043/3",
+      "sgd/120_00112/5"
+    ],
+    "method": "GetCarsAvailable",
+    "records": [
+      "{\"offers\":[{\"car_name\":\"Honda Accord\",\"car_type\":\"Standard\",\"dropoff_date\":\"2019-03-13\",\"pickup_city\":\"Vancouver\",\"pickup_date\":\"2019-03-12\",\"pickup_location\":\"YVR International Airport\",\"pickup_time\":\"11:00\",\"total_price\":\"32\"},{\"car_name\":\"Chevrolet Cruze\",\"car_type\":\"Standard\",\"dropoff_date\":\"2019-03-13\",\"pickup_city\":\"Philadelphia\",\"pickup_date\":\"2019-03-12\",\"pickup_location\":\"PHL International Airport\",\"pickup_time\":\"16:30\",\"total_price\":\"30\"}],\"service\":\"GetCarsAvailable\"}",
+      "{\"offers\":[{\"car_name\":\"Honda Accord\",\"car_type\":\"Standard\",\"dropoff_date\":\"2019-03-13\",\"pickup_city\":\"Vancouver\",\"pickup_date\":\"2019-03-12\",\"pickup_location\":\"30th Street Station\",\"pickup_time\":\"11:00\",\"total_price\":\"32\"},{\"car_name\":\"Chevrolet Cruze\",\"car_type\":\"Standard\",\"dropoff_date\":\"2019-03-13\",\"pickup_city\":\"Philadelphia\",\"pickup_date\":\"2019-03-12\",\"pickup_location\":\"PHL International Airport\",\"pickup_time\":\"16:30\",\"total_price\":\"30\"}],\"service\":\"GetCarsAvailable\"}"
+    ],
+    "document_sha256": [
+      "055777dcdb36334fa2e55baac71237e5f0da42693428c5bb6a6ea59e916438d0",
+      "f948d52b0034affbbd18752204cca3026b6b23a937eb61e43f5b0bbe8ffb6484"
+    ],
+    "key": "car_name",
+    "field": "pickup_location",
+    "identities": [
+      "Chevrolet Cruze",
+      "Honda Accord"
+    ],
+    "edited_fork": 1,
+    "collision_after_edit": false,
+    "gold": {
+      "7aaba409e4fbba39f534/0/0": "PHL International Airport",
+      "7aaba409e4fbba39f534/0/1": "YVR International Airport",
+      "7aaba409e4fbba39f534/1/0": "PHL International Airport",
+      "7aaba409e4fbba39f534/1/1": "30th Street Station"
+    },
+    "shortcuts": {
+      "first": {
+        "7aaba409e4fbba39f534/0/0": false,
+        "7aaba409e4fbba39f534/0/1": true,
+        "7aaba409e4fbba39f534/1/0": false,
+        "7aaba409e4fbba39f534/1/1": true
+      },
+      "last": {
+        "7aaba409e4fbba39f534/0/0": true,
+        "7aaba409e4fbba39f534/0/1": false,
+        "7aaba409e4fbba39f534/1/0": true,
+        "7aaba409e4fbba39f534/1/1": false
+      },
+      "stale": {
+        "7aaba409e4fbba39f534/0/0": true,
+        "7aaba409e4fbba39f534/0/1": true,
+        "7aaba409e4fbba39f534/1/0": true,
+        "7aaba409e4fbba39f534/1/1": false
+      }
+    }
+  },
+  {
+    "group": "7e30df2086e63c938b2b",
+    "source_ids": [
+      "sgd/86_00076/3",
+      "sgd/87_00111/5"
+    ],
+    "method": "FindApartment",
+    "records": [
+      "{\"offers\":[{\"address\":\"1059 Reed Avenue\",\"area\":\"Sunnyvale\",\"furnished\":\"False\",\"number_of_baths\":\"1\",\"number_of_beds\":\"1\",\"pets_allowed\":\"True\",\"phone_number\":\"408-984-1060\",\"property_name\":\"Aster Park Apartments\",\"rent\":\"1950\"},{\"address\":\"947 Branham Lane # C\",\"area\":\"San Jose\",\"furnished\":\"False\",\"number_of_baths\":\"3\",\"number_of_beds\":\"4\",\"pets_allowed\":\"True\",\"phone_number\":\"408-265-4808\",\"property_name\":\"Almaden Garden Apartments\",\"rent\":\"5150\"}],\"service\":\"FindApartment\"}",
+      "{\"offers\":[{\"address\":\"1000 Blossom River Way\",\"area\":\"Sunnyvale\",\"furnished\":\"False\",\"number_of_baths\":\"1\",\"number_of_beds\":\"1\",\"pets_allowed\":\"True\",\"phone_number\":\"408-984-1060\",\"property_name\":\"Aster Park Apartments\",\"rent\":\"1950\"},{\"address\":\"947 Branham Lane # C\",\"area\":\"San Jose\",\"furnished\":\"False\",\"number_of_baths\":\"3\",\"number_of_beds\":\"4\",\"pets_allowed\":\"True\",\"phone_number\":\"408-265-4808\",\"property_name\":\"Almaden Garden Apartments\",\"rent\":\"5150\"}],\"service\":\"FindApartment\"}"
+    ],
+    "document_sha256": [
+      "cd1d73a8381485d825472d998aee15ec47c2bb5e026d6193efe17ef31d8a490c",
+      "c1c9d216c995b005222e125233790aaebba1e179ddb71fe370a7159293436ed1"
+    ],
+    "key": "property_name",
+    "field": "address",
+    "identities": [
+      "Aster Park Apartments",
+      "Almaden Garden Apartments"
+    ],
+    "edited_fork": 0,
+    "collision_after_edit": false,
+    "gold": {
+      "7e30df2086e63c938b2b/0/0": "1059 Reed Avenue",
+      "7e30df2086e63c938b2b/0/1": "947 Branham Lane # C",
+      "7e30df2086e63c938b2b/1/0": "1000 Blossom River Way",
+      "7e30df2086e63c938b2b/1/1": "947 Branham Lane # C"
+    },
+    "shortcuts": {
+      "first": {
+        "7e30df2086e63c938b2b/0/0": true,
+        "7e30df2086e63c938b2b/0/1": false,
+        "7e30df2086e63c938b2b/1/0": true,
+        "7e30df2086e63c938b2b/1/1": false
+      },
+      "last": {
+        "7e30df2086e63c938b2b/0/0": false,
+        "7e30df2086e63c938b2b/0/1": true,
+        "7e30df2086e63c938b2b/1/0": false,
+        "7e30df2086e63c938b2b/1/1": true
+      },
+      "stale": {
+        "7e30df2086e63c938b2b/0/0": true,
+        "7e30df2086e63c938b2b/0/1": true,
+        "7e30df2086e63c938b2b/1/0": false,
+        "7e30df2086e63c938b2b/1/1": true
+      }
+    }
+  },
+  {
+    "group": "93c5221b94500b267578",
+    "source_ids": [
+      "sgd/121_00116/5",
+      "sgd/119_00032/9"
+    ],
+    "method": "GetCarsAvailable",
+    "records": [
+      "{\"offers\":[{\"car_name\":\"Chevrolet Cruze\",\"car_type\":\"Standard\",\"dropoff_date\":\"2019-03-07\",\"pickup_city\":\"Portland\",\"pickup_date\":\"2019-03-03\",\"pickup_location\":\"PDX International Airport\",\"pickup_time\":\"15:00\",\"total_price\":\"116\"},{\"car_name\":\"Chevrolet Bolt\",\"car_type\":\"Compact\",\"dropoff_date\":\"2019-03-07\",\"pickup_city\":\"Fremont\",\"pickup_date\":\"2019-03-05\",\"pickup_location\":\"Fremont BART Station\",\"pickup_time\":\"14:00\",\"total_price\":\"68\"}],\"service\":\"GetCarsAvailable\"}",
+      "{\"offers\":[{\"car_name\":\"Chevrolet Cruze\",\"car_type\":\"Standard\",\"dropoff_date\":\"2019-03-07\",\"pickup_city\":\"Portland\",\"pickup_date\":\"2019-03-03\",\"pickup_location\":\"PDX International Airport\",\"pickup_time\":\"15:00\",\"total_price\":\"116\"},{\"car_name\":\"Chevrolet Bolt\",\"car_type\":\"Compact\",\"dropoff_date\":\"2019-03-07\",\"pickup_city\":\"Fremont\",\"pickup_date\":\"2019-03-05\",\"pickup_location\":\"Central District\",\"pickup_time\":\"14:00\",\"total_price\":\"68\"}],\"service\":\"GetCarsAvailable\"}"
+    ],
+    "document_sha256": [
+      "1f3a90f3cc2ccd5395bf7a18055c983bcb137914685c8f860d83f5719ee81bd5",
+      "29ed4f3c087a65fd3a630cd9b024cf6a96e520879c39157b91285cdd297d1b3c"
+    ],
+    "key": "car_name",
+    "field": "pickup_location",
+    "identities": [
+      "Chevrolet Cruze",
+      "Chevrolet Bolt"
+    ],
+    "edited_fork": 1,
+    "collision_after_edit": false,
+    "gold": {
+      "93c5221b94500b267578/0/0": "PDX International Airport",
+      "93c5221b94500b267578/0/1": "Fremont BART Station",
+      "93c5221b94500b267578/1/0": "PDX International Airport",
+      "93c5221b94500b267578/1/1": "Central District"
+    },
+    "shortcuts": {
+      "first": {
+        "93c5221b94500b267578/0/0": true,
+        "93c5221b94500b267578/0/1": false,
+        "93c5221b94500b267578/1/0": true,
+        "93c5221b94500b267578/1/1": false
+      },
+      "last": {
+        "93c5221b94500b267578/0/0": false,
+        "93c5221b94500b267578/0/1": true,
+        "93c5221b94500b267578/1/0": false,
+        "93c5221b94500b267578/1/1": true
+      },
+      "stale": {
+        "93c5221b94500b267578/0/0": true,
+        "93c5221b94500b267578/0/1": true,
+        "93c5221b94500b267578/1/0": true,
+        "93c5221b94500b267578/1/1": false
+      }
+    }
+  },
+  {
+    "group": "c8bac17ece79d91b097f",
+    "source_ids": [
+      "sgd/103_00014/3",
+      "sgd/93_00088/3"
+    ],
+    "method": "FindAttractions",
+    "records": [
+      "{\"offers\":[{\"attraction_name\":\"American Church in Paris\",\"category\":\"Place of Worship\",\"free_entry\":\"True\",\"good_for_kids\":\"True\",\"location\":\"Paris\",\"phone_number\":\"1 40 62 05 00\"},{\"attraction_name\":\"DISCOVERY Children's Museum\",\"category\":\"Museum\",\"free_entry\":\"True\",\"good_for_kids\":\"True\",\"location\":\"Las Vegas\",\"phone_number\":\"702-382-5437\"}],\"service\":\"FindAttractions\"}",
+      "{\"offers\":[{\"attraction_name\":\"American Church in Paris\",\"category\":\"Place of Worship\",\"free_entry\":\"True\",\"good_for_kids\":\"True\",\"location\":\"Paris\",\"phone_number\":\"1 40 62 05 00\"},{\"attraction_name\":\"DISCOVERY Children's Museum\",\"category\":\"Historical Landmark\",\"free_entry\":\"True\",\"good_for_kids\":\"True\",\"location\":\"Las Vegas\",\"phone_number\":\"702-382-5437\"}],\"service\":\"FindAttractions\"}"
+    ],
+    "document_sha256": [
+      "371a2cd50e3f12413ff794c9ce58dd6767b990b590458e7be27c88428fedd557",
+      "d8c3ef5635e740faa257ebd415eb698452001033e8da1326619087282c5e9cf3"
+    ],
+    "key": "attraction_name",
+    "field": "category",
+    "identities": [
+      "DISCOVERY Children's Museum",
+      "American Church in Paris"
+    ],
+    "edited_fork": 0,
+    "collision_after_edit": false,
+    "gold": {
+      "c8bac17ece79d91b097f/0/0": "Museum",
+      "c8bac17ece79d91b097f/0/1": "Place of Worship",
+      "c8bac17ece79d91b097f/1/0": "Historical Landmark",
+      "c8bac17ece79d91b097f/1/1": "Place of Worship"
+    },
+    "shortcuts": {
+      "first": {
+        "c8bac17ece79d91b097f/0/0": false,
+        "c8bac17ece79d91b097f/0/1": true,
+        "c8bac17ece79d91b097f/1/0": false,
+        "c8bac17ece79d91b097f/1/1": true
+      },
+      "last": {
+        "c8bac17ece79d91b097f/0/0": true,
+        "c8bac17ece79d91b097f/0/1": false,
+        "c8bac17ece79d91b097f/1/0": true,
+        "c8bac17ece79d91b097f/1/1": false
+      },
+      "stale": {
+        "c8bac17ece79d91b097f/0/0": true,
+        "c8bac17ece79d91b097f/0/1": true,
+        "c8bac17ece79d91b097f/1/0": false,
+        "c8bac17ece79d91b097f/1/1": true
+      }
+    }
+  },
+  {
+    "group": "b36aa1619a1161aaa469",
+    "source_ids": [
+      "sgd/25_00056/5",
+      "sgd/19_00066/5"
+    ],
+    "method": "SearchRoundtripFlights",
+    "records": [
+      "{\"offers\":[{\"airlines\":\"American Airlines\",\"departure_date\":\"2019-03-01\",\"destination\":\"Atlanta\",\"destination_airport\":\"Hartsfield-Jackson International Airport\",\"fare\":\"131\",\"inbound_arrival_time\":\"08:47\",\"inbound_departure_time\":\"06:25\",\"is_redeye\":\"False\",\"number_stops\":\"0\",\"origin\":\"New York\",\"origin_airport\":\"JFK International Airport\",\"outbound_arrival_time\":\"13:42\",\"outbound_departure_time\":\"11:20\",\"passengers\":\"1\",\"return_date\":\"2019-03-10\",\"seating_class\":\"Economy\"},{\"airlines\":\"American Airlines\",\"departure_date\":\"2019-03-03\",\"destination\":\"Mexico City\",\"destination_airport\":\"Benito Juarez International Airport\",\"fare\":\"312\",\"inbound_arrival_time\":\"20:12\",\"inbound_departure_time\":\"08:05\",\"is_redeye\":\"False\",\"number_stops\":\"1\",\"origin\":\"Chicago\",\"origin_airport\":\"O'Hare International Airport\",\"outbound_arrival_time\":\"19:31\",\"outbound_departure_time\":\"12:30\",\"passengers\":\"4\",\"return_date\":\"2019-03-07\",\"seating_class\":\"Economy\"}],\"service\":\"SearchRoundtripFlights\"}",
+      "{\"offers\":[{\"airlines\":\"American Airlines\",\"departure_date\":\"2019-03-01\",\"destination\":\"Atlanta\",\"destination_airport\":\"Hartsfield-Jackson International Airport\",\"fare\":\"131\",\"inbound_arrival_time\":\"08:47\",\"inbound_departure_time\":\"06:25\",\"is_redeye\":\"False\",\"number_stops\":\"0\",\"origin\":\"New York\",\"origin_airport\":\"JFK International Airport\",\"outbound_arrival_time\":\"13:42\",\"outbound_departure_time\":\"09:15\",\"passengers\":\"1\",\"return_date\":\"2019-03-10\",\"seating_class\":\"Economy\"},{\"airlines\":\"American Airlines\",\"departure_date\":\"2019-03-03\",\"destination\":\"Mexico City\",\"destination_airport\":\"Benito Juarez International Airport\",\"fare\":\"312\",\"inbound_arrival_time\":\"20:12\",\"inbound_departure_time\":\"08:05\",\"is_redeye\":\"False\",\"number_stops\":\"1\",\"origin\":\"Chicago\",\"origin_airport\":\"O'Hare International Airport\",\"outbound_arrival_time\":\"19:31\",\"outbound_departure_time\":\"12:30\",\"passengers\":\"4\",\"return_date\":\"2019-03-07\",\"seating_class\":\"Economy\"}],\"service\":\"SearchRoundtripFlights\"}"
+    ],
+    "document_sha256": [
+      "7c5404f9a955d0e20e423b8fa66f254533d418fcc2c73d4f921b959d2a2fac95",
+      "95f7e0edbc4b058281d49f08a15d85957007f3feddb285f59b2ac30f4fde15af"
+    ],
+    "key": "fare",
+    "field": "outbound_departure_time",
+    "identities": [
+      "312",
+      "131"
+    ],
+    "edited_fork": 1,
+    "collision_after_edit": false,
+    "gold": {
+      "b36aa1619a1161aaa469/0/0": "12:30",
+      "b36aa1619a1161aaa469/0/1": "11:20",
+      "b36aa1619a1161aaa469/1/0": "12:30",
+      "b36aa1619a1161aaa469/1/1": "09:15"
+    },
+    "shortcuts": {
+      "first": {
+        "b36aa1619a1161aaa469/0/0": false,
+        "b36aa1619a1161aaa469/0/1": true,
+        "b36aa1619a1161aaa469/1/0": false,
+        "b36aa1619a1161aaa469/1/1": true
+      },
+      "last": {
+        "b36aa1619a1161aaa469/0/0": true,
+        "b36aa1619a1161aaa469/0/1": false,
+        "b36aa1619a1161aaa469/1/0": true,
+        "b36aa1619a1161aaa469/1/1": false
+      },
+      "stale": {
+        "b36aa1619a1161aaa469/0/0": true,
+        "b36aa1619a1161aaa469/0/1": true,
+        "b36aa1619a1161aaa469/1/0": true,
+        "b36aa1619a1161aaa469/1/1": false
+      }
+    }
+  },
+  {
+    "group": "d19af01cf6c87fdb32b5",
+    "source_ids": [
+      "sgd/118_00012/5",
+      "sgd/72_00034/3"
+    ],
+    "method": "GetCarsAvailable",
+    "records": [
+      "{\"offers\":[{\"car_name\":\"Honda Accord\",\"car_type\":\"Standard\",\"dropoff_date\":\"2019-03-14\",\"pickup_city\":\"Vancouver\",\"pickup_date\":\"2019-03-10\",\"pickup_location\":\"YVR International Airport\",\"pickup_time\":\"12:00\",\"total_price\":\"144\"},{\"car_name\":\"Chevrolet Cruze\",\"car_type\":\"Standard\",\"dropoff_date\":\"2019-03-11\",\"pickup_city\":\"San Francisco\",\"pickup_date\":\"2019-03-10\",\"pickup_location\":\"SFO International Airport\",\"pickup_time\":\"09:30\",\"total_price\":\"35\"}],\"service\":\"GetCarsAvailable\"}",
+      "{\"offers\":[{\"car_name\":\"Honda Accord\",\"car_type\":\"Standard\",\"dropoff_date\":\"2019-03-14\",\"pickup_city\":\"Vancouver\",\"pickup_date\":\"2019-03-10\",\"pickup_location\":\"SFO International Airport\",\"pickup_time\":\"12:00\",\"total_price\":\"144\"},{\"car_name\":\"Chevrolet Cruze\",\"car_type\":\"Standard\",\"dropoff_date\":\"2019-03-11\",\"pickup_city\":\"San Francisco\",\"pickup_date\":\"2019-03-10\",\"pickup_location\":\"SFO International Airport\",\"pickup_time\":\"09:30\",\"total_price\":\"35\"}],\"service\":\"GetCarsAvailable\"}"
+    ],
+    "document_sha256": [
+      "61689ad068557442fe43876ec86294f7bd60743a21d54a87e15e7f3f38012677",
+      "0fd6a3b38d6d58e680096df89d51acfca80f7836a8080990c02a35bda0d2c2be"
+    ],
+    "key": "car_name",
+    "field": "pickup_location",
+    "identities": [
+      "Honda Accord",
+      "Chevrolet Cruze"
+    ],
+    "edited_fork": 0,
+    "collision_after_edit": true,
+    "gold": {
+      "d19af01cf6c87fdb32b5/0/0": "YVR International Airport",
+      "d19af01cf6c87fdb32b5/0/1": "SFO International Airport",
+      "d19af01cf6c87fdb32b5/1/0": "SFO International Airport",
+      "d19af01cf6c87fdb32b5/1/1": "SFO International Airport"
+    },
+    "shortcuts": {
+      "first": {
+        "d19af01cf6c87fdb32b5/0/0": true,
+        "d19af01cf6c87fdb32b5/0/1": false,
+        "d19af01cf6c87fdb32b5/1/0": true,
+        "d19af01cf6c87fdb32b5/1/1": true
+      },
+      "last": {
+        "d19af01cf6c87fdb32b5/0/0": false,
+        "d19af01cf6c87fdb32b5/0/1": true,
+        "d19af01cf6c87fdb32b5/1/0": true,
+        "d19af01cf6c87fdb32b5/1/1": true
+      },
+      "stale": {
+        "d19af01cf6c87fdb32b5/0/0": true,
+        "d19af01cf6c87fdb32b5/0/1": true,
+        "d19af01cf6c87fdb32b5/1/0": false,
+        "d19af01cf6c87fdb32b5/1/1": true
+      }
+    }
+  },
+  {
+    "group": "7654628e732bafd052ce",
+    "source_ids": [
+      "sgd/46_00047/1",
+      "sgd/45_00127/3"
+    ],
+    "method": "GetWeather",
+    "records": [
+      "{\"offers\":[{\"city\":\"Forestville\",\"date\":\"2019-03-12\",\"humidity\":\"36\",\"precipitation\":\"14\",\"temperature\":\"75\",\"wind\":\"10\"},{\"city\":\"Chicago\",\"date\":\"2019-03-01\",\"humidity\":\"29\",\"precipitation\":\"29\",\"temperature\":\"73\",\"wind\":\"15\"}],\"service\":\"GetWeather\"}",
+      "{\"offers\":[{\"city\":\"Forestville\",\"date\":\"2019-03-12\",\"humidity\":\"36\",\"precipitation\":\"14\",\"temperature\":\"75\",\"wind\":\"10\"},{\"city\":\"Chicago\",\"date\":\"2019-03-01\",\"humidity\":\"29\",\"precipitation\":\"29\",\"temperature\":\"75\",\"wind\":\"15\"}],\"service\":\"GetWeather\"}"
+    ],
+    "document_sha256": [
+      "5e742d775af658639ecc7ef706191b385c36c408f3568c2f9021af5d410da823",
+      "43a21b38fe9153dd7bb1cbcafe2155f7c20b1c41c7049e16e41a243db00034c8"
+    ],
+    "key": "precipitation",
+    "field": "temperature",
+    "identities": [
+      "14",
+      "29"
+    ],
+    "edited_fork": 1,
+    "collision_after_edit": true,
+    "gold": {
+      "7654628e732bafd052ce/0/0": "75",
+      "7654628e732bafd052ce/0/1": "73",
+      "7654628e732bafd052ce/1/0": "75",
+      "7654628e732bafd052ce/1/1": "75"
+    },
+    "shortcuts": {
+      "first": {
+        "7654628e732bafd052ce/0/0": true,
+        "7654628e732bafd052ce/0/1": false,
+        "7654628e732bafd052ce/1/0": true,
+        "7654628e732bafd052ce/1/1": true
+      },
+      "last": {
+        "7654628e732bafd052ce/0/0": false,
+        "7654628e732bafd052ce/0/1": true,
+        "7654628e732bafd052ce/1/0": true,
+        "7654628e732bafd052ce/1/1": true
+      },
+      "stale": {
+        "7654628e732bafd052ce/0/0": true,
+        "7654628e732bafd052ce/0/1": true,
+        "7654628e732bafd052ce/1/0": true,
+        "7654628e732bafd052ce/1/1": false
+      }
+    }
+  },
+  {
+    "group": "2e8d7660af35283e928b",
+    "source_ids": [
+      "sgd/114_00066/3",
+      "sgd/1_00042/5"
+    ],
+    "method": "FindRestaurants",
+    "records": [
+      "{\"offers\":[{\"city\":\"San Francisco\",\"cuisine\":\"Italian\",\"has_live_music\":\"False\",\"phone_number\":\"415-543-5100\",\"price_range\":\"moderate\",\"restaurant_name\":\"54 Mint Ristorante Italiano\",\"serves_alcohol\":\"True\",\"street_address\":\"16 Mint Plaza\"},{\"city\":\"San Jose\",\"cuisine\":\"Chinese\",\"has_live_music\":\"False\",\"phone_number\":\"408-377-8310\",\"price_range\":\"moderate\",\"restaurant_name\":\"Chef Li\",\"serves_alcohol\":\"False\",\"street_address\":\"2033 Camden Avenue # F3\"}],\"service\":\"FindRestaurants\"}",
+      "{\"offers\":[{\"city\":\"San Francisco\",\"cuisine\":\"Italian\",\"has_live_music\":\"False\",\"phone_number\":\"415-543-5100\",\"price_range\":\"moderate\",\"restaurant_name\":\"54 Mint Ristorante Italiano\",\"serves_alcohol\":\"True\",\"street_address\":\"16 Mint Plaza\"},{\"city\":\"San Jose\",\"cuisine\":\"Chinese\",\"has_live_music\":\"False\",\"phone_number\":\"408-377-8310\",\"price_range\":\"moderate\",\"restaurant_name\":\"A16\",\"serves_alcohol\":\"False\",\"street_address\":\"2033 Camden Avenue # F3\"}],\"service\":\"FindRestaurants\"}"
+    ],
+    "document_sha256": [
+      "adab029c12b629632443b6e533b1dcba48d128debf02fba4234b3f5f26dc53e4",
+      "8a66d5be77d25ca800f704ccd3f1a515efc7f54fcc023f3afc233e1eb627b80b"
+    ],
+    "key": "city",
+    "field": "restaurant_name",
+    "identities": [
+      "San Jose",
+      "San Francisco"
+    ],
+    "edited_fork": 0,
+    "collision_after_edit": false,
+    "gold": {
+      "2e8d7660af35283e928b/0/0": "Chef Li",
+      "2e8d7660af35283e928b/0/1": "54 Mint Ristorante Italiano",
+      "2e8d7660af35283e928b/1/0": "A16",
+      "2e8d7660af35283e928b/1/1": "54 Mint Ristorante Italiano"
+    },
+    "shortcuts": {
+      "first": {
+        "2e8d7660af35283e928b/0/0": false,
+        "2e8d7660af35283e928b/0/1": true,
+        "2e8d7660af35283e928b/1/0": false,
+        "2e8d7660af35283e928b/1/1": true
+      },
+      "last": {
+        "2e8d7660af35283e928b/0/0": true,
+        "2e8d7660af35283e928b/0/1": false,
+        "2e8d7660af35283e928b/1/0": true,
+        "2e8d7660af35283e928b/1/1": false
+      },
+      "stale": {
+        "2e8d7660af35283e928b/0/0": true,
+        "2e8d7660af35283e928b/0/1": true,
+        "2e8d7660af35283e928b/1/0": false,
+        "2e8d7660af35283e928b/1/1": true
+      }
+    }
+  },
+  {
+    "group": "ba7274c28009f437e5ce",
+    "source_ids": [
+      "sgd/93_00099/3",
+      "sgd/90_00090/1"
+    ],
+    "method": "FindAttractions",
+    "records": [
+      "{\"offers\":[{\"attraction_name\":\"Castles N' Coasters\",\"category\":\"Theme Park\",\"free_entry\":\"True\",\"good_for_kids\":\"True\",\"location\":\"Phoenix\",\"phone_number\":\"602-997-7575\"},{\"attraction_name\":\"92nd Street Y\",\"category\":\"Performing Arts Venue\",\"free_entry\":\"False\",\"good_for_kids\":\"False\",\"location\":\"New York\",\"phone_number\":\"(212) 415-5788\"}],\"service\":\"FindAttractions\"}",
+      "{\"offers\":[{\"attraction_name\":\"Castles N' Coasters\",\"category\":\"Historical Landmark\",\"free_entry\":\"True\",\"good_for_kids\":\"True\",\"location\":\"Phoenix\",\"phone_number\":\"602-997-7575\"},{\"attraction_name\":\"92nd Street Y\",\"category\":\"Performing Arts Venue\",\"free_entry\":\"False\",\"good_for_kids\":\"False\",\"location\":\"New York\",\"phone_number\":\"(212) 415-5788\"}],\"service\":\"FindAttractions\"}"
+    ],
+    "document_sha256": [
+      "752b54cd88f3e54ab5f781bb82be3445f6c35ec9f72ca4e736e1aad18de1b0c7",
+      "79b4ac145d1fa46b4f6817e72c5a734cf3dcd986d706b193009bc38a7481609c"
+    ],
+    "key": "attraction_name",
+    "field": "category",
+    "identities": [
+      "92nd Street Y",
+      "Castles N' Coasters"
+    ],
+    "edited_fork": 1,
+    "collision_after_edit": false,
+    "gold": {
+      "ba7274c28009f437e5ce/0/0": "Performing Arts Venue",
+      "ba7274c28009f437e5ce/0/1": "Theme Park",
+      "ba7274c28009f437e5ce/1/0": "Performing Arts Venue",
+      "ba7274c28009f437e5ce/1/1": "Historical Landmark"
+    },
+    "shortcuts": {
+      "first": {
+        "ba7274c28009f437e5ce/0/0": false,
+        "ba7274c28009f437e5ce/0/1": true,
+        "ba7274c28009f437e5ce/1/0": false,
+        "ba7274c28009f437e5ce/1/1": true
+      },
+      "last": {
+        "ba7274c28009f437e5ce/0/0": true,
+        "ba7274c28009f437e5ce/0/1": false,
+        "ba7274c28009f437e5ce/1/0": true,
+        "ba7274c28009f437e5ce/1/1": false
+      },
+      "stale": {
+        "ba7274c28009f437e5ce/0/0": true,
+        "ba7274c28009f437e5ce/0/1": true,
+        "ba7274c28009f437e5ce/1/0": true,
+        "ba7274c28009f437e5ce/1/1": false
+      }
+    }
+  }
+]

@@ -1,0 +1,156 @@
+{
+  "design": "dd37a721f258224278710f7d633fb7cbe1530227640e3dbbb8dd87cf8aa61706",
+  "sha256": "93dd7bf677724ee062e01d1b5f17546c183c8887036f9ff18ce9398898bf069c",
+  "bytes": 3894585,
+  "sources": {
+    "research/sources/contrastive-worlds/training.json.gz": "3249ba7c83d279fb3546f6b7930f95f2ddde7222d4d536eb1c5ad3557b78585a",
+    "data/research_external/dolly/original.jsonl": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec",
+    "data/generalist/trajectory.jsonl": "f11f3d8a40798963f143089eb5f9f9317b33c39eddee8ba57eaa6503dac6b4bb",
+    "research/sources/human-assistance/originals.json": "d78f896fae9e0967523e776e3aa735640264a1eaa6d0fe038fb708e6d0700000"
+  },
+  "families": {
+    "ideas-or-summary": {
+      "rows": 128,
+      "source_ids": 128,
+      "sequence_tokens": 29060,
+      "response_tokens": 11427,
+      "sequence_p50_p95_max": [
+        161.5,
+        623.6999999999998,
+        1170.0
+      ]
+    },
+    "human-answer": {
+      "rows": 128,
+      "source_ids": 128,
+      "sequence_tokens": 16074,
+      "response_tokens": 13437,
+      "sequence_p50_p95_max": [
+        100.5,
+        296.7999999999997,
+        482.0
+      ]
+    },
+    "creative": {
+      "rows": 128,
+      "source_ids": 128,
+      "sequence_tokens": 27799,
+      "response_tokens": 24453,
+      "sequence_p50_p95_max": [
+        158.5,
+        533.0499999999998,
+        765.0
+      ]
+    },
+    "assistance": {
+      "rows": 128,
+      "source_ids": 128,
+      "sequence_tokens": 27054,
+      "response_tokens": 21962,
+      "sequence_p50_p95_max": [
+        202.0,
+        362.4499999999999,
+        632.0
+      ]
+    },
+    "inference": {
+      "rows": 128,
+      "source_ids": 128,
+      "sequence_tokens": 8611,
+      "response_tokens": 2478,
+      "sequence_p50_p95_max": [
+        66.0,
+        84.0,
+        95.0
+      ]
+    },
+    "grounded-reading": {
+      "rows": 128,
+      "source_ids": 128,
+      "sequence_tokens": 66735,
+      "response_tokens": 14731,
+      "sequence_p50_p95_max": [
+        501.0,
+        770.9,
+        1075.0
+      ]
+    },
+    "report-arithmetic": {
+      "rows": 128,
+      "source_ids": 128,
+      "sequence_tokens": 36869,
+      "response_tokens": 4002,
+      "sequence_p50_p95_max": [
+        263.0,
+        513.3499999999998,
+        812.0
+      ]
+    },
+    "worked-arithmetic": {
+      "rows": 128,
+      "source_ids": 128,
+      "sequence_tokens": 21174,
+      "response_tokens": 12306,
+      "sequence_p50_p95_max": [
+        156.5,
+        275.65,
+        369.0
+      ]
+    },
+    "prose-rehearsal": {
+      "rows": 256,
+      "source_ids": 63,
+      "sequence_tokens": 40704,
+      "response_tokens": 16384,
+      "sequence_p50_p95_max": [
+        159.0,
+        159.0,
+        159.0
+      ]
+    },
+    "qualitative": {
+      "rows": 256,
+      "source_ids": 128,
+      "sequence_tokens": 16436,
+      "response_tokens": 1531,
+      "sequence_p50_p95_max": [
+        61.0,
+        95.0,
+        112.0
+      ]
+    },
+    "full_rows": {
+      "rows": 256,
+      "source_ids": 128,
+      "sequence_tokens": 258531,
+      "response_tokens": 1697,
+      "sequence_p50_p95_max": [
+        985.0,
+        1382.0,
+        1523.0
+      ]
+    },
+    "service_reply": {
+      "rows": 256,
+      "source_ids": 128,
+      "sequence_tokens": 251413,
+      "response_tokens": 8085,
+      "sequence_p50_p95_max": [
+        981.5,
+        1282.5,
+        1473.0
+      ]
+    }
+  },
+  "rejected": {
+    "human-answer/length": 50,
+    "human-answer/duplicate-or-held": 40,
+    "ideas-or-summary/duplicate-or-held": 28,
+    "ideas-or-summary/length": 27,
+    "creative/duplicate-or-held": 48,
+    "creative/length": 5,
+    "service_reply/length": 1,
+    "full_rows/length": 11
+  },
+  "historical_prompt_grams": 42806
+}

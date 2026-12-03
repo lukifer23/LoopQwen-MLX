@@ -118,6 +118,8 @@ def run(arm, split, width=8, protocol="thinking"):
             "strong-content-training",
             "calculator-exhibits",
             "calculator-tatqa",
+            "delivery-pairs",
+            "service-forks",
         }
         else read(ROOT / "panels.json")["splits"][split]
     )
@@ -131,6 +133,22 @@ def run(arm, split, width=8, protocol="thinking"):
         if pin["design"] != digest(proposals.DESIGN):
             raise ValueError("Training proposal design changed")
         group_budget = proposals.BUDGET
+    elif split in {"delivery-pairs", "service-forks"}:
+        from scripts.generalist_delivery_fit import EVAL_LIMIT
+        from scripts.generalist_delivery_pairs import ACTORS
+
+        if (
+            width != 8
+            or protocol != "thinking"
+            or arm not in ACTORS
+            or pin["design"] != digest(ROOT / (split + ".md"))
+        ):
+            raise ValueError("Different source-discrimination enrollment")
+        group_budget = EVAL_LIMIT
+    elif arm.startswith("delivery-"):
+        from scripts.generalist_delivery_fit import EVAL_LIMIT
+
+        group_budget = EVAL_LIMIT
     elif split == "calculator-tatqa":
         from scripts import generalist_calculator_transfer as cross_publisher
 
@@ -360,6 +378,8 @@ if __name__ == "__main__":
             "finance-interventions",
             "calculator-exhibits",
             "calculator-tatqa",
+            "delivery-pairs",
+            "service-forks",
             "training-errors",
             "seed-proposals",
             "strong-content-training",
