@@ -131,7 +131,13 @@ if __name__ == "__main__":
     p.add_argument("--control", default="base")
     p.add_argument(
         "--control-protocol",
-        choices=("thinking", "thinking-long", "thinking-queued", "plain"),
+        choices=(
+            "thinking",
+            "thinking-long",
+            "thinking-queued",
+            "plain",
+            "native-direct",
+        ),
     )
     p.add_argument("--source-disjoint", action="store_true")
     args = vars(p.parse_args())

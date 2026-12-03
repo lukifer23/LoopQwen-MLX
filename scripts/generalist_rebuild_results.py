@@ -123,6 +123,23 @@ def rebuild(checkout, repo, env, commit, setup_costs):
                 verify(
                     OUT / "comparison/development" / mode / (name + "-vs-thinking.json")
                 )
+    if complete_direct:
+        for control in ("base", "instruct-q4"):
+            run(
+                "compare",
+                parent,
+                "development",
+                "--control",
+                control,
+                "--control-protocol",
+                "native-direct",
+            )
+            name = parent if control == "base" else parent + "-vs-" + control
+            verify(
+                OUT
+                / "comparison/development/thinking"
+                / (name + "-vs-native-direct.json")
+            )
     for actor in (parent, contrast, preserve):
         args = ("--against", parent) if actor != parent else ()
         run("allowance", actor, *args)
