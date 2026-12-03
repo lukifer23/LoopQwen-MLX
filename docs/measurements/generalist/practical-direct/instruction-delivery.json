@@ -1,0 +1,750 @@
+{
+  "design": "21a25ce1a83003df9e30701ebfb9e255eb310f9794ea73a5a6b60cc6e8bbf705",
+  "review": "a50a17b6f9d477fabad78ccd5c5d0da3bc8df07d589571b0a9d7cade6f64d1aa",
+  "counts": {
+    "base": {
+      "unfinished": 8,
+      "strict": 13,
+      "strict_and_complete": 2,
+      "partial": 11,
+      "absent": 8,
+      "complete": 5
+    },
+    "preference-12031-2048-q8": {
+      "partial": 12,
+      "strict": 14,
+      "strict_and_complete": 3,
+      "unfinished": 10,
+      "complete": 5,
+      "absent": 5
+    },
+    "strong-q4": {
+      "complete": 18,
+      "strict": 22,
+      "strict_and_complete": 16,
+      "unfinished": 6,
+      "partial": 6,
+      "absent": 2
+    }
+  },
+  "effects": {
+    "preference-12031-2048-q8-vs-base": {
+      "complete": {
+        "rescues": 2,
+        "spoils": 2,
+        "difference": 0.0,
+        "paired_interval": [
+          -0.125,
+          0.125
+        ]
+      },
+      "complete+partial": {
+        "rescues": 5,
+        "spoils": 4,
+        "difference": 0.03125,
+        "paired_interval": [
+          -0.15625,
+          0.21875
+        ]
+      }
+    },
+    "strong-q4-vs-base": {
+      "complete": {
+        "rescues": 13,
+        "spoils": 0,
+        "difference": 0.40625,
+        "paired_interval": [
+          0.25,
+          0.59375
+        ]
+      },
+      "complete+partial": {
+        "rescues": 11,
+        "spoils": 3,
+        "difference": 0.25,
+        "paired_interval": [
+          0.03125,
+          0.46875
+        ]
+      }
+    },
+    "strong-q4-vs-preference-12031-2048-q8": {
+      "complete": {
+        "rescues": 13,
+        "spoils": 0,
+        "difference": 0.40625,
+        "paired_interval": [
+          0.25,
+          0.5625
+        ]
+      },
+      "complete+partial": {
+        "rescues": 9,
+        "spoils": 2,
+        "difference": 0.21875,
+        "paired_interval": [
+          0.03125,
+          0.40625
+        ]
+      }
+    }
+  },
+  "assignments": {
+    "base": {
+      "instruction-following/2464": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/337": {
+        "key": "21ce53651edde835",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1139": {
+        "key": "aade37eed757215d",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2759": {
+        "key": "57ceeb0f561650cb",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2807": {
+        "key": "6e25ca1a5f18be43",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2035": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1216": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1342": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1548": {
+        "key": "c7c0ca0832836883",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2314": {
+        "key": "683af7f57e689db3",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2372": {
+        "key": "b2fd4342f220c2ab",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1845": {
+        "key": "bc05b4f2d756b9c4",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2243": {
+        "key": "b87868f4188551b4",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2209": {
+        "key": "c40f3f0d587e6858",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/227": {
+        "key": "9b374ea52326faa0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2273": {
+        "key": "b54371d4c3ff3ffa",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2887": {
+        "key": "e7870692cab1e6b6",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3114": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1147": {
+        "key": "a698cc5aaca1dd71",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2739": {
+        "key": "4418b62d3026702b",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2667": {
+        "key": "8b066aca31f71189",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2577": {
+        "key": "500b8a9db4699178",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/3401": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1999": {
+        "key": "3d6aeea47c5e42ff",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2517": {
+        "key": "dcd64a0b54587650",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3057": {
+        "key": "f3c77cc370378bd5",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/3131": {
+        "key": "78f0c0b9b69e8ed8",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2904": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1012": {
+        "key": "b501e8ffc4c6f4bd",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2292": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/3025": {
+        "key": "d52bab0d235dfd07",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2713": {
+        "key": "9a19d0c90a483d92",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      }
+    },
+    "preference-12031-2048-q8": {
+      "instruction-following/2464": {
+        "key": "c02bd1231f06dcd9",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/337": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1139": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2759": {
+        "key": "de45778aae4e58d8",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2807": {
+        "key": "155c8aade529110f",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2035": {
+        "key": "5ec0f017b146459a",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1216": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1342": {
+        "key": "81cbe7a50d34112d",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/1548": {
+        "key": "744043a98203abe1",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2314": {
+        "key": "eaa37cb949103180",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2372": {
+        "key": "1fb8130dd18aa102",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/1845": {
+        "key": "5e91273c3f04e8ac",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2243": {
+        "key": "d3f66bd801fa215b",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2209": {
+        "key": "d5250aff11cff247",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/227": {
+        "key": "9b374ea52326faa0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2273": {
+        "key": "212ac390d0ae6843",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2887": {
+        "key": "15e3f0dc8a920e91",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3114": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1147": {
+        "key": "4b7483985c6debd6",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2739": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2667": {
+        "key": "3cfbf0aad03aa19e",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2577": {
+        "key": "ae2aebc70f4e45d8",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/3401": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1999": {
+        "key": "588cd25438e7a846",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2517": {
+        "key": "f4a1e18401074056",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3057": {
+        "key": "410a1f59eecac403",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3131": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2904": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1012": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2292": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/3025": {
+        "key": "c56af4e4095ad948",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2713": {
+        "key": "fb213ce1a6977429",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      }
+    },
+    "strong-q4": {
+      "instruction-following/2464": {
+        "key": "4919d6d45fca000a",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/337": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1139": {
+        "key": "b9720b06159f9056",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2759": {
+        "key": "e281354181e7c1d9",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2807": {
+        "key": "5f7913557f311512",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2035": {
+        "key": "05881a045dfffaff",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/1216": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1342": {
+        "key": "e9d076b1bb554efb",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/1548": {
+        "key": "ac29a4b79d74e91f",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2314": {
+        "key": "badab22eb4455163",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2372": {
+        "key": "8f2c0a2ee3410400",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/1845": {
+        "key": "be17d160fdf0f6bb",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2243": {
+        "key": "97c96c2b717400e6",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2209": {
+        "key": "c6535b4b1035cc55",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/227": {
+        "key": "a5168a17e547d987",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2273": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2887": {
+        "key": "45e7af035cf39224",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/3114": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1147": {
+        "key": "b558b3f2ca893cb1",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2739": {
+        "key": "9846019b90f67b24",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2667": {
+        "key": "24255247f299e8e9",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2577": {
+        "key": "006aa0ad214d8d0d",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/3401": {
+        "key": "0389187156d8581e",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/1999": {
+        "key": "bbab3b7e33dbb89b",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2517": {
+        "key": "0d30b71607107eab",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/3057": {
+        "key": "a7aeca8473ad7d26",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/3131": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2904": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1012": {
+        "key": "47e1aba7cbe04328",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2292": {
+        "key": "1eccf3f58fdc550f",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3025": {
+        "key": "ca531afbaf8f0937",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2713": {
+        "key": "8b11b3aaa2a00ea8",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      }
+    }
+  },
+  "inputs": {
+    "docs/measurements/generalist/scores/development/native-direct/batch-8/base.json": "9177d43c26054e9a0ef124059b131648b26e7cd0bf972c7f8a86f2c3cef00bbb",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0000.json": "20764ffc24cae5a55c877d81e67878dba6472ee300462c8818cfebb9bf5f0fb0",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0008.json": "580a60ba69c3c382e803aa50a8df740013f408362dc4c5c5da172ee5e7f25aa5",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0024.json": "f332cc5d7f28187a71725ac737518ab80e7305daf6716f75204d8b7f59bbf326",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0032.json": "3b0de33594b326c3a225e812ef759a4a814abed2128bb3671db35d2c71b608bc",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0040.json": "bf2084cec95c04257d29211a2a65cc3d1c956440d59e4006074c61b21e4c9fc0",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0048.json": "7739756c44e5d7309fa05ee5e4bf311a5b68872970d8b2bfc935f91bd0b3fc2f",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0056.json": "1af11bcd531cf025f53e9bf2eb13fd8d1cdb1b81c864b126939daea0700a162f",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0064.json": "83a36a683526025b768aa2e29e68d862a7c8928d50128573dc4a6d435a6b31bc",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0072.json": "de1242c817be9b649e5ea40e59ccb693f36ab031a4caad91bd5825bddf819a0a",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0080.json": "01bdfc385d93fc3cc35cd035a51e37cdbe19037084d08fc890aa303d8bc48509",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0088.json": "d5359be4f3c20c21d87c73e6b07333cd817d4ffd8a953c7dd0ff5f5ec302813a",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0096.json": "62794620760c85d700f495959d66c5e5a77c08416f9600251fabefb9d73676f2",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0104.json": "2f37d203131d787f90aabb9f6ba7e341a2f9aa01f8e85b51c59c3ee6475070c3",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0112.json": "4c5e06e4c4cafa80552800ff81b1b215d799a2bd59eb8453771e35430a9f703e",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0128.json": "9a1cd55e7a194a80b716e187f9d53eedb925d94d79c902d08898956329aba80a",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0136.json": "caabc7be7a011a6ded548f123905c5143ffee9e3a138edcc626df954dcc95bcf",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0144.json": "7029d1904da81d0909d0bc4e5e61add3a1b27132a0c042adbfbc7cc1fe4bd84f",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0152.json": "fca061907a515d7cad5b7c274e899c29cb653af0f19fdc3e212b048915d0f586",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0160.json": "b9498b77c6448e5d55f9a509bef367ac1cf2cc66526d9551e07ff8e7d5eb5aba",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0168.json": "54148de4720e99d746599a6a6e44e8f491376a16a75ca6aa7deb47217bfc2d9b",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0192.json": "af6faae06fbf73a6996332fc2a34e3800f3d20b75c87c9cff27c61bc0025a7dc",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0208.json": "213126cac079d93458bbaac1d7294623fe62cf52a794ee07c50783bc457a6219",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/base/0216.json": "c227adb1ad2bd081e9999da1bdb3d12f9ec89631598be29d4b5895e55fa9f6d9",
+    "docs/measurements/generalist/scores/development/native-direct/batch-8/preference-12031-2048-q8.json": "daa4f2dd243e0177a7b9a09e30c5e048302476eb56a39165d1bc633eecf5a788",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0000.json": "0cd473da7d0d9628596e70428c214c52d98ec12942d160cefa662c1f9928269e",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0008.json": "f0b961d3950bf44dc23423c84aee341164cda627406c8918ec2151712445bb35",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0024.json": "5fd2a45eaf79796802f4dcf58abb3fc1501c4ba2322fe3c0b6c49dc30cf0ec72",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0032.json": "abf204319989a77e5fbdb2c1525f578294756ad34c7e6a5b69427188a528f81e",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0040.json": "09d4ec86f1adc4507f4660bc6243e3ea4bf893c115b42d19c66535af223e51af",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0048.json": "731846b1d69a95d3229e0887d52f63d2ceb0af424f6dab7ac70b45a99f312528",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0056.json": "7fac6dc060f54a15a5112fc14c98acfd7f7eef0cd92d4fc72193d457ca97699b",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0064.json": "fc02b0a15a6c1f772e2784f850203dc07f937227c631d5c37a5decd175a62db9",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0072.json": "e873cf45154ea3bbb669ba5233fd10b9c8e9a3d75f87c71fbe87c57cb4e6946d",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0080.json": "d9c4fd3ec4bc584a13d62306644c343ce050bd4b64b7d0ba680246be7ef733ee",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0088.json": "3af0417e856a892f54c121c8e244855f505c4a3664f80032ae62b0dc85446baa",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0096.json": "9d8b9ef44d37188e1c27833106af3b6545dcc80857d2d10e05d56c3e944bc74d",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0104.json": "861bfb17dc1116ae13afdc5d603774dc1764de7ebfdb211bf24e3d0e667a47b3",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0112.json": "21830c0caba31067f07c1bc20bd7d875b939bfb62624b20fd72764dc3411a8c7",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0128.json": "d4bcc8edcfa01e96fe72b36ded335d97e51a63461690cc37dfd072cb4eac940d",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0136.json": "94f1f55c77de2ecdb237411af607780d236963c08f4ad4f4022040848687c0de",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0144.json": "d7fe4f28cb7f5ff762b9611751936933dadd2f00fd343556354bdae00b4b2389",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0152.json": "e7ecd571b42ec170ea89a03febc5e7b2ed285e875a193ee34d243e6388e1c100",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0160.json": "9f56e88bb7e530fbf994bc86b693761bd4a04238d19b09c196b1397d795029f8",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0168.json": "4d2b30941b28b9df6e2d4cde4a721f1de9eb3799c65bf598245ce7266f7309a2",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0192.json": "f5ce525dcfbacc2aa02e04e6509bf98b3b9ebfbef6e0bf26aea577771283fa43",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0208.json": "9f3e17a5430e45bd8f869cd701a21b9d903b022bac69928d83492c303454cc9c",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/preference-12031-2048-q8/0216.json": "2526202081a43c24871a1da69d2236aa7271db532de2ec9ef932a07767d32b8e",
+    "docs/measurements/generalist/scores/development/native-direct/batch-8/strong-q4.json": "3bcb60762d2738d9566c19c2c25bc3448f1a2ff474fcb25f2b9420fb8e13ba27",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0000.json": "753f6d91bc53482d181a7f3df13c9f0f99d65417d47d58e4b9052e9a55b3de37",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0008.json": "96c098397c64331e92ae5eb62ac836e79b5f69f1ad2fee004ba90108fc1c2f51",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0024.json": "54bae45e5a4dbf36a66ce724ba4a74eab53ec514b657538730e5709449910709",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0032.json": "c109622f324cc8bd65e92e38d0f3cf8d71b58073c5a62fb4be5f28d879509c30",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0040.json": "9aa412688d1e39396ff1b913ff5f536cd0cb9cfeeb0881f58d7d3599f012a6a7",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0048.json": "f793be82d520362eea4a35f5e64182fc01c68303991b94e59b5da8aba701e49d",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0056.json": "06b2338335158b0702876f4e2f8ad80afba9a05097711f36aa36b3edc6ee3b12",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0064.json": "0b0cfa007340cc0a5b890d28ce1f3d697b6a896cac2ab6952e4e19a1e525b89b",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0072.json": "81b6c605d3ffd3fccf46a3237f60669419c88de7cca990114a8e9c87970dbbb9",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0080.json": "67c0526811efd353f41a0f29c45a762d3bb4a09386a2558d8c0bc2d5cc7fd694",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0088.json": "975b027a8706f1fed723a3a061753dc1eb91c20dccab413653f6d443370823a5",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0096.json": "78575da57274f29b62e523ad8c0d8e398bb9f534a26f7424c7f7e6b1e6d31fd7",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0104.json": "1e31fe1647dd2d10a5a653957c8b4324959ac5f21e6f8041a1d18822dddd3ae9",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0112.json": "b0ceacf0de94cfc3cd4c84da4fdfa2a26b00229915cb014405f960b5faa7efc3",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0128.json": "f15ac49fedcb8d940d71a935ae77f719c045130f8feb3d2b5f4e2f534f7ac6e9",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0136.json": "423cff31923702708832450ca4ff0c236b2d01ac9b120a702670ba3404a753ea",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0144.json": "effd4b02f1086b28a8f3779fc961d0b9de08d04dc5d7bc433aa43c5e56b37687",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0152.json": "3ceb6ce8c5497121c9053662cbc40fbb85d4d6c8c0553356be7637e8ae1808ba",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0160.json": "103e0488156c267dc608b1e93d030b98b422098ec7522a0530e7c1c21349b090",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0168.json": "c39cf576352c7ed6ede46dd306d29f9e3342f0923279b55905e1b7d9fc50e96d",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0192.json": "f35001859c66f1b0fae30ac07d7250d98158e0a967cffb3c9beef61485e4bc09",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0208.json": "64076f06e5167813cca0d52ca3fb178832ceb6a9fcaf4642a4198e554b1a77fe",
+    "docs/measurements/generalist/generation/development/native-direct/batch-8/strong-q4/0216.json": "82fdee73d92ad71dde523e887a46c50164dde84357eb85fdc6352799f49562ab"
+  }
+}

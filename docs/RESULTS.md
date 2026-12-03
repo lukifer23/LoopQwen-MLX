@@ -1,5 +1,7 @@
 # Local results on Apple M3 Pro
 
+On 32 fixed direct-template writing requests, one blinded automated reviewer judged **5/32** products complete for untouched Base, **5/32** for the trained 0.8B preference reader and **18/32** for the four-bit 4B instruction reader. All three echoed the hotel advertisement brief without writing the ad. [Per-request grades, limitations and paired outcomes](GENERALIST.md#what-the-direct-readers-actually-wrote)
+
 A third shared reader trained on source-supported intermediate steps delivered **92/224 exact in 108.69 seconds**, versus **85/224** for each matched training control and **19/224** for untouched Base. Its seven-answer gain over each control missed the registered five-point threshold. [Trained release, paired intervals and counterexamples](GENERALIST.md#source-grounded-supervision-at-matched-exposure)
 
 The four-bit 4B instruction model gained 78 exact answers by using direct prompts. At that operating point it delivered 25 more screened answers than the direct preference student and required 390.88 more seconds per 224 requests. [Common-prompt comparison and measured frontier](GENERALIST.md#practical-readers-with-a-direct-answer-budget)

@@ -635,3 +635,19 @@ The same program selector handled 30 of 224 ordinary prompts when invoked as an 
 A fresh sparse checkout rebuilt the source inputs, all 3,904 predictions across the training and two evaluation panels, all 128 aligned component-intervention records, and the figure. The reconstructed index and PDF matched the released bytes. The checks ran in 19.28 seconds of command time. [Clean verification with source hashes](measurements/generalist/calculator-learning/clean-inputs.json)
 
 The matched native scalar and calculator-action fits also have a frozen 208-request TAT-QA comparison using these same editions. The public request file has 56,462 native prompt tokens and excludes answers. The four native configurations share the original 192-token allowance. The study charges its own 1,000-second evaluation cap inside the existing ledger. Reproduce the inputs with `.venv/bin/python -m scripts.generalist_calculator_transfer enroll` and run the published arms with `.venv/bin/python -m scripts.generalist_calculator_transfer run`. [Protocol and policy for unfinished answers](../research/diagnostics/generalist/calculator-transfer.md)
+
+### What the direct readers actually wrote
+
+One automated reviewer assessed all 32 fixed instruction requests with the readers' names hidden. Completed nonempty answers from all three readers were eligible even if the original IFEval checker rejected their format. Capped jobs counted as incomplete. The reviewer had seen some earlier examples. These are open development judgments with one reviewer.
+
+| Direct reader | Complete product | Partial | Absent | Capped | Strict rules | Both rules and complete product |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Untouched Base | 5 | 11 | 8 | 8 | 13 | 2 |
+| Preference 0.8B, seed 12031 | 5 | 12 | 5 | 10 | 14 | 3 |
+| Instruction 4B, four-bit | 18 | 6 | 2 | 6 | 22 | 16 |
+
+Relative to the student, the 4B reader completed thirteen additional tasks with zero spoils (40.63 points, request-paired 95% interval 25.00 to 56.25). The student rescued two and spoiled two versus Base. All three repeated the frequent-traveler hotel brief without writing the requested magazine ad. One answer supplied a usable customer proposal for a predictive analytics feature while another described how to write a proposal. Rebuild the totals with `.venv/bin/python -m scripts.generalist_direct_instruction_review report`. [Frozen review instructions](../research/diagnostics/generalist/direct-instruction-delivery.md) · [Reasons for each completed reply](../research/diagnostics/generalist/direct-instruction-delivery.json) · [Assignments, generation hashes and paired counts](measurements/generalist/practical-direct/instruction-delivery.json)
+
+### Full-trajectory release at 2,048 updates
+
+The full-supervision reader processed 2,048 distinct training rows, 256 in each of eight families, totaling 1,099,431 sequence tokens, 90,180 supervised intermediate tokens and 65,112 answer or prose tokens. The fit recorded 1,470.55 cumulative seconds. Its final extension from step 512 used 1,105.97 worker seconds and peaked at 6,180,596,036 MLX bytes. Fresh-process recovery verified the local optimizer at steps 2,048 and 1,920. The release and retained states total 130,943,855 logical and 93,581,312 private APFS bytes. To verify the live optimizer generations run `.venv/bin/python -m scripts.generalist_recovery trajectory-full-12031-2048`. The portable adapter can serve independently with `loopqwen generalist --weights adapters/generalist/trajectory-full-12031-2048.safetensors --bits 8 --prompt "What is 17 times 24?"`. The registered campaign compares free generation after both fits reach the same exposure. [Adapter metadata](../adapters/generalist/trajectory-full-12031-2048.json) · [Recovery](measurements/generalist/verified-resume/trajectory-full-12031-2048.json) · [Storage](measurements/generalist/storage/trajectory-full-12031-2048.json)
