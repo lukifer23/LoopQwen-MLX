@@ -133,6 +133,8 @@ def supervised(until):
         order = list(range(until))
         rng = random.Random(seed)
         tokens = 0
+        loss_sum = 0.0
+        loss_curve = []
         for i in range(0, until, 96):
             block = order[i : i + 96]
             if seed != 12031:
@@ -148,6 +150,8 @@ def supervised(until):
                 expected_identity = identity
             if identity != expected_identity or len(report["records"]) != 48:
                 raise ValueError("Ordinary fit identities or batch counts differ")
+            block_loss = 0.0
+            block_tokens = 0
             for j, rec in enumerate(report["records"]):
                 pair = [rows[x] for x in block[j * 2 : j * 2 + 2]]
                 if (
@@ -156,11 +160,23 @@ def supervised(until):
                     or rec["tokens"] != sum(len(r["a"]) for r in pair)
                 ):
                     raise ValueError(f"Fitted batch differs at {path}, index {j}")
-                tokens += rec["tokens"]
+                block_loss += rec["loss"] * rec["tokens"]
+                block_tokens += rec["tokens"]
+            tokens += block_tokens
+            loss_sum += block_loss
+            loss_curve.append(
+                {
+                    "examples": i + 96,
+                    "tokens": block_tokens,
+                    "online_nll_per_target": block_loss / block_tokens,
+                }
+            )
         schedules.append(order)
         provenance[str(seed)] = {
             "order_sha256": row_hash(order),
             "target_tokens": tokens,
+            "online_nll_per_target": loss_sum / tokens,
+            "training_blocks": loss_curve,
             "seconds": report["seconds"],
             "activated_gate": report["gate"],
             "manifest": report["manifest"],
@@ -178,7 +194,14 @@ def supervised(until):
         "scope": "Reconstruct per-seed data order from the immutable corpus, compare both row identities and the actual supervised token count of every recorded batch, and verify the same source positions enter both fits. No second-seed evaluation answers enter this audit.",
     }
     save(OUT / "replication" / f"supervised-{until}.json", result)
-    print(until, positions, provenance)
+    print(
+        until,
+        positions,
+        {
+            seed: {k: v for k, v in value.items() if k != "training_blocks"}
+            for seed, value in provenance.items()
+        },
+    )
 
 
 if __name__ == "__main__":
