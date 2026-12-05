@@ -15,9 +15,25 @@ ALLOWANCES = ("thinking", "thinking-long")
 NEW = ROOT / "grounded-delivery-review.json"
 
 
-def grades():
+def suite(rehearsal):
+    if rehearsal:
+        from scripts.generalist_anchor_data import ACTORS as continuations, FOLDER as folder
+        from scripts.generalist_calculator_results import PARENT
+        from scripts.generalist_rehearsal_repeat import ARM
+
+        return (("base", PARENT, *continuations, ARM), ("thinking",), folder,
+                ROOT / "rehearsal-writing.md", ROOT / "rehearsal-writing.json")
+    return ACTORS, ALLOWANCES, FOLDER, DESIGN, NEW
+
+
+def grade_paths(latest):
+    paths = (LABELS, ROOT / "sibling-instruction.json", NEW)
+    return paths if latest == NEW else (*paths, latest)
+
+
+def grades(latest=NEW):
     reviewed = {}
-    for path in (LABELS, ROOT / "sibling-instruction.json", NEW):
+    for path in grade_paths(latest):
         if path.exists():
             data = read(path)
             if data.keys() & reviewed.keys():
@@ -26,9 +42,9 @@ def grades():
     return reviewed
 
 
-def items(arms, start, count, protocols=ALLOWANCES):
+def items(arms, start, count, protocols=ALLOWANCES, latest=NEW):
     by_request = {}
-    reviewed = grades()
+    reviewed = grades(latest)
     for protocol in protocols:
         packet, _, _ = collect(arms, protocol)
         for row in packet:
@@ -45,24 +61,25 @@ def items(arms, start, count, protocols=ALLOWANCES):
                     print(rid, json.dumps(candidates[rid], ensure_ascii=False))
 
 
-def report():
-    reviewed = grades()
-    pairs = [(later, earlier) for earlier, later in combinations(ACTORS, 2)]
+def report(rehearsal=False):
+    arms, protocols, folder, design, latest = suite(rehearsal)
+    reviewed = grades(latest)
+    pairs = [(later, earlier) for earlier, later in combinations(arms, 2)]
     all_keys = set()
-    for protocol in ALLOWANCES:
-        packet, assignments, inputs = collect(ACTORS, protocol)
+    for protocol in protocols:
+        packet, assignments, inputs = collect(arms, protocol)
         keys = {k for r in packet for k in r["replies"]}
         all_keys.update(keys)
         selected = {k: reviewed[k] for k in keys}
         counts, effects = summarize(packet, assignments, selected, pairs)
         save(
-            FOLDER / ("writing-" + protocol + ".json"),
+            folder / ("writing-" + protocol + ".json"),
             dict(
-                design=digest(DESIGN),
+                design=digest(design),
                 rubric=digest(RUBRIC),
                 grades={
                     str(p): digest(p)
-                    for p in (LABELS, ROOT / "sibling-instruction.json", NEW)
+                    for p in grade_paths(latest)
                 },
                 inputs=inputs,
                 counts=counts,
@@ -72,19 +89,23 @@ def report():
             ),
         )
         print(protocol, counts)
-    if read(NEW).keys() - all_keys:
+    if read(latest).keys() - all_keys:
         raise ValueError("Review includes a response outside the comparison")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("items", "report"))
-    parser.add_argument("--arms", nargs="+", choices=ACTORS, default=ACTORS)
-    parser.add_argument("--protocols", nargs="+", choices=ALLOWANCES, default=ALLOWANCES)
+    parser.add_argument("--rehearsal", action="store_true")
+    parser.add_argument("--arms", nargs="+")
+    parser.add_argument("--protocols", nargs="+", choices=ALLOWANCES)
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=32)
     args = parser.parse_args()
+    arms, protocols, _, _, latest = suite(args.rehearsal)
+    if set(args.arms or ()) - set(arms) or set(args.protocols or ()) - set(protocols):
+        parser.error("Reader or allowance outside selected review")
     if args.action == "report":
-        report()
+        report(args.rehearsal)
     else:
-        items(args.arms, args.start, args.count, args.protocols)
+        items(args.arms or arms, args.start, args.count, args.protocols or protocols, latest)

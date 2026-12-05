@@ -1,0 +1,3 @@
+# Did the shared reader finish the requested writing?
+
+Use the existing direct-instruction-delivery rubric on all 32 ordinary short-thinking writing requests from untouched Base, the preference parent, the positive continuation, its KL twin and the independently reordered positive fit. The first continuation's mechanical rule scores were open before specifying this review. Hide model identities and those rule scores during scoring. Reuse earlier labels only for exact response text on the identical request. Include unfinished and empty replies. One automated reviewer sees every remaining completed product and records a reason. This post hoc interpretation of the open writing panel adds no promotion gate.
