@@ -21,7 +21,7 @@ from scripts.generalist_decision_teacher import (
 )
 from scripts.generalist_delivery_fit import positions
 from scripts.generalist_filing_campaign import CONTEXT
-from scripts.generalist_material import OUT
+from scripts.generalist_material import DATA, OUT
 from scripts.generalist_select import evidence
 
 STRATA = ("exhibits", "calculator-tatqa")
@@ -121,7 +121,15 @@ def parent_partition(jobs, arm, hard):
     """Locate every changed source by whether the frozen teacher solved it."""
     result = {}
     for family in jobs[arm]:
-        groups = {k: [] for k in ("restored_parent", "surpassed_parent", "lost_parent", "lost_control_gain")}
+        groups = {
+            k: []
+            for k in (
+                "restored_parent",
+                "surpassed_parent",
+                "lost_parent",
+                "lost_control_gain",
+            )
+        }
         for source, old in jobs[hard][family].items():
             new = jobs[arm][family][source]
             if old == new:
@@ -198,24 +206,30 @@ def report():
         ):
             root = OUT / "generation" / split / protocol / "batch-8"
 
-            def rows(name, root=root):
-                return [
-                    r
-                    for p in sorted((root / name).glob("*.json"))
-                    for r in read(p)["rows"]
-                ]
-
-            actual = rows(arm)
-            if len(actual) != n or len({r["id"] for r in actual}) != n:
-                raise ValueError(root)
-            for control in ("base", hard):
-                if [(r["id"], r["prompt_tokens"]) for r in actual] != [
-                    (r["id"], r["prompt_tokens"]) for r in rows(control)
-                ]:
+            corpus = DATA / (split + ".json")
+            expected = [(r["id"], len(r["prompt_ids"])) for r in read(corpus)]
+            if len(expected) != n or len({i for i, _ in expected}) != n:
+                raise ValueError(corpus)
+            frozen = {
+                "cohort": digest(corpus),
+                "protocol": protocol,
+                "width": 8,
+                "stops": [248044, 248046],
+            }
+            for name in ("base", hard, arm):
+                batches = [read(p) for p in sorted((root / name).glob("*.json"))]
+                for batch in batches:
+                    if any(batch["identity"][k] != v for k, v in frozen.items()):
+                        raise ValueError(
+                            "Different pretokenized corpus or decoding policy"
+                        )
+                actual = [r for batch in batches for r in batch["rows"]]
+                if [(r["id"], r["prompt_tokens"]) for r in actual] != expected:
                     raise ValueError("Different service enrollment or prompt length")
             service[arm][split + "/" + protocol] = {
                 "requests": n,
                 "capped": sum(r["capped"] for r in actual),
+                "cohort": frozen["cohort"],
             }
     charges = [read(p) for p in sorted((FOLDER / "charges").glob("*.json"))]
     if any(r["status"] == "running" for r in charges):
