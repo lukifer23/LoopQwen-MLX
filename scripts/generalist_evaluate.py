@@ -120,6 +120,7 @@ def run(arm, split, width=8, protocol="thinking"):
             "calculator-tatqa",
             "delivery-pairs",
             "service-forks",
+            "report-context",
         }
         else read(ROOT / "panels.json")["splits"][split]
     )
@@ -134,6 +135,12 @@ def run(arm, split, width=8, protocol="thinking"):
         if pin["design"] != digest(proposals.DESIGN):
             raise ValueError("Training proposal design changed")
         group_budget = proposals.BUDGET
+    elif split == "report-context":
+        from scripts.generalist_report_context import ARMS, DESIGN, LIMIT
+
+        if arm not in ARMS or width != 8 or protocol != "thinking" or pin["design"] != digest(DESIGN):
+            raise ValueError("Different financial presentation comparison")
+        group_budget = LIMIT
     elif split == "service-forks" and protocol in {"thinking-reserve", "thinking-long"}:
         from scripts.generalist_service_budget import DESIGN, ENROLL, PARENT, LIMIT
 
