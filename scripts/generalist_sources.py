@@ -12,7 +12,9 @@ from scripts.generalist_material import ROOT
 
 
 def verify(path, meta):
-    if path.stat().st_size != meta["bytes"] or digest(path) != meta["sha256"]:
+    if ("bytes" in meta and path.stat().st_size != meta["bytes"]) or digest(
+        path
+    ) != meta["sha256"]:
         raise ValueError(
             f"Source differs from the registered length or SHA-256: {path}"
         )
@@ -31,7 +33,7 @@ def fetch(path, meta):
             staging.replace(path)
 
 
-def run(restore, calculator=False):
+def run(restore, calculator=False, technical=False):
     sources = read(ROOT / "upstream-inputs.json")
     dialogue = read(ROOT / "trajectory-dialogue-source.json")
     sources[dialogue["local"]] = dialogue
@@ -49,6 +51,13 @@ def run(restore, calculator=False):
             "sha256": read(ROOT / "exhibit-alignment-transfer.json")["source"],
             "bytes": 1637431,
         }
+    if technical:
+        registry = read(ROOT / "technical-rehearsal.json")["sources"]
+        for name, chapter in registry.items():
+            sources["data/research_external/distillation-prose/" + name] = {
+                "source": chapter["url"],
+                "sha256": chapter["sha256"],
+            }
     # Recreate published upstream files before invoking the pinned choice-task harness.
     for name, m in sources.items():
         p = Path(name)
@@ -67,7 +76,7 @@ def run(restore, calculator=False):
     for name, m in sources.items():
         verify(Path(name), m)
     print(
-        f"Verified {len(sources)} registered inputs, {sum(s['bytes'] for s in sources.values()):,} bytes."
+        f"Verified {len(sources)} registered inputs, {sum(Path(name).stat().st_size for name in sources):,} bytes."
     )
 
 
@@ -83,5 +92,10 @@ if __name__ == "__main__":
         action="store_true",
         help="Include the FinQA training exhibits and TAT-QA transfer source",
     )
+    parser.add_argument(
+        "--technical",
+        action="store_true",
+        help="Include the five pinned CPython rehearsal chapters",
+    )
     args = parser.parse_args()
-    run(args.restore, args.calculator)
+    run(args.restore, args.calculator, args.technical)

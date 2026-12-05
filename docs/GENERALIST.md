@@ -960,3 +960,12 @@ The next informative fit would replace half the book rehearsal targets with tech
 ## Technical-document and book rehearsal at two training orders
 
 This study tests how training a single reader on different prose affects its later answers and prose retention. Each mixture starts at the same table-trained step-1,024 release. Each receives the same 128 financial and 128 ordinary replay requests. The book-only mixture uses 256 book windows. The mixed arm exchanges two windows per training volume for 128 disjoint windows from five source-pinned CPython documentation chapters. Each raw-text update has a 96-token prefix and 64 continuation targets. No training chapter appears among the 27 assessment chapters, and the enrolled raw training passages share zero 32-token spans with the assessed prose. Each schedule has exactly 24,808 selected targets and 114,305 shifted positions. The two seeds vary training order from the same starting weights. The existing book-only 48109 optimizer and its recorded answers supply one control. [Registered thresholds, worker allocation and stopping conditions](../research/diagnostics/generalist/technical-rehearsal.md) · [Source attribution, token exposure and schedule digests](../research/diagnostics/generalist/technical-rehearsal.json)
+
+The first mixed model completed 512 updates in 143.59 worker seconds. Its portable adapter is 18,692,941 bytes. In separate processes both recent optimizer generations restored at steps 448 and 512. The release and the two live generations occupy 93,523,968 private APFS bytes. [Actual fitting records](measurements/generalist/technical-rehearsal/mixed-48109-exposure.json) · [Portable release](../adapters/generalist/nonfiction-mixed-48109-512.json) · [Optimizer recovery](measurements/generalist/verified-resume/nonfiction-mixed-48109-512.json)
+
+```sh
+.venv/bin/python -m scripts.generalist_sources --calculator --technical --restore
+.venv/bin/python -m scripts.generalist_technical_rehearsal build
+.venv/bin/python -m scripts.generalist_technical_rehearsal mixed-48109 --until 512
+.venv/bin/python -m scripts.generalist_recovery nonfiction-mixed-48109-512
+```
