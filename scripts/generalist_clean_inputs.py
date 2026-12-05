@@ -308,7 +308,7 @@ def run(
             "scripts",
             "research/diagnostics/generalist",
             "docs/measurements/middle-depth/standard-five",
-            *(["docs/measurements/generalist/generation/calculator-exhibits"] if calculator_results else []),
+            *(["docs/measurements/generalist/generation/calculator-exhibits", "docs/measurements/generalist/generation/calculator-tatqa"] if calculator_results else []),
             *(["experiments", "research/experiments"] if calculator_inputs or delivery_inputs else []),
             *(
                 [

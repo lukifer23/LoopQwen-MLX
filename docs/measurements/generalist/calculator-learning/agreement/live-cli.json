@@ -1,0 +1,571 @@
+{
+  "identity": {
+    "wheel": "73004fd2a9c2d301cc6ba89599450880bfd8f7cf1d38e43210a76a1f4c3e942c",
+    "weights": "653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+    "requests": "abb89b9edc0d4ab4a6e45abfd21f589c41378b98393f5dd6f2311c5ce41ba90b"
+  },
+  "commands": [
+    {
+      "args": [
+        "ingest",
+        "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpucz5s0n8/exhibit.txt"
+      ],
+      "seconds": 0.036857750004855916
+    },
+    {
+      "args": [
+        "revise",
+        "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpucz5s0n8/exhibit.txt",
+        "--parent",
+        "6b7731938ef07646af90fd75da59a755aa5bffc152c69f214599aedec20cdc6a"
+      ],
+      "seconds": 0.026532874995609745
+    },
+    {
+      "args": [
+        "compare",
+        "6b7731938ef07646af90fd75da59a755aa5bffc152c69f214599aedec20cdc6a",
+        "3f7205bd3c3d6739523eb1691d42a71c774d02bfbdbd873cda4924ce59892bb1",
+        "What was the percentage growth of Valero common stock from December 2009 to December 2010? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "--reader",
+        "exhibit-grounded",
+        "--example-index",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/data/generalist/exhibit-examples.sqlite",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/preference-12031-2048.safetensors",
+        "--max-tokens",
+        "192"
+      ],
+      "seconds": 5.170036124996841
+    },
+    {
+      "args": [
+        "compare",
+        "6b7731938ef07646af90fd75da59a755aa5bffc152c69f214599aedec20cdc6a",
+        "3f7205bd3c3d6739523eb1691d42a71c774d02bfbdbd873cda4924ce59892bb1",
+        "What number appears in row \"old peer group\" under \"12/2009\"?",
+        "--reader",
+        "exhibit-grounded",
+        "--example-index",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/data/generalist/exhibit-examples.sqlite",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/preference-12031-2048.safetensors",
+        "--max-tokens",
+        "192"
+      ],
+      "seconds": 0.0856512919999659
+    },
+    {
+      "args": [
+        "ingest",
+        "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpucz5s0n8/exhibit.txt"
+      ],
+      "seconds": 0.02648741699522361
+    },
+    {
+      "args": [
+        "revise",
+        "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpucz5s0n8/exhibit.txt",
+        "--parent",
+        "69f3dbd89c1a151d6677986b1efb8f1c0d4828a8e6a3117919690c9d8892f3e7"
+      ],
+      "seconds": 0.02607762499974342
+    },
+    {
+      "args": [
+        "compare",
+        "69f3dbd89c1a151d6677986b1efb8f1c0d4828a8e6a3117919690c9d8892f3e7",
+        "0708fe5b7e72fdcabebf50f8636ca6047ed6cc3bf80d177127adbe52c3be24c2",
+        "what percentage of total contractual obligations and commitments as of september 27 , 2003 : payments due is composed of operating leases? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "--reader",
+        "exhibit-grounded",
+        "--example-index",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/data/generalist/exhibit-examples.sqlite",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/preference-12031-2048.safetensors",
+        "--max-tokens",
+        "192"
+      ],
+      "seconds": 2.542601041997841
+    },
+    {
+      "args": [
+        "compare",
+        "69f3dbd89c1a151d6677986b1efb8f1c0d4828a8e6a3117919690c9d8892f3e7",
+        "0708fe5b7e72fdcabebf50f8636ca6047ed6cc3bf80d177127adbe52c3be24c2",
+        "What number appears in row \"total contractual cash obligations\" under \"payments due by period ( in thousands ) less than 1 year\"?",
+        "--reader",
+        "exhibit-grounded",
+        "--example-index",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/data/generalist/exhibit-examples.sqlite",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/preference-12031-2048.safetensors",
+        "--max-tokens",
+        "192"
+      ],
+      "seconds": 0.10970150000503054
+    }
+  ],
+  "replies": [
+    {
+      "id": "VLO/2013/page_24.pdf-1/0/0",
+      "expected": "39.53867368684969",
+      "correct": true,
+      "reply": {
+        "revision": "6b7731938ef07646af90fd75da59a755aa5bffc152c69f214599aedec20cdc6a",
+        "artifact_bytes": 424,
+        "source_open": true,
+        "question": "What was the percentage growth of Valero common stock from December 2009 to December 2010? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00042145799670834094,
+        "source_read_and_lookup_seconds": 0.00013020799815421924,
+        "answer": "39.53867368684969",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "47.78%",
+          "protocol": "thinking",
+          "text": "((111.31-79.77)/79.77) * 100 = 47.78\n</think>\n\n47.78%",
+          "finished": true,
+          "generated_tokens": 41,
+          "prompt_tokens": 337,
+          "load_seconds": 0.65598874999705,
+          "service_seconds": 1.505521332997887,
+          "assistant_answer": "47.78%",
+          "calculator": {
+            "status": "ordinary",
+            "answer": "47.78%"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "47.78%",
+            "checked": "39.53867368684969%",
+            "retrieved": "-39.53867368684969",
+            "grounded": "39.53867368684969",
+            "agreement": "39.53867368684969"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-39.53867368684969",
+            "source": "BDX/2009/page_81.pdf-4",
+            "steps": [
+              "(79.77) - (111.31)",
+              "(r1) / (79.77)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "1,2": [
+                "valero common stock",
+                "12/2009",
+                "$ 79.77"
+              ],
+              "1,3": [
+                "valero common stock",
+                "12/2010",
+                "$ 111.31"
+              ]
+            },
+            "rank": 3,
+            "transposed": false,
+            "score": 2.394047619047619
+          },
+          "native_plan": {
+            "steps": [
+              "((111.31-79.77)/79.77) * 100"
+            ],
+            "amounts": [
+              "7977/100",
+              "11131/100"
+            ],
+            "value": "39.53867368684969"
+          },
+          "checked_proof": {
+            "expression": "((111.31-79.77)/79.77) * 100",
+            "stated": "47.78",
+            "computed": "315400/7977",
+            "original": "47.78%"
+          },
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 1727833,
+          "decision_ns": 358250
+        }
+      }
+    },
+    {
+      "id": "VLO/2013/page_24.pdf-1/1/0",
+      "expected": "57.67832518490661",
+      "correct": true,
+      "reply": {
+        "revision": "3f7205bd3c3d6739523eb1691d42a71c774d02bfbdbd873cda4924ce59892bb1",
+        "artifact_bytes": 486,
+        "source_open": true,
+        "question": "What was the percentage growth of Valero common stock from December 2009 to December 2010? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0,
+        "source_read_and_lookup_seconds": 6.22080042376183e-05,
+        "answer": "57.67832518490661",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "54.77%",
+          "protocol": "thinking",
+          "text": "((125.78-79.77)/79.77) * 100 = 54.77\n</think>\n\n54.77%",
+          "finished": true,
+          "generated_tokens": 41,
+          "prompt_tokens": 337,
+          "load_seconds": 0.0,
+          "service_seconds": 0.46440520900068805,
+          "assistant_answer": "54.77%",
+          "calculator": {
+            "status": "ordinary",
+            "answer": "54.77%"
+          },
+          "id": "1"
+        },
+        "evidence": {
+          "choices": {
+            "native": "54.77%",
+            "checked": "57.67832518490661%",
+            "retrieved": "-57.67832518490661",
+            "grounded": "57.67832518490661",
+            "agreement": "57.67832518490661"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-57.67832518490661",
+            "source": "BDX/2009/page_81.pdf-4",
+            "steps": [
+              "(79.77) - (125.78)",
+              "(r1) / (79.77)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "1,2": [
+                "valero common stock",
+                "12/2009",
+                "$ 79.77"
+              ],
+              "1,3": [
+                "valero common stock",
+                "12/2010",
+                "$ 125.78"
+              ]
+            },
+            "rank": 3,
+            "transposed": false,
+            "score": 2.394047619047619
+          },
+          "native_plan": {
+            "steps": [
+              "((125.78-79.77)/79.77) * 100"
+            ],
+            "amounts": [
+              "7977/100",
+              "6289/50"
+            ],
+            "value": "57.67832518490661"
+          },
+          "checked_proof": {
+            "expression": "((125.78-79.77)/79.77) * 100",
+            "stated": "54.77",
+            "computed": "460100/7977",
+            "original": "54.77%"
+          },
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 1457292,
+          "decision_ns": 201042
+        }
+      }
+    },
+    {
+      "id": "VLO/2013/page_24.pdf-1/0/1",
+      "expected": "126.98",
+      "correct": true,
+      "reply": {
+        "revision": "6b7731938ef07646af90fd75da59a755aa5bffc152c69f214599aedec20cdc6a",
+        "artifact_bytes": 424,
+        "source_open": true,
+        "question": "What number appears in row \"old peer group\" under \"12/2009\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00043408299825387076,
+        "source_read_and_lookup_seconds": 0.0001519170036772266,
+        "answer": "126.98",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      }
+    },
+    {
+      "id": "VLO/2013/page_24.pdf-1/1/1",
+      "expected": "126.98",
+      "correct": true,
+      "reply": {
+        "revision": "3f7205bd3c3d6739523eb1691d42a71c774d02bfbdbd873cda4924ce59892bb1",
+        "artifact_bytes": 486,
+        "source_open": true,
+        "question": "What number appears in row \"old peer group\" under \"12/2009\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0,
+        "source_read_and_lookup_seconds": 6.308300362434238e-05,
+        "answer": "126.98",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      }
+    },
+    {
+      "id": "HOLX/2003/page_41.pdf-2/0/0",
+      "expected": "96.87519241426021",
+      "correct": true,
+      "reply": {
+        "revision": "69f3dbd89c1a151d6677986b1efb8f1c0d4828a8e6a3117919690c9d8892f3e7",
+        "artifact_bytes": 570,
+        "source_open": true,
+        "question": "what percentage of total contractual obligations and commitments as of september 27 , 2003 : payments due is composed of operating leases? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004772500033141114,
+        "source_read_and_lookup_seconds": 0.0001540000012028031,
+        "answer": "96.87519241426021",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "97.34%",
+          "protocol": "thinking",
+          "text": "(62934 / 64964) * 100 = 97.34\n</think>\n\n97.34%",
+          "finished": true,
+          "generated_tokens": 35,
+          "prompt_tokens": 256,
+          "load_seconds": 0.5816618750031921,
+          "service_seconds": 0.7864119590012706,
+          "assistant_answer": "97.34%",
+          "calculator": {
+            "status": "ordinary",
+            "answer": "97.34%"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "97.34%",
+            "checked": "96.87519241426021%",
+            "retrieved": "96.87519241426021",
+            "grounded": "96.87519241426021",
+            "agreement": "96.87519241426021"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "96.87519241426021",
+            "source": "GRMN/2007/page_76.pdf-1",
+            "steps": [
+              "(62934) / (64964)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "2,1": [
+                "operating leases",
+                "payments due by period ( in thousands ) total",
+                "$ 62934"
+              ],
+              "3,1": [
+                "total contractual cash obligations",
+                "payments due by period ( in thousands ) total",
+                "$ 64964"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 3.0996031746031747
+          },
+          "native_plan": {
+            "steps": [
+              "(62934 / 64964) * 100"
+            ],
+            "amounts": [
+              "62934",
+              "64964"
+            ],
+            "value": "96.87519241426021"
+          },
+          "checked_proof": {
+            "expression": "(62934 / 64964) * 100",
+            "stated": "97.34",
+            "computed": "1573350/16241",
+            "original": "97.34%"
+          },
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 3429208,
+          "decision_ns": 601833
+        }
+      }
+    },
+    {
+      "id": "HOLX/2003/page_41.pdf-2/1/0",
+      "expected": "84.28206391232067",
+      "correct": false,
+      "reply": {
+        "revision": "0708fe5b7e72fdcabebf50f8636ca6047ed6cc3bf80d177127adbe52c3be24c2",
+        "artifact_bytes": 632,
+        "source_open": true,
+        "question": "what percentage of total contractual obligations and commitments as of september 27 , 2003 : payments due is composed of operating leases? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0,
+        "source_read_and_lookup_seconds": 7.037500472506508e-05,
+        "answer": "6.728341850871252",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "6.7333%",
+          "protocol": "thinking",
+          "text": "(4371/64964) * 100 = 6.7333\n</think>\n\n6.7333%",
+          "finished": true,
+          "generated_tokens": 35,
+          "prompt_tokens": 256,
+          "load_seconds": 0.0,
+          "service_seconds": 0.40035795899893856,
+          "assistant_answer": "6.7333%",
+          "calculator": {
+            "status": "ordinary",
+            "answer": "6.7333%"
+          },
+          "id": "1"
+        },
+        "evidence": {
+          "choices": {
+            "native": "6.7333%",
+            "checked": "6.728341850871252%",
+            "retrieved": "84.28206391232067",
+            "grounded": "6.728341850871252",
+            "agreement": "84.28206391232067"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "84.28206391232067",
+            "source": "GRMN/2007/page_76.pdf-1",
+            "steps": [
+              "(54753) / (64964)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "2,1": [
+                "operating leases",
+                "payments due by period ( in thousands ) total",
+                "$ 54753"
+              ],
+              "3,1": [
+                "total contractual cash obligations",
+                "payments due by period ( in thousands ) total",
+                "$ 64964"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 3.0996031746031747
+          },
+          "native_plan": {
+            "steps": [
+              "(4371/64964) * 100"
+            ],
+            "amounts": [
+              "4371",
+              "64964"
+            ],
+            "value": "6.728341850871252"
+          },
+          "checked_proof": {
+            "expression": "(4371/64964) * 100",
+            "stated": "6.7333",
+            "computed": "109275/16241",
+            "original": "6.7333%"
+          },
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 2490750,
+          "decision_ns": 321333
+        }
+      }
+    },
+    {
+      "id": "HOLX/2003/page_41.pdf-2/0/1",
+      "expected": "4851",
+      "correct": true,
+      "reply": {
+        "revision": "69f3dbd89c1a151d6677986b1efb8f1c0d4828a8e6a3117919690c9d8892f3e7",
+        "artifact_bytes": 570,
+        "source_open": true,
+        "question": "What number appears in row \"total contractual cash obligations\" under \"payments due by period ( in thousands ) less than 1 year\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005155839971848764,
+        "source_read_and_lookup_seconds": 0.00016270900232484564,
+        "answer": "$ 4851",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      }
+    },
+    {
+      "id": "HOLX/2003/page_41.pdf-2/1/1",
+      "expected": "4851",
+      "correct": true,
+      "reply": {
+        "revision": "0708fe5b7e72fdcabebf50f8636ca6047ed6cc3bf80d177127adbe52c3be24c2",
+        "artifact_bytes": 632,
+        "source_open": true,
+        "question": "What number appears in row \"total contractual cash obligations\" under \"payments due by period ( in thousands ) less than 1 year\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0,
+        "source_read_and_lookup_seconds": 6.466600461862981e-05,
+        "answer": "$ 4851",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      }
+    }
+  ],
+  "scope": "Illustrative examples deliberately selected from opposing recorded parent outcomes. Fresh installed CLI, two immutable source versions per company and exact named-cell fast path."
+}

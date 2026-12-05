@@ -1,6 +1,8 @@
 """Run the registered preference intervention and equal-budget controls on one native worker."""
 
 import argparse
+import os
+import re
 import subprocess
 import sys
 import time
@@ -11,6 +13,52 @@ from scripts.generalist_evaluate import serving_arm
 from scripts.generalist_material import OUT
 from scripts.generalist_operating_point import select
 from scripts.generalist_select import evidence, freeze
+
+
+def pressure_stop(pid, launched):
+    """Identify this child's native stop without retrying other failures."""
+    for path in (OUT / "charges").glob("*.json"):
+        if path.stat().st_mtime < launched:
+            continue
+        record = read(path)
+        if record["pid"] != pid or record["dispatch"] < launched:
+            continue
+        reason = record.get("reason", "")
+        credit = re.search(r"remaining worker seconds ([-\d.]+)", reason)
+        if (
+            record["status"] != "stopped"
+            or not reason.startswith("DevelopmentLimit(")
+            or not credit
+        ):
+            continue
+        last = record["last"]
+        if (
+            float(credit[1]) <= 0
+            or last["peak"] >= 8 * 2**30
+            or last["free"] < 24 * 2**30
+        ):
+            continue
+        if (
+            last["pressure"] != 1
+            or last["available"] < 1.5 * 2**30
+            or last["swap"] - record["initial"]["swap"] > 2**30
+        ):
+            return str(path)
+    return None
+
+
+def wait_for_memory():
+    import psutil
+
+    while True:
+        pressure = int(
+            subprocess.check_output(
+                ["sysctl", "-n", "kern.memorystatus_vm_pressure_level"]
+            )
+        )
+        if pressure == 1 and psutil.virtual_memory().available >= 1.5 * 2**30:
+            return
+        time.sleep(30)
 
 
 def commands(logroot, receipt):
@@ -27,23 +75,46 @@ def commands(logroot, receipt):
         if any("/" in str(x) for x in args):
             raise ValueError(args)
         path = logroot / ("-".join([script, *map(str, args)]) + ".log")
-        begin = time.monotonic()
-        with path.open("a") as stream:
-            rc = subprocess.run(
-                command, check=False, stdout=stream, stderr=subprocess.STDOUT
-            ).returncode
-        disposition.append(
-            {
-                "command": command,
-                "returncode": rc,
-                "elapsed": time.monotonic() - begin,
-                "local_log": str(path),
-            }
+        wait = os.environ.get("LOOPQWEN_WAIT_FOR_IDLE") == "1" and (
+            script in {"evaluate", "delivery_fit", "retention"}
+            or (script == "grounded_work" and args[:1] == ("fit",))
         )
-        save(receipt, disposition)
-        print(rc, script, *args, flush=True)
-        if rc:
-            raise RuntimeError(f"Failed {script}. See {path}")
+        cooldown = 0
+        while True:
+            waiting = time.monotonic()
+            if wait:
+                time.sleep(cooldown)
+                wait_for_memory()
+            begin = time.monotonic()
+            launched = time.time()
+            with path.open("a") as stream:
+                child = subprocess.Popen(
+                    command, stdout=stream, stderr=subprocess.STDOUT
+                )
+                rc = child.wait()
+            attempt = dict(
+                command=command,
+                returncode=rc,
+                elapsed=time.monotonic() - begin,
+                local_log=str(path),
+            )
+            stopped = pressure_stop(child.pid, launched) if rc and wait else None
+            if wait:
+                attempt.update(
+                    pid=child.pid, idle_seconds=begin - waiting, pressure_stop=stopped
+                )
+            disposition.append(attempt)
+            save(receipt, disposition)
+            print(rc, script, *args, flush=True)
+            if not rc:
+                return
+            if not stopped:
+                raise RuntimeError(f"Failed {script}. See {path}")
+            cooldown = min(900, max(60, cooldown * 2))
+            print(
+                f"Transient pressure stop in {stopped}. Resuming from saved work after idle.",
+                flush=True,
+            )
 
     def grade(variant, protocol="thinking", split="development"):
         args = (variant, split, "--protocol", protocol)

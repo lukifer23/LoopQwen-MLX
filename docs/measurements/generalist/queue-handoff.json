@@ -1,0 +1,120 @@
+{
+  "time": 1796347790.6066802,
+  "active_untouched": {
+    "pid": 69996,
+    "created": 1796295230.542482,
+    "command": [
+      ".venv/bin/python",
+      "-u",
+      "-m",
+      "scripts.generalist_calculator_campaign",
+      "all",
+      "--after-trajectory-pid",
+      "12091"
+    ]
+  },
+  "active_fit": [
+    "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+    "-m",
+    "scripts.generalist_calculator_fit",
+    "program"
+  ],
+  "retired_idle_launchers": [
+    {
+      "pid": 2270,
+      "created": 1796302482.297187,
+      "role": "generalist-delivery",
+      "command": [
+        ".venv/bin/python",
+        "-u",
+        "-"
+      ],
+      "status_before": "sleeping"
+    },
+    {
+      "pid": 96904,
+      "created": 1796301376.110487,
+      "role": "generalist-calculator-transfer",
+      "command": [
+        ".venv/bin/python",
+        "-u",
+        "-"
+      ],
+      "status_before": "sleeping"
+    },
+    {
+      "pid": 93581,
+      "created": 1796300632.831131,
+      "role": "generalist-strong-content",
+      "command": [
+        ".venv/bin/python",
+        "-u",
+        "-"
+      ],
+      "status_before": "sleeping"
+    },
+    {
+      "pid": 85225,
+      "created": 1796298594.326318,
+      "role": "outputs/generalist-grounded/after.py",
+      "command": [
+        ".venv/bin/python",
+        "-u",
+        "outputs/generalist-grounded/after.py"
+      ],
+      "status_before": "sleeping"
+    },
+    {
+      "pid": 80923,
+      "created": 1796297515.42755,
+      "role": "outputs/generalist-prompt-lookup/run.py",
+      "command": [
+        ".venv/bin/python",
+        "-u",
+        "outputs/generalist-prompt-lookup/run.py"
+      ],
+      "status_before": "sleeping"
+    }
+  ],
+  "successor": {
+    "pid": 15550,
+    "created": 1796305182.040007,
+    "command": [
+      ".venv/bin/python",
+      "-u",
+      "-m",
+      "scripts.generalist_pending_campaign",
+      "--after-calculator-pid",
+      "69996"
+    ]
+  },
+  "order": [
+    [
+      "calculator_transfer",
+      "run"
+    ],
+    [
+      "prompt_lookup_native",
+      "preference-12031-2048-q8"
+    ],
+    [
+      "prompt_lookup_native",
+      "preference-28019-2048-q8"
+    ],
+    [
+      "prompt_lookup_native",
+      "base"
+    ],
+    [
+      "grounded_campaign"
+    ],
+    [
+      "strong_content",
+      "run"
+    ],
+    [
+      "delivery_campaign"
+    ]
+  ],
+  "scope": "Only sleeping predecessor waiters with zero children retired, downstream first, after verifying the new controller waiting on the identical running calculator campaign. Enrolled stages and their original worker limits preserved. Cross-publisher and installed transfer move first."
+}

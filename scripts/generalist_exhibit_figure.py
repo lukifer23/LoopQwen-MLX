@@ -154,7 +154,65 @@ def generated_programs():
     plt.close(fig)
 
 
+def trained_calculator():
+    from scripts.generalist_calculator_results import ACTORS
+
+    plt.rcParams.update({"font.size": 8.5, "pdf.fonttype": 42})
+    fig, axes = plt.subplots(1, 2, figsize=(8.1, 2.9), constrained_layout=True)
+    for ax, split, title in zip(
+        axes, ("exhibits", "calculator-tatqa"), ("FinQA", "TAT-QA"), strict=True
+    ):
+        records = [read(FOLDER / split / (actor + ".json")) for actor in ACTORS]
+        units = len(records[0]["complete"])
+        if any(set(r["complete"]) != set(records[0]["complete"]) for r in records):
+            raise ValueError("Different groups across readers")
+        positions = np.arange(len(records))
+        for offset, key, label, color in (
+            (-0.18, "complete", "Model + optional execution", "#2d645a"),
+            (0.18, "grounded", "With source arbitration", "#c48651"),
+        ):
+            counts = (
+                [sum(r["complete"].values()) for r in records]
+                if key == "complete"
+                else [
+                    read(FOLDER / "agreement" / split / (actor + ".json"))["complete"][
+                        key
+                    ]
+                    for actor in ACTORS
+                ]
+            )
+            bars = ax.bar(
+                positions + offset,
+                100 * np.array(counts) / units,
+                0.35,
+                label=label,
+                color=color,
+            )
+            ax.bar_label(bars, labels=[str(n) for n in counts], padding=2)
+        ax.set_xticks(positions, ["Base", "Parent", "Scalar", "Program"])
+        ax.set(
+            title=f"{title} ({units} groups)",
+            ylim=(0, 90),
+            ylabel="Complete groups (%)",
+        )
+        ax.spines[["right", "top"]].set_visible(False)
+    axes[0].legend(loc="upper left", fontsize=7, frameon=False)
+    fig.savefig(
+        "paper/generalist/calculator-training.pdf",
+        metadata={"CreationDate": None, "ModDate": None},
+    )
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--generated-programs", action="store_true")
-    generated_programs() if parser.parse_args().generated_programs else main()
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--generated-programs", action="store_true")
+    group.add_argument("--trained-calculator", action="store_true")
+    args = parser.parse_args()
+    if args.trained_calculator:
+        trained_calculator()
+    elif args.generated_programs:
+        generated_programs()
+    else:
+        main()

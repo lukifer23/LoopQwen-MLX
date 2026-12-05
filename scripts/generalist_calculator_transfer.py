@@ -105,6 +105,33 @@ def compare():
     )
 
 
+def verified_delivery(arm):
+    path = FOLDER / SPLIT / (arm + ".json")
+    if not path.exists():
+        return False
+    scored = read(path)
+    pin = read(PIN)
+    public_ids = [r["id"] for r in read(PUBLIC)]
+    if (
+        scored["cohort"] != pin["worlds"]
+        or digest(PUBLIC) != pin["sha256"]
+        or [r["id"] for r in scored["rows"]] != public_ids
+    ):
+        raise ValueError("Transfer score belongs to another cohort")
+    raw_ids = []
+    for name, sha in sorted(scored["raw"].items()):
+        batch = Path(name)
+        if batch.parent.name != arm or digest(batch) != sha:
+            raise ValueError("Frozen native transfer batch differs")
+        card = read(batch)
+        if card["identity"]["cohort"] != pin["sha256"]:
+            raise ValueError("Native transfer request membership changed")
+        raw_ids.extend(r["id"] for r in card["rows"])
+    if raw_ids != public_ids:
+        raise ValueError("Incomplete native transfer record")
+    return True
+
+
 def campaign():
     run, _ = commands(
         Path("outputs/generalist-calculator-transfer"), FOLDER / SPLIT / "commands.json"
@@ -112,8 +139,9 @@ def campaign():
     errors = {}
     for arm in ACTORS:
         try:
-            run("evaluate", arm, SPLIT)
-            run("calculator_results", "transfer", "--arm", arm)
+            if not verified_delivery(arm):
+                run("evaluate", arm, SPLIT)
+                run("calculator_results", "transfer", "--arm", arm)
             run("exhibit_agreement", arm, "--transfer")
             run("exhibit_plan_effects", arm, "--transfer")
             run("exhibit_switches", arm, "--transfer")
@@ -123,6 +151,10 @@ def campaign():
     save(FOLDER / SPLIT / "disposition.json", {"errors": errors})
     # This independently enrolled, source-open work order uses the same four
     # releases. Its outcomes and worker charge stay separate from TAT-QA.
+    try:
+        run("installed_agreement", "--live")
+    except RuntimeError as exc:
+        errors["installed exhibit reader"] = str(exc)
     audio_errors = {}
     try:
         run("document_install", "--calculator")

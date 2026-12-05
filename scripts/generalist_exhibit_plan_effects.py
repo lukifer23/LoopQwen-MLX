@@ -1,6 +1,7 @@
 """Separate arithmetic execution, cell lookup, and retrieval on actual native program proposals."""
 
 import argparse
+import sqlite3
 from collections import Counter, defaultdict
 
 from loopqwen.calculation_evidence import program_shape
@@ -10,6 +11,25 @@ from loopqwen.io import digest, read, save
 from scripts.generalist_calculator_data import PANEL
 from scripts.generalist_calculator_results import ACTORS, FOLDER, correct, paired
 from scripts.generalist_calculator_transfer import SPLIT, TRANSFER
+
+
+def transfer_programs(worlds):
+    from scripts.generalist_exhibit_transfer import SOURCE, SOURCE_SHA, build_world
+
+    if digest(SOURCE) != SOURCE_SHA:
+        raise ValueError("Different original publisher records")
+    by_id = {q["uid"]: (r, q) for r in read(SOURCE) for q in r["questions"]}
+    programs = {}
+    with sqlite3.connect(":memory:") as db:
+        for w in worlds:
+            expressions = []
+            rebuilt = build_world(*by_id[w["id"]], db, edition_programs=expressions)
+            if rebuilt != w or len(expressions) != 2:
+                raise ValueError(
+                    "Edition references differ from the frozen transfer world"
+                )
+            programs[w["id"]] = expressions
+    return programs
 
 
 def analyze(arm, transfer=False):
@@ -23,7 +43,9 @@ def analyze(arm, transfer=False):
     groups = defaultdict(dict)
     rows = []
     shapes = defaultdict(Counter)
-    for w in read(path)["worlds"]:
+    worlds = read(path)["worlds"]
+    references = transfer_programs(worlds) if transfer else {}
+    for w in worlds:
         unit = w["sampling_unit"] if transfer else w["company"]
         flags = defaultdict(list)
         for fork in w["forks"]:
@@ -31,6 +53,11 @@ def analyze(arm, transfer=False):
             key = f"{w['id']}/{fork['edition']}/{fork['query']}"
             if (row["id"], row["unit"], row["gold"]) != (key, unit, fork["gold"]):
                 raise ValueError("Different fork or target")
+            reference = (
+                ([references[w["id"]][fork["edition"]]] if fork["query"] == 0 else [])
+                if transfer
+                else fork["steps"]
+            )
             plan = row["native_plan"]
             model = row["choices"]["native"]
             if plan:
@@ -67,7 +94,7 @@ def analyze(arm, transfer=False):
                 state["requests"] += 1
                 if plan:
                     native_args, native_ops = program_shape(plan["steps"])
-                    teacher_args, teacher_ops = program_shape(fork["steps"])
+                    teacher_args, teacher_ops = program_shape(reference)
                     detail = {
                         "same_numeric_multiset": native_args == teacher_args,
                         "same_operations_multiset": native_ops == teacher_ops,
@@ -93,7 +120,7 @@ def analyze(arm, transfer=False):
                     "query": fork["query"],
                     "gold": fork["gold"],
                     "program": plan["steps"] if plan else None,
-                    "reference": fork["steps"],
+                    "reference": reference,
                     "structure": detail,
                     "answers": choices,
                     "outcomes": outcome,

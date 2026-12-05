@@ -142,6 +142,136 @@ def verify(cli):
     print({k: v["verified_all_public_fields"] for k, v in result["actors"].items()})
 
 
+def live(cli):
+    from loopqwen.worker import child_lease
+    from scripts.generalist_calculator_results import correct
+    from scripts.generalist_document_install import install
+    from scripts.generalist_fit import BUDGET, OUT, RELEASE
+    from scripts.middle_depth_budget import worker
+
+    cli = cli.resolve()
+    if not cli.is_file():
+        install(cli.parents[2], manifest=FOLDER / "agreement/install.json")
+    weights = (RELEASE / (PARENT.removesuffix("-q8") + ".safetensors")).resolve()
+    [wheel] = cli.parents[2].glob("*.whl")
+    identity = {
+        "wheel": digest(wheel),
+        "weights": digest(weights),
+        "index": digest(INDEX),
+        "requests": digest(REQUESTS),
+    }
+    if identity["wheel"] != read(FOLDER / "agreement/install.json")["wheel"]:
+        raise ValueError("Different frozen wheel")
+    dest = FOLDER / "agreement/live-cli.json"
+    if dest.is_file():
+        old = read(dest)
+        if old["identity"] != identity or len(old["replies"]) != 8:
+            raise ValueError("Different live service experiment")
+        return
+    panel = read(REQUESTS)
+    gold = {r["id"]: r for r in read(FOLDER / "exhibits" / (PARENT + ".json"))["rows"]}
+    rows = []
+    commands = []
+    with (
+        tempfile.TemporaryDirectory() as tmp,
+        worker(
+            "eval",
+            "generalist-installed-exhibit-grounded",
+            root=OUT,
+            budgets=BUDGET,
+            group_budget=("generalist-installed-exhibit-grounded", 90),
+        ) as guard,
+    ):
+        t = Path(tmp)
+        child = child_lease()
+        child["env"].pop("PYTHONPATH", None)
+        child["env"]["HF_HUB_OFFLINE"] = "1"
+
+        def call(*args):
+            start = time.perf_counter()
+            p = subprocess.run(
+                [cli, "procedure", "--store", t / "store", *args],
+                cwd=t,
+                text=True,
+                capture_output=True,
+                check=True,
+                timeout=55,
+                **child,
+            )
+            commands.append(
+                {"args": [str(a) for a in args], "seconds": time.perf_counter() - start}
+            )
+            guard()
+            return json.loads(p.stdout)
+
+        for issuer in ("VLO", "HOLX"):
+            cases = [q for q in panel if q["id"].partition("/")[0] == issuer]
+            if len(cases) != 4:
+                raise ValueError("Expected one company per example")
+            editions = []
+            docs = [q["prompt"].rsplit("\n\n", 1) for q in cases]
+            if (
+                docs[0][0] != docs[1][0]
+                or docs[2][0] != docs[3][0]
+                or docs[0][0] == docs[2][0]
+            ):
+                raise ValueError("Changed public evidence fork")
+            for i in (0, 2):
+                path = t / "exhibit.txt"
+                path.write_text(docs[i][0])
+                editions.append(
+                    call("revise", path, "--parent", editions[0]["revision"])
+                    if editions
+                    else call("ingest", path)
+                )
+            path.write_text("Another report occupies the same pathname.")
+            for j in (0, 1):
+                if docs[j][1] != docs[j + 2][1]:
+                    raise ValueError("Question changed")
+                pair = call(
+                    "compare",
+                    *(v["revision"] for v in editions),
+                    docs[j][1],
+                    "--reader",
+                    "exhibit-grounded",
+                    "--example-index",
+                    INDEX.resolve(),
+                    "--weights",
+                    weights,
+                    "--max-tokens",
+                    "192",
+                )
+                for e, (reply, edition) in enumerate(zip(pair, editions, strict=True)):
+                    key = cases[2 * e + j]["id"]
+                    if (
+                        reply["revision"] != edition["revision"]
+                        or reply["index_sha256"] != identity["index"]
+                        or reply["model_invoked"] != (j == 0)
+                    ):
+                        raise ValueError(key)
+                    if j == 0 and reply["generation"]["release"] != identity["weights"]:
+                        raise ValueError("Different native weights")
+                    rows.append(
+                        {
+                            "id": key,
+                            "expected": gold[key]["gold"],
+                            "correct": correct(
+                                reply["answer"], gold[key]["gold"], j == 0
+                            ),
+                            "reply": reply,
+                        }
+                    )
+    save(
+        dest,
+        {
+            "identity": identity,
+            "commands": commands,
+            "replies": rows,
+            "scope": "Illustrative examples deliberately selected from opposing recorded parent outcomes. Fresh installed CLI, two immutable source versions per company and exact named-cell fast path.",
+        },
+    )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
@@ -149,4 +279,10 @@ if __name__ == "__main__":
         type=Path,
         default=Path("outputs/generalist-exhibit-grounded/env/bin/loopqwen"),
     )
-    verify(p.parse_args().cli)
+    p.add_argument(
+        "--live",
+        action="store_true",
+        help="Run fresh native deliveries on the Valero and Hologic counterexamples.",
+    )
+    args = p.parse_args()
+    live(args.cli) if args.live else verify(args.cli)

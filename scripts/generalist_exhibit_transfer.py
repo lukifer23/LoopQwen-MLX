@@ -27,7 +27,7 @@ TRANSFER = FOLDER / "heading-transfer-worlds.json"
 DESIGN = ROOT / "exhibit-alignment-transfer.md"
 
 
-def build_world(record, q, db):
+def build_world(record, q, db, *, edition_programs=None):
     if (
         q["answer_from"] != "table"
         or q["answer_type"] != "arithmetic"
@@ -125,7 +125,7 @@ def build_world(record, q, db):
         parameterized = expr
         for s, e, _ in sorted(bindings, reverse=True):
             parameterized = parameterized[:s] + "?" + parameterized[e:]
-        versions, answers = [], []
+        versions, answers, programs = [], [], []
         stable = sorted(
             (
                 xy
@@ -174,6 +174,7 @@ def build_world(record, q, db):
                 raise ValueError("independent edited execution differs")
             if not edition and amount != value:
                 raise ValueError("original binding differs")
+            programs.append(replacement)
             versions.append(text)
             answers.append(amount)
         if abs(answers[1] - answers[0]) <= max(
@@ -204,6 +205,8 @@ def build_world(record, q, db):
                         "gold": target,
                     }
                 )
+        if edition_programs is not None:
+            edition_programs.extend(programs)
         return {
             "id": q["uid"],
             "table_id": record["table"]["uid"],

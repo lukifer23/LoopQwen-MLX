@@ -736,3 +736,26 @@ The installed versioned reader is `exhibit-grounded`. The isolated installed pro
 .venv/bin/python -m scripts.generalist_exhibit_figure --generated-programs
 .venv/bin/python -m scripts.generalist_installed_agreement
 ```
+
+## Learning to commit a calculation
+
+The scalar and program fits started at the same preference release, saw the same ordered 2,048 examples and received 67,104 intermediate targets each. The 512 school problems and arithmetic forks on 128 training reports supplied 17,678 more final tokens to the program arm. Each fit also saw 1,024 ordinary rehearsal examples. The two runs used 962.35 and 1,076.64 synchronized optimizer seconds, or 971.60 and 1,087.02 worker seconds. Both peaked at 6.17 GB of MLX allocations. The data match by source, edition, future question, order and intermediate count. The fits differ in final target representation and training time. [Training registration](../research/diagnostics/generalist/calculator-learning.md) · [All 32 paired packs and costs by family](measurements/generalist/calculator-learning/matched-exposure.json)
+
+| Reader | FinQA complete /64 | Changed-question /128 | Stable /128 | Seconds | TAT-QA complete /52 | Changed-question /104 | Stable /104 | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Untouched Base | 0 | 0 | 0 | 120.38 | 0 | 0 | 0 | 126.17 |
+| Preference parent | 1 | 5 | 60 | 41.39 | 3 | 8 | 36 | 38.79 |
+| Scalar twin | 5 | 14 | 116 | 52.81 | 17 | 46 | 80 | 38.49 |
+| Program + optional execution | 44 | 97 | 117 | 60.62 | 27 | 74 | 78 | 44.26 |
+
+Each group requires the original and amended calculation and the neighboring lookup in both editions. Program training rescued 39 companies and spoiled zero against its scalar twin (60.94 points, paired 95% interval 48.44 to 71.88). On the second publisher it rescued ten and spoiled zero (19.23 points, 9.62 to 30.77). Both fits completed all replies. Base hit 250 and 208 token caps respectively. The program produced zero complete groups on either publisher if its emitted commands were graded as scalar text. With source-open arbitration the program finished 48/64 and 32/52, its parent 33/64 and 36/52, and aligned retrieval alone 25/64 and 14/52. The retrieval-only workloads took about 0.14 seconds each. [First publisher and stage decision](measurements/generalist/calculator-learning/result.json) · [Second publisher and ambiguous-question sensitivity](measurements/generalist/calculator-learning/calculator-tatqa/comparison.json) · [Per-request causal interventions](measurements/generalist/calculator-learning/agreement/plan-effects)
+
+On 224 ordinary requests the program reader rescued 17 and spoiled 29 exact answers against its parent, scoring 85 exact and 88 screened in 213.54 seconds after optional execution. The parent scored 97 and 111 in 131.99 seconds, untouched Base 19 and 53 in 280.16 seconds. The program missed the ordinary margin and passed the book and documentation checks. The ordinary release remains the preference reader. One program seed and a second publisher establish a transfer result within financial reports. An independently authored audio revision exposed an operand error on an unrelated operation. The program multiplied a duration by the acceptance threshold and delivered 14 seconds for a 3.25-second clip. It got two of six individual answers right and failed the complete job. [Ordinary paired errors by family](measurements/generalist/comparison/development/thinking-calculator/calculator-program-12031-2048-q8-vs-preference-12031-2048-q8.json) · [Installed audio outputs and costs](measurements/generalist/calculator-learning/audio)
+
+The released adapter has 18,692,941 bytes. The two local optimizer generations are at updates 2,048 and 1,984. Use the recovery command to verify both before resuming. The scalar arm uses the same commands with `scalar`. [Program delta](../adapters/generalist/calculator-program-12031-2048.safetensors) · [Recovery checks](measurements/generalist/verified-resume/calculator-program-12031-2048.json) · [Logical, allocated and private storage](measurements/generalist/storage/calculator-program-12031-2048.json)
+
+```sh
+.venv/bin/python -m scripts.generalist_recovery calculator-program-12031-2048
+.venv/bin/python -m scripts.generalist_calculator_fit program --until 2048
+.venv/bin/python -m scripts.generalist_clean_inputs --calculator-results
+```
