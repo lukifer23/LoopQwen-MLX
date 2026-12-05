@@ -1,5 +1,6 @@
 """Score parent-guided decision preservation with paired source-level uncertainty."""
 
+import math
 from collections import Counter
 from pathlib import Path
 
@@ -246,6 +247,33 @@ def report():
         raise ValueError("Unsettled charges")
     fit = sum(r["seconds"] for r in charges if r["stage"] == "fit")
     evaluation = sum(r["seconds"] for r in charges if r["stage"] == "eval")
+
+    def fitting_charge(job):
+        return sum(
+            r["seconds"] for r in charges if r["job"] == job and r["stage"] == "fit"
+        )
+
+    teacher_seconds = fitting_charge("decision-distillation-teacher")
+    for seed, arm, hard in zip(SEEDS, ARMS, HARD, strict=True):
+        fit_seconds = fitting_charge(arm.removesuffix("-q8"))
+        control_exposure = OUT / "technical-rehearsal" / f"mixed-{seed}-exposure.json"
+        control_seconds = read(control_exposure)["worker_seconds"]
+        extra = teacher_seconds + fit_seconds - control_seconds
+        gain = (
+            arms[hard]["workload"]["total_seconds"]
+            - arms[arm]["workload"]["total_seconds"]
+        )
+        arms[arm]["cost_vs_hard"] = {
+            "teacher_seconds": teacher_seconds,
+            "guided_fit_seconds": fit_seconds,
+            "control_fit_seconds": control_seconds,
+            "extra_single_fit_seconds": extra,
+            "portfolio_seconds_saved": gain,
+            "portfolios_repaying_worker_time": math.ceil(extra / gain)
+            if gain > 0
+            else None,
+            "scope": "Each single deployment pays the entire teacher once. The observed 340-job mix has 688 queries. The time calculation makes no quality-equivalence claim.",
+        }
     result = {
         "arms": arms,
         "comparisons": comparisons,
