@@ -171,11 +171,19 @@ def run(arm, split, width=8, protocol="thinking"):
     elif arm.startswith("nonfiction-"):
         from scripts.generalist_technical_rehearsal import ARMS, DESIGN, LIMIT, PIN
 
-        if (arm not in ARMS.values() or width != 8 or protocol != "thinking"
+        long_rehearsal = protocol == "thinking-long" and split == "development" and arm in (
+            ARMS["mixed-48109"], ARMS["mixed-59117"]
+        )
+        if (arm not in ARMS.values() or width != 8 or (protocol != "thinking" and not long_rehearsal)
                 or split not in {"development", "calculator-exhibits", "calculator-tatqa", "report-context"}
                 or read(PIN)["design"] != digest(DESIGN)):
             raise ValueError("Different technical rehearsal service protocol")
         group_budget = LIMIT
+        if long_rehearsal:
+            enrollment = read(ROOT / "technical-allowance.json")
+            if any(digest(Path(p)) != sha for p, sha in enrollment.items()):
+                raise ValueError("Changed long-allowance enrollment")
+            additional_budget = ("technical-ordinary-long", 300)
     elif arm == "prose-repair-48109-512-q8":
         from scripts.generalist_prose_repair import DESIGN, EVAL_LIMIT, PIN
 
