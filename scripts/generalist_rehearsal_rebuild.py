@@ -19,12 +19,12 @@ from scripts.generalist_material import DATA, OUT, ROOT
 from scripts.generalist_rehearsal_repeat import ARM
 
 
-def main(filings=False):
+def main(filings=False, repair=False):
     models = ("base", PARENT, PROGRAM, *ACTORS, ARM)
     sources = (DATA / "development.json", REQUESTS, PANEL, PUBLIC)
     output = FOLDER
     splits = ("development", "calculator-exhibits", "calculator-tatqa")
-    if filings:
+    if filings or repair:
         from scripts.generalist_filing_campaign import ARMS, CONTEXT
         from scripts.generalist_filing_campaign import FOLDER as FILINGS
         from scripts.generalist_report_context import PUBLIC as EXPANDED
@@ -33,9 +33,17 @@ def main(filings=False):
         sources += (EXPANDED,)
         splits += ("report-context",)
         output = FILINGS
-        reports = {
-            k: v["workload"] for k, v in read(output / "result.json")["arms"].items()
-        }
+        if repair:
+            from scripts.generalist_prose_repair import ARM as REPAIRED
+            from scripts.generalist_prose_repair import FOLDER as REPAIR_RESULTS
+
+            models = (REPAIRED,)
+            output = REPAIR_RESULTS
+            reports = {REPAIRED: read(output / "result.json")["workload"]}
+        else:
+            reports = {
+                k: v["workload"] for k, v in read(output / "result.json")["arms"].items()
+            }
     else:
         reports = read(FOLDER / "workload.json")["arms"]
     repo = Path.cwd()
@@ -111,7 +119,7 @@ def main(filings=False):
                 result[corpus] = sum(actual["complete"].values())
             if result != reports[arm]["correct"]:
                 raise ValueError("Different published portfolio counts")
-            if filings:
+            if filings or repair:
                 run("report_context", arm)
                 path = CONTEXT / (arm + ".json")
                 actual, expected = read(clean / path), read(path)
@@ -127,8 +135,8 @@ def main(filings=False):
         output / "clean-workload.json",
         {
             "commit": commit,
-            "answers": (976 if filings else 688) * len(models),
-            "jobs": (436 if filings else 340) * len(models),
+            "answers": (976 if filings or repair else 688) * len(models),
+            "jobs": (436 if filings or repair else 340) * len(models),
             "seconds": time.monotonic() - started,
             "checked": checks,
             "supplied": {str(p): digest(p) for p in sources},
@@ -140,5 +148,7 @@ def main(filings=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--filings", action="store_true")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--filings", action="store_true")
+    selection.add_argument("--repair", action="store_true")
     main(**vars(parser.parse_args()))

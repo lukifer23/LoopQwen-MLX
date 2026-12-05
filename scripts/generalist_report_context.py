@@ -208,9 +208,10 @@ def analyze(arm):
 
 if __name__ == "__main__":
     from scripts.generalist_filing_fit import ARMS as FILING_ARMS
+    from scripts.generalist_prose_repair import ARM as REPAIRED
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("build", "run", *ARMS, *FILING_ARMS))
+    parser.add_argument("phase", choices=("build", "run", *ARMS, *FILING_ARMS, REPAIRED))
     phase = parser.parse_args().phase
     if phase == "build":
         build()
