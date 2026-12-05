@@ -1,0 +1,169 @@
+"""Replay a selected rescue and a selected spoil through independently installed CLI processes."""
+
+import argparse
+import json
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+from loopqwen.io import digest, read, save
+from loopqwen.worker import child_lease
+from scripts.generalist_anchor_campaign import PROGRAM
+from scripts.generalist_anchor_data import ACTORS, FOLDER
+from scripts.generalist_audio_work_order import FOLDER as AUDIO, INSTALL
+from scripts.generalist_calculator_data import PANEL, PIN
+from scripts.generalist_calculator_results import FOLDER as FINANCE, correct
+from scripts.generalist_fit import BUDGET, RELEASE
+from scripts.generalist_material import OUT
+from scripts.middle_depth_budget import worker
+
+
+def run(arm, cli):
+    if digest(PANEL) != read(PIN)["evaluation"]:
+        raise ValueError("Different exhibit sources")
+    cases = {
+        w["company"]: w for w in read(PANEL)["worlds"] if w["company"] in ("ORLY", "RE")
+    }
+    if cases.keys() != {"ORLY", "RE"}:
+        raise ValueError("Selected demonstration sources unavailable")
+    cli = cli.resolve()
+    (wheel,) = cli.parents[2].glob("*.whl")
+    weights = (RELEASE / (arm.removesuffix("-q8") + ".safetensors")).resolve()
+    sha = digest(weights)
+    if (
+        sha != read(weights.with_suffix(".json"))["sha256"]
+        or digest(wheel) != read(AUDIO / "install.json")["wheel"]
+    ):
+        raise ValueError("Different installed reader or release")
+    batch = {r["id"]: r for r in read(FINANCE / "exhibits" / (arm + ".json"))["rows"]}
+    results = {}
+    with (
+        worker(
+            "eval",
+            "installed-rehearsal-" + arm,
+            root=OUT,
+            budgets=BUDGET,
+            group_budget=("generalist-rehearsal-demo", 90),
+        ) as guard,
+        tempfile.TemporaryDirectory() as tmp,
+    ):
+        root = Path(tmp)
+        leased = child_lease()
+        leased["env"].pop("PYTHONPATH", None)
+        leased["env"]["HF_HUB_OFFLINE"] = "1"
+        package = subprocess.check_output(
+            [
+                cli.with_name("python"),
+                "-I",
+                "-c",
+                "import loopqwen;print(loopqwen.__file__)",
+            ],
+            cwd=root,
+            text=True,
+            **leased,
+        ).strip()
+        if not Path(package).is_relative_to(cli.parents[1]):
+            raise ValueError("Reader was not imported from the installation")
+        for company, world in cases.items():
+            commands = []
+
+            def call(*args):
+                begin = time.monotonic()
+                invocation = [cli, "procedure", "--store", root / company, *args]
+                proc = subprocess.run(
+                    invocation,
+                    cwd=root,
+                    capture_output=True,
+                    check=True,
+                    text=True,
+                    timeout=60,
+                    **leased,
+                )
+                commands.append(
+                    {
+                        "argv": list(map(str, invocation)),
+                        "seconds": time.monotonic() - begin,
+                    }
+                )
+                guard()
+                return json.loads(proc.stdout)
+
+            forks = world["forks"]
+            documents = [forks[i]["prompt"].rsplit("\n\n", 1)[0] for i in (0, 2)]
+            source = root / "filing.txt"
+            source.write_text(documents[0])
+            old = call("ingest", source)
+            source.write_text(documents[1])
+            new = call("revise", source, "--parent", old["revision"])
+            source.write_text("An unrelated filing now occupies this filename.")
+            answers = []
+            for q in (0, 1):
+                question = forks[q]["prompt"].rsplit("\n\n", 1)[1]
+                pair = call(
+                    "compare",
+                    old["revision"],
+                    new["revision"],
+                    question,
+                    "--reader",
+                    "generalist-chat",
+                    "--calculator",
+                    "--weights",
+                    weights,
+                    "--max-tokens",
+                    "192",
+                )
+                for edition, (record, stamp) in enumerate(
+                    zip(pair, (old, new), strict=True)
+                ):
+                    f = forks[2 * edition + q]
+                    if (
+                        record["release"],
+                        record["revision"],
+                        record["artifact_bytes"],
+                    ) != (sha, stamp["revision"], stamp["artifact_bytes"]):
+                        raise ValueError(
+                            "Versioned reply differs from installed release"
+                        )
+                    key = f"{world['id']}/{edition}/{q}"
+                    answers.append(
+                        {
+                            "id": key,
+                            "gold": f["gold"],
+                            "correct": bool(
+                                record["finished"]
+                                and correct(record["answer"], f["gold"], not q)
+                            ),
+                            "batch_answer": batch[key]["delivery"]["answer"],
+                            "reply": record,
+                        }
+                    )
+            results[company] = {
+                "commands": commands,
+                "versions": [old, new],
+                "answers": answers,
+                "complete": all(r["correct"] for r in answers),
+            }
+    save(
+        FOLDER / "installed" / (arm + ".json"),
+        {
+            "scope": "Two deliberately selected company examples from the open panel.",
+            "sources": digest(PANEL),
+            "wheel": digest(wheel),
+            "package": package,
+            "release": sha,
+            "results": results,
+        },
+    )
+    print(
+        arm,
+        {k: [r["reply"]["answer"] for r in v["answers"]] for k, v in results.items()},
+    )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("arm", choices=(PROGRAM, ACTORS[0]))
+    p.add_argument("--cli", type=Path, default=INSTALL)
+    args = p.parse_args()
+    run(args.arm, args.cli)
