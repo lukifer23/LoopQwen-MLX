@@ -1,0 +1,193 @@
+{
+  "pairs": [
+    [
+      "prose-repair-48109-512-q8",
+      "nonfiction-mixed-48109-512-q8"
+    ],
+    [
+      "nonfiction-book-59117-512-q8",
+      "nonfiction-mixed-59117-512-q8"
+    ]
+  ],
+  "expanded_operand_counts": {
+    "filing-compact-37003-1024-q8": {
+      "original": {
+        "questions": 64,
+        "correct": 47,
+        "unfinished": 0,
+        "executed": 64,
+        "matched_operands": 47,
+        "matched_operations": 58,
+        "both_matched": 47
+      },
+      "amended": {
+        "questions": 64,
+        "correct": 47,
+        "unfinished": 0,
+        "executed": 63,
+        "matched_operands": 49,
+        "matched_operations": 57,
+        "both_matched": 47,
+        "reference_uses_new_exclusively": 63,
+        "used_old_omitted_new": 0,
+        "used_new_omitted_old": 54
+      }
+    },
+    "prose-repair-48109-512-q8": {
+      "original": {
+        "questions": 64,
+        "correct": 42,
+        "unfinished": 0,
+        "executed": 63,
+        "matched_operands": 42,
+        "matched_operations": 59,
+        "both_matched": 42
+      },
+      "amended": {
+        "questions": 64,
+        "correct": 46,
+        "unfinished": 0,
+        "executed": 63,
+        "matched_operands": 46,
+        "matched_operations": 58,
+        "both_matched": 45,
+        "reference_uses_new_exclusively": 63,
+        "used_old_omitted_new": 0,
+        "used_new_omitted_old": 52
+      }
+    },
+    "nonfiction-mixed-48109-512-q8": {
+      "original": {
+        "questions": 64,
+        "correct": 43,
+        "unfinished": 1,
+        "executed": 61,
+        "matched_operands": 42,
+        "matched_operations": 54,
+        "both_matched": 42
+      },
+      "amended": {
+        "questions": 64,
+        "correct": 42,
+        "unfinished": 1,
+        "executed": 60,
+        "matched_operands": 42,
+        "matched_operations": 51,
+        "both_matched": 41,
+        "reference_uses_new_exclusively": 60,
+        "used_old_omitted_new": 0,
+        "used_new_omitted_old": 50
+      }
+    },
+    "nonfiction-book-59117-512-q8": {
+      "original": {
+        "questions": 64,
+        "correct": 45,
+        "unfinished": 0,
+        "executed": 64,
+        "matched_operands": 44,
+        "matched_operations": 59,
+        "both_matched": 44
+      },
+      "amended": {
+        "questions": 64,
+        "correct": 45,
+        "unfinished": 0,
+        "executed": 63,
+        "matched_operands": 44,
+        "matched_operations": 58,
+        "both_matched": 44,
+        "reference_uses_new_exclusively": 63,
+        "used_old_omitted_new": 0,
+        "used_new_omitted_old": 53
+      }
+    },
+    "nonfiction-mixed-59117-512-q8": {
+      "original": {
+        "questions": 64,
+        "correct": 45,
+        "unfinished": 0,
+        "executed": 62,
+        "matched_operands": 44,
+        "matched_operations": 55,
+        "both_matched": 44
+      },
+      "amended": {
+        "questions": 64,
+        "correct": 44,
+        "unfinished": 0,
+        "executed": 63,
+        "matched_operands": 43,
+        "matched_operations": 54,
+        "both_matched": 43,
+        "reference_uses_new_exclusively": 63,
+        "used_old_omitted_new": 0,
+        "used_new_omitted_old": 51
+      }
+    }
+  },
+  "effects": {
+    "ordinary": {
+      "sources": 224,
+      "mean": 0.022321428571428572,
+      "interval": [
+        -0.002232142857142857,
+        0.046875
+      ],
+      "rescued_both_orders": 2,
+      "spoiled_both_orders": 1,
+      "opposite_changes": 0
+    },
+    "exhibits": {
+      "sources": 64,
+      "mean": 0.0,
+      "interval": [
+        -0.0390625,
+        0.0390625
+      ],
+      "rescued_both_orders": 0,
+      "spoiled_both_orders": 0,
+      "opposite_changes": 0
+    },
+    "calculator-tatqa": {
+      "sources": 52,
+      "mean": -0.009615384615384616,
+      "interval": [
+        -0.04807692307692308,
+        0.028846153846153848
+      ],
+      "rescued_both_orders": 0,
+      "spoiled_both_orders": 0,
+      "opposite_changes": 1
+    },
+    "expanded": {
+      "sources": 64,
+      "mean": -0.0078125,
+      "interval": [
+        -0.0703125,
+        0.0625
+      ],
+      "rescued_both_orders": 1,
+      "spoiled_both_orders": 1,
+      "opposite_changes": 1
+    },
+    "books": {
+      "sources": 8,
+      "mean": 0.014522898942232132,
+      "interval": [
+        0.0030692443251609802,
+        0.025221947580575943
+      ]
+    },
+    "documentation": {
+      "sources": 27,
+      "mean": -0.07971492768437774,
+      "interval": [
+        -0.09557972093699155,
+        -0.06467384509397328
+      ]
+    }
+  },
+  "examples": {},
+  "scope": "Mean of the two order-specific differences per independent source. Percent-correct fractions for service, NLL nats/token for retention. Source bootstrap conditions on the two trained orders. Does not estimate variation over additional fits."
+}
