@@ -1,0 +1,27 @@
+{
+  "anchor": "tool-language-packed-04.lqzip",
+  "anchor_sha256": "6e55c93c4280f63e90f5e5d2379b92e026f13626d6306c7851297ec5cd5c80e3",
+  "archives": {
+    "tool-language-01.lqzip": {
+      "archive": "f41c6ea3ed45bc66937dc5f18e8ef9a28d3d98d5968e18cbc04d7d63063dc8a6",
+      "bytes": 1544018439,
+      "delta": "a655485a3126a5b4441c78a077d301dd08fcb4f3ca1ee367318b21251f9f3d09",
+      "delta_bytes": 64501,
+      "file_inventory": "765b91b118b716ae981737cc2fd201c620506d3d943202ae6f38d65df3c96d9e",
+      "files": 56,
+      "restore_seconds": 1.7740877920005005,
+      "normal_unpack_seconds": 10.953818250010954
+    },
+    "tool-language-packed-03.lqzip": {
+      "archive": "02ddce5dee22cd193829a430f5d51af5b460a61394f1572bd0d3cb5334ba38ce",
+      "bytes": 1544032264,
+      "delta": "9380347fe34432464525457221949e30f95a918461df5c6c1e3c3cc8c66870cc",
+      "delta_bytes": 65479,
+      "file_inventory": "904886f8020bd14d7fe4c18d3c6f343828afe17ca641aa1c569fc55e550ddd19",
+      "files": 63,
+      "restore_seconds": 1.711314083004254,
+      "normal_unpack_seconds": 10.735134125003242
+    }
+  },
+  "scope": "Separate fresh processes per operation from an empty location holding only anchor and delta links. Verified original archive SHA-256, then restored again through the normal unpack CLI and independently hashed every original exported file."
+}

@@ -191,6 +191,14 @@ def unpack(archive, dest):
     if dest.exists():
         raise FileExistsError(dest)
     dest.parent.mkdir(exist_ok=True, parents=True)
+    if not archive.exists() and archive.with_suffix(".lqdelta").is_file():
+        from .transport_delta import TARGETS, restore
+
+        if archive.name in TARGETS:
+            with tempfile.TemporaryDirectory(dir=dest.parent) as scratch:
+                recovered = Path(scratch) / archive.name
+                restore(archive, recovered)
+                return unpack(recovered, dest)
     with (
         tempfile.TemporaryDirectory(dir=dest.parent) as tmp,
         zipfile.ZipFile(archive) as z,
