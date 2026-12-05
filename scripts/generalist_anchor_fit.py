@@ -13,11 +13,11 @@ from loopqwen.research.distill_training import bucket_kl
 from scripts.generalist_anchor_data import DESIGN, FIT_LIMIT, FOLDER, MODES, PIN, TRAIN
 from scripts.generalist_delivery_fit import positions
 from scripts.generalist_fit import BUDGET, RELEASE
-from scripts.generalist_material import DATA, OUT, lines
+from scripts.generalist_material import OUT, lines
 from scripts.generalist_optimizer import train
 from scripts.middle_depth_budget import worker
 
-SOFT = DATA / "ordinary-anchor-soft"
+SOFT = FOLDER / "teacher-packs"
 TEACHER = RELEASE / "preference-12031-2048.safetensors"
 PARENT = RELEASE / "calculator-program-12031-2048.safetensors"
 PACK = 64
