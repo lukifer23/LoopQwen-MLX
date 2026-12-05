@@ -1,0 +1,252 @@
+{
+  "practical_repeated": false,
+  "scope": "Exploratory observed workload. One shared release, 224 ordinary requests, 64 FinQA and 52 TAT-QA four-answer jobs. One pass through the workload has 688 requests and 340 scorable jobs. Service timings exclude initial model load. Separate training charge includes generating soft labels. No assumed traffic mix outside this workload.",
+  "arms": {
+    "base": {
+      "sources": {
+        "docs/measurements/generalist/scores/development/thinking-calculator/batch-8/base.json": "7063e14c4cdb0bfb908167a42ce9d9d7f9abb9a0d7659b2ca607700ca2f302d5",
+        "docs/measurements/generalist/calculator-learning/exhibits/base.json": "31b22f59d4a3adef7c9678021258af80089d71e623cfc7e8a840ae67b444d3c7",
+        "docs/measurements/generalist/calculator-learning/calculator-tatqa/base.json": "8b27b4230d8a543e05a357ed560489f6b27e72d21e15faf4cb315a9a1e6edd75"
+      },
+      "correct": {
+        "ordinary": 19,
+        "exhibits": 0,
+        "calculator-tatqa": 0
+      },
+      "seconds": {
+        "ordinary": 280.1563244639801,
+        "exhibits": 120.38495090397919,
+        "calculator-tatqa": 126.17133367695351
+      },
+      "total_correct": 19,
+      "total_seconds": 526.7126090449128,
+      "correct_jobs_per_minute": 2.1643681590747565
+    },
+    "preference-12031-2048-q8": {
+      "sources": {
+        "docs/measurements/generalist/scores/development/thinking-calculator/batch-8/preference-12031-2048-q8.json": "fbe19d96c8a7357d3245cdf614b8e7f878b05a608f0737f9eb8ea781f538bbf3",
+        "docs/measurements/generalist/calculator-learning/exhibits/preference-12031-2048-q8.json": "35a8fae9bb1efb3e8acfd454e26fd37191f8ad7be7ce964f11fffe1c87e8cd6a",
+        "docs/measurements/generalist/calculator-learning/calculator-tatqa/preference-12031-2048-q8.json": "991ec25b62aa4f6ffd563b821d98fe76eef96d7be6a786b10aa3c95ae57aaa19"
+      },
+      "correct": {
+        "ordinary": 97,
+        "exhibits": 1,
+        "calculator-tatqa": 3
+      },
+      "seconds": {
+        "ordinary": 131.99341308501607,
+        "exhibits": 41.38708908406261,
+        "calculator-tatqa": 38.79457941190776
+      },
+      "total_correct": 101,
+      "total_seconds": 212.17508158098644,
+      "correct_jobs_per_minute": 28.561318109765498
+    },
+    "calculator-program-12031-2048-q8": {
+      "sources": {
+        "docs/measurements/generalist/scores/development/thinking-calculator/batch-8/calculator-program-12031-2048-q8.json": "b4fd0abb38547b1048eeb01b8d50095b5e8b61ba8a80c8a5af4a73df49d6ad98",
+        "docs/measurements/generalist/calculator-learning/exhibits/calculator-program-12031-2048-q8.json": "7d271df8add49ea3db26986aa6d798d7c44a7a8465415497a366a833c3805161",
+        "docs/measurements/generalist/calculator-learning/calculator-tatqa/calculator-program-12031-2048-q8.json": "98e50216eb10a35f9247a914e99848ad7ba9a0bbb4956981750622597b310c6a"
+      },
+      "correct": {
+        "ordinary": 85,
+        "exhibits": 44,
+        "calculator-tatqa": 27
+      },
+      "seconds": {
+        "ordinary": 213.53955154302093,
+        "exhibits": 60.61559846299497,
+        "calculator-tatqa": 44.25762507500622
+      },
+      "total_correct": 156,
+      "total_seconds": 318.4127750810221,
+      "correct_jobs_per_minute": 29.39580548430662
+    },
+    "anchor-positive-12031-1024-q8": {
+      "sources": {
+        "docs/measurements/generalist/scores/development/thinking-calculator/batch-8/anchor-positive-12031-1024-q8.json": "5461786ba56db7ac10a69bcea5ecd41f454a38cca05ea636f71c163de4d1098c",
+        "docs/measurements/generalist/calculator-learning/exhibits/anchor-positive-12031-1024-q8.json": "c36d0dd614a656265a2df63bbf07b0421c612a5326cfdf88c660cb1598a3cab1",
+        "docs/measurements/generalist/calculator-learning/calculator-tatqa/anchor-positive-12031-1024-q8.json": "27c68eefaf9c2a153789f49d2cf3fa8e1b9e5017e8f14f17a94373db10931af3"
+      },
+      "correct": {
+        "ordinary": 98,
+        "exhibits": 46,
+        "calculator-tatqa": 27
+      },
+      "seconds": {
+        "ordinary": 85.06276845897082,
+        "exhibits": 49.34351829132356,
+        "calculator-tatqa": 39.639494708928396
+      },
+      "total_correct": 171,
+      "total_seconds": 174.04578145922278,
+      "correct_jobs_per_minute": 58.95000679694048,
+      "vs_program": {
+        "ordinary": {
+          "gain": 0.05803571428571429,
+          "interval": [
+            0.0,
+            0.12053571428571429
+          ],
+          "rescues": 30,
+          "spoils": 17,
+          "both_wrong": 109,
+          "both_correct": 68
+        },
+        "exhibits": {
+          "gain": 0.03125,
+          "interval": [
+            -0.03125,
+            0.09375
+          ],
+          "rescues": 3,
+          "spoils": 1,
+          "both_wrong": 17,
+          "both_correct": 43
+        },
+        "calculator-tatqa": {
+          "gain": 0.0,
+          "interval": [
+            -0.09615384615384616,
+            0.09615384615384616
+          ],
+          "rescues": 3,
+          "spoils": 3,
+          "both_wrong": 22,
+          "both_correct": 24
+        }
+      },
+      "fit_and_soft_teacher_worker_seconds": 429.48668554199685,
+      "seconds_saved_per_portfolio": 144.36699362179934,
+      "first_whole_portfolio_repaying_continuation": 3,
+      "practical_conditions": {
+        "ordinary_gain": true,
+        "finqa_complete": true,
+        "tatqa_complete": true,
+        "service_time": true
+      }
+    },
+    "anchor-anchored-12031-1024-q8": {
+      "sources": {
+        "docs/measurements/generalist/scores/development/thinking-calculator/batch-8/anchor-anchored-12031-1024-q8.json": "fadd9673b6618f9e7cd7e50cb2e13f90bcf3867e60f7926a48182b9e9f027965",
+        "docs/measurements/generalist/calculator-learning/exhibits/anchor-anchored-12031-1024-q8.json": "7cd19f8a72a9fc4681205022fede5c95d5158afd262a6a35a59187b1ac454897",
+        "docs/measurements/generalist/calculator-learning/calculator-tatqa/anchor-anchored-12031-1024-q8.json": "b8d8ab14d5ac644ec5fa94aeeffd1d0ae35528c32d6a1549f98dbdb3bd8e709f"
+      },
+      "correct": {
+        "ordinary": 96,
+        "exhibits": 40,
+        "calculator-tatqa": 13
+      },
+      "seconds": {
+        "ordinary": 92.95816991705215,
+        "exhibits": 48.246707376121776,
+        "calculator-tatqa": 36.5699624960107
+      },
+      "total_correct": 149,
+      "total_seconds": 177.77483978918463,
+      "correct_jobs_per_minute": 50.28833107430474,
+      "vs_program": {
+        "ordinary": {
+          "gain": 0.049107142857142856,
+          "interval": [
+            -0.008928571428571428,
+            0.10714285714285714
+          ],
+          "rescues": 28,
+          "spoils": 17,
+          "both_wrong": 111,
+          "both_correct": 68
+        },
+        "exhibits": {
+          "gain": -0.0625,
+          "interval": [
+            -0.140625,
+            0.0
+          ],
+          "rescues": 1,
+          "spoils": 5,
+          "both_wrong": 19,
+          "both_correct": 39
+        },
+        "calculator-tatqa": {
+          "gain": -0.2692307692307692,
+          "interval": [
+            -0.40384615384615385,
+            -0.1346153846153846
+          ],
+          "rescues": 2,
+          "spoils": 16,
+          "both_wrong": 23,
+          "both_correct": 11
+        }
+      },
+      "fit_and_soft_teacher_worker_seconds": 431.01747266699385,
+      "seconds_saved_per_portfolio": 140.6379352918375,
+      "first_whole_portfolio_repaying_continuation": 4
+    },
+    "rehearsal-positive-28019-1024-q8": {
+      "sources": {
+        "docs/measurements/generalist/scores/development/thinking-calculator/batch-8/rehearsal-positive-28019-1024-q8.json": "bbf67a36cb46a12249bd91782cb6594039d2a11a2743e54b9e813aec168bea8e",
+        "docs/measurements/generalist/calculator-learning/exhibits/rehearsal-positive-28019-1024-q8.json": "6a5b7695334ad39e74f905127dd13289651d885efb992a49b848ff2d1b3c7986",
+        "docs/measurements/generalist/calculator-learning/calculator-tatqa/rehearsal-positive-28019-1024-q8.json": "844b753cc92e28784d10409eaccc033f9d59c55f9f4eae0e55837a2e22817cd2"
+      },
+      "correct": {
+        "ordinary": 101,
+        "exhibits": 40,
+        "calculator-tatqa": 16
+      },
+      "seconds": {
+        "ordinary": 84.72324978992401,
+        "exhibits": 48.426844504021574,
+        "calculator-tatqa": 35.680416659030016
+      },
+      "total_correct": 157,
+      "total_seconds": 168.8305109529756,
+      "correct_jobs_per_minute": 55.79560203205068,
+      "vs_program": {
+        "ordinary": {
+          "gain": 0.07142857142857142,
+          "interval": [
+            0.008928571428571428,
+            0.13392857142857142
+          ],
+          "rescues": 35,
+          "spoils": 19,
+          "both_wrong": 104,
+          "both_correct": 66
+        },
+        "exhibits": {
+          "gain": -0.0625,
+          "interval": [
+            -0.140625,
+            0.0
+          ],
+          "rescues": 1,
+          "spoils": 5,
+          "both_wrong": 19,
+          "both_correct": 39
+        },
+        "calculator-tatqa": {
+          "gain": -0.21153846153846154,
+          "interval": [
+            -0.34615384615384615,
+            -0.09615384615384616
+          ],
+          "rescues": 1,
+          "spoils": 12,
+          "both_wrong": 24,
+          "both_correct": 15
+        }
+      },
+      "fit_and_soft_teacher_worker_seconds": 420.1933676250046,
+      "seconds_saved_per_portfolio": 149.58226412804652,
+      "first_whole_portfolio_repaying_continuation": 3,
+      "practical_conditions": {
+        "ordinary_gain": true,
+        "finqa_complete": false,
+        "tatqa_complete": false,
+        "service_time": true
+      }
+    }
+  }
+}

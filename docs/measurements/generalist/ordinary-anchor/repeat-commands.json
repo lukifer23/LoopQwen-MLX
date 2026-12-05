@@ -1,0 +1,370 @@
+[
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_rehearsal_repeat",
+      "fit"
+    ],
+    "returncode": 0,
+    "elapsed": 432.0262290420069,
+    "local_log": "outputs/generalist-rehearsal/rehearsal_repeat-fit.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_recovery",
+      "rehearsal-positive-28019-1024"
+    ],
+    "returncode": 0,
+    "elapsed": 1.036681249999674,
+    "local_log": "outputs/generalist-rehearsal/recovery-rehearsal-positive-28019-1024.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_lineage_storage",
+      "rehearsal-positive-28019-1024"
+    ],
+    "returncode": 0,
+    "elapsed": 0.9513965840014862,
+    "local_log": "outputs/generalist-rehearsal/lineage_storage-rehearsal-positive-28019-1024.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "rehearsal-positive-28019-1024-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 193.108311709002,
+    "local_log": "outputs/generalist-rehearsal/evaluate-rehearsal-positive-28019-1024-q8-development---protocol-thinking.log",
+    "pid": 67932,
+    "idle_seconds": 193.56195704100537,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "rehearsal-positive-28019-1024-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 2.71468466699298,
+    "local_log": "outputs/generalist-rehearsal/score-rehearsal-positive-28019-1024-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "rehearsal-positive-28019-1024-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8294479169999249,
+    "local_log": "outputs/generalist-rehearsal/content-rehearsal-positive-28019-1024-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "rehearsal-positive-28019-1024-q8",
+      "development",
+      "--control",
+      "base",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8701611249998678,
+    "local_log": "outputs/generalist-rehearsal/compare-rehearsal-positive-28019-1024-q8-development---control-base---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "rehearsal-positive-28019-1024-q8",
+      "development",
+      "--control",
+      "preference-12031-2048-q8",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8643507920060074,
+    "local_log": "outputs/generalist-rehearsal/compare-rehearsal-positive-28019-1024-q8-development---control-preference-12031-2048-q8---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "rehearsal-positive-28019-1024-q8",
+      "development",
+      "--protocol",
+      "thinking-long"
+    ],
+    "returncode": 0,
+    "elapsed": 102.94240670799627,
+    "local_log": "outputs/generalist-rehearsal/evaluate-rehearsal-positive-28019-1024-q8-development---protocol-thinking-long.log",
+    "pid": 70413,
+    "idle_seconds": 231.3188891250029,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "rehearsal-positive-28019-1024-q8",
+      "development",
+      "--protocol",
+      "thinking-long"
+    ],
+    "returncode": 0,
+    "elapsed": 2.5855905420030467,
+    "local_log": "outputs/generalist-rehearsal/score-rehearsal-positive-28019-1024-q8-development---protocol-thinking-long.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "rehearsal-positive-28019-1024-q8",
+      "development",
+      "--protocol",
+      "thinking-long"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8178427090024343,
+    "local_log": "outputs/generalist-rehearsal/content-rehearsal-positive-28019-1024-q8-development---protocol-thinking-long.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "rehearsal-positive-28019-1024-q8",
+      "development",
+      "--control",
+      "base",
+      "--protocol",
+      "thinking-long"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8145723329944303,
+    "local_log": "outputs/generalist-rehearsal/compare-rehearsal-positive-28019-1024-q8-development---control-base---protocol-thinking-long.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "rehearsal-positive-28019-1024-q8",
+      "development",
+      "--control",
+      "preference-12031-2048-q8",
+      "--protocol",
+      "thinking-long"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8356927080021705,
+    "local_log": "outputs/generalist-rehearsal/compare-rehearsal-positive-28019-1024-q8-development---control-preference-12031-2048-q8---protocol-thinking-long.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_calculator_results",
+      "ordinary",
+      "--arm",
+      "rehearsal-positive-28019-1024-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8741968749964144,
+    "local_log": "outputs/generalist-rehearsal/calculator_results-ordinary---arm-rehearsal-positive-28019-1024-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "rehearsal-positive-28019-1024-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator"
+    ],
+    "returncode": 0,
+    "elapsed": 2.6301329170091776,
+    "local_log": "outputs/generalist-rehearsal/score-rehearsal-positive-28019-1024-q8-development---protocol-thinking-calculator.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "rehearsal-positive-28019-1024-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8444370830111438,
+    "local_log": "outputs/generalist-rehearsal/content-rehearsal-positive-28019-1024-q8-development---protocol-thinking-calculator.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "rehearsal-positive-28019-1024-q8",
+      "development",
+      "--control",
+      "base",
+      "--protocol",
+      "thinking-calculator"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8404104999935953,
+    "local_log": "outputs/generalist-rehearsal/compare-rehearsal-positive-28019-1024-q8-development---control-base---protocol-thinking-calculator.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "rehearsal-positive-28019-1024-q8",
+      "development",
+      "--control",
+      "preference-12031-2048-q8",
+      "--protocol",
+      "thinking-calculator"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8450404159957543,
+    "local_log": "outputs/generalist-rehearsal/compare-rehearsal-positive-28019-1024-q8-development---control-preference-12031-2048-q8---protocol-thinking-calculator.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "rehearsal-positive-28019-1024-q8",
+      "development",
+      "--control",
+      "calculator-program-12031-2048-q8",
+      "--protocol",
+      "thinking-calculator"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8230633329949342,
+    "local_log": "outputs/generalist-rehearsal/compare-rehearsal-positive-28019-1024-q8-development---control-calculator-program-12031-2048-q8---protocol-thinking-calculator.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "rehearsal-positive-28019-1024-q8",
+      "calculator-exhibits"
+    ],
+    "returncode": 0,
+    "elapsed": 87.82952800000203,
+    "local_log": "outputs/generalist-rehearsal/evaluate-rehearsal-positive-28019-1024-q8-calculator-exhibits.log",
+    "pid": 72269,
+    "idle_seconds": 193.70127712500107,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_calculator_results",
+      "exhibits",
+      "--arm",
+      "rehearsal-positive-28019-1024-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.9382512499869335,
+    "local_log": "outputs/generalist-rehearsal/calculator_results-exhibits---arm-rehearsal-positive-28019-1024-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "rehearsal-positive-28019-1024-q8",
+      "calculator-tatqa"
+    ],
+    "returncode": 0,
+    "elapsed": 37.52481133300171,
+    "local_log": "outputs/generalist-rehearsal/evaluate-rehearsal-positive-28019-1024-q8-calculator-tatqa.log",
+    "pid": 73196,
+    "idle_seconds": 32.46324837500288,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_calculator_results",
+      "transfer",
+      "--arm",
+      "rehearsal-positive-28019-1024-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8157579580001766,
+    "local_log": "outputs/generalist-rehearsal/calculator_results-transfer---arm-rehearsal-positive-28019-1024-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention",
+      "rehearsal-positive-28019-1024-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 32.70881591600482,
+    "local_log": "outputs/generalist-rehearsal/retention-rehearsal-positive-28019-1024-q8.log",
+    "pid": 73536,
+    "idle_seconds": 0.0036791669990634546,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention_effects",
+      "rehearsal-positive-28019-1024-q8",
+      "base"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7990187499963213,
+    "local_log": "outputs/generalist-rehearsal/retention_effects-rehearsal-positive-28019-1024-q8-base.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_anchor_workload"
+    ],
+    "returncode": 0,
+    "elapsed": 0.9279517500108341,
+    "local_log": "outputs/generalist-rehearsal/anchor_workload.log"
+  }
+]
