@@ -842,3 +842,22 @@ To replay the corrected and unchanged questions on PPG and EL from the installed
 ```
 
 The additional KL term improved the ordinary screened score by two answers, from 100/224 to 102/224 (+0.89 points, paired interval −1.34 to +3.57). Complete company outcomes fell from 46/64 to 40/64 on FinQA (zero rescues and six spoils) and from 27/52 to 13/52 on TAT-QA (zero rescues and 14 spoils). On TAT-QA it issued 46 executable arithmetic actions in 104 affected requests. Its positive twin issued 94. Accepting the last visible number in otherwise unparsed ordinary replies recovered eight individual matches for KL and two for positive. It recovered zero additional complete source groups for either model. The extra term missed its registered five-point endpoint and substantially impaired transfer of the calculation interface. [Matched objective, retention and decision](measurements/generalist/ordinary-anchor/result.json) · [Alternate extraction and all emitted actions](measurements/generalist/ordinary-anchor/answer-delivery.json) · [Writing products](measurements/generalist/ordinary-anchor/writing-thinking.json)
+
+Across one fixed workload of 224 ordinary requests, 64 FinQA companies and 52 TAT-QA groups, the shared positive release solved **171/340 in 174.05 seconds**. The program parent solved **156 in 318.41 seconds**. The reordered positive fit solved **157 in 168.83 seconds**. It gave 101 exact ordinary answers, 40 complete FinQA groups and 16 complete TAT-QA groups. In TAT-QA it rescued one and spoiled 12 relative to the parent. Its book-loss penalty was 0.1021 nats per token against untouched Base, just above the 0.10 margin. Both positive continuations repaid their incremental fit and shared soft-teacher worker cost in three whole repetitions at the observed traffic mix. This prices only the continuation of an already available program parent. The independent fit missed the two-publisher retention criterion. The positive first seed has the highest observed workload count here. The executable specialist retains its separately measured revision service result. [All six releases, costs and paired changes](measurements/generalist/ordinary-anchor/workload.json) · [Second-fit retention](measurements/generalist/retention-effects/rehearsal-positive-28019-1024-q8-vs-base.json) · [All 1,024 reordered optimizer steps](measurements/generalist/ordinary-anchor/repeat-exposure.json)
+
+```sh
+.venv/bin/python -m scripts.generalist_anchor_campaign
+.venv/bin/python -m scripts.generalist_rehearsal_repeat run
+.venv/bin/python -m scripts.generalist_anchor_transfer run
+.venv/bin/python -m scripts.generalist_report_context build
+.venv/bin/python -m scripts.generalist_report_context run
+.venv/bin/python -m scripts.generalist_rehearsal_rebuild
+```
+
+The fit commands resume from the latest local optimizer generation. A portable adapter loads independently for inference. For an ordinary question against the first fitted seed, run the installed command with the measured precision.
+
+```sh
+outputs/generalist-audio/env/bin/loopqwen generalist --weights adapters/generalist/anchor-positive-12031-1024.safetensors --bits 8 --calculator --max-tokens 192 --prompt 'What is the difference between 304 and 265?'
+```
+
+A fresh source checkout regenerated all 4,128 native-answer decisions underlying the six-reader workload comparison in 32.35 seconds. It began with frozen raw batches, four pinned input files, the independent benchmark scorer and the published executable references. It reproduced every ordinary strict score, all complete publisher outcomes and all native publisher timings. Calculator delivery was timed again on the CPU. [Reproduction receipt and input hashes](measurements/generalist/ordinary-anchor/clean-workload.json)
