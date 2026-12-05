@@ -1,0 +1,234 @@
+{
+  "scope": "First enrolled FinQA company on the shared explicit calculator contract.",
+  "sources": "063fe1e3432a7c779df158557ea7de64bfbdd3f2673e9e1eb77e7616c6cdc5d7",
+  "contract": "da07aa9028d0b6c7ec4d6a5535716bfc48d61255fea639ef5278a9003ea0dcc9",
+  "reference_batch": "4be6c1580ca3674d508602cb16271dc235d4b9d9a57cf7aba08a3ede49dfcc12",
+  "wheel": "1f1dd300d79062ea860c8466be527855849dde41bda8afe1002f3d6876a9bde6",
+  "package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-contract/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+  "release": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+  "results": {
+    "UAA": {
+      "commands": [
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-contract/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmprzmuo6kk/UAA",
+            "ingest",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmprzmuo6kk/filing.txt"
+          ],
+          "seconds": 0.13593037499231286
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-contract/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmprzmuo6kk/UAA",
+            "revise",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmprzmuo6kk/filing.txt",
+            "--parent",
+            "3ddc13e0726a7073005798b645a9813826b85f51d4f7c46d4a45b218309fbcf9"
+          ],
+          "seconds": 0.028021167003316805
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-contract/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmprzmuo6kk/UAA",
+            "compare",
+            "3ddc13e0726a7073005798b645a9813826b85f51d4f7c46d4a45b218309fbcf9",
+            "6d2240af2799849f52130d3945a9aba2cbf0a2674e047ad62558aa1054070bdd",
+            "what was connected fitness as a percentage of total net revenue in 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.\n\nReturn only one number in the requested units, without steps, words, or Markdown.",
+            "--reader",
+            "generalist-chat",
+            "--describe-calculator",
+            "--direct-answer",
+            "--instruct-4b",
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/data/research_external/cross-view-teacher",
+            "--max-tokens",
+            "192"
+          ],
+          "seconds": 6.32329241700063
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-contract/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmprzmuo6kk/UAA",
+            "compare",
+            "3ddc13e0726a7073005798b645a9813826b85f51d4f7c46d4a45b218309fbcf9",
+            "6d2240af2799849f52130d3945a9aba2cbf0a2674e047ad62558aa1054070bdd",
+            "What number appears in row \"license\" under \"year ended december 31 , 2017\"?\n\nReturn only one number in the requested units, without steps, words, or Markdown.",
+            "--reader",
+            "generalist-chat",
+            "--describe-calculator",
+            "--direct-answer",
+            "--instruct-4b",
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/data/research_external/cross-view-teacher",
+            "--max-tokens",
+            "192"
+          ],
+          "seconds": 4.897197250000318
+        }
+      ],
+      "versions": [
+        {
+          "revision": "3ddc13e0726a7073005798b645a9813826b85f51d4f7c46d4a45b218309fbcf9",
+          "parent": null,
+          "artifact_bytes": 620,
+          "seconds": 0.0007829999958630651
+        },
+        {
+          "revision": "6d2240af2799849f52130d3945a9aba2cbf0a2674e047ad62558aa1054070bdd",
+          "parent": "3ddc13e0726a7073005798b645a9813826b85f51d4f7c46d4a45b218309fbcf9",
+          "artifact_bytes": 682,
+          "seconds": 0.0007671659986954182
+        }
+      ],
+      "answers": [
+        {
+          "id": "UAA/2018/page_40.pdf-1/0/0",
+          "gold": "2.317595078935181",
+          "correct": true,
+          "batch_answer": "2.317595078935181",
+          "reply": {
+            "release": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+            "bits": 4,
+            "attention_layer_19_visits": 1,
+            "answer": "2.317595078935181",
+            "protocol": "native-direct",
+            "text": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"120357 / 5193185 * 100\"]}}",
+            "finished": true,
+            "generated_tokens": 31,
+            "prompt_tokens": 483,
+            "load_seconds": 1.8907916250027483,
+            "service_seconds": 2.005902541000978,
+            "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"120357 / 5193185 * 100\"]}}",
+            "calculator": {
+              "status": "executed",
+              "steps": [
+                "120357 / 5193185 * 100"
+              ],
+              "values": [
+                "2407140/1038637"
+              ],
+              "answer": "2.317595078935181"
+            },
+            "id": "3ddc13e0726a7073005798b645a9813826b85f51d4f7c46d4a45b218309fbcf9",
+            "revision": "3ddc13e0726a7073005798b645a9813826b85f51d4f7c46d4a45b218309fbcf9",
+            "question": "what was connected fitness as a percentage of total net revenue in 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.\n\nReturn only one number in the requested units, without steps, words, or Markdown.",
+            "source_open": true,
+            "artifact_bytes": 620,
+            "restore_seconds": 9.383399446960539e-05,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "UAA/2018/page_40.pdf-1/1/0",
+          "gold": "2.050969113877803",
+          "correct": true,
+          "batch_answer": "2.050969113877803",
+          "reply": {
+            "release": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+            "bits": 4,
+            "attention_layer_19_visits": 1,
+            "answer": "2.050969113877803",
+            "protocol": "native-direct",
+            "text": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"120357 / 5868299 * 100\"]}}",
+            "finished": true,
+            "generated_tokens": 31,
+            "prompt_tokens": 483,
+            "load_seconds": 0.0,
+            "service_seconds": 1.6893802920094458,
+            "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"120357 / 5868299 * 100\"]}}",
+            "calculator": {
+              "status": "executed",
+              "steps": [
+                "120357 / 5868299 * 100"
+              ],
+              "values": [
+                "12035700/5868299"
+              ],
+              "answer": "2.050969113877803"
+            },
+            "id": "6d2240af2799849f52130d3945a9aba2cbf0a2674e047ad62558aa1054070bdd",
+            "revision": "6d2240af2799849f52130d3945a9aba2cbf0a2674e047ad62558aa1054070bdd",
+            "question": "what was connected fitness as a percentage of total net revenue in 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.\n\nReturn only one number in the requested units, without steps, words, or Markdown.",
+            "source_open": true,
+            "artifact_bytes": 682,
+            "restore_seconds": 6.233299791347235e-05,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "UAA/2018/page_40.pdf-1/0/1",
+          "gold": "116575",
+          "correct": true,
+          "batch_answer": "116575",
+          "reply": {
+            "release": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+            "bits": 4,
+            "attention_layer_19_visits": 1,
+            "answer": "116575",
+            "protocol": "native-direct",
+            "text": "116575",
+            "finished": true,
+            "generated_tokens": 6,
+            "prompt_tokens": 467,
+            "load_seconds": 1.8848698330111802,
+            "service_seconds": 1.1713964589871466,
+            "assistant_answer": "116575",
+            "calculator": {
+              "status": "ordinary",
+              "answer": "116575"
+            },
+            "id": "3ddc13e0726a7073005798b645a9813826b85f51d4f7c46d4a45b218309fbcf9",
+            "revision": "3ddc13e0726a7073005798b645a9813826b85f51d4f7c46d4a45b218309fbcf9",
+            "question": "What number appears in row \"license\" under \"year ended december 31 , 2017\"?\n\nReturn only one number in the requested units, without steps, words, or Markdown.",
+            "source_open": true,
+            "artifact_bytes": 620,
+            "restore_seconds": 0.00010091600415762514,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "UAA/2018/page_40.pdf-1/1/1",
+          "gold": "116575",
+          "correct": true,
+          "batch_answer": "116575",
+          "reply": {
+            "release": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+            "bits": 4,
+            "attention_layer_19_visits": 1,
+            "answer": "116575",
+            "protocol": "native-direct",
+            "text": "116575",
+            "finished": true,
+            "generated_tokens": 6,
+            "prompt_tokens": 467,
+            "load_seconds": 0.0,
+            "service_seconds": 1.1117189170036,
+            "assistant_answer": "116575",
+            "calculator": {
+              "status": "ordinary",
+              "answer": "116575"
+            },
+            "id": "6d2240af2799849f52130d3945a9aba2cbf0a2674e047ad62558aa1054070bdd",
+            "revision": "6d2240af2799849f52130d3945a9aba2cbf0a2674e047ad62558aa1054070bdd",
+            "question": "What number appears in row \"license\" under \"year ended december 31 , 2017\"?\n\nReturn only one number in the requested units, without steps, words, or Markdown.",
+            "source_open": true,
+            "artifact_bytes": 682,
+            "restore_seconds": 6.129100802354515e-05,
+            "status": "answered"
+          }
+        }
+      ],
+      "complete": true
+    }
+  }
+}

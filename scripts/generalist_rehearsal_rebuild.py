@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 from loopqwen.io import digest, read, save
@@ -17,6 +18,42 @@ from scripts.generalist_calculator_results import PARENT
 from scripts.generalist_calculator_transfer import PUBLIC, TRANSFER
 from scripts.generalist_material import DATA, OUT, ROOT
 from scripts.generalist_rehearsal_repeat import ARM
+
+
+@contextmanager
+def scoring_tree(commit, inputs, sources, *, ifeval=False):
+    with tempfile.TemporaryDirectory() as d:
+        clean = Path(d)
+        with tempfile.TemporaryFile() as archive:
+            subprocess.run(
+                ["git", "archive", commit, "--", *map(str, inputs)],
+                stdout=archive,
+                check=True,
+            )
+            archive.seek(0)
+            subprocess.run(["tar", "-xf", "-", "-C", clean], stdin=archive, check=True)
+        for path in sources:
+            dest = clean / path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(path.read_bytes())
+        if ifeval:
+            benchmark = Path("data/standard-five/env")
+            (clean / benchmark).parent.mkdir(parents=True, exist_ok=True)
+            (clean / benchmark).symlink_to(
+                Path.cwd() / benchmark, target_is_directory=True
+            )
+        environment = dict(os.environ, PYTHONPATH=str(clean), HF_HUB_OFFLINE="1")
+
+        def run(script, *args):
+            subprocess.run(
+                [sys.executable, "-m", "scripts.generalist_" + script, *args],
+                cwd=clean,
+                env=environment,
+                check=True,
+                stdout=subprocess.DEVNULL,
+            )
+
+        yield clean, run
 
 
 def main(filings=False, repair=False):
@@ -42,11 +79,11 @@ def main(filings=False, repair=False):
             reports = {REPAIRED: read(output / "result.json")["workload"]}
         else:
             reports = {
-                k: v["workload"] for k, v in read(output / "result.json")["arms"].items()
+                k: v["workload"]
+                for k, v in read(output / "result.json")["arms"].items()
             }
     else:
         reports = read(FOLDER / "workload.json")["arms"]
-    repo = Path.cwd()
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     inputs = [
         Path("loopqwen"),
@@ -62,34 +99,7 @@ def main(filings=False, repair=False):
             inputs.append(OUT / "generation" / split / "thinking/batch-8" / arm)
     checks = {}
     started = time.monotonic()
-    with tempfile.TemporaryDirectory() as d:
-        clean = Path(d)
-        with tempfile.TemporaryFile() as archive:
-            subprocess.run(
-                ["git", "archive", commit, "--", *map(str, inputs)],
-                stdout=archive,
-                check=True,
-            )
-            archive.seek(0)
-            subprocess.run(["tar", "-xf", "-", "-C", clean], stdin=archive, check=True)
-        for path in sources:
-            dest = clean / path
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(path.read_bytes())
-        benchmark = Path("data/standard-five/env")
-        (clean / benchmark).parent.mkdir(parents=True, exist_ok=True)
-        (clean / benchmark).symlink_to(repo / benchmark, target_is_directory=True)
-        environment = dict(os.environ, PYTHONPATH=str(clean), HF_HUB_OFFLINE="1")
-
-        def run(script, *args):
-            subprocess.run(
-                [sys.executable, "-m", "scripts.generalist_" + script, *args],
-                cwd=clean,
-                env=environment,
-                check=True,
-                stdout=subprocess.DEVNULL,
-            )
-
+    with scoring_tree(commit, inputs, sources, ifeval=True) as (clean, run):
         for arm in models:
             run("calculator_results", "ordinary", "--arm", arm)
             run("score", arm, "development", "--protocol", PROTOCOL)
