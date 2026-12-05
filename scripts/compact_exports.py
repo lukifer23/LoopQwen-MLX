@@ -60,6 +60,8 @@ def compact(base, path, apply):
             if (now.st_ino, now.st_ctime_ns) != (before.st_ino, before.st_ctime_ns):
                 raise RuntimeError(f"Source changed during compression: {path}")
             os.utime(tmp, ns=(before.st_atime_ns, before.st_mtime_ns))
+            if metadata(tmp) != metadata(path):
+                return 0
             os.replace(tmp, path)
     print(f"{path}  equal blocks {same / 2**20:.1f} MiB  sha256 {expected}", flush=True)
     return same

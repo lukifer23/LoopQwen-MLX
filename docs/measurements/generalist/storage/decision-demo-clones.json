@@ -1,0 +1,46 @@
+{
+  "paths": [
+    {
+      "path": "outputs/procedure-demo-env/lib/python3.12/site-packages/safetensors/_safetensors_rust.abi3.so",
+      "donor": "outputs/generalist-demo-env/lib/python3.12/site-packages/safetensors/_safetensors_rust.abi3.so",
+      "sha256": "bc2fe2bfd2264af61c12fdea6d32b44318c4701ace0f697b4f35110cb0a1e4af",
+      "private_before": 1093632,
+      "private_after": 0,
+      "bytes": 1091856,
+      "os_added_attribute": "com.apple.provenance"
+    },
+    {
+      "path": "outputs/procedure-demo-env/lib/python3.12/site-packages/mlx/lib/mlx.metallib",
+      "donor": "outputs/generalist-demo-env/lib/python3.12/site-packages/mlx/lib/mlx.metallib",
+      "sha256": "c6d7a3facb83568f6e4cb2cf4a8c736ee29302571a48343cb9a3a4d1cd3e3893",
+      "private_before": 222199808,
+      "private_after": 0,
+      "bytes": 214156448,
+      "metadata_matched": true
+    },
+    {
+      "path": "outputs/procedure-demo-env/lib/python3.12/site-packages/mlx/lib/libmlx.dylib",
+      "donor": "outputs/generalist-demo-env/lib/python3.12/site-packages/mlx/lib/libmlx.dylib",
+      "sha256": "d8c9393d584e781393c3effccfccd8ba85ad0c70264edaf9f897dca9875375c6",
+      "private_before": 21721088,
+      "private_after": 0,
+      "bytes": 21720704,
+      "metadata_matched": true
+    },
+    {
+      "path": "outputs/procedure-demo-env/lib/python3.12/site-packages/tokenizers/tokenizers.abi3.so",
+      "donor": "outputs/generalist-demo-env/lib/python3.12/site-packages/tokenizers/tokenizers.abi3.so",
+      "sha256": "83c58f9ec4937f86521c76ba5222215d3e7707a25818d5ea69604e230fd4a96c",
+      "private_before": 9621504,
+      "private_after": 0,
+      "bytes": 9619248,
+      "metadata_matched": true
+    }
+  ],
+  "private_reduction": 254636032,
+  "free_before_last_three": 150267539456,
+  "free_after": 150520246272,
+  "epoch": 1796513983.70457,
+  "installed_roundtrip": "import mlx.core as mx,tokenizers,wasmtime; from safetensors.numpy import save,load; import numpy as np; a=np.array([17]); assert load(save({\"a\":a}))[\"a\"][0]==17; assert wasmtime.Module(wasmtime.Engine(),\"(module)\"); assert mx.metal.is_available()",
+  "scope": "Fresh isolated interpreter. Four byte-identical, independently writable dependency files. macOS assigned its process provenance attribute to the small safetensors binding during cloning. For the remaining three, mode, ownership, flags, extended attributes and mtime matched the original. Concurrent evaluation affects volume-wide free space."
+}
