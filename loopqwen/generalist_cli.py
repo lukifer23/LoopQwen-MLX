@@ -8,6 +8,15 @@ from itertools import chain
 from pathlib import Path
 
 
+CALCULATOR_INSTRUCTIONS = (
+    'A calculator is available. To compute an answer, return one JSON object of the form '
+    '{"name":"calculate","arguments":{"steps":["expression"]}}. '
+    "Each expression may use numeric literals, parentheses, arithmetic operators, and "
+    "r1, r2 and so on for earlier results. The application executes the steps privately "
+    "and gives the user only the final number. For a lookup, return the requested value directly."
+)
+
+
 def add_command(sub):
     p = sub.add_parser(
         "generalist", help="Ask the locally trained generalist checkpoint"
@@ -56,6 +65,11 @@ def add_command(sub):
         help="Execute a completed calculate action and return its computed value",
     )
     p.add_argument(
+        "--describe-calculator",
+        action="store_true",
+        help="Describe private calculator execution in the system message and execute a completed action",
+    )
+    p.add_argument(
         "--check-equation",
         action="store_true",
         help="Recompute an explicit final equality when a completed scalar answer repeats its stated result",
@@ -88,18 +102,22 @@ def requests(args):
             yield item["id"], item["prompt"]
 
 
-def prompt_ids(tok, prompt, direct):
+def prompt_ids(tok, prompt, direct, *, describe_calculator=False):
     from .generate_cli import render
 
-    if direct:
+    if direct or describe_calculator:
+        messages = [{"role": "user", "content": prompt}]
+        if describe_calculator:
+            messages.insert(0, {"role": "system", "content": CALCULATOR_INSTRUCTIONS})
         text = tok.apply_chat_template(
-            [{"role": "user", "content": prompt}],
+            messages,
             tokenize=False,
             add_generation_prompt=True,
-            enable_thinking=False,
+            enable_thinking=not direct,
         )
-        if not text.endswith("<think>\n\n</think>\n\n"):
-            raise ValueError("Tokenizer differs from the direct-answer protocol")
+        suffix = "<think>\n\n</think>\n\n" if direct else "<think>\n"
+        if not text.endswith(suffix):
+            raise ValueError("Tokenizer differs from the requested chat protocol")
     else:
         text, _ = render(tok, prompt, True)
     return tok.encode(text)
@@ -148,7 +166,8 @@ def replies(args, supplied_requests=None):
     load_seconds = time.monotonic() - start
     for request_id, prompt in chain((first,), rows):
         begin = time.monotonic()
-        ids = prompt_ids(tok, prompt, direct)
+        described = getattr(args, "describe_calculator", False)
+        ids = prompt_ids(tok, prompt, direct, describe_calculator=described)
         result = batch_generate(
             model,
             tok,
@@ -173,7 +192,7 @@ def replies(args, supplied_requests=None):
             "load_seconds": load_seconds,
             "service_seconds": time.monotonic() - begin,
         }
-        if getattr(args, "calculator", False):
+        if getattr(args, "calculator", False) or described:
             from .generalist_calculator import deliver
 
             action = deliver(reply["answer"], finished=reply["finished"])

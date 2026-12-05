@@ -1,0 +1,83 @@
+{
+  "sha256": "3a7d5b380941e57a6607a3a3212f8633de80df411d5101fe9def1f1d8d89b3d6",
+  "direct_prompt_ids_sha256": "5c64e627e2a632f4103169a5bdc33cdcfb21ffa1a939022154f3477dbc4a0660",
+  "inputs": {
+    "calculator-exhibits": "abb89b9edc0d4ab4a6e45abfd21f589c41378b98393f5dd6f2311c5ce41ba90b",
+    "calculator-tatqa": "836d86cbcb9968cd0d1b6b0e1407ff335e63dfaaec1d73e2aeafae2b1b25de00"
+  },
+  "design": "a72fd35b38522e4faa232c958acf3e5dbc14f1a77bc06d70bd10074824265dc2",
+  "batches": [
+    {
+      "split": "calculator-exhibits",
+      "start": 16
+    },
+    {
+      "split": "calculator-exhibits",
+      "start": 32
+    },
+    {
+      "split": "calculator-exhibits",
+      "start": 48
+    },
+    {
+      "split": "calculator-exhibits",
+      "start": 72
+    },
+    {
+      "split": "calculator-exhibits",
+      "start": 80
+    },
+    {
+      "split": "calculator-exhibits",
+      "start": 112
+    },
+    {
+      "split": "calculator-exhibits",
+      "start": 176
+    },
+    {
+      "split": "calculator-exhibits",
+      "start": 200
+    },
+    {
+      "split": "calculator-tatqa",
+      "start": 8
+    },
+    {
+      "split": "calculator-tatqa",
+      "start": 48
+    },
+    {
+      "split": "calculator-tatqa",
+      "start": 56
+    },
+    {
+      "split": "calculator-tatqa",
+      "start": 64
+    },
+    {
+      "split": "calculator-tatqa",
+      "start": 88
+    },
+    {
+      "split": "calculator-tatqa",
+      "start": 120
+    },
+    {
+      "split": "calculator-tatqa",
+      "start": 128
+    },
+    {
+      "split": "calculator-tatqa",
+      "start": 192
+    }
+  ],
+  "worlds": {
+    "data/generalist/calculator-exhibit-worlds.json": "063fe1e3432a7c779df158557ea7de64bfbdd3f2673e9e1eb77e7616c6cdc5d7",
+    "docs/measurements/generalist/calculator-learning/heading-transfer-worlds.json": "c016dcbb1867dd7cfb2187dceec234b2796c1992e8650d917b2b1479c3367e7f"
+  },
+  "prior_enrollment": "3ab5e28e78ff4ffda546711a8c3b86c9c813ca93659b22ef5b69d49cf359c69b",
+  "suffix": "\n\nReturn only one number in the requested units, without steps, words, or Markdown.",
+  "previous": "539f09673aaa6877c05012feedc5efa4b7c3516c435c239390ef008880ad8f6e",
+  "system_message": "A calculator is available. To compute an answer, return one JSON object of the form {\"name\":\"calculate\",\"arguments\":{\"steps\":[\"expression\"]}}. Each expression may use numeric literals, parentheses, arithmetic operators, and r1, r2 and so on for earlier results. The application executes the steps privately and gives the user only the final number. For a lookup, return the requested value directly."
+}

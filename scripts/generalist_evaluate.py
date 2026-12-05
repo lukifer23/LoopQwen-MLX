@@ -71,13 +71,19 @@ def load_arm(name):
 def run(arm, split, width=8, protocol="thinking"):
     direct = protocol == "native-direct"
     teaching = split == "strong-content-training"
-    practical = split in {"publisher-service", "publisher-scalar-service"}
+    contract = split == "publisher-calculator-contract"
+    practical = contract or split in {"publisher-service", "publisher-scalar-service"}
     crossed = False
     if practical:
         from scripts.generalist_publisher_service import PARENT, PRACTICAL, SCALAR, SCALAR_ARMS, SPLIT
 
         crossed = arm == PARENT and ((split == SPLIT and direct) or (split == SCALAR and protocol == "thinking"))
-        if width != 8 or (not crossed and (arm not in (SCALAR_ARMS if split == SCALAR else PRACTICAL) or not direct)):
+        allowed = SCALAR_ARMS if split == SCALAR else PRACTICAL
+        if contract:
+            from scripts import generalist_publisher_contract as contract_study
+
+            allowed = contract_study.ARMS
+        if width != 8 or (not crossed and (arm not in allowed or not direct)):
             raise ValueError("Unexpected practical reader or protocol")
     if teaching:
         from scripts import generalist_strong_content as proposals
@@ -132,6 +138,7 @@ def run(arm, split, width=8, protocol="thinking"):
             "report-context",
             "publisher-service",
             "publisher-scalar-service",
+            "publisher-calculator-contract",
         }
         else read(ROOT / "panels.json")["splits"][split]
     )
@@ -152,6 +159,8 @@ def run(arm, split, width=8, protocol="thinking"):
         if pin["design"] != digest(ROOT/(split+".md")):
             raise ValueError("Different practical publisher evaluation")
         group_budget = SCALAR_LIMIT if split == SCALAR else LIMIT
+        if contract:
+            group_budget = contract_study.LIMIT
         if crossed:
             from scripts import generalist_publisher_prompt_cross as crossing
 
@@ -354,6 +363,11 @@ def run(arm, split, width=8, protocol="thinking"):
         direct_prompts = {}
         if direct:
             for row in rows:
+                if contract:
+                    from loopqwen.generalist_cli import prompt_ids
+
+                    direct_prompts[row["id"]] = prompt_ids(tok, row["prompt"], True, describe_calculator=True)
+                    continue
                 rendered = tok.apply_chat_template(
                     [{"role": "user", "content": row["prompt"]}],
                     tokenize=False,
@@ -498,6 +512,7 @@ if __name__ == "__main__":
             "report-context",
             "publisher-service",
             "publisher-scalar-service",
+            "publisher-calculator-contract",
             "training-errors",
             "seed-proposals",
             "strong-content-training",

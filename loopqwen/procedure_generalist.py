@@ -75,7 +75,8 @@ def read_revisions(store, revisions, question, weights):
 
 
 def chat_revisions(
-    store, revisions, question, weights, cap, check_equation, *, calculator=False
+    store, revisions, question, weights, cap, check_equation, *, calculator=False,
+    describe_calculator=False, direct=False
 ):
     """Give the normal free-generation reader only the stored text and public question."""
     from argparse import Namespace
@@ -97,6 +98,8 @@ def chat_revisions(
         max_tokens=cap,
         check_equation=check_equation,
         calculator=calculator,
+        describe_calculator=describe_calculator,
+        direct_answer=direct,
     )
     results = []
     for reply, (rev, _, size, dt) in zip(

@@ -88,6 +88,10 @@ def add_commands(parser):
             action="store_true",
             help="Execute the chat reader's completed calculate action against its generated operands",
         )
+        action.add_argument("--describe-calculator", action="store_true",
+                            help="Describe private calculator execution to the chat reader")
+        action.add_argument("--direct-answer", action="store_true",
+                            help="Use the chat reader's thinking-disabled template")
         action.add_argument(
             "--check-equation",
             action="store_true",
@@ -330,6 +334,8 @@ def run(args):
         raise ValueError("--calculation-cache requires the exhibit-grounded reader")
     if reader != "generalist-chat" and (
         getattr(args, "calculator", False)
+        or getattr(args, "describe_calculator", False)
+        or getattr(args, "direct_answer", False)
         or getattr(args, "check_equation", False)
         or (
             getattr(args, "max_tokens", None) is not None
@@ -337,7 +343,7 @@ def run(args):
         )
     ):
         raise ValueError(
-            "--calculator, --check-equation and --max-tokens apply to the generalist chat reader"
+            "Chat decoding and calculator options require the generalist chat reader"
         )
     if reader == "generalist-chat":
         from .procedure_generalist import chat_revisions
@@ -350,6 +356,8 @@ def run(args):
             384 if args.max_tokens is None else args.max_tokens,
             args.check_equation,
             calculator=getattr(args, "calculator", False),
+            describe_calculator=getattr(args, "describe_calculator", False),
+            direct=getattr(args, "direct_answer", False),
         )
     elif reader == "generalist":
         from .procedure_generalist import read_revisions

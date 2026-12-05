@@ -108,7 +108,15 @@ def enroll_scalar():
 
 
 def score(
-    arm, pin, rows, gold, scalar=False, *, service_protocol=None, count_actions=False
+    arm,
+    pin,
+    rows,
+    gold,
+    scalar=False,
+    *,
+    service_protocol=None,
+    count_actions=False,
+    service_split=None,
 ):
     figures, outcomes, generous, records, sources = {}, {}, {}, [], {}
     loads = {}
@@ -119,7 +127,7 @@ def score(
         if arm in PRACTICAL or scalar or service_protocol:
             path = (
                 root
-                / (SCALAR if scalar else SPLIT)
+                / (service_split or (SCALAR if scalar else SPLIT))
                 / (service_protocol or "native-direct")
                 / "batch-8"
                 / arm
@@ -149,6 +157,7 @@ def score(
             counts["cpu_delivery_seconds"] += time.monotonic() - begin
             if count_actions:
                 counts["calculator_actions"] += action["status"] == "executed"
+                counts["invalid_actions"] += action["status"] == "invalid"
             key = q["id"]
             target = gold[key]
             affected = key.endswith("/0")
