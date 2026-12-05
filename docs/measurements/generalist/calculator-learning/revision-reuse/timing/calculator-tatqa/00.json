@@ -1,0 +1,462 @@
+{
+  "identity": {
+    "id": "78fc6d55-c20c-4f71-99fe-bc40a16e61d0",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "c016dcbb1867dd7cfb2187dceec234b2796c1992e8650d917b2b1479c3367e7f",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "15878eea6fccd9d51d8c64efda4450a3da38600c2009edf0f97becc989e84efd",
+        "parent": null,
+        "artifact_bytes": 639,
+        "seconds": 0.0008556659959140234
+      },
+      0.02916512500087265
+    ],
+    [
+      {
+        "revision": "28dc9328f520ff9a4676182a473f57944ff1ef9546cb9a768e3552aa63cdbb07",
+        "parent": "15878eea6fccd9d51d8c64efda4450a3da38600c2009edf0f97becc989e84efd",
+        "artifact_bytes": 701,
+        "seconds": 0.000924416002817452
+      },
+      0.02865087499958463
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 1.9611905420024414,
+      "output": {
+        "revision": "15878eea6fccd9d51d8c64efda4450a3da38600c2009edf0f97becc989e84efd",
+        "artifact_bytes": 639,
+        "source_open": true,
+        "question": "What is the change of IMFT\u2019s total assets from 2018 to 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00046720800310140476,
+        "source_read_and_lookup_seconds": 0.00020529099856503308,
+        "answer": "-361",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-361",
+          "protocol": "thinking",
+          "text": "r1 = (2664) - (3025)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(2664) - (3025)\"]}}",
+          "finished": true,
+          "generated_tokens": 43,
+          "prompt_tokens": 300,
+          "load_seconds": 0.640261291002389,
+          "service_seconds": 0.49641804099519504,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(2664) - (3025)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(2664) - (3025)"
+            ],
+            "values": [
+              "-361"
+            ],
+            "answer": "-361"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-361",
+            "checked": "-361",
+            "retrieved": "-361",
+            "grounded": "-361",
+            "agreement": "-361"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-361",
+            "source": "ADBE/2009/page_98.pdf-2",
+            "steps": [
+              "(2664) - (3025)"
+            ],
+            "evidence": {
+              "9,1": [
+                "Total assets",
+                "2019",
+                "$2,664"
+              ],
+              "9,2": [
+                "Total assets",
+                "2018",
+                "$3,025"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.676719576719577
+          },
+          "native_plan": {
+            "steps": [
+              "(2664) - (3025)"
+            ],
+            "amounts": [
+              "2664",
+              "3025"
+            ],
+            "value": "-361"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2669084,
+          "decision_ns": 190083
+        }
+      },
+      "gold": "-361",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 1.9854251659999136,
+      "output": {
+        "revision": "15878eea6fccd9d51d8c64efda4450a3da38600c2009edf0f97becc989e84efd",
+        "artifact_bytes": 639,
+        "source_open": true,
+        "question": "What is the change of IMFT\u2019s total assets from 2018 to 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005565409956034273,
+        "source_read_and_lookup_seconds": 0.0001854169968282804,
+        "cache_read_seconds": 2.079978003166616e-07,
+        "answer": "-361",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-361",
+          "protocol": "thinking",
+          "text": "r1 = (2664) - (3025)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(2664) - (3025)\"]}}",
+          "finished": true,
+          "generated_tokens": 43,
+          "prompt_tokens": 300,
+          "load_seconds": 0.6456197090010392,
+          "service_seconds": 0.49541045899968594,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(2664) - (3025)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(2664) - (3025)"
+            ],
+            "values": [
+              "-361"
+            ],
+            "answer": "-361"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-361",
+            "checked": "-361",
+            "retrieved": "-361",
+            "grounded": "-361",
+            "agreement": "-361"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-361",
+            "source": "ADBE/2009/page_98.pdf-2",
+            "steps": [
+              "(2664) - (3025)"
+            ],
+            "evidence": {
+              "9,1": [
+                "Total assets",
+                "2019",
+                "$2,664"
+              ],
+              "9,2": [
+                "Total assets",
+                "2018",
+                "$3,025"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.676719576719577
+          },
+          "native_plan": {
+            "steps": [
+              "(2664) - (3025)"
+            ],
+            "amounts": [
+              "2664",
+              "3025"
+            ],
+            "value": "-361"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2611209,
+          "decision_ns": 214333
+        },
+        "cache_bytes": 582,
+        "cache_write_seconds": 0.0010668749964679591
+      },
+      "gold": "-361",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10199670899601188,
+      "output": {
+        "revision": "15878eea6fccd9d51d8c64efda4450a3da38600c2009edf0f97becc989e84efd",
+        "artifact_bytes": 639,
+        "source_open": true,
+        "question": "What number appears in row \"Receivables\" under \"2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005633330001728609,
+        "source_read_and_lookup_seconds": 0.0002210000020568259,
+        "answer": "126",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "126",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09738970800390234,
+      "output": {
+        "revision": "15878eea6fccd9d51d8c64efda4450a3da38600c2009edf0f97becc989e84efd",
+        "artifact_bytes": 639,
+        "source_open": true,
+        "question": "What number appears in row \"Receivables\" under \"2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005111669961479492,
+        "source_read_and_lookup_seconds": 0.00016150000010384247,
+        "answer": "126",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "126",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.10143499999685446,
+      "output": {
+        "revision": "28dc9328f520ff9a4676182a473f57944ff1ef9546cb9a768e3552aa63cdbb07",
+        "artifact_bytes": 701,
+        "source_open": true,
+        "question": "What is the change of IMFT\u2019s total assets from 2018 to 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004969170040567406,
+        "source_read_and_lookup_seconds": 0.00022420800087274984,
+        "parent_cache_bytes": 582,
+        "parent_source_bytes": 639,
+        "answer": "-270",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "15878eea6fccd9d51d8c64efda4450a3da38600c2009edf0f97becc989e84efd",
+        "evidence": {
+          "cell": [
+            9,
+            2
+          ],
+          "old": "3025",
+          "new": "2934",
+          "replacements": 1,
+          "steps": [
+            "(2664) - ((2934))"
+          ],
+          "answer": "-270"
+        },
+        "status": "answered",
+        "cache_bytes": 584,
+        "cache_read_write_seconds": 0.0009340409960714169
+      },
+      "gold": "-270",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 1.9605785419989843,
+      "output": {
+        "revision": "28dc9328f520ff9a4676182a473f57944ff1ef9546cb9a768e3552aa63cdbb07",
+        "artifact_bytes": 701,
+        "source_open": true,
+        "question": "What is the change of IMFT\u2019s total assets from 2018 to 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004671669958042912,
+        "source_read_and_lookup_seconds": 0.00020254099945304915,
+        "answer": "-270",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-270",
+          "protocol": "thinking",
+          "text": "r1 = (2664) - (2934)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(2664) - (2934)\"]}}",
+          "finished": true,
+          "generated_tokens": 43,
+          "prompt_tokens": 300,
+          "load_seconds": 0.6445166670018807,
+          "service_seconds": 0.4968873750040075,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(2664) - (2934)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(2664) - (2934)"
+            ],
+            "values": [
+              "-270"
+            ],
+            "answer": "-270"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-270",
+            "checked": "-270",
+            "retrieved": "-270",
+            "grounded": "-270",
+            "agreement": "-270"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-270",
+            "source": "ADBE/2009/page_98.pdf-2",
+            "steps": [
+              "(2664) - (2934)"
+            ],
+            "evidence": {
+              "9,1": [
+                "Total assets",
+                "2019",
+                "$2,664"
+              ],
+              "9,2": [
+                "Total assets",
+                "2018",
+                "$2,934"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.676719576719577
+          },
+          "native_plan": {
+            "steps": [
+              "(2664) - (2934)"
+            ],
+            "amounts": [
+              "2664",
+              "2934"
+            ],
+            "value": "-270"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2427958,
+          "decision_ns": 178708
+        }
+      },
+      "gold": "-270",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.10340495899436064,
+      "output": {
+        "revision": "28dc9328f520ff9a4676182a473f57944ff1ef9546cb9a768e3552aa63cdbb07",
+        "artifact_bytes": 701,
+        "source_open": true,
+        "question": "What number appears in row \"Receivables\" under \"2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000571292002859991,
+        "source_read_and_lookup_seconds": 0.00023587499890709296,
+        "answer": "126",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "126",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.10005054200155428,
+      "output": {
+        "revision": "28dc9328f520ff9a4676182a473f57944ff1ef9546cb9a768e3552aa63cdbb07",
+        "artifact_bytes": 701,
+        "source_open": true,
+        "question": "What number appears in row \"Receivables\" under \"2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005168339994270355,
+        "source_read_and_lookup_seconds": 0.0002121659999829717,
+        "answer": "126",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "126",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1166
+}

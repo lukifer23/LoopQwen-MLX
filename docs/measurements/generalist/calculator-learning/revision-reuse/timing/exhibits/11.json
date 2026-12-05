@@ -1,0 +1,462 @@
+{
+  "identity": {
+    "id": "RE/2016/page_40.pdf-1",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "063fe1e3432a7c779df158557ea7de64bfbdd3f2673e9e1eb77e7616c6cdc5d7",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "345e0b8585b8cb4b2a1437634180feb1aa8122c4e77079c2df9cb4077a9f01a9",
+        "parent": null,
+        "artifact_bytes": 216,
+        "seconds": 0.0008720420009922236
+      },
+      0.029649167001480237
+    ],
+    [
+      {
+        "revision": "921fe2ad51d6566dbde8a5567d335f3672d43146e31f8d797f2d4d2477b89856",
+        "parent": "345e0b8585b8cb4b2a1437634180feb1aa8122c4e77079c2df9cb4077a9f01a9",
+        "artifact_bytes": 278,
+        "seconds": 0.0009506250062258914
+      },
+      0.028739957997458987
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.3011220839980524,
+      "output": {
+        "revision": "345e0b8585b8cb4b2a1437634180feb1aa8122c4e77079c2df9cb4077a9f01a9",
+        "artifact_bytes": 216,
+        "source_open": true,
+        "question": "what are the total pre-tax catastrophe losses in the last five years?\\\\n Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005198340004426427,
+        "source_read_and_lookup_seconds": 0.0002108330008923076,
+        "cache_read_seconds": 2.0899460650980473e-07,
+        "answer": "1015.3",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "1015.3",
+          "protocol": "thinking",
+          "text": "r1 = (301.2) + (53.8) + (56.3) + (194.0) + (410.0)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(301.2) + (53.8) + (56.3) + (194.0) + (410.0)\"]}}",
+          "finished": true,
+          "generated_tokens": 91,
+          "prompt_tokens": 132,
+          "load_seconds": 0.6454316660019686,
+          "service_seconds": 0.8170672080013901,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(301.2) + (53.8) + (56.3) + (194.0) + (410.0)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(301.2) + (53.8) + (56.3) + (194.0) + (410.0)"
+            ],
+            "values": [
+              "10153/10"
+            ],
+            "answer": "1015.3"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "1015.3",
+            "checked": "1015.3",
+            "retrieved": "310",
+            "grounded": "1015.3",
+            "agreement": "310"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "310",
+            "source": "C/2015/page_314.pdf-1",
+            "steps": [
+              "(410.0) - (100)",
+              "(r1) / (100)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "6,1": [
+                "2012",
+                "pre-tax catastrophe losses",
+                "410.0"
+              ]
+            },
+            "rank": 2,
+            "transposed": false,
+            "score": 1.2907894736842105
+          },
+          "native_plan": {
+            "steps": [
+              "(301.2) + (53.8) + (56.3) + (194.0) + (410.0)"
+            ],
+            "amounts": [
+              "269/5",
+              "563/10",
+              "194",
+              "1506/5",
+              "410"
+            ],
+            "value": "1015.3"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 1425208,
+          "decision_ns": 119875
+        },
+        "cache_bytes": 626,
+        "cache_write_seconds": 0.0008493339992128313
+      },
+      "gold": "1015.3",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.289184250003018,
+      "output": {
+        "revision": "345e0b8585b8cb4b2a1437634180feb1aa8122c4e77079c2df9cb4077a9f01a9",
+        "artifact_bytes": 216,
+        "source_open": true,
+        "question": "what are the total pre-tax catastrophe losses in the last five years?\\\\n Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005703749993699603,
+        "source_read_and_lookup_seconds": 0.0002154159956262447,
+        "answer": "1015.3",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "1015.3",
+          "protocol": "thinking",
+          "text": "r1 = (301.2) + (53.8) + (56.3) + (194.0) + (410.0)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(301.2) + (53.8) + (56.3) + (194.0) + (410.0)\"]}}",
+          "finished": true,
+          "generated_tokens": 91,
+          "prompt_tokens": 132,
+          "load_seconds": 0.6469583750003949,
+          "service_seconds": 0.8133629590010969,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(301.2) + (53.8) + (56.3) + (194.0) + (410.0)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(301.2) + (53.8) + (56.3) + (194.0) + (410.0)"
+            ],
+            "values": [
+              "10153/10"
+            ],
+            "answer": "1015.3"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "1015.3",
+            "checked": "1015.3",
+            "retrieved": "310",
+            "grounded": "1015.3",
+            "agreement": "310"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "310",
+            "source": "C/2015/page_314.pdf-1",
+            "steps": [
+              "(410.0) - (100)",
+              "(r1) / (100)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "6,1": [
+                "2012",
+                "pre-tax catastrophe losses",
+                "410.0"
+              ]
+            },
+            "rank": 2,
+            "transposed": false,
+            "score": 1.2907894736842105
+          },
+          "native_plan": {
+            "steps": [
+              "(301.2) + (53.8) + (56.3) + (194.0) + (410.0)"
+            ],
+            "amounts": [
+              "269/5",
+              "563/10",
+              "194",
+              "1506/5",
+              "410"
+            ],
+            "value": "1015.3"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 1778875,
+          "decision_ns": 129417
+        }
+      },
+      "gold": "1015.3",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10133612499339506,
+      "output": {
+        "revision": "345e0b8585b8cb4b2a1437634180feb1aa8122c4e77079c2df9cb4077a9f01a9",
+        "artifact_bytes": 216,
+        "source_open": true,
+        "question": "What number appears in row \"2013\" under \"pre-tax catastrophe losses\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005883750054636039,
+        "source_read_and_lookup_seconds": 0.0002547920012148097,
+        "answer": "194.0",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "194.0",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09729841700027464,
+      "output": {
+        "revision": "345e0b8585b8cb4b2a1437634180feb1aa8122c4e77079c2df9cb4077a9f01a9",
+        "artifact_bytes": 216,
+        "source_open": true,
+        "question": "What number appears in row \"2013\" under \"pre-tax catastrophe losses\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005476660007843748,
+        "source_read_and_lookup_seconds": 0.00020887499704258516,
+        "answer": "194.0",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "194.0",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.281734290998429,
+      "output": {
+        "revision": "921fe2ad51d6566dbde8a5567d335f3672d43146e31f8d797f2d4d2477b89856",
+        "artifact_bytes": 278,
+        "source_open": true,
+        "question": "what are the total pre-tax catastrophe losses in the last five years?\\\\n Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004839999965042807,
+        "source_read_and_lookup_seconds": 0.00021529199875658378,
+        "answer": "1068.6",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "1068.6",
+          "protocol": "thinking",
+          "text": "r1 = (301.2) + (53.8) + (56.3) + (194.0) + (463.3)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(301.2) + (53.8) + (56.3) + (194.0) + (463.3)\"]}}",
+          "finished": true,
+          "generated_tokens": 91,
+          "prompt_tokens": 132,
+          "load_seconds": 0.6452663329982897,
+          "service_seconds": 0.8202481670014095,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(301.2) + (53.8) + (56.3) + (194.0) + (463.3)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(301.2) + (53.8) + (56.3) + (194.0) + (463.3)"
+            ],
+            "values": [
+              "5343/5"
+            ],
+            "answer": "1068.6"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "1068.6",
+            "checked": "1068.6",
+            "retrieved": "363.3",
+            "grounded": "1068.6",
+            "agreement": "363.3"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "363.3",
+            "source": "C/2015/page_314.pdf-1",
+            "steps": [
+              "(463.3) - (100)",
+              "(r1) / (100)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "6,1": [
+                "2012",
+                "pre-tax catastrophe losses",
+                "463.3"
+              ]
+            },
+            "rank": 2,
+            "transposed": false,
+            "score": 1.2907894736842105
+          },
+          "native_plan": {
+            "steps": [
+              "(301.2) + (53.8) + (56.3) + (194.0) + (463.3)"
+            ],
+            "amounts": [
+              "269/5",
+              "563/10",
+              "194",
+              "1506/5",
+              "4633/10"
+            ],
+            "value": "1068.6"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 1595958,
+          "decision_ns": 119084
+        }
+      },
+      "gold": "1068.6",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.1110646250017453,
+      "output": {
+        "revision": "921fe2ad51d6566dbde8a5567d335f3672d43146e31f8d797f2d4d2477b89856",
+        "artifact_bytes": 278,
+        "source_open": true,
+        "question": "what are the total pre-tax catastrophe losses in the last five years?\\\\n Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005839169971295632,
+        "source_read_and_lookup_seconds": 0.0002481669944245368,
+        "parent_cache_bytes": 626,
+        "parent_source_bytes": 216,
+        "answer": "1068.6",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "345e0b8585b8cb4b2a1437634180feb1aa8122c4e77079c2df9cb4077a9f01a9",
+        "evidence": {
+          "cell": [
+            6,
+            1
+          ],
+          "old": "410.0",
+          "new": "463.3",
+          "replacements": 1,
+          "steps": [
+            "(301.2) + (53.8) + (56.3) + (194.0) + ((463.3))"
+          ],
+          "answer": "1068.6"
+        },
+        "status": "answered",
+        "cache_bytes": 628,
+        "cache_read_write_seconds": 0.001234791001479607
+      },
+      "gold": "1068.6",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.0966088339991984,
+      "output": {
+        "revision": "921fe2ad51d6566dbde8a5567d335f3672d43146e31f8d797f2d4d2477b89856",
+        "artifact_bytes": 278,
+        "source_open": true,
+        "question": "What number appears in row \"2013\" under \"pre-tax catastrophe losses\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005393329993239604,
+        "source_read_and_lookup_seconds": 0.00021262499649310485,
+        "answer": "194.0",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "194.0",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09195241599809378,
+      "output": {
+        "revision": "921fe2ad51d6566dbde8a5567d335f3672d43146e31f8d797f2d4d2477b89856",
+        "artifact_bytes": 278,
+        "source_open": true,
+        "question": "What number appears in row \"2013\" under \"pre-tax catastrophe losses\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004718330019386485,
+        "source_read_and_lookup_seconds": 0.00021033299708506092,
+        "answer": "194.0",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "194.0",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1254
+}

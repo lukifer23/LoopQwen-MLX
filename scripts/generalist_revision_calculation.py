@@ -5,14 +5,15 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from loopqwen import REVISION, revision_calculation as cache
+from loopqwen import REVISION
+from loopqwen import revision_calculation as cache
 from loopqwen.io import digest, read, save
 from loopqwen.procedure_cli import ingest
 from scripts.generalist_calculator_data import PANEL
 from scripts.generalist_calculator_results import ACTORS, FOLDER, correct, paired
 from scripts.generalist_calculator_transfer import SPLIT, TRANSFER
-from scripts.generalist_material import ROOT
 from scripts.generalist_fit import RELEASE
+from scripts.generalist_material import ROOT
 
 DESIGN = ROOT / "revision-calculation.md"
 DEST = FOLDER / "revision-reuse"
@@ -69,7 +70,7 @@ def panel(arm, split, worlds):
                         original = {**identity, "revision": labels[0]}
                         saved = cache.restore(root / "cache", original)
                         if saved:
-                            steps, size = saved
+                            steps, _ = saved
                             tick = time.perf_counter_ns()
                             result = cache.rebind(
                                 w["forks"][f["query"]]["prompt"], f["prompt"], steps
@@ -116,7 +117,7 @@ def panel(arm, split, worlds):
                 raise ValueError("Repeated source")
             fresh[unit] = all(r[1] for r in pair)
             groups[unit] = all(r[2] for r in pair)
-        stats["resident_cache_bytes"] = sum(
+        stats["serialized_cache_bytes"] = sum(
             p.stat().st_size for p in (root / "cache").glob("*.json")
         )
     if cases or sum(fresh.values()) != report["complete"]["grounded"]:

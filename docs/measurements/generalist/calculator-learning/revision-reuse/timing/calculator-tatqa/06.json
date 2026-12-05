@@ -1,0 +1,475 @@
+{
+  "identity": {
+    "id": "0d0c77cf-d32c-4b0e-8da0-dcaa3f681f59",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "c016dcbb1867dd7cfb2187dceec234b2796c1992e8650d917b2b1479c3367e7f",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "cb164944cb8895f05ce1ad9a87ee515a425c31c11d7c59271b70f1eaec7c2133",
+        "parent": null,
+        "artifact_bytes": 366,
+        "seconds": 0.0008904589994926937
+      },
+      0.029164166997361463
+    ],
+    [
+      {
+        "revision": "f977e6c0307366104bd49362be11ca212814f06a73d39c59b00ece5af1a04719",
+        "parent": "cb164944cb8895f05ce1ad9a87ee515a425c31c11d7c59271b70f1eaec7c2133",
+        "artifact_bytes": 428,
+        "seconds": 0.0009368329992867075
+      },
+      0.0288665000043693
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.088552916997287,
+      "output": {
+        "revision": "cb164944cb8895f05ce1ad9a87ee515a425c31c11d7c59271b70f1eaec7c2133",
+        "artifact_bytes": 366,
+        "source_open": true,
+        "question": "What is the percentage of Bell Wireless out of the Total BCE operating revenues in Q4 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004923750020680018,
+        "source_read_and_lookup_seconds": 0.00016491599672008306,
+        "answer": "39.47118429385687",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "39.47118429385687",
+          "protocol": "thinking",
+          "text": "r1 = (2493) / (6316)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(2493) / (6316)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 61,
+          "prompt_tokens": 221,
+          "load_seconds": 0.6496998330039787,
+          "service_seconds": 0.6120016249988112,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(2493) / (6316)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(2493) / (6316)",
+              "r1 * 100"
+            ],
+            "values": [
+              "2493/6316",
+              "62325/1579"
+            ],
+            "answer": "39.47118429385687"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "39.47118429385687",
+            "checked": "39.47118429385687",
+            "retrieved": "39.47118429385687",
+            "grounded": "39.47118429385687",
+            "agreement": "39.47118429385687"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "39.47118429385687",
+            "source": "UA/2005/page_32.pdf-1",
+            "steps": [
+              "(2493) / (6316)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "1,1": [
+                "Bell Wireless",
+                "Q4 2019",
+                "2,493"
+              ],
+              "5,1": [
+                "Total BCE operating revenues",
+                "Q4 2019",
+                "6,316"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.3199284842141985
+          },
+          "native_plan": {
+            "steps": [
+              "(2493) / (6316)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "2493",
+              "6316"
+            ],
+            "value": "39.47118429385687"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 1949750,
+          "decision_ns": 128625
+        }
+      },
+      "gold": "39.47118429385687",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.09503470799973,
+      "output": {
+        "revision": "cb164944cb8895f05ce1ad9a87ee515a425c31c11d7c59271b70f1eaec7c2133",
+        "artifact_bytes": 366,
+        "source_open": true,
+        "question": "What is the percentage of Bell Wireless out of the Total BCE operating revenues in Q4 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005571250003413297,
+        "source_read_and_lookup_seconds": 0.00021791699691675603,
+        "cache_read_seconds": 5.409965524449944e-07,
+        "answer": "39.47118429385687",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "39.47118429385687",
+          "protocol": "thinking",
+          "text": "r1 = (2493) / (6316)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(2493) / (6316)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 61,
+          "prompt_tokens": 221,
+          "load_seconds": 0.6426594579970697,
+          "service_seconds": 0.6108524999945075,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(2493) / (6316)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(2493) / (6316)",
+              "r1 * 100"
+            ],
+            "values": [
+              "2493/6316",
+              "62325/1579"
+            ],
+            "answer": "39.47118429385687"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "39.47118429385687",
+            "checked": "39.47118429385687",
+            "retrieved": "39.47118429385687",
+            "grounded": "39.47118429385687",
+            "agreement": "39.47118429385687"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "39.47118429385687",
+            "source": "UA/2005/page_32.pdf-1",
+            "steps": [
+              "(2493) / (6316)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "1,1": [
+                "Bell Wireless",
+                "Q4 2019",
+                "2,493"
+              ],
+              "5,1": [
+                "Total BCE operating revenues",
+                "Q4 2019",
+                "6,316"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.3199284842141985
+          },
+          "native_plan": {
+            "steps": [
+              "(2493) / (6316)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "2493",
+              "6316"
+            ],
+            "value": "39.47118429385687"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2058958,
+          "decision_ns": 146042
+        },
+        "cache_bytes": 633,
+        "cache_write_seconds": 0.0010220420008408837
+      },
+      "gold": "39.47118429385687",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10130762500193669,
+      "output": {
+        "revision": "cb164944cb8895f05ce1ad9a87ee515a425c31c11d7c59271b70f1eaec7c2133",
+        "artifact_bytes": 366,
+        "source_open": true,
+        "question": "What number appears in row \"Total BCE operating revenues\" under \"Q4 2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005634170011035167,
+        "source_read_and_lookup_seconds": 0.00022970899590291083,
+        "answer": "6,215",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "6215",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09594579199620057,
+      "output": {
+        "revision": "cb164944cb8895f05ce1ad9a87ee515a425c31c11d7c59271b70f1eaec7c2133",
+        "artifact_bytes": 366,
+        "source_open": true,
+        "question": "What number appears in row \"Total BCE operating revenues\" under \"Q4 2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004938340061926283,
+        "source_read_and_lookup_seconds": 0.000207500001124572,
+        "answer": "6,215",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "6215",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.10095720800018171,
+      "output": {
+        "revision": "f977e6c0307366104bd49362be11ca212814f06a73d39c59b00ece5af1a04719",
+        "artifact_bytes": 428,
+        "source_open": true,
+        "question": "What is the percentage of Bell Wireless out of the Total BCE operating revenues in Q4 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00048587500350549817,
+        "source_read_and_lookup_seconds": 0.0001715420003165491,
+        "parent_cache_bytes": 633,
+        "parent_source_bytes": 366,
+        "answer": "40.65864471184294",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "cb164944cb8895f05ce1ad9a87ee515a425c31c11d7c59271b70f1eaec7c2133",
+        "evidence": {
+          "cell": [
+            1,
+            1
+          ],
+          "old": "2493",
+          "new": "2568",
+          "replacements": 1,
+          "steps": [
+            "((2568)) / (6316)",
+            "r1 * 100"
+          ],
+          "answer": "40.65864471184294"
+        },
+        "status": "answered",
+        "cache_bytes": 635,
+        "cache_read_write_seconds": 0.00098637500195764
+      },
+      "gold": "40.65864471184294",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.0705531659987173,
+      "output": {
+        "revision": "f977e6c0307366104bd49362be11ca212814f06a73d39c59b00ece5af1a04719",
+        "artifact_bytes": 428,
+        "source_open": true,
+        "question": "What is the percentage of Bell Wireless out of the Total BCE operating revenues in Q4 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004861249981331639,
+        "source_read_and_lookup_seconds": 0.00021079200087115169,
+        "answer": "40.65864471184294",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "40.65864471184294",
+          "protocol": "thinking",
+          "text": "r1 = (2568) / (6316)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(2568) / (6316)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 61,
+          "prompt_tokens": 221,
+          "load_seconds": 0.6423819170013303,
+          "service_seconds": 0.6126588749975781,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(2568) / (6316)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(2568) / (6316)",
+              "r1 * 100"
+            ],
+            "values": [
+              "642/1579",
+              "64200/1579"
+            ],
+            "answer": "40.65864471184294"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "40.65864471184294",
+            "checked": "40.65864471184294",
+            "retrieved": "40.65864471184294",
+            "grounded": "40.65864471184294",
+            "agreement": "40.65864471184294"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "40.65864471184294",
+            "source": "UA/2005/page_32.pdf-1",
+            "steps": [
+              "(2568) / (6316)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "1,1": [
+                "Bell Wireless",
+                "Q4 2019",
+                "2,568"
+              ],
+              "5,1": [
+                "Total BCE operating revenues",
+                "Q4 2019",
+                "6,316"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.3199284842141985
+          },
+          "native_plan": {
+            "steps": [
+              "(2568) / (6316)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "2568",
+              "6316"
+            ],
+            "value": "40.65864471184294"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2169500,
+          "decision_ns": 141916
+        }
+      },
+      "gold": "40.65864471184294",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.10406374999729451,
+      "output": {
+        "revision": "f977e6c0307366104bd49362be11ca212814f06a73d39c59b00ece5af1a04719",
+        "artifact_bytes": 428,
+        "source_open": true,
+        "question": "What number appears in row \"Total BCE operating revenues\" under \"Q4 2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005952079955022782,
+        "source_read_and_lookup_seconds": 0.00025804100005188957,
+        "answer": "6,215",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "6215",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.0978300000060699,
+      "output": {
+        "revision": "f977e6c0307366104bd49362be11ca212814f06a73d39c59b00ece5af1a04719",
+        "artifact_bytes": 428,
+        "source_open": true,
+        "question": "What number appears in row \"Total BCE operating revenues\" under \"Q4 2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005347910046111792,
+        "source_read_and_lookup_seconds": 0.0002314160010428168,
+        "answer": "6,215",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "6215",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1268
+}

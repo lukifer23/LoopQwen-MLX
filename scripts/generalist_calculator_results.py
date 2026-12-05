@@ -548,7 +548,9 @@ if __name__ == "__main__":
     cli.add_argument(
         "phase", choices=["qualification", "exhibits", "transfer", "ordinary", "report"]
     )
-    cli.add_argument("--arm", choices=ACTORS)
+    from scripts.generalist_anchor_data import ACTORS as anchored
+
+    cli.add_argument("--arm", choices=(*ACTORS, *anchored))
     a = cli.parse_args()
     if a.phase == "qualification":
         audit()

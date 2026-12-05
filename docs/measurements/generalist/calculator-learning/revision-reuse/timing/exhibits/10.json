@@ -1,0 +1,488 @@
+{
+  "identity": {
+    "id": "STT/2001/page_85.pdf-3",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "063fe1e3432a7c779df158557ea7de64bfbdd3f2673e9e1eb77e7616c6cdc5d7",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "53f5b4b5be7ac61e33c166ea083e64c27d72f1d79515f98755785ed41b16e1e3",
+        "parent": null,
+        "artifact_bytes": 314,
+        "seconds": 0.0008339170017279685
+      },
+      0.02898033400560962
+    ],
+    [
+      {
+        "revision": "6997d88da856cd91e7810493cad9fe316b93503dadf7a215ca5a0b7dd26d53da",
+        "parent": "53f5b4b5be7ac61e33c166ea083e64c27d72f1d79515f98755785ed41b16e1e3",
+        "artifact_bytes": 376,
+        "seconds": 0.0009267080022254959
+      },
+      0.02894245799689088
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.222620582993841,
+      "output": {
+        "revision": "53f5b4b5be7ac61e33c166ea083e64c27d72f1d79515f98755785ed41b16e1e3",
+        "artifact_bytes": 314,
+        "source_open": true,
+        "question": "what is the percentage change in the balance of letters of credit from 2000 to 2001? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004814159983652644,
+        "source_read_and_lookup_seconds": 0.0002009999952861108,
+        "answer": "-24.77064220183486",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-24.77064220183486",
+          "protocol": "thinking",
+          "text": "r1 = (164) - (218)\nr2 = (r1) / (218)\nr3 = r2 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(164) - (218)\",\"(r1) / (218)\",\"r2 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 81,
+          "prompt_tokens": 174,
+          "load_seconds": 0.6443046249987674,
+          "service_seconds": 0.7518265419930685,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(164) - (218)\",\"(r1) / (218)\",\"r2 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(164) - (218)",
+              "(r1) / (218)",
+              "r2 * 100"
+            ],
+            "values": [
+              "-54",
+              "-27/109",
+              "-2700/109"
+            ],
+            "answer": "-24.77064220183486"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-24.77064220183486",
+            "checked": "-24.77064220183486",
+            "retrieved": "-24.77064220183486",
+            "grounded": "-24.77064220183486",
+            "agreement": "-24.77064220183486"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-24.77064220183486",
+            "source": "PNC/2017/page_168.pdf-1",
+            "steps": [
+              "(164) - (218)",
+              "(r1) / (218)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "5,1": [
+                "letters of credit",
+                "2001",
+                "164"
+              ],
+              "5,2": [
+                "letters of credit",
+                "2000",
+                "218"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.67012987012987
+          },
+          "native_plan": {
+            "steps": [
+              "(164) - (218)",
+              "(r1) / (218)",
+              "r2 * 100"
+            ],
+            "amounts": [
+              "164",
+              "218"
+            ],
+            "value": "-24.77064220183486"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 1662750,
+          "decision_ns": 116125
+        }
+      },
+      "gold": "-24.77064220183486",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.234753582997655,
+      "output": {
+        "revision": "53f5b4b5be7ac61e33c166ea083e64c27d72f1d79515f98755785ed41b16e1e3",
+        "artifact_bytes": 314,
+        "source_open": true,
+        "question": "what is the percentage change in the balance of letters of credit from 2000 to 2001? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005439169981400482,
+        "source_read_and_lookup_seconds": 0.0002241670008515939,
+        "cache_read_seconds": 6.249974831007421e-07,
+        "answer": "-24.77064220183486",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-24.77064220183486",
+          "protocol": "thinking",
+          "text": "r1 = (164) - (218)\nr2 = (r1) / (218)\nr3 = r2 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(164) - (218)\",\"(r1) / (218)\",\"r2 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 81,
+          "prompt_tokens": 174,
+          "load_seconds": 0.6494150409998838,
+          "service_seconds": 0.7468591249999008,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(164) - (218)\",\"(r1) / (218)\",\"r2 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(164) - (218)",
+              "(r1) / (218)",
+              "r2 * 100"
+            ],
+            "values": [
+              "-54",
+              "-27/109",
+              "-2700/109"
+            ],
+            "answer": "-24.77064220183486"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-24.77064220183486",
+            "checked": "-24.77064220183486",
+            "retrieved": "-24.77064220183486",
+            "grounded": "-24.77064220183486",
+            "agreement": "-24.77064220183486"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-24.77064220183486",
+            "source": "PNC/2017/page_168.pdf-1",
+            "steps": [
+              "(164) - (218)",
+              "(r1) / (218)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "5,1": [
+                "letters of credit",
+                "2001",
+                "164"
+              ],
+              "5,2": [
+                "letters of credit",
+                "2000",
+                "218"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.67012987012987
+          },
+          "native_plan": {
+            "steps": [
+              "(164) - (218)",
+              "(r1) / (218)",
+              "r2 * 100"
+            ],
+            "amounts": [
+              "164",
+              "218"
+            ],
+            "value": "-24.77064220183486"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 1819625,
+          "decision_ns": 122625
+        },
+        "cache_bytes": 640,
+        "cache_write_seconds": 0.001047999998263549
+      },
+      "gold": "-24.77064220183486",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10281012499763165,
+      "output": {
+        "revision": "53f5b4b5be7ac61e33c166ea083e64c27d72f1d79515f98755785ed41b16e1e3",
+        "artifact_bytes": 314,
+        "source_open": true,
+        "question": "What number appears in row \"asset purchase agreements\" under \"2001\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000567374998354353,
+        "source_read_and_lookup_seconds": 0.00027391700132284313,
+        "answer": "10366",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "10366",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09663941599865211,
+      "output": {
+        "revision": "53f5b4b5be7ac61e33c166ea083e64c27d72f1d79515f98755785ed41b16e1e3",
+        "artifact_bytes": 314,
+        "source_open": true,
+        "question": "What number appears in row \"asset purchase agreements\" under \"2001\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005190829979255795,
+        "source_read_and_lookup_seconds": 0.0002116249961545691,
+        "answer": "10366",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "10366",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.10089329200127395,
+      "output": {
+        "revision": "6997d88da856cd91e7810493cad9fe316b93503dadf7a215ca5a0b7dd26d53da",
+        "artifact_bytes": 376,
+        "source_open": true,
+        "question": "what is the percentage change in the balance of letters of credit from 2000 to 2001? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004647919995477423,
+        "source_read_and_lookup_seconds": 0.00020970799960196018,
+        "parent_cache_bytes": 640,
+        "parent_source_bytes": 314,
+        "answer": "-15.13761467889908",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "53f5b4b5be7ac61e33c166ea083e64c27d72f1d79515f98755785ed41b16e1e3",
+        "evidence": {
+          "cell": [
+            5,
+            1
+          ],
+          "old": "164",
+          "new": "185",
+          "replacements": 1,
+          "steps": [
+            "((185)) - (218)",
+            "(r1) / (218)",
+            "r2 * 100"
+          ],
+          "answer": "-15.13761467889908"
+        },
+        "status": "answered",
+        "cache_bytes": 642,
+        "cache_read_write_seconds": 0.0011219579973840155
+      },
+      "gold": "-15.13761467889908",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.2212434169996413,
+      "output": {
+        "revision": "6997d88da856cd91e7810493cad9fe316b93503dadf7a215ca5a0b7dd26d53da",
+        "artifact_bytes": 376,
+        "source_open": true,
+        "question": "what is the percentage change in the balance of letters of credit from 2000 to 2001? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00047091599844861776,
+        "source_read_and_lookup_seconds": 0.0001505410036770627,
+        "answer": "-15.13761467889908",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-15.13761467889908",
+          "protocol": "thinking",
+          "text": "r1 = (185) - (218)\nr2 = (r1) / (218)\nr3 = r2 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(185) - (218)\",\"(r1) / (218)\",\"r2 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 81,
+          "prompt_tokens": 174,
+          "load_seconds": 0.648707332999038,
+          "service_seconds": 0.7483795829975861,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(185) - (218)\",\"(r1) / (218)\",\"r2 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(185) - (218)",
+              "(r1) / (218)",
+              "r2 * 100"
+            ],
+            "values": [
+              "-33",
+              "-33/218",
+              "-1650/109"
+            ],
+            "answer": "-15.13761467889908"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-15.13761467889908",
+            "checked": "-15.13761467889908",
+            "retrieved": "-15.13761467889908",
+            "grounded": "-15.13761467889908",
+            "agreement": "-15.13761467889908"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-15.13761467889908",
+            "source": "PNC/2017/page_168.pdf-1",
+            "steps": [
+              "(185) - (218)",
+              "(r1) / (218)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "5,1": [
+                "letters of credit",
+                "2001",
+                "185"
+              ],
+              "5,2": [
+                "letters of credit",
+                "2000",
+                "218"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.67012987012987
+          },
+          "native_plan": {
+            "steps": [
+              "(185) - (218)",
+              "(r1) / (218)",
+              "r2 * 100"
+            ],
+            "amounts": [
+              "185",
+              "218"
+            ],
+            "value": "-15.13761467889908"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2011792,
+          "decision_ns": 136125
+        }
+      },
+      "gold": "-15.13761467889908",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.1020362089984701,
+      "output": {
+        "revision": "6997d88da856cd91e7810493cad9fe316b93503dadf7a215ca5a0b7dd26d53da",
+        "artifact_bytes": 376,
+        "source_open": true,
+        "question": "What number appears in row \"asset purchase agreements\" under \"2001\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005282089987304062,
+        "source_read_and_lookup_seconds": 0.00022304199956124648,
+        "answer": "10366",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "10366",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09820654199575074,
+      "output": {
+        "revision": "6997d88da856cd91e7810493cad9fe316b93503dadf7a215ca5a0b7dd26d53da",
+        "artifact_bytes": 376,
+        "source_open": true,
+        "question": "What number appears in row \"asset purchase agreements\" under \"2001\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00047412500134669244,
+        "source_read_and_lookup_seconds": 0.00021041600120952353,
+        "answer": "10366",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "10366",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1282
+}

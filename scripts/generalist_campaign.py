@@ -89,7 +89,7 @@ def commands(logroot, receipt):
             raise ValueError(args)
         path = logroot / ("-".join([script, *map(str, args)]) + ".log")
         wait = os.environ.get("LOOPQWEN_WAIT_FOR_IDLE") == "1" and (
-            script in {"evaluate", "delivery_fit", "retention", "revision_service"}
+            script in {"evaluate", "delivery_fit", "retention", "revision_service", "anchor_fit"}
             or (script == "grounded_work" and args[:1] == ("fit",))
         )
         cooldown = 0

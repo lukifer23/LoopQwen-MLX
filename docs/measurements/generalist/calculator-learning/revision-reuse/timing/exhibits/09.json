@@ -1,0 +1,488 @@
+{
+  "identity": {
+    "id": "AES/2000/page_111.pdf-2",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "063fe1e3432a7c779df158557ea7de64bfbdd3f2673e9e1eb77e7616c6cdc5d7",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "1d5ff3eee70463f4f5af46b3b1cca9d6fbcc8bc331a67bb3d7c205ab1cfd08cb",
+        "parent": null,
+        "artifact_bytes": 454,
+        "seconds": 0.0008636250058771111
+      },
+      0.029401040999800898
+    ],
+    [
+      {
+        "revision": "dab2cdf33596d0de221e79a5dab6f72aab91c46a85a6f016657a1c8fa8070c40",
+        "parent": "1d5ff3eee70463f4f5af46b3b1cca9d6fbcc8bc331a67bb3d7c205ab1cfd08cb",
+        "artifact_bytes": 516,
+        "seconds": 0.0009210830030497164
+      },
+      0.029382749999058433
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.335870499999146,
+      "output": {
+        "revision": "1d5ff3eee70463f4f5af46b3b1cca9d6fbcc8bc331a67bb3d7c205ab1cfd08cb",
+        "artifact_bytes": 454,
+        "source_open": true,
+        "question": "what was the change in revenue for the company 2019s investments in 50% ( 50 % ) or less owned investments accounted for using the equity method between 1999 and 2000? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004992920003132895,
+        "source_read_and_lookup_seconds": 0.00021141699835425243,
+        "cache_read_seconds": 8.300412446260452e-08,
+        "answer": "4.714765100671141",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "4.714765100671141",
+          "protocol": "thinking",
+          "text": "r1 = (6241) - (5960)\nr2 = (r1) / (5960)\nr3 = r2 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(6241) - (5960)\",\"(r1) / (5960)\",\"r2 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 87,
+          "prompt_tokens": 297,
+          "load_seconds": 0.6433285419989261,
+          "service_seconds": 0.8507167080024374,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(6241) - (5960)\",\"(r1) / (5960)\",\"r2 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(6241) - (5960)",
+              "(r1) / (5960)",
+              "r2 * 100"
+            ],
+            "values": [
+              "281",
+              "281/5960",
+              "1405/298"
+            ],
+            "answer": "4.714765100671141"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "4.714765100671141",
+            "checked": "4.714765100671141",
+            "retrieved": "-3.708301008533747",
+            "grounded": "4.714765100671141",
+            "agreement": "-3.708301008533747"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-3.708301008533747",
+            "source": "MAR/2010/page_55.pdf-2",
+            "steps": [
+              "(6206) - (6445)",
+              "(r1) / (6445)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "8,1": [
+                "stockholder's equity",
+                "2000",
+                "6206"
+              ],
+              "8,2": [
+                "stockholder's equity",
+                "1999",
+                "6445"
+              ]
+            },
+            "rank": 4,
+            "transposed": false,
+            "score": 2.087917710944027
+          },
+          "native_plan": {
+            "steps": [
+              "(6241) - (5960)",
+              "(r1) / (5960)",
+              "r2 * 100"
+            ],
+            "amounts": [
+              "5960",
+              "6241"
+            ],
+            "value": "4.714765100671141"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 2594042,
+          "decision_ns": 150583
+        },
+        "cache_bytes": 725,
+        "cache_write_seconds": 0.001061417002347298
+      },
+      "gold": "4.714765100671141",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.323376249994908,
+      "output": {
+        "revision": "1d5ff3eee70463f4f5af46b3b1cca9d6fbcc8bc331a67bb3d7c205ab1cfd08cb",
+        "artifact_bytes": 454,
+        "source_open": true,
+        "question": "what was the change in revenue for the company 2019s investments in 50% ( 50 % ) or less owned investments accounted for using the equity method between 1999 and 2000? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0006052500029909424,
+        "source_read_and_lookup_seconds": 0.00023779199545970187,
+        "answer": "4.714765100671141",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "4.714765100671141",
+          "protocol": "thinking",
+          "text": "r1 = (6241) - (5960)\nr2 = (r1) / (5960)\nr3 = r2 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(6241) - (5960)\",\"(r1) / (5960)\",\"r2 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 87,
+          "prompt_tokens": 297,
+          "load_seconds": 0.6509070000029169,
+          "service_seconds": 0.8461553340021055,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(6241) - (5960)\",\"(r1) / (5960)\",\"r2 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(6241) - (5960)",
+              "(r1) / (5960)",
+              "r2 * 100"
+            ],
+            "values": [
+              "281",
+              "281/5960",
+              "1405/298"
+            ],
+            "answer": "4.714765100671141"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "4.714765100671141",
+            "checked": "4.714765100671141",
+            "retrieved": "-3.708301008533747",
+            "grounded": "4.714765100671141",
+            "agreement": "-3.708301008533747"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-3.708301008533747",
+            "source": "MAR/2010/page_55.pdf-2",
+            "steps": [
+              "(6206) - (6445)",
+              "(r1) / (6445)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "8,1": [
+                "stockholder's equity",
+                "2000",
+                "6206"
+              ],
+              "8,2": [
+                "stockholder's equity",
+                "1999",
+                "6445"
+              ]
+            },
+            "rank": 4,
+            "transposed": false,
+            "score": 2.087917710944027
+          },
+          "native_plan": {
+            "steps": [
+              "(6241) - (5960)",
+              "(r1) / (5960)",
+              "r2 * 100"
+            ],
+            "amounts": [
+              "5960",
+              "6241"
+            ],
+            "value": "4.714765100671141"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 2629625,
+          "decision_ns": 157708
+        }
+      },
+      "gold": "4.714765100671141",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10289587500301423,
+      "output": {
+        "revision": "1d5ff3eee70463f4f5af46b3b1cca9d6fbcc8bc331a67bb3d7c205ab1cfd08cb",
+        "artifact_bytes": 454,
+        "source_open": true,
+        "question": "What number appears in row \"current liabilities\" under \"1998\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005442499968921766,
+        "source_read_and_lookup_seconds": 0.0002275829974678345,
+        "answer": "4809",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "4809",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09639012499974342,
+      "output": {
+        "revision": "1d5ff3eee70463f4f5af46b3b1cca9d6fbcc8bc331a67bb3d7c205ab1cfd08cb",
+        "artifact_bytes": 454,
+        "source_open": true,
+        "question": "What number appears in row \"current liabilities\" under \"1998\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005441249959403649,
+        "source_read_and_lookup_seconds": 0.00021495900000445545,
+        "answer": "4809",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "4809",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.3153663749981206,
+      "output": {
+        "revision": "dab2cdf33596d0de221e79a5dab6f72aab91c46a85a6f016657a1c8fa8070c40",
+        "artifact_bytes": 516,
+        "source_open": true,
+        "question": "what was the change in revenue for the company 2019s investments in 50% ( 50 % ) or less owned investments accounted for using the equity method between 1999 and 2000? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00048145800246857107,
+        "source_read_and_lookup_seconds": 0.0002186659985454753,
+        "answer": "-7.334818114328137",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-7.334818114328137",
+          "protocol": "thinking",
+          "text": "r1 = (6241) - (6735)\nr2 = (r1) / (6735)\nr3 = r2 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(6241) - (6735)\",\"(r1) / (6735)\",\"r2 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 87,
+          "prompt_tokens": 297,
+          "load_seconds": 0.6457721250044415,
+          "service_seconds": 0.8445024579996243,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(6241) - (6735)\",\"(r1) / (6735)\",\"r2 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(6241) - (6735)",
+              "(r1) / (6735)",
+              "r2 * 100"
+            ],
+            "values": [
+              "-494",
+              "-494/6735",
+              "-9880/1347"
+            ],
+            "answer": "-7.334818114328137"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-7.334818114328137",
+            "checked": "-7.334818114328137",
+            "retrieved": "-3.708301008533747",
+            "grounded": "-7.334818114328137",
+            "agreement": "-3.708301008533747"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-3.708301008533747",
+            "source": "MAR/2010/page_55.pdf-2",
+            "steps": [
+              "(6206) - (6445)",
+              "(r1) / (6445)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "8,1": [
+                "stockholder's equity",
+                "2000",
+                "6206"
+              ],
+              "8,2": [
+                "stockholder's equity",
+                "1999",
+                "6445"
+              ]
+            },
+            "rank": 4,
+            "transposed": false,
+            "score": 2.087917710944027
+          },
+          "native_plan": {
+            "steps": [
+              "(6241) - (6735)",
+              "(r1) / (6735)",
+              "r2 * 100"
+            ],
+            "amounts": [
+              "6241",
+              "6735"
+            ],
+            "value": "-7.334818114328137"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 2660875,
+          "decision_ns": 159458
+        }
+      },
+      "gold": "-7.334818114328137",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.11199129200394964,
+      "output": {
+        "revision": "dab2cdf33596d0de221e79a5dab6f72aab91c46a85a6f016657a1c8fa8070c40",
+        "artifact_bytes": 516,
+        "source_open": true,
+        "question": "what was the change in revenue for the company 2019s investments in 50% ( 50 % ) or less owned investments accounted for using the equity method between 1999 and 2000? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005650829989463091,
+        "source_read_and_lookup_seconds": 0.00023062500258674845,
+        "parent_cache_bytes": 725,
+        "parent_source_bytes": 454,
+        "answer": "-7.334818114328137",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "1d5ff3eee70463f4f5af46b3b1cca9d6fbcc8bc331a67bb3d7c205ab1cfd08cb",
+        "evidence": {
+          "cell": [
+            1,
+            2
+          ],
+          "old": "5960",
+          "new": "6735",
+          "replacements": 2,
+          "steps": [
+            "(6241) - ((6735))",
+            "(r1) / ((6735))",
+            "r2 * 100"
+          ],
+          "answer": "-7.334818114328137"
+        },
+        "status": "answered",
+        "cache_bytes": 730,
+        "cache_read_write_seconds": 0.0011169170029461384
+      },
+      "gold": "-7.334818114328137",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09803024999564514,
+      "output": {
+        "revision": "dab2cdf33596d0de221e79a5dab6f72aab91c46a85a6f016657a1c8fa8070c40",
+        "artifact_bytes": 516,
+        "source_open": true,
+        "question": "What number appears in row \"current liabilities\" under \"1998\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00048766599502414465,
+        "source_read_and_lookup_seconds": 0.00020324999786680564,
+        "answer": "4809",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "4809",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09359504200256197,
+      "output": {
+        "revision": "dab2cdf33596d0de221e79a5dab6f72aab91c46a85a6f016657a1c8fa8070c40",
+        "artifact_bytes": 516,
+        "source_open": true,
+        "question": "What number appears in row \"current liabilities\" under \"1998\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004530419973889366,
+        "source_read_and_lookup_seconds": 0.00019112500012852252,
+        "answer": "4809",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "4809",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1455
+}

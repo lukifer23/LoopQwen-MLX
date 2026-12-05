@@ -137,6 +137,10 @@ def run(arm, repeat=False):
         from scripts.generalist_grounded_work import EVAL_BUDGET
 
         budget = EVAL_BUDGET
+    if arm.startswith("anchor-"):
+        from scripts.generalist_anchor_data import EVAL_LIMIT
+
+        budget = EVAL_LIMIT
     if arm.startswith("delivery-"):
         from scripts.generalist_delivery_fit import EVAL_LIMIT
 

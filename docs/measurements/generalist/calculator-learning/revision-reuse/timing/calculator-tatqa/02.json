@@ -1,0 +1,523 @@
+{
+  "identity": {
+    "id": "64c902c6-f426-4432-84b3-c10b3065716f",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "c016dcbb1867dd7cfb2187dceec234b2796c1992e8650d917b2b1479c3367e7f",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "819b1d22586ded5e2104a98e3d2d2b635e8eb546f428f5dbf2e790366f5c6b4e",
+        "parent": null,
+        "artifact_bytes": 830,
+        "seconds": 0.0009114579952438362
+      },
+      0.02901858399854973
+    ],
+    [
+      {
+        "revision": "89ff4fbaaf518ac8ecc13ac18e9cde7370e52dd13b18f9693749a1da8e8e3e8c",
+        "parent": "819b1d22586ded5e2104a98e3d2d2b635e8eb546f428f5dbf2e790366f5c6b4e",
+        "artifact_bytes": 892,
+        "seconds": 0.0009184590016957372
+      },
+      0.0292741249941173
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.015660917000787,
+      "output": {
+        "revision": "819b1d22586ded5e2104a98e3d2d2b635e8eb546f428f5dbf2e790366f5c6b4e",
+        "artifact_bytes": 830,
+        "source_open": true,
+        "question": "What was the difference in net profit between both FYs? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005125409952597693,
+        "source_read_and_lookup_seconds": 0.00020945800497429445,
+        "answer": "-111.5350727770403",
+        "method": "worked-program",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-3180",
+          "protocol": "thinking",
+          "text": "r1 = (6639) - (9819)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(6639) - (9819)\"]}}",
+          "finished": true,
+          "generated_tokens": 43,
+          "prompt_tokens": 416,
+          "load_seconds": 0.6449344170032418,
+          "service_seconds": 0.5404116249992512,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(6639) - (9819)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(6639) - (9819)"
+            ],
+            "values": [
+              "-3180"
+            ],
+            "answer": "-3180"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-3180",
+            "checked": "-3180",
+            "retrieved": "-111.5350727770403",
+            "grounded": "-111.5350727770403",
+            "agreement": "-111.5350727770403"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-111.5350727770403",
+            "source": "OKE/2012/page_91.pdf-1",
+            "steps": [
+              "(-9819) - (85123)",
+              "(r1) / (85123)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "2,1": [
+                "Net profit/(loss) after tax",
+                "30 June 2019",
+                "(9,819)"
+              ],
+              "14,1": [
+                "Underlying EBITDA",
+                "30 June 2019",
+                "85,123"
+              ]
+            },
+            "rank": 1,
+            "transposed": true,
+            "score": 1.2955128205128206
+          },
+          "native_plan": {
+            "steps": [
+              "(6639) - (9819)"
+            ],
+            "amounts": [
+              "6639",
+              "9819"
+            ],
+            "value": "-3180"
+          },
+          "checked_proof": null,
+          "grounded": false,
+          "agreement": false,
+          "retrieval_ns": 2485875,
+          "decision_ns": 163500
+        }
+      },
+      "gold": "-16458",
+      "correct": false
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.027607167001406,
+      "output": {
+        "revision": "819b1d22586ded5e2104a98e3d2d2b635e8eb546f428f5dbf2e790366f5c6b4e",
+        "artifact_bytes": 830,
+        "source_open": true,
+        "question": "What was the difference in net profit between both FYs? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000534917002369184,
+        "source_read_and_lookup_seconds": 0.00018283299868926406,
+        "cache_read_seconds": 3.3299875212833285e-07,
+        "answer": "-111.5350727770403",
+        "method": "worked-program",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-3180",
+          "protocol": "thinking",
+          "text": "r1 = (6639) - (9819)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(6639) - (9819)\"]}}",
+          "finished": true,
+          "generated_tokens": 43,
+          "prompt_tokens": 416,
+          "load_seconds": 0.650826541997958,
+          "service_seconds": 0.5399766659975285,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(6639) - (9819)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(6639) - (9819)"
+            ],
+            "values": [
+              "-3180"
+            ],
+            "answer": "-3180"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-3180",
+            "checked": "-3180",
+            "retrieved": "-111.5350727770403",
+            "grounded": "-111.5350727770403",
+            "agreement": "-111.5350727770403"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-111.5350727770403",
+            "source": "OKE/2012/page_91.pdf-1",
+            "steps": [
+              "(-9819) - (85123)",
+              "(r1) / (85123)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "2,1": [
+                "Net profit/(loss) after tax",
+                "30 June 2019",
+                "(9,819)"
+              ],
+              "14,1": [
+                "Underlying EBITDA",
+                "30 June 2019",
+                "85,123"
+              ]
+            },
+            "rank": 1,
+            "transposed": true,
+            "score": 1.2955128205128206
+          },
+          "native_plan": {
+            "steps": [
+              "(6639) - (9819)"
+            ],
+            "amounts": [
+              "6639",
+              "9819"
+            ],
+            "value": "-3180"
+          },
+          "checked_proof": null,
+          "grounded": false,
+          "agreement": false,
+          "retrieval_ns": 2227334,
+          "decision_ns": 145500
+        }
+      },
+      "gold": "-16458",
+      "correct": false
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.1028212090022862,
+      "output": {
+        "revision": "819b1d22586ded5e2104a98e3d2d2b635e8eb546f428f5dbf2e790366f5c6b4e",
+        "artifact_bytes": 830,
+        "source_open": true,
+        "question": "What number appears in row \"Add: depreciation and amortisation\" under \"30 June 2019\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005691670012311079,
+        "source_read_and_lookup_seconds": 0.00023024999973131344,
+        "answer": "48,442",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "48442",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09657804200105602,
+      "output": {
+        "revision": "819b1d22586ded5e2104a98e3d2d2b635e8eb546f428f5dbf2e790366f5c6b4e",
+        "artifact_bytes": 830,
+        "source_open": true,
+        "question": "What number appears in row \"Add: depreciation and amortisation\" under \"30 June 2019\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005296669987728819,
+        "source_read_and_lookup_seconds": 0.00022620800154982135,
+        "answer": "48,442",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "48442",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.023628666996956,
+      "output": {
+        "revision": "89ff4fbaaf518ac8ecc13ac18e9cde7370e52dd13b18f9693749a1da8e8e3e8c",
+        "artifact_bytes": 892,
+        "source_open": true,
+        "question": "What was the difference in net profit between both FYs? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00047191700286930427,
+        "source_read_and_lookup_seconds": 0.00023295799473999068,
+        "cache_read_seconds": 7.279199780896306e-05,
+        "answer": "-111.5350727770403",
+        "method": "worked-program",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-3379",
+          "protocol": "thinking",
+          "text": "r1 = (6440) - (9819)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(6440) - (9819)\"]}}",
+          "finished": true,
+          "generated_tokens": 43,
+          "prompt_tokens": 416,
+          "load_seconds": 0.6468845420022262,
+          "service_seconds": 0.541719708002347,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(6440) - (9819)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(6440) - (9819)"
+            ],
+            "values": [
+              "-3379"
+            ],
+            "answer": "-3379"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-3379",
+            "checked": "-3379",
+            "retrieved": "-111.5350727770403",
+            "grounded": "-111.5350727770403",
+            "agreement": "-111.5350727770403"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-111.5350727770403",
+            "source": "OKE/2012/page_91.pdf-1",
+            "steps": [
+              "(-9819) - (85123)",
+              "(r1) / (85123)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "2,1": [
+                "Net profit/(loss) after tax",
+                "30 June 2019",
+                "(9,819)"
+              ],
+              "14,1": [
+                "Underlying EBITDA",
+                "30 June 2019",
+                "85,123"
+              ]
+            },
+            "rank": 1,
+            "transposed": true,
+            "score": 1.2955128205128206
+          },
+          "native_plan": {
+            "steps": [
+              "(6440) - (9819)"
+            ],
+            "amounts": [
+              "6440",
+              "9819"
+            ],
+            "value": "-3379"
+          },
+          "checked_proof": null,
+          "grounded": false,
+          "agreement": false,
+          "retrieval_ns": 2487125,
+          "decision_ns": 163333
+        }
+      },
+      "gold": "-16259",
+      "correct": false
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.028755250001268,
+      "output": {
+        "revision": "89ff4fbaaf518ac8ecc13ac18e9cde7370e52dd13b18f9693749a1da8e8e3e8c",
+        "artifact_bytes": 892,
+        "source_open": true,
+        "question": "What was the difference in net profit between both FYs? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005509580005309545,
+        "source_read_and_lookup_seconds": 0.00024383400159422308,
+        "answer": "-111.5350727770403",
+        "method": "worked-program",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-3379",
+          "protocol": "thinking",
+          "text": "r1 = (6440) - (9819)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(6440) - (9819)\"]}}",
+          "finished": true,
+          "generated_tokens": 43,
+          "prompt_tokens": 416,
+          "load_seconds": 0.6488600000011502,
+          "service_seconds": 0.5387697910045972,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(6440) - (9819)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(6440) - (9819)"
+            ],
+            "values": [
+              "-3379"
+            ],
+            "answer": "-3379"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-3379",
+            "checked": "-3379",
+            "retrieved": "-111.5350727770403",
+            "grounded": "-111.5350727770403",
+            "agreement": "-111.5350727770403"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-111.5350727770403",
+            "source": "OKE/2012/page_91.pdf-1",
+            "steps": [
+              "(-9819) - (85123)",
+              "(r1) / (85123)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "2,1": [
+                "Net profit/(loss) after tax",
+                "30 June 2019",
+                "(9,819)"
+              ],
+              "14,1": [
+                "Underlying EBITDA",
+                "30 June 2019",
+                "85,123"
+              ]
+            },
+            "rank": 1,
+            "transposed": true,
+            "score": 1.2955128205128206
+          },
+          "native_plan": {
+            "steps": [
+              "(6440) - (9819)"
+            ],
+            "amounts": [
+              "6440",
+              "9819"
+            ],
+            "value": "-3379"
+          },
+          "checked_proof": null,
+          "grounded": false,
+          "agreement": false,
+          "retrieval_ns": 2492292,
+          "decision_ns": 163875
+        }
+      },
+      "gold": "-16259",
+      "correct": false
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.1028838749989518,
+      "output": {
+        "revision": "89ff4fbaaf518ac8ecc13ac18e9cde7370e52dd13b18f9693749a1da8e8e3e8c",
+        "artifact_bytes": 892,
+        "source_open": true,
+        "question": "What number appears in row \"Add: depreciation and amortisation\" under \"30 June 2019\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000577749997319188,
+        "source_read_and_lookup_seconds": 0.00026095800421899185,
+        "answer": "48,442",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "48442",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09614245899865637,
+      "output": {
+        "revision": "89ff4fbaaf518ac8ecc13ac18e9cde7370e52dd13b18f9693749a1da8e8e3e8c",
+        "artifact_bytes": 892,
+        "source_open": true,
+        "question": "What number appears in row \"Add: depreciation and amortisation\" under \"30 June 2019\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004974170005880296,
+        "source_read_and_lookup_seconds": 0.00022112499573267996,
+        "answer": "48,442",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "48442",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 0
+}

@@ -1,0 +1,475 @@
+{
+  "identity": {
+    "id": "d13b3204-0428-41af-8e4a-771dde352c50",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "c016dcbb1867dd7cfb2187dceec234b2796c1992e8650d917b2b1479c3367e7f",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "3b0ba68009ebd5837a5b3ccabae5c30e5b881e98bafa264a51b4a5538c2a86b5",
+        "parent": null,
+        "artifact_bytes": 737,
+        "seconds": 0.0008218329967348836
+      },
+      0.02851541699783411
+    ],
+    [
+      {
+        "revision": "d5ed6ee839b5721d9f2bbec5765534f875cc12cbd1ca1a55ca5f0754a6f07c04",
+        "parent": "3b0ba68009ebd5837a5b3ccabae5c30e5b881e98bafa264a51b4a5538c2a86b5",
+        "artifact_bytes": 799,
+        "seconds": 0.0008674170021549799
+      },
+      0.02814737500011688
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.2302097089996096,
+      "output": {
+        "revision": "3b0ba68009ebd5837a5b3ccabae5c30e5b881e98bafa264a51b4a5538c2a86b5",
+        "artifact_bytes": 737,
+        "source_open": true,
+        "question": "What is the percentage of the purchase obligations of more than 5 years in the total purchase obligations? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000486541997815948,
+        "source_read_and_lookup_seconds": 0.00020841700461460277,
+        "answer": "8.638334656268475",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "8.638334656268475",
+          "protocol": "thinking",
+          "text": "r1 = (36675) / (424561)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(36675) / (424561)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 67,
+          "prompt_tokens": 454,
+          "load_seconds": 0.6455441660000361,
+          "service_seconds": 0.7495432079958846,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(36675) / (424561)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(36675) / (424561)",
+              "r1 * 100"
+            ],
+            "values": [
+              "36675/424561",
+              "3667500/424561"
+            ],
+            "answer": "8.638334656268475"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "8.638334656268475",
+            "checked": "8.638334656268475",
+            "retrieved": "157.7982244423679",
+            "grounded": "8.638334656268475",
+            "agreement": "157.7982244423679"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "157.7982244423679",
+            "source": "INTC/2013/page_50.pdf-4",
+            "steps": [
+              "(8031229) / (5089556)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "8,1": [
+                "Total",
+                "Total",
+                "$8,031,229"
+              ],
+              "8,5": [
+                "Total",
+                "More Than 5 Years",
+                "$5,089,556"
+              ]
+            },
+            "rank": 1,
+            "transposed": true,
+            "score": 2.0936507936507938
+          },
+          "native_plan": {
+            "steps": [
+              "(36675) / (424561)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "36675",
+              "424561"
+            ],
+            "value": "8.638334656268475"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 2285000,
+          "decision_ns": 183500
+        }
+      },
+      "gold": "8.638334656268475",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.286665624997113,
+      "output": {
+        "revision": "3b0ba68009ebd5837a5b3ccabae5c30e5b881e98bafa264a51b4a5538c2a86b5",
+        "artifact_bytes": 737,
+        "source_open": true,
+        "question": "What is the percentage of the purchase obligations of more than 5 years in the total purchase obligations? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000541333996807225,
+        "source_read_and_lookup_seconds": 0.00022970899590291083,
+        "cache_read_seconds": 4.1000021155923605e-08,
+        "answer": "8.638334656268475",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "8.638334656268475",
+          "protocol": "thinking",
+          "text": "r1 = (36675) / (424561)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(36675) / (424561)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 67,
+          "prompt_tokens": 454,
+          "load_seconds": 0.6362914999990608,
+          "service_seconds": 0.7822989999986021,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(36675) / (424561)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(36675) / (424561)",
+              "r1 * 100"
+            ],
+            "values": [
+              "36675/424561",
+              "3667500/424561"
+            ],
+            "answer": "8.638334656268475"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "8.638334656268475",
+            "checked": "8.638334656268475",
+            "retrieved": "157.7982244423679",
+            "grounded": "8.638334656268475",
+            "agreement": "157.7982244423679"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "157.7982244423679",
+            "source": "INTC/2013/page_50.pdf-4",
+            "steps": [
+              "(8031229) / (5089556)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "8,1": [
+                "Total",
+                "Total",
+                "$8,031,229"
+              ],
+              "8,5": [
+                "Total",
+                "More Than 5 Years",
+                "$5,089,556"
+              ]
+            },
+            "rank": 1,
+            "transposed": true,
+            "score": 2.0936507936507938
+          },
+          "native_plan": {
+            "steps": [
+              "(36675) / (424561)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "36675",
+              "424561"
+            ],
+            "value": "8.638334656268475"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 2367083,
+          "decision_ns": 177750
+        },
+        "cache_bytes": 651,
+        "cache_write_seconds": 0.0009434590028831735
+      },
+      "gold": "8.638334656268475",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10454945899982704,
+      "output": {
+        "revision": "3b0ba68009ebd5837a5b3ccabae5c30e5b881e98bafa264a51b4a5538c2a86b5",
+        "artifact_bytes": 737,
+        "source_open": true,
+        "question": "What number appears in row \"Capital leases (1)\" under \"1-3 Years\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005481249972945079,
+        "source_read_and_lookup_seconds": 0.00022762500157114118,
+        "answer": "17,422",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "17422",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09614654199685901,
+      "output": {
+        "revision": "3b0ba68009ebd5837a5b3ccabae5c30e5b881e98bafa264a51b4a5538c2a86b5",
+        "artifact_bytes": 737,
+        "source_open": true,
+        "question": "What number appears in row \"Capital leases (1)\" under \"1-3 Years\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004951250011799857,
+        "source_read_and_lookup_seconds": 0.0002213749976363033,
+        "answer": "17,422",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "17422",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.10729437499685446,
+      "output": {
+        "revision": "d5ed6ee839b5721d9f2bbec5765534f875cc12cbd1ca1a55ca5f0754a6f07c04",
+        "artifact_bytes": 799,
+        "source_open": true,
+        "question": "What is the percentage of the purchase obligations of more than 5 years in the total purchase obligations? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004838330060010776,
+        "source_read_and_lookup_seconds": 0.00021516600099857897,
+        "parent_cache_bytes": 651,
+        "parent_source_bytes": 737,
+        "answer": "8.905503321807374",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "3b0ba68009ebd5837a5b3ccabae5c30e5b881e98bafa264a51b4a5538c2a86b5",
+        "evidence": {
+          "cell": [
+            4,
+            1
+          ],
+          "old": "424561",
+          "new": "411824",
+          "replacements": 1,
+          "steps": [
+            "(36675) / ((411824))",
+            "r1 * 100"
+          ],
+          "answer": "8.905503321807374"
+        },
+        "status": "answered",
+        "cache_bytes": 653,
+        "cache_read_write_seconds": 0.0009527080037514679
+      },
+      "gold": "8.905503321807374",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.249699749998399,
+      "output": {
+        "revision": "d5ed6ee839b5721d9f2bbec5765534f875cc12cbd1ca1a55ca5f0754a6f07c04",
+        "artifact_bytes": 799,
+        "source_open": true,
+        "question": "What is the percentage of the purchase obligations of more than 5 years in the total purchase obligations? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004894169978797436,
+        "source_read_and_lookup_seconds": 0.00021729100262746215,
+        "answer": "8.905503321807374",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "8.905503321807374",
+          "protocol": "thinking",
+          "text": "r1 = (36675) / (411824)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(36675) / (411824)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 67,
+          "prompt_tokens": 454,
+          "load_seconds": 0.6462817089995951,
+          "service_seconds": 0.7517649579967838,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(36675) / (411824)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(36675) / (411824)",
+              "r1 * 100"
+            ],
+            "values": [
+              "36675/411824",
+              "916875/102956"
+            ],
+            "answer": "8.905503321807374"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "8.905503321807374",
+            "checked": "8.905503321807374",
+            "retrieved": "157.7982244423679",
+            "grounded": "8.905503321807374",
+            "agreement": "157.7982244423679"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "157.7982244423679",
+            "source": "INTC/2013/page_50.pdf-4",
+            "steps": [
+              "(8031229) / (5089556)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "8,1": [
+                "Total",
+                "Total",
+                "$8,031,229"
+              ],
+              "8,5": [
+                "Total",
+                "More Than 5 Years",
+                "$5,089,556"
+              ]
+            },
+            "rank": 1,
+            "transposed": true,
+            "score": 2.0936507936507938
+          },
+          "native_plan": {
+            "steps": [
+              "(36675) / (411824)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "36675",
+              "411824"
+            ],
+            "value": "8.905503321807374"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 2607000,
+          "decision_ns": 234416
+        }
+      },
+      "gold": "8.905503321807374",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.10440833299799124,
+      "output": {
+        "revision": "d5ed6ee839b5721d9f2bbec5765534f875cc12cbd1ca1a55ca5f0754a6f07c04",
+        "artifact_bytes": 799,
+        "source_open": true,
+        "question": "What number appears in row \"Capital leases (1)\" under \"1-3 Years\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005634580011246726,
+        "source_read_and_lookup_seconds": 0.0002324579982087016,
+        "answer": "17,422",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "17422",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.0971544999993057,
+      "output": {
+        "revision": "d5ed6ee839b5721d9f2bbec5765534f875cc12cbd1ca1a55ca5f0754a6f07c04",
+        "artifact_bytes": 799,
+        "source_open": true,
+        "question": "What number appears in row \"Capital leases (1)\" under \"1-3 Years\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004840830006287433,
+        "source_read_and_lookup_seconds": 0.000203334006073419,
+        "answer": "17,422",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "17422",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1304
+}

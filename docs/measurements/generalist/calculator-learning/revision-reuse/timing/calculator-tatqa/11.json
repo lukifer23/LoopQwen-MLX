@@ -1,0 +1,525 @@
+{
+  "identity": {
+    "id": "61451090-3f7b-4fb1-b405-64a786d937d8",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "c016dcbb1867dd7cfb2187dceec234b2796c1992e8650d917b2b1479c3367e7f",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "79d8aae8df144d4fb8d304bc589f5054b00b8da7bb810739efe9154024b5163a",
+        "parent": null,
+        "artifact_bytes": 381,
+        "seconds": 0.0009372920030727983
+      },
+      0.029803666002408136
+    ],
+    [
+      {
+        "revision": "dfeb4ed2b87f240c42a9178f93ce0969b3931a203465d4c650f1a905bd9b4d95",
+        "parent": "79d8aae8df144d4fb8d304bc589f5054b00b8da7bb810739efe9154024b5163a",
+        "artifact_bytes": 443,
+        "seconds": 0.0008636249986011535
+      },
+      0.02888308399997186
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 1.9155449169993517,
+      "output": {
+        "revision": "79d8aae8df144d4fb8d304bc589f5054b00b8da7bb810739efe9154024b5163a",
+        "artifact_bytes": 381,
+        "source_open": true,
+        "question": "What was the increase / (decrease) in the asset retirement obligation from 2021-2022 to 2022-2023? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004697499971371144,
+        "source_read_and_lookup_seconds": 0.0002111670037265867,
+        "cache_read_seconds": 1.6600097296759486e-07,
+        "answer": "150",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "150",
+          "protocol": "thinking",
+          "text": "r1 = (150) - (0)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(150) - (0)\"]}}",
+          "finished": true,
+          "generated_tokens": 35,
+          "prompt_tokens": 237,
+          "load_seconds": 0.6421927080009482,
+          "service_seconds": 0.414050874998793,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(150) - (0)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(150) - (0)"
+            ],
+            "values": [
+              "150"
+            ],
+            "answer": "150"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "150",
+            "checked": "150",
+            "retrieved": "-40",
+            "grounded": "150",
+            "agreement": "-40"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-40",
+            "source": "LLY/2008/page_39.pdf-1",
+            "steps": [
+              "(150) - (250)",
+              "(r1) / (250)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "3,3": [
+                "Asset retirement obligation",
+                "2021-2022",
+                "150"
+              ],
+              "3,4": [
+                "Asset retirement obligation",
+                "2023-2024",
+                "250"
+              ]
+            },
+            "rank": 2,
+            "transposed": false,
+            "score": 2.0438492063492064
+          },
+          "native_plan": {
+            "steps": [
+              "(150) - (0)"
+            ],
+            "amounts": [
+              "150"
+            ],
+            "value": "150"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 2342208,
+          "decision_ns": 123334
+        },
+        "cache_bytes": 602,
+        "cache_write_seconds": 0.0010765830011223443
+      },
+      "gold": "100",
+      "correct": false
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 1.9011979999995674,
+      "output": {
+        "revision": "79d8aae8df144d4fb8d304bc589f5054b00b8da7bb810739efe9154024b5163a",
+        "artifact_bytes": 381,
+        "source_open": true,
+        "question": "What was the increase / (decrease) in the asset retirement obligation from 2021-2022 to 2022-2023? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000590208001085557,
+        "source_read_and_lookup_seconds": 0.00020383299852255732,
+        "answer": "150",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "150",
+          "protocol": "thinking",
+          "text": "r1 = (150) - (0)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(150) - (0)\"]}}",
+          "finished": true,
+          "generated_tokens": 35,
+          "prompt_tokens": 237,
+          "load_seconds": 0.6368521659969701,
+          "service_seconds": 0.41420970899343956,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(150) - (0)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(150) - (0)"
+            ],
+            "values": [
+              "150"
+            ],
+            "answer": "150"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "150",
+            "checked": "150",
+            "retrieved": "-40",
+            "grounded": "150",
+            "agreement": "-40"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-40",
+            "source": "LLY/2008/page_39.pdf-1",
+            "steps": [
+              "(150) - (250)",
+              "(r1) / (250)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "3,3": [
+                "Asset retirement obligation",
+                "2021-2022",
+                "150"
+              ],
+              "3,4": [
+                "Asset retirement obligation",
+                "2023-2024",
+                "250"
+              ]
+            },
+            "rank": 2,
+            "transposed": false,
+            "score": 2.0438492063492064
+          },
+          "native_plan": {
+            "steps": [
+              "(150) - (0)"
+            ],
+            "amounts": [
+              "150"
+            ],
+            "value": "150"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 2508458,
+          "decision_ns": 127167
+        }
+      },
+      "gold": "100",
+      "correct": false
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10071699999389239,
+      "output": {
+        "revision": "79d8aae8df144d4fb8d304bc589f5054b00b8da7bb810739efe9154024b5163a",
+        "artifact_bytes": 381,
+        "source_open": true,
+        "question": "What number appears in row \"Total contractual obligations (2)\" under \"2020\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005324579979060218,
+        "source_read_and_lookup_seconds": 0.00021633299911627546,
+        "answer": "$4,170",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "4170",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.0942709580049268,
+      "output": {
+        "revision": "79d8aae8df144d4fb8d304bc589f5054b00b8da7bb810739efe9154024b5163a",
+        "artifact_bytes": 381,
+        "source_open": true,
+        "question": "What number appears in row \"Total contractual obligations (2)\" under \"2020\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005025419959565625,
+        "source_read_and_lookup_seconds": 0.00022320900461636484,
+        "answer": "$4,170",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "4170",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 1.8747802919970127,
+      "output": {
+        "revision": "dfeb4ed2b87f240c42a9178f93ce0969b3931a203465d4c650f1a905bd9b4d95",
+        "artifact_bytes": 443,
+        "source_open": true,
+        "question": "What was the increase / (decrease) in the asset retirement obligation from 2021-2022 to 2022-2023? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00045208300434751436,
+        "source_read_and_lookup_seconds": 0.00022687500313622877,
+        "answer": "150",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "150",
+          "protocol": "thinking",
+          "text": "r1 = (150) - (0)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(150) - (0)\"]}}",
+          "finished": true,
+          "generated_tokens": 35,
+          "prompt_tokens": 237,
+          "load_seconds": 0.645644166994316,
+          "service_seconds": 0.4140826249931706,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(150) - (0)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(150) - (0)"
+            ],
+            "values": [
+              "150"
+            ],
+            "answer": "150"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "150",
+            "checked": "150",
+            "retrieved": "-41.86046511627907",
+            "grounded": "150",
+            "agreement": "-41.86046511627907"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-41.86046511627907",
+            "source": "LLY/2008/page_39.pdf-1",
+            "steps": [
+              "(150) - (258)",
+              "(r1) / (258)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "3,3": [
+                "Asset retirement obligation",
+                "2021-2022",
+                "150"
+              ],
+              "3,4": [
+                "Asset retirement obligation",
+                "2023-2024",
+                "258"
+              ]
+            },
+            "rank": 2,
+            "transposed": false,
+            "score": 2.0438492063492064
+          },
+          "native_plan": {
+            "steps": [
+              "(150) - (0)"
+            ],
+            "amounts": [
+              "150"
+            ],
+            "value": "150"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 2349083,
+          "decision_ns": 115708
+        }
+      },
+      "gold": "108",
+      "correct": false
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 1.9167387909983518,
+      "output": {
+        "revision": "dfeb4ed2b87f240c42a9178f93ce0969b3931a203465d4c650f1a905bd9b4d95",
+        "artifact_bytes": 443,
+        "source_open": true,
+        "question": "What was the increase / (decrease) in the asset retirement obligation from 2021-2022 to 2022-2023? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005386250049923547,
+        "source_read_and_lookup_seconds": 0.0001658749970374629,
+        "parent_cache_bytes": 602,
+        "parent_source_bytes": 381,
+        "cache_read_seconds": 0.000566916998650413,
+        "answer": "150",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "150",
+          "protocol": "thinking",
+          "text": "r1 = (150) - (0)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(150) - (0)\"]}}",
+          "finished": true,
+          "generated_tokens": 35,
+          "prompt_tokens": 237,
+          "load_seconds": 0.6425680000029388,
+          "service_seconds": 0.41404558399517555,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(150) - (0)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(150) - (0)"
+            ],
+            "values": [
+              "150"
+            ],
+            "answer": "150"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "150",
+            "checked": "150",
+            "retrieved": "-41.86046511627907",
+            "grounded": "150",
+            "agreement": "-41.86046511627907"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-41.86046511627907",
+            "source": "LLY/2008/page_39.pdf-1",
+            "steps": [
+              "(150) - (258)",
+              "(r1) / (258)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "3,3": [
+                "Asset retirement obligation",
+                "2021-2022",
+                "150"
+              ],
+              "3,4": [
+                "Asset retirement obligation",
+                "2023-2024",
+                "258"
+              ]
+            },
+            "rank": 2,
+            "transposed": false,
+            "score": 2.0438492063492064
+          },
+          "native_plan": {
+            "steps": [
+              "(150) - (0)"
+            ],
+            "amounts": [
+              "150"
+            ],
+            "value": "150"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 2431000,
+          "decision_ns": 120542
+        },
+        "cache_bytes": 602,
+        "cache_write_seconds": 0.0009054589972947724
+      },
+      "gold": "108",
+      "correct": false
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.10402520799834747,
+      "output": {
+        "revision": "dfeb4ed2b87f240c42a9178f93ce0969b3931a203465d4c650f1a905bd9b4d95",
+        "artifact_bytes": 443,
+        "source_open": true,
+        "question": "What number appears in row \"Total contractual obligations (2)\" under \"2020\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005477079976117238,
+        "source_read_and_lookup_seconds": 0.00016862500342540443,
+        "answer": "$4,170",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "4170",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09497320799709996,
+      "output": {
+        "revision": "dfeb4ed2b87f240c42a9178f93ce0969b3931a203465d4c650f1a905bd9b4d95",
+        "artifact_bytes": 443,
+        "source_open": true,
+        "question": "What number appears in row \"Total contractual obligations (2)\" under \"2020\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005362500014598481,
+        "source_read_and_lookup_seconds": 0.00018158299644710496,
+        "answer": "$4,170",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "4170",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1204
+}

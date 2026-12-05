@@ -1,0 +1,462 @@
+{
+  "identity": {
+    "id": "8b6a4479-3b77-4db7-a90c-8b1ca41a8997",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "c016dcbb1867dd7cfb2187dceec234b2796c1992e8650d917b2b1479c3367e7f",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "b046ea89b7e8121aea30bb5207f2cd743cc2f8d65cc7eab9c3469834a9b7e3b7",
+        "parent": null,
+        "artifact_bytes": 378,
+        "seconds": 0.0008502499986207113
+      },
+      0.0301469999976689
+    ],
+    [
+      {
+        "revision": "1f85d9b13b1fed08a525e00bb89dcb28adae4b6ae167da7e60a166f5ae48d70a",
+        "parent": "b046ea89b7e8121aea30bb5207f2cd743cc2f8d65cc7eab9c3469834a9b7e3b7",
+        "artifact_bytes": 440,
+        "seconds": 0.0008899579988792539
+      },
+      0.030596917000366375
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.019028167000215,
+      "output": {
+        "revision": "b046ea89b7e8121aea30bb5207f2cd743cc2f8d65cc7eab9c3469834a9b7e3b7",
+        "artifact_bytes": 378,
+        "source_open": true,
+        "question": "What was the change in net debt from 2018 to 2019? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005028749947086908,
+        "source_read_and_lookup_seconds": 0.00022075000015320256,
+        "cache_read_seconds": 2.9199873097240925e-07,
+        "answer": "59.4",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "59.4",
+          "protocol": "thinking",
+          "text": "r1 = (295.2) - (235.8)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(295.2) - (235.8)\"]}}",
+          "finished": true,
+          "generated_tokens": 47,
+          "prompt_tokens": 184,
+          "load_seconds": 0.6570549999960349,
+          "service_seconds": 0.4784778749963152,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(295.2) - (235.8)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(295.2) - (235.8)"
+            ],
+            "values": [
+              "297/5"
+            ],
+            "answer": "59.4"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "59.4",
+            "checked": "59.4",
+            "retrieved": "59.4",
+            "grounded": "59.4",
+            "agreement": "59.4"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "59.4",
+            "source": "PNC/2008/page_32.pdf-2",
+            "steps": [
+              "(295.2) - (235.8)"
+            ],
+            "evidence": {
+              "5,1": [
+                "Net debt",
+                "2019",
+                "295.2"
+              ],
+              "5,2": [
+                "Net debt",
+                "2018",
+                "235.8"
+              ]
+            },
+            "rank": 2,
+            "transposed": false,
+            "score": 2.7829365079365074
+          },
+          "native_plan": {
+            "steps": [
+              "(295.2) - (235.8)"
+            ],
+            "amounts": [
+              "1179/5",
+              "1476/5"
+            ],
+            "value": "59.4"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2185333,
+          "decision_ns": 123084
+        },
+        "cache_bytes": 560,
+        "cache_write_seconds": 0.0008241250034188852
+      },
+      "gold": "59.4",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 1.9572867920069257,
+      "output": {
+        "revision": "b046ea89b7e8121aea30bb5207f2cd743cc2f8d65cc7eab9c3469834a9b7e3b7",
+        "artifact_bytes": 378,
+        "source_open": true,
+        "question": "What was the change in net debt from 2018 to 2019? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005525840024347417,
+        "source_read_and_lookup_seconds": 0.00017420799849787727,
+        "answer": "59.4",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "59.4",
+          "protocol": "thinking",
+          "text": "r1 = (295.2) - (235.8)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(295.2) - (235.8)\"]}}",
+          "finished": true,
+          "generated_tokens": 47,
+          "prompt_tokens": 184,
+          "load_seconds": 0.6458352080007899,
+          "service_seconds": 0.4850942499979283,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(295.2) - (235.8)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(295.2) - (235.8)"
+            ],
+            "values": [
+              "297/5"
+            ],
+            "answer": "59.4"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "59.4",
+            "checked": "59.4",
+            "retrieved": "59.4",
+            "grounded": "59.4",
+            "agreement": "59.4"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "59.4",
+            "source": "PNC/2008/page_32.pdf-2",
+            "steps": [
+              "(295.2) - (235.8)"
+            ],
+            "evidence": {
+              "5,1": [
+                "Net debt",
+                "2019",
+                "295.2"
+              ],
+              "5,2": [
+                "Net debt",
+                "2018",
+                "235.8"
+              ]
+            },
+            "rank": 2,
+            "transposed": false,
+            "score": 2.7829365079365074
+          },
+          "native_plan": {
+            "steps": [
+              "(295.2) - (235.8)"
+            ],
+            "amounts": [
+              "1179/5",
+              "1476/5"
+            ],
+            "value": "59.4"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 1569167,
+          "decision_ns": 95375
+        }
+      },
+      "gold": "59.4",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09673633300553774,
+      "output": {
+        "revision": "b046ea89b7e8121aea30bb5207f2cd743cc2f8d65cc7eab9c3469834a9b7e3b7",
+        "artifact_bytes": 378,
+        "source_open": true,
+        "question": "What number appears in row \"Depreciation and amortisation of property, plant and equipment, software and development\" under \"2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005421249952632934,
+        "source_read_and_lookup_seconds": 0.0001835830044001341,
+        "answer": "32.9",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "32.9",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09147054200002458,
+      "output": {
+        "revision": "b046ea89b7e8121aea30bb5207f2cd743cc2f8d65cc7eab9c3469834a9b7e3b7",
+        "artifact_bytes": 378,
+        "source_open": true,
+        "question": "What number appears in row \"Depreciation and amortisation of property, plant and equipment, software and development\" under \"2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00044550000166054815,
+        "source_read_and_lookup_seconds": 0.00020662500173784792,
+        "answer": "32.9",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "32.9",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 1.955350083000667,
+      "output": {
+        "revision": "1f85d9b13b1fed08a525e00bb89dcb28adae4b6ae167da7e60a166f5ae48d70a",
+        "artifact_bytes": 440,
+        "source_open": true,
+        "question": "What was the change in net debt from 2018 to 2019? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004611249969457276,
+        "source_read_and_lookup_seconds": 0.0002100000056088902,
+        "answer": "50.5",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "50.5",
+          "protocol": "thinking",
+          "text": "r1 = (286.3) - (235.8)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(286.3) - (235.8)\"]}}",
+          "finished": true,
+          "generated_tokens": 47,
+          "prompt_tokens": 184,
+          "load_seconds": 0.6512120830011554,
+          "service_seconds": 0.47880166600225493,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(286.3) - (235.8)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(286.3) - (235.8)"
+            ],
+            "values": [
+              "101/2"
+            ],
+            "answer": "50.5"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "50.5",
+            "checked": "50.5",
+            "retrieved": "50.5",
+            "grounded": "50.5",
+            "agreement": "50.5"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "50.5",
+            "source": "PNC/2008/page_32.pdf-2",
+            "steps": [
+              "(286.3) - (235.8)"
+            ],
+            "evidence": {
+              "5,1": [
+                "Net debt",
+                "2019",
+                "286.3"
+              ],
+              "5,2": [
+                "Net debt",
+                "2018",
+                "235.8"
+              ]
+            },
+            "rank": 2,
+            "transposed": false,
+            "score": 2.7829365079365074
+          },
+          "native_plan": {
+            "steps": [
+              "(286.3) - (235.8)"
+            ],
+            "amounts": [
+              "1179/5",
+              "2863/10"
+            ],
+            "value": "50.5"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2027667,
+          "decision_ns": 118209
+        }
+      },
+      "gold": "50.5",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.10990695899818093,
+      "output": {
+        "revision": "1f85d9b13b1fed08a525e00bb89dcb28adae4b6ae167da7e60a166f5ae48d70a",
+        "artifact_bytes": 440,
+        "source_open": true,
+        "question": "What was the change in net debt from 2018 to 2019? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004862080022576265,
+        "source_read_and_lookup_seconds": 0.00021254199964459985,
+        "parent_cache_bytes": 560,
+        "parent_source_bytes": 378,
+        "answer": "50.5",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "b046ea89b7e8121aea30bb5207f2cd743cc2f8d65cc7eab9c3469834a9b7e3b7",
+        "evidence": {
+          "cell": [
+            5,
+            1
+          ],
+          "old": "295.2",
+          "new": "286.3",
+          "replacements": 1,
+          "steps": [
+            "((286.3)) - (235.8)"
+          ],
+          "answer": "50.5"
+        },
+        "status": "answered",
+        "cache_bytes": 562,
+        "cache_read_write_seconds": 0.0009851670038187876
+      },
+      "gold": "50.5",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09617458299908321,
+      "output": {
+        "revision": "1f85d9b13b1fed08a525e00bb89dcb28adae4b6ae167da7e60a166f5ae48d70a",
+        "artifact_bytes": 440,
+        "source_open": true,
+        "question": "What number appears in row \"Depreciation and amortisation of property, plant and equipment, software and development\" under \"2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005231670002103783,
+        "source_read_and_lookup_seconds": 0.00020383299852255732,
+        "answer": "32.9",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "32.9",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09172637500159908,
+      "output": {
+        "revision": "1f85d9b13b1fed08a525e00bb89dcb28adae4b6ae167da7e60a166f5ae48d70a",
+        "artifact_bytes": 440,
+        "source_open": true,
+        "question": "What number appears in row \"Depreciation and amortisation of property, plant and equipment, software and development\" under \"2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004794589985976927,
+        "source_read_and_lookup_seconds": 0.0001529159999336116,
+        "answer": "32.9",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "32.9",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1122
+}

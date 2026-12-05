@@ -1,0 +1,475 @@
+{
+  "identity": {
+    "id": "UAA/2018/page_40.pdf-1",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "063fe1e3432a7c779df158557ea7de64bfbdd3f2673e9e1eb77e7616c6cdc5d7",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "3ddc13e0726a7073005798b645a9813826b85f51d4f7c46d4a45b218309fbcf9",
+        "parent": null,
+        "artifact_bytes": 620,
+        "seconds": 0.0008192919995053671
+      },
+      0.02937608399952296
+    ],
+    [
+      {
+        "revision": "6d2240af2799849f52130d3945a9aba2cbf0a2674e047ad62558aa1054070bdd",
+        "parent": "3ddc13e0726a7073005798b645a9813826b85f51d4f7c46d4a45b218309fbcf9",
+        "artifact_bytes": 682,
+        "seconds": 0.000872874996275641
+      },
+      0.02898004199960269
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.2124875000008615,
+      "output": {
+        "revision": "3ddc13e0726a7073005798b645a9813826b85f51d4f7c46d4a45b218309fbcf9",
+        "artifact_bytes": 620,
+        "source_open": true,
+        "question": "what was connected fitness as a percentage of total net revenue in 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004852920028497465,
+        "source_read_and_lookup_seconds": 0.00020300000323913991,
+        "answer": "2.317595078935181",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "2.317595078935181",
+          "protocol": "thinking",
+          "text": "r1 = (120357) / (5193185)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(120357) / (5193185)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 71,
+          "prompt_tokens": 378,
+          "load_seconds": 0.6465532920046826,
+          "service_seconds": 0.7453192500033765,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(120357) / (5193185)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(120357) / (5193185)",
+              "r1 * 100"
+            ],
+            "values": [
+              "120357/5193185",
+              "2407140/1038637"
+            ],
+            "answer": "2.317595078935181"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "2.317595078935181",
+            "checked": "2.317595078935181",
+            "retrieved": "2.317595078935181",
+            "grounded": "2.317595078935181",
+            "agreement": "2.317595078935181"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "2.317595078935181",
+            "source": "UA/2005/page_32.pdf-1",
+            "steps": [
+              "(120357) / (5193185)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "6,1": [
+                "connected fitness",
+                "year ended december 31 , 2018",
+                "120357"
+              ],
+              "7,1": [
+                "total net revenues",
+                "year ended december 31 , 2018",
+                "$ 5193185"
+              ]
+            },
+            "rank": 6,
+            "transposed": false,
+            "score": 2.3785714285714286
+          },
+          "native_plan": {
+            "steps": [
+              "(120357) / (5193185)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "120357",
+              "5193185"
+            ],
+            "value": "2.317595078935181"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 1753750,
+          "decision_ns": 127667
+        }
+      },
+      "gold": "2.317595078935181",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.2599472500005504,
+      "output": {
+        "revision": "3ddc13e0726a7073005798b645a9813826b85f51d4f7c46d4a45b218309fbcf9",
+        "artifact_bytes": 620,
+        "source_open": true,
+        "question": "what was connected fitness as a percentage of total net revenue in 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00052375000086613,
+        "source_read_and_lookup_seconds": 0.00022620800154982135,
+        "cache_read_seconds": 4.169996827840805e-07,
+        "answer": "2.317595078935181",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "2.317595078935181",
+          "protocol": "thinking",
+          "text": "r1 = (120357) / (5193185)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(120357) / (5193185)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 71,
+          "prompt_tokens": 378,
+          "load_seconds": 0.6463631660008105,
+          "service_seconds": 0.7409358329969109,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(120357) / (5193185)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(120357) / (5193185)",
+              "r1 * 100"
+            ],
+            "values": [
+              "120357/5193185",
+              "2407140/1038637"
+            ],
+            "answer": "2.317595078935181"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "2.317595078935181",
+            "checked": "2.317595078935181",
+            "retrieved": "2.317595078935181",
+            "grounded": "2.317595078935181",
+            "agreement": "2.317595078935181"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "2.317595078935181",
+            "source": "UA/2005/page_32.pdf-1",
+            "steps": [
+              "(120357) / (5193185)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "6,1": [
+                "connected fitness",
+                "year ended december 31 , 2018",
+                "120357"
+              ],
+              "7,1": [
+                "total net revenues",
+                "year ended december 31 , 2018",
+                "$ 5193185"
+              ]
+            },
+            "rank": 6,
+            "transposed": false,
+            "score": 2.3785714285714286
+          },
+          "native_plan": {
+            "steps": [
+              "(120357) / (5193185)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "120357",
+              "5193185"
+            ],
+            "value": "2.317595078935181"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2147250,
+          "decision_ns": 175375
+        },
+        "cache_bytes": 619,
+        "cache_write_seconds": 0.0011190420045750216
+      },
+      "gold": "2.317595078935181",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10264291700150352,
+      "output": {
+        "revision": "3ddc13e0726a7073005798b645a9813826b85f51d4f7c46d4a45b218309fbcf9",
+        "artifact_bytes": 620,
+        "source_open": true,
+        "question": "What number appears in row \"license\" under \"year ended december 31 , 2017\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000553457997739315,
+        "source_read_and_lookup_seconds": 0.00018245799583382905,
+        "answer": "116575",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "116575",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09738245799962897,
+      "output": {
+        "revision": "3ddc13e0726a7073005798b645a9813826b85f51d4f7c46d4a45b218309fbcf9",
+        "artifact_bytes": 620,
+        "source_open": true,
+        "question": "What number appears in row \"license\" under \"year ended december 31 , 2017\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00048637500003678724,
+        "source_read_and_lookup_seconds": 0.00020341699564596638,
+        "answer": "116575",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "116575",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.10005008299776819,
+      "output": {
+        "revision": "6d2240af2799849f52130d3945a9aba2cbf0a2674e047ad62558aa1054070bdd",
+        "artifact_bytes": 682,
+        "source_open": true,
+        "question": "what was connected fitness as a percentage of total net revenue in 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00047054100286914036,
+        "source_read_and_lookup_seconds": 0.00021629199909511954,
+        "parent_cache_bytes": 619,
+        "parent_source_bytes": 620,
+        "answer": "2.050969113877803",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "3ddc13e0726a7073005798b645a9813826b85f51d4f7c46d4a45b218309fbcf9",
+        "evidence": {
+          "cell": [
+            7,
+            1
+          ],
+          "old": "5193185",
+          "new": "5868299",
+          "replacements": 1,
+          "steps": [
+            "(120357) / ((5868299))",
+            "r1 * 100"
+          ],
+          "answer": "2.050969113877803"
+        },
+        "status": "answered",
+        "cache_bytes": 621,
+        "cache_read_write_seconds": 0.0011089580002590083
+      },
+      "gold": "2.050969113877803",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.2168214170014835,
+      "output": {
+        "revision": "6d2240af2799849f52130d3945a9aba2cbf0a2674e047ad62558aa1054070bdd",
+        "artifact_bytes": 682,
+        "source_open": true,
+        "question": "what was connected fitness as a percentage of total net revenue in 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000468459002149757,
+        "source_read_and_lookup_seconds": 0.0002018750019487925,
+        "answer": "2.050969113877803",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "2.050969113877803",
+          "protocol": "thinking",
+          "text": "r1 = (120357) / (5868299)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(120357) / (5868299)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 71,
+          "prompt_tokens": 378,
+          "load_seconds": 0.6484571670007426,
+          "service_seconds": 0.7437657080008648,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(120357) / (5868299)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(120357) / (5868299)",
+              "r1 * 100"
+            ],
+            "values": [
+              "120357/5868299",
+              "12035700/5868299"
+            ],
+            "answer": "2.050969113877803"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "2.050969113877803",
+            "checked": "2.050969113877803",
+            "retrieved": "2.050969113877803",
+            "grounded": "2.050969113877803",
+            "agreement": "2.050969113877803"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "2.050969113877803",
+            "source": "UA/2005/page_32.pdf-1",
+            "steps": [
+              "(120357) / (5868299)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "6,1": [
+                "connected fitness",
+                "year ended december 31 , 2018",
+                "120357"
+              ],
+              "7,1": [
+                "total net revenues",
+                "year ended december 31 , 2018",
+                "$ 5868299"
+              ]
+            },
+            "rank": 6,
+            "transposed": false,
+            "score": 2.3785714285714286
+          },
+          "native_plan": {
+            "steps": [
+              "(120357) / (5868299)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "120357",
+              "5868299"
+            ],
+            "value": "2.050969113877803"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2166459,
+          "decision_ns": 156958
+        }
+      },
+      "gold": "2.050969113877803",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.10352287499699742,
+      "output": {
+        "revision": "6d2240af2799849f52130d3945a9aba2cbf0a2674e047ad62558aa1054070bdd",
+        "artifact_bytes": 682,
+        "source_open": true,
+        "question": "What number appears in row \"license\" under \"year ended december 31 , 2017\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005949160040472634,
+        "source_read_and_lookup_seconds": 0.000228666998737026,
+        "answer": "116575",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "116575",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09909154199704062,
+      "output": {
+        "revision": "6d2240af2799849f52130d3945a9aba2cbf0a2674e047ad62558aa1054070bdd",
+        "artifact_bytes": 682,
+        "source_open": true,
+        "question": "What number appears in row \"license\" under \"year ended december 31 , 2017\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005670000027748756,
+        "source_read_and_lookup_seconds": 0.00021099999867146835,
+        "answer": "116575",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "116575",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1240
+}

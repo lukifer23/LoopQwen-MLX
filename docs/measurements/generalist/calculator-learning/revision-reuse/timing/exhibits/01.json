@@ -1,0 +1,475 @@
+{
+  "identity": {
+    "id": "RL/2017/page_9.pdf-2",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "063fe1e3432a7c779df158557ea7de64bfbdd3f2673e9e1eb77e7616c6cdc5d7",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "454b154fb4d8a76231ceff9a41d9bfbf07cb51712fbd1a110048aacddc0423a1",
+        "parent": null,
+        "artifact_bytes": 184,
+        "seconds": 0.0008779580020927824
+      },
+      0.02919516600377392
+    ],
+    [
+      {
+        "revision": "595c0837a7301a2dc4571346fd45ee30a4af7e30c28789cf5accb52b349e36ba",
+        "parent": "454b154fb4d8a76231ceff9a41d9bfbf07cb51712fbd1a110048aacddc0423a1",
+        "artifact_bytes": 246,
+        "seconds": 0.0008724579965928569
+      },
+      0.028886083004181273
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.0513325420033652,
+      "output": {
+        "revision": "454b154fb4d8a76231ceff9a41d9bfbf07cb51712fbd1a110048aacddc0423a1",
+        "artifact_bytes": 184,
+        "source_open": true,
+        "question": "what percentage of wholesale doors as of april 1 , 2017 where in the asia segment? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004676249955082312,
+        "source_read_and_lookup_seconds": 0.0002045419969363138,
+        "cache_read_seconds": 1.66997779160738e-07,
+        "answer": "1.402114418534903",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "1.402114418534903",
+          "protocol": "thinking",
+          "text": "r1 = (187) / (13337)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(187) / (13337)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 61,
+          "prompt_tokens": 110,
+          "load_seconds": 0.6474608749995241,
+          "service_seconds": 0.5712539580053999,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(187) / (13337)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(187) / (13337)",
+              "r1 * 100"
+            ],
+            "values": [
+              "187/13337",
+              "18700/13337"
+            ],
+            "answer": "1.402114418534903"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "1.402114418534903",
+            "checked": "1.402114418534903",
+            "retrieved": "1.402114418534903",
+            "grounded": "1.402114418534903",
+            "agreement": "1.402114418534903"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "1.402114418534903",
+            "source": "APTV/2016/page_44.pdf-2",
+            "steps": [
+              "(187) / (13337)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "3,1": [
+                "asia",
+                "doors",
+                "187"
+              ],
+              "5,1": [
+                "total",
+                "doors",
+                "13337"
+              ]
+            },
+            "rank": 2,
+            "transposed": true,
+            "score": 1.9112637362637361
+          },
+          "native_plan": {
+            "steps": [
+              "(187) / (13337)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "187",
+              "13337"
+            ],
+            "value": "1.402114418534903"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 1640292,
+          "decision_ns": 109625
+        },
+        "cache_bytes": 624,
+        "cache_write_seconds": 0.0008023750051506795
+      },
+      "gold": "1.402114418534903",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.0459638749962323,
+      "output": {
+        "revision": "454b154fb4d8a76231ceff9a41d9bfbf07cb51712fbd1a110048aacddc0423a1",
+        "artifact_bytes": 184,
+        "source_open": true,
+        "question": "what percentage of wholesale doors as of april 1 , 2017 where in the asia segment? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005063339995103888,
+        "source_read_and_lookup_seconds": 0.00021454100351547822,
+        "answer": "1.402114418534903",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "1.402114418534903",
+          "protocol": "thinking",
+          "text": "r1 = (187) / (13337)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(187) / (13337)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 61,
+          "prompt_tokens": 110,
+          "load_seconds": 0.6520442500041099,
+          "service_seconds": 0.5694445829940378,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(187) / (13337)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(187) / (13337)",
+              "r1 * 100"
+            ],
+            "values": [
+              "187/13337",
+              "18700/13337"
+            ],
+            "answer": "1.402114418534903"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "1.402114418534903",
+            "checked": "1.402114418534903",
+            "retrieved": "1.402114418534903",
+            "grounded": "1.402114418534903",
+            "agreement": "1.402114418534903"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "1.402114418534903",
+            "source": "APTV/2016/page_44.pdf-2",
+            "steps": [
+              "(187) / (13337)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "3,1": [
+                "asia",
+                "doors",
+                "187"
+              ],
+              "5,1": [
+                "total",
+                "doors",
+                "13337"
+              ]
+            },
+            "rank": 2,
+            "transposed": true,
+            "score": 1.9112637362637361
+          },
+          "native_plan": {
+            "steps": [
+              "(187) / (13337)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "187",
+              "13337"
+            ],
+            "value": "1.402114418534903"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 1771042,
+          "decision_ns": 107708
+        }
+      },
+      "gold": "1.402114418534903",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10315624999930151,
+      "output": {
+        "revision": "454b154fb4d8a76231ceff9a41d9bfbf07cb51712fbd1a110048aacddc0423a1",
+        "artifact_bytes": 184,
+        "source_open": true,
+        "question": "What number appears in row \"asia\" under \"doors\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000549750002392102,
+        "source_read_and_lookup_seconds": 0.0002294999940204434,
+        "answer": "187",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "187",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09556624999822816,
+      "output": {
+        "revision": "454b154fb4d8a76231ceff9a41d9bfbf07cb51712fbd1a110048aacddc0423a1",
+        "artifact_bytes": 184,
+        "source_open": true,
+        "question": "What number appears in row \"asia\" under \"doors\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000517041000421159,
+        "source_read_and_lookup_seconds": 0.00020854200556641445,
+        "answer": "187",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "187",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.0434010839962866,
+      "output": {
+        "revision": "595c0837a7301a2dc4571346fd45ee30a4af7e30c28789cf5accb52b349e36ba",
+        "artifact_bytes": 246,
+        "source_open": true,
+        "question": "what percentage of wholesale doors as of april 1 , 2017 where in the asia segment? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004805409989785403,
+        "source_read_and_lookup_seconds": 0.0002130840002791956,
+        "answer": "1.611652158924416",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "1.611652158924416",
+          "protocol": "thinking",
+          "text": "r1 = (187) / (11603)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(187) / (11603)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 61,
+          "prompt_tokens": 110,
+          "load_seconds": 0.6504563330017845,
+          "service_seconds": 0.5695011670031818,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(187) / (11603)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(187) / (11603)",
+              "r1 * 100"
+            ],
+            "values": [
+              "187/11603",
+              "18700/11603"
+            ],
+            "answer": "1.611652158924416"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "1.611652158924416",
+            "checked": "1.611652158924416",
+            "retrieved": "1.611652158924416",
+            "grounded": "1.611652158924416",
+            "agreement": "1.611652158924416"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "1.611652158924416",
+            "source": "APTV/2016/page_44.pdf-2",
+            "steps": [
+              "(187) / (11603)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "3,1": [
+                "asia",
+                "doors",
+                "187"
+              ],
+              "5,1": [
+                "total",
+                "doors",
+                "11603"
+              ]
+            },
+            "rank": 2,
+            "transposed": true,
+            "score": 1.9112637362637361
+          },
+          "native_plan": {
+            "steps": [
+              "(187) / (11603)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "187",
+              "11603"
+            ],
+            "value": "1.611652158924416"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 1766458,
+          "decision_ns": 110791
+        }
+      },
+      "gold": "1.611652158924416",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.1126676249987213,
+      "output": {
+        "revision": "595c0837a7301a2dc4571346fd45ee30a4af7e30c28789cf5accb52b349e36ba",
+        "artifact_bytes": 246,
+        "source_open": true,
+        "question": "what percentage of wholesale doors as of april 1 , 2017 where in the asia segment? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005474999998114072,
+        "source_read_and_lookup_seconds": 0.00020945799769833684,
+        "parent_cache_bytes": 624,
+        "parent_source_bytes": 184,
+        "answer": "1.611652158924416",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "454b154fb4d8a76231ceff9a41d9bfbf07cb51712fbd1a110048aacddc0423a1",
+        "evidence": {
+          "cell": [
+            5,
+            1
+          ],
+          "old": "13337",
+          "new": "11603",
+          "replacements": 1,
+          "steps": [
+            "(187) / ((11603))",
+            "r1 * 100"
+          ],
+          "answer": "1.611652158924416"
+        },
+        "status": "answered",
+        "cache_bytes": 626,
+        "cache_read_write_seconds": 0.0010877910026465543
+      },
+      "gold": "1.611652158924416",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09585454199986998,
+      "output": {
+        "revision": "595c0837a7301a2dc4571346fd45ee30a4af7e30c28789cf5accb52b349e36ba",
+        "artifact_bytes": 246,
+        "source_open": true,
+        "question": "What number appears in row \"asia\" under \"doors\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004759580042446032,
+        "source_read_and_lookup_seconds": 0.00019945899839513004,
+        "answer": "187",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "187",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09296212500339607,
+      "output": {
+        "revision": "595c0837a7301a2dc4571346fd45ee30a4af7e30c28789cf5accb52b349e36ba",
+        "artifact_bytes": 246,
+        "source_open": true,
+        "question": "What number appears in row \"asia\" under \"doors\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004952910021529533,
+        "source_read_and_lookup_seconds": 0.00020879200019408017,
+        "answer": "187",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "187",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1250
+}

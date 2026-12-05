@@ -1,0 +1,468 @@
+{
+  "identity": {
+    "id": "f1034ee7-b182-48d5-bad8-1d9902500f57",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "c016dcbb1867dd7cfb2187dceec234b2796c1992e8650d917b2b1479c3367e7f",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "f091ec1ae97816b131d6a2d62ea53e0b1776c02372fc1d1a53766e170a31de88",
+        "parent": null,
+        "artifact_bytes": 383,
+        "seconds": 0.0008835419939714484
+      },
+      0.02908991700678598
+    ],
+    [
+      {
+        "revision": "d9f6525151dbe709e2978731998a47938b98065031030b719d11b70160184db0",
+        "parent": "f091ec1ae97816b131d6a2d62ea53e0b1776c02372fc1d1a53766e170a31de88",
+        "artifact_bytes": 445,
+        "seconds": 0.0009557079974911176
+      },
+      0.029082084001856856
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.0428729580016807,
+      "output": {
+        "revision": "f091ec1ae97816b131d6a2d62ea53e0b1776c02372fc1d1a53766e170a31de88",
+        "artifact_bytes": 383,
+        "source_open": true,
+        "question": "What is the difference in the number of rights 'granted during the period' between 2018 and 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004849580000154674,
+        "source_read_and_lookup_seconds": 0.00020754100114572793,
+        "answer": "-1226114",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-1226114",
+          "protocol": "thinking",
+          "text": "r1 = (4465617) - (5691731)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(4465617) - (5691731)\"]}}",
+          "finished": true,
+          "generated_tokens": 55,
+          "prompt_tokens": 236,
+          "load_seconds": 0.6443869159993483,
+          "service_seconds": 0.5703624589950778,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(4465617) - (5691731)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(4465617) - (5691731)"
+            ],
+            "values": [
+              "-1226114"
+            ],
+            "answer": "-1226114"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-1226114",
+            "checked": "-1226114",
+            "retrieved": "-21.54202298035519",
+            "grounded": "-1226114",
+            "agreement": "-1226114"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-21.54202298035519",
+            "source": "OKE/2012/page_91.pdf-1",
+            "steps": [
+              "(4465617) - (5691731)",
+              "(r1) / (5691731)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "3,1": [
+                "Granted during the period",
+                "2019",
+                "4,465,617"
+              ],
+              "3,2": [
+                "Granted during the period",
+                "2018",
+                "5,691,731"
+              ]
+            },
+            "rank": 2,
+            "transposed": false,
+            "score": 2.238888888888889
+          },
+          "native_plan": {
+            "steps": [
+              "(4465617) - (5691731)"
+            ],
+            "amounts": [
+              "4465617",
+              "5691731"
+            ],
+            "value": "-1226114"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2321333,
+          "decision_ns": 116917
+        }
+      },
+      "gold": "1226114",
+      "correct": false
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.056926083001599,
+      "output": {
+        "revision": "f091ec1ae97816b131d6a2d62ea53e0b1776c02372fc1d1a53766e170a31de88",
+        "artifact_bytes": 383,
+        "source_open": true,
+        "question": "What is the difference in the number of rights 'granted during the period' between 2018 and 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005659590024151839,
+        "source_read_and_lookup_seconds": 0.00021695900068152696,
+        "cache_read_seconds": 1.66997779160738e-07,
+        "answer": "-1226114",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-1226114",
+          "protocol": "thinking",
+          "text": "r1 = (4465617) - (5691731)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(4465617) - (5691731)\"]}}",
+          "finished": true,
+          "generated_tokens": 55,
+          "prompt_tokens": 236,
+          "load_seconds": 0.6437412500017672,
+          "service_seconds": 0.5711669579977752,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(4465617) - (5691731)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(4465617) - (5691731)"
+            ],
+            "values": [
+              "-1226114"
+            ],
+            "answer": "-1226114"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-1226114",
+            "checked": "-1226114",
+            "retrieved": "-21.54202298035519",
+            "grounded": "-1226114",
+            "agreement": "-1226114"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-21.54202298035519",
+            "source": "OKE/2012/page_91.pdf-1",
+            "steps": [
+              "(4465617) - (5691731)",
+              "(r1) / (5691731)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "3,1": [
+                "Granted during the period",
+                "2019",
+                "4,465,617"
+              ],
+              "3,2": [
+                "Granted during the period",
+                "2018",
+                "5,691,731"
+              ]
+            },
+            "rank": 2,
+            "transposed": false,
+            "score": 2.238888888888889
+          },
+          "native_plan": {
+            "steps": [
+              "(4465617) - (5691731)"
+            ],
+            "amounts": [
+              "4465617",
+              "5691731"
+            ],
+            "value": "-1226114"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2058333,
+          "decision_ns": 103625
+        },
+        "cache_bytes": 627,
+        "cache_write_seconds": 0.0010222499986412004
+      },
+      "gold": "1226114",
+      "correct": false
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10267283299617702,
+      "output": {
+        "revision": "f091ec1ae97816b131d6a2d62ea53e0b1776c02372fc1d1a53766e170a31de88",
+        "artifact_bytes": 383,
+        "source_open": true,
+        "question": "What number appears in row \"Outstanding at start of period\" under \"2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000552958001208026,
+        "source_read_and_lookup_seconds": 0.0002449999956297688,
+        "answer": "6,737,076",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "6737076",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.0956562909996137,
+      "output": {
+        "revision": "f091ec1ae97816b131d6a2d62ea53e0b1776c02372fc1d1a53766e170a31de88",
+        "artifact_bytes": 383,
+        "source_open": true,
+        "question": "What number appears in row \"Outstanding at start of period\" under \"2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004973329996573739,
+        "source_read_and_lookup_seconds": 0.00020287500228732824,
+        "answer": "6,737,076",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "6737076",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.10034075000294251,
+      "output": {
+        "revision": "d9f6525151dbe709e2978731998a47938b98065031030b719d11b70160184db0",
+        "artifact_bytes": 445,
+        "source_open": true,
+        "question": "What is the difference in the number of rights 'granted during the period' between 2018 and 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004966670021531172,
+        "source_read_and_lookup_seconds": 0.00023670800146646798,
+        "parent_cache_bytes": 627,
+        "parent_source_bytes": 383,
+        "answer": "-1396866",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "f091ec1ae97816b131d6a2d62ea53e0b1776c02372fc1d1a53766e170a31de88",
+        "evidence": {
+          "cell": [
+            3,
+            2
+          ],
+          "old": "5691731",
+          "new": "5862483",
+          "replacements": 1,
+          "steps": [
+            "(4465617) - ((5862483))"
+          ],
+          "answer": "-1396866"
+        },
+        "status": "answered",
+        "cache_bytes": 629,
+        "cache_read_write_seconds": 0.0008477500014123507
+      },
+      "gold": "1396866",
+      "correct": false
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.0326513330001035,
+      "output": {
+        "revision": "d9f6525151dbe709e2978731998a47938b98065031030b719d11b70160184db0",
+        "artifact_bytes": 445,
+        "source_open": true,
+        "question": "What is the difference in the number of rights 'granted during the period' between 2018 and 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004942920058965683,
+        "source_read_and_lookup_seconds": 0.00014850000297883525,
+        "answer": "-1396866",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-1396866",
+          "protocol": "thinking",
+          "text": "r1 = (4465617) - (5862483)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(4465617) - (5862483)\"]}}",
+          "finished": true,
+          "generated_tokens": 55,
+          "prompt_tokens": 236,
+          "load_seconds": 0.6409590420007589,
+          "service_seconds": 0.5713422079934389,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(4465617) - (5862483)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(4465617) - (5862483)"
+            ],
+            "values": [
+              "-1396866"
+            ],
+            "answer": "-1396866"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-1396866",
+            "checked": "-1396866",
+            "retrieved": "-23.8272076865724",
+            "grounded": "-1396866",
+            "agreement": "-1396866"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-23.8272076865724",
+            "source": "OKE/2012/page_91.pdf-1",
+            "steps": [
+              "(4465617) - (5862483)",
+              "(r1) / (5862483)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "3,1": [
+                "Granted during the period",
+                "2019",
+                "4,465,617"
+              ],
+              "3,2": [
+                "Granted during the period",
+                "2018",
+                "5,862,483"
+              ]
+            },
+            "rank": 2,
+            "transposed": false,
+            "score": 2.238888888888889
+          },
+          "native_plan": {
+            "steps": [
+              "(4465617) - (5862483)"
+            ],
+            "amounts": [
+              "4465617",
+              "5862483"
+            ],
+            "value": "-1396866"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2182875,
+          "decision_ns": 114000
+        }
+      },
+      "gold": "1396866",
+      "correct": false
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09966016600083094,
+      "output": {
+        "revision": "d9f6525151dbe709e2978731998a47938b98065031030b719d11b70160184db0",
+        "artifact_bytes": 445,
+        "source_open": true,
+        "question": "What number appears in row \"Outstanding at start of period\" under \"2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005360409995773807,
+        "source_read_and_lookup_seconds": 0.00020512499759206548,
+        "answer": "6,737,076",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "6737076",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.0990454580023652,
+      "output": {
+        "revision": "d9f6525151dbe709e2978731998a47938b98065031030b719d11b70160184db0",
+        "artifact_bytes": 445,
+        "source_open": true,
+        "question": "What number appears in row \"Outstanding at start of period\" under \"2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004932500014547259,
+        "source_read_and_lookup_seconds": 0.0002018750019487925,
+        "answer": "6,737,076",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "6737076",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1256
+}

@@ -1,0 +1,519 @@
+{
+  "identity": {
+    "id": "7cd3aedf-1291-4fea-bc9d-a25c65727b7b",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "c016dcbb1867dd7cfb2187dceec234b2796c1992e8650d917b2b1479c3367e7f",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "d83a64a1596430b6a6bfccf64193cbc8aff2005ae7853331d8a7fb33f633afb6",
+        "parent": null,
+        "artifact_bytes": 938,
+        "seconds": 0.0008877920045051724
+      },
+      0.029817583999829367
+    ],
+    [
+      {
+        "revision": "fd1a629df97ca574495b21c68c319ce46f401312d300277f990bb726d2b270a8",
+        "parent": "d83a64a1596430b6a6bfccf64193cbc8aff2005ae7853331d8a7fb33f633afb6",
+        "artifact_bytes": 1000,
+        "seconds": 0.0009270000009564683
+      },
+      0.029123665997758508
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 1.9948215830008849,
+      "output": {
+        "revision": "d83a64a1596430b6a6bfccf64193cbc8aff2005ae7853331d8a7fb33f633afb6",
+        "artifact_bytes": 938,
+        "source_open": true,
+        "question": "What is the 2018 average free cash flow? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004890830023214221,
+        "source_read_and_lookup_seconds": 0.00018691699369810522,
+        "cache_read_seconds": 3.7500285543501377e-07,
+        "answer": "173.1206726013848",
+        "method": "worked-program",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "1805.666666666667",
+          "protocol": "thinking",
+          "text": "r1 = (5417) / (3)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(5417) / (3)\"]}}",
+          "finished": true,
+          "generated_tokens": 37,
+          "prompt_tokens": 454,
+          "load_seconds": 0.6483118329997524,
+          "service_seconds": 0.5096157910011243,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(5417) / (3)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(5417) / (3)"
+            ],
+            "values": [
+              "5417/3"
+            ],
+            "answer": "1805.666666666667"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "1805.666666666667",
+            "checked": "1805.666666666667",
+            "retrieved": "173.1206726013848",
+            "grounded": "173.1206726013848",
+            "agreement": "173.1206726013848"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "173.1206726013848",
+            "source": "MAR/2018/page_42.pdf-1",
+            "steps": [
+              "(7001) / (4044)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "8,2": [
+                "Operating free cash flow",
+                "2018",
+                "7,001"
+              ],
+              "16,2": [
+                "Free cash flow",
+                "2018",
+                "4,044"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.4453514739229028
+          },
+          "native_plan": {
+            "steps": [
+              "(5417) / (3)"
+            ],
+            "amounts": [
+              "3",
+              "5417"
+            ],
+            "value": "1805.666666666667"
+          },
+          "checked_proof": null,
+          "grounded": false,
+          "agreement": false,
+          "retrieval_ns": 2832209,
+          "decision_ns": 211709
+        }
+      },
+      "gold": "3680",
+      "correct": false
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 1.983151916996576,
+      "output": {
+        "revision": "d83a64a1596430b6a6bfccf64193cbc8aff2005ae7853331d8a7fb33f633afb6",
+        "artifact_bytes": 938,
+        "source_open": true,
+        "question": "What is the 2018 average free cash flow? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005527090033865534,
+        "source_read_and_lookup_seconds": 0.00017070899775717407,
+        "answer": "173.1206726013848",
+        "method": "worked-program",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "1805.666666666667",
+          "protocol": "thinking",
+          "text": "r1 = (5417) / (3)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(5417) / (3)\"]}}",
+          "finished": true,
+          "generated_tokens": 37,
+          "prompt_tokens": 454,
+          "load_seconds": 0.6403923750040121,
+          "service_seconds": 0.5094118749984773,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(5417) / (3)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(5417) / (3)"
+            ],
+            "values": [
+              "5417/3"
+            ],
+            "answer": "1805.666666666667"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "1805.666666666667",
+            "checked": "1805.666666666667",
+            "retrieved": "173.1206726013848",
+            "grounded": "173.1206726013848",
+            "agreement": "173.1206726013848"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "173.1206726013848",
+            "source": "MAR/2018/page_42.pdf-1",
+            "steps": [
+              "(7001) / (4044)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "8,2": [
+                "Operating free cash flow",
+                "2018",
+                "7,001"
+              ],
+              "16,2": [
+                "Free cash flow",
+                "2018",
+                "4,044"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.4453514739229028
+          },
+          "native_plan": {
+            "steps": [
+              "(5417) / (3)"
+            ],
+            "amounts": [
+              "3",
+              "5417"
+            ],
+            "value": "1805.666666666667"
+          },
+          "checked_proof": null,
+          "grounded": false,
+          "agreement": false,
+          "retrieval_ns": 2396958,
+          "decision_ns": 186583
+        }
+      },
+      "gold": "3680",
+      "correct": false
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10312608300591819,
+      "output": {
+        "revision": "d83a64a1596430b6a6bfccf64193cbc8aff2005ae7853331d8a7fb33f633afb6",
+        "artifact_bytes": 938,
+        "source_open": true,
+        "question": "What number appears in row \"Capital additions\" under \"2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005766249960288405,
+        "source_read_and_lookup_seconds": 0.00018925000040326267,
+        "answer": "(7,321)",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "-7321",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09650704199884785,
+      "output": {
+        "revision": "d83a64a1596430b6a6bfccf64193cbc8aff2005ae7853331d8a7fb33f633afb6",
+        "artifact_bytes": 938,
+        "source_open": true,
+        "question": "What number appears in row \"Capital additions\" under \"2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005677919980371371,
+        "source_read_and_lookup_seconds": 0.00024149999808287248,
+        "answer": "(7,321)",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "-7321",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 1.9877669580018846,
+      "output": {
+        "revision": "fd1a629df97ca574495b21c68c319ce46f401312d300277f990bb726d2b270a8",
+        "artifact_bytes": 1000,
+        "source_open": true,
+        "question": "What is the 2018 average free cash flow? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004928330017719418,
+        "source_read_and_lookup_seconds": 0.00017829200078267604,
+        "answer": "173.1206726013848",
+        "method": "worked-program",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "1805.666666666667",
+          "protocol": "thinking",
+          "text": "r1 = (5417) / (3)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(5417) / (3)\"]}}",
+          "finished": true,
+          "generated_tokens": 37,
+          "prompt_tokens": 454,
+          "load_seconds": 0.6550387920069625,
+          "service_seconds": 0.5099479589989642,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(5417) / (3)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(5417) / (3)"
+            ],
+            "values": [
+              "5417/3"
+            ],
+            "answer": "1805.666666666667"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "1805.666666666667",
+            "checked": "1805.666666666667",
+            "retrieved": "173.1206726013848",
+            "grounded": "173.1206726013848",
+            "agreement": "173.1206726013848"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "173.1206726013848",
+            "source": "MAR/2018/page_42.pdf-1",
+            "steps": [
+              "(7001) / (4044)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "8,2": [
+                "Operating free cash flow",
+                "2018",
+                "7,001"
+              ],
+              "16,2": [
+                "Free cash flow",
+                "2018",
+                "4,044"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.4453514739229028
+          },
+          "native_plan": {
+            "steps": [
+              "(5417) / (3)"
+            ],
+            "amounts": [
+              "3",
+              "5417"
+            ],
+            "value": "1805.666666666667"
+          },
+          "checked_proof": null,
+          "grounded": false,
+          "agreement": false,
+          "retrieval_ns": 2476750,
+          "decision_ns": 198083
+        }
+      },
+      "gold": "3630.5",
+      "correct": false
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.0126833339963923,
+      "output": {
+        "revision": "fd1a629df97ca574495b21c68c319ce46f401312d300277f990bb726d2b270a8",
+        "artifact_bytes": 1000,
+        "source_open": true,
+        "question": "What is the 2018 average free cash flow? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000552875004359521,
+        "source_read_and_lookup_seconds": 0.0002599579966044985,
+        "cache_read_seconds": 8.045799768297002e-05,
+        "answer": "173.1206726013848",
+        "method": "worked-program",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "1805.666666666667",
+          "protocol": "thinking",
+          "text": "r1 = (5417) / (3)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(5417) / (3)\"]}}",
+          "finished": true,
+          "generated_tokens": 37,
+          "prompt_tokens": 454,
+          "load_seconds": 0.6511184589980985,
+          "service_seconds": 0.5109587909973925,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(5417) / (3)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(5417) / (3)"
+            ],
+            "values": [
+              "5417/3"
+            ],
+            "answer": "1805.666666666667"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "1805.666666666667",
+            "checked": "1805.666666666667",
+            "retrieved": "173.1206726013848",
+            "grounded": "173.1206726013848",
+            "agreement": "173.1206726013848"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "173.1206726013848",
+            "source": "MAR/2018/page_42.pdf-1",
+            "steps": [
+              "(7001) / (4044)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "8,2": [
+                "Operating free cash flow",
+                "2018",
+                "7,001"
+              ],
+              "16,2": [
+                "Free cash flow",
+                "2018",
+                "4,044"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.4453514739229028
+          },
+          "native_plan": {
+            "steps": [
+              "(5417) / (3)"
+            ],
+            "amounts": [
+              "3",
+              "5417"
+            ],
+            "value": "1805.666666666667"
+          },
+          "checked_proof": null,
+          "grounded": false,
+          "agreement": false,
+          "retrieval_ns": 2563666,
+          "decision_ns": 182042
+        }
+      },
+      "gold": "3630.5",
+      "correct": false
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.10015641700010747,
+      "output": {
+        "revision": "fd1a629df97ca574495b21c68c319ce46f401312d300277f990bb726d2b270a8",
+        "artifact_bytes": 1000,
+        "source_open": true,
+        "question": "What number appears in row \"Capital additions\" under \"2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005423749971669167,
+        "source_read_and_lookup_seconds": 0.00025012499827425927,
+        "answer": "(7,321)",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "-7321",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.096642750002502,
+      "output": {
+        "revision": "fd1a629df97ca574495b21c68c319ce46f401312d300277f990bb726d2b270a8",
+        "artifact_bytes": 1000,
+        "source_open": true,
+        "question": "What number appears in row \"Capital additions\" under \"2018\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000490999998874031,
+        "source_read_and_lookup_seconds": 0.0001655000014579855,
+        "answer": "(7,321)",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "-7321",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 0
+}

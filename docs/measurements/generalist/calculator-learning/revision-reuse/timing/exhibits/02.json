@@ -1,0 +1,475 @@
+{
+  "identity": {
+    "id": "AOS/2010/page_23.pdf-1",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "063fe1e3432a7c779df158557ea7de64bfbdd3f2673e9e1eb77e7616c6cdc5d7",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "c103576813d224d511e10d176f40f8b710c6ae1f708cbc7dac647b5918ab1d02",
+        "parent": null,
+        "artifact_bytes": 555,
+        "seconds": 0.0008715000003576279
+      },
+      0.029404958004306536
+    ],
+    [
+      {
+        "revision": "954ceb9d6c8e4fff28753b1967c0f4434759555aa1a1a19f2d1d9b9ddf24c5f2",
+        "parent": "c103576813d224d511e10d176f40f8b710c6ae1f708cbc7dac647b5918ab1d02",
+        "artifact_bytes": 617,
+        "seconds": 0.0008892499972716905
+      },
+      0.029401540996332187
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.1456550000002608,
+      "output": {
+        "revision": "c103576813d224d511e10d176f40f8b710c6ae1f708cbc7dac647b5918ab1d02",
+        "artifact_bytes": 555,
+        "source_open": true,
+        "question": "what percentage of total aggregate contractual obligations is composed of long-term debt? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004734590038424358,
+        "source_read_and_lookup_seconds": 0.0002197920039179735,
+        "answer": "72.68170426065163",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "72.68170426065163",
+          "protocol": "thinking",
+          "text": "r1 = (261.0) / (359.1)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(261.0) / (359.1)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 65,
+          "prompt_tokens": 269,
+          "load_seconds": 0.6492587910033762,
+          "service_seconds": 0.6635296250024112,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(261.0) / (359.1)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(261.0) / (359.1)",
+              "r1 * 100"
+            ],
+            "values": [
+              "290/399",
+              "29000/399"
+            ],
+            "answer": "72.68170426065163"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "72.68170426065163",
+            "checked": "72.68170426065163",
+            "retrieved": "72.68170426065163",
+            "grounded": "72.68170426065163",
+            "agreement": "72.68170426065163"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "72.68170426065163",
+            "source": "BKR/2018/page_61.pdf-1",
+            "steps": [
+              "(261.0) / (359.1)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "1,1": [
+                "long-term debt",
+                "( dollars in millions ) total",
+                "$ 261.0"
+              ],
+              "5,1": [
+                "total",
+                "( dollars in millions ) total",
+                "$ 359.1"
+              ]
+            },
+            "rank": 4,
+            "transposed": false,
+            "score": 2.1454016221873364
+          },
+          "native_plan": {
+            "steps": [
+              "(261.0) / (359.1)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "261",
+              "3591/10"
+            ],
+            "value": "72.68170426065163"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2258708,
+          "decision_ns": 177375
+        }
+      },
+      "gold": "72.68170426065163",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.1636566250017495,
+      "output": {
+        "revision": "c103576813d224d511e10d176f40f8b710c6ae1f708cbc7dac647b5918ab1d02",
+        "artifact_bytes": 555,
+        "source_open": true,
+        "question": "what percentage of total aggregate contractual obligations is composed of long-term debt? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005513750002137385,
+        "source_read_and_lookup_seconds": 0.00023012499877950177,
+        "cache_read_seconds": 7.080016075633466e-07,
+        "answer": "72.68170426065163",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "72.68170426065163",
+          "protocol": "thinking",
+          "text": "r1 = (261.0) / (359.1)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(261.0) / (359.1)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 65,
+          "prompt_tokens": 269,
+          "load_seconds": 0.6537215420030407,
+          "service_seconds": 0.6603990410003462,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(261.0) / (359.1)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(261.0) / (359.1)",
+              "r1 * 100"
+            ],
+            "values": [
+              "290/399",
+              "29000/399"
+            ],
+            "answer": "72.68170426065163"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "72.68170426065163",
+            "checked": "72.68170426065163",
+            "retrieved": "72.68170426065163",
+            "grounded": "72.68170426065163",
+            "agreement": "72.68170426065163"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "72.68170426065163",
+            "source": "BKR/2018/page_61.pdf-1",
+            "steps": [
+              "(261.0) / (359.1)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "1,1": [
+                "long-term debt",
+                "( dollars in millions ) total",
+                "$ 261.0"
+              ],
+              "5,1": [
+                "total",
+                "( dollars in millions ) total",
+                "$ 359.1"
+              ]
+            },
+            "rank": 4,
+            "transposed": false,
+            "score": 2.1454016221873364
+          },
+          "native_plan": {
+            "steps": [
+              "(261.0) / (359.1)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "261",
+              "3591/10"
+            ],
+            "value": "72.68170426065163"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2269250,
+          "decision_ns": 210042
+        },
+        "cache_bytes": 633,
+        "cache_write_seconds": 0.0007957920024637133
+      },
+      "gold": "72.68170426065163",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10037899999588262,
+      "output": {
+        "revision": "c103576813d224d511e10d176f40f8b710c6ae1f708cbc7dac647b5918ab1d02",
+        "artifact_bytes": 555,
+        "source_open": true,
+        "question": "What number appears in row \"long-term debt\" under \"more than5 years\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005253339986666106,
+        "source_read_and_lookup_seconds": 0.0001621249975869432,
+        "answer": "$ 32.0",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "32.0",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09593533299630508,
+      "output": {
+        "revision": "c103576813d224d511e10d176f40f8b710c6ae1f708cbc7dac647b5918ab1d02",
+        "artifact_bytes": 555,
+        "source_open": true,
+        "question": "What number appears in row \"long-term debt\" under \"more than5 years\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004996249990654178,
+        "source_read_and_lookup_seconds": 0.00020879099611192942,
+        "answer": "$ 32.0",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "32.0",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.10032558300008532,
+      "output": {
+        "revision": "954ceb9d6c8e4fff28753b1967c0f4434759555aa1a1a19f2d1d9b9ddf24c5f2",
+        "artifact_bytes": 617,
+        "source_open": true,
+        "question": "what percentage of total aggregate contractual obligations is composed of long-term debt? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00047433400322915986,
+        "source_read_and_lookup_seconds": 0.00020987499738112092,
+        "parent_cache_bytes": 633,
+        "parent_source_bytes": 555,
+        "answer": "83.54673495518566",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "c103576813d224d511e10d176f40f8b710c6ae1f708cbc7dac647b5918ab1d02",
+        "evidence": {
+          "cell": [
+            5,
+            1
+          ],
+          "old": "359.1",
+          "new": "312.4",
+          "replacements": 1,
+          "steps": [
+            "(261.0) / ((312.4))",
+            "r1 * 100"
+          ],
+          "answer": "83.54673495518566"
+        },
+        "status": "answered",
+        "cache_bytes": 635,
+        "cache_read_write_seconds": 0.0009827499961829744
+      },
+      "gold": "83.54673495518566",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.121348125001532,
+      "output": {
+        "revision": "954ceb9d6c8e4fff28753b1967c0f4434759555aa1a1a19f2d1d9b9ddf24c5f2",
+        "artifact_bytes": 617,
+        "source_open": true,
+        "question": "what percentage of total aggregate contractual obligations is composed of long-term debt? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004578750013024546,
+        "source_read_and_lookup_seconds": 0.00020016700000269338,
+        "answer": "83.54673495518566",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "83.54673495518566",
+          "protocol": "thinking",
+          "text": "r1 = (261.0) / (312.4)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(261.0) / (312.4)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 65,
+          "prompt_tokens": 269,
+          "load_seconds": 0.648319874999288,
+          "service_seconds": 0.6604373750014929,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(261.0) / (312.4)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(261.0) / (312.4)",
+              "r1 * 100"
+            ],
+            "values": [
+              "1305/1562",
+              "65250/781"
+            ],
+            "answer": "83.54673495518566"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "83.54673495518566",
+            "checked": "83.54673495518566",
+            "retrieved": "83.54673495518566",
+            "grounded": "83.54673495518566",
+            "agreement": "83.54673495518566"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "83.54673495518566",
+            "source": "BKR/2018/page_61.pdf-1",
+            "steps": [
+              "(261.0) / (312.4)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "1,1": [
+                "long-term debt",
+                "( dollars in millions ) total",
+                "$ 261.0"
+              ],
+              "5,1": [
+                "total",
+                "( dollars in millions ) total",
+                "$ 312.4"
+              ]
+            },
+            "rank": 4,
+            "transposed": false,
+            "score": 2.1454016221873364
+          },
+          "native_plan": {
+            "steps": [
+              "(261.0) / (312.4)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "261",
+              "1562/5"
+            ],
+            "value": "83.54673495518566"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2130042,
+          "decision_ns": 160958
+        }
+      },
+      "gold": "83.54673495518566",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.10270025000500027,
+      "output": {
+        "revision": "954ceb9d6c8e4fff28753b1967c0f4434759555aa1a1a19f2d1d9b9ddf24c5f2",
+        "artifact_bytes": 617,
+        "source_open": true,
+        "question": "What number appears in row \"long-term debt\" under \"more than5 years\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005431249956018291,
+        "source_read_and_lookup_seconds": 0.00025179200019920245,
+        "answer": "$ 32.0",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "32.0",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.0971046250051586,
+      "output": {
+        "revision": "954ceb9d6c8e4fff28753b1967c0f4434759555aa1a1a19f2d1d9b9ddf24c5f2",
+        "artifact_bytes": 617,
+        "source_open": true,
+        "question": "What number appears in row \"long-term debt\" under \"more than5 years\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000506290998600889,
+        "source_read_and_lookup_seconds": 0.0002032919946941547,
+        "answer": "$ 32.0",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "32.0",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1268
+}

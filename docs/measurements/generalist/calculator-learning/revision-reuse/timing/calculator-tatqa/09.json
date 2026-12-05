@@ -1,0 +1,468 @@
+{
+  "identity": {
+    "id": "f12806ca-aa4c-4fe6-84fc-10cefca76a9e",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "c016dcbb1867dd7cfb2187dceec234b2796c1992e8650d917b2b1479c3367e7f",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "328daadab92c6365ace047d6b1d09efd14195f070eb15c9523cda1cb337d2fd9",
+        "parent": null,
+        "artifact_bytes": 796,
+        "seconds": 0.0008341250068042427
+      },
+      0.02952670800004853
+    ],
+    [
+      {
+        "revision": "fb3dc91951b53c959a5b3c21235ef7a71f748f1a67532310c4beee71b8452f9f",
+        "parent": "328daadab92c6365ace047d6b1d09efd14195f070eb15c9523cda1cb337d2fd9",
+        "artifact_bytes": 858,
+        "seconds": 0.0008811250008875504
+      },
+      0.02824624999630032
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.135688999995182,
+      "output": {
+        "revision": "328daadab92c6365ace047d6b1d09efd14195f070eb15c9523cda1cb337d2fd9",
+        "artifact_bytes": 796,
+        "source_open": true,
+        "question": "What is the change in the operating revenue under continuing operations from 2018 to 2019? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00047212500066962093,
+        "source_read_and_lookup_seconds": 0.00021262500376906246,
+        "cache_read_seconds": 1.2500095181167126e-07,
+        "answer": "-22772",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-22772",
+          "protocol": "thinking",
+          "text": "r1 = (154159) - (176931)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(154159) - (176931)\"]}}",
+          "finished": true,
+          "generated_tokens": 51,
+          "prompt_tokens": 484,
+          "load_seconds": 0.6505326659971615,
+          "service_seconds": 0.6297101669988479,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(154159) - (176931)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(154159) - (176931)"
+            ],
+            "values": [
+              "-22772"
+            ],
+            "answer": "-22772"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-22772",
+            "checked": "-22772",
+            "retrieved": "-12.87055405779654",
+            "grounded": "-22772",
+            "agreement": "-22772"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-12.87055405779654",
+            "source": "D/2002/page_39.pdf-3",
+            "steps": [
+              "(154159) - (176931)",
+              "(r1) / (176931)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "2,1": [
+                "Operating revenue",
+                "2019  $\u2019000",
+                "154,159"
+              ],
+              "2,2": [
+                "Operating revenue",
+                "2018 $\u2019000 RESTATED3",
+                "176,931"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.5533613445378154
+          },
+          "native_plan": {
+            "steps": [
+              "(154159) - (176931)"
+            ],
+            "amounts": [
+              "154159",
+              "176931"
+            ],
+            "value": "-22772"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2963417,
+          "decision_ns": 201000
+        },
+        "cache_bytes": 605,
+        "cache_write_seconds": 0.001021500000206288
+      },
+      "gold": "-22772",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.110964667001099,
+      "output": {
+        "revision": "328daadab92c6365ace047d6b1d09efd14195f070eb15c9523cda1cb337d2fd9",
+        "artifact_bytes": 796,
+        "source_open": true,
+        "question": "What is the change in the operating revenue under continuing operations from 2018 to 2019? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005612919994746335,
+        "source_read_and_lookup_seconds": 0.00027370899624656886,
+        "answer": "-22772",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-22772",
+          "protocol": "thinking",
+          "text": "r1 = (154159) - (176931)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(154159) - (176931)\"]}}",
+          "finished": true,
+          "generated_tokens": 51,
+          "prompt_tokens": 484,
+          "load_seconds": 0.6462204160052352,
+          "service_seconds": 0.6315683749999152,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(154159) - (176931)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(154159) - (176931)"
+            ],
+            "values": [
+              "-22772"
+            ],
+            "answer": "-22772"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-22772",
+            "checked": "-22772",
+            "retrieved": "-12.87055405779654",
+            "grounded": "-22772",
+            "agreement": "-22772"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-12.87055405779654",
+            "source": "D/2002/page_39.pdf-3",
+            "steps": [
+              "(154159) - (176931)",
+              "(r1) / (176931)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "2,1": [
+                "Operating revenue",
+                "2019  $\u2019000",
+                "154,159"
+              ],
+              "2,2": [
+                "Operating revenue",
+                "2018 $\u2019000 RESTATED3",
+                "176,931"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.5533613445378154
+          },
+          "native_plan": {
+            "steps": [
+              "(154159) - (176931)"
+            ],
+            "amounts": [
+              "154159",
+              "176931"
+            ],
+            "value": "-22772"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2825333,
+          "decision_ns": 189917
+        }
+      },
+      "gold": "-22772",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10249958300119033,
+      "output": {
+        "revision": "328daadab92c6365ace047d6b1d09efd14195f070eb15c9523cda1cb337d2fd9",
+        "artifact_bytes": 796,
+        "source_open": true,
+        "question": "What number appears in row \"EPS (cents)\" under \"2018 $\u2019000 RESTATED3\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005942079951637425,
+        "source_read_and_lookup_seconds": 0.00017329199908999726,
+        "answer": "(7.0)",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "-7.0",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09585570899798768,
+      "output": {
+        "revision": "328daadab92c6365ace047d6b1d09efd14195f070eb15c9523cda1cb337d2fd9",
+        "artifact_bytes": 796,
+        "source_open": true,
+        "question": "What number appears in row \"EPS (cents)\" under \"2018 $\u2019000 RESTATED3\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005116660031490028,
+        "source_read_and_lookup_seconds": 0.00021508300415007398,
+        "answer": "(7.0)",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "-7.0",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.093590459000552,
+      "output": {
+        "revision": "fb3dc91951b53c959a5b3c21235ef7a71f748f1a67532310c4beee71b8452f9f",
+        "artifact_bytes": 858,
+        "source_open": true,
+        "question": "What is the change in the operating revenue under continuing operations from 2018 to 2019? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000527750002220273,
+        "source_read_and_lookup_seconds": 0.00022112499573267996,
+        "answer": "-17464",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-17464",
+          "protocol": "thinking",
+          "text": "r1 = (154159) - (171623)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(154159) - (171623)\"]}}",
+          "finished": true,
+          "generated_tokens": 51,
+          "prompt_tokens": 484,
+          "load_seconds": 0.6395333340042271,
+          "service_seconds": 0.6324572080047801,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(154159) - (171623)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(154159) - (171623)"
+            ],
+            "values": [
+              "-17464"
+            ],
+            "answer": "-17464"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-17464",
+            "checked": "-17464",
+            "retrieved": "-10.17579228891233",
+            "grounded": "-17464",
+            "agreement": "-17464"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-10.17579228891233",
+            "source": "D/2002/page_39.pdf-3",
+            "steps": [
+              "(154159) - (171623)",
+              "(r1) / (171623)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "2,1": [
+                "Operating revenue",
+                "2019  $\u2019000",
+                "154,159"
+              ],
+              "2,2": [
+                "Operating revenue",
+                "2018 $\u2019000 RESTATED3",
+                "171,623"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.5533613445378154
+          },
+          "native_plan": {
+            "steps": [
+              "(154159) - (171623)"
+            ],
+            "amounts": [
+              "154159",
+              "171623"
+            ],
+            "value": "-17464"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2950750,
+          "decision_ns": 217209
+        }
+      },
+      "gold": "-17464",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.1130968750003376,
+      "output": {
+        "revision": "fb3dc91951b53c959a5b3c21235ef7a71f748f1a67532310c4beee71b8452f9f",
+        "artifact_bytes": 858,
+        "source_open": true,
+        "question": "What is the change in the operating revenue under continuing operations from 2018 to 2019? Give the numerical answer in thousand. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005568749984377064,
+        "source_read_and_lookup_seconds": 0.0002381250014877878,
+        "parent_cache_bytes": 605,
+        "parent_source_bytes": 796,
+        "answer": "-17464",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "328daadab92c6365ace047d6b1d09efd14195f070eb15c9523cda1cb337d2fd9",
+        "evidence": {
+          "cell": [
+            2,
+            2
+          ],
+          "old": "176931",
+          "new": "171623",
+          "replacements": 1,
+          "steps": [
+            "(154159) - ((171623))"
+          ],
+          "answer": "-17464"
+        },
+        "status": "answered",
+        "cache_bytes": 607,
+        "cache_read_write_seconds": 0.0012116670040995814
+      },
+      "gold": "-17464",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09528479200525908,
+      "output": {
+        "revision": "fb3dc91951b53c959a5b3c21235ef7a71f748f1a67532310c4beee71b8452f9f",
+        "artifact_bytes": 858,
+        "source_open": true,
+        "question": "What number appears in row \"EPS (cents)\" under \"2018 $\u2019000 RESTATED3\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00047537500358885154,
+        "source_read_and_lookup_seconds": 0.0002121659999829717,
+        "answer": "(7.0)",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "-7.0",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09078087499801768,
+      "output": {
+        "revision": "fb3dc91951b53c959a5b3c21235ef7a71f748f1a67532310c4beee71b8452f9f",
+        "artifact_bytes": 858,
+        "source_open": true,
+        "question": "What number appears in row \"EPS (cents)\" under \"2018 $\u2019000 RESTATED3\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00047574999916832894,
+        "source_read_and_lookup_seconds": 0.0002309159972355701,
+        "answer": "(7.0)",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "-7.0",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1212
+}

@@ -23,6 +23,7 @@ STAGES = (
     ("strong_content", "run"),
     ("revision_service",),
     ("delivery_campaign",),
+    ("anchor_campaign",),
 )
 
 

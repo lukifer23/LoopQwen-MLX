@@ -10,12 +10,12 @@ from loopqwen.io import digest, read, save
 from scripts.generalist_revision_service import (
     ARM,
     DEST,
-    installed,
+    INDEX,
     PANEL,
+    RELEASE,
     SPLIT,
     TRANSFER,
-    INDEX,
-    RELEASE,
+    installed,
 )
 
 WRITE = """

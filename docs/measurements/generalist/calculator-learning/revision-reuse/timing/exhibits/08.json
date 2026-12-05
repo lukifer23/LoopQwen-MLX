@@ -1,0 +1,470 @@
+{
+  "identity": {
+    "id": "DISCA/2008/page_141.pdf-4",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "063fe1e3432a7c779df158557ea7de64bfbdd3f2673e9e1eb77e7616c6cdc5d7",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "d5c9811e8d21bc7a21171c37008123d670e9b359715c42b3502c33f55909ee1e",
+        "parent": null,
+        "artifact_bytes": 334,
+        "seconds": 0.0009001670041470788
+      },
+      0.030007291003130376
+    ],
+    [
+      {
+        "revision": "31ece6e240353ecc94a7c592534405a265bccba2951d04298c55fb827e73b5bb",
+        "parent": "d5c9811e8d21bc7a21171c37008123d670e9b359715c42b3502c33f55909ee1e",
+        "artifact_bytes": 395,
+        "seconds": 0.0009478329957346432
+      },
+      0.028959709001355805
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.3259568749999744,
+      "output": {
+        "revision": "d5c9811e8d21bc7a21171c37008123d670e9b359715c42b3502c33f55909ee1e",
+        "artifact_bytes": 334,
+        "source_open": true,
+        "question": "what was the percentage cumulative total shareholder return on disca common stock from september 18 , 2008 to december 31 , 2008? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00046674999612150714,
+        "source_read_and_lookup_seconds": 0.00019708400213858113,
+        "answer": "2.53",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "2.53",
+          "protocol": "thinking",
+          "text": "r1 = (102.53) - (100)\nr2 = (r1) / (100)\nr3 = r2 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(102.53) - (100)\",\"(r1) / (100)\",\"r2 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 87,
+          "prompt_tokens": 254,
+          "load_seconds": 0.6690334579980117,
+          "service_seconds": 0.8270608329985407,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(102.53) - (100)\",\"(r1) / (100)\",\"r2 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(102.53) - (100)",
+              "(r1) / (100)",
+              "r2 * 100"
+            ],
+            "values": [
+              "253/100",
+              "253/10000",
+              "253/100"
+            ],
+            "answer": "2.53"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "2.53",
+            "checked": "2.53",
+            "retrieved": "2.53",
+            "grounded": "2.53",
+            "agreement": "2.53"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "2.53",
+            "source": "C/2015/page_314.pdf-1",
+            "steps": [
+              "(102.53) - (100)",
+              "(r1) / (100)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "1,3": [
+                "disca",
+                "december 31 2008",
+                "$ 102.53"
+              ]
+            },
+            "rank": 1,
+            "transposed": true,
+            "score": 2.6055555555555556
+          },
+          "native_plan": {
+            "steps": [
+              "(102.53) - (100)",
+              "(r1) / (100)",
+              "r2 * 100"
+            ],
+            "amounts": [
+              "10253/100"
+            ],
+            "value": "2.53"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2405375,
+          "decision_ns": 156334
+        }
+      },
+      "gold": "2.53",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.317162916995585,
+      "output": {
+        "revision": "d5c9811e8d21bc7a21171c37008123d670e9b359715c42b3502c33f55909ee1e",
+        "artifact_bytes": 334,
+        "source_open": true,
+        "question": "what was the percentage cumulative total shareholder return on disca common stock from september 18 , 2008 to december 31 , 2008? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005730420016334392,
+        "source_read_and_lookup_seconds": 0.00022066599922254682,
+        "cache_read_seconds": 1.66997779160738e-07,
+        "answer": "2.53",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "2.53",
+          "protocol": "thinking",
+          "text": "r1 = (102.53) - (100)\nr2 = (r1) / (100)\nr3 = r2 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(102.53) - (100)\",\"(r1) / (100)\",\"r2 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 87,
+          "prompt_tokens": 254,
+          "load_seconds": 0.6414837499978603,
+          "service_seconds": 0.8290355000062846,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(102.53) - (100)\",\"(r1) / (100)\",\"r2 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(102.53) - (100)",
+              "(r1) / (100)",
+              "r2 * 100"
+            ],
+            "values": [
+              "253/100",
+              "253/10000",
+              "253/100"
+            ],
+            "answer": "2.53"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "2.53",
+            "checked": "2.53",
+            "retrieved": "2.53",
+            "grounded": "2.53",
+            "agreement": "2.53"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "2.53",
+            "source": "C/2015/page_314.pdf-1",
+            "steps": [
+              "(102.53) - (100)",
+              "(r1) / (100)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "1,3": [
+                "disca",
+                "december 31 2008",
+                "$ 102.53"
+              ]
+            },
+            "rank": 1,
+            "transposed": true,
+            "score": 2.6055555555555556
+          },
+          "native_plan": {
+            "steps": [
+              "(102.53) - (100)",
+              "(r1) / (100)",
+              "r2 * 100"
+            ],
+            "amounts": [
+              "10253/100"
+            ],
+            "value": "2.53"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2265875,
+          "decision_ns": 146542
+        },
+        "cache_bytes": 674,
+        "cache_write_seconds": 0.0011329170010867529
+      },
+      "gold": "2.53",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10191849999682745,
+      "output": {
+        "revision": "d5c9811e8d21bc7a21171c37008123d670e9b359715c42b3502c33f55909ee1e",
+        "artifact_bytes": 334,
+        "source_open": true,
+        "question": "What number appears in row \"peer group\" under \"september 30 2008\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000541291999979876,
+        "source_read_and_lookup_seconds": 0.0002092080030706711,
+        "answer": "$ 92.67",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "92.67",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09684583299531369,
+      "output": {
+        "revision": "d5c9811e8d21bc7a21171c37008123d670e9b359715c42b3502c33f55909ee1e",
+        "artifact_bytes": 334,
+        "source_open": true,
+        "question": "What number appears in row \"peer group\" under \"september 30 2008\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004955420008627698,
+        "source_read_and_lookup_seconds": 0.00015229099517455325,
+        "answer": "$ 92.67",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "92.67",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.10042162500030827,
+      "output": {
+        "revision": "31ece6e240353ecc94a7c592534405a265bccba2951d04298c55fb827e73b5bb",
+        "artifact_bytes": 395,
+        "source_open": true,
+        "question": "what was the percentage cumulative total shareholder return on disca common stock from september 18 , 2008 to december 31 , 2008? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004795829954673536,
+        "source_read_and_lookup_seconds": 0.00022737499966751784,
+        "parent_cache_bytes": 674,
+        "parent_source_bytes": 334,
+        "answer": "-10.8",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "d5c9811e8d21bc7a21171c37008123d670e9b359715c42b3502c33f55909ee1e",
+        "evidence": {
+          "cell": [
+            1,
+            3
+          ],
+          "old": "102.53",
+          "new": "89.20",
+          "replacements": 1,
+          "steps": [
+            "((89.20)) - (100)",
+            "(r1) / (100)",
+            "r2 * 100"
+          ],
+          "answer": "-10.8"
+        },
+        "status": "answered",
+        "cache_bytes": 676,
+        "cache_read_write_seconds": 0.0013584170010290109
+      },
+      "gold": "-10.8",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.2909467499994207,
+      "output": {
+        "revision": "31ece6e240353ecc94a7c592534405a265bccba2951d04298c55fb827e73b5bb",
+        "artifact_bytes": 395,
+        "source_open": true,
+        "question": "what was the percentage cumulative total shareholder return on disca common stock from september 18 , 2008 to december 31 , 2008? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000506208001752384,
+        "source_read_and_lookup_seconds": 0.00024312499590450898,
+        "answer": "-10.8",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-10.8",
+          "protocol": "thinking",
+          "text": "r1 = (89.20) - (100)\nr2 = (r1) / (100)\nr3 = r2 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(89.20) - (100)\",\"(r1) / (100)\",\"r2 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 85,
+          "prompt_tokens": 253,
+          "load_seconds": 0.6454060840042075,
+          "service_seconds": 0.813804417004576,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(89.20) - (100)\",\"(r1) / (100)\",\"r2 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(89.20) - (100)",
+              "(r1) / (100)",
+              "r2 * 100"
+            ],
+            "values": [
+              "-54/5",
+              "-27/250",
+              "-54/5"
+            ],
+            "answer": "-10.8"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-10.8",
+            "checked": "-10.8",
+            "retrieved": "-10.8",
+            "grounded": "-10.8",
+            "agreement": "-10.8"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-10.8",
+            "source": "C/2015/page_314.pdf-1",
+            "steps": [
+              "(89.20) - (100)",
+              "(r1) / (100)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "1,3": [
+                "disca",
+                "december 31 2008",
+                "$ 89.20"
+              ]
+            },
+            "rank": 1,
+            "transposed": true,
+            "score": 2.6055555555555556
+          },
+          "native_plan": {
+            "steps": [
+              "(89.20) - (100)",
+              "(r1) / (100)",
+              "r2 * 100"
+            ],
+            "amounts": [
+              "446/5"
+            ],
+            "value": "-10.8"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2157833,
+          "decision_ns": 134209
+        }
+      },
+      "gold": "-10.8",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.10217858400574187,
+      "output": {
+        "revision": "31ece6e240353ecc94a7c592534405a265bccba2951d04298c55fb827e73b5bb",
+        "artifact_bytes": 395,
+        "source_open": true,
+        "question": "What number appears in row \"peer group\" under \"september 30 2008\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005608339997706935,
+        "source_read_and_lookup_seconds": 0.00023033300385577604,
+        "answer": "$ 92.67",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "92.67",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09718808400066337,
+      "output": {
+        "revision": "31ece6e240353ecc94a7c592534405a265bccba2951d04298c55fb827e73b5bb",
+        "artifact_bytes": 395,
+        "source_open": true,
+        "question": "What number appears in row \"peer group\" under \"september 30 2008\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005363750024116598,
+        "source_read_and_lookup_seconds": 0.00020891700114589185,
+        "answer": "$ 92.67",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "92.67",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1350
+}

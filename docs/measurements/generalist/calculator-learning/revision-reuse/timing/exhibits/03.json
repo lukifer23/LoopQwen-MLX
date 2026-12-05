@@ -1,0 +1,475 @@
+{
+  "identity": {
+    "id": "TROW/2013/page_25.pdf-3",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "063fe1e3432a7c779df158557ea7de64bfbdd3f2673e9e1eb77e7616c6cdc5d7",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "499c975758942a8f97bdd3da09ff6b084a6aea70977aa912930e0e48d7d23508",
+        "parent": null,
+        "artifact_bytes": 286,
+        "seconds": 0.0008841250019031577
+      },
+      0.02955133400246268
+    ],
+    [
+      {
+        "revision": "2913ac4400f6b22f665b3e46394e5e2e1cb31f9f92b5b58e0d0cae98d85ea7c4",
+        "parent": "499c975758942a8f97bdd3da09ff6b084a6aea70977aa912930e0e48d7d23508",
+        "artifact_bytes": 348,
+        "seconds": 0.0009095410059671849
+      },
+      0.028751958001521416
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.0478245839985902,
+      "output": {
+        "revision": "499c975758942a8f97bdd3da09ff6b084a6aea70977aa912930e0e48d7d23508",
+        "artifact_bytes": 286,
+        "source_open": true,
+        "question": "as of december 31 , 2013 what percentage of total contractual obligations is due to noncancelable operating leases? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004903750013909303,
+        "source_read_and_lookup_seconds": 0.00014937500236555934,
+        "cache_read_seconds": 2.079978003166616e-07,
+        "answer": "45.42124542124542",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "45.42124542124542",
+          "protocol": "thinking",
+          "text": "r1 = (124) / (273)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(124) / (273)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 57,
+          "prompt_tokens": 184,
+          "load_seconds": 0.6493921250003041,
+          "service_seconds": 0.5593758749964763,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(124) / (273)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(124) / (273)",
+              "r1 * 100"
+            ],
+            "values": [
+              "124/273",
+              "12400/273"
+            ],
+            "answer": "45.42124542124542"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "45.42124542124542",
+            "checked": "45.42124542124542",
+            "retrieved": "45.42124542124542",
+            "grounded": "45.42124542124542",
+            "agreement": "45.42124542124542"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "45.42124542124542",
+            "source": "GRMN/2007/page_76.pdf-1",
+            "steps": [
+              "(124) / (273)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "1,1": [
+                "noncancelable operating leases",
+                "total",
+                "$ 124"
+              ],
+              "3,1": [
+                "total",
+                "total",
+                "$ 273"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 3.1892857142857145
+          },
+          "native_plan": {
+            "steps": [
+              "(124) / (273)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "124",
+              "273"
+            ],
+            "value": "45.42124542124542"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 1913666,
+          "decision_ns": 108125
+        },
+        "cache_bytes": 655,
+        "cache_write_seconds": 0.0007183329944382422
+      },
+      "gold": "45.42124542124542",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.0406491670000833,
+      "output": {
+        "revision": "499c975758942a8f97bdd3da09ff6b084a6aea70977aa912930e0e48d7d23508",
+        "artifact_bytes": 286,
+        "source_open": true,
+        "question": "as of december 31 , 2013 what percentage of total contractual obligations is due to noncancelable operating leases? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000542290996236261,
+        "source_read_and_lookup_seconds": 0.00021150000247871503,
+        "answer": "45.42124542124542",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "45.42124542124542",
+          "protocol": "thinking",
+          "text": "r1 = (124) / (273)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(124) / (273)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 57,
+          "prompt_tokens": 184,
+          "load_seconds": 0.6481008750051842,
+          "service_seconds": 0.5612529999998515,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(124) / (273)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(124) / (273)",
+              "r1 * 100"
+            ],
+            "values": [
+              "124/273",
+              "12400/273"
+            ],
+            "answer": "45.42124542124542"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "45.42124542124542",
+            "checked": "45.42124542124542",
+            "retrieved": "45.42124542124542",
+            "grounded": "45.42124542124542",
+            "agreement": "45.42124542124542"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "45.42124542124542",
+            "source": "GRMN/2007/page_76.pdf-1",
+            "steps": [
+              "(124) / (273)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "1,1": [
+                "noncancelable operating leases",
+                "total",
+                "$ 124"
+              ],
+              "3,1": [
+                "total",
+                "total",
+                "$ 273"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 3.1892857142857145
+          },
+          "native_plan": {
+            "steps": [
+              "(124) / (273)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "124",
+              "273"
+            ],
+            "value": "45.42124542124542"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 1936292,
+          "decision_ns": 134041
+        }
+      },
+      "gold": "45.42124542124542",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10108374999981606,
+      "output": {
+        "revision": "499c975758942a8f97bdd3da09ff6b084a6aea70977aa912930e0e48d7d23508",
+        "artifact_bytes": 286,
+        "source_open": true,
+        "question": "What number appears in row \"other purchase commitments\" under \"later\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005481249972945079,
+        "source_read_and_lookup_seconds": 0.00015954200353007764,
+        "answer": "2014",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "2014",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09629537499858998,
+      "output": {
+        "revision": "499c975758942a8f97bdd3da09ff6b084a6aea70977aa912930e0e48d7d23508",
+        "artifact_bytes": 286,
+        "source_open": true,
+        "question": "What number appears in row \"other purchase commitments\" under \"later\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.000508917000843212,
+        "source_read_and_lookup_seconds": 0.00021266700059641153,
+        "answer": "2014",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "2014",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.0267171670056996,
+      "output": {
+        "revision": "2913ac4400f6b22f665b3e46394e5e2e1cb31f9f92b5b58e0d0cae98d85ea7c4",
+        "artifact_bytes": 348,
+        "source_open": true,
+        "question": "as of december 31 , 2013 what percentage of total contractual obligations is due to noncancelable operating leases? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00047166599688353017,
+        "source_read_and_lookup_seconds": 0.00021058299898868427,
+        "answer": "39.56043956043956",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "39.56043956043956",
+          "protocol": "thinking",
+          "text": "r1 = (108) / (273)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(108) / (273)\",\"r1 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 57,
+          "prompt_tokens": 184,
+          "load_seconds": 0.6478858339978615,
+          "service_seconds": 0.5606495419997373,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(108) / (273)\",\"r1 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(108) / (273)",
+              "r1 * 100"
+            ],
+            "values": [
+              "36/91",
+              "3600/91"
+            ],
+            "answer": "39.56043956043956"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "39.56043956043956",
+            "checked": "39.56043956043956",
+            "retrieved": "39.56043956043956",
+            "grounded": "39.56043956043956",
+            "agreement": "39.56043956043956"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "39.56043956043956",
+            "source": "GRMN/2007/page_76.pdf-1",
+            "steps": [
+              "(108) / (273)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "1,1": [
+                "noncancelable operating leases",
+                "total",
+                "$ 108"
+              ],
+              "3,1": [
+                "total",
+                "total",
+                "$ 273"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 3.1892857142857145
+          },
+          "native_plan": {
+            "steps": [
+              "(108) / (273)",
+              "r1 * 100"
+            ],
+            "amounts": [
+              "108",
+              "273"
+            ],
+            "value": "39.56043956043956"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2177917,
+          "decision_ns": 135834
+        }
+      },
+      "gold": "39.56043956043956",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.11271566699724644,
+      "output": {
+        "revision": "2913ac4400f6b22f665b3e46394e5e2e1cb31f9f92b5b58e0d0cae98d85ea7c4",
+        "artifact_bytes": 348,
+        "source_open": true,
+        "question": "as of december 31 , 2013 what percentage of total contractual obligations is due to noncancelable operating leases? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005590829969150946,
+        "source_read_and_lookup_seconds": 0.0002094590017804876,
+        "parent_cache_bytes": 655,
+        "parent_source_bytes": 286,
+        "answer": "39.56043956043956",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "499c975758942a8f97bdd3da09ff6b084a6aea70977aa912930e0e48d7d23508",
+        "evidence": {
+          "cell": [
+            1,
+            1
+          ],
+          "old": "124",
+          "new": "108",
+          "replacements": 1,
+          "steps": [
+            "((108)) / (273)",
+            "r1 * 100"
+          ],
+          "answer": "39.56043956043956"
+        },
+        "status": "answered",
+        "cache_bytes": 657,
+        "cache_read_write_seconds": 0.0012379170002532192
+      },
+      "gold": "39.56043956043956",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09867754099832382,
+      "output": {
+        "revision": "2913ac4400f6b22f665b3e46394e5e2e1cb31f9f92b5b58e0d0cae98d85ea7c4",
+        "artifact_bytes": 348,
+        "source_open": true,
+        "question": "What number appears in row \"other purchase commitments\" under \"later\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005072919957456179,
+        "source_read_and_lookup_seconds": 0.00021608399401884526,
+        "answer": "2014",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "2014",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09273899999971036,
+      "output": {
+        "revision": "2913ac4400f6b22f665b3e46394e5e2e1cb31f9f92b5b58e0d0cae98d85ea7c4",
+        "artifact_bytes": 348,
+        "source_open": true,
+        "question": "What number appears in row \"other purchase commitments\" under \"later\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004701249999925494,
+        "source_read_and_lookup_seconds": 0.0001972499958355911,
+        "answer": "2014",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "2014",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1312
+}

@@ -145,6 +145,13 @@ def run(arm, split, width=8, protocol="thinking"):
         ):
             raise ValueError("Different source-discrimination enrollment")
         group_budget = EVAL_LIMIT
+    elif arm.startswith("anchor-"):
+        from scripts.generalist_anchor_data import ACTORS as anchored, DESIGN, PIN as enrollment, EVAL_LIMIT
+
+        if (arm not in anchored or split not in {"development", "calculator-exhibits", "calculator-tatqa"}
+                or width != 8 or protocol not in {"thinking","thinking-long"} or read(enrollment)["design"] != digest(DESIGN)):
+            raise ValueError("Different ordinary-anchor evaluation")
+        group_budget = EVAL_LIMIT
     elif arm.startswith("delivery-"):
         from scripts.generalist_delivery_fit import EVAL_LIMIT
 

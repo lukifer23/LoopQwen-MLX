@@ -1,0 +1,465 @@
+{
+  "identity": {
+    "id": "741f8b2e-9312-4426-893d-69b99fab247b",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "c016dcbb1867dd7cfb2187dceec234b2796c1992e8650d917b2b1479c3367e7f",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "e3c8be0bc73cab0b4e90a22895ba9e3b5bd1fbf96b79ddc2d40f2f3bc9c4d6d6",
+        "parent": null,
+        "artifact_bytes": 721,
+        "seconds": 0.0009389999977429397
+      },
+      0.029504666999855544
+    ],
+    [
+      {
+        "revision": "6f44f3c061fef4546a2e36a7fa8d554d46af127b64b84689ab6ec5c3c8767c8b",
+        "parent": "e3c8be0bc73cab0b4e90a22895ba9e3b5bd1fbf96b79ddc2d40f2f3bc9c4d6d6",
+        "artifact_bytes": 783,
+        "seconds": 0.0008863330003805459
+      },
+      0.028403333999449387
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.062483207999321,
+      "output": {
+        "revision": "e3c8be0bc73cab0b4e90a22895ba9e3b5bd1fbf96b79ddc2d40f2f3bc9c4d6d6",
+        "artifact_bytes": 721,
+        "source_open": true,
+        "question": "What is the price of outstanding shares on September 30, 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00048654100100975484,
+        "source_read_and_lookup_seconds": 0.00014925000141374767,
+        "cache_read_seconds": 2.4999462766572833e-07,
+        "answer": "240986",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "240986",
+          "protocol": "thinking",
+          "text": "r1 = (1686902) / (7.00)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(1686902) / (7.00)\"]}}",
+          "finished": true,
+          "generated_tokens": 49,
+          "prompt_tokens": 403,
+          "load_seconds": 0.6432178329996532,
+          "service_seconds": 0.5839102919999277,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(1686902) / (7.00)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(1686902) / (7.00)"
+            ],
+            "values": [
+              "240986"
+            ],
+            "answer": "240986"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "240986",
+            "checked": "240986",
+            "retrieved": "0.0004149618650046061",
+            "grounded": "240986",
+            "agreement": "240986"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "0.0004149618650046061",
+            "source": "BDX/2016/page_62.pdf-1",
+            "steps": [
+              "(7.00) / (1686902)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "13,2": [
+                "Outstanding at September 30, 2019",
+                "Weighted-Average Exercise Price Per Share",
+                "7.00"
+              ],
+              "13,1": [
+                "Outstanding at September 30, 2019",
+                "Number of Shares",
+                "1,686,902"
+              ]
+            },
+            "rank": 1,
+            "transposed": true,
+            "score": 2.287433862433862
+          },
+          "native_plan": {
+            "steps": [
+              "(1686902) / (7.00)"
+            ],
+            "amounts": [
+              "7",
+              "1686902"
+            ],
+            "value": "240986"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2629625,
+          "decision_ns": 224875
+        },
+        "cache_bytes": 587,
+        "cache_write_seconds": 0.0010324999966542237
+      },
+      "gold": "11808314",
+      "correct": false
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.052838832998532,
+      "output": {
+        "revision": "e3c8be0bc73cab0b4e90a22895ba9e3b5bd1fbf96b79ddc2d40f2f3bc9c4d6d6",
+        "artifact_bytes": 721,
+        "source_open": true,
+        "question": "What is the price of outstanding shares on September 30, 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005485420042532496,
+        "source_read_and_lookup_seconds": 0.00021579100575763732,
+        "answer": "240986",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "240986",
+          "protocol": "thinking",
+          "text": "r1 = (1686902) / (7.00)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(1686902) / (7.00)\"]}}",
+          "finished": true,
+          "generated_tokens": 49,
+          "prompt_tokens": 403,
+          "load_seconds": 0.6440408339985879,
+          "service_seconds": 0.5832897500004037,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(1686902) / (7.00)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(1686902) / (7.00)"
+            ],
+            "values": [
+              "240986"
+            ],
+            "answer": "240986"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "240986",
+            "checked": "240986",
+            "retrieved": "0.0004149618650046061",
+            "grounded": "240986",
+            "agreement": "240986"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "0.0004149618650046061",
+            "source": "BDX/2016/page_62.pdf-1",
+            "steps": [
+              "(7.00) / (1686902)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "13,2": [
+                "Outstanding at September 30, 2019",
+                "Weighted-Average Exercise Price Per Share",
+                "7.00"
+              ],
+              "13,1": [
+                "Outstanding at September 30, 2019",
+                "Number of Shares",
+                "1,686,902"
+              ]
+            },
+            "rank": 1,
+            "transposed": true,
+            "score": 2.287433862433862
+          },
+          "native_plan": {
+            "steps": [
+              "(1686902) / (7.00)"
+            ],
+            "amounts": [
+              "7",
+              "1686902"
+            ],
+            "value": "240986"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2509833,
+          "decision_ns": 180583
+        }
+      },
+      "gold": "11808314",
+      "correct": false
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10300987499795156,
+      "output": {
+        "revision": "e3c8be0bc73cab0b4e90a22895ba9e3b5bd1fbf96b79ddc2d40f2f3bc9c4d6d6",
+        "artifact_bytes": 721,
+        "source_open": true,
+        "question": "What number appears in row \"Outstanding at September 30, 2019\" under \"Weighted-Average Remaining Contractual Term (in Years)\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005509999973583035,
+        "source_read_and_lookup_seconds": 0.0002279170003021136,
+        "answer": "5.4",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "5.4",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09516941699985182,
+      "output": {
+        "revision": "e3c8be0bc73cab0b4e90a22895ba9e3b5bd1fbf96b79ddc2d40f2f3bc9c4d6d6",
+        "artifact_bytes": 721,
+        "source_open": true,
+        "question": "What number appears in row \"Outstanding at September 30, 2019\" under \"Weighted-Average Remaining Contractual Term (in Years)\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005290420012897812,
+        "source_read_and_lookup_seconds": 0.000211207996471785,
+        "answer": "5.4",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "5.4",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.0470202079959563,
+      "output": {
+        "revision": "6f44f3c061fef4546a2e36a7fa8d554d46af127b64b84689ab6ec5c3c8767c8b",
+        "artifact_bytes": 783,
+        "source_open": true,
+        "question": "What is the price of outstanding shares on September 30, 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00046300000394694507,
+        "source_read_and_lookup_seconds": 0.0002137909978046082,
+        "answer": "233756.4285714286",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "233756.4285714286",
+          "protocol": "thinking",
+          "text": "r1 = (1636295) / (7.00)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(1636295) / (7.00)\"]}}",
+          "finished": true,
+          "generated_tokens": 49,
+          "prompt_tokens": 403,
+          "load_seconds": 0.6374654579994967,
+          "service_seconds": 0.5853865410026629,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(1636295) / (7.00)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(1636295) / (7.00)"
+            ],
+            "values": [
+              "1636295/7"
+            ],
+            "answer": "233756.4285714286"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "233756.4285714286",
+            "checked": "233756.4285714286",
+            "retrieved": "0.0004277957214316489",
+            "grounded": "233756.4285714286",
+            "agreement": "233756.4285714286"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "0.0004277957214316489",
+            "source": "BDX/2016/page_62.pdf-1",
+            "steps": [
+              "(7.00) / (1636295)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "13,2": [
+                "Outstanding at September 30, 2019",
+                "Weighted-Average Exercise Price Per Share",
+                "7.00"
+              ],
+              "13,1": [
+                "Outstanding at September 30, 2019",
+                "Number of Shares",
+                "1,636,295"
+              ]
+            },
+            "rank": 1,
+            "transposed": true,
+            "score": 2.287433862433862
+          },
+          "native_plan": {
+            "steps": [
+              "(1636295) / (7.00)"
+            ],
+            "amounts": [
+              "7",
+              "1636295"
+            ],
+            "value": "233756.4285714286"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2495458,
+          "decision_ns": 185708
+        }
+      },
+      "gold": "11454065",
+      "correct": false
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.11199416699673748,
+      "output": {
+        "revision": "6f44f3c061fef4546a2e36a7fa8d554d46af127b64b84689ab6ec5c3c8767c8b",
+        "artifact_bytes": 783,
+        "source_open": true,
+        "question": "What is the price of outstanding shares on September 30, 2019? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005792919982923195,
+        "source_read_and_lookup_seconds": 0.00023079100355971605,
+        "parent_cache_bytes": 587,
+        "parent_source_bytes": 721,
+        "answer": "233756.4285714286",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "e3c8be0bc73cab0b4e90a22895ba9e3b5bd1fbf96b79ddc2d40f2f3bc9c4d6d6",
+        "evidence": {
+          "cell": [
+            13,
+            1
+          ],
+          "old": "1686902",
+          "new": "1636295",
+          "replacements": 1,
+          "steps": [
+            "((1636295)) / (7.00)"
+          ],
+          "answer": "233756.4285714286"
+        },
+        "status": "answered",
+        "cache_bytes": 600,
+        "cache_read_write_seconds": 0.0011245829955441877
+      },
+      "gold": "11454065",
+      "correct": false
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09690129199589137,
+      "output": {
+        "revision": "6f44f3c061fef4546a2e36a7fa8d554d46af127b64b84689ab6ec5c3c8767c8b",
+        "artifact_bytes": 783,
+        "source_open": true,
+        "question": "What number appears in row \"Outstanding at September 30, 2019\" under \"Weighted-Average Remaining Contractual Term (in Years)\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004818330053240061,
+        "source_read_and_lookup_seconds": 0.00020179199782432988,
+        "answer": "5.4",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "5.4",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09153425000113202,
+      "output": {
+        "revision": "6f44f3c061fef4546a2e36a7fa8d554d46af127b64b84689ab6ec5c3c8767c8b",
+        "artifact_bytes": 783,
+        "source_open": true,
+        "question": "What number appears in row \"Outstanding at September 30, 2019\" under \"Weighted-Average Remaining Contractual Term (in Years)\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004868750038440339,
+        "source_read_and_lookup_seconds": 0.0002147920022252947,
+        "answer": "5.4",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "5.4",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1187
+}

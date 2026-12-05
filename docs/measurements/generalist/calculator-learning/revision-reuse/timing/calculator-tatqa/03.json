@@ -1,0 +1,468 @@
+{
+  "identity": {
+    "id": "a1912c87-d68c-42ea-b0da-98908097d227",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "c016dcbb1867dd7cfb2187dceec234b2796c1992e8650d917b2b1479c3367e7f",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "daff6baa522e18695e61173a4bb1c9dea1bb2e0ec90046855aa32f94af9b0498",
+        "parent": null,
+        "artifact_bytes": 795,
+        "seconds": 0.0008423330000368878
+      },
+      0.029322582995519042
+    ],
+    [
+      {
+        "revision": "a49dd584fd058ffe48b41130c7f34e49fc5c6cc3c39a179dafd105fcd43c35f1",
+        "parent": "daff6baa522e18695e61173a4bb1c9dea1bb2e0ec90046855aa32f94af9b0498",
+        "artifact_bytes": 857,
+        "seconds": 0.0008793750021141022
+      },
+      0.028703708994726185
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.059543167000811,
+      "output": {
+        "revision": "daff6baa522e18695e61173a4bb1c9dea1bb2e0ec90046855aa32f94af9b0498",
+        "artifact_bytes": 795,
+        "source_open": true,
+        "question": "What was the change in closing cash? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004821660040761344,
+        "source_read_and_lookup_seconds": 0.00015374999929917976,
+        "cache_read_seconds": 2.500019036233425e-07,
+        "answer": "61.6",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "61.6",
+          "protocol": "thinking",
+          "text": "r1 = (183.2) - (121.6)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(183.2) - (121.6)\"]}}",
+          "finished": true,
+          "generated_tokens": 47,
+          "prompt_tokens": 425,
+          "load_seconds": 0.6434572500002105,
+          "service_seconds": 0.5790494579996448,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(183.2) - (121.6)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(183.2) - (121.6)"
+            ],
+            "values": [
+              "308/5"
+            ],
+            "answer": "61.6"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "61.6",
+            "checked": "61.6",
+            "retrieved": "261.3412228796844",
+            "grounded": "61.6",
+            "agreement": "261.3412228796844"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "261.3412228796844",
+            "source": "MAR/2010/page_55.pdf-2",
+            "steps": [
+              "(183.2) - (50.7)",
+              "(r1) / (50.7)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "14,1": [
+                "Closing cash",
+                "2019",
+                "183.2"
+              ],
+              "14,3": [
+                "Closing cash",
+                "Change (%)",
+                "50.7"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.2822562358276643
+          },
+          "native_plan": {
+            "steps": [
+              "(183.2) - (121.6)"
+            ],
+            "amounts": [
+              "608/5",
+              "916/5"
+            ],
+            "value": "61.6"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 2410209,
+          "decision_ns": 241209
+        },
+        "cache_bytes": 546,
+        "cache_write_seconds": 0.0008852499959175475
+      },
+      "gold": "61.6",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.05683933399996,
+      "output": {
+        "revision": "daff6baa522e18695e61173a4bb1c9dea1bb2e0ec90046855aa32f94af9b0498",
+        "artifact_bytes": 795,
+        "source_open": true,
+        "question": "What was the change in closing cash? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005622079988825135,
+        "source_read_and_lookup_seconds": 0.00021837499662069604,
+        "answer": "61.6",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "61.6",
+          "protocol": "thinking",
+          "text": "r1 = (183.2) - (121.6)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(183.2) - (121.6)\"]}}",
+          "finished": true,
+          "generated_tokens": 47,
+          "prompt_tokens": 425,
+          "load_seconds": 0.6411919160018442,
+          "service_seconds": 0.5796195000002626,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(183.2) - (121.6)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(183.2) - (121.6)"
+            ],
+            "values": [
+              "308/5"
+            ],
+            "answer": "61.6"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "61.6",
+            "checked": "61.6",
+            "retrieved": "261.3412228796844",
+            "grounded": "61.6",
+            "agreement": "261.3412228796844"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "261.3412228796844",
+            "source": "MAR/2010/page_55.pdf-2",
+            "steps": [
+              "(183.2) - (50.7)",
+              "(r1) / (50.7)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "14,1": [
+                "Closing cash",
+                "2019",
+                "183.2"
+              ],
+              "14,3": [
+                "Closing cash",
+                "Change (%)",
+                "50.7"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.2822562358276643
+          },
+          "native_plan": {
+            "steps": [
+              "(183.2) - (121.6)"
+            ],
+            "amounts": [
+              "608/5",
+              "916/5"
+            ],
+            "value": "61.6"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 2371667,
+          "decision_ns": 245834
+        }
+      },
+      "gold": "61.6",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09960383300494868,
+      "output": {
+        "revision": "daff6baa522e18695e61173a4bb1c9dea1bb2e0ec90046855aa32f94af9b0498",
+        "artifact_bytes": 795,
+        "source_open": true,
+        "question": "What number appears in row \"Basic earnings per share (cents)\" under \"Change (%)\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005287089952616952,
+        "source_read_and_lookup_seconds": 0.00021237500186543912,
+        "answer": "39.9",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "39.9",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09550316599779762,
+      "output": {
+        "revision": "daff6baa522e18695e61173a4bb1c9dea1bb2e0ec90046855aa32f94af9b0498",
+        "artifact_bytes": 795,
+        "source_open": true,
+        "question": "What number appears in row \"Basic earnings per share (cents)\" under \"Change (%)\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004907090042252094,
+        "source_read_and_lookup_seconds": 0.00022141699446365237,
+        "answer": "39.9",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "39.9",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.0435942500043893,
+      "output": {
+        "revision": "a49dd584fd058ffe48b41130c7f34e49fc5c6cc3c39a179dafd105fcd43c35f1",
+        "artifact_bytes": 857,
+        "source_open": true,
+        "question": "What was the change in closing cash? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005000000019208528,
+        "source_read_and_lookup_seconds": 0.0002238750021206215,
+        "answer": "65.2",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "65.2",
+          "protocol": "thinking",
+          "text": "r1 = (183.2) - (118.0)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(183.2) - (118.0)\"]}}",
+          "finished": true,
+          "generated_tokens": 47,
+          "prompt_tokens": 425,
+          "load_seconds": 0.6410042500065174,
+          "service_seconds": 0.5804994169957354,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(183.2) - (118.0)\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(183.2) - (118.0)"
+            ],
+            "values": [
+              "326/5"
+            ],
+            "answer": "65.2"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "65.2",
+            "checked": "65.2",
+            "retrieved": "261.3412228796844",
+            "grounded": "65.2",
+            "agreement": "261.3412228796844"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "261.3412228796844",
+            "source": "MAR/2010/page_55.pdf-2",
+            "steps": [
+              "(183.2) - (50.7)",
+              "(r1) / (50.7)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "14,1": [
+                "Closing cash",
+                "2019",
+                "183.2"
+              ],
+              "14,3": [
+                "Closing cash",
+                "Change (%)",
+                "50.7"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 2.2822562358276643
+          },
+          "native_plan": {
+            "steps": [
+              "(183.2) - (118.0)"
+            ],
+            "amounts": [
+              "118",
+              "916/5"
+            ],
+            "value": "65.2"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 2361250,
+          "decision_ns": 227000
+        }
+      },
+      "gold": "65.2",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.11007820799568435,
+      "output": {
+        "revision": "a49dd584fd058ffe48b41130c7f34e49fc5c6cc3c39a179dafd105fcd43c35f1",
+        "artifact_bytes": 857,
+        "source_open": true,
+        "question": "What was the change in closing cash? Give the numerical answer in million. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005716660016332753,
+        "source_read_and_lookup_seconds": 0.00022220900427782908,
+        "parent_cache_bytes": 546,
+        "parent_source_bytes": 795,
+        "answer": "65.2",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "daff6baa522e18695e61173a4bb1c9dea1bb2e0ec90046855aa32f94af9b0498",
+        "evidence": {
+          "cell": [
+            14,
+            2
+          ],
+          "old": "121.6",
+          "new": "118.0",
+          "replacements": 1,
+          "steps": [
+            "(183.2) - ((118.0))"
+          ],
+          "answer": "65.2"
+        },
+        "status": "answered",
+        "cache_bytes": 548,
+        "cache_read_write_seconds": 0.0011147089971927926
+      },
+      "gold": "65.2",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09764054200059036,
+      "output": {
+        "revision": "a49dd584fd058ffe48b41130c7f34e49fc5c6cc3c39a179dafd105fcd43c35f1",
+        "artifact_bytes": 857,
+        "source_open": true,
+        "question": "What number appears in row \"Basic earnings per share (cents)\" under \"Change (%)\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005347080004867166,
+        "source_read_and_lookup_seconds": 0.00022754199744667858,
+        "answer": "39.9",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "39.9",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.0931984580020071,
+      "output": {
+        "revision": "a49dd584fd058ffe48b41130c7f34e49fc5c6cc3c39a179dafd105fcd43c35f1",
+        "artifact_bytes": 857,
+        "source_open": true,
+        "question": "What number appears in row \"Basic earnings per share (cents)\" under \"Change (%)\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004713750022347085,
+        "source_read_and_lookup_seconds": 0.00021979099983582273,
+        "answer": "39.9",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "39.9",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1094
+}

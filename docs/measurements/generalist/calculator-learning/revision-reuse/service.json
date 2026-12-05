@@ -1,0 +1,63 @@
+{
+  "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+  "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+  "totals": {
+    "exhibits": {
+      "cache_bytes": 15328,
+      "source_bytes": 9003,
+      "ingest_seconds": 0.7081752890153439,
+      "fresh_0_seconds": 29.891365330957342,
+      "fresh_model_calls": 24,
+      "fresh_1_seconds": 27.154335376013478,
+      "cached_0_seconds": 27.495980334977503,
+      "cached_model_calls": 14,
+      "cached_1_seconds": 6.218366044995491
+    },
+    "calculator-tatqa": {
+      "cache_bytes": 12069,
+      "source_bytes": 15898,
+      "ingest_seconds": 0.699678752986074,
+      "fresh_0_seconds": 25.967669793011737,
+      "fresh_model_calls": 24,
+      "fresh_1_seconds": 25.933620164993044,
+      "cached_0_seconds": 26.219357459987805,
+      "cached_model_calls": 15,
+      "cached_1_seconds": 8.083924542988825
+    }
+  },
+  "complete": {
+    "exhibits": {
+      "fresh": 10,
+      "cached": 10,
+      "paired": {
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "rescues": 0,
+        "spoils": 0,
+        "both_wrong": 2,
+        "both_correct": 10
+      },
+      "groups": 12
+    },
+    "calculator-tatqa": {
+      "fresh": 7,
+      "cached": 7,
+      "paired": {
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "rescues": 0,
+        "spoils": 0,
+        "both_wrong": 5,
+        "both_correct": 7
+      },
+      "groups": 12
+    }
+  },
+  "scope": "Fresh-process wall times include restore, model loading when invoked, answer delivery, and cache access. Source ingestion is common. Times are from the first twelve enrollment units in each publisher."
+}

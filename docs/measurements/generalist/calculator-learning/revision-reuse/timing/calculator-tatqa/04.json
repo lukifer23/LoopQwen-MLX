@@ -1,0 +1,488 @@
+{
+  "identity": {
+    "id": "74183d5d-7633-43b5-bd7b-f0894fbe2299",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "c016dcbb1867dd7cfb2187dceec234b2796c1992e8650d917b2b1479c3367e7f",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "e4ae2558386919e21f53af05969955174a5900de549bb9e220dd4e78c53e4284",
+        "parent": null,
+        "artifact_bytes": 613,
+        "seconds": 0.0008768329935264774
+      },
+      0.029226500002550893
+    ],
+    [
+      {
+        "revision": "dfe172a87f1f5cb60a01b05f29eeac8fb9ab3f850b2f9d1870a034da02a6cd2e",
+        "parent": "e4ae2558386919e21f53af05969955174a5900de549bb9e220dd4e78c53e4284",
+        "artifact_bytes": 675,
+        "seconds": 0.0009345419966848567
+      },
+      0.029398915998172015
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.383367750000616,
+      "output": {
+        "revision": "e4ae2558386919e21f53af05969955174a5900de549bb9e220dd4e78c53e4284",
+        "artifact_bytes": 613,
+        "source_open": true,
+        "question": "What was the percentage change in Total (loan) in 2019 from 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00047620799887226894,
+        "source_read_and_lookup_seconds": 0.0002094999945256859,
+        "answer": "-6.382017395233254",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-6.382017395233254",
+          "protocol": "thinking",
+          "text": "r1 = (828.8) - (885.3)\nr2 = (r1) / (885.3)\nr3 = r2 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(828.8) - (885.3)\",\"(r1) / (885.3)\",\"r2 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 93,
+          "prompt_tokens": 332,
+          "load_seconds": 0.6454861660022289,
+          "service_seconds": 0.9053129579988308,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(828.8) - (885.3)\",\"(r1) / (885.3)\",\"r2 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(828.8) - (885.3)",
+              "(r1) / (885.3)",
+              "r2 * 100"
+            ],
+            "values": [
+              "-113/2",
+              "-565/8853",
+              "-56500/8853"
+            ],
+            "answer": "-6.382017395233254"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-6.382017395233254",
+            "checked": "-6.382017395233254",
+            "retrieved": "-6.382017395233254",
+            "grounded": "-6.382017395233254",
+            "agreement": "-6.382017395233254"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-6.382017395233254",
+            "source": "C/2009/page_48.pdf-2",
+            "steps": [
+              "(828.8) - (885.3)",
+              "(r1) / (885.3)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "8,1": [
+                "Total (loan)",
+                "2019",
+                "828.8"
+              ],
+              "8,2": [
+                "Total (loan)",
+                "2018",
+                "885.3"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 3.1729617604617606
+          },
+          "native_plan": {
+            "steps": [
+              "(828.8) - (885.3)",
+              "(r1) / (885.3)",
+              "r2 * 100"
+            ],
+            "amounts": [
+              "4144/5",
+              "8853/10"
+            ],
+            "value": "-6.382017395233254"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2250292,
+          "decision_ns": 177750
+        }
+      },
+      "gold": "-6.382017395233254",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.397650249993603,
+      "output": {
+        "revision": "e4ae2558386919e21f53af05969955174a5900de549bb9e220dd4e78c53e4284",
+        "artifact_bytes": 613,
+        "source_open": true,
+        "question": "What was the percentage change in Total (loan) in 2019 from 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005555829993681982,
+        "source_read_and_lookup_seconds": 0.00017312500131083652,
+        "cache_read_seconds": 8.300412446260452e-08,
+        "answer": "-6.382017395233254",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-6.382017395233254",
+          "protocol": "thinking",
+          "text": "r1 = (828.8) - (885.3)\nr2 = (r1) / (885.3)\nr3 = r2 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(828.8) - (885.3)\",\"(r1) / (885.3)\",\"r2 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 93,
+          "prompt_tokens": 332,
+          "load_seconds": 0.6430664590006927,
+          "service_seconds": 0.9059656250028638,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(828.8) - (885.3)\",\"(r1) / (885.3)\",\"r2 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(828.8) - (885.3)",
+              "(r1) / (885.3)",
+              "r2 * 100"
+            ],
+            "values": [
+              "-113/2",
+              "-565/8853",
+              "-56500/8853"
+            ],
+            "answer": "-6.382017395233254"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-6.382017395233254",
+            "checked": "-6.382017395233254",
+            "retrieved": "-6.382017395233254",
+            "grounded": "-6.382017395233254",
+            "agreement": "-6.382017395233254"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-6.382017395233254",
+            "source": "C/2009/page_48.pdf-2",
+            "steps": [
+              "(828.8) - (885.3)",
+              "(r1) / (885.3)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "8,1": [
+                "Total (loan)",
+                "2019",
+                "828.8"
+              ],
+              "8,2": [
+                "Total (loan)",
+                "2018",
+                "885.3"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 3.1729617604617606
+          },
+          "native_plan": {
+            "steps": [
+              "(828.8) - (885.3)",
+              "(r1) / (885.3)",
+              "r2 * 100"
+            ],
+            "amounts": [
+              "4144/5",
+              "8853/10"
+            ],
+            "value": "-6.382017395233254"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 2263125,
+          "decision_ns": 184208
+        },
+        "cache_bytes": 627,
+        "cache_write_seconds": 0.0011002090031979606
+      },
+      "gold": "-6.382017395233254",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10081375000299886,
+      "output": {
+        "revision": "e4ae2558386919e21f53af05969955174a5900de549bb9e220dd4e78c53e4284",
+        "artifact_bytes": 613,
+        "source_open": true,
+        "question": "What number appears in row \"- Hereof debt regarding Land and buildings & Other plant and operating equipment\" under \"2019\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005401250018621795,
+        "source_read_and_lookup_seconds": 0.00022000000171829015,
+        "answer": "-8.7",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "-8.7",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.0961263749995851,
+      "output": {
+        "revision": "e4ae2558386919e21f53af05969955174a5900de549bb9e220dd4e78c53e4284",
+        "artifact_bytes": 613,
+        "source_open": true,
+        "question": "What number appears in row \"- Hereof debt regarding Land and buildings & Other plant and operating equipment\" under \"2019\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005473339988384396,
+        "source_read_and_lookup_seconds": 0.00023108299501473084,
+        "answer": "-8.7",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "-8.7",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 0.10088483300205553,
+      "output": {
+        "revision": "dfe172a87f1f5cb60a01b05f29eeac8fb9ab3f850b2f9d1870a034da02a6cd2e",
+        "artifact_bytes": 675,
+        "source_open": true,
+        "question": "What was the percentage change in Total (loan) in 2019 from 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00047079200157895684,
+        "source_read_and_lookup_seconds": 0.00022458299645222723,
+        "parent_cache_bytes": 627,
+        "parent_source_bytes": 613,
+        "answer": "-3.569411498926917",
+        "method": "revised-calculation",
+        "model_invoked": false,
+        "parent_revision": "e4ae2558386919e21f53af05969955174a5900de549bb9e220dd4e78c53e4284",
+        "evidence": {
+          "cell": [
+            8,
+            1
+          ],
+          "old": "828.8",
+          "new": "853.7",
+          "replacements": 1,
+          "steps": [
+            "((853.7)) - (885.3)",
+            "(r1) / (885.3)",
+            "r2 * 100"
+          ],
+          "answer": "-3.569411498926917"
+        },
+        "status": "answered",
+        "cache_bytes": 629,
+        "cache_read_write_seconds": 0.0010635840008035302
+      },
+      "gold": "-3.569411498926917",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 2.420688459002122,
+      "output": {
+        "revision": "dfe172a87f1f5cb60a01b05f29eeac8fb9ab3f850b2f9d1870a034da02a6cd2e",
+        "artifact_bytes": 675,
+        "source_open": true,
+        "question": "What was the percentage change in Total (loan) in 2019 from 2018? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004890830023214221,
+        "source_read_and_lookup_seconds": 0.00020195899560349062,
+        "answer": "-3.569411498926917",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "-3.569411498926917",
+          "protocol": "thinking",
+          "text": "r1 = (853.7) - (885.3)\nr2 = (r1) / (885.3)\nr3 = r2 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(853.7) - (885.3)\",\"(r1) / (885.3)\",\"r2 * 100\"]}}",
+          "finished": true,
+          "generated_tokens": 93,
+          "prompt_tokens": 332,
+          "load_seconds": 0.6447575419952045,
+          "service_seconds": 0.9836740419996204,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(853.7) - (885.3)\",\"(r1) / (885.3)\",\"r2 * 100\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(853.7) - (885.3)",
+              "(r1) / (885.3)",
+              "r2 * 100"
+            ],
+            "values": [
+              "-158/5",
+              "-316/8853",
+              "-31600/8853"
+            ],
+            "answer": "-3.569411498926917"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "-3.569411498926917",
+            "checked": "-3.569411498926917",
+            "retrieved": "-3.569411498926917",
+            "grounded": "-3.569411498926917",
+            "agreement": "-3.569411498926917"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "-3.569411498926917",
+            "source": "C/2009/page_48.pdf-2",
+            "steps": [
+              "(853.7) - (885.3)",
+              "(r1) / (885.3)",
+              "(r2) * (100)"
+            ],
+            "evidence": {
+              "8,1": [
+                "Total (loan)",
+                "2019",
+                "853.7"
+              ],
+              "8,2": [
+                "Total (loan)",
+                "2018",
+                "885.3"
+              ]
+            },
+            "rank": 1,
+            "transposed": false,
+            "score": 3.1729617604617606
+          },
+          "native_plan": {
+            "steps": [
+              "(853.7) - (885.3)",
+              "(r1) / (885.3)",
+              "r2 * 100"
+            ],
+            "amounts": [
+              "8537/10",
+              "8853/10"
+            ],
+            "value": "-3.569411498926917"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": true,
+          "retrieval_ns": 1703667,
+          "decision_ns": 127750
+        }
+      },
+      "gold": "-3.569411498926917",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09531441600120161,
+      "output": {
+        "revision": "dfe172a87f1f5cb60a01b05f29eeac8fb9ab3f850b2f9d1870a034da02a6cd2e",
+        "artifact_bytes": 675,
+        "source_open": true,
+        "question": "What number appears in row \"- Hereof debt regarding Land and buildings & Other plant and operating equipment\" under \"2019\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004960829974152148,
+        "source_read_and_lookup_seconds": 0.00023687499924562871,
+        "answer": "-8.7",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "-8.7",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09447958300006576,
+      "output": {
+        "revision": "dfe172a87f1f5cb60a01b05f29eeac8fb9ab3f850b2f9d1870a034da02a6cd2e",
+        "artifact_bytes": 675,
+        "source_open": true,
+        "question": "What number appears in row \"- Hereof debt regarding Land and buildings & Other plant and operating equipment\" under \"2019\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004642909989343025,
+        "source_read_and_lookup_seconds": 0.0001557909999974072,
+        "answer": "-8.7",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "-8.7",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1256
+}

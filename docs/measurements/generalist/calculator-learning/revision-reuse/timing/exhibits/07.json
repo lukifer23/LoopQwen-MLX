@@ -1,0 +1,533 @@
+{
+  "identity": {
+    "id": "HST/2018/page_115.pdf-3",
+    "wheel": "54454a471b6c6104ee202726cbc0fdac13762c9487936f4c7eedd613aac346ca",
+    "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+    "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+    "worlds": "063fe1e3432a7c779df158557ea7de64bfbdd3f2673e9e1eb77e7616c6cdc5d7",
+    "index": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16"
+  },
+  "editions": [
+    [
+      {
+        "revision": "615f2e3b50f289f13b6d4ed1467804b15612a793a010ccacc297f65d76cd55bb",
+        "parent": null,
+        "artifact_bytes": 140,
+        "seconds": 0.0008235420027631335
+      },
+      0.029510041000321507
+    ],
+    [
+      {
+        "revision": "3b2eae8f683bd8698c9cf9eebc78912102a1d4d39da4a8aaed17caf14ae2aeec",
+        "parent": "615f2e3b50f289f13b6d4ed1467804b15612a793a010ccacc297f65d76cd55bb",
+        "artifact_bytes": 202,
+        "seconds": 0.0009120409958995879
+      },
+      0.02893979100190336
+    ]
+  ],
+  "replies": [
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 0,
+      "seconds": 2.0838867079946795,
+      "output": {
+        "revision": "615f2e3b50f289f13b6d4ed1467804b15612a793a010ccacc297f65d76cd55bb",
+        "artifact_bytes": 140,
+        "source_open": true,
+        "question": "what percentage of hotel properties are not in the united states? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00047125000128289685,
+        "source_read_and_lookup_seconds": 0.00020666600175900385,
+        "cache_read_seconds": 4.169996827840805e-07,
+        "answer": "99.07",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "99.07",
+          "protocol": "thinking",
+          "text": "r1 = (93) / (100)\nr2 = 100 - r1\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(93) / (100)\",\"100 - r1\"]}}",
+          "finished": true,
+          "generated_tokens": 54,
+          "prompt_tokens": 81,
+          "load_seconds": 0.6850401659976342,
+          "service_seconds": 0.5448910420018365,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(93) / (100)\",\"100 - r1\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(93) / (100)",
+              "100 - r1"
+            ],
+            "values": [
+              "93/100",
+              "9907/100"
+            ],
+            "answer": "99.07"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "99.07",
+            "checked": "99.07",
+            "retrieved": "94.62365591397849",
+            "grounded": "99.07",
+            "agreement": "94.62365591397849"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "94.62365591397849",
+            "source": "AMAT/2018/page_31.pdf-3",
+            "steps": [
+              "(88) / (93)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "1,1": [
+                "united states",
+                "hotels",
+                "88"
+              ],
+              "4,1": [
+                "total",
+                "hotels",
+                "93"
+              ]
+            },
+            "rank": 2,
+            "transposed": true,
+            "score": 1.5386363636363638
+          },
+          "native_plan": {
+            "steps": [
+              "(93) / (100)",
+              "100 - r1"
+            ],
+            "amounts": [
+              "93"
+            ],
+            "value": "99.07"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 1216250,
+          "decision_ns": 82959
+        },
+        "cache_bytes": 592,
+        "cache_write_seconds": 0.0008023749978747219
+      },
+      "gold": "5.376344086021505",
+      "correct": false
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 0,
+      "seconds": 1.9873749159960425,
+      "output": {
+        "revision": "615f2e3b50f289f13b6d4ed1467804b15612a793a010ccacc297f65d76cd55bb",
+        "artifact_bytes": 140,
+        "source_open": true,
+        "question": "what percentage of hotel properties are not in the united states? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005577079937211238,
+        "source_read_and_lookup_seconds": 0.0002194580010836944,
+        "answer": "99.07",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "99.07",
+          "protocol": "thinking",
+          "text": "r1 = (93) / (100)\nr2 = 100 - r1\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(93) / (100)\",\"100 - r1\"]}}",
+          "finished": true,
+          "generated_tokens": 54,
+          "prompt_tokens": 81,
+          "load_seconds": 0.6437729580065934,
+          "service_seconds": 0.5012712499956251,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(93) / (100)\",\"100 - r1\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(93) / (100)",
+              "100 - r1"
+            ],
+            "values": [
+              "93/100",
+              "9907/100"
+            ],
+            "answer": "99.07"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "99.07",
+            "checked": "99.07",
+            "retrieved": "94.62365591397849",
+            "grounded": "99.07",
+            "agreement": "94.62365591397849"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "94.62365591397849",
+            "source": "AMAT/2018/page_31.pdf-3",
+            "steps": [
+              "(88) / (93)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "1,1": [
+                "united states",
+                "hotels",
+                "88"
+              ],
+              "4,1": [
+                "total",
+                "hotels",
+                "93"
+              ]
+            },
+            "rank": 2,
+            "transposed": true,
+            "score": 1.5386363636363638
+          },
+          "native_plan": {
+            "steps": [
+              "(93) / (100)",
+              "100 - r1"
+            ],
+            "amounts": [
+              "93"
+            ],
+            "value": "99.07"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 1295500,
+          "decision_ns": 100375
+        }
+      },
+      "gold": "5.376344086021505",
+      "correct": false
+    },
+    {
+      "mode": "fresh",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.10244345799583243,
+      "output": {
+        "revision": "615f2e3b50f289f13b6d4ed1467804b15612a793a010ccacc297f65d76cd55bb",
+        "artifact_bytes": 140,
+        "source_open": true,
+        "question": "What number appears in row \"total\" under \"hotels\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005586249972111546,
+        "source_read_and_lookup_seconds": 0.00022162499953992665,
+        "answer": "93",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "93",
+      "correct": true
+    },
+    {
+      "mode": "cached",
+      "edition": 0,
+      "query": 1,
+      "seconds": 0.09744670800137101,
+      "output": {
+        "revision": "615f2e3b50f289f13b6d4ed1467804b15612a793a010ccacc297f65d76cd55bb",
+        "artifact_bytes": 140,
+        "source_open": true,
+        "question": "What number appears in row \"total\" under \"hotels\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004859590044361539,
+        "source_read_and_lookup_seconds": 0.0002004589987336658,
+        "answer": "93",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "93",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 0,
+      "seconds": 1.9684334999983548,
+      "output": {
+        "revision": "3b2eae8f683bd8698c9cf9eebc78912102a1d4d39da4a8aaed17caf14ae2aeec",
+        "artifact_bytes": 202,
+        "source_open": true,
+        "question": "what percentage of hotel properties are not in the united states? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.00047458299377467483,
+        "source_read_and_lookup_seconds": 0.00021779099915875122,
+        "answer": "99.07",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "99.07",
+          "protocol": "thinking",
+          "text": "r1 = (93) / (100)\nr2 = 100 - r1\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(93) / (100)\",\"100 - r1\"]}}",
+          "finished": true,
+          "generated_tokens": 54,
+          "prompt_tokens": 81,
+          "load_seconds": 0.6463018750000629,
+          "service_seconds": 0.4977802499997779,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(93) / (100)\",\"100 - r1\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(93) / (100)",
+              "100 - r1"
+            ],
+            "values": [
+              "93/100",
+              "9907/100"
+            ],
+            "answer": "99.07"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "99.07",
+            "checked": "99.07",
+            "retrieved": "94.62365591397849",
+            "grounded": "99.07",
+            "agreement": "94.62365591397849"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "94.62365591397849",
+            "source": "AMAT/2018/page_31.pdf-3",
+            "steps": [
+              "(88) / (93)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "1,1": [
+                "united states",
+                "hotels",
+                "88"
+              ],
+              "4,1": [
+                "total",
+                "hotels",
+                "93"
+              ]
+            },
+            "rank": 2,
+            "transposed": true,
+            "score": 1.5386363636363638
+          },
+          "native_plan": {
+            "steps": [
+              "(93) / (100)",
+              "100 - r1"
+            ],
+            "amounts": [
+              "93"
+            ],
+            "value": "99.07"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 1443709,
+          "decision_ns": 108500
+        }
+      },
+      "gold": "4.301075268817204",
+      "correct": false
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 0,
+      "seconds": 1.9745404170025722,
+      "output": {
+        "revision": "3b2eae8f683bd8698c9cf9eebc78912102a1d4d39da4a8aaed17caf14ae2aeec",
+        "artifact_bytes": 202,
+        "source_open": true,
+        "question": "what percentage of hotel properties are not in the united states? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005359999995562248,
+        "source_read_and_lookup_seconds": 0.00021424999431474134,
+        "parent_cache_bytes": 592,
+        "parent_source_bytes": 140,
+        "cache_read_seconds": 0.0004722910016425885,
+        "answer": "99.07",
+        "method": "native-calculation",
+        "status": "answered",
+        "model_invoked": true,
+        "generation": {
+          "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+          "bits": 8,
+          "attention_layer_19_visits": 2,
+          "answer": "99.07",
+          "protocol": "thinking",
+          "text": "r1 = (93) / (100)\nr2 = 100 - r1\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(93) / (100)\",\"100 - r1\"]}}",
+          "finished": true,
+          "generated_tokens": 54,
+          "prompt_tokens": 81,
+          "load_seconds": 0.6374979579995852,
+          "service_seconds": 0.5016794170005596,
+          "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(93) / (100)\",\"100 - r1\"]}}",
+          "calculator": {
+            "status": "executed",
+            "steps": [
+              "(93) / (100)",
+              "100 - r1"
+            ],
+            "values": [
+              "93/100",
+              "9907/100"
+            ],
+            "answer": "99.07"
+          },
+          "id": "0"
+        },
+        "evidence": {
+          "choices": {
+            "native": "99.07",
+            "checked": "99.07",
+            "retrieved": "94.62365591397849",
+            "grounded": "99.07",
+            "agreement": "94.62365591397849"
+          },
+          "retrieval": {
+            "method": "executed",
+            "answer": "94.62365591397849",
+            "source": "AMAT/2018/page_31.pdf-3",
+            "steps": [
+              "(88) / (93)",
+              "(r1) * (100)"
+            ],
+            "evidence": {
+              "1,1": [
+                "united states",
+                "hotels",
+                "88"
+              ],
+              "4,1": [
+                "total",
+                "hotels",
+                "93"
+              ]
+            },
+            "rank": 2,
+            "transposed": true,
+            "score": 1.5386363636363638
+          },
+          "native_plan": {
+            "steps": [
+              "(93) / (100)",
+              "100 - r1"
+            ],
+            "amounts": [
+              "93"
+            ],
+            "value": "99.07"
+          },
+          "checked_proof": null,
+          "grounded": true,
+          "agreement": false,
+          "retrieval_ns": 1229500,
+          "decision_ns": 103750
+        },
+        "cache_bytes": 592,
+        "cache_write_seconds": 0.0009834590018726885
+      },
+      "gold": "4.301075268817204",
+      "correct": false
+    },
+    {
+      "mode": "cached",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.10174441699928138,
+      "output": {
+        "revision": "3b2eae8f683bd8698c9cf9eebc78912102a1d4d39da4a8aaed17caf14ae2aeec",
+        "artifact_bytes": 202,
+        "source_open": true,
+        "question": "What number appears in row \"total\" under \"hotels\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0005617080023512244,
+        "source_read_and_lookup_seconds": 0.00022924999939277768,
+        "answer": "93",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "93",
+      "correct": true
+    },
+    {
+      "mode": "fresh",
+      "edition": 1,
+      "query": 1,
+      "seconds": 0.09660491700196872,
+      "output": {
+        "revision": "3b2eae8f683bd8698c9cf9eebc78912102a1d4d39da4a8aaed17caf14ae2aeec",
+        "artifact_bytes": 202,
+        "source_open": true,
+        "question": "What number appears in row \"total\" under \"hotels\"?",
+        "index_sha256": "de8d152fb1dfaad9d15500c7ffdd8ccb20126b7c8bdf17fbb27069054e94fc16",
+        "index_bytes": 102400,
+        "training_sources": "5d48e7b25b59d34fc691b987bbde339c50a405970d7d3fe6ffba99d87b05af88",
+        "index_design": "58008018f9b9731ac30181efd4c1057ae90c270c0985de948a3e1e33950802d6",
+        "index_load_seconds": 0.0004933330055791885,
+        "source_read_and_lookup_seconds": 0.00021245800598990172,
+        "answer": "93",
+        "method": "named-cell",
+        "model_invoked": false,
+        "status": "answered"
+      },
+      "gold": "93",
+      "correct": true
+    }
+  ],
+  "cache_bytes": 1184
+}
