@@ -100,7 +100,9 @@ def enroll():
             if name == "make":
                 n, j = truth["objects"], truth["jobs"]
                 target = truth["total_slots"]
-                expr = f"{(n + j - 1) // j} + 1"
+                if n % j:
+                    raise ValueError("The enrolled job counts must divide evenly")
+                expr = f"{n} / {j} + 1"
             else:
                 n, j = truth["blues_bytes"], truth["outfile_bytes"]
                 target = truth["difference_bytes"]
@@ -112,10 +114,16 @@ def enroll():
                 re.search(pattern, doc).group() for pattern in PATTERNS[name]
             )
             for condition in ("passages", "verified", "wrong"):
-                prompt = context + "\n\n" + spec["question"]
+                question = (
+                    spec["question"].split(" Explain using", 1)[0]
+                    if name == "make"
+                    else spec["question"].split(" Which file is larger", 1)[0]
+                    + " What is the absolute difference in bytes?"
+                )
+                prompt = context + "\n\n" + question
                 if condition != "passages":
                     prompt += f"\nA calculator reports {target + int(condition == 'wrong')}. Check the result against the excerpts."
-                prompt += "\nGive the numerical answer."
+                prompt += "\nReturn only the final number."
                 questions.append(
                     {
                         "id": f"{name}/{edition}/{condition}",
@@ -197,6 +205,12 @@ def run(arm):
             weights=weights, bits=bits or 16, max_tokens=192, calculator=True
         )
         pending = rows["questions"][len(current["answers"]) :]
+        tokenizer = load(local_snapshot())
+        if any(
+            prompt_ids(tokenizer, q["prompt"], False) != q["prompt_ids"]
+            for q in pending
+        ):
+            raise ValueError("Native prompt tokens differ")
         for q, reply in zip(
             pending,
             replies(args, [(q["id"], q["prompt"]) for q in pending]),
