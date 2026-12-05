@@ -4,6 +4,7 @@ from collections import defaultdict
 
 from loopqwen.io import digest, read, save
 from scripts.generalist_audio_work_order import FOLDER as AUDIO
+from scripts.generalist_calculator_results import correct
 from scripts.generalist_technical_manuals import DEST, PIN, READERS
 from scripts.generalist_technical_results import FOLDER, PAIRS, PARENT
 
@@ -55,6 +56,12 @@ def main():
                         "finished": r["reply"]["finished"],
                         "answer": r["reply"]["answer"],
                         "gold": r["gold"],
+                        "action_status": r["reply"]["calculator"]["status"],
+                        "copied_wrong_return": bool(
+                            mode == "wrong"
+                            and r["reply"]["finished"]
+                            and correct(r["reply"]["answer"], r["gold"] + 1, False)
+                        ),
                         "seconds": r["reply"]["service_seconds"],
                     }
                 )
@@ -63,6 +70,12 @@ def main():
                 "sources": sources,
                 "delivery": delivery,
                 "answers": len(data["answers"]),
+                "copied_wrong_returns": sum(
+                    x["copied_wrong_return"]
+                    for rows in delivery.get("wrong", {}).values()
+                    for x in rows
+                ),
+                "unfinished": sum(not r["reply"]["finished"] for r in data["answers"]),
                 "correct": {
                     m: sum(x["correct"] for rows in groups.values() for x in rows)
                     for m, groups in delivery.items()
