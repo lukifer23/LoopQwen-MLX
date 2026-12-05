@@ -971,3 +971,5 @@ The first mixed model completed 512 updates in 143.59 worker seconds. Its portab
 ```
 
 The independently reordered book-only fit completed 512 updates in 144.47 worker seconds. Its final two optimizer generations restored at steps 448 and 512. [Per-update exposure and cost](measurements/generalist/technical-rehearsal/book-59117-exposure.json) · [Release](../adapters/generalist/nonfiction-book-59117-512.json)
+
+The second mixed fit finished all 512 updates in 144.60 worker seconds and preserved its step-448 and step-512 optimizer generations. All three new fits reached the same 5.34 GB peak MLX allocation. The clean input rebuild reproduced the original G11 schedule and the three new schedules, including the positions supervised at every step. [Second mixed release](../adapters/generalist/nonfiction-mixed-59117-512.json) · [Training receipts](measurements/generalist/technical-rehearsal/mixed-59117-exposure.json) · [Clean source and schedule reconstruction](measurements/generalist/technical-rehearsal/clean-inputs.json)
