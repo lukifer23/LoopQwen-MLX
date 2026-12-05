@@ -28,6 +28,9 @@ PIN = DESIGN.with_suffix(".json")
 PUBLIC = DATA / (SPLIT + ".json")
 PRACTICAL = ("instruct-q4", "strong-q4")
 LIMIT = ("generalist-publisher-service", 800)
+SCALAR = "publisher-scalar-service"
+SCALAR_ARMS = ("base", PARENT, *PRACTICAL)
+SCALAR_LIMIT = ("generalist-publisher-scalar-service", 650)
 
 
 def enroll():
@@ -75,15 +78,50 @@ def enroll():
     )
 
 
-def score(arm, pin, rows, gold):
+def enroll_scalar():
+    previous = read(PIN)
+    if digest(PUBLIC) != previous["sha256"]:
+        raise ValueError("Changed original representative sample")
+    rows = read(PUBLIC)
+    tokenizer = load(local_snapshot())
+    suffix = "\n\nReturn only one number in the requested units, without steps, words, or Markdown."
+    for row in rows:
+        row["prompt"] += suffix
+        row["prompt_ids"] = prompt_ids(tokenizer, row["prompt"], True)
+    path = DATA / (SCALAR + ".json")
+    save(path, rows)
+    save(
+        ROOT / (SCALAR + ".json"),
+        {
+            **previous,
+            "prior_enrollment": digest(PIN),
+            "design": digest(ROOT / (SCALAR + ".md")),
+            "sha256": digest(path),
+            "suffix": suffix,
+            "direct_prompt_ids_sha256": hashlib.sha256(
+                json.dumps(
+                    [r["prompt_ids"] for r in rows], separators=(",", ":")
+                ).encode()
+            ).hexdigest(),
+        },
+    )
+
+
+def score(arm, pin, rows, gold, scalar=False):
     figures, outcomes, generous, records, sources = {}, {}, {}, [], {}
     loads = {}
     last_matches = defaultdict(lambda: defaultdict(list))
     for i, batch in enumerate(pin["batches"]):
         split = batch["split"]
         root = OUT / "generation"
-        if arm in PRACTICAL:
-            path = root / SPLIT / "native-direct/batch-8" / arm / f"{8 * i:04d}.json"
+        if arm in PRACTICAL or scalar:
+            path = (
+                root
+                / (SCALAR if scalar else SPLIT)
+                / "native-direct/batch-8"
+                / arm
+                / f"{8 * i:04d}.json"
+            )
             cohort = pin["sha256"]
         else:
             path = (
@@ -165,11 +203,17 @@ def score(arm, pin, rows, gold):
     }
 
 
-def report():
-    pin = read(PIN)
-    if digest(PUBLIC) != pin["sha256"] or digest(DESIGN) != pin["design"]:
+def report(scalar=False):
+    split = SCALAR if scalar else SPLIT
+    pin_path = ROOT / (split + ".json")
+    data_path = DATA / (split + ".json")
+    pin = read(pin_path)
+    if (
+        digest(data_path) != pin["sha256"]
+        or digest(ROOT / (split + ".md")) != pin["design"]
+    ):
         raise ValueError("Different practical enrollment")
-    rows = read(PUBLIC)
+    rows = read(data_path)
     gold = {}
     for path in (PANEL, TRANSFER):
         if digest(path) != pin["worlds"][str(path)]:
@@ -177,9 +221,8 @@ def report():
         for world in read(path)["worlds"]:
             for f in world["forks"]:
                 gold[f"{world['id']}/{f['edition']}/{f['query']}"] = f["gold"]
-    results = {
-        a: score(a, pin, rows, gold) for a in ("base", PARENT, *ARMS, *PRACTICAL)
-    }
+    models = SCALAR_ARMS if scalar else ("base", PARENT, *ARMS, *PRACTICAL)
+    results = {a: score(a, pin, rows, gold, scalar) for a in models}
     effects = {
         a: {
             p: {
@@ -191,24 +234,36 @@ def report():
         for a, r in results.items()
         if a not in PRACTICAL
     }
-    save(
-        OUT / SPLIT / "result.json",
-        {"enrollment": digest(PIN), "arms": results, "paired": effects},
-    )
+    result = {"enrollment": digest(pin_path), "arms": results, "paired": effects}
+    if scalar:
+        orig = read(OUT / SPLIT / "result.json")
+        if orig["enrollment"] != pin["prior_enrollment"]:
+            raise ValueError("Original practical comparator differs")
+        result["change_from_previous"] = {
+            a: {
+                s: paired(v, orig["arms"][a]["complete"][s])
+                for s, v in r["complete"].items()
+            }
+            for a, r in results.items()
+        }
+    save(OUT / split / "result.json", result)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("phase", choices=("enroll", "run", "report"))
-    phase = p.parse_args().phase
+    p.add_argument("--scalar", action="store_true")
+    args = p.parse_args()
+    phase = args.phase
+    split = SCALAR if args.scalar else SPLIT
     if phase == "enroll":
-        enroll()
+        enroll_scalar() if args.scalar else enroll()
     elif phase == "run":
         run, _ = commands(
-            Path("outputs/generalist-filing"), OUT / SPLIT / "commands.json"
+            Path("outputs/generalist-filing"), OUT / split / "commands.json"
         )
-        for arm in PRACTICAL:
-            run("evaluate", arm, SPLIT, "--protocol", "native-direct")
-        report()
+        for arm in SCALAR_ARMS if args.scalar else PRACTICAL:
+            run("evaluate", arm, split, "--protocol", "native-direct")
+        report(args.scalar)
     else:
-        report()
+        report(args.scalar)

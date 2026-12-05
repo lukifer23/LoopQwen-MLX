@@ -71,9 +71,12 @@ def load_arm(name):
 def run(arm, split, width=8, protocol="thinking"):
     direct = protocol == "native-direct"
     teaching = split == "strong-content-training"
-    practical = split == "publisher-service"
-    if practical and (arm not in {"instruct-q4", "strong-q4"} or width != 8 or not direct):
-        raise ValueError("Publisher service uses the enrolled direct instruction readers")
+    practical = split in {"publisher-service", "publisher-scalar-service"}
+    if practical:
+        from scripts.generalist_publisher_service import PRACTICAL, SCALAR, SCALAR_ARMS
+
+        if arm not in (SCALAR_ARMS if split == SCALAR else PRACTICAL) or width != 8 or not direct:
+            raise ValueError("Unexpected practical reader or protocol")
     if teaching:
         from scripts import generalist_strong_content as proposals
 
@@ -126,6 +129,7 @@ def run(arm, split, width=8, protocol="thinking"):
             "service-forks",
             "report-context",
             "publisher-service",
+            "publisher-scalar-service",
         }
         else read(ROOT / "panels.json")["splits"][split]
     )
@@ -141,11 +145,11 @@ def run(arm, split, width=8, protocol="thinking"):
             raise ValueError("Training proposal design changed")
         group_budget = proposals.BUDGET
     elif practical:
-        from scripts.generalist_publisher_service import DESIGN, LIMIT
+        from scripts.generalist_publisher_service import LIMIT, SCALAR_LIMIT
 
-        if pin["design"] != digest(DESIGN):
+        if pin["design"] != digest(ROOT/(split+".md")):
             raise ValueError("Different practical publisher evaluation")
-        group_budget = LIMIT
+        group_budget = SCALAR_LIMIT if split == SCALAR else LIMIT
     elif arm == "prose-repair-48109-512-q8":
         from scripts.generalist_prose_repair import DESIGN, EVAL_LIMIT, PIN
 
@@ -366,7 +370,7 @@ def run(arm, split, width=8, protocol="thinking"):
                 )
             identity["prompt_ids_sha256"] = fingerprint
             identity["design"] = digest(
-                proposals.DESIGN if teaching else ROOT / "publisher-service.md" if practical else ROOT / "native-direct.md"
+                proposals.DESIGN if teaching else ROOT / (split + ".md") if practical else ROOT / "native-direct.md"
             )
             if arm == "strong-q4" and not teaching and not practical:
                 identity["practical_extension"] = digest(ROOT / "strong-direct.md")
@@ -475,6 +479,7 @@ if __name__ == "__main__":
             "service-forks",
             "report-context",
             "publisher-service",
+            "publisher-scalar-service",
             "training-errors",
             "seed-proposals",
             "strong-content-training",
