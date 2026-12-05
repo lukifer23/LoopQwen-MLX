@@ -550,7 +550,9 @@ if __name__ == "__main__":
     )
     from scripts.generalist_anchor_data import ACTORS as anchored
 
-    cli.add_argument("--arm", choices=(*ACTORS, *anchored))
+    from scripts.generalist_rehearsal_repeat import ARM as repeated
+
+    cli.add_argument("--arm", choices=(*ACTORS, *anchored, repeated))
     a = cli.parse_args()
     if a.phase == "qualification":
         audit()
