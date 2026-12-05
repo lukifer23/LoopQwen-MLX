@@ -67,11 +67,14 @@ def exposure(mode):
                 seconds=a["seconds"],
             )
         manifests.append(digest(p))
-    charge = [
-        read(p)
-        for p in (OUT / "charges").glob("*.json")
-        if read(p).get("budget_group") == "generalist-filing-context-" + mode
-    ]
+    charge = sorted(
+        (
+            r
+            for p in (OUT / "charges").glob("*.json")
+            if (r := read(p)).get("budget_group") == "generalist-filing-context-" + mode
+        ),
+        key=lambda r: r["dispatch"],
+    )
     if not charge or any(r["status"] == "running" for r in charge):
         raise ValueError("Missing final fitting charges")
     save(
@@ -84,6 +87,16 @@ def exposure(mode):
             "families": costs,
             "optimizer_seconds": pack["seconds"],
             "worker_seconds": sum(r["seconds"] for r in charge),
+            "attempts": [
+                {
+                    "job": r["job"],
+                    "status": r["status"],
+                    "worker_seconds": r["seconds"],
+                    "peak_mlx": r["final"]["peak"],
+                    "stop_reason": r.get("reason"),
+                }
+                for r in charge
+            ],
             "gate": pack["gate"],
             "peak_mlx": max(r["final"]["peak"] for r in charge if "final" in r),
         },
