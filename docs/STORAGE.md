@@ -92,3 +92,14 @@ The separate direct-reader demo installed 408,523,642 logical bytes and used 12,
 At the matched 512-update horizon the full-trajectory lineage's released delta, metadata and two verified local generations occupied 130,943,843 logical bytes. Its answer-only twin occupied 130,944,224. Each file inventory had 93,581,312 private APFS bytes and 130,969,600 bytes in reported file blocks. The release is an independently writable clone. These figures exclude the shared Base, SQLite index and Git objects. Recheck a live horizon with `.venv/bin/python -m scripts.generalist_lineage_storage trajectory-full-12031-512` while its latest two generations are still 384 and 512. [Full](measurements/generalist/storage/trajectory-full-12031-512.json) · [Answer-only](measurements/generalist/storage/trajectory-answer-12031-512.json)
 
 Packing 6,246 loose Git objects reduced private allocation in the local object database by 49,090,560 bytes. Git subsequently verified connectivity and all generalist release digests matched. Separately, 21 existing P1 portable tensors now share APFS extents with their verified store blobs. Their measured private allocation fell by 111,861,760 bytes. Each release retains its path, modification time and Git content. A fresh process reopened every tensor header and verified every source and release checksum. These measurements cover the Git object directory and the P1 target files. [Git inventory and command](measurements/generalist/storage/git-loose-repack.json) · [Per-release storage and restore identities](measurements/procedure/portable-release-clones.json)
+
+### Recovering the historical weight transports
+
+The two earlier transport ZIPs shared more than 1.54 billion compressed bytes apiece with `exports/tool-language-packed-04.lqzip`. Two committed deltas preserve the differing ZIP headers, metadata and payloads in 129,980 bytes total. Fresh processes reconstructed both original ZIP digests in 1.77 and 1.71 seconds. The normal unpacker restored the 56 and 63 original files, including the full model tensors, in 10.95 and 10.74 seconds. Retiring the verified working ZIPs increased available volume space by 3,087,290,368 bytes at measurement. The retained packed-04 archive also has a protected name in the v2.1 store on this Mac. Back up that archive together with the two small deltas. [Fresh restoration and exported file inventories](measurements/generalist/storage/transport-recovery.json) · [Retirement and volume observations](measurements/generalist/storage/transport-retirement.json)
+
+The usual `unpack` commands still take the original archive paths. To materialize either original ZIP for another program, run the corresponding restore command. A separate output path is available through `--output`.
+
+```sh
+.venv/bin/python -m loopqwen.transport_delta restore exports/tool-language-01.lqzip
+.venv/bin/python -m loopqwen.transport_delta restore exports/tool-language-packed-03.lqzip
+```
