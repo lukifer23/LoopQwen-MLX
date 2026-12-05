@@ -1,0 +1,1042 @@
+{
+  "design": "dd37a721f258224278710f7d633fb7cbe1530227640e3dbbb8dd87cf8aa61706",
+  "rubric": "21a25ce1a83003df9e30701ebfb9e255eb310f9794ea73a5a6b60cc6e8bbf705",
+  "grades": {
+    "research/diagnostics/generalist/direct-instruction-delivery.json": "a50a17b6f9d477fabad78ccd5c5d0da3bc8df07d589571b0a9d7cade6f64d1aa",
+    "research/diagnostics/generalist/sibling-instruction.json": "18ccfabdeeffd9d31625284555fb5b632b83d2fd2043a354fba69c16a16af123",
+    "research/diagnostics/generalist/grounded-delivery-review.json": "b9fa91db40de5a06ffe474461dea1570d0ee870cbe9facf21efbbb9bae4766c6"
+  },
+  "inputs": {
+    "docs/measurements/generalist/scores/development/thinking/batch-8/base.json": "9f85bb9d3058b6684f503d8efee64b131c6c62df8a1ad9bc4564b53be9b6d975",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0000.json": "56217220bbe6faa8593c2f83b3b8b5f5d7ebeb219b7555f7954a1864c4587bad",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0008.json": "b1d24fcf034c5aaaaa74275d1735b52c6d23690f8fd313336b9cc9c257f6380a",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0024.json": "8a47c7de9b4dbf559379bb347f485361ca9abe40e5342f0569ff467107529ad1",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0032.json": "fd986217e0a0a9a8f55af894f81922f021ef423ed1b975e3dd1bd0cb6658fe8e",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0040.json": "5314701d0a40535a459f1f58b0b2d1b21dbd99a217662c0993a58425bc2d08ea",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0048.json": "27586026c3b5e4607a0ef1beab15e4d3be3cb4401972a9caf3e98d54dcf5842e",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0056.json": "f269334155eff3fe749cba5924046b774858782215f9386116db217fafe4bb77",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0064.json": "c20adf918654c9cd94d53199de3120c9d64d0c673353ffaee5538502408d4a79",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0072.json": "dbc00a11a9054ba44188bb19d244bcabd3d5e3d8316b74d9ac91ee8f1e7e3cf0",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0080.json": "efcfbffb4b69070410d25086a18aa2038cde9049fa2091c6438947503d4405cc",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0088.json": "afd34de78dbb2f4e6b0b03f0a78d9785ece8bf18047cfa7d028324f332fb21da",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0096.json": "05b08f1ff550ae25d1b5e9a33bdc2b6dc54360faf266bca69f658f5b0cfa65f7",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0104.json": "4689966e29b46cced2dc496c7c38e14ae74d287fad5951bbdcec2198c97f5b28",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0112.json": "e9fb811f64f5884ab45efae62df1fe739dc8c87f43aaddfbf703fe92e2d777e0",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0128.json": "594bd2db5747fcc70c2e90da4e25d52ae8dbf8aea8b13c64b7775c167a51034f",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0136.json": "226757d5bc8bc41b26167cbcf1df50ceec0d79f8f09f4c0daf6e39be8e66f62c",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0144.json": "9644b86ec8c2797604e4f291bc85e60cc78e53f9f10c10b87bb1a3c040928ed7",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0152.json": "f88b2cb4f1a95d4faa26a975a1b0fbf94981e88aa27bc6c8635b9df5d4459187",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0160.json": "6cafa85794e407c099c80387dd31af86256cd77c40dec01aa1b03ae79314e403",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0168.json": "364fb6de246dd023e54e7331b982c152cd330c357f7e8e65b53df3f0f0b7884f",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0192.json": "85687bfdffc1ef8334c360912e5c492d29debe09560399bf2f1b99d6a63d31b2",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0208.json": "a1389c71eedf5cbd5feae6336421d8379325ffd89b9430e64f15222fd933cc65",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/base/0216.json": "e412ef4f406ccf214bbc63e18f5c2d0b66ca9d4be03b173d3839f8bf29be37b7",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/preference-12031-2048-q8.json": "411df702d9d86e08d13994c7892564a20243eee2308a96b5fae915eae1cde6e2",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0000.json": "e0a908702e884c361b15903fe1cbf98d2761d11a4be5f31785d2b512a849492c",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0008.json": "4ab0b1f7629aac0cf80afe09860c44d5dde086188769c50ee5734cfc4cd06956",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0024.json": "3a681a5fdbdeeb670be8967da34fdf3ed0e1782cbb10e493253d5b1ceeb21881",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0032.json": "a56e60074e516ab1fbe0f97325cba1d2c4c5f5fcac18693231368a892a572b17",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0040.json": "cefa908071b85d9902cb07946368707162577be291d9d3ae85d1c8332de6fd34",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0048.json": "bdd3f3dc67ee534d218ad08fd7cbb75d2b768450b6d5d432b0c48597c84bdbd9",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0056.json": "0cc9a75255228e6f929832a0c4b693217a220a99b2753cfaa0d51d2b80fdde8b",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0064.json": "5fb01ff56ebdfe8c3b8ef2e791eceffdd3f87a8d37d2fbf48d1338f896c90cd5",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0072.json": "a33bf6b6f5d5111b9daa08ff2dd62b2bff2f7f5946cd88a798f2d806720ad010",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0080.json": "aa8c5776b21968809b4b73a80a86bb4281fe94a492ebbdf0778426a41a7ecc87",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0088.json": "c18c405efea20c874d53d3b719468c6273e0056c256206bb7da2d0f38255378a",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0096.json": "d9ed9c12901b8eefa4a29d00852e2ee10d6885d906cef12a6ae7121095b830d9",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0104.json": "90cadd2a4f5dd802aa3f52a1daba51f4a31ce1da377d733cefa64577c978833f",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0112.json": "e4b8b6e8124d636df8101f65076d83d0c9eaf3ec9e05a51b40ab3a00101de5be",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0128.json": "b6c620303ef91bb1d0bf111fdc190783b9f5785452822c57f942e99e2b6ef973",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0136.json": "a3574fd478eec0e88d630f932bef54345ed6b67a16090a12e5a319f3901c0820",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0144.json": "854d2085fe6e8070edb041cf1313df71a40bad4769e8393b212c76f49d70efd3",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0152.json": "e0880ea7ec62b704e23cf32b999da5eb96485d716c2068ecaf13d6d287021ae2",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0160.json": "c2bbab4d98bfb01c3261a4dca15ea3ab4cda09f2e3e0275e14bd3a59a021df5b",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0168.json": "f78c3d2a3325a15bb3bf64c5ce44827d48f5844d535b2bef8145a060af36dc65",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0192.json": "d63dd621d7aa61ee59beba417523c9f275004a88ff7c4e4241e8d61b1fa9d2ea",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0208.json": "0d4e3163ddd77f29ef216468643f5f4c1ebd4f2892c4e95e4ca3493c87787f07",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/preference-12031-2048-q8/0216.json": "d4362940e6306640111fa43608e257349cfa61a553ee73beede64e7b7082893e",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/delivery-positive-12031-2048-q8.json": "22011f290f0faa31912aee1cb7ded19a9fa602e6d1231f6255579081eb3cf0e6",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0000.json": "676925a5afae633b0b20903f653de273cfc617751593b4b600f7d5b6bc5e6454",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0008.json": "d9518c579d75958854158e4798c22de31a816f40394c42d7d2547eac00174517",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0024.json": "98cee11d3fdb6599fce6dfacb43e17c04aa9d3b4df6f58e5809d25026efe9527",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0032.json": "73b182248833f96e3dd0c3a2f0eee6a873f17cabc57d79c0cabdbc1f68424ac6",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0040.json": "0d9891e14fc2832743fd0154ced071c9be57c2ac691c8765a4b4c6a029e07859",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0048.json": "640a247d7081a3a73126b2a2a7359e4aa7d9ac6e7af6c5f77132b59a7ca231ba",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0056.json": "79b4137e5d1825f57bebdb33766ee20ef85dcee24440932c660f380957844c84",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0064.json": "0d73b79aee057c4bee3fe2df933affc6562e6f65486da1dc0e9d79e2c0bff214",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0072.json": "82bc5818898b7928f44210dd533c9cd911bda163f1a72053a556bd8ce9417e7e",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0080.json": "31d7acadf02c3108ccb696ca65a0bf6d22c04e1782fbebe0a7272f23ff524388",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0088.json": "5397b8730cfabc57b3628be4da54108527e62c3c2f41453b58a30ceded0410c2",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0096.json": "3f2f9f7dd08edecbb7bc8ad775e1d8ad07010f958be5e4a42de6cef919c9ef4b",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0104.json": "a1e9eaade2a6c559285b0ddb746f6c9cfcfbe10ab767f15210db8e476b9d25cc",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0112.json": "567c84ca53c2c1ac8446011ff30550c843035b733673e6978e7d78a5b7b54c64",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0128.json": "415747706aad78e27c80458e43eddcee6ddde63d57bd4347949c19a8b210e5ee",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0136.json": "ccd2010af9440ea6634a6e136b57c537ae7c795b7056c9dbbb203f61df4be1dd",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0144.json": "c675eafeb5f2c1f2973236f2610874188d80d0e734bf62ffbbef1cf0e23588f2",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0152.json": "b11007d6cd1eaaf13ebd59f59c579bfdf7d96ad1ef1ec703d55567ca931fb52e",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0160.json": "1002bd90131f3c47d074728e1ebe69e6347ac350954a833ad9def7b8551725fb",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0168.json": "9ebb92fa34924be06087270d3bd52a7bfcb69e81150b68c338deb02880281494",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0192.json": "32abc4c25c2a0ce13ea2d8dc7b8ddc121b5963036787e1374ee652a2305834a1",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0208.json": "0ad99943c1bf45e4a4abe5fbfbd6cc98e66376d6b8e671e26d9946dbb87b7f4b",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-positive-12031-2048-q8/0216.json": "50c798ec1055cb0d120427c9798ffbabb4f0942562f7fdb184d53b83aec65924",
+    "docs/measurements/generalist/scores/development/thinking/batch-8/delivery-contrast-12031-2048-q8.json": "c330534c624bf1c4c5425aa48c553f09561fa1df6249aef59d5c01d8a826ba37",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0000.json": "f5dafd51048449ae212cb937331fece8ffded1f0eea5dc22449286880d004b4c",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0008.json": "7c2ff23acc91a29dbd0e7adfefd99ab45bc4710ca567f758040a33e18698b32d",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0024.json": "017a5d2887d213e55888b1044166826cd0a52fd5cb2739dcd55d83e427a7c0c7",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0032.json": "077a1bea015fdab871ac4c1eb385e682b4c50cf79df69accc7c227a2c9df371d",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0040.json": "4fbe14c88a65e12ea46f484668a2445f86fe102450265e732300f785974ba0c9",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0048.json": "87969f4e261621313bd898e852e9f18d19746f7699d34f7659f07fe57cfdd41f",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0056.json": "5ceeae98b06f032c127e65d161eacb265262b793ed4cc7d848bc7d5b12d0eb2c",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0064.json": "95ac7da5427e6e6c6e4b09927a089e33c793f0c9a395a996d961b446b666c6fc",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0072.json": "a680e1a4baff2712b424b03004fdb11980586e4cc3f29507ca64da8168343ad5",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0080.json": "6710731bf66c8b4e8fc77f629b005a962402dcff8ae2f9c7c18625bb555069db",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0088.json": "97b1bf3381afddf7131d54369438dc2d965be96aa6bf17cba056c7c1afd832d3",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0096.json": "ad0490cf44fc5e4a9f13450a67f5f850a2120e57575ca37b01aefea28f0e6ab3",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0104.json": "baae093a03162fdcc7d35d791503171ac19ddaaa082a281b620905c9963688b2",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0112.json": "9fbc8e47186685baa3caebd2661bb0a3ec01fea9e54e41a1e913c1064a2a0733",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0128.json": "35fde41ece11175ccd81d79727094e1cf1e9392adaf9571b778bb5fdb70d7c78",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0136.json": "5ebe2fe8e2e1511de0e9d6a9d7074fd4e67c2cb33516c818c76ac6431d2ab12d",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0144.json": "a0ebadb6d06cefb9c001e8f6a07bc38f40fbe327930380f6b55cf3c97be3c90d",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0152.json": "a55be0cb4b55ab9602b68fb25544eb8daa81fbfb2dc60331278d02ef93eee5c5",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0160.json": "938a8a4e959de1ba2a296b871c22277700a13690a3999c05e6cbe8b919ce9d03",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0168.json": "58cf83cfaa6e3fe35f01c3401f2d576ae73516ce9a1d5a0059a98050fda3da7e",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0192.json": "8c7d8b7eeea6efd64f2c6762d79fc8d092df12c6c57ea5983a0fe67869c7c2a2",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0208.json": "ff9a50c9613babbb037718a79e6b93652cc8ae66548b1a1718d625a2cb549baa",
+    "docs/measurements/generalist/generation/development/thinking/batch-8/delivery-contrast-12031-2048-q8/0216.json": "cda9bbc8eb3cd816f052b2cccde7485b67d4c13bda9ba8eb92f397a70aad0a7e"
+  },
+  "counts": {
+    "base": {
+      "unfinished": 15,
+      "strict": 10,
+      "strict_and_complete": 1,
+      "partial": 11,
+      "complete": 3,
+      "absent": 3
+    },
+    "preference-12031-2048-q8": {
+      "unfinished": 11,
+      "strict": 13,
+      "strict_and_complete": 3,
+      "partial": 7,
+      "complete": 6,
+      "absent": 8
+    },
+    "delivery-positive-12031-2048-q8": {
+      "absent": 17,
+      "strict": 12,
+      "strict_and_complete": 0,
+      "partial": 8,
+      "unfinished": 5,
+      "complete": 2
+    },
+    "delivery-contrast-12031-2048-q8": {
+      "absent": 17,
+      "strict": 11,
+      "strict_and_complete": 0,
+      "partial": 8,
+      "unfinished": 4,
+      "complete": 3
+    }
+  },
+  "effects": {
+    "preference-12031-2048-q8-vs-base": {
+      "complete": {
+        "rescues": 4,
+        "spoils": 1,
+        "difference": 0.09375,
+        "paired_interval": [
+          -0.03125,
+          0.21875
+        ]
+      },
+      "complete+partial": {
+        "rescues": 6,
+        "spoils": 7,
+        "difference": -0.03125,
+        "paired_interval": [
+          -0.25,
+          0.1875
+        ]
+      }
+    },
+    "delivery-positive-12031-2048-q8-vs-base": {
+      "complete": {
+        "rescues": 1,
+        "spoils": 2,
+        "difference": -0.03125,
+        "paired_interval": [
+          -0.125,
+          0.0625
+        ]
+      },
+      "complete+partial": {
+        "rescues": 4,
+        "spoils": 8,
+        "difference": -0.125,
+        "paired_interval": [
+          -0.34375,
+          0.09375
+        ]
+      }
+    },
+    "delivery-contrast-12031-2048-q8-vs-base": {
+      "complete": {
+        "rescues": 2,
+        "spoils": 2,
+        "difference": 0.0,
+        "paired_interval": [
+          -0.125,
+          0.125
+        ]
+      },
+      "complete+partial": {
+        "rescues": 4,
+        "spoils": 7,
+        "difference": -0.09375,
+        "paired_interval": [
+          -0.28125,
+          0.09375
+        ]
+      }
+    },
+    "delivery-positive-12031-2048-q8-vs-preference-12031-2048-q8": {
+      "complete": {
+        "rescues": 0,
+        "spoils": 4,
+        "difference": -0.125,
+        "paired_interval": [
+          -0.25,
+          -0.03125
+        ]
+      },
+      "complete+partial": {
+        "rescues": 2,
+        "spoils": 5,
+        "difference": -0.09375,
+        "paired_interval": [
+          -0.25,
+          0.0625
+        ]
+      }
+    },
+    "delivery-contrast-12031-2048-q8-vs-preference-12031-2048-q8": {
+      "complete": {
+        "rescues": 1,
+        "spoils": 4,
+        "difference": -0.09375,
+        "paired_interval": [
+          -0.21875,
+          0.03125
+        ]
+      },
+      "complete+partial": {
+        "rescues": 3,
+        "spoils": 5,
+        "difference": -0.0625,
+        "paired_interval": [
+          -0.21875,
+          0.125
+        ]
+      }
+    },
+    "delivery-contrast-12031-2048-q8-vs-delivery-positive-12031-2048-q8": {
+      "complete": {
+        "rescues": 1,
+        "spoils": 0,
+        "difference": 0.03125,
+        "paired_interval": [
+          0.0,
+          0.09375
+        ]
+      },
+      "complete+partial": {
+        "rescues": 1,
+        "spoils": 0,
+        "difference": 0.03125,
+        "paired_interval": [
+          0.0,
+          0.09375
+        ]
+      }
+    }
+  },
+  "assignments": {
+    "base": {
+      "instruction-following/2464": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/337": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1139": {
+        "key": "0dacee91041670d4",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2759": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2807": {
+        "key": "9b786bccbdab6fe2",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2035": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1216": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1342": {
+        "key": "5f27e3119ca8ce8f",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1548": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2314": {
+        "key": "9a46f4e49f3832b1",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2372": {
+        "key": "1f72e87707169385",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1845": {
+        "key": "9db01b20883b5989",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2243": {
+        "key": "d97ba697af2779d5",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2209": {
+        "key": "e5989235ae726e6d",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/227": {
+        "key": "9b374ea52326faa0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2273": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2887": {
+        "key": "a7f7caa32edc258c",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3114": {
+        "key": "fccf8831faf0fd46",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1147": {
+        "key": "839481a31aeec668",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2739": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2667": {
+        "key": "6ade7dc4357913bd",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2577": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/3401": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1999": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2517": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/3057": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/3131": {
+        "key": "99e0fdd30e6db5cb",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2904": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1012": {
+        "key": "56833d5c9e25ba2f",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2292": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/3025": {
+        "key": "658f86dff63d9cbd",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2713": {
+        "key": "9a19d0c90a483d92",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      }
+    },
+    "preference-12031-2048-q8": {
+      "instruction-following/2464": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/337": {
+        "key": "c7f53f24a0f848e0",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1139": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2759": {
+        "key": "1b45683240b467d3",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2807": {
+        "key": "a14c5f0a7aac86c8",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2035": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1216": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1342": {
+        "key": "3db326efce866593",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/1548": {
+        "key": "744043a98203abe1",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2314": {
+        "key": "eaa37cb949103180",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2372": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1845": {
+        "key": "24cdedc71365ca9d",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2243": {
+        "key": "81e530a8dad00adb",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2209": {
+        "key": "1d97f53eb816ec6b",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/227": {
+        "key": "9b374ea52326faa0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2273": {
+        "key": "8d68840ed85807b8",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2887": {
+        "key": "dd8da71030ee3cff",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3114": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1147": {
+        "key": "c5750414774eb88c",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2739": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2667": {
+        "key": "563bcce869c8fb40",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2577": {
+        "key": "86062c58fd1d403d",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3401": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1999": {
+        "key": "6cf47f1bdc71088c",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2517": {
+        "key": "d2c0e0f6caa02bdc",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3057": {
+        "key": "f3dde972004d4abc",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/3131": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2904": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1012": {
+        "key": "4d9cc1f0d7876ac3",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2292": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/3025": {
+        "key": "eacb46a083958e18",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2713": {
+        "key": "dbd2cf7b6a9d2772",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      }
+    },
+    "delivery-positive-12031-2048-q8": {
+      "instruction-following/2464": {
+        "key": "8a100c050d0c7eb0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/337": {
+        "key": "179d04272438a122",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/1139": {
+        "key": "91fdd3b4cb9ade48",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2759": {
+        "key": "21230a04453046f7",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2807": {
+        "key": "18eaf0457a6d90f4",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2035": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1216": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1342": {
+        "key": "4bc709c2defe77be",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/1548": {
+        "key": "f05d4330b0612174",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2314": {
+        "key": "eef50d4547f93999",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2372": {
+        "key": "21726e5210a4671e",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1845": {
+        "key": "45136588e104ad2e",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2243": {
+        "key": "9c5be89b05c7ebc2",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2209": {
+        "key": "01b29ae0e92611c7",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/227": {
+        "key": "9b374ea52326faa0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2273": {
+        "key": "081618457a9f188e",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2887": {
+        "key": "198e3136fa417ba8",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/3114": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1147": {
+        "key": "a5ca55e549891d43",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2739": {
+        "key": "d13a81edf1c21415",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2667": {
+        "key": "563bcce869c8fb40",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2577": {
+        "key": "352a16bd74017972",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/3401": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1999": {
+        "key": "9df700f7bb533fb7",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2517": {
+        "key": "40e32345ee5eb059",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3057": {
+        "key": "f3c77cc370378bd5",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/3131": {
+        "key": "203edb2e52406e54",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2904": {
+        "key": "dd45920f2112eaa9",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/1012": {
+        "key": "fbe498d7c5fb14eb",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2292": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/3025": {
+        "key": "20302ce02b3a9205",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2713": {
+        "key": "9a19d0c90a483d92",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      }
+    },
+    "delivery-contrast-12031-2048-q8": {
+      "instruction-following/2464": {
+        "key": "8a100c050d0c7eb0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/337": {
+        "key": "179d04272438a122",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/1139": {
+        "key": "d4b126a426e9690e",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2759": {
+        "key": "21230a04453046f7",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2807": {
+        "key": "18eaf0457a6d90f4",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2035": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1216": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1342": {
+        "key": "d720e9af19c2d504",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/1548": {
+        "key": "f05d4330b0612174",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2314": {
+        "key": "f4f9d0dcafc9af9c",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2372": {
+        "key": "4163203caae98d5b",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1845": {
+        "key": "ddba48ae8f38dcf2",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2243": {
+        "key": "b8fef32c96c34495",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2209": {
+        "key": "01b29ae0e92611c7",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/227": {
+        "key": "9b374ea52326faa0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2273": {
+        "key": "f8fad87216ff3bc6",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2887": {
+        "key": "e7659df131a3a04b",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/3114": {
+        "key": "94d4cd39843bd5d6",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/1147": {
+        "key": "a5ca55e549891d43",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2739": {
+        "key": "d13a81edf1c21415",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2667": {
+        "key": "563bcce869c8fb40",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2577": {
+        "key": "fdc973ce9e61d6ce",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/3401": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1999": {
+        "key": "9df700f7bb533fb7",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2517": {
+        "key": "fcabac64ccc95000",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3057": {
+        "key": "f3c77cc370378bd5",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/3131": {
+        "key": "2a115e8b8d0e18b8",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2904": {
+        "key": "dd45920f2112eaa9",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/1012": {
+        "key": "fbe498d7c5fb14eb",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2292": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/3025": {
+        "key": "31c0bf0f71448621",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2713": {
+        "key": "95f77792aeef019b",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      }
+    }
+  },
+  "scope": "All 32 IFEval requests, completed visible answers, actor identities and rule scores withheld during review. Single automated reviewer. Exact duplicate texts for the same request share a grade across arms and allowances."
+}

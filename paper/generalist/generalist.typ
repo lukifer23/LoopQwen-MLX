@@ -352,3 +352,20 @@ We combined two genuine service rows into a constructed shortlist, altered one f
 The matched allowance intervention isolated the contribution of completion. Reserving 64 of the original 192 tokens for the answer gave Base 4/24 and the preference reader 20/24. Raising the ordinary allowance to 1,024 rescued 14 Base groups and spoiled zero, bringing its total to 19/24 (within-reader gain 58.33 points, paired 95% interval 37.50 to 79.17). It completed 88 of 96 individual requests correctly against 87 for the trained reader. Across complete groups the trained reader led by one, with four rescues and three spoils (4.17 points, interval −16.67 to 25.00). It served the long-budget workload in 9.63 seconds against 83.17 for Base. This result supports an advantage in how quickly a useful answer arrives. The measured difference in final accuracy depends on how much time Base receives.
 
 #figure(image("service-allowances.pdf", width:100%), caption:[One fixed set of 24 source pairs under three deployments of each model. Each group requires four correct free generations. The reservation includes its closing delimiter in the 192-token total.])
+
+= Learning which answer a source supports
+
+Two continuations of the same preference release saw the same ordered 2,048 examples, 800,460 input positions and 79,941 supervised response positions. In 384 pairs each alternative was correct for the other context. Both training objectives included cross entropy. The contrast objective also penalized a wrong-source continuation at the first token where the two answers differed. The coefficient was 0.25. The fits consumed 1,111.55 and 1,098.91 worker seconds. Relative to the shared parent the effective matrix changes had a cosine of 0.953. On the first table, qualitative and service examples, the extra term's gradient norm was respectively 0.68, 0.74 and 1.55 times the answer gradient norm before clipping.
+
+#table(columns: (1.3fr,1fr,1fr,1fr,1fr),align:(left,center,center,center,center),
+  [*Complete task*],[*Base*],[*Preference*],[*Positive*],[*Contrast*],
+  [Table pairs /23],[7],[1],[5],[5],
+  [Qualitative pairs /24],[0],[4],[13],[11],
+  [Service dialogues /24],[0],[4],[15],[13],
+  [Revised shortlists /24],[5],[20],[21],[20],
+  [Written products /32],[3],[6],[2],[3],
+)
+
+Positive training improved complete paired decisions from 9/71 for its parent to 33/71 (33.80 points, paired interval 19.72 to 46.48). Adding the margin gave 29/71, with four rescues, eight spoils and a paired difference of −5.63 points (−15.49 to 4.23). Both fits finished every one of the 142 replies. The margin repaired the pressure question about descending underground while preserving the neighboring answer about returning to the surface. On a second pair the positive reader increased elastic potential energy when stretching taffy and decreased it after contraction. The margin reader increased it both times. A first-row template passed every dialogue under the mechanical field-attestation scorer. The separate revised-shortlist job required selecting a queried identity in both editions. The positive reader's one-group gain over its parent there leaves broad transfer unresolved.
+
+The seven-domain short panel yielded 94 exact and 97 screened answers in 92.45 seconds for positive and 93 and 96 in 86.65 seconds for contrast. At the longer allowance these counts were 95 and 98 in 117.31 seconds, and 93 and 96 in 101.92 seconds. A single automated reviewer inspected anonymous completed replies on all 32 instruction requests, including strict-format misses. Each new arm finished with seventeen absent deliverables under the shorter allowance. Substantive completed products numbered two and three, against six for the preference parent. Their book and documentation loss penalties remained below 0.10 nats per token. The new curriculum helped paired source selection, while the matched penalty missed its material-effect gate and neither reader earned general promotion.

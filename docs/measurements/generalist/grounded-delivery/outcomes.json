@@ -1,0 +1,1469 @@
+{
+  "design": "dd37a721f258224278710f7d633fb7cbe1530227640e3dbbb8dd87cf8aa61706",
+  "inputs": {
+    "docs/measurements/generalist/grounded-delivery/pairs/base.json": "c897fc87719ac0bb4f7303a93bac1bd669344d93476d3146d194eca9e58572c0",
+    "docs/measurements/generalist/grounded-delivery/pairs/preference-12031-2048-q8.json": "dafd5713490b6a0f9ab9e674244112a9a0da14370ce84220ec2cda2b3e09c377",
+    "docs/measurements/generalist/grounded-delivery/pairs/delivery-positive-12031-2048-q8.json": "17cc269f391fd02af8291a92ba247d01eddeb8753dd9d62a9fecbbf684241ff2",
+    "docs/measurements/generalist/grounded-delivery/pairs/delivery-contrast-12031-2048-q8.json": "be541969539b25e23c91e538ff3aedf52e9b208e349f9a7c9b9700ea26c22c16",
+    "docs/measurements/generalist/comparison/development/thinking/delivery-positive-12031-2048-q8.json": "c6bf9e4d4041d99773cb3ea6a430dbc27f56725c26251463ef911a93a008654b",
+    "docs/measurements/generalist/comparison/development/thinking/delivery-contrast-12031-2048-q8.json": "2f5d0830c4a78c2a1f2deff11113a5b74c4ec853c6b9dbf625b8ccc1034b6b38",
+    "docs/measurements/generalist/comparison/development/thinking-long/delivery-positive-12031-2048-q8.json": "816b206ac5cb84c8672adccf0c75298dccb82dbb0dc3b2cc45cda3cbecf8b5d0",
+    "docs/measurements/generalist/comparison/development/thinking-long/delivery-contrast-12031-2048-q8.json": "daf40ee95fc4bf1a46702801b01de436dfe90c2f09dad0a8707894bbdf838bf5"
+  },
+  "fits": {
+    "positive": {
+      "parent": "653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+      "steps": 2048,
+      "optimizer_seconds": 1099.9197018439736,
+      "gate": 0.004589586518704891,
+      "families": {
+        "full_rows": {
+          "targets": 1697,
+          "sequence": 258531,
+          "seconds": 356.44712020795123,
+          "positive_ce": 136.175065809628,
+          "updates": 256,
+          "clipped": 252,
+          "correct_before_update": 133,
+          "margin": 168.265625,
+          "penalty": 381.89907109963747
+        },
+        "qualitative": {
+          "targets": 1531,
+          "sequence": 16436,
+          "seconds": 29.104968905048736,
+          "positive_ce": 56.139889485912136,
+          "updates": 256,
+          "clipped": 140,
+          "correct_before_update": 191,
+          "margin": 940.75,
+          "penalty": 301.81810623789767
+        },
+        "service_reply": {
+          "targets": 8085,
+          "sequence": 251413,
+          "seconds": 349.6299109070169,
+          "positive_ce": 319.20343063771725,
+          "updates": 256,
+          "clipped": 256,
+          "correct_before_update": 137,
+          "margin": 205.5625,
+          "penalty": 525.0014241125066
+        },
+        "prose-rehearsal": {
+          "targets": 16384,
+          "sequence": 40704,
+          "seconds": 56.38882162907248,
+          "positive_ce": 716.8330906629562,
+          "updates": 256,
+          "clipped": 256
+        },
+        "grounded-reading": {
+          "targets": 8148,
+          "sequence": 66735,
+          "seconds": 81.76414528799796,
+          "positive_ce": 20.596117013599724,
+          "updates": 128,
+          "clipped": 119
+        },
+        "inference": {
+          "targets": 2478,
+          "sequence": 8611,
+          "seconds": 15.944682491935964,
+          "positive_ce": 160.1645505130291,
+          "updates": 128,
+          "clipped": 128
+        },
+        "ideas-or-summary": {
+          "targets": 7015,
+          "sequence": 29060,
+          "seconds": 39.49548445295659,
+          "positive_ce": 231.926696524024,
+          "updates": 128,
+          "clipped": 128
+        },
+        "human-answer": {
+          "targets": 7024,
+          "sequence": 16074,
+          "seconds": 24.42437025000254,
+          "positive_ce": 276.9923018217087,
+          "updates": 128,
+          "clipped": 128
+        },
+        "worked-arithmetic": {
+          "targets": 7752,
+          "sequence": 21174,
+          "seconds": 29.293856335047167,
+          "positive_ce": 82.21751905977726,
+          "updates": 128,
+          "clipped": 128
+        },
+        "assistance": {
+          "targets": 7947,
+          "sequence": 27054,
+          "seconds": 35.539706625946565,
+          "positive_ce": 194.53180089592934,
+          "updates": 128,
+          "clipped": 128
+        },
+        "creative": {
+          "targets": 7878,
+          "sequence": 27799,
+          "seconds": 36.86280038300902,
+          "positive_ce": 328.797032058239,
+          "updates": 128,
+          "clipped": 128
+        },
+        "report-arithmetic": {
+          "targets": 4002,
+          "sequence": 36869,
+          "seconds": 45.02383436798846,
+          "positive_ce": 27.423607557546347,
+          "updates": 128,
+          "clipped": 113
+        }
+      },
+      "gradients": {
+        "full_rows": {
+          "step": 1,
+          "source": "nt-4156",
+          "positive_l2": 41.61958603117347,
+          "penalty_l2": 112.63549566105927,
+          "weighted_penalty_over_positive": 0.0,
+          "cosine": 0.3241469267077862,
+          "relative_recombination_error": 0.007557971266889933,
+          "seconds": 2.823703083995497
+        },
+        "qualitative": {
+          "step": 2,
+          "source": "bb136ae502873448b25393dc92637070573a42054cd225474bfc925b61357824",
+          "positive_l2": 41.548677506499075,
+          "penalty_l2": 128.0746852426349,
+          "weighted_penalty_over_positive": 0.0,
+          "cosine": 0.6114965572459522,
+          "relative_recombination_error": 0.006481855305461318,
+          "seconds": 0.24737179200019455
+        },
+        "service_reply": {
+          "step": 3,
+          "source": "19f83273dbf51c9630f7f7de5f827eb5859d58e2772e35785f30de16c39a6583",
+          "positive_l2": 13.22581376166333,
+          "penalty_l2": 82.19685070381347,
+          "weighted_penalty_over_positive": 0.0,
+          "cosine": 0.223940435725853,
+          "relative_recombination_error": 0.007044100347658984,
+          "seconds": 2.4905803329966147
+        }
+      },
+      "source_packs": {
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-64.json": "24513d8af47ca7f5fa7dc412e83840f79e4e182054138763db10fbad0471e75f",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-128.json": "0690ac4a7deb551230b167ece87b7f81c2b9ad003d5a2c17702446e20ede13b3",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-192.json": "7f0c90ca1f0a06eb0aae350386e9d9c7fc0e7d811bae3da7f5065c57a49d9c0a",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-256.json": "3aa506bf8144abbde7c031dfac89f8476b41a836a0a1be445d54cbea6fb652bd",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-320.json": "2c3c64fe1aa004bbb6213b995b21c3447649ee78fda4740b7bc1ad67f6e9c7a9",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-384.json": "903fd2ee7969ff4335d4dbd73daaa4c5e59a2f79a43e061f758abaf9a6d803f7",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-448.json": "e4808938b513ad851e5f00edc912563f0ab4de9b7b6fcf03336c63931084639d",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-512.json": "77d66a742b8603392b9ecd815ed7c544c626a33d308269481bde076d1a38b3b5",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-576.json": "d00cf23c0557b8b1089d6a9379f24e18c6c81a0d45f27e6bd4f67150b6fb5df7",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-640.json": "322bc7bbaa4d53171e62ec101697fef560f1c46b12881e4a6a816f3425cec80d",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-704.json": "97358d354a231636ca9ab7df5ba097ac87579c2a4a75bfaa6f68a93da806fb45",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-768.json": "9dc80335d0f78295a2a136184c3b9966cf78965d8fe0c1c7216960d0517b7180",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-832.json": "393b77de6e2125a98b5a4979ab0c0c224fa6b6bcb46b738172b18c177e4d28be",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-896.json": "29879a643c257617106dd3b62f3e9642c9e4e4d3baacda21b61559242775c25b",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-960.json": "95401f010ab4974db46101240c1e110dfb6e7d9f358f75efc0d8f6db41d12ca3",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-1024.json": "686582a47fe8dedcabaa38ffc211eb2b71b3e2598f10b372121ff3fbc7c5d764",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-1088.json": "6e1c336923b7ed1df7d3197c55bbe7efd3684d8568ed4887b24fa7ff43a8d9b8",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-1152.json": "8268a396e5c48d28c212a9b35aed2374a6096eb5eaffcb686f8c522d6ad9e458",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-1216.json": "34ffef909303c67f5f4e2af2fe93df78056f6219fbdb76f6fa0fda5dbcc2ca4a",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-1280.json": "ff0d9bd30681218856ebf3e83f7b10925961f3ec4e1379f520a0fa46796e39c2",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-1344.json": "f32f0aef3495236148926796b89c4fad7b41257eba097fdb79b8d5ec3b0c58d8",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-1408.json": "f4c3e24dc181f60d84b892d8e98c889c0cdcecc3fd148733c9dc153c551a0936",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-1472.json": "06123d4019b4863dcb7bf91829f1c34d335b4a30569a92f2639a335840c9fd44",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-1536.json": "011d1f015e1571554f87c671982d3b67d7ec6f89001371c4960ad19e3d858b2c",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-1600.json": "1aba672a297116565d10c8f0001affce81791e8bba6d4030435848002cbebbfa",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-1664.json": "78cfe055f68d3d9b893bf3eeafe719193a607540055d60c766482b8376fb45f6",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-1728.json": "dc31f0f4c89d5bb3407e8a8e83b40e0d1367647bca2898d873dad0ec67fd1453",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-1792.json": "5d27fbbbaeaff134f47c61199623eccda0070d8d4cdce62a4686521f42bfad85",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-1856.json": "0de9d9510727f813de37b3cfe5be52580137b95839900c23d798a06ed7f277f0",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-1920.json": "505a29e485851608ccfe1821628db326a3257e78d0bab4060dc82a6e61cf2d1e",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-1984.json": "97673e9a0e65e7ab94659d732b79a06503171edc40b9970d91308567f1f8f180",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-positive-12031-2048.json": "a73a2a213db41390860e83def40f49bb4f9ed1ce21564ddf56423a126122c510"
+      }
+    },
+    "contrast": {
+      "parent": "653135610b4a80eca7d5ff7787f21e0eb2a0453d4d41c8cd2a186154d06de5cc",
+      "steps": 2048,
+      "optimizer_seconds": 1088.0478706829017,
+      "gate": 0.003853323170915246,
+      "families": {
+        "full_rows": {
+          "targets": 1697,
+          "sequence": 258531,
+          "seconds": 350.6719762630237,
+          "positive_ce": 141.85502923326567,
+          "updates": 256,
+          "clipped": 251,
+          "correct_before_update": 135,
+          "margin": 160.78125,
+          "penalty": 393.9931510922861
+        },
+        "qualitative": {
+          "targets": 1531,
+          "sequence": 16436,
+          "seconds": 29.148561240945128,
+          "positive_ce": 63.580339773459855,
+          "updates": 256,
+          "clipped": 151,
+          "correct_before_update": 192,
+          "margin": 1107.125,
+          "penalty": 332.0193154240957
+        },
+        "service_reply": {
+          "targets": 8085,
+          "sequence": 251413,
+          "seconds": 343.7979244200251,
+          "positive_ce": 340.80664263665676,
+          "updates": 256,
+          "clipped": 256,
+          "correct_before_update": 135,
+          "margin": 165.4619140625,
+          "penalty": 464.0625687947031
+        },
+        "prose-rehearsal": {
+          "targets": 16384,
+          "sequence": 40704,
+          "seconds": 56.44738738918386,
+          "positive_ce": 716.5980261564255,
+          "updates": 256,
+          "clipped": 256
+        },
+        "grounded-reading": {
+          "targets": 8148,
+          "sequence": 66735,
+          "seconds": 81.38552359091409,
+          "positive_ce": 20.32172463205643,
+          "updates": 128,
+          "clipped": 118
+        },
+        "inference": {
+          "targets": 2478,
+          "sequence": 8611,
+          "seconds": 16.009663869946962,
+          "positive_ce": 160.09619057178497,
+          "updates": 128,
+          "clipped": 128
+        },
+        "ideas-or-summary": {
+          "targets": 7015,
+          "sequence": 29060,
+          "seconds": 39.24801661794481,
+          "positive_ce": 231.7351068854332,
+          "updates": 128,
+          "clipped": 127
+        },
+        "human-answer": {
+          "targets": 7024,
+          "sequence": 16074,
+          "seconds": 24.44570125595783,
+          "positive_ce": 276.810330927372,
+          "updates": 128,
+          "clipped": 128
+        },
+        "worked-arithmetic": {
+          "targets": 7752,
+          "sequence": 21174,
+          "seconds": 29.312546543980716,
+          "positive_ce": 82.3109029084444,
+          "updates": 128,
+          "clipped": 128
+        },
+        "assistance": {
+          "targets": 7947,
+          "sequence": 27054,
+          "seconds": 35.566986331978114,
+          "positive_ce": 194.493672311306,
+          "updates": 128,
+          "clipped": 128
+        },
+        "creative": {
+          "targets": 7878,
+          "sequence": 27799,
+          "seconds": 36.91769066400593,
+          "positive_ce": 328.64906191825867,
+          "updates": 128,
+          "clipped": 128
+        },
+        "report-arithmetic": {
+          "targets": 4002,
+          "sequence": 36869,
+          "seconds": 45.095892494995496,
+          "positive_ce": 27.265145983546972,
+          "updates": 128,
+          "clipped": 113
+        }
+      },
+      "gradients": {
+        "full_rows": {
+          "step": 1,
+          "source": "nt-4156",
+          "positive_l2": 41.63494625912227,
+          "penalty_l2": 112.63320672791173,
+          "weighted_penalty_over_positive": 0.6763141113892613,
+          "cosine": 0.32399378594188716,
+          "relative_recombination_error": 0.011174266597656045,
+          "seconds": 2.8215315000124974
+        },
+        "qualitative": {
+          "step": 2,
+          "source": "bb136ae502873448b25393dc92637070573a42054cd225474bfc925b61357824",
+          "positive_l2": 41.427419411563186,
+          "penalty_l2": 122.02130241145396,
+          "weighted_penalty_over_positive": 0.7363559216616052,
+          "cosine": 0.6078406138068413,
+          "relative_recombination_error": 0.01065665160302035,
+          "seconds": 0.2501513330062153
+        },
+        "service_reply": {
+          "step": 3,
+          "source": "19f83273dbf51c9630f7f7de5f827eb5859d58e2772e35785f30de16c39a6583",
+          "positive_l2": 13.226002392341632,
+          "penalty_l2": 81.7714188540608,
+          "weighted_penalty_over_positive": 1.5456563598803224,
+          "cosine": 0.22111747342138427,
+          "relative_recombination_error": 0.011908099992131882,
+          "seconds": 2.4992808329989202
+        }
+      },
+      "source_packs": {
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-64.json": "d8c68c986a55d253c58a28669bc9e970644aeaa2440adce4889de6786939a9fb",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-128.json": "b9e1b2d2bd4e101ca33cfc663c513928537c08dbe9ca43957f9a7793c7efd3c8",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-192.json": "6aec9eed4eacd629eb74e3b6edc24bbf80ba8b2a67a85cff8a51b8b68b5cbe16",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-256.json": "f71d55862e1641dfd8e099e2a8288639c29e79fa126dbe8c0886ab9756f16236",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-320.json": "ece185f3011d3d3104e5a3da3cb23623343502eda0e6af5f170a66d1736250e0",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-384.json": "9b2427923e3455790726bdc87358fdf018b2b73134d1520cfb0d658d6b54a7c4",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-448.json": "4064678c2d701c6e7aa953f4625986108e09551ebfaa31e64b250973c91fb073",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-512.json": "b86f8f428c562cc2398a70f49bd3a6ebd760995bf6b9a31f52db8ed024c7b78c",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-576.json": "3c9b581a9c57a945b2130f3459458600bf7d7b3a6a0fd84a57be2660ecaddc5e",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-640.json": "216dcbf01183ef800834622ab61e5a95c19146eeffa33ba96570e6c88e957bdf",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-704.json": "1447a93cf2b8b6b47057810ee7dff7ff0066700fe0c24726535ffde36c98f020",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-768.json": "bcf0ca2e23b9c9c304d5144c84622367bbc7c98a5e0905f0331982010d6c57db",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-832.json": "35e8ebcc56f7df5f178de5a12fbd0d6fb99cf78ef02c22d806b10c0495667d85",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-896.json": "48f6750b7f4411ed6e0f35b2b59eb2f31efa2549609b0e9056caf876be9bfad6",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-960.json": "4cdb472acbc076d9aa60a018fc14cddae4512c661d31a62ad1e05e4513132124",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-1024.json": "c6f0ecb96d6db37b49512551a0e60d485150119b6c19940180eb74fbd92ebfd9",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-1088.json": "df299fdda2b1a45774eed5bac13131fcfef43d93082fe83f6e7e8a21de13bd8b",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-1152.json": "1b70f3f03a0149efd01334f8b77a6d07fad84e4e7319cbe12fef1ef2ddd23941",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-1216.json": "85ed385f5eb4f79ce5bc45de6c2edac89ab1a456d4640bb84cb9fd899d2c5603",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-1280.json": "e57d0bb10e9ec72ed8e786308cfa7b140f98f5d367be8dc901b34a0ca6d3fb89",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-1344.json": "42d64a7511b639253dbc704c91c4bb29a65072cd5df6ab825d8980a7598dee8c",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-1408.json": "e87fc97030f7a76edeea39fc2bf0cd5cee3ed14ed3fbd149bf2c366c5c4ac52c",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-1472.json": "ebebbdd24077505eeb6de82dae3e9dc4359cce1cd18821705332736731f7c11a",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-1536.json": "40dff874d77b04a5b5528a476c50f715be3cdb1cb4157f1b0ea7e938e65f2c9d",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-1600.json": "b4f084baf8c1b78b892f5b0e14821ec7819712696aaab3a9a26447103f6c748a",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-1664.json": "7d12c46f2bc087f3330bd69cbe2f1d437dddbe63e9c98074b614ff247fc5f2e5",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-1728.json": "5381a70727f479b1b617118e16b5dfdb443ce73b226946f03ad3d030284f69bd",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-1792.json": "87ac3c31563ee3f3d71e5f02753dff298011220e59a3fe5298b758b1962ba37d",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-1856.json": "8374186ad45384ee8d5cc282f22333160093dd511853eaa874a49e283c8bf8ae",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-1920.json": "355fee40f36f562aff6f92e8913dcd7e9f04d28866b05c1b8868992fdacc3420",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-1984.json": "689544d5ba893391667f49ef5df926368bace5891d74cb3a9732a39868bdf9d5",
+        "docs/measurements/generalist/grounded-delivery/fit/delivery-contrast-12031-2048.json": "8ed34c5ed0ec490cfce03bfc92cb5546e38f395f68a4d3948ea50ebbefebab1c"
+      }
+    }
+  },
+  "paired_generation": {
+    "full_rows": {
+      "arms": {
+        "base": {
+          "requests": 46,
+          "groups": 23,
+          "correct": 17,
+          "complete": 7,
+          "capped": 16,
+          "donor_only": 0,
+          "claims_both": 0
+        },
+        "preference-12031-2048-q8": {
+          "requests": 46,
+          "groups": 23,
+          "correct": 2,
+          "complete": 1,
+          "capped": 1,
+          "donor_only": 0,
+          "claims_both": 0
+        },
+        "delivery-positive-12031-2048-q8": {
+          "requests": 46,
+          "groups": 23,
+          "correct": 16,
+          "complete": 5,
+          "capped": 0,
+          "donor_only": 4,
+          "claims_both": 0
+        },
+        "delivery-contrast-12031-2048-q8": {
+          "requests": 46,
+          "groups": 23,
+          "correct": 15,
+          "complete": 5,
+          "capped": 0,
+          "donor_only": 2,
+          "claims_both": 0
+        }
+      },
+      "matched": {
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "rescues": 0,
+        "spoils": 0,
+        "both_wrong": 18,
+        "both_correct": 5
+      },
+      "both_completed": 23,
+      "matched_on_finished": {
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "rescues": 0,
+        "spoils": 0,
+        "both_wrong": 18,
+        "both_correct": 5
+      }
+    },
+    "qualitative": {
+      "arms": {
+        "base": {
+          "requests": 48,
+          "groups": 24,
+          "correct": 0,
+          "complete": 0,
+          "capped": 43,
+          "donor_only": 0,
+          "claims_both": 0
+        },
+        "preference-12031-2048-q8": {
+          "requests": 48,
+          "groups": 24,
+          "correct": 17,
+          "complete": 4,
+          "capped": 2,
+          "donor_only": 5,
+          "claims_both": 0
+        },
+        "delivery-positive-12031-2048-q8": {
+          "requests": 48,
+          "groups": 24,
+          "correct": 35,
+          "complete": 13,
+          "capped": 0,
+          "donor_only": 11,
+          "claims_both": 0
+        },
+        "delivery-contrast-12031-2048-q8": {
+          "requests": 48,
+          "groups": 24,
+          "correct": 32,
+          "complete": 11,
+          "capped": 0,
+          "donor_only": 13,
+          "claims_both": 0
+        }
+      },
+      "matched": {
+        "gain": -0.08333333333333333,
+        "interval": [
+          -0.25,
+          0.08333333333333333
+        ],
+        "rescues": 1,
+        "spoils": 3,
+        "both_wrong": 10,
+        "both_correct": 10
+      },
+      "both_completed": 24,
+      "matched_on_finished": {
+        "gain": -0.08333333333333333,
+        "interval": [
+          -0.25,
+          0.08333333333333333
+        ],
+        "rescues": 1,
+        "spoils": 3,
+        "both_wrong": 10,
+        "both_correct": 10
+      }
+    },
+    "service_reply": {
+      "arms": {
+        "base": {
+          "requests": 48,
+          "groups": 24,
+          "correct": 6,
+          "complete": 0,
+          "capped": 41,
+          "donor_only": 0,
+          "claims_both": 0
+        },
+        "preference-12031-2048-q8": {
+          "requests": 48,
+          "groups": 24,
+          "correct": 14,
+          "complete": 4,
+          "capped": 31,
+          "donor_only": 0,
+          "claims_both": 0
+        },
+        "delivery-positive-12031-2048-q8": {
+          "requests": 48,
+          "groups": 24,
+          "correct": 35,
+          "complete": 15,
+          "capped": 0,
+          "donor_only": 0,
+          "claims_both": 0
+        },
+        "delivery-contrast-12031-2048-q8": {
+          "requests": 48,
+          "groups": 24,
+          "correct": 34,
+          "complete": 13,
+          "capped": 0,
+          "donor_only": 0,
+          "claims_both": 0
+        }
+      },
+      "matched": {
+        "gain": -0.08333333333333333,
+        "interval": [
+          -0.3333333333333333,
+          0.125
+        ],
+        "rescues": 3,
+        "spoils": 5,
+        "both_wrong": 6,
+        "both_correct": 10
+      },
+      "both_completed": 24,
+      "matched_on_finished": {
+        "gain": -0.08333333333333333,
+        "interval": [
+          -0.3333333333333333,
+          0.125
+        ],
+        "rescues": 3,
+        "spoils": 5,
+        "both_wrong": 6,
+        "both_correct": 10
+      }
+    },
+    "all": {
+      "arms": {
+        "base": {
+          "requests": 142,
+          "groups": 71,
+          "correct": 23,
+          "complete": 7,
+          "capped": 100,
+          "donor_only": 0,
+          "claims_both": 0
+        },
+        "preference-12031-2048-q8": {
+          "requests": 142,
+          "groups": 71,
+          "correct": 33,
+          "complete": 9,
+          "capped": 34,
+          "donor_only": 5,
+          "claims_both": 0
+        },
+        "delivery-positive-12031-2048-q8": {
+          "requests": 142,
+          "groups": 71,
+          "correct": 86,
+          "complete": 33,
+          "capped": 0,
+          "donor_only": 15,
+          "claims_both": 0
+        },
+        "delivery-contrast-12031-2048-q8": {
+          "requests": 142,
+          "groups": 71,
+          "correct": 81,
+          "complete": 29,
+          "capped": 0,
+          "donor_only": 15,
+          "claims_both": 0
+        }
+      },
+      "matched": {
+        "gain": -0.056338028169014086,
+        "interval": [
+          -0.15492957746478872,
+          0.04225352112676056
+        ],
+        "rescues": 4,
+        "spoils": 8,
+        "both_wrong": 34,
+        "both_correct": 25
+      },
+      "both_completed": 71,
+      "matched_on_finished": {
+        "gain": -0.056338028169014086,
+        "interval": [
+          -0.15492957746478872,
+          0.04225352112676056
+        ],
+        "rescues": 4,
+        "spoils": 8,
+        "both_wrong": 34,
+        "both_correct": 25
+      }
+    }
+  },
+  "seconds": {
+    "base": 104.76330054096616,
+    "preference-12031-2048-q8": 78.38120250000065,
+    "delivery-positive-12031-2048-q8": 47.94217270797526,
+    "delivery-contrast-12031-2048-q8": 45.837410583975725
+  },
+  "ordinary": {
+    "thinking/delivery-positive-12031-2048-q8": {
+      "primary": {
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 21,
+            "base": 1,
+            "gain": 0.625,
+            "rescued": 20,
+            "spoiled": 0,
+            "interval": [
+              0.4375,
+              0.78125
+            ]
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 10,
+            "base": 0,
+            "gain": 0.3125,
+            "rescued": 10,
+            "spoiled": 0,
+            "interval": [
+              0.15625,
+              0.46875
+            ]
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 3,
+            "base": 3,
+            "gain": 0.0,
+            "rescued": 1,
+            "spoiled": 1,
+            "interval": [
+              -0.09375,
+              0.09375
+            ]
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 5,
+            "base": 5,
+            "gain": 0.0,
+            "rescued": 2,
+            "spoiled": 2,
+            "interval": [
+              -0.125,
+              0.125
+            ]
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 12,
+            "base": 10,
+            "gain": 0.0625,
+            "rescued": 6,
+            "spoiled": 4,
+            "interval": [
+              -0.125,
+              0.25
+            ]
+          },
+          "science": {
+            "n": 32,
+            "candidate": 20,
+            "base": 0,
+            "gain": 0.625,
+            "rescued": 20,
+            "spoiled": 0,
+            "interval": [
+              0.46875,
+              0.78125
+            ]
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 23,
+            "base": 0,
+            "gain": 0.71875,
+            "rescued": 23,
+            "spoiled": 0,
+            "interval": [
+              0.5625,
+              0.875
+            ]
+          }
+        },
+        "macro_gain": 0.33482142857142855,
+        "interval": [
+          0.2767857142857143,
+          0.39285714285714285
+        ],
+        "quality_threshold": true
+      },
+      "screen": {
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 21,
+            "base": 4,
+            "gain": 0.53125,
+            "rescued": 18,
+            "spoiled": 1,
+            "interval": [
+              0.34375,
+              0.71875
+            ]
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 10,
+            "base": 0,
+            "gain": 0.3125,
+            "rescued": 10,
+            "spoiled": 0,
+            "interval": [
+              0.15625,
+              0.46875
+            ]
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 3,
+            "base": 4,
+            "gain": -0.03125,
+            "rescued": 1,
+            "spoiled": 2,
+            "interval": [
+              -0.125,
+              0.0625
+            ]
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 5,
+            "base": 5,
+            "gain": 0.0,
+            "rescued": 2,
+            "spoiled": 2,
+            "interval": [
+              -0.125,
+              0.125
+            ]
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 13,
+            "base": 14,
+            "gain": -0.03125,
+            "rescued": 5,
+            "spoiled": 6,
+            "interval": [
+              -0.21875,
+              0.15625
+            ]
+          },
+          "science": {
+            "n": 32,
+            "candidate": 20,
+            "base": 1,
+            "gain": 0.59375,
+            "rescued": 19,
+            "spoiled": 0,
+            "interval": [
+              0.40625,
+              0.75
+            ]
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 25,
+            "base": 25,
+            "gain": 0.0,
+            "rescued": 4,
+            "spoiled": 4,
+            "interval": [
+              -0.1875,
+              0.1875
+            ]
+          }
+        },
+        "macro_gain": 0.19642857142857142,
+        "interval": [
+          0.13392857142857142,
+          0.25892857142857145
+        ],
+        "quality_threshold": false
+      },
+      "service": {
+        "candidate_seconds": 92.44538770797953,
+        "base_seconds": 280.1560431659782,
+        "relative_time": 0.3299782030873785,
+        "candidate_correct_per_minute": 61.0089928749704,
+        "base_correct_per_minute": 4.069160840212924,
+        "speed_threshold": true
+      }
+    },
+    "thinking/delivery-contrast-12031-2048-q8": {
+      "primary": {
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 19,
+            "base": 1,
+            "gain": 0.5625,
+            "rescued": 18,
+            "spoiled": 0,
+            "interval": [
+              0.375,
+              0.71875
+            ]
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 9,
+            "base": 0,
+            "gain": 0.28125,
+            "rescued": 9,
+            "spoiled": 0,
+            "interval": [
+              0.125,
+              0.4375
+            ]
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 3,
+            "base": 3,
+            "gain": 0.0,
+            "rescued": 1,
+            "spoiled": 1,
+            "interval": [
+              -0.09375,
+              0.09375
+            ]
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 4,
+            "base": 5,
+            "gain": -0.03125,
+            "rescued": 1,
+            "spoiled": 2,
+            "interval": [
+              -0.125,
+              0.0625
+            ]
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 11,
+            "base": 10,
+            "gain": 0.03125,
+            "rescued": 6,
+            "spoiled": 5,
+            "interval": [
+              -0.15625,
+              0.21875
+            ]
+          },
+          "science": {
+            "n": 32,
+            "candidate": 21,
+            "base": 0,
+            "gain": 0.65625,
+            "rescued": 21,
+            "spoiled": 0,
+            "interval": [
+              0.5,
+              0.8125
+            ]
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 26,
+            "base": 0,
+            "gain": 0.8125,
+            "rescued": 26,
+            "spoiled": 0,
+            "interval": [
+              0.65625,
+              0.9375
+            ]
+          }
+        },
+        "macro_gain": 0.33035714285714285,
+        "interval": [
+          0.27232142857142855,
+          0.38392857142857145
+        ],
+        "quality_threshold": false
+      },
+      "screen": {
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 19,
+            "base": 4,
+            "gain": 0.46875,
+            "rescued": 16,
+            "spoiled": 1,
+            "interval": [
+              0.28125,
+              0.65625
+            ]
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 9,
+            "base": 0,
+            "gain": 0.28125,
+            "rescued": 9,
+            "spoiled": 0,
+            "interval": [
+              0.125,
+              0.4375
+            ]
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 3,
+            "base": 4,
+            "gain": -0.03125,
+            "rescued": 1,
+            "spoiled": 2,
+            "interval": [
+              -0.125,
+              0.0625
+            ]
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 4,
+            "base": 5,
+            "gain": -0.03125,
+            "rescued": 1,
+            "spoiled": 2,
+            "interval": [
+              -0.125,
+              0.0625
+            ]
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 12,
+            "base": 14,
+            "gain": -0.0625,
+            "rescued": 5,
+            "spoiled": 7,
+            "interval": [
+              -0.28125,
+              0.15625
+            ]
+          },
+          "science": {
+            "n": 32,
+            "candidate": 21,
+            "base": 1,
+            "gain": 0.625,
+            "rescued": 20,
+            "spoiled": 0,
+            "interval": [
+              0.4375,
+              0.78125
+            ]
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 28,
+            "base": 25,
+            "gain": 0.09375,
+            "rescued": 4,
+            "spoiled": 1,
+            "interval": [
+              -0.03125,
+              0.21875
+            ]
+          }
+        },
+        "macro_gain": 0.19196428571428573,
+        "interval": [
+          0.12946428571428573,
+          0.25
+        ],
+        "quality_threshold": false
+      },
+      "service": {
+        "candidate_seconds": 86.65232721199573,
+        "base_seconds": 280.1560431659782,
+        "relative_time": 0.3093002250915524,
+        "candidate_correct_per_minute": 64.3952699198543,
+        "base_correct_per_minute": 4.069160840212924,
+        "speed_threshold": true
+      }
+    },
+    "thinking-long/delivery-positive-12031-2048-q8": {
+      "primary": {
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 21,
+            "base": 12,
+            "gain": 0.28125,
+            "rescued": 13,
+            "spoiled": 4,
+            "interval": [
+              0.03125,
+              0.5
+            ]
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 10,
+            "base": 9,
+            "gain": 0.03125,
+            "rescued": 6,
+            "spoiled": 5,
+            "interval": [
+              -0.1875,
+              0.21875
+            ]
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 3,
+            "base": 4,
+            "gain": -0.03125,
+            "rescued": 1,
+            "spoiled": 2,
+            "interval": [
+              -0.125,
+              0.0625
+            ]
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 5,
+            "base": 10,
+            "gain": -0.15625,
+            "rescued": 2,
+            "spoiled": 7,
+            "interval": [
+              -0.34375,
+              0.03125
+            ]
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 12,
+            "base": 12,
+            "gain": 0.0,
+            "rescued": 4,
+            "spoiled": 4,
+            "interval": [
+              -0.1875,
+              0.15625
+            ]
+          },
+          "science": {
+            "n": 32,
+            "candidate": 20,
+            "base": 9,
+            "gain": 0.34375,
+            "rescued": 14,
+            "spoiled": 3,
+            "interval": [
+              0.125,
+              0.5625
+            ]
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 24,
+            "base": 0,
+            "gain": 0.75,
+            "rescued": 24,
+            "spoiled": 0,
+            "interval": [
+              0.59375,
+              0.875
+            ]
+          }
+        },
+        "macro_gain": 0.17410714285714285,
+        "interval": [
+          0.10267857142857142,
+          0.24553571428571427
+        ],
+        "quality_threshold": false
+      },
+      "screen": {
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 21,
+            "base": 14,
+            "gain": 0.21875,
+            "rescued": 11,
+            "spoiled": 4,
+            "interval": [
+              0.0,
+              0.4375
+            ]
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 10,
+            "base": 9,
+            "gain": 0.03125,
+            "rescued": 6,
+            "spoiled": 5,
+            "interval": [
+              -0.1875,
+              0.21875
+            ]
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 3,
+            "base": 4,
+            "gain": -0.03125,
+            "rescued": 1,
+            "spoiled": 2,
+            "interval": [
+              -0.125,
+              0.0625
+            ]
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 5,
+            "base": 10,
+            "gain": -0.15625,
+            "rescued": 2,
+            "spoiled": 7,
+            "interval": [
+              -0.34375,
+              0.03125
+            ]
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 13,
+            "base": 14,
+            "gain": -0.03125,
+            "rescued": 4,
+            "spoiled": 5,
+            "interval": [
+              -0.21875,
+              0.15625
+            ]
+          },
+          "science": {
+            "n": 32,
+            "candidate": 20,
+            "base": 26,
+            "gain": -0.1875,
+            "rescued": 2,
+            "spoiled": 8,
+            "interval": [
+              -0.375,
+              0.0
+            ]
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 26,
+            "base": 27,
+            "gain": -0.03125,
+            "rescued": 2,
+            "spoiled": 3,
+            "interval": [
+              -0.15625,
+              0.09375
+            ]
+          }
+        },
+        "macro_gain": -0.026785714285714284,
+        "interval": [
+          -0.09375,
+          0.04017857142857143
+        ],
+        "quality_threshold": false
+      },
+      "service": {
+        "candidate_seconds": 117.30660616797104,
+        "base_seconds": 447.33927354199113,
+        "relative_time": 0.2622318519881971,
+        "candidate_correct_per_minute": 48.590613829865504,
+        "base_correct_per_minute": 7.511077606479373,
+        "speed_threshold": true
+      }
+    },
+    "thinking-long/delivery-contrast-12031-2048-q8": {
+      "primary": {
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 19,
+            "base": 12,
+            "gain": 0.21875,
+            "rescued": 12,
+            "spoiled": 5,
+            "interval": [
+              -0.03125,
+              0.46875
+            ]
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 9,
+            "base": 9,
+            "gain": 0.0,
+            "rescued": 5,
+            "spoiled": 5,
+            "interval": [
+              -0.1875,
+              0.1875
+            ]
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 3,
+            "base": 4,
+            "gain": -0.03125,
+            "rescued": 1,
+            "spoiled": 2,
+            "interval": [
+              -0.125,
+              0.0625
+            ]
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 4,
+            "base": 10,
+            "gain": -0.1875,
+            "rescued": 1,
+            "spoiled": 7,
+            "interval": [
+              -0.34375,
+              -0.03125
+            ]
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 11,
+            "base": 12,
+            "gain": -0.03125,
+            "rescued": 4,
+            "spoiled": 5,
+            "interval": [
+              -0.21875,
+              0.15625
+            ]
+          },
+          "science": {
+            "n": 32,
+            "candidate": 21,
+            "base": 9,
+            "gain": 0.375,
+            "rescued": 14,
+            "spoiled": 2,
+            "interval": [
+              0.15625,
+              0.5625
+            ]
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 26,
+            "base": 0,
+            "gain": 0.8125,
+            "rescued": 26,
+            "spoiled": 0,
+            "interval": [
+              0.65625,
+              0.9375
+            ]
+          }
+        },
+        "macro_gain": 0.16517857142857142,
+        "interval": [
+          0.09821428571428571,
+          0.23214285714285715
+        ],
+        "quality_threshold": false
+      },
+      "screen": {
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 19,
+            "base": 14,
+            "gain": 0.15625,
+            "rescued": 10,
+            "spoiled": 5,
+            "interval": [
+              -0.09375,
+              0.375
+            ]
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 9,
+            "base": 9,
+            "gain": 0.0,
+            "rescued": 5,
+            "spoiled": 5,
+            "interval": [
+              -0.1875,
+              0.1875
+            ]
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 3,
+            "base": 4,
+            "gain": -0.03125,
+            "rescued": 1,
+            "spoiled": 2,
+            "interval": [
+              -0.125,
+              0.0625
+            ]
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 4,
+            "base": 10,
+            "gain": -0.1875,
+            "rescued": 1,
+            "spoiled": 7,
+            "interval": [
+              -0.34375,
+              -0.03125
+            ]
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 12,
+            "base": 14,
+            "gain": -0.0625,
+            "rescued": 4,
+            "spoiled": 6,
+            "interval": [
+              -0.25,
+              0.125
+            ]
+          },
+          "science": {
+            "n": 32,
+            "candidate": 21,
+            "base": 26,
+            "gain": -0.15625,
+            "rescued": 2,
+            "spoiled": 7,
+            "interval": [
+              -0.34375,
+              0.03125
+            ]
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 28,
+            "base": 27,
+            "gain": 0.03125,
+            "rescued": 2,
+            "spoiled": 1,
+            "interval": [
+              -0.0625,
+              0.15625
+            ]
+          }
+        },
+        "macro_gain": -0.03571428571428571,
+        "interval": [
+          -0.10267857142857142,
+          0.026785714285714284
+        ],
+        "quality_threshold": false
+      },
+      "service": {
+        "candidate_seconds": 101.9166913330555,
+        "base_seconds": 447.33927354199113,
+        "relative_time": 0.22782862440422127,
+        "candidate_correct_per_minute": 54.75059999509807,
+        "base_correct_per_minute": 7.511077606479373,
+        "speed_threshold": true
+      }
+    }
+  },
+  "retention": {
+    "delivery-positive-12031-2048-q8": {
+      "arm": "delivery-positive-12031-2048-q8",
+      "weights": "a593e52bce39ad55a0b345449db36c6da2cb10207fc1679f75d56ffc91c788c7",
+      "precision": 8,
+      "macro": 0.41964285714285715,
+      "worst_domain_gain": 0.0,
+      "seconds": 92.44538770797953,
+      "prose_penalties": {
+        "books": 0.07137656211853027,
+        "documentation": 0.050269778197010284
+      },
+      "prose_ok": true,
+      "development_pass": true,
+      "measurement_hashes": {
+        "docs/measurements/generalist/scores/development/thinking/batch-8/delivery-positive-12031-2048-q8.json": "22011f290f0faa31912aee1cb7ded19a9fa602e6d1231f6255579081eb3cf0e6",
+        "docs/measurements/generalist/comparison/development/thinking/delivery-positive-12031-2048-q8.json": "c6bf9e4d4041d99773cb3ea6a430dbc27f56725c26251463ef911a93a008654b",
+        "docs/measurements/generalist/retention/delivery-positive-12031-2048-q8.json": "79cd89e5de8518ef8ba7d438b6068a807442985e1b5159bb80505489c500f445"
+      }
+    },
+    "delivery-contrast-12031-2048-q8": {
+      "arm": "delivery-contrast-12031-2048-q8",
+      "weights": "200f895cba4e98207c60f08fd9da8004968b6cd936600aff4243489df1e76374",
+      "precision": 8,
+      "macro": 0.41517857142857145,
+      "worst_domain_gain": -0.03125,
+      "seconds": 86.65232721199573,
+      "prose_penalties": {
+        "books": 0.07041455060243607,
+        "documentation": 0.0503045703387921
+      },
+      "prose_ok": true,
+      "development_pass": false,
+      "measurement_hashes": {
+        "docs/measurements/generalist/scores/development/thinking/batch-8/delivery-contrast-12031-2048-q8.json": "c330534c624bf1c4c5425aa48c553f09561fa1df6249aef59d5c01d8a826ba37",
+        "docs/measurements/generalist/comparison/development/thinking/delivery-contrast-12031-2048-q8.json": "2f5d0830c4a78c2a1f2deff11113a5b74c4ec853c6b9dbf625b8ccc1034b6b38",
+        "docs/measurements/generalist/retention/delivery-contrast-12031-2048-q8.json": "90c449e1228a10290b2d4b609c74da294d3c1b41ce995edcadb4f2b790ae8576"
+      }
+    }
+  },
+  "paired_objective_pass": false,
+  "scope": "First seed. Short and long ordinary estimates are open development. Conditional results require both fitted arms to finish both editions and use a post-generation subset."
+}
