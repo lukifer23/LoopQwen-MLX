@@ -207,8 +207,10 @@ def analyze(arm):
 
 
 if __name__ == "__main__":
+    from scripts.generalist_filing_fit import ARMS as FILING_ARMS
+
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("build", "run", *ARMS))
+    parser.add_argument("phase", choices=("build", "run", *ARMS, *FILING_ARMS))
     phase = parser.parse_args().phase
     if phase == "build":
         build()

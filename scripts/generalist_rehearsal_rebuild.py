@@ -1,5 +1,6 @@
 """Recompute the portfolio from archived native token batches in a fresh source checkout."""
 
+import argparse
 import os
 import subprocess
 import sys
@@ -18,10 +19,25 @@ from scripts.generalist_material import DATA, OUT, ROOT
 from scripts.generalist_rehearsal_repeat import ARM
 
 
-def main():
+def main(filings=False):
     models = ("base", PARENT, PROGRAM, *ACTORS, ARM)
     sources = (DATA / "development.json", REQUESTS, PANEL, PUBLIC)
-    reports = read(FOLDER / "workload.json")["arms"]
+    output = FOLDER
+    splits = ("development", "calculator-exhibits", "calculator-tatqa")
+    if filings:
+        from scripts.generalist_filing_campaign import ARMS, CONTEXT
+        from scripts.generalist_filing_campaign import FOLDER as FILINGS
+        from scripts.generalist_report_context import PUBLIC as EXPANDED
+
+        models = ("base", ACTORS[0], *ARMS)
+        sources += (EXPANDED,)
+        splits += ("report-context",)
+        output = FILINGS
+        reports = {
+            k: v["workload"] for k, v in read(output / "result.json")["arms"].items()
+        }
+    else:
+        reports = read(FOLDER / "workload.json")["arms"]
     repo = Path.cwd()
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     inputs = [
@@ -34,7 +50,7 @@ def main():
         TRANSFER,
     ]
     for arm in models:
-        for split in ("development", "calculator-exhibits", "calculator-tatqa"):
+        for split in splits:
             inputs.append(OUT / "generation" / split / "thinking/batch-8" / arm)
     checks = {}
     started = time.monotonic()
@@ -95,21 +111,34 @@ def main():
                 result[corpus] = sum(actual["complete"].values())
             if result != reports[arm]["correct"]:
                 raise ValueError("Different published portfolio counts")
+            if filings:
+                run("report_context", arm)
+                path = CONTEXT / (arm + ".json")
+                actual, expected = read(clean / path), read(path)
+                for record in (actual, expected):
+                    del record["cost"]["cpu_delivery_seconds"]
+                if actual != expected:
+                    raise ValueError(
+                        "Different full-filing replies or timings for " + arm
+                    )
+                result["expanded"] = sum(actual["complete"].values())
             checks[arm] = result
     save(
-        FOLDER / "clean-workload.json",
+        output / "clean-workload.json",
         {
             "commit": commit,
-            "answers": 688 * len(models),
-            "jobs": 340 * len(models),
+            "answers": (976 if filings else 688) * len(models),
+            "jobs": (436 if filings else 340) * len(models),
             "seconds": time.monotonic() - started,
             "checked": checks,
             "supplied": {str(p): digest(p) for p in sources},
             "executable_reference": digest(TRANSFER),
-            "scope": "Fresh git archive with frozen native batches and no previous model scores. Supplied four frozen data files and the installed IFEval scorer. Recomputed every exact ordinary answer and both four-answer publisher group scores. All measured publisher native costs reproduced. CPU delivery was timed anew.",
+            "scope": "Fresh git archive with frozen native batches and no previous model scores. Supplied the named input files and installed IFEval scorer. Recomputed each ordinary and publisher decision, plus the expanded evidence intervention when enrolled. Publisher native costs reproduced. CPU delivery was timed anew.",
         },
     )
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--filings", action="store_true")
+    main(**vars(parser.parse_args()))

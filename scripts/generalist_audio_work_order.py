@@ -12,8 +12,10 @@ from pathlib import Path
 
 from loopqwen import REVISION
 from loopqwen.io import digest, read, save
-
-from scripts.generalist_anchor_data import ACTORS as CONTINUATIONS, EVAL_LIMIT
+from scripts.generalist_anchor_data import ACTORS as CONTINUATIONS
+from scripts.generalist_anchor_data import EVAL_LIMIT
+from scripts.generalist_filing_fit import ARMS as FILING_ARMS
+from scripts.generalist_filing_fit import EVAL_LIMIT as FILING_LIMIT
 
 DOCUMENT = Path("examples/procedure/audio-work-order.txt")
 FOLDER = Path("docs/measurements/generalist/calculator-learning/audio")
@@ -117,6 +119,8 @@ def run(arm, cli):
 
         verify()
         budget, additional = EVAL_LIMIT, LIMIT
+    elif arm in FILING_ARMS:
+        budget = FILING_LIMIT
     elif arm not in ACTORS:
         raise ValueError(arm)
     cli = cli.resolve()
@@ -256,7 +260,7 @@ def run(arm, cli):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("phase", choices=("enroll", *ACTORS, *CONTINUATIONS))
+    p.add_argument("phase", choices=("enroll", *ACTORS, *CONTINUATIONS, *FILING_ARMS))
     p.add_argument("--cli", type=Path, default=INSTALL)
     args = p.parse_args()
     enroll() if args.phase == "enroll" else run(args.phase, args.cli)

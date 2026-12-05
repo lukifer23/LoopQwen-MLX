@@ -138,10 +138,13 @@ def run(arm, split, width=8, protocol="thinking"):
     elif arm.startswith("filing-"):
         from scripts.generalist_filing_fit import ARMS, DESIGN, EVAL_LIMIT, PIN
 
+        allowed = {"thinking", "thinking-long"} if split == "development" else {"thinking"}
         if (arm not in ARMS or split not in {"development", "calculator-exhibits", "calculator-tatqa", "report-context"}
-                or protocol != "thinking" or width != 8 or read(PIN)["design"] != digest(DESIGN)):
+                or protocol not in allowed or width != 8 or read(PIN)["design"] != digest(DESIGN)):
             raise ValueError("Different filing-context evaluation")
         group_budget = EVAL_LIMIT
+        if protocol == "thinking-long":
+            additional_budget = ("generalist-filing-ordinary-long", 250)
     elif split == "report-context":
         from scripts.generalist_report_context import ARMS, DESIGN, LIMIT
 

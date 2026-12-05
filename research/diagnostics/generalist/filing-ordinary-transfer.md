@@ -1,0 +1,7 @@
+# Ordinary answer allowance after fitting with full reports
+
+Use both enrolled step-1024 filing continuations, their common positive parent and untouched Base on the published 224 ordinary development requests. Score the existing reasoning-enabled 1,024-token native protocol at batch width eight. Keep all questions, verified checks, screened content, strict answers, token counts, service seconds and unfinished generations. Compare each continuation against its parent and Base, and compare the two continuations directly. This is an exploratory check of whether shorter answers or a tight generation limit explain a change in ordinary service. Preserve the original filing promotion and retention criteria.
+
+Use the same two releases for the installed audio work order, including both measured WAV exports. Publish every answer. A successful work order requires both changed answers, both unchanged answers and both slot decisions. The installed service and batched development run use different serving shapes. This open example tests whether training on more filings crosses into a different operational setting.
+
+Limit the long-allowance generation to 250 evaluation-worker seconds across the pair within the filing campaign’s original 1,150 seconds. Existing Base and parent generations use their archived actual time. Give the registered four-fork and retention jobs priority, then the ordinary-allowance check. This check opens no held-out field sources.

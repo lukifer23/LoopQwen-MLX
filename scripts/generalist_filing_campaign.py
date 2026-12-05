@@ -116,6 +116,7 @@ def grade_arm(mode):
     analyze(arm)
     run("retention", arm)
     run("retention_effects", arm, "base")
+    run("audio_work_order", arm)
 
 
 def summary():
@@ -217,13 +218,42 @@ def campaign():
     summary()
 
 
+def ordinary_transfer():
+    run, grade = commands(
+        Path("outputs/generalist-filing"), FOLDER / "long-commands.json"
+    )
+    for arm in ARMS:
+        grade(arm, "thinking-long")
+        for control in ("base", PARENT):
+            run(
+                "compare",
+                arm,
+                "development",
+                "--protocol",
+                "thinking-long",
+                "--control",
+                control,
+            )
+    run(
+        "compare",
+        ARMS[0],
+        "development",
+        "--protocol",
+        "thinking-long",
+        "--control",
+        ARMS[1],
+    )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("phase", choices=("run", "report", *MODES))
+    p.add_argument("phase", choices=("run", "report", "allowance", *MODES))
     phase = p.parse_args().phase
     if phase == "run":
         campaign()
     elif phase == "report":
         summary()
+    elif phase == "allowance":
+        ordinary_transfer()
     else:
         grade_arm(phase)
