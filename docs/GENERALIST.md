@@ -969,3 +969,5 @@ The first mixed model completed 512 updates in 143.59 worker seconds. Its portab
 .venv/bin/python -m scripts.generalist_technical_rehearsal mixed-48109 --until 512
 .venv/bin/python -m scripts.generalist_recovery nonfiction-mixed-48109-512
 ```
+
+The independently reordered book-only fit completed 512 updates in 144.47 worker seconds. Its final two optimizer generations restored at steps 448 and 512. [Per-update exposure and cost](measurements/generalist/technical-rehearsal/book-59117-exposure.json) · [Release](../adapters/generalist/nonfiction-book-59117-512.json)
