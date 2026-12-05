@@ -27,6 +27,8 @@ def main():
     inputs = [
         Path("loopqwen"),
         Path("scripts"),
+        Path("experiments"),
+        Path("research/experiments"),
         ROOT,
         EXHIBITS / "qualification.json",
         TRANSFER,
