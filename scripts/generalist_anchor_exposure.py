@@ -65,22 +65,34 @@ def reference():
 def measure(mode):
     rows = reference()
     tag = f"anchor-{mode}-12031"
+    repeated_identity = None
+    if mode == "repeat":
+        from scripts.generalist_rehearsal_repeat import PIN, TAG, material
+
+        reordered, repeated_identity = material()
+        if repeated_identity != read(PIN):
+            raise ValueError("Independent fit differs from its enrollment")
+        rows = [dict(rows[r["original_index"]], original_index=r["original_index"]) for r in reordered]
+        tag = TAG
     refs = {}
     totals = defaultdict(Counter)
     probes = {}
     for end in range(PACK, len(rows) + 1, PACK):
         path = FOLDER / "fit" / f"{tag}-{end}.json"
         p = read(path)
-        if (
-            p["updates"] != end
-            or p["identity"]["mode"] != mode
-            or p["identity"]["labels"] != digest(FOLDER / "teacher.json")
-        ):
+        identity = p["identity"]
+        if repeated_identity is None:
+            matches = identity["mode"] == mode and identity["labels"] == digest(FOLDER / "teacher.json")
+        else:
+            matches = all(identity[k] == v for k, v in repeated_identity.items())
+        if p["updates"] != end or not matches:
             raise ValueError("Unexpected model or teacher cursor")
         refs[str(path)] = digest(path)
         for step, (r, t) in enumerate(
             zip(p["records"], rows[end - PACK : end], strict=True), end - PACK + 1
         ):
+            if repeated_identity and r["original_index"] != t["original_index"]:
+                raise ValueError("Shuffled source binding differs from the optimizer input")
             if (
                 r["step"],
                 r["family"],
@@ -134,6 +146,6 @@ def measure(mode):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("teacher", *MODES))
+    parser.add_argument("action", choices=("teacher", *MODES, "repeat"))
     selected = parser.parse_args().action
     reference() if selected == "teacher" else measure(selected)
