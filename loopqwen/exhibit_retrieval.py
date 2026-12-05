@@ -296,7 +296,7 @@ def read_revisions(store, revisions, question, index, *, reader=ask):
         for rev in revisions:
             begin = time.perf_counter()
             doc, size = artifact(store, rev)
-            answer = reader(db, doc["text"].rstrip() + "\n\n" + question)
+            answer = reader(db, doc["text"].rstrip("\r\n") + "\n\n" + question)
             results.append(
                 {
                     "revision": rev,

@@ -142,7 +142,7 @@ def read_revisions(
         for rev in revisions:
             begin = time.perf_counter()
             doc, size = artifact(store, rev)
-            prompt = doc["text"].rstrip() + "\n\n" + question
+            prompt = doc["text"].rstrip("\r\n") + "\n\n" + question
             named = public_lookup(prompt)
             row = {
                 "revision": rev,
@@ -188,7 +188,7 @@ def read_revisions(
                         steps, size = restored
                         original, parent_bytes = artifact(store, parent)
                         result = cache.rebind(
-                            original["text"].rstrip() + "\n\n" + question, prompt, steps
+                            original["text"].rstrip("\r\n") + "\n\n" + question, prompt, steps
                         )
                         row.update(
                             parent_cache_bytes=size, parent_source_bytes=parent_bytes

@@ -33,3 +33,22 @@ def test_signed_substitution_and_ambiguous_values(tmp_path):
     path.write_bytes(path.read_bytes().replace(b"12.30", b"12.40"))
     with pytest.raises(ValueError, match="verification"):
         calc.restore(tmp_path, key)
+
+
+def test_installed_reader_preserves_empty_last_cell(tmp_path):
+    from loopqwen.exhibit_agreement import read_revisions
+    from loopqwen.procedure_cli import ingest
+    from pathlib import Path
+
+    document = tmp_path / "table"
+    document.write_text("Ledger\nRow | Before | After\nCash | 35 | \n")
+    revision = ingest(tmp_path, document)["revision"]
+    (answer,) = read_revisions(
+        tmp_path,
+        [revision],
+        'What number appears in row "Cash" under "Before"?',
+        Path("research/data/generalist-exhibit-examples.sqlite"),
+        None,
+        192,
+    )
+    assert answer["answer"] == "35" and not answer["model_invoked"]
