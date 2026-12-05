@@ -1,5 +1,7 @@
 """Regenerate all four practical publisher comparisons without weights or previous scores."""
 
+import argparse
+import json
 import subprocess
 import time
 from pathlib import Path
@@ -11,12 +13,91 @@ from scripts.generalist_publisher_service import (
     DATA,
     OUT,
     PANEL,
+    PARENT,
     ROOT,
     SCALAR,
     SPLIT,
     TRANSFER,
+    score,
 )
 from scripts.generalist_rehearsal_rebuild import scoring_tree
+
+LABELS = ROOT / "publisher-score-labels.json"
+
+
+def export_labels():
+    pin = read(ROOT / (SPLIT + ".json"))
+    public = DATA / (SPLIT + ".json")
+    if digest(public) != pin["sha256"]:
+        raise ValueError("Different public enrollment")
+    gold = {}
+    for source in (PANEL, TRANSFER):
+        if digest(source) != pin["worlds"][str(source)]:
+            raise ValueError(source)
+        for world in read(source)["worlds"]:
+            for fork in world["forks"]:
+                key = f"{world['id']}/{fork['edition']}/{fork['query']}"
+                gold[key] = fork["gold"]
+    rows = [
+        {"id": r["id"], "group": r["group"], "gold": gold[r["id"]]}
+        for r in read(public)
+    ]
+    save(LABELS, {"worlds": pin["worlds"], "cohort": pin["sha256"], "rows": rows})
+
+
+def headline():
+    labels = read(LABELS)
+    original = read(ROOT / (SPLIT + ".json"))
+    if (labels["worlds"], labels["cohort"]) != (original["worlds"], original["sha256"]):
+        raise ValueError("Unrecognized source labels")
+    rows = labels["rows"]
+    gold = {r["id"]: r["gold"] for r in rows}
+    if len(rows) != 128 or len(gold) != len(rows):
+        raise ValueError("Incomplete source labels")
+    summary, complete = {}, {}
+    for arm, split, direct in (
+        (PARENT, SPLIT, False),
+        ("strong-q4", SCALAR, True),
+        *((arm, contract.SPLIT, True) for arm in contract.ARMS),
+    ):
+        pin = read(ROOT / (split + ".json"))
+        result = score(
+            arm,
+            pin,
+            rows,
+            gold,
+            service_split=split,
+            service_protocol="native-direct" if direct else None,
+            count_actions=True,
+        )
+        name = arm + "/" + split
+        complete[name] = {
+            (source, key)
+            for source, outcomes in result["complete"].items()
+            for key, correct in outcomes.items()
+            if correct
+        }
+        summary[name] = {
+            k: {
+                field: v[field]
+                for field in (
+                    "complete",
+                    "affected_correct",
+                    "stable_correct",
+                    "native_seconds",
+                )
+            }
+            for k, v in result["counts"].items()
+        }
+    small = complete[PARENT + "/" + SPLIT]
+    large = complete["strong-q4/" + contract.SPLIT]
+    summary["paired_preferred_protocols"] = {
+        "both_correct": len(small & large),
+        "trained_only": len(small - large),
+        "4b_only": len(large - small),
+        "both_wrong": len(rows) // 4 - len(small | large),
+    }
+    print(json.dumps(summary, indent=2))
 
 
 def main():
@@ -81,4 +162,22 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--headline",
+        action="store_true",
+        help="Score the headline table from Git-tracked replies and independent labels.",
+    )
+    mode.add_argument(
+        "--export-labels",
+        action="store_true",
+        help="Rebuild the compact scoring labels from the enrolled source worlds.",
+    )
+    args = parser.parse_args()
+    if args.headline:
+        headline()
+    elif args.export_labels:
+        export_labels()
+    else:
+        main()
