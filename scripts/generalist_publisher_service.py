@@ -107,18 +107,21 @@ def enroll_scalar():
     )
 
 
-def score(arm, pin, rows, gold, scalar=False):
+def score(
+    arm, pin, rows, gold, scalar=False, *, service_protocol=None, count_actions=False
+):
     figures, outcomes, generous, records, sources = {}, {}, {}, [], {}
     loads = {}
     last_matches = defaultdict(lambda: defaultdict(list))
     for i, batch in enumerate(pin["batches"]):
         split = batch["split"]
         root = OUT / "generation"
-        if arm in PRACTICAL or scalar:
+        if arm in PRACTICAL or scalar or service_protocol:
             path = (
                 root
                 / (SCALAR if scalar else SPLIT)
-                / "native-direct/batch-8"
+                / (service_protocol or "native-direct")
+                / "batch-8"
                 / arm
                 / f"{8 * i:04d}.json"
             )
@@ -144,6 +147,8 @@ def score(arm, pin, rows, gold, scalar=False):
             begin = time.monotonic()
             action = deliver(r["visible"], finished=not r["capped"])
             counts["cpu_delivery_seconds"] += time.monotonic() - begin
+            if count_actions:
+                counts["calculator_actions"] += action["status"] == "executed"
             key = q["id"]
             target = gold[key]
             affected = key.endswith("/0")

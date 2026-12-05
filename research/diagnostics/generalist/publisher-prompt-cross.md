@@ -1,0 +1,5 @@
+# Wording crossed with thinking mode at identical trained weights
+
+The trained positive reader solved 24/32 complete sources on its original thinking-enabled questions. It solved zero when given an explicit numeric-only instruction and a thinking-disabled chat prefix. These two factors changed together. Complete the missing cells on the same 128 requests before attributing the loss to either factor. Run the original wording with thinking disabled and the explicit wording with thinking enabled. Preserve all 32 sources, order, budgets, native greedy decoding, reader, precision, calculator and scorer. Each request remains a free generation.
+
+Price all four cells and count affected and stable correct deliveries, executed calculator actions, unfinished requests and complete groups. Report the effect of each change with the other factor held fixed, plus rescues and spoils. Freeze both missing prompt-token hashes before generation. Limit the two additional jobs to 95 evaluation-worker seconds inside the six-hour ledger, with 256 expected native answers and less than 5 MiB raw storage. The sample and the two diagonal outcomes are open development evidence.

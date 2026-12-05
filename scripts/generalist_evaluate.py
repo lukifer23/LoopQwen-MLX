@@ -72,10 +72,12 @@ def run(arm, split, width=8, protocol="thinking"):
     direct = protocol == "native-direct"
     teaching = split == "strong-content-training"
     practical = split in {"publisher-service", "publisher-scalar-service"}
+    crossed = False
     if practical:
-        from scripts.generalist_publisher_service import PRACTICAL, SCALAR, SCALAR_ARMS
+        from scripts.generalist_publisher_service import PARENT, PRACTICAL, SCALAR, SCALAR_ARMS, SPLIT
 
-        if arm not in (SCALAR_ARMS if split == SCALAR else PRACTICAL) or width != 8 or not direct:
+        crossed = arm == PARENT and ((split == SPLIT and direct) or (split == SCALAR and protocol == "thinking"))
+        if width != 8 or (not crossed and (arm not in (SCALAR_ARMS if split == SCALAR else PRACTICAL) or not direct)):
             raise ValueError("Unexpected practical reader or protocol")
     if teaching:
         from scripts import generalist_strong_content as proposals
@@ -150,6 +152,13 @@ def run(arm, split, width=8, protocol="thinking"):
         if pin["design"] != digest(ROOT/(split+".md")):
             raise ValueError("Different practical publisher evaluation")
         group_budget = SCALAR_LIMIT if split == SCALAR else LIMIT
+        if crossed:
+            from scripts import generalist_publisher_prompt_cross as crossing
+
+            cross_pin = read(crossing.PIN)
+            if cross_pin["design"] != digest(crossing.DESIGN) or cross_pin["arm"] != arm:
+                raise ValueError("Different trained reader prompt crossing")
+            group_budget = crossing.LIMIT
     elif arm == "prose-repair-48109-512-q8":
         from scripts.generalist_prose_repair import DESIGN, EVAL_LIMIT, PIN
 
@@ -374,6 +383,15 @@ def run(arm, split, width=8, protocol="thinking"):
             )
             if arm == "strong-q4" and not teaching and not practical:
                 identity["practical_extension"] = digest(ROOT / "strong-direct.md")
+        if crossed:
+            from loopqwen.generalist_cli import prompt_ids
+
+            if not direct:
+                direct_prompts = {r["id"]: prompt_ids(tok, r["prompt"], False) for r in rows}
+            if crossing.fingerprint(list(direct_prompts.values())) != cross_pin["missing_prompt_tokens"][split]:
+                raise ValueError("Crossed prompt token IDs differ")
+            identity["paired_prompt_design"] = digest(crossing.PIN)
+            identity["prompt_ids_sha256"] = cross_pin["missing_prompt_tokens"][split]
         if reserved:
             from scripts.generalist_answer_reserve import RESERVED, generate_reserved
 
@@ -394,7 +412,7 @@ def run(arm, split, width=8, protocol="thinking"):
             guard()
             prompts = (
                 [direct_prompts[r["id"]] for r in group]
-                if direct
+                if direct or crossed
                 else [
                     r["prompt_ids"]
                     if protocol.startswith("thinking")
