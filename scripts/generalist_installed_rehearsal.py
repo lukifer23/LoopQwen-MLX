@@ -11,18 +11,28 @@ from loopqwen.io import digest, read, save
 from loopqwen.worker import child_lease
 from scripts.generalist_anchor_campaign import PROGRAM
 from scripts.generalist_anchor_data import ACTORS, FOLDER
-from scripts.generalist_audio_work_order import FOLDER as AUDIO, INSTALL
+from scripts.generalist_audio_work_order import FOLDER as AUDIO
+from scripts.generalist_audio_work_order import INSTALL
 from scripts.generalist_calculator_data import PANEL, PIN
-from scripts.generalist_calculator_results import FOLDER as FINANCE, correct
+from scripts.generalist_calculator_results import FOLDER as FINANCE
+from scripts.generalist_calculator_results import correct
+from scripts.generalist_filing_fit import ARMS as FILING_ARMS
+from scripts.generalist_filing_fit import EVAL_LIMIT
+from scripts.generalist_filing_fit import FOLDER as FILING_RESULTS
 from scripts.generalist_fit import BUDGET, RELEASE
 from scripts.generalist_material import OUT
 from scripts.middle_depth_budget import worker
 
 
 def run(arm, cli, remaining=False):
+    full_filing = arm in FILING_ARMS
+    if full_filing and remaining:
+        raise ValueError(
+            "The full-filing demo uses the two named expanded-file examples"
+        )
     if digest(PANEL) != read(PIN)["evaluation"]:
         raise ValueError("Different exhibit sources")
-    selected = {"ORLY", "RE"}
+    selected = {"EOG", "NKE"} if full_filing else {"ORLY", "RE"}
     if remaining:
         old, new = (
             read(FINANCE / "exhibits" / (a + ".json"))["complete"]
@@ -43,7 +53,24 @@ def run(arm, cli, remaining=False):
         or digest(wheel) != read(AUDIO / "install.json")["wheel"]
     ):
         raise ValueError("Different installed reader or release")
-    batch = {r["id"]: r for r in read(FINANCE / "exhibits" / (arm + ".json"))["rows"]}
+    prompts = {}
+    extra = {}
+    if full_filing:
+        from scripts.generalist_report_context import FOLDER as CONTEXT
+        from scripts.generalist_report_context import PIN as CONTEXT_PIN
+        from scripts.generalist_report_context import PUBLIC
+
+        if read(CONTEXT_PIN)["sha256"] != digest(PUBLIC):
+            raise ValueError("Different full filing evidence")
+        prompts = {r["id"]: r["prompt"] for r in read(PUBLIC)}
+        scored = CONTEXT / (arm + ".json")
+        batch = {r["id"]: r["action"]["answer"] for r in read(scored)["answers"]}
+        extra = {"expanded_inputs": digest(PUBLIC), "reference_batch": digest(scored)}
+    else:
+        batch = {
+            r["id"]: r["delivery"]["answer"]
+            for r in read(FINANCE / "exhibits" / (arm + ".json"))["rows"]
+        }
     results = {}
     with (
         worker(
@@ -51,7 +78,12 @@ def run(arm, cli, remaining=False):
             "installed-rehearsal-" + arm,
             root=OUT,
             budgets=BUDGET,
-            group_budget=("generalist-rehearsal-demo", 90),
+            group_budget=EVAL_LIMIT
+            if full_filing
+            else ("generalist-rehearsal-demo", 90),
+            additional_budget=("generalist-installed-full-filings", 75)
+            if full_filing
+            else None,
         ) as guard,
         tempfile.TemporaryDirectory() as tmp,
     ):
@@ -75,9 +107,9 @@ def run(arm, cli, remaining=False):
         for company, world in cases.items():
             commands = []
 
-            def call(*args):
+            def call(*args, store=root / company, history=commands):
                 begin = time.monotonic()
-                invocation = [cli, "procedure", "--store", root / company, *args]
+                invocation = [cli, "procedure", "--store", store, *args]
                 proc = subprocess.run(
                     invocation,
                     cwd=root,
@@ -87,7 +119,7 @@ def run(arm, cli, remaining=False):
                     timeout=60,
                     **leased,
                 )
-                commands.append(
+                history.append(
                     {
                         "argv": list(map(str, invocation)),
                         "seconds": time.monotonic() - begin,
@@ -97,7 +129,18 @@ def run(arm, cli, remaining=False):
                 return json.loads(proc.stdout)
 
             forks = world["forks"]
-            documents = [forks[i]["prompt"].rsplit("\n\n", 1)[0] for i in (0, 2)]
+            rendered = [
+                prompts[f"{world['id']}/{f['edition']}/{f['query']}"]
+                if full_filing
+                else f["prompt"]
+                for f in forks
+            ]
+            documents = [rendered[i].rsplit("\n\n", 1)[0] for i in (0, 2)]
+            if any(
+                rendered[i + 1].rsplit("\n\n", 1)[0] != doc
+                for i, doc in zip((0, 2), documents, strict=True)
+            ):
+                raise ValueError("Later questions do not share evidence bytes")
             source = root / "filing.txt"
             source.write_text(documents[0])
             old = call("ingest", source)
@@ -106,7 +149,7 @@ def run(arm, cli, remaining=False):
             source.write_text("An unrelated filing now occupies this filename.")
             answers = []
             for q in (0, 1):
-                question = forks[q]["prompt"].rsplit("\n\n", 1)[1]
+                question = rendered[q].rsplit("\n\n", 1)[1]
                 pair = call(
                     "compare",
                     old["revision"],
@@ -141,7 +184,7 @@ def run(arm, cli, remaining=False):
                                 record["finished"]
                                 and correct(record["answer"], f["gold"], not q)
                             ),
-                            "batch_answer": batch[key]["delivery"]["answer"],
+                            "batch_answer": batch[key],
                             "reply": record,
                         }
                     )
@@ -152,7 +195,7 @@ def run(arm, cli, remaining=False):
                 "complete": all(r["correct"] for r in answers),
             }
     save(
-        FOLDER
+        (FILING_RESULTS if full_filing else FOLDER)
         / ("installed-other-switches" if remaining else "installed")
         / (arm + ".json"),
         {
@@ -162,6 +205,7 @@ def run(arm, cli, remaining=False):
                 else "Two deliberately selected company examples from the open panel."
             ),
             "sources": digest(PANEL),
+            **extra,
             "wheel": digest(wheel),
             "package": package,
             "release": sha,
@@ -176,7 +220,7 @@ def run(arm, cli, remaining=False):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("arm", choices=(PROGRAM, ACTORS[0]))
+    p.add_argument("arm", choices=(PROGRAM, ACTORS[0], *FILING_ARMS))
     p.add_argument("--cli", type=Path, default=INSTALL)
     p.add_argument("--remaining-switches", action="store_true")
     args = p.parse_args()
