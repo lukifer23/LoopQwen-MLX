@@ -161,6 +161,16 @@ def report():
         tag = arm.removesuffix("-q8")
         entry = arms[arm]
         entry["training"] = training(seed)
+        fidelity = {}
+        for name in (hard, arm):
+            assay = FOLDER / "fidelity" / (name + ".json")
+            data = read(assay)
+            fidelity[name] = {
+                "summary": data["families"]["all"],
+                "complete_training_sources": sum(data["complete"].values()),
+                "receipt": digest(assay),
+            }
+        entry["training_fidelity"] = fidelity
         entry["retention"] = evidence(arm)
         entry["storage"] = read(OUT / "storage" / (tag + ".json"))["totals"]
         recovery = read(OUT / "verified-resume" / (tag + ".json"))
