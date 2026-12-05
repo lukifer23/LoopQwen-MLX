@@ -20,7 +20,7 @@ def main():
     colors = ("#205676", "#a34926")
     for i, (book, mixed) in enumerate(PAIRS):
         color = colors[i]
-        label = str((48109, 59117)[i])
+        label = "Order " + str((48109, 59117)[i])
         for j, metric in enumerate(("books", "documentation")):
             y = j * 2 + i * 0.52
             values = [
@@ -71,15 +71,8 @@ def main():
         xlabel="Complete-job difference (percentage points)",
     )
     action.set_ylim(3.6, -0.6)
-    action.legend(
-        loc="upper center",
-        bbox_to_anchor=(0.48, 1.44),
-        ncols=2,
-        frameon=False,
-        fontsize=8,
-        title="Training order",
-        title_fontsize=8,
-    )
+    handles, labels = action.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside upper center", ncols=2, frameon=False, fontsize=8)
     for ax in (loss, action):
         ax.grid(axis="x", alpha=0.13)
         ax.spines[["top", "right", "left"]].set_visible(False)

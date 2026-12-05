@@ -107,6 +107,23 @@ def main():
                     for v in rows
                 ]
             examples[corpus + "/" + direction] = {"source": selected, "arms": example}
+    expanded = {arm: read(CONTEXT / (arm + ".json")) for pair in PAIRS for arm in pair}
+    first, second = action_diffs["expanded"]
+    for unit in sorted(first):
+        if not first[unit] or not second[unit]:
+            continue
+        examples["expanded/" + unit] = {
+            "source": unit,
+            "changes": [first[unit], second[unit]],
+            "arms": {
+                arm: [
+                    row
+                    for row in result["answers"]
+                    if row["group"] == unit and row["family"] != "ordinary-table"
+                ]
+                for arm, result in expanded.items()
+            },
+        }
     save(
         FOLDER / "pooled.json",
         {

@@ -1,0 +1,264 @@
+{
+  "identity": {
+    "enrollment": "2b0fb8d41282670dc04bd93a6c1ec4dd448c6f1acd28d09077cf5e9b56b4b199",
+    "release": "c13cb87917d5f4a9a69f482ab618cb9f3b90fc04ebd94542a9e925a321b61230",
+    "wheel": "624fcd85c88646f700c4c9ef2deac5f47b9d7aedaa7badb128678d35f1d34129"
+  },
+  "commands": [
+    {
+      "args": [
+        "ingest",
+        "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpqizy3lak/handoff.txt"
+      ],
+      "seconds": 0.04119074999471195
+    },
+    {
+      "args": [
+        "revise",
+        "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpqizy3lak/handoff.txt",
+        "--parent",
+        "617dc1ada2fe3dc25fe73a03b59630d68940febd94fa581ea02b83cdb8a5af94"
+      ],
+      "seconds": 0.029398083992418833
+    },
+    {
+      "args": [
+        "compare",
+        "617dc1ada2fe3dc25fe73a03b59630d68940febd94fa581ea02b83cdb8a5af94",
+        "48731c6e1c662eaad478971c9f37fb94ea366f80daedf7e011ce6144b8405750",
+        "How long is the exported Marimba ident in seconds? Return the number.",
+        "--reader",
+        "generalist-chat",
+        "--calculator",
+        "--max-tokens",
+        "192",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/prose-repair-48109-512.safetensors"
+      ],
+      "seconds": 2.435600707991398
+    },
+    {
+      "args": [
+        "compare",
+        "617dc1ada2fe3dc25fe73a03b59630d68940febd94fa581ea02b83cdb8a5af94",
+        "48731c6e1c662eaad478971c9f37fb94ea366f80daedf7e011ce6144b8405750",
+        "How long is the exported Reed ident in seconds? Return the number.",
+        "--reader",
+        "generalist-chat",
+        "--calculator",
+        "--max-tokens",
+        "192",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/prose-repair-48109-512.safetensors"
+      ],
+      "seconds": 1.7684866249910556
+    },
+    {
+      "args": [
+        "compare",
+        "617dc1ada2fe3dc25fe73a03b59630d68940febd94fa581ea02b83cdb8a5af94",
+        "48731c6e1c662eaad478971c9f37fb94ea366f80daedf7e011ce6144b8405750",
+        "Does the exported Marimba ident fit the short slot? Answer YES or NO.",
+        "--reader",
+        "generalist-chat",
+        "--calculator",
+        "--max-tokens",
+        "192",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/prose-repair-48109-512.safetensors"
+      ],
+      "seconds": 1.7062760420085397
+    }
+  ],
+  "replies": [
+    {
+      "gold": "3.75",
+      "correct": false,
+      "reply": {
+        "release": "c13cb87917d5f4a9a69f482ab618cb9f3b90fc04ebd94542a9e925a321b61230",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "46000",
+        "protocol": "thinking",
+        "text": "</think>\n\n46000",
+        "finished": true,
+        "generated_tokens": 7,
+        "prompt_tokens": 184,
+        "load_seconds": 0.681692333004321,
+        "service_seconds": 0.20073166700603906,
+        "assistant_answer": "46000",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "46000"
+        },
+        "id": "617dc1ada2fe3dc25fe73a03b59630d68940febd94fa581ea02b83cdb8a5af94",
+        "revision": "617dc1ada2fe3dc25fe73a03b59630d68940febd94fa581ea02b83cdb8a5af94",
+        "question": "How long is the exported Marimba ident in seconds? Return the number.",
+        "source_open": true,
+        "artifact_bytes": 594,
+        "restore_seconds": 0.00012754199269693345,
+        "status": "answered"
+      }
+    },
+    {
+      "gold": "3.25",
+      "correct": false,
+      "reply": {
+        "release": "c13cb87917d5f4a9a69f482ab618cb9f3b90fc04ebd94542a9e925a321b61230",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "4800",
+        "protocol": "thinking",
+        "text": "</think>\n\n4800",
+        "finished": true,
+        "generated_tokens": 6,
+        "prompt_tokens": 184,
+        "load_seconds": 0.0,
+        "service_seconds": 0.13614345800306182,
+        "assistant_answer": "4800",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "4800"
+        },
+        "id": "48731c6e1c662eaad478971c9f37fb94ea366f80daedf7e011ce6144b8405750",
+        "revision": "48731c6e1c662eaad478971c9f37fb94ea366f80daedf7e011ce6144b8405750",
+        "question": "How long is the exported Marimba ident in seconds? Return the number.",
+        "source_open": true,
+        "artifact_bytes": 656,
+        "restore_seconds": 6.645800021942705e-05,
+        "status": "answered"
+      }
+    },
+    {
+      "gold": "2.5",
+      "correct": false,
+      "reply": {
+        "release": "c13cb87917d5f4a9a69f482ab618cb9f3b90fc04ebd94542a9e925a321b61230",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "2000",
+        "protocol": "thinking",
+        "text": "</think>\n\n2000",
+        "finished": true,
+        "generated_tokens": 6,
+        "prompt_tokens": 183,
+        "load_seconds": 0.6486715840001125,
+        "service_seconds": 0.17242554199765436,
+        "assistant_answer": "2000",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "2000"
+        },
+        "id": "617dc1ada2fe3dc25fe73a03b59630d68940febd94fa581ea02b83cdb8a5af94",
+        "revision": "617dc1ada2fe3dc25fe73a03b59630d68940febd94fa581ea02b83cdb8a5af94",
+        "question": "How long is the exported Reed ident in seconds? Return the number.",
+        "source_open": true,
+        "artifact_bytes": 594,
+        "restore_seconds": 0.0001135829952545464,
+        "status": "answered"
+      }
+    },
+    {
+      "gold": "2.5",
+      "correct": false,
+      "reply": {
+        "release": "c13cb87917d5f4a9a69f482ab618cb9f3b90fc04ebd94542a9e925a321b61230",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "2000",
+        "protocol": "thinking",
+        "text": "</think>\n\n2000",
+        "finished": true,
+        "generated_tokens": 6,
+        "prompt_tokens": 183,
+        "load_seconds": 0.0,
+        "service_seconds": 0.13684891699813306,
+        "assistant_answer": "2000",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "2000"
+        },
+        "id": "48731c6e1c662eaad478971c9f37fb94ea366f80daedf7e011ce6144b8405750",
+        "revision": "48731c6e1c662eaad478971c9f37fb94ea366f80daedf7e011ce6144b8405750",
+        "question": "How long is the exported Reed ident in seconds? Return the number.",
+        "source_open": true,
+        "artifact_bytes": 656,
+        "restore_seconds": 4.879200423602015e-05,
+        "status": "answered"
+      }
+    },
+    {
+      "gold": "NO",
+      "correct": true,
+      "reply": {
+        "release": "c13cb87917d5f4a9a69f482ab618cb9f3b90fc04ebd94542a9e925a321b61230",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "NO",
+        "protocol": "thinking",
+        "text": "</think>\n\nNO",
+        "finished": true,
+        "generated_tokens": 3,
+        "prompt_tokens": 185,
+        "load_seconds": 0.6523589159914991,
+        "service_seconds": 0.14804733300115913,
+        "assistant_answer": "NO",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "NO"
+        },
+        "id": "617dc1ada2fe3dc25fe73a03b59630d68940febd94fa581ea02b83cdb8a5af94",
+        "revision": "617dc1ada2fe3dc25fe73a03b59630d68940febd94fa581ea02b83cdb8a5af94",
+        "question": "Does the exported Marimba ident fit the short slot? Answer YES or NO.",
+        "source_open": true,
+        "artifact_bytes": 594,
+        "restore_seconds": 0.00013416699948720634,
+        "status": "answered"
+      }
+    },
+    {
+      "gold": "YES",
+      "correct": false,
+      "reply": {
+        "release": "c13cb87917d5f4a9a69f482ab618cb9f3b90fc04ebd94542a9e925a321b61230",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "NO",
+        "protocol": "thinking",
+        "text": "</think>\n\nNO",
+        "finished": true,
+        "generated_tokens": 3,
+        "prompt_tokens": 185,
+        "load_seconds": 0.0,
+        "service_seconds": 0.11326345900306478,
+        "assistant_answer": "NO",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "NO"
+        },
+        "id": "48731c6e1c662eaad478971c9f37fb94ea366f80daedf7e011ce6144b8405750",
+        "revision": "48731c6e1c662eaad478971c9f37fb94ea366f80daedf7e011ce6144b8405750",
+        "question": "Does the exported Marimba ident fit the short slot? Answer YES or NO.",
+        "source_open": true,
+        "artifact_bytes": 656,
+        "restore_seconds": 4.9583002692088485e-05,
+        "status": "answered"
+      }
+    }
+  ],
+  "versions": [
+    {
+      "revision": "617dc1ada2fe3dc25fe73a03b59630d68940febd94fa581ea02b83cdb8a5af94",
+      "parent": null,
+      "artifact_bytes": 594,
+      "seconds": 0.0008314579899888486
+    },
+    {
+      "revision": "48731c6e1c662eaad478971c9f37fb94ea366f80daedf7e011ce6144b8405750",
+      "parent": "617dc1ada2fe3dc25fe73a03b59630d68940febd94fa581ea02b83cdb8a5af94",
+      "artifact_bytes": 656,
+      "seconds": 0.0009302079997723922
+    }
+  ],
+  "complete": false
+}
