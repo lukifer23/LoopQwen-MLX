@@ -1,0 +1,102 @@
+{
+  "design": "1ac01d8d30a6ba93ae1afe8616bb81eea885e40dacd6b6e9ba31e5a7d8a4e5c3",
+  "training_source": "e7a5cd228e30a91033e7500401fc34cea5f8a7f1dc47e89eb83fbcd3a0b460ae",
+  "parent": "7be0df72016d681e02f7be8425cd3db7d73c11dddc5d9c49798a444581493077",
+  "reused_arm": "prose-repair-48109-512-q8",
+  "retention": "bb684bd91a3cc104ffcb9b1c78536260265d7180214858b6df7c93317f9d4d5d",
+  "code": "8235c690233cbffb682e1b6c4f9a6a53e61b810b540605ba0f43455bee34bf01",
+  "loss": "d8d7ad39c4ac1f847e3c4562c93aae73f0909c869d288db1747f48a67cf61884",
+  "positions": "ef238968e86fd9e654196dc512ad4debffab3048ea4a0a83ded7e387be4b748a",
+  "sources": {
+    "howto-sorting.rst": {
+      "sha256": "c0e38a56c301e6968f5630a01e27048f07ca1288ffec45d37e6335fd909d2e4d",
+      "url": "https://raw.githubusercontent.com/python/cpython/4a5632fbf9bf59477c540e3f53fa7cdbeea3e3f5/Doc/howto/sorting.rst",
+      "license": "PSF"
+    },
+    "library-collections.rst": {
+      "sha256": "dd9867a9f2f2419a1fbf03c89100f1260041fd6549a785d075d32cb4d36417ee",
+      "url": "https://raw.githubusercontent.com/python/cpython/4a5632fbf9bf59477c540e3f53fa7cdbeea3e3f5/Doc/library/collections.rst",
+      "license": "PSF"
+    },
+    "library-fractions.rst": {
+      "sha256": "ed214dd0c9da914273419f8bba06e8215ebc9802475237dce863c9426a369c29",
+      "url": "https://raw.githubusercontent.com/python/cpython/4a5632fbf9bf59477c540e3f53fa7cdbeea3e3f5/Doc/library/fractions.rst",
+      "license": "PSF"
+    },
+    "library-statistics.rst": {
+      "sha256": "5d12d67adc29c15b0520de33db7db0cf149ce97b40276bb691e5ca9216c495e4",
+      "url": "https://raw.githubusercontent.com/python/cpython/4a5632fbf9bf59477c540e3f53fa7cdbeea3e3f5/Doc/library/statistics.rst",
+      "license": "PSF"
+    },
+    "tutorial-datastructures.rst": {
+      "sha256": "c83633cfaa116c223eb4eacaf454f444591257f5340bae4f741726335029cf48",
+      "url": "https://raw.githubusercontent.com/python/cpython/4a5632fbf9bf59477c540e3f53fa7cdbeea3e3f5/Doc/tutorial/datastructures.rst",
+      "license": "PSF"
+    }
+  },
+  "technical_windows_by_chapter": {
+    "howto-sorting.rst": 22,
+    "library-collections.rst": 31,
+    "library-fractions.rst": 14,
+    "library-statistics.rst": 31,
+    "tutorial-datastructures.rst": 30
+  },
+  "schedules": {
+    "mixed-48109": {
+      "training": "13b7d87d27904291bb273d05859ddc5d0cc1b33ef1e373d3edaf327e484fb6ab",
+      "counts": {
+        "grounded-reading": 16,
+        "raw-book": 128,
+        "edited-report": 64,
+        "raw-technical": 128,
+        "table-reasoning": 16,
+        "report-arithmetic": 16,
+        "prose-rehearsal": 16,
+        "inference": 16,
+        "stable-cell": 64,
+        "worked-arithmetic": 16,
+        "everyday-conversations": 16,
+        "written-instructions": 16
+      },
+      "targets": 24808,
+      "shifted": 114305
+    },
+    "book-59117": {
+      "training": "07ccee392dba42310c34df8931f662ac8287785fbff6663fe53182ac55df12b6",
+      "counts": {
+        "edited-report": 64,
+        "raw-book": 256,
+        "grounded-reading": 16,
+        "stable-cell": 64,
+        "everyday-conversations": 16,
+        "report-arithmetic": 16,
+        "written-instructions": 16,
+        "worked-arithmetic": 16,
+        "inference": 16,
+        "prose-rehearsal": 16,
+        "table-reasoning": 16
+      },
+      "targets": 24808,
+      "shifted": 114305
+    },
+    "mixed-59117": {
+      "training": "59f1b2cdae829a7aaf33f682ba0f0ab4974e30943013f36a7891f8d2c85ddb05",
+      "counts": {
+        "edited-report": 64,
+        "raw-book": 128,
+        "grounded-reading": 16,
+        "stable-cell": 64,
+        "everyday-conversations": 16,
+        "raw-technical": 128,
+        "report-arithmetic": 16,
+        "written-instructions": 16,
+        "worked-arithmetic": 16,
+        "inference": 16,
+        "prose-rehearsal": 16,
+        "table-reasoning": 16
+      },
+      "targets": 24808,
+      "shifted": 114305
+    }
+  }
+}

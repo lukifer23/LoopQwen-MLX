@@ -99,6 +99,11 @@ def recover_charge(path, ended=None):
 def worker(stage, job, *, root=ROOT, budgets=None, group_budget=None, additional_budget=None):
     require_metal()
     acquire()
+    if group_budget and group_budget[0] in {"technical-rehearsal-fit", "technical-rehearsal-eval"}:
+        if root != Path("docs/measurements/generalist") or group_budget[0] != "technical-rehearsal-" + stage:
+            raise ValueError("Unexpected technical rehearsal ledger")
+        root = root / "technical-rehearsal"
+        budgets = {"fit": 900, "eval": 1800}
     ledger = root / "charges"
     ledger.mkdir(exist_ok=True, parents=True)
     past = [recover_charge(p) for p in ledger.glob("*.json")]
