@@ -60,7 +60,12 @@ def _lock(path, inherited):
     else:
         file = path.open("a+")
     try:
-        fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        # Two queued campaigns can pass preflight before either native child
+        # acquires the lease. Wait in the kernel only for opted-in schedulers.
+        flags = fcntl.LOCK_EX
+        if inherited is not None or os.environ.get("LOOPQWEN_WAIT_FOR_IDLE") != "1":
+            flags |= fcntl.LOCK_NB
+        fcntl.flock(file, flags)
     except BlockingIOError:
         file.seek(0)
         owner = file.read().strip()
