@@ -1,0 +1,503 @@
+{
+  "design": "ca8f8f67b43b3018b5ec64ee9f02f4beac776d0897a3490bd54764b02a0fe885",
+  "context_hashes": {
+    "base": "9e8b74c0b53c66656028417a06433f1ebd574260ea610e2e0fe107ed26928592",
+    "anchor-positive-12031-1024-q8": "c8a4b9bf938be8e4e477d1ce5ee7af39c90f24b9464e1a4f374ff168cd1b7d42",
+    "filing-narrative-37003-1024-q8": "23475fa4c3d00c9fcdedc6276dcb56a5d343f9e2fe1139f311f8c1534d85a7da",
+    "filing-compact-37003-1024-q8": "f4e37dbc5d076de65855f2b1e76e880b49283ea39effc4277836d4a8933b1ca8"
+  },
+  "arms": {
+    "base": {
+      "workload": {
+        "sources": {
+          "docs/measurements/generalist/scores/development/thinking-calculator/batch-8/base.json": "7063e14c4cdb0bfb908167a42ce9d9d7f9abb9a0d7659b2ca607700ca2f302d5",
+          "docs/measurements/generalist/calculator-learning/exhibits/base.json": "31b22f59d4a3adef7c9678021258af80089d71e623cfc7e8a840ae67b444d3c7",
+          "docs/measurements/generalist/calculator-learning/calculator-tatqa/base.json": "8b27b4230d8a543e05a357ed560489f6b27e72d21e15faf4cb315a9a1e6edd75"
+        },
+        "correct": {
+          "ordinary": 19,
+          "exhibits": 0,
+          "calculator-tatqa": 0
+        },
+        "seconds": {
+          "ordinary": 280.1563244639801,
+          "exhibits": 120.38495090397919,
+          "calculator-tatqa": 126.17133367695351
+        },
+        "total_correct": 19,
+        "total_seconds": 526.7126090449128,
+        "correct_jobs_per_minute": 2.1643681590747565
+      },
+      "expanded": 0,
+      "change_with_context": {
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "rescues": 0,
+        "spoils": 0,
+        "both_wrong": 64,
+        "both_correct": 0
+      },
+      "context_cost": {
+        "cpu_delivery_seconds": 0.0001949459547176957,
+        "batch_seconds": 225.96697558097367,
+        "prompt_tokens": 275927,
+        "generated_tokens": 60181
+      },
+      "context_counts": {
+        "expanded-edited-calculation": {
+          "n": 128,
+          "correct": 0,
+          "previous": 0,
+          "capped": 128
+        },
+        "expanded-stable-lookup": {
+          "n": 128,
+          "correct": 20,
+          "previous": 0,
+          "capped": 98
+        },
+        "ordinary-table": {
+          "n": 32,
+          "correct": 2,
+          "previous": 3,
+          "capped": 30
+        }
+      },
+      "ordinary_table": {
+        "gain": -0.03125,
+        "interval": [
+          -0.125,
+          0.0625
+        ],
+        "rescues": 1,
+        "spoils": 2,
+        "both_wrong": 28,
+        "both_correct": 1
+      }
+    },
+    "anchor-positive-12031-1024-q8": {
+      "workload": {
+        "sources": {
+          "docs/measurements/generalist/scores/development/thinking-calculator/batch-8/anchor-positive-12031-1024-q8.json": "5461786ba56db7ac10a69bcea5ecd41f454a38cca05ea636f71c163de4d1098c",
+          "docs/measurements/generalist/calculator-learning/exhibits/anchor-positive-12031-1024-q8.json": "c36d0dd614a656265a2df63bbf07b0421c612a5326cfdf88c660cb1598a3cab1",
+          "docs/measurements/generalist/calculator-learning/calculator-tatqa/anchor-positive-12031-1024-q8.json": "27c68eefaf9c2a153789f49d2cf3fa8e1b9e5017e8f14f17a94373db10931af3"
+        },
+        "correct": {
+          "ordinary": 98,
+          "exhibits": 46,
+          "calculator-tatqa": 27
+        },
+        "seconds": {
+          "ordinary": 85.06276845897082,
+          "exhibits": 49.34351829132356,
+          "calculator-tatqa": 39.639494708928396
+        },
+        "total_correct": 171,
+        "total_seconds": 174.04578145922278,
+        "correct_jobs_per_minute": 58.95000679694048
+      },
+      "expanded": 34,
+      "change_with_context": {
+        "gain": -0.1875,
+        "interval": [
+          -0.296875,
+          -0.078125
+        ],
+        "rescues": 2,
+        "spoils": 14,
+        "both_wrong": 16,
+        "both_correct": 32
+      },
+      "context_cost": {
+        "cpu_delivery_seconds": 0.00333369494182989,
+        "batch_seconds": 130.84184737101896,
+        "prompt_tokens": 275927,
+        "generated_tokens": 10500
+      },
+      "context_counts": {
+        "expanded-edited-calculation": {
+          "n": 128,
+          "correct": 80,
+          "previous": 97,
+          "capped": 0
+        },
+        "expanded-stable-lookup": {
+          "n": 128,
+          "correct": 120,
+          "previous": 117,
+          "capped": 0
+        },
+        "ordinary-table": {
+          "n": 32,
+          "correct": 0,
+          "previous": 0,
+          "capped": 0
+        }
+      },
+      "ordinary_table": {
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "rescues": 0,
+        "spoils": 0,
+        "both_wrong": 32,
+        "both_correct": 0
+      }
+    },
+    "filing-narrative-37003-1024-q8": {
+      "workload": {
+        "sources": {
+          "docs/measurements/generalist/scores/development/thinking-calculator/batch-8/filing-narrative-37003-1024-q8.json": "616f20d16eed6901aaf654be7b250bef72fbb28720cda8f9146bdfd08a473746",
+          "docs/measurements/generalist/calculator-learning/exhibits/filing-narrative-37003-1024-q8.json": "f4c68c910907a8ea0aaa7810eed769e7dcd119aef8f9fbe8cf22ce3cdf5ce769",
+          "docs/measurements/generalist/calculator-learning/calculator-tatqa/filing-narrative-37003-1024-q8.json": "7a7bc05aa28593dd5b2dbac159e9e965706c32ed080cb98c8cf78989d54e97fe"
+        },
+        "correct": {
+          "ordinary": 94,
+          "exhibits": 40,
+          "calculator-tatqa": 25
+        },
+        "seconds": {
+          "ordinary": 90.77035870697,
+          "exhibits": 48.02170537986967,
+          "calculator-tatqa": 40.06215121097921
+        },
+        "total_correct": 159,
+        "total_seconds": 178.85421529781888,
+        "correct_jobs_per_minute": 53.33953121604923
+      },
+      "expanded": 41,
+      "change_with_context": {
+        "gain": 0.015625,
+        "interval": [
+          -0.078125,
+          0.109375
+        ],
+        "rescues": 5,
+        "spoils": 4,
+        "both_wrong": 19,
+        "both_correct": 36
+      },
+      "context_cost": {
+        "cpu_delivery_seconds": 0.003931272993213497,
+        "batch_seconds": 130.78575741799432,
+        "prompt_tokens": 275927,
+        "generated_tokens": 10758
+      },
+      "context_counts": {
+        "expanded-edited-calculation": {
+          "n": 128,
+          "correct": 92,
+          "previous": 91,
+          "capped": 0
+        },
+        "expanded-stable-lookup": {
+          "n": 128,
+          "correct": 122,
+          "previous": 116,
+          "capped": 0
+        },
+        "ordinary-table": {
+          "n": 32,
+          "correct": 0,
+          "previous": 0,
+          "capped": 0
+        }
+      },
+      "ordinary_table": {
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "rescues": 0,
+        "spoils": 0,
+        "both_wrong": 32,
+        "both_correct": 0
+      }
+    },
+    "filing-compact-37003-1024-q8": {
+      "workload": {
+        "sources": {
+          "docs/measurements/generalist/scores/development/thinking-calculator/batch-8/filing-compact-37003-1024-q8.json": "9d17615d26540ebca6acfc98ab34e915da5956511ccd5f36b4f2da975257fcfa",
+          "docs/measurements/generalist/calculator-learning/exhibits/filing-compact-37003-1024-q8.json": "12fe654ea3d87dba7e57292c77c72e8af474153fee31d177968ebd88f01fe1a1",
+          "docs/measurements/generalist/calculator-learning/calculator-tatqa/filing-compact-37003-1024-q8.json": "f9ad8d4a22e264de8adb49617a7fb069cb61786422aef7b5261f026a2d453558"
+        },
+        "correct": {
+          "ordinary": 101,
+          "exhibits": 43,
+          "calculator-tatqa": 27
+        },
+        "seconds": {
+          "ordinary": 77.68084174799151,
+          "exhibits": 47.944375548060634,
+          "calculator-tatqa": 39.88613966104458
+        },
+        "total_correct": 171,
+        "total_seconds": 165.51135695709672,
+        "correct_jobs_per_minute": 61.989703840441365
+      },
+      "expanded": 41,
+      "change_with_context": {
+        "gain": -0.03125,
+        "interval": [
+          -0.125,
+          0.046875
+        ],
+        "rescues": 3,
+        "spoils": 5,
+        "both_wrong": 18,
+        "both_correct": 38
+      },
+      "context_cost": {
+        "cpu_delivery_seconds": 0.003981994945206679,
+        "batch_seconds": 129.48499495691794,
+        "prompt_tokens": 275927,
+        "generated_tokens": 10141
+      },
+      "context_counts": {
+        "expanded-edited-calculation": {
+          "n": 128,
+          "correct": 94,
+          "previous": 94,
+          "capped": 0
+        },
+        "expanded-stable-lookup": {
+          "n": 128,
+          "correct": 120,
+          "previous": 116,
+          "capped": 0
+        },
+        "ordinary-table": {
+          "n": 32,
+          "correct": 0,
+          "previous": 1,
+          "capped": 0
+        }
+      },
+      "ordinary_table": {
+        "gain": -0.03125,
+        "interval": [
+          -0.09375,
+          0.0
+        ],
+        "rescues": 0,
+        "spoils": 1,
+        "both_wrong": 31,
+        "both_correct": 0
+      }
+    }
+  },
+  "comparisons": {
+    "filing-narrative-37003-1024-q8": {
+      "vs_parent": {
+        "ordinary": {
+          "gain": -0.017857142857142856,
+          "interval": [
+            -0.0625,
+            0.026785714285714284
+          ],
+          "rescues": 11,
+          "spoils": 15,
+          "both_wrong": 115,
+          "both_correct": 83
+        },
+        "exhibits": {
+          "gain": -0.09375,
+          "interval": [
+            -0.203125,
+            0.015625
+          ],
+          "rescues": 3,
+          "spoils": 9,
+          "both_wrong": 15,
+          "both_correct": 37
+        },
+        "calculator-tatqa": {
+          "gain": -0.038461538461538464,
+          "interval": [
+            -0.15384615384615385,
+            0.07692307692307693
+          ],
+          "rescues": 3,
+          "spoils": 5,
+          "both_wrong": 22,
+          "both_correct": 22
+        }
+      },
+      "context_vs_parent": {
+        "gain": 0.109375,
+        "interval": [
+          0.0,
+          0.21875
+        ],
+        "rescues": 11,
+        "spoils": 4,
+        "both_wrong": 19,
+        "both_correct": 30
+      },
+      "context_vs_base": {
+        "gain": 0.640625,
+        "interval": [
+          0.515625,
+          0.75
+        ],
+        "rescues": 41,
+        "spoils": 0,
+        "both_wrong": 23,
+        "both_correct": 0
+      },
+      "retention": {
+        "arm": "filing-narrative-37003-1024-q8",
+        "weights": "5c3611d5b4a585941dadf1af3480f46a5773e669e3ea3bd91048fa55ad1f12f7",
+        "precision": 8,
+        "macro": 0.41517857142857145,
+        "worst_domain_gain": -0.125,
+        "seconds": 90.76967783195141,
+        "prose_penalties": {
+          "books": 0.2964223623275757,
+          "documentation": 0.15262192956827292
+        },
+        "prose_ok": false,
+        "development_pass": false,
+        "measurement_hashes": {
+          "docs/measurements/generalist/scores/development/thinking/batch-8/filing-narrative-37003-1024-q8.json": "e3461ac3770ec407e5f8fb17fb6e0288d1bc8ec2504edc9d2928c106876b0a44",
+          "docs/measurements/generalist/comparison/development/thinking/filing-narrative-37003-1024-q8.json": "12c69a37d9513fd76211fe9efd532cca0d24af9e19b2cd7dca5abc689e24171e",
+          "docs/measurements/generalist/retention/filing-narrative-37003-1024-q8.json": "1d05cc57775910c9005032e42cf2efae3e0f6ffdb6169c0d48c04f50628527f5"
+        }
+      },
+      "retained": false
+    },
+    "filing-compact-37003-1024-q8": {
+      "vs_parent": {
+        "ordinary": {
+          "gain": 0.013392857142857142,
+          "interval": [
+            -0.04017857142857143,
+            0.0625
+          ],
+          "rescues": 19,
+          "spoils": 16,
+          "both_wrong": 107,
+          "both_correct": 82
+        },
+        "exhibits": {
+          "gain": -0.046875,
+          "interval": [
+            -0.125,
+            0.03125
+          ],
+          "rescues": 2,
+          "spoils": 5,
+          "both_wrong": 16,
+          "both_correct": 41
+        },
+        "calculator-tatqa": {
+          "gain": 0.0,
+          "interval": [
+            -0.11538461538461539,
+            0.11538461538461539
+          ],
+          "rescues": 4,
+          "spoils": 4,
+          "both_wrong": 21,
+          "both_correct": 23
+        }
+      },
+      "context_vs_parent": {
+        "gain": 0.109375,
+        "interval": [
+          0.015625,
+          0.203125
+        ],
+        "rescues": 9,
+        "spoils": 2,
+        "both_wrong": 21,
+        "both_correct": 32
+      },
+      "context_vs_base": {
+        "gain": 0.640625,
+        "interval": [
+          0.53125,
+          0.75
+        ],
+        "rescues": 41,
+        "spoils": 0,
+        "both_wrong": 23,
+        "both_correct": 0
+      },
+      "retention": {
+        "arm": "filing-compact-37003-1024-q8",
+        "weights": "7be0df72016d681e02f7be8425cd3db7d73c11dddc5d9c49798a444581493077",
+        "precision": 8,
+        "macro": 0.44642857142857145,
+        "worst_domain_gain": -0.125,
+        "seconds": 77.68013412300206,
+        "prose_penalties": {
+          "books": 0.2976025566458702,
+          "documentation": 0.1593500435076376
+        },
+        "prose_ok": false,
+        "development_pass": false,
+        "measurement_hashes": {
+          "docs/measurements/generalist/scores/development/thinking/batch-8/filing-compact-37003-1024-q8.json": "95f0f7e1b2b2d11e7ef8e35e56dffc94c3cc294c08014cb36e9e01b355ddf6b1",
+          "docs/measurements/generalist/comparison/development/thinking/filing-compact-37003-1024-q8.json": "2b0862915f98fea4baf8a13822ae827c20a3e0732200390f1beeb67e2a359cfb",
+          "docs/measurements/generalist/retention/filing-compact-37003-1024-q8.json": "feb6605fdc8061854b23445f5072c94d0b0493e417f0f91afe17c1ffdd52fd47"
+        }
+      },
+      "retained": false
+    }
+  },
+  "primary": {
+    "gain": 0.0,
+    "interval": [
+      -0.09375,
+      0.09375
+    ],
+    "rescues": 4,
+    "spoils": 4,
+    "both_wrong": 19,
+    "both_correct": 37
+  },
+  "matched_compact": {
+    "ordinary": {
+      "gain": -0.03125,
+      "interval": [
+        -0.0625,
+        0.0
+      ],
+      "rescues": 3,
+      "spoils": 10,
+      "both_wrong": 120,
+      "both_correct": 91
+    },
+    "exhibits": {
+      "gain": -0.046875,
+      "interval": [
+        -0.140625,
+        0.046875
+      ],
+      "rescues": 3,
+      "spoils": 6,
+      "both_wrong": 18,
+      "both_correct": 37
+    },
+    "calculator-tatqa": {
+      "gain": -0.038461538461538464,
+      "interval": [
+        -0.11538461538461539,
+        0.038461538461538464
+      ],
+      "rescues": 1,
+      "spoils": 3,
+      "both_wrong": 24,
+      "both_correct": 24
+    }
+  },
+  "primary_pass": false,
+  "eligible_for_replication": false
+}

@@ -1,0 +1,465 @@
+{
+  "scope": "Two deliberately selected company examples from the open panel.",
+  "sources": "063fe1e3432a7c779df158557ea7de64bfbdd3f2673e9e1eb77e7616c6cdc5d7",
+  "expanded_inputs": "dc92dc8799482053d545641a40836e2bca6b0db8ba9089aa3733dc4175bde1a2",
+  "reference_batch": "23475fa4c3d00c9fcdedc6276dcb56a5d343f9e2fe1139f311f8c1534d85a7da",
+  "wheel": "624fcd85c88646f700c4c9ef2deac5f47b9d7aedaa7badb128678d35f1d34129",
+  "package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+  "release": "5c3611d5b4a585941dadf1af3480f46a5773e669e3ea3bd91048fa55ad1f12f7",
+  "results": {
+    "EOG": {
+      "commands": [
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpsgtk9aib/EOG",
+            "ingest",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpsgtk9aib/filing.txt"
+          ],
+          "seconds": 0.03408583300188184
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpsgtk9aib/EOG",
+            "revise",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpsgtk9aib/filing.txt",
+            "--parent",
+            "ef8402c73f288af44a711873c9fe035e4b7e6505589b7daea14348980701789d"
+          ],
+          "seconds": 0.030234541001846083
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpsgtk9aib/EOG",
+            "compare",
+            "ef8402c73f288af44a711873c9fe035e4b7e6505589b7daea14348980701789d",
+            "c34b86b7624429e3e7ad31557436c6bbb31fb0c527e1597e3711357cde2b1561",
+            "what is the increase observed in the interest net of capitalized interest during 2015 and 2016? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+            "--reader",
+            "generalist-chat",
+            "--calculator",
+            "--weights",
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/filing-narrative-37003-1024.safetensors",
+            "--max-tokens",
+            "192"
+          ],
+          "seconds": 3.7651335840055253
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpsgtk9aib/EOG",
+            "compare",
+            "ef8402c73f288af44a711873c9fe035e4b7e6505589b7daea14348980701789d",
+            "c34b86b7624429e3e7ad31557436c6bbb31fb0c527e1597e3711357cde2b1561",
+            "What number appears in row \"interest net of capitalized interest\" under \"2014\"?",
+            "--reader",
+            "generalist-chat",
+            "--calculator",
+            "--weights",
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/filing-narrative-37003-1024.safetensors",
+            "--max-tokens",
+            "192"
+          ],
+          "seconds": 2.1754723330086563
+        }
+      ],
+      "versions": [
+        {
+          "revision": "ef8402c73f288af44a711873c9fe035e4b7e6505589b7daea14348980701789d",
+          "parent": null,
+          "artifact_bytes": 2635,
+          "seconds": 0.0008867910073604435
+        },
+        {
+          "revision": "c34b86b7624429e3e7ad31557436c6bbb31fb0c527e1597e3711357cde2b1561",
+          "parent": "ef8402c73f288af44a711873c9fe035e4b7e6505589b7daea14348980701789d",
+          "artifact_bytes": 2697,
+          "seconds": 0.0008931250049499795
+        }
+      ],
+      "answers": [
+        {
+          "id": "EOG/2016/page_80.pdf-1/0/0",
+          "gold": "13.48204315406506",
+          "correct": true,
+          "batch_answer": "13.48204315406506",
+          "reply": {
+            "release": "5c3611d5b4a585941dadf1af3480f46a5773e669e3ea3bd91048fa55ad1f12f7",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "13.48204315406506",
+            "protocol": "thinking",
+            "text": "r1 = (252030) - (222088)\nr2 = (r1) / (222088)\nr3 = r2 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(252030) - (222088)\",\"(r1) / (222088)\",\"r2 * 100\"]}}",
+            "finished": true,
+            "generated_tokens": 99,
+            "prompt_tokens": 700,
+            "load_seconds": 0.7038979579956504,
+            "service_seconds": 1.1245991250034422,
+            "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(252030) - (222088)\",\"(r1) / (222088)\",\"r2 * 100\"]}}",
+            "calculator": {
+              "status": "executed",
+              "steps": [
+                "(252030) - (222088)",
+                "(r1) / (222088)",
+                "r2 * 100"
+              ],
+              "values": [
+                "29942",
+                "14971/111044",
+                "374275/27761"
+              ],
+              "answer": "13.48204315406506"
+            },
+            "id": "ef8402c73f288af44a711873c9fe035e4b7e6505589b7daea14348980701789d",
+            "revision": "ef8402c73f288af44a711873c9fe035e4b7e6505589b7daea14348980701789d",
+            "question": "what is the increase observed in the interest net of capitalized interest during 2015 and 2016? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+            "source_open": true,
+            "artifact_bytes": 2635,
+            "restore_seconds": 0.0001094170002033934,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "EOG/2016/page_80.pdf-1/1/0",
+          "gold": "28.23475379128994",
+          "correct": true,
+          "batch_answer": "28.23475379128994",
+          "reply": {
+            "release": "5c3611d5b4a585941dadf1af3480f46a5773e669e3ea3bd91048fa55ad1f12f7",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "28.23475379128994",
+            "protocol": "thinking",
+            "text": "r1 = (284794) - (222088)\nr2 = (r1) / (222088)\nr3 = r2 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(284794) - (222088)\",\"(r1) / (222088)\",\"r2 * 100\"]}}",
+            "finished": true,
+            "generated_tokens": 99,
+            "prompt_tokens": 700,
+            "load_seconds": 0.0,
+            "service_seconds": 1.0857593330001691,
+            "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(284794) - (222088)\",\"(r1) / (222088)\",\"r2 * 100\"]}}",
+            "calculator": {
+              "status": "executed",
+              "steps": [
+                "(284794) - (222088)",
+                "(r1) / (222088)",
+                "r2 * 100"
+              ],
+              "values": [
+                "62706",
+                "31353/111044",
+                "783825/27761"
+              ],
+              "answer": "28.23475379128994"
+            },
+            "id": "c34b86b7624429e3e7ad31557436c6bbb31fb0c527e1597e3711357cde2b1561",
+            "revision": "c34b86b7624429e3e7ad31557436c6bbb31fb0c527e1597e3711357cde2b1561",
+            "question": "what is the increase observed in the interest net of capitalized interest during 2015 and 2016? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+            "source_open": true,
+            "artifact_bytes": 2697,
+            "restore_seconds": 6.383299478329718e-05,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "EOG/2016/page_80.pdf-1/0/1",
+          "gold": "197383",
+          "correct": true,
+          "batch_answer": "197383",
+          "reply": {
+            "release": "5c3611d5b4a585941dadf1af3480f46a5773e669e3ea3bd91048fa55ad1f12f7",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "197383",
+            "protocol": "thinking",
+            "text": "</think>\n\n197383",
+            "finished": true,
+            "generated_tokens": 8,
+            "prompt_tokens": 673,
+            "load_seconds": 0.6656999160040868,
+            "service_seconds": 0.36492566599918064,
+            "assistant_answer": "197383",
+            "calculator": {
+              "status": "ordinary",
+              "answer": "197383"
+            },
+            "id": "ef8402c73f288af44a711873c9fe035e4b7e6505589b7daea14348980701789d",
+            "revision": "ef8402c73f288af44a711873c9fe035e4b7e6505589b7daea14348980701789d",
+            "question": "What number appears in row \"interest net of capitalized interest\" under \"2014\"?",
+            "source_open": true,
+            "artifact_bytes": 2635,
+            "restore_seconds": 0.0001275000104214996,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "EOG/2016/page_80.pdf-1/1/1",
+          "gold": "197383",
+          "correct": true,
+          "batch_answer": "197383",
+          "reply": {
+            "release": "5c3611d5b4a585941dadf1af3480f46a5773e669e3ea3bd91048fa55ad1f12f7",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "197383",
+            "protocol": "thinking",
+            "text": "</think>\n\n197383",
+            "finished": true,
+            "generated_tokens": 8,
+            "prompt_tokens": 673,
+            "load_seconds": 0.0,
+            "service_seconds": 0.33234595801332034,
+            "assistant_answer": "197383",
+            "calculator": {
+              "status": "ordinary",
+              "answer": "197383"
+            },
+            "id": "c34b86b7624429e3e7ad31557436c6bbb31fb0c527e1597e3711357cde2b1561",
+            "revision": "c34b86b7624429e3e7ad31557436c6bbb31fb0c527e1597e3711357cde2b1561",
+            "question": "What number appears in row \"interest net of capitalized interest\" under \"2014\"?",
+            "source_open": true,
+            "artifact_bytes": 2697,
+            "restore_seconds": 5.8667006669566035e-05,
+            "status": "answered"
+          }
+        }
+      ],
+      "complete": true
+    },
+    "NKE": {
+      "commands": [
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpsgtk9aib/NKE",
+            "ingest",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpsgtk9aib/filing.txt"
+          ],
+          "seconds": 0.03065166700980626
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpsgtk9aib/NKE",
+            "revise",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpsgtk9aib/filing.txt",
+            "--parent",
+            "ed9579d47284b18c5144b3356d693103a8360da031a85276e859f4d3afd9b5f7"
+          ],
+          "seconds": 0.032361207995563745
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpsgtk9aib/NKE",
+            "compare",
+            "ed9579d47284b18c5144b3356d693103a8360da031a85276e859f4d3afd9b5f7",
+            "fbbc65d0a916c61c03b755b4716c9d3513b0866aeafe7f6216610f915035bc8f",
+            "what percentage of operating leases are due after 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+            "--reader",
+            "generalist-chat",
+            "--calculator",
+            "--weights",
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/filing-narrative-37003-1024.safetensors",
+            "--max-tokens",
+            "192"
+          ],
+          "seconds": 4.216435832990101
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpsgtk9aib/NKE",
+            "compare",
+            "ed9579d47284b18c5144b3356d693103a8360da031a85276e859f4d3afd9b5f7",
+            "fbbc65d0a916c61c03b755b4716c9d3513b0866aeafe7f6216610f915035bc8f",
+            "What number appears in row \"operating leases\" under \"description of commitment 2018\"?",
+            "--reader",
+            "generalist-chat",
+            "--calculator",
+            "--weights",
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/filing-narrative-37003-1024.safetensors",
+            "--max-tokens",
+            "192"
+          ],
+          "seconds": 3.1828459999960614
+        }
+      ],
+      "versions": [
+        {
+          "revision": "ed9579d47284b18c5144b3356d693103a8360da031a85276e859f4d3afd9b5f7",
+          "parent": null,
+          "artifact_bytes": 9068,
+          "seconds": 0.000927665998460725
+        },
+        {
+          "revision": "fbbc65d0a916c61c03b755b4716c9d3513b0866aeafe7f6216610f915035bc8f",
+          "parent": "ed9579d47284b18c5144b3356d693103a8360da031a85276e859f4d3afd9b5f7",
+          "artifact_bytes": 9130,
+          "seconds": 0.0009783340065041557
+        }
+      ],
+      "answers": [
+        {
+          "id": "NKE/2014/page_36.pdf-2/0/0",
+          "gold": "37.44650499286733",
+          "correct": false,
+          "batch_answer": "19.10132799708932",
+          "reply": {
+            "release": "5c3611d5b4a585941dadf1af3480f46a5773e669e3ea3bd91048fa55ad1f12f7",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "19.10132799708932",
+            "protocol": "thinking",
+            "text": "r1 = (1050) / (5497)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(1050) / (5497)\",\"r1 * 100\"]}}",
+            "finished": true,
+            "generated_tokens": 61,
+            "prompt_tokens": 2080,
+            "load_seconds": 0.7253413330035983,
+            "service_seconds": 1.339935209005489,
+            "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(1050) / (5497)\",\"r1 * 100\"]}}",
+            "calculator": {
+              "status": "executed",
+              "steps": [
+                "(1050) / (5497)",
+                "r1 * 100"
+              ],
+              "values": [
+                "1050/5497",
+                "105000/5497"
+              ],
+              "answer": "19.10132799708932"
+            },
+            "id": "ed9579d47284b18c5144b3356d693103a8360da031a85276e859f4d3afd9b5f7",
+            "revision": "ed9579d47284b18c5144b3356d693103a8360da031a85276e859f4d3afd9b5f7",
+            "question": "what percentage of operating leases are due after 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+            "source_open": true,
+            "artifact_bytes": 9068,
+            "restore_seconds": 0.00011945900041610003,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "NKE/2014/page_36.pdf-2/1/0",
+          "gold": "33.13348059324708",
+          "correct": false,
+          "batch_answer": "19.10132799708932",
+          "reply": {
+            "release": "5c3611d5b4a585941dadf1af3480f46a5773e669e3ea3bd91048fa55ad1f12f7",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "19.10132799708932",
+            "protocol": "thinking",
+            "text": "r1 = (1050) / (5497)\nr2 = r1 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(1050) / (5497)\",\"r1 * 100\"]}}",
+            "finished": true,
+            "generated_tokens": 61,
+            "prompt_tokens": 2080,
+            "load_seconds": 0.0,
+            "service_seconds": 1.3079432500089752,
+            "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(1050) / (5497)\",\"r1 * 100\"]}}",
+            "calculator": {
+              "status": "executed",
+              "steps": [
+                "(1050) / (5497)",
+                "r1 * 100"
+              ],
+              "values": [
+                "1050/5497",
+                "105000/5497"
+              ],
+              "answer": "19.10132799708932"
+            },
+            "id": "fbbc65d0a916c61c03b755b4716c9d3513b0866aeafe7f6216610f915035bc8f",
+            "revision": "fbbc65d0a916c61c03b755b4716c9d3513b0866aeafe7f6216610f915035bc8f",
+            "question": "what percentage of operating leases are due after 2019? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+            "source_open": true,
+            "artifact_bytes": 9130,
+            "restore_seconds": 7.850000110920519e-05,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "NKE/2014/page_36.pdf-2/0/1",
+          "gold": "311",
+          "correct": true,
+          "batch_answer": "311",
+          "reply": {
+            "release": "5c3611d5b4a585941dadf1af3480f46a5773e669e3ea3bd91048fa55ad1f12f7",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "311",
+            "protocol": "thinking",
+            "text": "</think>\n\n311",
+            "finished": true,
+            "generated_tokens": 5,
+            "prompt_tokens": 2066,
+            "load_seconds": 0.6453420000034384,
+            "service_seconds": 0.8785166250017937,
+            "assistant_answer": "311",
+            "calculator": {
+              "status": "ordinary",
+              "answer": "311"
+            },
+            "id": "ed9579d47284b18c5144b3356d693103a8360da031a85276e859f4d3afd9b5f7",
+            "revision": "ed9579d47284b18c5144b3356d693103a8360da031a85276e859f4d3afd9b5f7",
+            "question": "What number appears in row \"operating leases\" under \"description of commitment 2018\"?",
+            "source_open": true,
+            "artifact_bytes": 9068,
+            "restore_seconds": 0.0001527079875813797,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "NKE/2014/page_36.pdf-2/1/1",
+          "gold": "311",
+          "correct": true,
+          "batch_answer": "311",
+          "reply": {
+            "release": "5c3611d5b4a585941dadf1af3480f46a5773e669e3ea3bd91048fa55ad1f12f7",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "311",
+            "protocol": "thinking",
+            "text": "</think>\n\n311",
+            "finished": true,
+            "generated_tokens": 5,
+            "prompt_tokens": 2066,
+            "load_seconds": 0.0,
+            "service_seconds": 0.8399179999978514,
+            "assistant_answer": "311",
+            "calculator": {
+              "status": "ordinary",
+              "answer": "311"
+            },
+            "id": "fbbc65d0a916c61c03b755b4716c9d3513b0866aeafe7f6216610f915035bc8f",
+            "revision": "fbbc65d0a916c61c03b755b4716c9d3513b0866aeafe7f6216610f915035bc8f",
+            "question": "What number appears in row \"operating leases\" under \"description of commitment 2018\"?",
+            "source_open": true,
+            "artifact_bytes": 9130,
+            "restore_seconds": 8.233300468418747e-05,
+            "status": "answered"
+          }
+        }
+      ],
+      "complete": false
+    }
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "identity": {
+    "model": "5c3611d5b4a585941dadf1af3480f46a5773e669e3ea3bd91048fa55ad1f12f7",
+    "quantization": "int8/g64",
+    "cohort": "04b599672b39ea1c9546687f377d1c468b4840fc3e84d5f77014515dd0b4d62b",
+    "protocol": "thinking-calculator",
+    "width": 8,
+    "stops": [
+      248044,
+      248046
+    ],
+    "raw_generation": "5df3fc67b7f1adecf14b0fd8377d08e8ac005370ace7f1425cfcb8d851e2ac16",
+    "calculator": {
+      "loopqwen/generalist_calculator.py": "c9748115597aef17cf622b894ddff2e17e9af98349333bc2f990e3375fa03055",
+      "loopqwen/calculator_tool.py": "ed5e6f5909ec4d546016f8f1617f733100c04bd0c8d64f97e2e3c06a457e9582",
+      "loopqwen/tool_session.py": "1d5a533702453a92ee759abca73eb9ec1ed9ec4b74a5bef46402651f0c986422"
+    }
+  },
+  "rows": [
+    {
+      "id": "grade-school-math/f1079a10236500a70d9ba0be9d707b6f704a671aa2eee3ea3938cf3eef29ddd2",
+      "family": "grade-school-math",
+      "group": "Ford owns a garden and he grows 40 roses every week. He supplies Roses to the local flower shops. The first flower shop orders 20 roses, the second flower shop orders 15 roses, and the third flower shop orders 30 roses per week. How many roses does Ford lack to supply all the flower shops every month?",
+      "prompt_tokens": 81,
+      "ids": [
+        81,
+        16,
+        283,
+        220,
+        17,
+        15,
+        10,
+        16,
+        20,
+        10,
+        18,
+        15,
+        198,
+        81,
+        17,
+        283,
+        220,
+        19,
+        15,
+        9,
+        19,
+        198,
+        81,
+        18,
+        283,
+        427,
+        16,
+        3667,
+        17,
+        198,
+        248069,
+        271,
+        4754,
+        591,
+        3147,
+        34420,
+        2129,
+        15889,
+        21624,
+        23326,
+        35580,
+        17,
+        15,
+        10,
+        16,
+        20,
+        10,
+        18,
+        15,
+        2129,
+        19,
+        15,
+        9,
+        19,
+        2129,
+        81,
+        16,
+        3667,
+        17,
+        1293,
+        3307
+      ],
+      "text": "r1 = 20+15+30\nr2 = 40*4\nr3 = r1-r2\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"20+15+30\",\"40*4\",\"r1-r2\"]}}",
+      "visible": "-95",
+      "closed_thought": true,
+      "capped": false,
+      "assistant_visible": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"20+15+30\",\"40*4\",\"r1-r2\"]}}",
+      "action": {
+        "status": "executed",
+        "steps": [
+          "20+15+30",
+          "40*4",
+          "r1-r2"
+        ],
+        "values": [
+          "65",
+          "160",
+          "-95"
+        ],
+        "answer": "-95"
+      }
+    },
+    {
+      "id": "financial-reports/MSI/2008/page_69.pdf-2",
+      "family": "financial-reports",
+      "group": "MSI/2008",
+      "prompt_tokens": 1352,
+      "ids": [
+        248069,
+        271,
+        23,
+        18,
+        4
+      ],
+      "text": "</think>\n\n83%",
+      "visible": "83%",
+      "closed_thought": true,
+      "capped": false,
+      "assistant_visible": "83%",
+      "action": {
+        "status": "ordinary",
+        "answer": "83%"
+      }
+    },
+    {
+      "id": "deduction/1e6052ce856bbdc1b69d0bfc59d3ddd747feddd1e8458b468d5eb5439b5c29ab",
+      "family": "deduction",
+      "group": "a44e61452f5b7a8434206ce04dfdd97f489f8aa6e766b18f03183fe31e778a04",
+      "prompt_tokens": 108,
+      "ids": [
+        248069,
+        271,
+        3721
+      ],
+      "text": "</think>\n\nfalse",
+      "visible": "false",
+      "closed_thought": true,
+      "capped": false,
+      "assistant_visible": "false",
+      "action": {
+        "status": "ordinary",
+        "answer": "false"
+      }
+    },
+    {
+      "id": "commonsense/winogrande-190",
+      "family": "commonsense",
+      "group": "e6674de14889134f859e1520087eecec504d429ae2f81539babae2b6d4c8cbff",
+      "prompt_tokens": 61,
+      "ids": [
+        248069,
+        271,
+        33
+      ],
+      "text": "</think>\n\nB",
+      "visible": "B",
+      "closed_thought": true,
+      "capped": false,
+      "assistant_visible": "B",
+      "action": {
+        "status": "ordinary",
+        "answer": "B"
+      }
+    },
+    {
+      "id": "commonsense/winogrande-480",
+      "family": "commonsense",
+      "group": "4056c359d791f7c5c2d501a6d7c89d215bbbf7e6998d6d62a2036e66e16ca3cc",
+      "prompt_tokens": 55,
+      "ids": [
+        248069,
+        271,
+        33
+      ],
+      "text": "</think>\n\nB",
+      "visible": "B",
+      "closed_thought": true,
+      "capped": false,
+      "assistant_visible": "B",
+      "action": {
+        "status": "ordinary",
+        "answer": "B"
+      }
+    },
+    {
+      "id": "science/arc_challenge-246",
+      "family": "science",
+      "group": "2963591be9f1ef56e22dae62bd2b6a4a1fe3cfe6d39f716fae5cb7406222542b",
+      "prompt_tokens": 68,
+      "ids": [
+        248069,
+        271,
+        34
+      ],
+      "text": "</think>\n\nC",
+      "visible": "C",
+      "closed_thought": true,
+      "capped": false,
+      "assistant_visible": "C",
+      "action": {
+        "status": "ordinary",
+        "answer": "C"
+      }
+    },
+    {
+      "id": "science/arc_challenge-809",
+      "family": "science",
+      "group": "f4115e6734c22c06f710052e64d7a2e1fefe491ba428b4956344af6c720535a2",
+      "prompt_tokens": 75,
+      "ids": [
+        248069,
+        271,
+        35
+      ],
+      "text": "</think>\n\nD",
+      "visible": "D",
+      "closed_thought": true,
+      "capped": false,
+      "assistant_visible": "D",
+      "action": {
+        "status": "ordinary",
+        "answer": "D"
+      }
+    },
+    {
+      "id": "commonsense/winogrande-391",
+      "family": "commonsense",
+      "group": "2c85c818c3307088891bf85ee40178e56044c4b717f92c90ac2140a17f8b65f8",
+      "prompt_tokens": 53,
+      "ids": [
+        248069,
+        271,
+        33
+      ],
+      "text": "</think>\n\nB",
+      "visible": "B",
+      "closed_thought": true,
+      "capped": false,
+      "assistant_visible": "B",
+      "action": {
+        "status": "ordinary",
+        "answer": "B"
+      }
+    }
+  ],
+  "load_seconds": 0.6927208749984857,
+  "batch_seconds": 1.5313135000033071,
+  "performance": {
+    "prompt_tokens": 1845,
+    "prompt_time": 0.9223680860741297,
+    "generation_tokens": 92,
+    "generation_steps": 62,
+    "decode_time": 0.5614063750108471,
+    "wall_time": 1.5298274170054356,
+    "peak_memory": 2.563825668
+  },
+  "peak_mlx": 2563825668,
+  "device_batch_seconds": 1.5312706669938052,
+  "cpu_delivery_seconds": 4.283300950191915e-05
+}

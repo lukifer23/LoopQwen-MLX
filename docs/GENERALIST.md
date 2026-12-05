@@ -877,3 +877,24 @@ The restored filing optimizer completed all 1,024 updates. Including its interru
 .venv/bin/python -m scripts.generalist_recovery filing-compact-37003-1024
 .venv/bin/python -m scripts.generalist_filing_campaign run
 ```
+
+On the registered full-filing endpoint both twins completed **41/64 companies**. Training with the narrative rescued four companies and spoiled four relative to the table twin, a difference of 0.0 points (paired 95% interval −9.38 to +9.38). Each improved by seven companies over their common parent. The table twin alone rescued nine and spoiled two against that parent (+10.94 points, interval +1.56 to +20.31). Both missed the prose-retention margins. This is one fitting seed on open companies. [All registered comparisons](measurements/generalist/filing-context-fit/result.json) · [Changes in the actual arithmetic operands](measurements/generalist/filing-context-fit/amendment-operands.json)
+
+| Shared release | Ordinary exact /224 | Table FinQA /64 | TAT-QA /52 | Total /340 | Service seconds | Full-filing FinQA /64 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Untouched Base | 19 | 0 | 0 | 19 | 526.71 | 0 |
+| Positive parent | 98 | 46 | 27 | 171 | 174.05 | 34 |
+| Trained on tables | 101 | 43 | 27 | 171 | 165.51 | 41 |
+| Trained on filings | 94 | 40 | 25 | 159 | 178.85 | 41 |
+
+The 340-job service time covers 688 requests and standard calculator delivery. The final column is a separate presentation of the same FinQA companies. Restoring the original table alone to the 32 ordinary financial questions yielded zero correct for both twins. Original short-budget report scores were one for the table twin and zero for the filing twin. Relative book/documentation loss penalties against untouched Base were 0.298/0.159 and 0.296/0.153 nats respectively, against 0.097/0.064 for their positive parent. A fixed halfway update assembled in 0.21 CPU seconds, retaining 99.9975% of the effective averaged weight energy at rank 16. Its penalties were 0.166/0.097. The book loss closed its registered generation comparison. [Halfway model and measured energy](measurements/generalist/weight-average/dose-table-37003-half.json) · [Three measured doses](measurements/generalist/filing-dose/result.json)
+
+For EOG, the filing twin converted interest growth to the requested percentages in both editions (13.4820 and 28.2348), while the table twin delivered fractions. For Nike, the table twin correctly revised the share of leases due after 2019 from 37.4465 to 33.1335 and preserved the independent lookup of 311. The filing twin answered 19.1013 twice and kept 311. Both disagreements reproduced in separate installed processes after replacing the source pathname. Both readers issued valid arithmetic on almost every affected full-filing request. Among 64 amended requests, the filing twin used the new operand while omitting the old one 52 times, and the table twin did so 54 times. Neither emitted an executable action containing the old amount and omitting the new one. Correct selection of the other operands, operation and unit still mattered. Each model solved only one of six answers on the installed audio work order. [Installed filing twin](measurements/generalist/filing-context-fit/installed/filing-narrative-37003-1024-q8.json) · [Installed table twin](measurements/generalist/filing-context-fit/installed/filing-compact-37003-1024-q8.json) · [Audio replies](measurements/generalist/calculator-learning/audio/filing-narrative-37003-1024-q8.json)
+
+```sh
+.venv/bin/python -m scripts.generalist_installed_rehearsal filing-compact-37003-1024-q8
+.venv/bin/python -m scripts.generalist_filing_campaign report
+.venv/bin/python -m scripts.generalist_filing_edits
+.venv/bin/python -m scripts.generalist_filing_figure
+.venv/bin/python -m scripts.generalist_rehearsal_rebuild --filings
+```
