@@ -99,6 +99,11 @@ def add_commands(parser):
             help="Generation allowance for chat (default 384) or the grounded exhibit reader (default 192)",
         )
         action.add_argument(
+            "--calculation-cache",
+            type=Path,
+            help="Save and reuse grounded programs for direct one-cell amendments",
+        )
+        action.add_argument(
             "--example-index",
             type=Path,
             help="SQLite index of worked exhibit questions",
@@ -318,6 +323,11 @@ def run(args):
         [args.revision] if args.operation == "ask" else [args.before, args.after]
     )
     reader = getattr(args, "reader", "executable")
+    if (
+        getattr(args, "calculation_cache", None) is not None
+        and reader != "exhibit-grounded"
+    ):
+        raise ValueError("--calculation-cache requires the exhibit-grounded reader")
     if reader != "generalist-chat" and (
         getattr(args, "calculator", False)
         or getattr(args, "check_equation", False)
@@ -357,6 +367,7 @@ def run(args):
             args.example_index,
             args.weights,
             192 if args.max_tokens is None else args.max_tokens,
+            calculation_cache=getattr(args, "calculation_cache", None),
         )
     elif reader in {"exhibit-examples", "exhibit-aligned"}:
         from .exhibit_alignment import ask as aligned

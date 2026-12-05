@@ -1,0 +1,2786 @@
+{
+  "design": "69840c8c1b9ad5ad44e33c37d491bb58f07598dae2608eceaba34ea97b95ee7b",
+  "reference": "af2be58bf8af93f4b438caa4b2a7b64762c0a424cae989e98e496928e712460e",
+  "worlds": "c016dcbb1867dd7cfb2187dceec234b2796c1992e8650d917b2b1479c3367e7f",
+  "stats": {
+    "cache_bytes_written": 52993,
+    "rescued_requests": 1,
+    "spoiled_requests": 0,
+    "rebind_ns": 6710000,
+    "amended_decodes_avoided": 39,
+    "resident_cache_bytes": 52993
+  },
+  "fresh": 36,
+  "revised": 37,
+  "groups": 52,
+  "effect": {
+    "gain": 0.019230769230769232,
+    "interval": [
+      0.0,
+      0.057692307692307696
+    ],
+    "rescues": 1,
+    "spoils": 0,
+    "both_wrong": 15,
+    "both_correct": 36
+  },
+  "cpu_replay_seconds": 0.16405670800304506,
+  "rows": [
+    {
+      "id": "78fc6d55-c20c-4f71-99fe-bc40a16e61d0/0/0",
+      "unit": "9f4ebb32bfc3b0446ec80c1b5b55b47a51ef96e81001520d6d38f8db8825d52a",
+      "revision": "15878eea6fccd9d51d8c64efda4450a3da38600c2009edf0f97becc989e84efd",
+      "reference_answer": "-361",
+      "answer": "-361",
+      "gold": "-361",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "78fc6d55-c20c-4f71-99fe-bc40a16e61d0/0/1",
+      "unit": "9f4ebb32bfc3b0446ec80c1b5b55b47a51ef96e81001520d6d38f8db8825d52a",
+      "revision": "15878eea6fccd9d51d8c64efda4450a3da38600c2009edf0f97becc989e84efd",
+      "reference_answer": "126",
+      "answer": "126",
+      "gold": "126",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "78fc6d55-c20c-4f71-99fe-bc40a16e61d0/1/0",
+      "unit": "9f4ebb32bfc3b0446ec80c1b5b55b47a51ef96e81001520d6d38f8db8825d52a",
+      "revision": "28dc9328f520ff9a4676182a473f57944ff1ef9546cb9a768e3552aa63cdbb07",
+      "reference_answer": "-270",
+      "answer": "-270",
+      "gold": "-270",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          9,
+          2
+        ],
+        "old": "3025",
+        "new": "2934",
+        "replacements": 1,
+        "steps": [
+          "2664-(2934)"
+        ],
+        "answer": "-270"
+      }
+    },
+    {
+      "id": "78fc6d55-c20c-4f71-99fe-bc40a16e61d0/1/1",
+      "unit": "9f4ebb32bfc3b0446ec80c1b5b55b47a51ef96e81001520d6d38f8db8825d52a",
+      "revision": "28dc9328f520ff9a4676182a473f57944ff1ef9546cb9a768e3552aa63cdbb07",
+      "reference_answer": "126",
+      "answer": "126",
+      "gold": "126",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "7cd3aedf-1291-4fea-bc9d-a25c65727b7b/0/0",
+      "unit": "1f66ef95278aadc8438284003a5253d7ab695b6472b6b50a41cc00c55cb982e4",
+      "revision": "d83a64a1596430b6a6bfccf64193cbc8aff2005ae7853331d8a7fb33f633afb6",
+      "reference_answer": "173.1206726013848",
+      "answer": "173.1206726013848",
+      "gold": "3680",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "7cd3aedf-1291-4fea-bc9d-a25c65727b7b/0/1",
+      "unit": "1f66ef95278aadc8438284003a5253d7ab695b6472b6b50a41cc00c55cb982e4",
+      "revision": "d83a64a1596430b6a6bfccf64193cbc8aff2005ae7853331d8a7fb33f633afb6",
+      "reference_answer": "(7,321)",
+      "answer": "(7,321)",
+      "gold": "-7321",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "7cd3aedf-1291-4fea-bc9d-a25c65727b7b/1/0",
+      "unit": "1f66ef95278aadc8438284003a5253d7ab695b6472b6b50a41cc00c55cb982e4",
+      "revision": "fd1a629df97ca574495b21c68c319ce46f401312d300277f990bb726d2b270a8",
+      "reference_answer": "173.1206726013848",
+      "answer": "173.1206726013848",
+      "gold": "3630.5",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "7cd3aedf-1291-4fea-bc9d-a25c65727b7b/1/1",
+      "unit": "1f66ef95278aadc8438284003a5253d7ab695b6472b6b50a41cc00c55cb982e4",
+      "revision": "fd1a629df97ca574495b21c68c319ce46f401312d300277f990bb726d2b270a8",
+      "reference_answer": "(7,321)",
+      "answer": "(7,321)",
+      "gold": "-7321",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "64c902c6-f426-4432-84b3-c10b3065716f/0/0",
+      "unit": "50fe14247a93db3e74c045ed558eea79f0506ecf1c62821f35fa3b65b87803e0",
+      "revision": "819b1d22586ded5e2104a98e3d2d2b635e8eb546f428f5dbf2e790366f5c6b4e",
+      "reference_answer": "-16458",
+      "answer": "-16458",
+      "gold": "-16458",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "64c902c6-f426-4432-84b3-c10b3065716f/0/1",
+      "unit": "50fe14247a93db3e74c045ed558eea79f0506ecf1c62821f35fa3b65b87803e0",
+      "revision": "819b1d22586ded5e2104a98e3d2d2b635e8eb546f428f5dbf2e790366f5c6b4e",
+      "reference_answer": "48,442",
+      "answer": "48,442",
+      "gold": "48442",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "64c902c6-f426-4432-84b3-c10b3065716f/1/0",
+      "unit": "50fe14247a93db3e74c045ed558eea79f0506ecf1c62821f35fa3b65b87803e0",
+      "revision": "89ff4fbaaf518ac8ecc13ac18e9cde7370e52dd13b18f9693749a1da8e8e3e8c",
+      "reference_answer": "-16259",
+      "answer": "-16259",
+      "gold": "-16259",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          2,
+          2
+        ],
+        "old": "6639",
+        "new": "6440",
+        "replacements": 1,
+        "steps": [
+          "-9819-(6440)"
+        ],
+        "answer": "-16259"
+      }
+    },
+    {
+      "id": "64c902c6-f426-4432-84b3-c10b3065716f/1/1",
+      "unit": "50fe14247a93db3e74c045ed558eea79f0506ecf1c62821f35fa3b65b87803e0",
+      "revision": "89ff4fbaaf518ac8ecc13ac18e9cde7370e52dd13b18f9693749a1da8e8e3e8c",
+      "reference_answer": "48,442",
+      "answer": "48,442",
+      "gold": "48442",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "a1912c87-d68c-42ea-b0da-98908097d227/0/0",
+      "unit": "7684b6fcc6b8ba5351a8321651d4c56fdcb300bcb39a696a36e04f39361291a3",
+      "revision": "daff6baa522e18695e61173a4bb1c9dea1bb2e0ec90046855aa32f94af9b0498",
+      "reference_answer": "61.6",
+      "answer": "61.6",
+      "gold": "61.6",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "a1912c87-d68c-42ea-b0da-98908097d227/0/1",
+      "unit": "7684b6fcc6b8ba5351a8321651d4c56fdcb300bcb39a696a36e04f39361291a3",
+      "revision": "daff6baa522e18695e61173a4bb1c9dea1bb2e0ec90046855aa32f94af9b0498",
+      "reference_answer": "39.9",
+      "answer": "39.9",
+      "gold": "39.9",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "a1912c87-d68c-42ea-b0da-98908097d227/1/0",
+      "unit": "7684b6fcc6b8ba5351a8321651d4c56fdcb300bcb39a696a36e04f39361291a3",
+      "revision": "a49dd584fd058ffe48b41130c7f34e49fc5c6cc3c39a179dafd105fcd43c35f1",
+      "reference_answer": "65.2",
+      "answer": "65.2",
+      "gold": "65.2",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          14,
+          2
+        ],
+        "old": "121.6",
+        "new": "118.0",
+        "replacements": 1,
+        "steps": [
+          "183.2-(118.0)"
+        ],
+        "answer": "65.2"
+      }
+    },
+    {
+      "id": "a1912c87-d68c-42ea-b0da-98908097d227/1/1",
+      "unit": "7684b6fcc6b8ba5351a8321651d4c56fdcb300bcb39a696a36e04f39361291a3",
+      "revision": "a49dd584fd058ffe48b41130c7f34e49fc5c6cc3c39a179dafd105fcd43c35f1",
+      "reference_answer": "39.9",
+      "answer": "39.9",
+      "gold": "39.9",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "74183d5d-7633-43b5-bd7b-f0894fbe2299/0/0",
+      "unit": "37c2a34680bab0aed1de64528b96ba07045b45d53f950263ef531709d14e2ff8",
+      "revision": "e4ae2558386919e21f53af05969955174a5900de549bb9e220dd4e78c53e4284",
+      "reference_answer": "-6.382017395233254",
+      "answer": "-6.382017395233254",
+      "gold": "-6.382017395233254",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "74183d5d-7633-43b5-bd7b-f0894fbe2299/0/1",
+      "unit": "37c2a34680bab0aed1de64528b96ba07045b45d53f950263ef531709d14e2ff8",
+      "revision": "e4ae2558386919e21f53af05969955174a5900de549bb9e220dd4e78c53e4284",
+      "reference_answer": "-8.7",
+      "answer": "-8.7",
+      "gold": "-8.7",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "74183d5d-7633-43b5-bd7b-f0894fbe2299/1/0",
+      "unit": "37c2a34680bab0aed1de64528b96ba07045b45d53f950263ef531709d14e2ff8",
+      "revision": "dfe172a87f1f5cb60a01b05f29eeac8fb9ab3f850b2f9d1870a034da02a6cd2e",
+      "reference_answer": "-3.569411498926917",
+      "answer": "-3.569411498926917",
+      "gold": "-3.569411498926917",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          8,
+          1
+        ],
+        "old": "828.8",
+        "new": "853.7",
+        "replacements": 1,
+        "steps": [
+          "(((853.7)-885.3)/885.3) * 100"
+        ],
+        "answer": "-3.569411498926917"
+      }
+    },
+    {
+      "id": "74183d5d-7633-43b5-bd7b-f0894fbe2299/1/1",
+      "unit": "37c2a34680bab0aed1de64528b96ba07045b45d53f950263ef531709d14e2ff8",
+      "revision": "dfe172a87f1f5cb60a01b05f29eeac8fb9ab3f850b2f9d1870a034da02a6cd2e",
+      "reference_answer": "-8.7",
+      "answer": "-8.7",
+      "gold": "-8.7",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "8b6a4479-3b77-4db7-a90c-8b1ca41a8997/0/0",
+      "unit": "1d59b699127a4247c22ac07e2bfb026bf055f2ce05233d3ac023c7511dd79a3e",
+      "revision": "b046ea89b7e8121aea30bb5207f2cd743cc2f8d65cc7eab9c3469834a9b7e3b7",
+      "reference_answer": "59.4",
+      "answer": "59.4",
+      "gold": "59.4",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "8b6a4479-3b77-4db7-a90c-8b1ca41a8997/0/1",
+      "unit": "1d59b699127a4247c22ac07e2bfb026bf055f2ce05233d3ac023c7511dd79a3e",
+      "revision": "b046ea89b7e8121aea30bb5207f2cd743cc2f8d65cc7eab9c3469834a9b7e3b7",
+      "reference_answer": "32.9",
+      "answer": "32.9",
+      "gold": "32.9",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "8b6a4479-3b77-4db7-a90c-8b1ca41a8997/1/0",
+      "unit": "1d59b699127a4247c22ac07e2bfb026bf055f2ce05233d3ac023c7511dd79a3e",
+      "revision": "1f85d9b13b1fed08a525e00bb89dcb28adae4b6ae167da7e60a166f5ae48d70a",
+      "reference_answer": "50.5",
+      "answer": "50.5",
+      "gold": "50.5",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          5,
+          1
+        ],
+        "old": "295.2",
+        "new": "286.3",
+        "replacements": 1,
+        "steps": [
+          "(286.3)-235.8"
+        ],
+        "answer": "50.5"
+      }
+    },
+    {
+      "id": "8b6a4479-3b77-4db7-a90c-8b1ca41a8997/1/1",
+      "unit": "1d59b699127a4247c22ac07e2bfb026bf055f2ce05233d3ac023c7511dd79a3e",
+      "revision": "1f85d9b13b1fed08a525e00bb89dcb28adae4b6ae167da7e60a166f5ae48d70a",
+      "reference_answer": "32.9",
+      "answer": "32.9",
+      "gold": "32.9",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "0d0c77cf-d32c-4b0e-8da0-dcaa3f681f59/0/0",
+      "unit": "de71c7eb992825b2a4d1359ad1ec368cb14fc49bb947c35ec2c4f5d5db52555c",
+      "revision": "cb164944cb8895f05ce1ad9a87ee515a425c31c11d7c59271b70f1eaec7c2133",
+      "reference_answer": "39.47118429385687",
+      "answer": "39.47118429385687",
+      "gold": "39.47118429385687",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "0d0c77cf-d32c-4b0e-8da0-dcaa3f681f59/0/1",
+      "unit": "de71c7eb992825b2a4d1359ad1ec368cb14fc49bb947c35ec2c4f5d5db52555c",
+      "revision": "cb164944cb8895f05ce1ad9a87ee515a425c31c11d7c59271b70f1eaec7c2133",
+      "reference_answer": "6,215",
+      "answer": "6,215",
+      "gold": "6215",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "0d0c77cf-d32c-4b0e-8da0-dcaa3f681f59/1/0",
+      "unit": "de71c7eb992825b2a4d1359ad1ec368cb14fc49bb947c35ec2c4f5d5db52555c",
+      "revision": "f977e6c0307366104bd49362be11ca212814f06a73d39c59b00ece5af1a04719",
+      "reference_answer": "40.65864471184294",
+      "answer": "40.65864471184294",
+      "gold": "40.65864471184294",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          1,
+          1
+        ],
+        "old": "2493",
+        "new": "2568",
+        "replacements": 1,
+        "steps": [
+          "((2568)/6316) * 100"
+        ],
+        "answer": "40.65864471184294"
+      }
+    },
+    {
+      "id": "0d0c77cf-d32c-4b0e-8da0-dcaa3f681f59/1/1",
+      "unit": "de71c7eb992825b2a4d1359ad1ec368cb14fc49bb947c35ec2c4f5d5db52555c",
+      "revision": "f977e6c0307366104bd49362be11ca212814f06a73d39c59b00ece5af1a04719",
+      "reference_answer": "6,215",
+      "answer": "6,215",
+      "gold": "6215",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "741f8b2e-9312-4426-893d-69b99fab247b/0/0",
+      "unit": "cc0d6f3fee862ae6c39481223c75792da8dc4aa107cc335d650f9b98be9626c8",
+      "revision": "e3c8be0bc73cab0b4e90a22895ba9e3b5bd1fbf96b79ddc2d40f2f3bc9c4d6d6",
+      "reference_answer": "0.0004149618650046061",
+      "answer": "0.0004149618650046061",
+      "gold": "11808314",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "741f8b2e-9312-4426-893d-69b99fab247b/0/1",
+      "unit": "cc0d6f3fee862ae6c39481223c75792da8dc4aa107cc335d650f9b98be9626c8",
+      "revision": "e3c8be0bc73cab0b4e90a22895ba9e3b5bd1fbf96b79ddc2d40f2f3bc9c4d6d6",
+      "reference_answer": "5.4",
+      "answer": "5.4",
+      "gold": "5.4",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "741f8b2e-9312-4426-893d-69b99fab247b/1/0",
+      "unit": "cc0d6f3fee862ae6c39481223c75792da8dc4aa107cc335d650f9b98be9626c8",
+      "revision": "6f44f3c061fef4546a2e36a7fa8d554d46af127b64b84689ab6ec5c3c8767c8b",
+      "reference_answer": "0.0004277957214316489",
+      "answer": "0.0004277957214316489",
+      "gold": "11454065",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "741f8b2e-9312-4426-893d-69b99fab247b/1/1",
+      "unit": "cc0d6f3fee862ae6c39481223c75792da8dc4aa107cc335d650f9b98be9626c8",
+      "revision": "6f44f3c061fef4546a2e36a7fa8d554d46af127b64b84689ab6ec5c3c8767c8b",
+      "reference_answer": "5.4",
+      "answer": "5.4",
+      "gold": "5.4",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "f1034ee7-b182-48d5-bad8-1d9902500f57/0/0",
+      "unit": "9a5380a8e3335e6a487eb6fcd457993b5a60a896c7bb072130d7f4c180a3fbc0",
+      "revision": "f091ec1ae97816b131d6a2d62ea53e0b1776c02372fc1d1a53766e170a31de88",
+      "reference_answer": "-1226114",
+      "answer": "-1226114",
+      "gold": "1226114",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "f1034ee7-b182-48d5-bad8-1d9902500f57/0/1",
+      "unit": "9a5380a8e3335e6a487eb6fcd457993b5a60a896c7bb072130d7f4c180a3fbc0",
+      "revision": "f091ec1ae97816b131d6a2d62ea53e0b1776c02372fc1d1a53766e170a31de88",
+      "reference_answer": "6,737,076",
+      "answer": "6,737,076",
+      "gold": "6737076",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "f1034ee7-b182-48d5-bad8-1d9902500f57/1/0",
+      "unit": "9a5380a8e3335e6a487eb6fcd457993b5a60a896c7bb072130d7f4c180a3fbc0",
+      "revision": "d9f6525151dbe709e2978731998a47938b98065031030b719d11b70160184db0",
+      "reference_answer": "-1396866",
+      "answer": "-1396866",
+      "gold": "1396866",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": {
+        "cell": [
+          3,
+          2
+        ],
+        "old": "5691731",
+        "new": "5862483",
+        "replacements": 1,
+        "steps": [
+          "4465617-(5862483)"
+        ],
+        "answer": "-1396866"
+      }
+    },
+    {
+      "id": "f1034ee7-b182-48d5-bad8-1d9902500f57/1/1",
+      "unit": "9a5380a8e3335e6a487eb6fcd457993b5a60a896c7bb072130d7f4c180a3fbc0",
+      "revision": "d9f6525151dbe709e2978731998a47938b98065031030b719d11b70160184db0",
+      "reference_answer": "6,737,076",
+      "answer": "6,737,076",
+      "gold": "6737076",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "f12806ca-aa4c-4fe6-84fc-10cefca76a9e/0/0",
+      "unit": "64da69c5902232175ef23e32cd220832d7ea09b369accdf75d4e6a237e23e3f3",
+      "revision": "328daadab92c6365ace047d6b1d09efd14195f070eb15c9523cda1cb337d2fd9",
+      "reference_answer": "-22772",
+      "answer": "-22772",
+      "gold": "-22772",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "f12806ca-aa4c-4fe6-84fc-10cefca76a9e/0/1",
+      "unit": "64da69c5902232175ef23e32cd220832d7ea09b369accdf75d4e6a237e23e3f3",
+      "revision": "328daadab92c6365ace047d6b1d09efd14195f070eb15c9523cda1cb337d2fd9",
+      "reference_answer": "(7.0)",
+      "answer": "(7.0)",
+      "gold": "-7.0",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "f12806ca-aa4c-4fe6-84fc-10cefca76a9e/1/0",
+      "unit": "64da69c5902232175ef23e32cd220832d7ea09b369accdf75d4e6a237e23e3f3",
+      "revision": "fb3dc91951b53c959a5b3c21235ef7a71f748f1a67532310c4beee71b8452f9f",
+      "reference_answer": "-17464",
+      "answer": "-17464",
+      "gold": "-17464",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          2,
+          2
+        ],
+        "old": "176931",
+        "new": "171623",
+        "replacements": 1,
+        "steps": [
+          "154159-(171623)"
+        ],
+        "answer": "-17464"
+      }
+    },
+    {
+      "id": "f12806ca-aa4c-4fe6-84fc-10cefca76a9e/1/1",
+      "unit": "64da69c5902232175ef23e32cd220832d7ea09b369accdf75d4e6a237e23e3f3",
+      "revision": "fb3dc91951b53c959a5b3c21235ef7a71f748f1a67532310c4beee71b8452f9f",
+      "reference_answer": "(7.0)",
+      "answer": "(7.0)",
+      "gold": "-7.0",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "d13b3204-0428-41af-8e4a-771dde352c50/0/0",
+      "unit": "a46fbf4476b051c1aa10c9d6dd9ed5b3dbf149f0b2caf45995e0655d60cbe26a",
+      "revision": "3b0ba68009ebd5837a5b3ccabae5c30e5b881e98bafa264a51b4a5538c2a86b5",
+      "reference_answer": "8.638334656268475",
+      "answer": "8.638334656268475",
+      "gold": "8.638334656268475",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "d13b3204-0428-41af-8e4a-771dde352c50/0/1",
+      "unit": "a46fbf4476b051c1aa10c9d6dd9ed5b3dbf149f0b2caf45995e0655d60cbe26a",
+      "revision": "3b0ba68009ebd5837a5b3ccabae5c30e5b881e98bafa264a51b4a5538c2a86b5",
+      "reference_answer": "17,422",
+      "answer": "17,422",
+      "gold": "17422",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "d13b3204-0428-41af-8e4a-771dde352c50/1/0",
+      "unit": "a46fbf4476b051c1aa10c9d6dd9ed5b3dbf149f0b2caf45995e0655d60cbe26a",
+      "revision": "d5ed6ee839b5721d9f2bbec5765534f875cc12cbd1ca1a55ca5f0754a6f07c04",
+      "reference_answer": "8.905503321807374",
+      "answer": "8.905503321807374",
+      "gold": "8.905503321807374",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          4,
+          1
+        ],
+        "old": "424561",
+        "new": "411824",
+        "replacements": 1,
+        "steps": [
+          "(36675/(411824)) * 100"
+        ],
+        "answer": "8.905503321807374"
+      }
+    },
+    {
+      "id": "d13b3204-0428-41af-8e4a-771dde352c50/1/1",
+      "unit": "a46fbf4476b051c1aa10c9d6dd9ed5b3dbf149f0b2caf45995e0655d60cbe26a",
+      "revision": "d5ed6ee839b5721d9f2bbec5765534f875cc12cbd1ca1a55ca5f0754a6f07c04",
+      "reference_answer": "17,422",
+      "answer": "17,422",
+      "gold": "17422",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "61451090-3f7b-4fb1-b405-64a786d937d8/0/0",
+      "unit": "2471ba6e6be90c5ed34ad56ade7b2af76fe7af08e4b73d23e16aa42f3c93839f",
+      "revision": "79d8aae8df144d4fb8d304bc589f5054b00b8da7bb810739efe9154024b5163a",
+      "reference_answer": "0",
+      "answer": "0",
+      "gold": "100",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "61451090-3f7b-4fb1-b405-64a786d937d8/0/1",
+      "unit": "2471ba6e6be90c5ed34ad56ade7b2af76fe7af08e4b73d23e16aa42f3c93839f",
+      "revision": "79d8aae8df144d4fb8d304bc589f5054b00b8da7bb810739efe9154024b5163a",
+      "reference_answer": "$4,170",
+      "answer": "$4,170",
+      "gold": "4170",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "61451090-3f7b-4fb1-b405-64a786d937d8/1/0",
+      "unit": "2471ba6e6be90c5ed34ad56ade7b2af76fe7af08e4b73d23e16aa42f3c93839f",
+      "revision": "dfeb4ed2b87f240c42a9178f93ce0969b3931a203465d4c650f1a905bd9b4d95",
+      "reference_answer": "150",
+      "answer": "150",
+      "gold": "108",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "61451090-3f7b-4fb1-b405-64a786d937d8/1/1",
+      "unit": "2471ba6e6be90c5ed34ad56ade7b2af76fe7af08e4b73d23e16aa42f3c93839f",
+      "revision": "dfeb4ed2b87f240c42a9178f93ce0969b3931a203465d4c650f1a905bd9b4d95",
+      "reference_answer": "$4,170",
+      "answer": "$4,170",
+      "gold": "4170",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "7df5635a-6f79-4fd2-8dc4-a5040e04cf4c/0/0",
+      "unit": "25125ad1a23bf28e7e79968663b581c9dc825abb21b42b0e069aed44c4d5fa5c",
+      "revision": "7b97a733d216c0f5d2695f2032c8f34981fd3e3ce425bab628646d0263a0e180",
+      "reference_answer": "-6.70391061452514",
+      "answer": "-6.70391061452514",
+      "gold": "-6.70391061452514",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "7df5635a-6f79-4fd2-8dc4-a5040e04cf4c/0/1",
+      "unit": "25125ad1a23bf28e7e79968663b581c9dc825abb21b42b0e069aed44c4d5fa5c",
+      "revision": "7b97a733d216c0f5d2695f2032c8f34981fd3e3ce425bab628646d0263a0e180",
+      "reference_answer": "2,370",
+      "answer": "2,370",
+      "gold": "2370",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "7df5635a-6f79-4fd2-8dc4-a5040e04cf4c/1/0",
+      "unit": "25125ad1a23bf28e7e79968663b581c9dc825abb21b42b0e069aed44c4d5fa5c",
+      "revision": "08a83be4df47384865ed6345f1e3d419cc49d7bb09ffc98f95f4f2f9f3ef27c8",
+      "reference_answer": "-9.362279511533243",
+      "answer": "-9.362279511533243",
+      "gold": "-9.362279511533243",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          5,
+          2
+        ],
+        "old": "716",
+        "new": "737",
+        "replacements": 2,
+        "steps": [
+          "((668-(737))/(737)) * 100"
+        ],
+        "answer": "-9.362279511533243"
+      }
+    },
+    {
+      "id": "7df5635a-6f79-4fd2-8dc4-a5040e04cf4c/1/1",
+      "unit": "25125ad1a23bf28e7e79968663b581c9dc825abb21b42b0e069aed44c4d5fa5c",
+      "revision": "08a83be4df47384865ed6345f1e3d419cc49d7bb09ffc98f95f4f2f9f3ef27c8",
+      "reference_answer": "2,370",
+      "answer": "2,370",
+      "gold": "2370",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "3561fe2c-d1b1-4968-9d89-b6fa2d24bbe7/0/0",
+      "unit": "a15e536ccb2f19f5c0ada5feea1782114c5a0f527761685b8caf6d94e43447b8",
+      "revision": "b2c5adcbf143cf29247252f6fb7f112caece9b2abb0e5ede112ad6a0bea7f3ee",
+      "reference_answer": "15.99210266535044",
+      "answer": "15.99210266535044",
+      "gold": "15.99210266535044",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "3561fe2c-d1b1-4968-9d89-b6fa2d24bbe7/0/1",
+      "unit": "a15e536ccb2f19f5c0ada5feea1782114c5a0f527761685b8caf6d94e43447b8",
+      "revision": "b2c5adcbf143cf29247252f6fb7f112caece9b2abb0e5ede112ad6a0bea7f3ee",
+      "reference_answer": "5,750",
+      "answer": "5,750",
+      "gold": "5750",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "3561fe2c-d1b1-4968-9d89-b6fa2d24bbe7/1/0",
+      "unit": "a15e536ccb2f19f5c0ada5feea1782114c5a0f527761685b8caf6d94e43447b8",
+      "revision": "88ee469cd48d0f8fc6620e860aa771c18eefc61fea29c4536c347624c8636588",
+      "reference_answer": "19.57766187507951",
+      "answer": "19.57766187507951",
+      "gold": "19.57766187507951",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          5,
+          2
+        ],
+        "old": "24312",
+        "new": "23583",
+        "replacements": 2,
+        "steps": [
+          "((28200-(23583))/(23583)) * 100"
+        ],
+        "answer": "19.57766187507951"
+      }
+    },
+    {
+      "id": "3561fe2c-d1b1-4968-9d89-b6fa2d24bbe7/1/1",
+      "unit": "a15e536ccb2f19f5c0ada5feea1782114c5a0f527761685b8caf6d94e43447b8",
+      "revision": "88ee469cd48d0f8fc6620e860aa771c18eefc61fea29c4536c347624c8636588",
+      "reference_answer": "5,750",
+      "answer": "5,750",
+      "gold": "5750",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "568f039b-5753-4e91-b3aa-17cbcbe9b259/0/0",
+      "unit": "e9c65ad6f4c3b7368bb7436835f23817b26b949dec14dc45de4abbfb071e8264",
+      "revision": "43841e0e9ed55d4a3886a053efb2e04ae38e7beb76a6ce741659553aa3836599",
+      "reference_answer": "-35",
+      "answer": "-35",
+      "gold": "-35",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "568f039b-5753-4e91-b3aa-17cbcbe9b259/0/1",
+      "unit": "e9c65ad6f4c3b7368bb7436835f23817b26b949dec14dc45de4abbfb071e8264",
+      "revision": "43841e0e9ed55d4a3886a053efb2e04ae38e7beb76a6ce741659553aa3836599",
+      "reference_answer": "276",
+      "answer": "276",
+      "gold": "276",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "568f039b-5753-4e91-b3aa-17cbcbe9b259/1/0",
+      "unit": "e9c65ad6f4c3b7368bb7436835f23817b26b949dec14dc45de4abbfb071e8264",
+      "revision": "2711a2bdcb10119a387209fc3d17f334bd69e1b5be37e4e004c1eb3d2526d90b",
+      "reference_answer": "-36",
+      "answer": "-36",
+      "gold": "-36",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          4,
+          1
+        ],
+        "old": "6",
+        "new": "5",
+        "replacements": 1,
+        "steps": [
+          "(5)-41"
+        ],
+        "answer": "-36"
+      }
+    },
+    {
+      "id": "568f039b-5753-4e91-b3aa-17cbcbe9b259/1/1",
+      "unit": "e9c65ad6f4c3b7368bb7436835f23817b26b949dec14dc45de4abbfb071e8264",
+      "revision": "2711a2bdcb10119a387209fc3d17f334bd69e1b5be37e4e004c1eb3d2526d90b",
+      "reference_answer": "276",
+      "answer": "276",
+      "gold": "276",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "f4abaf73-faa0-430f-8a7c-c499b84550bf/0/0",
+      "unit": "ef7c75ddf4bf7876d8fdc58e0de486aff2f76044766d1e9b13ac2a79ee58782e",
+      "revision": "dcdee16d71b29bd1b31699a5d021f8c74f7c023378867c0b4dfdcd104d13d1e3",
+      "reference_answer": "4071",
+      "answer": "4071",
+      "gold": "4071",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "f4abaf73-faa0-430f-8a7c-c499b84550bf/0/1",
+      "unit": "ef7c75ddf4bf7876d8fdc58e0de486aff2f76044766d1e9b13ac2a79ee58782e",
+      "revision": "dcdee16d71b29bd1b31699a5d021f8c74f7c023378867c0b4dfdcd104d13d1e3",
+      "reference_answer": "$1,769.4",
+      "answer": "$1,769.4",
+      "gold": "1769.4",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "f4abaf73-faa0-430f-8a7c-c499b84550bf/1/0",
+      "unit": "ef7c75ddf4bf7876d8fdc58e0de486aff2f76044766d1e9b13ac2a79ee58782e",
+      "revision": "d951c44c415bac83fba50e08ae650fedc07bfbe1dd8e13ae4632832e0eb4d7b6",
+      "reference_answer": "4144.5",
+      "answer": "4144.5",
+      "gold": "4144.5",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          5,
+          1
+        ],
+        "old": "2450.8",
+        "new": "2524.3",
+        "replacements": 1,
+        "steps": [
+          "(2524.3) + 1620.2"
+        ],
+        "answer": "4144.5"
+      }
+    },
+    {
+      "id": "f4abaf73-faa0-430f-8a7c-c499b84550bf/1/1",
+      "unit": "ef7c75ddf4bf7876d8fdc58e0de486aff2f76044766d1e9b13ac2a79ee58782e",
+      "revision": "d951c44c415bac83fba50e08ae650fedc07bfbe1dd8e13ae4632832e0eb4d7b6",
+      "reference_answer": "$1,769.4",
+      "answer": "$1,769.4",
+      "gold": "1769.4",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "20092aeb-d39f-4b50-b927-0602b8a95c08/0/0",
+      "unit": "78ba6aea4640be32814da991341c5f77f816a6b3b6be02d39b68f05d9b8399c4",
+      "revision": "444331f5dc5ec983a4d8f0bbbd69cb45078315e42fdede807f7e4fe41b29ba01",
+      "reference_answer": "29.16666666666667",
+      "answer": "29.16666666666667",
+      "gold": "29.16666666666667",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "20092aeb-d39f-4b50-b927-0602b8a95c08/0/1",
+      "unit": "78ba6aea4640be32814da991341c5f77f816a6b3b6be02d39b68f05d9b8399c4",
+      "revision": "444331f5dc5ec983a4d8f0bbbd69cb45078315e42fdede807f7e4fe41b29ba01",
+      "reference_answer": "1,212.9",
+      "answer": "1,212.9",
+      "gold": "1212.9",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "20092aeb-d39f-4b50-b927-0602b8a95c08/1/0",
+      "unit": "78ba6aea4640be32814da991341c5f77f816a6b3b6be02d39b68f05d9b8399c4",
+      "revision": "3f53f1b373d5e4456776869bd1a9e538864b11b3265d0ae95e00a67b44465b59",
+      "reference_answer": "34.78260869565217",
+      "answer": "34.78260869565217",
+      "gold": "34.78260869565217",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          3,
+          2
+        ],
+        "old": "2.4",
+        "new": "2.3",
+        "replacements": 2,
+        "steps": [
+          "((3.1-(2.3))/(2.3)) * 100"
+        ],
+        "answer": "34.78260869565217"
+      }
+    },
+    {
+      "id": "20092aeb-d39f-4b50-b927-0602b8a95c08/1/1",
+      "unit": "78ba6aea4640be32814da991341c5f77f816a6b3b6be02d39b68f05d9b8399c4",
+      "revision": "3f53f1b373d5e4456776869bd1a9e538864b11b3265d0ae95e00a67b44465b59",
+      "reference_answer": "1,212.9",
+      "answer": "1,212.9",
+      "gold": "1212.9",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "405f18a8-803b-4f68-be49-7490b74b3697/0/0",
+      "unit": "e9aa40077d6b821efce32b21ce4c18962f49ba46a798e461f0218ef7386b1a17",
+      "revision": "37eebbc5869b0033b96931f14e99562d60dd7524b5c629130de3d0a594b3b59e",
+      "reference_answer": "115",
+      "answer": "115",
+      "gold": "115",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "405f18a8-803b-4f68-be49-7490b74b3697/0/1",
+      "unit": "e9aa40077d6b821efce32b21ce4c18962f49ba46a798e461f0218ef7386b1a17",
+      "revision": "37eebbc5869b0033b96931f14e99562d60dd7524b5c629130de3d0a594b3b59e",
+      "reference_answer": "411",
+      "answer": "411",
+      "gold": "411",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "405f18a8-803b-4f68-be49-7490b74b3697/1/0",
+      "unit": "e9aa40077d6b821efce32b21ce4c18962f49ba46a798e461f0218ef7386b1a17",
+      "revision": "e55452307d3f768f250d720deeb501c468fba3d9e10282dc041b7b19f116f6b6",
+      "reference_answer": "140",
+      "answer": "140",
+      "gold": "140",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          1,
+          2
+        ],
+        "old": "828",
+        "new": "853",
+        "replacements": 1,
+        "steps": [
+          "(853)-713"
+        ],
+        "answer": "140"
+      }
+    },
+    {
+      "id": "405f18a8-803b-4f68-be49-7490b74b3697/1/1",
+      "unit": "e9aa40077d6b821efce32b21ce4c18962f49ba46a798e461f0218ef7386b1a17",
+      "revision": "e55452307d3f768f250d720deeb501c468fba3d9e10282dc041b7b19f116f6b6",
+      "reference_answer": "411",
+      "answer": "411",
+      "gold": "411",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "07148f97-1ced-46e4-a141-5cdffe6e6528/0/0",
+      "unit": "f94292cc0779b683b7919e6e21bd0354b1afcb68ce049bd3942cbe141c9a2e8b",
+      "revision": "dadaffef8b2ec1e8235308a61352c4cf2df06e49e303dbe5f494a7fa2dd9c9cf",
+      "reference_answer": "-63.6",
+      "answer": "-63.6",
+      "gold": "-63.6",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "07148f97-1ced-46e4-a141-5cdffe6e6528/0/1",
+      "unit": "f94292cc0779b683b7919e6e21bd0354b1afcb68ce049bd3942cbe141c9a2e8b",
+      "revision": "dadaffef8b2ec1e8235308a61352c4cf2df06e49e303dbe5f494a7fa2dd9c9cf",
+      "reference_answer": "8.2",
+      "answer": "8.2",
+      "gold": "8.2",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "07148f97-1ced-46e4-a141-5cdffe6e6528/1/0",
+      "unit": "f94292cc0779b683b7919e6e21bd0354b1afcb68ce049bd3942cbe141c9a2e8b",
+      "revision": "af4f992906aa0091d8b28c1e6edf3ea5e9e2e82f86204c1909cb2c78ff96a348",
+      "reference_answer": "-62.3",
+      "answer": "-62.3",
+      "gold": "-62.3",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          1,
+          1
+        ],
+        "old": "-42.7",
+        "new": "-41.4",
+        "replacements": 1,
+        "steps": [
+          "(-41.4)-20.9"
+        ],
+        "answer": "-62.3"
+      }
+    },
+    {
+      "id": "07148f97-1ced-46e4-a141-5cdffe6e6528/1/1",
+      "unit": "f94292cc0779b683b7919e6e21bd0354b1afcb68ce049bd3942cbe141c9a2e8b",
+      "revision": "af4f992906aa0091d8b28c1e6edf3ea5e9e2e82f86204c1909cb2c78ff96a348",
+      "reference_answer": "8.2",
+      "answer": "8.2",
+      "gold": "8.2",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "5f282807-f3fe-4efd-a4ef-b88a3d580bf9/0/0",
+      "unit": "e90479854dbaa726612877662f15b70651fbf3d8f3af931ad7e6030da7f2dbe0",
+      "revision": "5f0532669a72a7d7f45d46e05455fd00484dfef5f8d5752631cd59a7837547ab",
+      "reference_answer": "9.7",
+      "answer": "9.7",
+      "gold": "9.7",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "5f282807-f3fe-4efd-a4ef-b88a3d580bf9/0/1",
+      "unit": "e90479854dbaa726612877662f15b70651fbf3d8f3af931ad7e6030da7f2dbe0",
+      "revision": "5f0532669a72a7d7f45d46e05455fd00484dfef5f8d5752631cd59a7837547ab",
+      "reference_answer": "222.2",
+      "answer": "222.2",
+      "gold": "222.2",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "5f282807-f3fe-4efd-a4ef-b88a3d580bf9/1/0",
+      "unit": "e90479854dbaa726612877662f15b70651fbf3d8f3af931ad7e6030da7f2dbe0",
+      "revision": "48cec178b6ee1aca0b31b75e252e9396f61d5af26a0ff19e238c5a85a9498916",
+      "reference_answer": "11.9",
+      "answer": "11.9",
+      "gold": "11.9",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          2,
+          2
+        ],
+        "old": "73.5",
+        "new": "71.3",
+        "replacements": 1,
+        "steps": [
+          "83.2-(71.3)"
+        ],
+        "answer": "11.9"
+      }
+    },
+    {
+      "id": "5f282807-f3fe-4efd-a4ef-b88a3d580bf9/1/1",
+      "unit": "e90479854dbaa726612877662f15b70651fbf3d8f3af931ad7e6030da7f2dbe0",
+      "revision": "48cec178b6ee1aca0b31b75e252e9396f61d5af26a0ff19e238c5a85a9498916",
+      "reference_answer": "222.2",
+      "answer": "222.2",
+      "gold": "222.2",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "8c13eea0-3bc9-44d4-9352-e8380333a791/0/0",
+      "unit": "abc68b202cfc0840bd087d0201af116bae84878f3ebf280d8ce7233364e1b004",
+      "revision": "dc25dd25d2459145dd63075be31ba2ffb835c6f420e394f68ae932ead593558b",
+      "reference_answer": "881",
+      "answer": "881",
+      "gold": "881",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "8c13eea0-3bc9-44d4-9352-e8380333a791/0/1",
+      "unit": "abc68b202cfc0840bd087d0201af116bae84878f3ebf280d8ce7233364e1b004",
+      "revision": "dc25dd25d2459145dd63075be31ba2ffb835c6f420e394f68ae932ead593558b",
+      "reference_answer": "22,230",
+      "answer": "22,230",
+      "gold": "22230",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "8c13eea0-3bc9-44d4-9352-e8380333a791/1/0",
+      "unit": "abc68b202cfc0840bd087d0201af116bae84878f3ebf280d8ce7233364e1b004",
+      "revision": "cb5feab5404e93060443435c390a761a8fc86be629c3bfa5c19f370994fc826c",
+      "reference_answer": "738",
+      "answer": "738",
+      "gold": "738",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          5,
+          2
+        ],
+        "old": "4779",
+        "new": "4922",
+        "replacements": 1,
+        "steps": [
+          "5660-(4922)"
+        ],
+        "answer": "738"
+      }
+    },
+    {
+      "id": "8c13eea0-3bc9-44d4-9352-e8380333a791/1/1",
+      "unit": "abc68b202cfc0840bd087d0201af116bae84878f3ebf280d8ce7233364e1b004",
+      "revision": "cb5feab5404e93060443435c390a761a8fc86be629c3bfa5c19f370994fc826c",
+      "reference_answer": "22,230",
+      "answer": "22,230",
+      "gold": "22230",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "e314bfab-8cd6-4bb3-b0e6-df664300c380/0/0",
+      "unit": "5a859170e34b0fb6ea990a787ee78c69a52ac2fc512642926e9d8ebd3b708702",
+      "revision": "75cee478fcd40809b8ac056cb7e58caef0946b12cca698654fe873b65a03dd88",
+      "reference_answer": "38.88451832401892",
+      "answer": "38.88451832401892",
+      "gold": "-1859",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "e314bfab-8cd6-4bb3-b0e6-df664300c380/0/1",
+      "unit": "5a859170e34b0fb6ea990a787ee78c69a52ac2fc512642926e9d8ebd3b708702",
+      "revision": "75cee478fcd40809b8ac056cb7e58caef0946b12cca698654fe873b65a03dd88",
+      "reference_answer": "(1,421)",
+      "answer": "(1,421)",
+      "gold": "-1421",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "e314bfab-8cd6-4bb3-b0e6-df664300c380/1/0",
+      "unit": "5a859170e34b0fb6ea990a787ee78c69a52ac2fc512642926e9d8ebd3b708702",
+      "revision": "feff700f8ca22ad54bc0fabaa4fce3bd7ac71ce5ee6f6a0043cedf14b2765b78",
+      "reference_answer": "38.88451832401892",
+      "answer": "38.88451832401892",
+      "gold": "-2359",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "e314bfab-8cd6-4bb3-b0e6-df664300c380/1/1",
+      "unit": "5a859170e34b0fb6ea990a787ee78c69a52ac2fc512642926e9d8ebd3b708702",
+      "revision": "feff700f8ca22ad54bc0fabaa4fce3bd7ac71ce5ee6f6a0043cedf14b2765b78",
+      "reference_answer": "(1,421)",
+      "answer": "(1,421)",
+      "gold": "-1421",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "f96cce90-9703-4b6b-9ea4-1a650ac8765a/0/0",
+      "unit": "411c21148746c2d5e629dac555e6f2673c7edfaf34f13f55350ea6cb49398126",
+      "revision": "b32bb643fb2832ce4433762e3cb74f3e9e4b2edb9e675e9d3e3579096ed706a3",
+      "reference_answer": "9.9",
+      "answer": "9.9",
+      "gold": "9.9",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "f96cce90-9703-4b6b-9ea4-1a650ac8765a/0/1",
+      "unit": "411c21148746c2d5e629dac555e6f2673c7edfaf34f13f55350ea6cb49398126",
+      "revision": "b32bb643fb2832ce4433762e3cb74f3e9e4b2edb9e675e9d3e3579096ed706a3",
+      "reference_answer": "76.16",
+      "answer": "76.16",
+      "gold": "76.16",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "f96cce90-9703-4b6b-9ea4-1a650ac8765a/1/0",
+      "unit": "411c21148746c2d5e629dac555e6f2673c7edfaf34f13f55350ea6cb49398126",
+      "revision": "7e8cf41c54ca66ef4b289387654918c9a8069e7117cd9dba596d982eec4965bf",
+      "reference_answer": "9.8",
+      "answer": "9.8",
+      "gold": "9.8",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          6,
+          2
+        ],
+        "old": "-2.3",
+        "new": "-2.2",
+        "replacements": 1,
+        "steps": [
+          "7.6-((-2.2))"
+        ],
+        "answer": "9.8"
+      }
+    },
+    {
+      "id": "f96cce90-9703-4b6b-9ea4-1a650ac8765a/1/1",
+      "unit": "411c21148746c2d5e629dac555e6f2673c7edfaf34f13f55350ea6cb49398126",
+      "revision": "7e8cf41c54ca66ef4b289387654918c9a8069e7117cd9dba596d982eec4965bf",
+      "reference_answer": "76.16",
+      "answer": "76.16",
+      "gold": "76.16",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "4cee3e03-ed30-4e2c-8718-e65ad795d4e8/0/0",
+      "unit": "b3d1b94bb2fdaff7f55e3f0ac387caa1731e275f2d606290c76f5c4512235e05",
+      "revision": "5a270daef88c231e2d85204c8078c63a3e5e94d0dbf16bce47de6bdf41b1fb4a",
+      "reference_answer": "-138187",
+      "answer": "-138187",
+      "gold": "-138187",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "4cee3e03-ed30-4e2c-8718-e65ad795d4e8/0/1",
+      "unit": "b3d1b94bb2fdaff7f55e3f0ac387caa1731e275f2d606290c76f5c4512235e05",
+      "revision": "5a270daef88c231e2d85204c8078c63a3e5e94d0dbf16bce47de6bdf41b1fb4a",
+      "reference_answer": "$54,229",
+      "answer": "$54,229",
+      "gold": "54229",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "4cee3e03-ed30-4e2c-8718-e65ad795d4e8/1/0",
+      "unit": "b3d1b94bb2fdaff7f55e3f0ac387caa1731e275f2d606290c76f5c4512235e05",
+      "revision": "6419d8cb12c14762dae9c17fa5d8387d9864b2b54ad61b5a4d38fec3c8766b3c",
+      "reference_answer": "-127356",
+      "answer": "-127356",
+      "gold": "-127356",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          2,
+          2
+        ],
+        "old": "361046",
+        "new": "350215",
+        "replacements": 1,
+        "steps": [
+          "222859-(350215)"
+        ],
+        "answer": "-127356"
+      }
+    },
+    {
+      "id": "4cee3e03-ed30-4e2c-8718-e65ad795d4e8/1/1",
+      "unit": "b3d1b94bb2fdaff7f55e3f0ac387caa1731e275f2d606290c76f5c4512235e05",
+      "revision": "6419d8cb12c14762dae9c17fa5d8387d9864b2b54ad61b5a4d38fec3c8766b3c",
+      "reference_answer": "$54,229",
+      "answer": "$54,229",
+      "gold": "54229",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "54dd0e9e-c525-4bea-8bd7-b292e9dd9be3/0/0",
+      "unit": "a66fde2d813c512a36477c7c8a7c8c4655d3d340eed5652cd1b96f52993f48b7",
+      "revision": "c202d066d3812525385947de900e66222c2d5086347a4560196bf3c766ebe864",
+      "reference_answer": "-33.33333333333333",
+      "answer": "-33.33333333333333",
+      "gold": "-33.33333333333333",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "54dd0e9e-c525-4bea-8bd7-b292e9dd9be3/0/1",
+      "unit": "a66fde2d813c512a36477c7c8a7c8c4655d3d340eed5652cd1b96f52993f48b7",
+      "revision": "c202d066d3812525385947de900e66222c2d5086347a4560196bf3c766ebe864",
+      "reference_answer": "0.3",
+      "answer": "0.3",
+      "gold": "0.3",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "54dd0e9e-c525-4bea-8bd7-b292e9dd9be3/1/0",
+      "unit": "a66fde2d813c512a36477c7c8a7c8c4655d3d340eed5652cd1b96f52993f48b7",
+      "revision": "63f542ec3dc9aa226a22508de4818b0e4b0b54cccade413466eb7f7ebcdde3f6",
+      "reference_answer": "-27.27272727272727",
+      "answer": "-27.27272727272727",
+      "gold": "-27.27272727272727",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          1,
+          2
+        ],
+        "old": "1.2",
+        "new": "1.1",
+        "replacements": 2,
+        "steps": [
+          "((0.8-(1.1))/(1.1)) * 100"
+        ],
+        "answer": "-27.27272727272727"
+      }
+    },
+    {
+      "id": "54dd0e9e-c525-4bea-8bd7-b292e9dd9be3/1/1",
+      "unit": "a66fde2d813c512a36477c7c8a7c8c4655d3d340eed5652cd1b96f52993f48b7",
+      "revision": "63f542ec3dc9aa226a22508de4818b0e4b0b54cccade413466eb7f7ebcdde3f6",
+      "reference_answer": "0.3",
+      "answer": "0.3",
+      "gold": "0.3",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "d5656a8c-6ef7-4e56-a3d4-8e3dc2bd5bed/0/0",
+      "unit": "90cc381294ef815d59a70d294bb8e3535a4acba0718121bbc5d913add0856592",
+      "revision": "518c3b7f2422311b3f7e7bfa30794adb71d6637d19ed774827e77475068aeb34",
+      "reference_answer": "-5.934035694630081",
+      "answer": "-5.934035694630081",
+      "gold": "-5.934035694630081",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "d5656a8c-6ef7-4e56-a3d4-8e3dc2bd5bed/0/1",
+      "unit": "90cc381294ef815d59a70d294bb8e3535a4acba0718121bbc5d913add0856592",
+      "revision": "518c3b7f2422311b3f7e7bfa30794adb71d6637d19ed774827e77475068aeb34",
+      "reference_answer": "137.2",
+      "answer": "137.2",
+      "gold": "137.2",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "d5656a8c-6ef7-4e56-a3d4-8e3dc2bd5bed/1/0",
+      "unit": "90cc381294ef815d59a70d294bb8e3535a4acba0718121bbc5d913add0856592",
+      "revision": "a0096007450e4e9af390a468022d0e64f0c9baf2fa4989624150a801a0c5da4a",
+      "reference_answer": "9.497043274756044",
+      "answer": "9.497043274756044",
+      "gold": "-8.673333078890119",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "d5656a8c-6ef7-4e56-a3d4-8e3dc2bd5bed/1/1",
+      "unit": "90cc381294ef815d59a70d294bb8e3535a4acba0718121bbc5d913add0856592",
+      "revision": "a0096007450e4e9af390a468022d0e64f0c9baf2fa4989624150a801a0c5da4a",
+      "reference_answer": "137.2",
+      "answer": "137.2",
+      "gold": "137.2",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "e10133f7-0579-4a1d-b41c-c12210fc7559/0/0",
+      "unit": "2dcf4c2c04f940bd1a8e175063973092f359f50100fa891a9b36f1254c7f5cad",
+      "revision": "e1aef6a60e0d34a5a6e60b89b87b8149b3b29dc7ff5be119df624ba46fb87ab7",
+      "reference_answer": "11.45251396648045",
+      "answer": "11.45251396648045",
+      "gold": "11.45251396648045",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "e10133f7-0579-4a1d-b41c-c12210fc7559/0/1",
+      "unit": "2dcf4c2c04f940bd1a8e175063973092f359f50100fa891a9b36f1254c7f5cad",
+      "revision": "e1aef6a60e0d34a5a6e60b89b87b8149b3b29dc7ff5be119df624ba46fb87ab7",
+      "reference_answer": "32.1",
+      "answer": "32.1",
+      "gold": "32.1",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "e10133f7-0579-4a1d-b41c-c12210fc7559/1/0",
+      "unit": "2dcf4c2c04f940bd1a8e175063973092f359f50100fa891a9b36f1254c7f5cad",
+      "revision": "23c3fcaf89401a03d24d99ea8802f6731eb387387da9e937e0bf4cf114fe5ee0",
+      "reference_answer": "8.130081300813008",
+      "answer": "8.130081300813008",
+      "gold": "8.130081300813008",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          3,
+          2
+        ],
+        "old": "35.8",
+        "new": "36.9",
+        "replacements": 2,
+        "steps": [
+          "((39.9-(36.9))/(36.9)) * 100"
+        ],
+        "answer": "8.130081300813008"
+      }
+    },
+    {
+      "id": "e10133f7-0579-4a1d-b41c-c12210fc7559/1/1",
+      "unit": "2dcf4c2c04f940bd1a8e175063973092f359f50100fa891a9b36f1254c7f5cad",
+      "revision": "23c3fcaf89401a03d24d99ea8802f6731eb387387da9e937e0bf4cf114fe5ee0",
+      "reference_answer": "32.1",
+      "answer": "32.1",
+      "gold": "32.1",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "c72f2f6d-3d88-406d-a482-0736ae4846b0/0/0",
+      "unit": "a64b7ccbb631d9b26c03087b989494df3a71c79247ec74a6d634248944613b65",
+      "revision": "3f8db80e3a48f5717c3bc8b6c6fa6b7ea8cddc085760396733346fd367f96b16",
+      "reference_answer": "-4.9",
+      "answer": "-4.9",
+      "gold": "-4.9",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "c72f2f6d-3d88-406d-a482-0736ae4846b0/0/1",
+      "unit": "a64b7ccbb631d9b26c03087b989494df3a71c79247ec74a6d634248944613b65",
+      "revision": "3f8db80e3a48f5717c3bc8b6c6fa6b7ea8cddc085760396733346fd367f96b16",
+      "reference_answer": "288.2",
+      "answer": "288.2",
+      "gold": "288.2",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "c72f2f6d-3d88-406d-a482-0736ae4846b0/1/0",
+      "unit": "a64b7ccbb631d9b26c03087b989494df3a71c79247ec74a6d634248944613b65",
+      "revision": "2a56c96e8b51dd0f0eddb627ed36e96f96c6b745bd201b58ca4555585ced20be",
+      "reference_answer": "-1.9",
+      "answer": "-1.9",
+      "gold": "-1.9",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          4,
+          1
+        ],
+        "old": "98.7",
+        "new": "101.7",
+        "replacements": 1,
+        "steps": [
+          "(101.7)-103.6"
+        ],
+        "answer": "-1.9"
+      }
+    },
+    {
+      "id": "c72f2f6d-3d88-406d-a482-0736ae4846b0/1/1",
+      "unit": "a64b7ccbb631d9b26c03087b989494df3a71c79247ec74a6d634248944613b65",
+      "revision": "2a56c96e8b51dd0f0eddb627ed36e96f96c6b745bd201b58ca4555585ced20be",
+      "reference_answer": "288.2",
+      "answer": "288.2",
+      "gold": "288.2",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "4608c69d-d134-4d16-b639-731f5d3b03cd/0/0",
+      "unit": "0e933249b98b611f058ab2b1ffa4154ba019a1d93d5efebe5abc083fa3b505ba",
+      "revision": "3a9213a17623d075ecf7b526f1601e472f4697d9f64315e36a3a5e9a578d8d7e",
+      "reference_answer": "-596",
+      "answer": "-596",
+      "gold": "-596",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "4608c69d-d134-4d16-b639-731f5d3b03cd/0/1",
+      "unit": "0e933249b98b611f058ab2b1ffa4154ba019a1d93d5efebe5abc083fa3b505ba",
+      "revision": "3a9213a17623d075ecf7b526f1601e472f4697d9f64315e36a3a5e9a578d8d7e",
+      "reference_answer": "$4,676",
+      "answer": "$4,676",
+      "gold": "4676",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "4608c69d-d134-4d16-b639-731f5d3b03cd/1/0",
+      "unit": "0e933249b98b611f058ab2b1ffa4154ba019a1d93d5efebe5abc083fa3b505ba",
+      "revision": "a7e8ce3507758fd73e7ebcd4a364d8a6247bd8e1fdfc160e97fbf9d1ea7a448a",
+      "reference_answer": "-508",
+      "answer": "-508",
+      "gold": "-508",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          7,
+          2
+        ],
+        "old": "2918",
+        "new": "2830",
+        "replacements": 1,
+        "steps": [
+          "2322-(2830)"
+        ],
+        "answer": "-508"
+      }
+    },
+    {
+      "id": "4608c69d-d134-4d16-b639-731f5d3b03cd/1/1",
+      "unit": "0e933249b98b611f058ab2b1ffa4154ba019a1d93d5efebe5abc083fa3b505ba",
+      "revision": "a7e8ce3507758fd73e7ebcd4a364d8a6247bd8e1fdfc160e97fbf9d1ea7a448a",
+      "reference_answer": "$4,676",
+      "answer": "$4,676",
+      "gold": "4676",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "22ea63c7-2e41-48d8-8133-1fd9acebbb5b/0/0",
+      "unit": "4c93a3635016f6ab00978c21600134c2b1492aedc695c9e1c46d31d0a12175b8",
+      "revision": "35cd2e480cd58be564121fdf1c7f327ef79aa9e4e2434e614450433e057446a7",
+      "reference_answer": "0.5323396326856534",
+      "answer": "0.5323396326856534",
+      "gold": "0.5323396326856534",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "22ea63c7-2e41-48d8-8133-1fd9acebbb5b/0/1",
+      "unit": "4c93a3635016f6ab00978c21600134c2b1492aedc695c9e1c46d31d0a12175b8",
+      "revision": "35cd2e480cd58be564121fdf1c7f327ef79aa9e4e2434e614450433e057446a7",
+      "reference_answer": "(18)",
+      "answer": "(18)",
+      "gold": "-18",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "22ea63c7-2e41-48d8-8133-1fd9acebbb5b/1/0",
+      "unit": "4c93a3635016f6ab00978c21600134c2b1492aedc695c9e1c46d31d0a12175b8",
+      "revision": "4d2e341614e627322eda54cca17e074e64e7413d9632d1cf23a04f18935c8031",
+      "reference_answer": "3.649835345773875",
+      "answer": "3.649835345773875",
+      "gold": "3.649835345773875",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          3,
+          1
+        ],
+        "old": "3757",
+        "new": "3644",
+        "replacements": 2,
+        "steps": [
+          "((3777-(3644))/(3644)) * 100"
+        ],
+        "answer": "3.649835345773875"
+      }
+    },
+    {
+      "id": "22ea63c7-2e41-48d8-8133-1fd9acebbb5b/1/1",
+      "unit": "4c93a3635016f6ab00978c21600134c2b1492aedc695c9e1c46d31d0a12175b8",
+      "revision": "4d2e341614e627322eda54cca17e074e64e7413d9632d1cf23a04f18935c8031",
+      "reference_answer": "(18)",
+      "answer": "(18)",
+      "gold": "-18",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "d374633d-d7ff-41b7-9982-f0388c3d0323/0/0",
+      "unit": "1c5016190c8e735ad3772d16d09efcb1d73c25570021976b404a1c267637febd",
+      "revision": "dc5d0650a65fccd001fe71a71fcb90e5b2e9cd2d8f98b30d465f54708bf13ff4",
+      "reference_answer": "53.07971014492754",
+      "answer": "53.07971014492754",
+      "gold": "53.07971014492754",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "d374633d-d7ff-41b7-9982-f0388c3d0323/0/1",
+      "unit": "1c5016190c8e735ad3772d16d09efcb1d73c25570021976b404a1c267637febd",
+      "revision": "dc5d0650a65fccd001fe71a71fcb90e5b2e9cd2d8f98b30d465f54708bf13ff4",
+      "reference_answer": "34%",
+      "answer": "34%",
+      "gold": "34",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "d374633d-d7ff-41b7-9982-f0388c3d0323/1/0",
+      "unit": "1c5016190c8e735ad3772d16d09efcb1d73c25570021976b404a1c267637febd",
+      "revision": "6d65cffe85f73151793f5c1a0b70b07ab1c82dc38a6dc35adc1c686078e4ee82",
+      "reference_answer": "48.63676341248901",
+      "answer": "48.63676341248901",
+      "gold": "48.63676341248901",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          4,
+          2
+        ],
+        "old": "1104",
+        "new": "1137",
+        "replacements": 2,
+        "steps": [
+          "((1690-(1137))/(1137)) * 100"
+        ],
+        "answer": "48.63676341248901"
+      }
+    },
+    {
+      "id": "d374633d-d7ff-41b7-9982-f0388c3d0323/1/1",
+      "unit": "1c5016190c8e735ad3772d16d09efcb1d73c25570021976b404a1c267637febd",
+      "revision": "6d65cffe85f73151793f5c1a0b70b07ab1c82dc38a6dc35adc1c686078e4ee82",
+      "reference_answer": "34%",
+      "answer": "34%",
+      "gold": "34",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "9fa0bb46-4243-4629-81c2-3ba6e549fee0/0/0",
+      "unit": "d0deb9060e3ce724bdddd83372eab8d125bc1fdbbc3051d4e7065c357640d752",
+      "revision": "0b65cec24ed30af4127edf0477e721caa59e9940a084b3f9314c7fcfbe34603e",
+      "reference_answer": "2.9",
+      "answer": "2.9",
+      "gold": "2.9",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "9fa0bb46-4243-4629-81c2-3ba6e549fee0/0/1",
+      "unit": "d0deb9060e3ce724bdddd83372eab8d125bc1fdbbc3051d4e7065c357640d752",
+      "revision": "0b65cec24ed30af4127edf0477e721caa59e9940a084b3f9314c7fcfbe34603e",
+      "reference_answer": "390.7",
+      "answer": "390.7",
+      "gold": "390.7",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "9fa0bb46-4243-4629-81c2-3ba6e549fee0/1/0",
+      "unit": "d0deb9060e3ce724bdddd83372eab8d125bc1fdbbc3051d4e7065c357640d752",
+      "revision": "141734e14d8110f4dca4054e5a262c801feebcfcf9e71854b9ee0ea2569491b0",
+      "reference_answer": "2.8",
+      "answer": "2.8",
+      "gold": "2.8",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          1,
+          1
+        ],
+        "old": "3.7",
+        "new": "3.6",
+        "replacements": 1,
+        "steps": [
+          "(3.6)-0.8"
+        ],
+        "answer": "2.8"
+      }
+    },
+    {
+      "id": "9fa0bb46-4243-4629-81c2-3ba6e549fee0/1/1",
+      "unit": "d0deb9060e3ce724bdddd83372eab8d125bc1fdbbc3051d4e7065c357640d752",
+      "revision": "141734e14d8110f4dca4054e5a262c801feebcfcf9e71854b9ee0ea2569491b0",
+      "reference_answer": "390.7",
+      "answer": "390.7",
+      "gold": "390.7",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "f2f39c26-9c31-4b39-b9c1-d5b4508736d6/0/0",
+      "unit": "f0fb9eb8205051f7696a92a46added7d97deeffb68eb73b89ce6d7027ace46e5",
+      "revision": "2aa8ac2d6e20d446f693f3660466ffa625cd930305c38d446a8cb8516e3cb58a",
+      "reference_answer": "0.76",
+      "answer": "0.76",
+      "gold": "0.76",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "f2f39c26-9c31-4b39-b9c1-d5b4508736d6/0/1",
+      "unit": "f0fb9eb8205051f7696a92a46added7d97deeffb68eb73b89ce6d7027ace46e5",
+      "revision": "2aa8ac2d6e20d446f693f3660466ffa625cd930305c38d446a8cb8516e3cb58a",
+      "reference_answer": "262",
+      "answer": "262",
+      "gold": "262",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "f2f39c26-9c31-4b39-b9c1-d5b4508736d6/1/0",
+      "unit": "f0fb9eb8205051f7696a92a46added7d97deeffb68eb73b89ce6d7027ace46e5",
+      "revision": "87c2a2d2dbc973037e6aeec12ba86380aa697cd0569ced4275c735f28140adac",
+      "reference_answer": "2.73",
+      "answer": "2.73",
+      "gold": "2.73",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          3,
+          2
+        ],
+        "old": "65.53",
+        "new": "67.50",
+        "replacements": 1,
+        "steps": [
+          "(67.50)-64.77"
+        ],
+        "answer": "2.73"
+      }
+    },
+    {
+      "id": "f2f39c26-9c31-4b39-b9c1-d5b4508736d6/1/1",
+      "unit": "f0fb9eb8205051f7696a92a46added7d97deeffb68eb73b89ce6d7027ace46e5",
+      "revision": "87c2a2d2dbc973037e6aeec12ba86380aa697cd0569ced4275c735f28140adac",
+      "reference_answer": "262",
+      "answer": "262",
+      "gold": "262",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "9df4e7cf-9a10-40e2-b52e-9278948fce53/0/0",
+      "unit": "8d604ce567491abfd14bf67ebff2d11981cf58be1f02ae2ca286dfa278e7d69f",
+      "revision": "88362ac9a6a33a1cd05be5dbe3e73a7eec963093f3c619243278c2bb15a81055",
+      "reference_answer": "4313",
+      "answer": "4313",
+      "gold": "4313",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "9df4e7cf-9a10-40e2-b52e-9278948fce53/0/1",
+      "unit": "8d604ce567491abfd14bf67ebff2d11981cf58be1f02ae2ca286dfa278e7d69f",
+      "revision": "88362ac9a6a33a1cd05be5dbe3e73a7eec963093f3c619243278c2bb15a81055",
+      "reference_answer": "3,297",
+      "answer": "3,297",
+      "gold": "3297",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "9df4e7cf-9a10-40e2-b52e-9278948fce53/1/0",
+      "unit": "8d604ce567491abfd14bf67ebff2d11981cf58be1f02ae2ca286dfa278e7d69f",
+      "revision": "96ca10e972ded6cae51a29c6b5c89c0e4ef72c95c5c33d9bd83c12b3f2da6ece",
+      "reference_answer": "4372",
+      "answer": "4372",
+      "gold": "4372",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          3,
+          2
+        ],
+        "old": "1975",
+        "new": "2034",
+        "replacements": 1,
+        "steps": [
+          "2338 + (2034)"
+        ],
+        "answer": "4372"
+      }
+    },
+    {
+      "id": "9df4e7cf-9a10-40e2-b52e-9278948fce53/1/1",
+      "unit": "8d604ce567491abfd14bf67ebff2d11981cf58be1f02ae2ca286dfa278e7d69f",
+      "revision": "96ca10e972ded6cae51a29c6b5c89c0e4ef72c95c5c33d9bd83c12b3f2da6ece",
+      "reference_answer": "3,297",
+      "answer": "3,297",
+      "gold": "3297",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "5f289981-f13d-4160-8879-c81dc0b7381e/0/0",
+      "unit": "764a889c2f82f21e609ea95ebf8b999c8f46f02e0831697cd279e964729a6a25",
+      "revision": "65bd69182356c72b767547a4d313f25f7dd773874b0217f068503c0f41a44882",
+      "reference_answer": "6.052141527001862",
+      "answer": "6.052141527001862",
+      "gold": "6.052141527001862",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "5f289981-f13d-4160-8879-c81dc0b7381e/0/1",
+      "unit": "764a889c2f82f21e609ea95ebf8b999c8f46f02e0831697cd279e964729a6a25",
+      "revision": "65bd69182356c72b767547a4d313f25f7dd773874b0217f068503c0f41a44882",
+      "reference_answer": "(3,192)",
+      "answer": "(3,192)",
+      "gold": "-3192",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "5f289981-f13d-4160-8879-c81dc0b7381e/1/0",
+      "unit": "764a889c2f82f21e609ea95ebf8b999c8f46f02e0831697cd279e964729a6a25",
+      "revision": "22c10466bfdc8ed2e6bb8827739a25925faf8a74d34ce19a91feae5e3fc1adf1",
+      "reference_answer": "2.96045197740113",
+      "answer": "2.96045197740113",
+      "gold": "2.96045197740113",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          7,
+          2
+        ],
+        "old": "4296",
+        "new": "4425",
+        "replacements": 2,
+        "steps": [
+          "((4556-(4425))/(4425)) * 100"
+        ],
+        "answer": "2.96045197740113"
+      }
+    },
+    {
+      "id": "5f289981-f13d-4160-8879-c81dc0b7381e/1/1",
+      "unit": "764a889c2f82f21e609ea95ebf8b999c8f46f02e0831697cd279e964729a6a25",
+      "revision": "22c10466bfdc8ed2e6bb8827739a25925faf8a74d34ce19a91feae5e3fc1adf1",
+      "reference_answer": "(3,192)",
+      "answer": "(3,192)",
+      "gold": "-3192",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "90f9af10-77ac-441c-a53d-3167c15ad61b/0/0",
+      "unit": "710fdc9d8d201d1bdd6f643a3101fb33a9edd42b6e2d1f6dca7033b5e81b6937",
+      "revision": "a048712172268a8d60f5b07f298524487701507ff0f5cc9bd205a0886fd3f208",
+      "reference_answer": "-70.03902731912339",
+      "answer": "-70.03902731912339",
+      "gold": "8995",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "90f9af10-77ac-441c-a53d-3167c15ad61b/0/1",
+      "unit": "710fdc9d8d201d1bdd6f643a3101fb33a9edd42b6e2d1f6dca7033b5e81b6937",
+      "revision": "a048712172268a8d60f5b07f298524487701507ff0f5cc9bd205a0886fd3f208",
+      "reference_answer": "(5,549)",
+      "answer": "(5,549)",
+      "gold": "-5549",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "90f9af10-77ac-441c-a53d-3167c15ad61b/1/0",
+      "unit": "710fdc9d8d201d1bdd6f643a3101fb33a9edd42b6e2d1f6dca7033b5e81b6937",
+      "revision": "0b8c69d5868c6360d12656ece49ffaa3d20d203d6585b704e4682c3db85bd1b3",
+      "reference_answer": "-75.30176415970288",
+      "answer": "-75.30176415970288",
+      "gold": "8895",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "90f9af10-77ac-441c-a53d-3167c15ad61b/1/1",
+      "unit": "710fdc9d8d201d1bdd6f643a3101fb33a9edd42b6e2d1f6dca7033b5e81b6937",
+      "revision": "0b8c69d5868c6360d12656ece49ffaa3d20d203d6585b704e4682c3db85bd1b3",
+      "reference_answer": "(5,549)",
+      "answer": "(5,549)",
+      "gold": "-5549",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "d547e798-a829-4b95-af68-e50705558993/0/0",
+      "unit": "aef2fe7ad56fef0ece1817ca8ebf11dc0a83ece3537a0f9e6eeefbc4918f8d86",
+      "revision": "7809c44e3792f7b1134c6ffe58a5ae5653327212e7d960b834f0a0e7beddafab",
+      "reference_answer": "-7.159611898923126",
+      "answer": "-7.159611898923126",
+      "gold": "77718",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "d547e798-a829-4b95-af68-e50705558993/0/1",
+      "unit": "aef2fe7ad56fef0ece1817ca8ebf11dc0a83ece3537a0f9e6eeefbc4918f8d86",
+      "revision": "7809c44e3792f7b1134c6ffe58a5ae5653327212e7d960b834f0a0e7beddafab",
+      "reference_answer": "7,768",
+      "answer": "7,768",
+      "gold": "7768",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "d547e798-a829-4b95-af68-e50705558993/1/0",
+      "unit": "aef2fe7ad56fef0ece1817ca8ebf11dc0a83ece3537a0f9e6eeefbc4918f8d86",
+      "revision": "bc5b08c1a1207b2657765f3da8fbee0a543c436d0ab56ae8f1d985f87a6167c7",
+      "reference_answer": "-4.038404306251051",
+      "answer": "-4.038404306251051",
+      "gold": "78843.5",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "d547e798-a829-4b95-af68-e50705558993/1/1",
+      "unit": "aef2fe7ad56fef0ece1817ca8ebf11dc0a83ece3537a0f9e6eeefbc4918f8d86",
+      "revision": "bc5b08c1a1207b2657765f3da8fbee0a543c436d0ab56ae8f1d985f87a6167c7",
+      "reference_answer": "7,768",
+      "answer": "7,768",
+      "gold": "7768",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "ab50c5ce-cf88-45c7-acc8-2b73faa97d99/0/0",
+      "unit": "7bca5bcc2984e91814b48ec040e8fc5cac5c30a5ca4de5ac7f20f441a426a3dc",
+      "revision": "42f512c48d554c72ddec0e8c0543e17dfef3efcd093ac288f05ecf537c1b53f4",
+      "reference_answer": "93.8",
+      "answer": "93.8",
+      "gold": "93.8",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "ab50c5ce-cf88-45c7-acc8-2b73faa97d99/0/1",
+      "unit": "7bca5bcc2984e91814b48ec040e8fc5cac5c30a5ca4de5ac7f20f441a426a3dc",
+      "revision": "42f512c48d554c72ddec0e8c0543e17dfef3efcd093ac288f05ecf537c1b53f4",
+      "reference_answer": "-233.9",
+      "answer": "-233.9",
+      "gold": "-233.9",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "ab50c5ce-cf88-45c7-acc8-2b73faa97d99/1/0",
+      "unit": "7bca5bcc2984e91814b48ec040e8fc5cac5c30a5ca4de5ac7f20f441a426a3dc",
+      "revision": "4917718aa3e7ea13ddcbf4e92ccdd9eeeff676db5cf010d7ea17f1de9aa1ad4f",
+      "reference_answer": "123.8",
+      "answer": "123.8",
+      "gold": "123.8",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          2,
+          1
+        ],
+        "old": "1001.1",
+        "new": "1031.1",
+        "replacements": 1,
+        "steps": [
+          "(1031.1)-907.3"
+        ],
+        "answer": "123.8"
+      }
+    },
+    {
+      "id": "ab50c5ce-cf88-45c7-acc8-2b73faa97d99/1/1",
+      "unit": "7bca5bcc2984e91814b48ec040e8fc5cac5c30a5ca4de5ac7f20f441a426a3dc",
+      "revision": "4917718aa3e7ea13ddcbf4e92ccdd9eeeff676db5cf010d7ea17f1de9aa1ad4f",
+      "reference_answer": "-233.9",
+      "answer": "-233.9",
+      "gold": "-233.9",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "c45b4b2a-bfb7-4b05-af7c-2c0d31dbe7dd/0/0",
+      "unit": "7714d040cd9e08f7581dc41ef09776d29fee6c1075e1e04ddeee016d1e08cd0c",
+      "revision": "a5f919d1ab8291cbd105bb0aee947088931b8126f691de70eab448bf00c43cc6",
+      "reference_answer": "456",
+      "answer": "456",
+      "gold": "456",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "c45b4b2a-bfb7-4b05-af7c-2c0d31dbe7dd/0/1",
+      "unit": "7714d040cd9e08f7581dc41ef09776d29fee6c1075e1e04ddeee016d1e08cd0c",
+      "revision": "a5f919d1ab8291cbd105bb0aee947088931b8126f691de70eab448bf00c43cc6",
+      "reference_answer": "313",
+      "answer": "313",
+      "gold": "313",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "c45b4b2a-bfb7-4b05-af7c-2c0d31dbe7dd/1/0",
+      "unit": "7714d040cd9e08f7581dc41ef09776d29fee6c1075e1e04ddeee016d1e08cd0c",
+      "revision": "b14b5d7339e5f5c129cafaf9ecf9669a9aff243e85a3cb77ea6d7d2bc4d25bf9",
+      "reference_answer": "429",
+      "answer": "429",
+      "gold": "429",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          2,
+          1
+        ],
+        "old": "891",
+        "new": "918",
+        "replacements": 1,
+        "steps": [
+          "1347-(918)"
+        ],
+        "answer": "429"
+      }
+    },
+    {
+      "id": "c45b4b2a-bfb7-4b05-af7c-2c0d31dbe7dd/1/1",
+      "unit": "7714d040cd9e08f7581dc41ef09776d29fee6c1075e1e04ddeee016d1e08cd0c",
+      "revision": "b14b5d7339e5f5c129cafaf9ecf9669a9aff243e85a3cb77ea6d7d2bc4d25bf9",
+      "reference_answer": "313",
+      "answer": "313",
+      "gold": "313",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "6315382f-6dba-46d9-adc5-08a0ad6efb7a/0/0",
+      "unit": "c2910cb2d55b60ac3039a312881b3cd288bdaa189c020cb9ca085cf2bf14d2e0",
+      "revision": "38fd808b3cfd2c543c1468cf220f1498d49cf7f578a24cad04d7eb609e8c21b4",
+      "reference_answer": "80",
+      "answer": "80",
+      "gold": "80",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "6315382f-6dba-46d9-adc5-08a0ad6efb7a/0/1",
+      "unit": "c2910cb2d55b60ac3039a312881b3cd288bdaa189c020cb9ca085cf2bf14d2e0",
+      "revision": "38fd808b3cfd2c543c1468cf220f1498d49cf7f578a24cad04d7eb609e8c21b4",
+      "reference_answer": "$  16",
+      "answer": "$  16",
+      "gold": "16",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "6315382f-6dba-46d9-adc5-08a0ad6efb7a/1/0",
+      "unit": "c2910cb2d55b60ac3039a312881b3cd288bdaa189c020cb9ca085cf2bf14d2e0",
+      "revision": "9277ba83e844f4b96eb0fe11ff05327b11bdb74952ce7c43bad09267925c247b",
+      "reference_answer": "85",
+      "answer": "85",
+      "gold": "85",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          2,
+          1
+        ],
+        "old": "160",
+        "new": "165",
+        "replacements": 1,
+        "steps": [
+          "(165)-80"
+        ],
+        "answer": "85"
+      }
+    },
+    {
+      "id": "6315382f-6dba-46d9-adc5-08a0ad6efb7a/1/1",
+      "unit": "c2910cb2d55b60ac3039a312881b3cd288bdaa189c020cb9ca085cf2bf14d2e0",
+      "revision": "9277ba83e844f4b96eb0fe11ff05327b11bdb74952ce7c43bad09267925c247b",
+      "reference_answer": "$  16",
+      "answer": "$  16",
+      "gold": "16",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "c2c0704d-355b-45d8-ac15-d315be9f3c57/0/0",
+      "unit": "13fad3b1306b7e6dd74a18feb6d5829b98efd1f644eea5bd7d76869f498a53f5",
+      "revision": "bbbc81a94ac332cfdb3db83ba1cdea515dce872faccdf7cb2451511adf48d79b",
+      "reference_answer": "4558",
+      "answer": "4558",
+      "gold": "4558",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "c2c0704d-355b-45d8-ac15-d315be9f3c57/0/1",
+      "unit": "13fad3b1306b7e6dd74a18feb6d5829b98efd1f644eea5bd7d76869f498a53f5",
+      "revision": "bbbc81a94ac332cfdb3db83ba1cdea515dce872faccdf7cb2451511adf48d79b",
+      "reference_answer": "23,524",
+      "answer": "23,524",
+      "gold": "23524",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "c2c0704d-355b-45d8-ac15-d315be9f3c57/1/0",
+      "unit": "13fad3b1306b7e6dd74a18feb6d5829b98efd1f644eea5bd7d76869f498a53f5",
+      "revision": "82808fe4eb5f33a6b766a6a5a0c73408eb2d0fc6a69a49b83f00b51a3235079e",
+      "reference_answer": "4796",
+      "answer": "3845",
+      "gold": "3845",
+      "correct": true,
+      "fresh_correct": false,
+      "reuse": {
+        "cell": [
+          3,
+          1
+        ],
+        "old": "23762",
+        "new": "24475",
+        "replacements": 1,
+        "steps": [
+          "28320-(24475)"
+        ],
+        "answer": "3845"
+      }
+    },
+    {
+      "id": "c2c0704d-355b-45d8-ac15-d315be9f3c57/1/1",
+      "unit": "13fad3b1306b7e6dd74a18feb6d5829b98efd1f644eea5bd7d76869f498a53f5",
+      "revision": "82808fe4eb5f33a6b766a6a5a0c73408eb2d0fc6a69a49b83f00b51a3235079e",
+      "reference_answer": "23,524",
+      "answer": "23,524",
+      "gold": "23524",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "8414474d-b00d-4231-8973-9c76f29d3e1c/0/0",
+      "unit": "44b5f4b6dea6fa158f77afc6e21f74c2f415f37f9958d932a0634fccdb871618",
+      "revision": "ba3da561d7fd71659fc1456602fcbc13a1fed7733dd068c5f177df032627abe5",
+      "reference_answer": "-5260",
+      "answer": "-5260",
+      "gold": "-5260",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "8414474d-b00d-4231-8973-9c76f29d3e1c/0/1",
+      "unit": "44b5f4b6dea6fa158f77afc6e21f74c2f415f37f9958d932a0634fccdb871618",
+      "revision": "ba3da561d7fd71659fc1456602fcbc13a1fed7733dd068c5f177df032627abe5",
+      "reference_answer": "(75,986)",
+      "answer": "(75,986)",
+      "gold": "-75986",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "8414474d-b00d-4231-8973-9c76f29d3e1c/1/0",
+      "unit": "44b5f4b6dea6fa158f77afc6e21f74c2f415f37f9958d932a0634fccdb871618",
+      "revision": "a3572e7f7f8264fcdddcaa444e99cff2516743518f39be7a98995e9df2d11af0",
+      "reference_answer": "-4967",
+      "answer": "-4967",
+      "gold": "-4967",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          3,
+          2
+        ],
+        "old": "9778",
+        "new": "9485",
+        "replacements": 1,
+        "steps": [
+          "4518-(9485)"
+        ],
+        "answer": "-4967"
+      }
+    },
+    {
+      "id": "8414474d-b00d-4231-8973-9c76f29d3e1c/1/1",
+      "unit": "44b5f4b6dea6fa158f77afc6e21f74c2f415f37f9958d932a0634fccdb871618",
+      "revision": "a3572e7f7f8264fcdddcaa444e99cff2516743518f39be7a98995e9df2d11af0",
+      "reference_answer": "(75,986)",
+      "answer": "(75,986)",
+      "gold": "-75986",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "639b5703-5b0a-4089-a94c-29ef5f406a23/0/0",
+      "unit": "ffa62c197e1a0400dcdf394cb2d667a28bcce29f1edb27a0635186e0f2eeac32",
+      "revision": "0a844e7a85d17e07c2237c83aaa728fe36b5d59914abe20774b342a26f14cc79",
+      "reference_answer": "45947",
+      "answer": "45947",
+      "gold": "45947",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "639b5703-5b0a-4089-a94c-29ef5f406a23/0/1",
+      "unit": "ffa62c197e1a0400dcdf394cb2d667a28bcce29f1edb27a0635186e0f2eeac32",
+      "revision": "0a844e7a85d17e07c2237c83aaa728fe36b5d59914abe20774b342a26f14cc79",
+      "reference_answer": "120,496",
+      "answer": "120,496",
+      "gold": "120496",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "639b5703-5b0a-4089-a94c-29ef5f406a23/1/0",
+      "unit": "ffa62c197e1a0400dcdf394cb2d667a28bcce29f1edb27a0635186e0f2eeac32",
+      "revision": "767931c6195554c653fdca5d15b09c0b936be54dfe037894649a7bf5f2b3f0f0",
+      "reference_answer": "65783",
+      "answer": "65783",
+      "gold": "65783",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          4,
+          1
+        ],
+        "old": "661214",
+        "new": "681050",
+        "replacements": 1,
+        "steps": [
+          "(681050)-615267"
+        ],
+        "answer": "65783"
+      }
+    },
+    {
+      "id": "639b5703-5b0a-4089-a94c-29ef5f406a23/1/1",
+      "unit": "ffa62c197e1a0400dcdf394cb2d667a28bcce29f1edb27a0635186e0f2eeac32",
+      "revision": "767931c6195554c653fdca5d15b09c0b936be54dfe037894649a7bf5f2b3f0f0",
+      "reference_answer": "120,496",
+      "answer": "120,496",
+      "gold": "120496",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "03613059-6978-437c-ba63-bd30acaf1440/0/0",
+      "unit": "a269f3edc3e355a9d465a1d1dd1879b55788ab05791d8d965093b60b96985623",
+      "revision": "64c951b543376211e374a523627048630f837128e6008f606d6f30252318ab9c",
+      "reference_answer": "104",
+      "answer": "104",
+      "gold": "104",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "03613059-6978-437c-ba63-bd30acaf1440/0/1",
+      "unit": "a269f3edc3e355a9d465a1d1dd1879b55788ab05791d8d965093b60b96985623",
+      "revision": "64c951b543376211e374a523627048630f837128e6008f606d6f30252318ab9c",
+      "reference_answer": "(16)",
+      "answer": "(16)",
+      "gold": "-16",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "03613059-6978-437c-ba63-bd30acaf1440/1/0",
+      "unit": "a269f3edc3e355a9d465a1d1dd1879b55788ab05791d8d965093b60b96985623",
+      "revision": "69fe73a97eed690c7ee0c9f7e56284c113cfa4baf40ed5483f021433199be34f",
+      "reference_answer": "146",
+      "answer": "146",
+      "gold": "146",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          1,
+          1
+        ],
+        "old": "1396",
+        "new": "1438",
+        "replacements": 1,
+        "steps": [
+          "(1438)-1292"
+        ],
+        "answer": "146"
+      }
+    },
+    {
+      "id": "03613059-6978-437c-ba63-bd30acaf1440/1/1",
+      "unit": "a269f3edc3e355a9d465a1d1dd1879b55788ab05791d8d965093b60b96985623",
+      "revision": "69fe73a97eed690c7ee0c9f7e56284c113cfa4baf40ed5483f021433199be34f",
+      "reference_answer": "(16)",
+      "answer": "(16)",
+      "gold": "-16",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "565fb688-b453-46ce-ba8f-bfe2375a80d8/0/0",
+      "unit": "cffb740bf981a1695718f5129929bb63a1c01915300b0fafe1c13b336c878f52",
+      "revision": "2de26dbab1cb427507fffc1fa455c8c6db52136d2068ca26bc2618f1cfd2a06a",
+      "reference_answer": "-99",
+      "answer": "-99",
+      "gold": "1861.5",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "565fb688-b453-46ce-ba8f-bfe2375a80d8/0/1",
+      "unit": "cffb740bf981a1695718f5129929bb63a1c01915300b0fafe1c13b336c878f52",
+      "revision": "2de26dbab1cb427507fffc1fa455c8c6db52136d2068ca26bc2618f1cfd2a06a",
+      "reference_answer": "$ 4,489",
+      "answer": "$ 4,489",
+      "gold": "4489",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "565fb688-b453-46ce-ba8f-bfe2375a80d8/1/0",
+      "unit": "cffb740bf981a1695718f5129929bb63a1c01915300b0fafe1c13b336c878f52",
+      "revision": "5be124570a93377827cb3f47bb9233add9efd216245a9779772dc952fc879d37",
+      "reference_answer": "-45",
+      "answer": "-45",
+      "gold": "1888.5",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "565fb688-b453-46ce-ba8f-bfe2375a80d8/1/1",
+      "unit": "cffb740bf981a1695718f5129929bb63a1c01915300b0fafe1c13b336c878f52",
+      "revision": "5be124570a93377827cb3f47bb9233add9efd216245a9779772dc952fc879d37",
+      "reference_answer": "$ 4,489",
+      "answer": "$ 4,489",
+      "gold": "4489",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "475616e0-6449-444e-8087-f9afc6da36be/0/0",
+      "unit": "cc85457830c105831944bada620cdd45bb82528f5250dc782487c449b34710a4",
+      "revision": "6ce992acd64759cf21b14c6c52f1b128db662cf72759a5afd579b47306f004de",
+      "reference_answer": "116.4383561643836",
+      "answer": "116.4383561643836",
+      "gold": "35.4696507290607",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "475616e0-6449-444e-8087-f9afc6da36be/0/1",
+      "unit": "cc85457830c105831944bada620cdd45bb82528f5250dc782487c449b34710a4",
+      "revision": "6ce992acd64759cf21b14c6c52f1b128db662cf72759a5afd579b47306f004de",
+      "reference_answer": "$10,045",
+      "answer": "$10,045",
+      "gold": "10045",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "475616e0-6449-444e-8087-f9afc6da36be/1/0",
+      "unit": "cc85457830c105831944bada620cdd45bb82528f5250dc782487c449b34710a4",
+      "revision": "18d093576c32f27052d276ae48e9e5b8b4f376ad7659224cce61479543beaf73",
+      "reference_answer": "100",
+      "answer": "100",
+      "gold": "34.41844693116311",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "475616e0-6449-444e-8087-f9afc6da36be/1/1",
+      "unit": "cc85457830c105831944bada620cdd45bb82528f5250dc782487c449b34710a4",
+      "revision": "18d093576c32f27052d276ae48e9e5b8b4f376ad7659224cce61479543beaf73",
+      "reference_answer": "$10,045",
+      "answer": "$10,045",
+      "gold": "10045",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "fb2036af-5359-4b80-975f-3604f1ad67d5/0/0",
+      "unit": "aa1e3eee2906c3b26c8ef0352ffe4f0008baed08a790963f933272d735b3cfbc",
+      "revision": "12f8da608d1a36a8b3e228388000b7fc3ee15db315deef63c3484e2878e85768",
+      "reference_answer": "16.95607763023493",
+      "answer": "16.95607763023493",
+      "gold": "15.53062985332183",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "fb2036af-5359-4b80-975f-3604f1ad67d5/0/1",
+      "unit": "aa1e3eee2906c3b26c8ef0352ffe4f0008baed08a790963f933272d735b3cfbc",
+      "revision": "12f8da608d1a36a8b3e228388000b7fc3ee15db315deef63c3484e2878e85768",
+      "reference_answer": "28.9",
+      "answer": "28.9",
+      "gold": "28.9",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "fb2036af-5359-4b80-975f-3604f1ad67d5/1/0",
+      "unit": "aa1e3eee2906c3b26c8ef0352ffe4f0008baed08a790963f933272d735b3cfbc",
+      "revision": "823765672965158c2635fe8507cd34d37b0fd4c742a01c8958e08ed6cf961e17",
+      "reference_answer": "62.7",
+      "answer": "62.7",
+      "gold": "12.90035587188612",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "fb2036af-5359-4b80-975f-3604f1ad67d5/1/1",
+      "unit": "aa1e3eee2906c3b26c8ef0352ffe4f0008baed08a790963f933272d735b3cfbc",
+      "revision": "823765672965158c2635fe8507cd34d37b0fd4c742a01c8958e08ed6cf961e17",
+      "reference_answer": "28.9",
+      "answer": "28.9",
+      "gold": "28.9",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "edfd8e56-88a7-402a-bd78-b867bf509fa8/0/0",
+      "unit": "59b60cb64ce09b6ced721c821ea86b7085a40a37d26e3c4c12d2a731eb166e1b",
+      "revision": "86ff190ee4c2ef91343f16bbbd376ae04605be40972990bfb28f6783f508573c",
+      "reference_answer": "-21.52173913043478",
+      "answer": "-21.52173913043478",
+      "gold": "-21.52173913043478",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "edfd8e56-88a7-402a-bd78-b867bf509fa8/0/1",
+      "unit": "59b60cb64ce09b6ced721c821ea86b7085a40a37d26e3c4c12d2a731eb166e1b",
+      "revision": "86ff190ee4c2ef91343f16bbbd376ae04605be40972990bfb28f6783f508573c",
+      "reference_answer": "47",
+      "answer": "47",
+      "gold": "47",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "edfd8e56-88a7-402a-bd78-b867bf509fa8/1/0",
+      "unit": "59b60cb64ce09b6ced721c821ea86b7085a40a37d26e3c4c12d2a731eb166e1b",
+      "revision": "2eb17db4f349bdc32f3a9f6ccd24ad4612f8b4a96a9ea65689424a2e65b7740d",
+      "reference_answer": "-23.91304347826087",
+      "answer": "-23.91304347826087",
+      "gold": "-23.91304347826087",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": {
+        "cell": [
+          3,
+          1
+        ],
+        "old": "361",
+        "new": "350",
+        "replacements": 1,
+        "steps": [
+          "(((350)-460)/460) * 100"
+        ],
+        "answer": "-23.91304347826087"
+      }
+    },
+    {
+      "id": "edfd8e56-88a7-402a-bd78-b867bf509fa8/1/1",
+      "unit": "59b60cb64ce09b6ced721c821ea86b7085a40a37d26e3c4c12d2a731eb166e1b",
+      "revision": "2eb17db4f349bdc32f3a9f6ccd24ad4612f8b4a96a9ea65689424a2e65b7740d",
+      "reference_answer": "47",
+      "answer": "47",
+      "gold": "47",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "8cb754f8-8411-4846-b6f8-8e2467ce08f3/0/0",
+      "unit": "4ac0c8e91949f6cced4b180af408fb1f3c47c54674722c304d077ddd7c78b74b",
+      "revision": "7c386b103ea3db3b4b9ef6799742503c8e689af4efcfc13f425e116ce8e85d98",
+      "reference_answer": "",
+      "answer": "",
+      "gold": "0.5",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "8cb754f8-8411-4846-b6f8-8e2467ce08f3/0/1",
+      "unit": "4ac0c8e91949f6cced4b180af408fb1f3c47c54674722c304d077ddd7c78b74b",
+      "revision": "7c386b103ea3db3b4b9ef6799742503c8e689af4efcfc13f425e116ce8e85d98",
+      "reference_answer": "181",
+      "answer": "181",
+      "gold": "181",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "8cb754f8-8411-4846-b6f8-8e2467ce08f3/1/0",
+      "unit": "4ac0c8e91949f6cced4b180af408fb1f3c47c54674722c304d077ddd7c78b74b",
+      "revision": "fd4342863d38d3090f60de8a958229da27463069fb1b59ca8448863a4d0b70aa",
+      "reference_answer": "",
+      "answer": "",
+      "gold": "0.44",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "8cb754f8-8411-4846-b6f8-8e2467ce08f3/1/1",
+      "unit": "4ac0c8e91949f6cced4b180af408fb1f3c47c54674722c304d077ddd7c78b74b",
+      "revision": "fd4342863d38d3090f60de8a958229da27463069fb1b59ca8448863a4d0b70aa",
+      "reference_answer": "181",
+      "answer": "181",
+      "gold": "181",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "12a99674-3d7b-43b8-acce-98a83bd7c70e/0/0",
+      "unit": "1d05a2b63e6e0cf67af635aa32273ab6b5a0d99a2896cfea6744e28f5ec1c869",
+      "revision": "a35108341b0bab20b159829c7d67bae37a15427de34b81bb7fd5c1c1c80f0c1e",
+      "reference_answer": "12.94611616515045",
+      "answer": "12.94611616515045",
+      "gold": "23.23303009097271",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "12a99674-3d7b-43b8-acce-98a83bd7c70e/0/1",
+      "unit": "1d05a2b63e6e0cf67af635aa32273ab6b5a0d99a2896cfea6744e28f5ec1c869",
+      "revision": "a35108341b0bab20b159829c7d67bae37a15427de34b81bb7fd5c1c1c80f0c1e",
+      "reference_answer": "983",
+      "answer": "983",
+      "gold": "983",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "12a99674-3d7b-43b8-acce-98a83bd7c70e/1/0",
+      "unit": "1d05a2b63e6e0cf67af635aa32273ab6b5a0d99a2896cfea6744e28f5ec1c869",
+      "revision": "00fb21c6dc41fed4538272a9fb7ee8549a527e06a677d255f2e05e06b9104f21",
+      "reference_answer": "16.45021645021645",
+      "answer": "16.45021645021645",
+      "gold": "27.05627705627706",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": {
+        "cell": [
+          4,
+          3
+        ],
+        "old": "1429",
+        "new": "1386",
+        "replacements": 2,
+        "steps": [
+          "((1614-(1386))/(1386)) * 100"
+        ],
+        "answer": "16.45021645021645"
+      }
+    },
+    {
+      "id": "12a99674-3d7b-43b8-acce-98a83bd7c70e/1/1",
+      "unit": "1d05a2b63e6e0cf67af635aa32273ab6b5a0d99a2896cfea6744e28f5ec1c869",
+      "revision": "00fb21c6dc41fed4538272a9fb7ee8549a527e06a677d255f2e05e06b9104f21",
+      "reference_answer": "983",
+      "answer": "983",
+      "gold": "983",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "890e40b2-3009-449f-b806-49d0a4fa82cd/0/0",
+      "unit": "d6ba4178e84bbd13bd8301473172bfde84e539c698152e8a6bf3b571d720f973",
+      "revision": "76dda59c5e561f443c99a1173e0b4d3a1bdbcabee65ba9f6e83ab5467e13cbca",
+      "reference_answer": "909.0655509065551",
+      "answer": "909.0655509065551",
+      "gold": "49.92186606700461",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "890e40b2-3009-449f-b806-49d0a4fa82cd/0/1",
+      "unit": "d6ba4178e84bbd13bd8301473172bfde84e539c698152e8a6bf3b571d720f973",
+      "revision": "76dda59c5e561f443c99a1173e0b4d3a1bdbcabee65ba9f6e83ab5467e13cbca",
+      "reference_answer": "$ 318.2",
+      "answer": "$ 318.2",
+      "gold": "318.2",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "890e40b2-3009-449f-b806-49d0a4fa82cd/1/0",
+      "unit": "d6ba4178e84bbd13bd8301473172bfde84e539c698152e8a6bf3b571d720f973",
+      "revision": "7bea4500f1961f3f340820afc6203fd49a945d74b29d6c99fb64f73dda24b7f4",
+      "reference_answer": "909.0655509065551",
+      "answer": "909.0655509065551",
+      "gold": "45.55580224985198",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "890e40b2-3009-449f-b806-49d0a4fa82cd/1/1",
+      "unit": "d6ba4178e84bbd13bd8301473172bfde84e539c698152e8a6bf3b571d720f973",
+      "revision": "7bea4500f1961f3f340820afc6203fd49a945d74b29d6c99fb64f73dda24b7f4",
+      "reference_answer": "$ 318.2",
+      "answer": "$ 318.2",
+      "gold": "318.2",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "5b48fea5-61de-401b-aea9-b2b90b7a0eeb/0/0",
+      "unit": "1b58b7cf6c77dca309bc35b80996125ecdbd1e6bb507bc6e4e1d1de5bd8bcb7e",
+      "revision": "22033eec81a22c0f2085e17cd16f13e8b5a11e67c6266d75decad3f380a2cab5",
+      "reference_answer": "108.0579427510934",
+      "answer": "108.0579427510934",
+      "gold": "36.90150481461192",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "5b48fea5-61de-401b-aea9-b2b90b7a0eeb/0/1",
+      "unit": "1b58b7cf6c77dca309bc35b80996125ecdbd1e6bb507bc6e4e1d1de5bd8bcb7e",
+      "revision": "22033eec81a22c0f2085e17cd16f13e8b5a11e67c6266d75decad3f380a2cab5",
+      "reference_answer": "(12,632)",
+      "answer": "(12,632)",
+      "gold": "-12632",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    },
+    {
+      "id": "5b48fea5-61de-401b-aea9-b2b90b7a0eeb/1/0",
+      "unit": "1b58b7cf6c77dca309bc35b80996125ecdbd1e6bb507bc6e4e1d1de5bd8bcb7e",
+      "revision": "b9949fe23b7f7e21971c07e5ae553d68e644c81b2ba61fda92bf1a38dd0f7d29",
+      "reference_answer": "108.0579427510934",
+      "answer": "108.0579427510934",
+      "gold": "38.00851099642245",
+      "correct": false,
+      "fresh_correct": false,
+      "reuse": null
+    },
+    {
+      "id": "5b48fea5-61de-401b-aea9-b2b90b7a0eeb/1/1",
+      "unit": "1b58b7cf6c77dca309bc35b80996125ecdbd1e6bb507bc6e4e1d1de5bd8bcb7e",
+      "revision": "b9949fe23b7f7e21971c07e5ae553d68e644c81b2ba61fda92bf1a38dd0f7d29",
+      "reference_answer": "(12,632)",
+      "answer": "(12,632)",
+      "gold": "-12632",
+      "correct": true,
+      "fresh_correct": true,
+      "reuse": null
+    }
+  ]
+}

@@ -112,11 +112,15 @@ def ordinary(db, prompt, generated):
     return generated["visible"], "ordinary", None
 
 
-def read_revisions(store, revisions, question, index, weights, cap):
+def read_revisions(
+    store, revisions, question, index, weights, cap, *, calculation_cache=None
+):
     """Read each source edition. Unique named cells finish before a native reader is loaded."""
     from argparse import Namespace
     from contextlib import closing
+    from itertools import chain
 
+    from . import REVISION, revision_calculation as cache
     from .exhibit_retrieval import open_index, public_lookup
     from .generalist_cli import replies
     from .io import digest
@@ -161,18 +165,60 @@ def read_revisions(store, revisions, question, index, weights, cap):
                     status="answered",
                 )
             else:
-                outstanding.append((len(records), prompt))
+                outstanding.append((len(records), prompt, doc["parent"]))
             records.append(row)
         options = Namespace(
             weights=weights, bits=8 if weights else 16, max_tokens=cap, calculator=True
         )
-        prompts = ((str(i), prompt) for i, prompt in outstanding)
-        if outstanding:
-            for (i, prompt), reply in zip(
-                outstanding, replies(options, prompts), strict=True
-            ):
-                if reply["id"] != str(i):
-                    raise ValueError("Model returned a different edition")
+        prompts = {}
+        model = (
+            (digest(weights) if weights else REVISION)
+            if calculation_cache and outstanding
+            else None
+        )
+
+        def pending():
+            for i, prompt, parent in outstanding:
+                row = records[i]
+                begin = time.perf_counter()
+                if calculation_cache and parent:
+                    identity = cache.key(parent, question, model, index_sha, cap)
+                    restored = cache.restore(calculation_cache, identity)
+                    if restored:
+                        steps, size = restored
+                        original, parent_bytes = artifact(store, parent)
+                        result = cache.rebind(
+                            original["text"].rstrip() + "\n\n" + question, prompt, steps
+                        )
+                        row.update(
+                            parent_cache_bytes=size, parent_source_bytes=parent_bytes
+                        )
+                        if result:
+                            current = {**identity, "revision": row["revision"]}
+                            written = cache.store(
+                                calculation_cache, current, result["steps"]
+                            )
+                            row.update(
+                                answer=result["answer"],
+                                method="revised-calculation",
+                                model_invoked=False,
+                                parent_revision=parent,
+                                evidence=result,
+                                status="answered",
+                                cache_bytes=written,
+                                cache_read_write_seconds=time.perf_counter() - begin,
+                            )
+                            continue
+                if calculation_cache:
+                    row["cache_read_seconds"] = time.perf_counter() - begin
+                prompts[str(i)] = (i, prompt)
+                yield str(i), prompt
+
+        requests = pending()
+        first = next(requests, None)
+        if first is not None:
+            for reply in replies(options, chain((first,), requests)):
+                i, prompt = prompts.pop(reply["id"])
                 generated = {
                     "text": reply["text"],
                     "visible": reply["assistant_answer"],
@@ -191,4 +237,15 @@ def read_revisions(store, revisions, question, index, weights, cap):
                     generation=reply,
                     evidence=decision,
                 )
+                if calculation_cache and decision["grounded"]:
+                    begin = time.perf_counter()
+                    identity = cache.key(
+                        records[i]["revision"], question, model, index_sha, cap
+                    )
+                    records[i]["cache_bytes"] = cache.store(
+                        calculation_cache, identity, decision["native_plan"]["steps"]
+                    )
+                    records[i]["cache_write_seconds"] = time.perf_counter() - begin
+        if prompts or any("status" not in row for row in records):
+            raise ValueError("Missing exhibit decision")
     return records
