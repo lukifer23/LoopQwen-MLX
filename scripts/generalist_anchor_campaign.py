@@ -31,6 +31,7 @@ def summary():
             / (arm + "-vs-" + PROGRAM + ".json")
         )
         retention = evidence(arm)
+        base = read(OUT / "comparison/development" / PROTOCOL / (arm + ".json"))
         groups = {}
         for split in ("exhibits", "calculator-tatqa"):
             source = EXHIBITS / split
@@ -46,7 +47,11 @@ def summary():
             vs_preference={k: lang[k] for k in ("primary", "screen", "service")},
             vs_program={k: old[k] for k in ("primary", "screen", "service")},
             exhibits=groups,
-            retained=retention["development_pass"]
+            vs_base={k: base[k] for k in ("primary", "screen", "service")},
+            retained=retention["prose_ok"]
+            and base["primary"]["quality_threshold"]
+            and base["screen"]["quality_threshold"]
+            and base["service"]["speed_threshold"]
             and all(lang[k]["interval"][0] > -0.03 for k in ("primary", "screen"))
             and all(s["effect"]["interval"][0] > -0.03 for s in groups.values()),
         )

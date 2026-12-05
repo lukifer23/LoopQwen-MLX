@@ -265,13 +265,79 @@ def score(arm):
     print(arm, sum(complete.values()), len(complete), seconds)
 
 
+def compare(controls_only=False):
+    from scripts.generalist_calculator_results import paired
+
+    worlds = read(WORLDS)
+    expected = {q: w for w in worlds for q in w["gold"]}
+    actors = ACTORS[:2] if controls_only else ACTORS
+    counts, groups, inputs = {}, {}, {}
+    for actor in actors:
+        path = FOLDER / "service-forks" / (actor + ".json")
+        measured = read(path)
+        if (
+            measured["worlds"] != digest(WORLDS)
+            or measured["rows"].keys() != expected.keys()
+        ):
+            raise ValueError("Different source transcript pairs")
+        flags = {}
+        summary = Counter()
+        for q, r in measured["rows"].items():
+            w = expected[q]
+            if r["correct"] != (
+                not r["capped"] and present(r["visible"], w["gold"][q])
+            ):
+                raise ValueError(q)
+            role = (
+                "affected" if int(q.rsplit("/", 1)[1]) == w["edited_fork"] else "stable"
+            )
+            summary[role + "_correct"] += r["correct"]
+            summary[role + "_requests"] += 1
+            summary["capped"] += r["capped"]
+        for w in worlds:
+            flags[w["group"]] = all(measured["rows"][q]["correct"] for q in w["gold"])
+        if flags != measured["complete"]:
+            raise ValueError("Four-answer totals changed")
+        summary.update({"groups": len(flags), "complete": sum(flags.values())})
+        counts[actor] = {**summary, "seconds": measured["seconds"]}
+        groups[actor] = flags
+        inputs[actor] = digest(path)
+    shortcuts = {
+        method: sum(all(w["shortcuts"][method].values()) for w in worlds)
+        for method in worlds[0]["shortcuts"]
+    }
+    records = {
+        "worlds": digest(WORLDS),
+        "counts": counts,
+        "shortcuts": shortcuts,
+        "inputs": inputs,
+        "comparisons": {
+            a + "-vs-" + b: paired(groups[a], groups[b])
+            for i, a in enumerate(actors)
+            for b in actors[:i]
+        },
+    }
+    save(
+        FOLDER
+        / (
+            "service-fork-controls.json"
+            if controls_only
+            else "service-fork-comparison.json"
+        ),
+        records,
+    )
+    print(counts, shortcuts)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=("enroll", "score"))
+    p.add_argument("action", choices=("enroll", "score", "compare", "controls"))
     p.add_argument("--arm", choices=ACTORS)
     args = p.parse_args()
     if args.action == "enroll":
         enroll()
+    elif args.action in {"compare", "controls"}:
+        compare(controls_only=args.action == "controls")
     elif args.arm:
         score(args.arm)
     else:

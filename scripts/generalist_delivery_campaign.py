@@ -67,6 +67,8 @@ def campaign():
                 run(m, "score", "--arm", a)
 
             attempt(arm + "/" + split, matched)
+    if all((FOLDER / "service-forks" / (arm + ".json")).exists() for arm in ACTORS):
+        attempt("service comparison", lambda: run("service_forks", "compare"))
     if all((FOLDER / "pairs" / (arm + ".json")).exists() for arm in ACTORS):
         attempt("pair comparison", lambda: run("delivery_pairs", "compare"))
     for protocol in ("thinking", "thinking-long"):
