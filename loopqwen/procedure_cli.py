@@ -78,11 +78,14 @@ def add_commands(parser):
         action.add_argument(
             "--base", type=Path, default=Path("exports/standalone-middle-576/base")
         )
-        action.add_argument(
+        chat_weights = action.add_mutually_exclusive_group()
+        chat_weights.add_argument(
             "--weights",
             type=Path,
             help="Trained eight-bit generalist release. The chat reader uses ordinary BF16 Base when omitted",
         )
+        chat_weights.add_argument("--instruct-4b", type=Path, metavar="SNAPSHOT",
+                                  help="Use the evaluated local four-bit 4B instruction reader")
         action.add_argument(
             "--calculator",
             action="store_true",
@@ -336,6 +339,7 @@ def run(args):
         getattr(args, "calculator", False)
         or getattr(args, "describe_calculator", False)
         or getattr(args, "direct_answer", False)
+        or getattr(args, "instruct_4b", None) is not None
         or getattr(args, "check_equation", False)
         or (
             getattr(args, "max_tokens", None) is not None
@@ -358,6 +362,7 @@ def run(args):
             calculator=getattr(args, "calculator", False),
             describe_calculator=getattr(args, "describe_calculator", False),
             direct=getattr(args, "direct_answer", False),
+            instruct_4b=getattr(args,"instruct_4b",None),
         )
     elif reader == "generalist":
         from .procedure_generalist import read_revisions

@@ -66,3 +66,30 @@ def load_instruction_q4():
     model.eval()
     mx.eval(model.parameters())
     return model, tokenizer, INSTRUCTION_SHA
+
+
+def load_instruction_4b(directory):
+    """Open the already quantized practical reader from its local MLX snapshot."""
+    from .hardware import require_metal
+    from .worker import acquire
+
+    acquire()
+    require_metal()
+    expected = {
+        "model.safetensors": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+        "config.json": "f3efc81b2ea8d96a45301037d3ccccbcccdef44a961845c87f286aaddbc6eaaa",
+        "model.safetensors.index.json": "52e534c41f7b97708329c85f762e5882bf48bd5955a422c6ae74eba321e6048a",
+        "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+        "tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    }
+    if {p.name for p in directory.glob("*.safetensors")} != {"model.safetensors"}:
+        raise ValueError("Expected the single pinned Qwen3.5-4B-4bit tensor")
+    for name, sha in expected.items():
+        if digest(directory / name) != sha:
+            raise ValueError(f"Practical instruction checkpoint differs at {name}")
+    model, tokenizer = load(str(directory))
+    text = getattr(model, "language_model", model)
+    text.eval()
+    mx.eval(text.parameters())
+    return text, tokenizer, expected["model.safetensors"]

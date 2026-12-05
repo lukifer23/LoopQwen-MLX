@@ -7,9 +7,8 @@ from contextlib import nullcontext
 from itertools import chain
 from pathlib import Path
 
-
 CALCULATOR_INSTRUCTIONS = (
-    'A calculator is available. To compute an answer, return one JSON object of the form '
+    "A calculator is available. To compute an answer, return one JSON object of the form "
     '{"name":"calculate","arguments":{"steps":["expression"]}}. '
     "Each expression may use numeric literals, parentheses, arithmetic operators, and "
     "r1, r2 and so on for earlier results. The application executes the steps privately "
@@ -34,6 +33,12 @@ def add_command(sub):
         "--instruct",
         action="store_true",
         help="Use the pinned public 0.8B instruction reader at four bits",
+    )
+    model.add_argument(
+        "--instruct-4b",
+        type=Path,
+        metavar="SNAPSHOT",
+        help="Use the evaluated local Qwen3.5-4B-4bit instruction snapshot",
     )
     p.add_argument(
         "--direct-answer",
@@ -127,7 +132,11 @@ def replies(args, supplied_requests=None):
     from mlx_lm.generate import batch_generate
 
     from . import REVISION
-    from .generalist_release import load_for_service, load_instruction_q4
+    from .generalist_release import (
+        load_for_service,
+        load_instruction_4b,
+        load_instruction_q4,
+    )
     from .io import digest
 
     if args.max_tokens < 1:
@@ -142,12 +151,15 @@ def replies(args, supplied_requests=None):
     if single and not trained:
         raise ValueError("The single-visit diagnostic requires --weights")
     instruction = getattr(args, "instruct", False)
+    larger = getattr(args, "instruct_4b", None)
     direct = getattr(args, "direct_answer", False)
-    bits = args.bits or (4 if trained or instruction else 16)
-    if instruction:
+    bits = args.bits or (4 if trained or instruction or larger else 16)
+    if instruction or larger:
         if bits != 4:
             raise ValueError("--instruct uses the evaluated four-bit checkpoint")
-        model, tok, identity = load_instruction_q4()
+        model, tok, identity = (
+            load_instruction_4b(larger) if larger else load_instruction_q4()
+        )
     else:
         model, tok = load_for_service(
             candidate=trained,

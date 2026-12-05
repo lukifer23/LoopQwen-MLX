@@ -5,6 +5,7 @@ import json
 import subprocess
 import tempfile
 import time
+from contextlib import nullcontext
 from pathlib import Path
 
 from loopqwen.io import digest, read, save
@@ -24,8 +25,16 @@ from scripts.generalist_material import OUT
 from scripts.middle_depth_budget import worker
 
 
-def run(arm, cli, remaining=False):
+def run(arm, cli, remaining=False, contract=False):
+    larger = arm == "strong-q4"
+    if larger and not contract:
+        raise ValueError("The 4B installed demo uses the explicit calculator protocol")
     full_filing = arm in FILING_ARMS
+    output = FILING_RESULTS if full_filing else FOLDER
+    install = AUDIO / "install.json"
+    budget = EVAL_LIMIT if full_filing else ("generalist-rehearsal-demo", 90)
+    suffix = ""
+    flags = ["--calculator"]
     if full_filing and remaining:
         raise ValueError(
             "The full-filing demo uses the two named expanded-file examples"
@@ -33,6 +42,19 @@ def run(arm, cli, remaining=False):
     if digest(PANEL) != read(PIN)["evaluation"]:
         raise ValueError("Different exhibit sources")
     selected = {"EOG", "NKE"} if full_filing else {"ORLY", "RE"}
+    if contract:
+        from scripts import generalist_publisher_contract as study
+
+        if remaining or arm not in (ACTORS[0], "strong-q4"):
+            raise ValueError("Unexpected installed direct-contract reader")
+        if digest(study.PUBLIC) != read(study.PIN)["sha256"]:
+            raise ValueError("Different installed contract cohort")
+        selected = {read(study.PUBLIC)[0]["group"]}
+        output = OUT / study.SPLIT
+        install = output / "install.json"
+        budget = study.LIMIT
+        suffix = read(study.PIN)["suffix"]
+        flags = ["--describe-calculator", "--direct-answer"]
     if remaining:
         old, new = (
             read(FINANCE / "exhibits" / (a + ".json"))["complete"]
@@ -46,16 +68,41 @@ def run(arm, cli, remaining=False):
         raise ValueError("Selected demonstration sources unavailable")
     cli = cli.resolve()
     (wheel,) = cli.parents[2].glob("*.whl")
-    weights = (RELEASE / (arm.removesuffix("-q8") + ".safetensors")).resolve()
-    sha = digest(weights)
-    if (
-        sha != read(weights.with_suffix(".json"))["sha256"]
-        or digest(wheel) != read(AUDIO / "install.json")["wheel"]
-    ):
+    restore = nullcontext()
+    if larger:
+        from scripts.generalist_judge import judge_weights
+
+        restore = judge_weights()
+        sha = read(Path("docs/measurements/procedure/strong-storage.json"))["upstream"][
+            "sha256"
+        ]
+        weight_flags = [
+            "--instruct-4b",
+            Path("data/research_external/cross-view-teacher").resolve(),
+        ]
+    else:
+        weights = (RELEASE / (arm.removesuffix("-q8") + ".safetensors")).resolve()
+        sha = digest(weights)
+        if sha != read(weights.with_suffix(".json"))["sha256"]:
+            raise ValueError("Changed adapter")
+        weight_flags = ["--weights", weights]
+    if digest(wheel) != read(install)["wheel"]:
         raise ValueError("Different installed reader or release")
     prompts = {}
     extra = {}
-    if full_filing:
+    if contract:
+        cohort = {r["id"]: r["prompt"] for r in read(study.PUBLIC)}
+        for world in cases.values():
+            for f in world["forks"]:
+                if (
+                    f["prompt"] + suffix
+                    != cohort[f"{world['id']}/{f['edition']}/{f['query']}"]
+                ):
+                    raise ValueError("Installed public text differs from the batch")
+        scored = output / "result.json"
+        batch = {r["id"]: r["answer"] for r in read(scored)["arms"][arm]["records"]}
+        extra = {"contract": digest(study.PIN), "reference_batch": digest(scored)}
+    elif full_filing:
         from scripts.generalist_report_context import FOLDER as CONTEXT
         from scripts.generalist_report_context import PIN as CONTEXT_PIN
         from scripts.generalist_report_context import PUBLIC
@@ -78,13 +125,12 @@ def run(arm, cli, remaining=False):
             "installed-rehearsal-" + arm,
             root=OUT,
             budgets=BUDGET,
-            group_budget=EVAL_LIMIT
-            if full_filing
-            else ("generalist-rehearsal-demo", 90),
+            group_budget=budget,
             additional_budget=("generalist-installed-full-filings", 75)
             if full_filing
             else None,
         ) as guard,
+        restore,
         tempfile.TemporaryDirectory() as tmp,
     ):
         root = Path(tmp)
@@ -149,7 +195,7 @@ def run(arm, cli, remaining=False):
             source.write_text("An unrelated filing now occupies this filename.")
             answers = []
             for q in (0, 1):
-                question = rendered[q].rsplit("\n\n", 1)[1]
+                question = rendered[q].rsplit("\n\n", 1)[1] + suffix
                 pair = call(
                     "compare",
                     old["revision"],
@@ -157,9 +203,8 @@ def run(arm, cli, remaining=False):
                     question,
                     "--reader",
                     "generalist-chat",
-                    "--calculator",
-                    "--weights",
-                    weights,
+                    *flags,
+                    *weight_flags,
                     "--max-tokens",
                     "192",
                 )
@@ -195,12 +240,14 @@ def run(arm, cli, remaining=False):
                 "complete": all(r["correct"] for r in answers),
             }
     save(
-        (FILING_RESULTS if full_filing else FOLDER)
+        output
         / ("installed-other-switches" if remaining else "installed")
         / (arm + ".json"),
         {
             "scope": (
-                "All remaining disagreements on open-panel company completion."
+                "First enrolled FinQA company on the shared explicit calculator contract."
+                if contract
+                else "All remaining disagreements on open-panel company completion."
                 if remaining
                 else "Two deliberately selected company examples from the open panel."
             ),
@@ -220,8 +267,9 @@ def run(arm, cli, remaining=False):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("arm", choices=(PROGRAM, ACTORS[0], *FILING_ARMS))
+    p.add_argument("arm", choices=(PROGRAM, ACTORS[0], *FILING_ARMS, "strong-q4"))
     p.add_argument("--cli", type=Path, default=INSTALL)
     p.add_argument("--remaining-switches", action="store_true")
+    p.add_argument("--calculator-contract", action="store_true")
     args = p.parse_args()
-    run(args.arm, args.cli, args.remaining_switches)
+    run(args.arm, args.cli, args.remaining_switches, args.calculator_contract)
