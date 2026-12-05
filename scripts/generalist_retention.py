@@ -137,6 +137,12 @@ def run(arm, repeat=False):
         from scripts.generalist_grounded_work import EVAL_BUDGET
 
         budget = EVAL_BUDGET
+    if arm.startswith("filing-"):
+        from scripts.generalist_filing_fit import ARMS, EVAL_LIMIT
+
+        if arm not in ARMS:
+            raise ValueError("Unexpected filing release")
+        budget = EVAL_LIMIT
     if arm.startswith("rehearsal-"):
         from scripts.generalist_rehearsal_repeat import ARM, EVAL_LIMIT
 
