@@ -1,0 +1,451 @@
+{
+  "scope": "Two deliberately selected company examples from the open panel.",
+  "sources": "063fe1e3432a7c779df158557ea7de64bfbdd3f2673e9e1eb77e7616c6cdc5d7",
+  "wheel": "624fcd85c88646f700c4c9ef2deac5f47b9d7aedaa7badb128678d35f1d34129",
+  "package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+  "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+  "results": {
+    "RE": {
+      "commands": [
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpi5i48o6m/RE",
+            "ingest",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpi5i48o6m/filing.txt"
+          ],
+          "seconds": 0.037093124992679805
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpi5i48o6m/RE",
+            "revise",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpi5i48o6m/filing.txt",
+            "--parent",
+            "345e0b8585b8cb4b2a1437634180feb1aa8122c4e77079c2df9cb4077a9f01a9"
+          ],
+          "seconds": 0.03398037501028739
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpi5i48o6m/RE",
+            "compare",
+            "345e0b8585b8cb4b2a1437634180feb1aa8122c4e77079c2df9cb4077a9f01a9",
+            "921fe2ad51d6566dbde8a5567d335f3672d43146e31f8d797f2d4d2477b89856",
+            "what are the total pre-tax catastrophe losses in the last five years?\\\\n Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+            "--reader",
+            "generalist-chat",
+            "--calculator",
+            "--weights",
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/calculator-program-12031-2048.safetensors",
+            "--max-tokens",
+            "192"
+          ],
+          "seconds": 3.1926428750011837
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpi5i48o6m/RE",
+            "compare",
+            "345e0b8585b8cb4b2a1437634180feb1aa8122c4e77079c2df9cb4077a9f01a9",
+            "921fe2ad51d6566dbde8a5567d335f3672d43146e31f8d797f2d4d2477b89856",
+            "What number appears in row \"2013\" under \"pre-tax catastrophe losses\"?",
+            "--reader",
+            "generalist-chat",
+            "--calculator",
+            "--weights",
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/calculator-program-12031-2048.safetensors",
+            "--max-tokens",
+            "192"
+          ],
+          "seconds": 1.7523464169935323
+        }
+      ],
+      "versions": [
+        {
+          "revision": "345e0b8585b8cb4b2a1437634180feb1aa8122c4e77079c2df9cb4077a9f01a9",
+          "parent": null,
+          "artifact_bytes": 216,
+          "seconds": 0.000913249998120591
+        },
+        {
+          "revision": "921fe2ad51d6566dbde8a5567d335f3672d43146e31f8d797f2d4d2477b89856",
+          "parent": "345e0b8585b8cb4b2a1437634180feb1aa8122c4e77079c2df9cb4077a9f01a9",
+          "artifact_bytes": 278,
+          "seconds": 0.0014088750031078234
+        }
+      ],
+      "answers": [
+        {
+          "id": "RE/2016/page_40.pdf-1/0/0",
+          "gold": "1015.3",
+          "correct": true,
+          "batch_answer": "1015.3",
+          "reply": {
+            "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "1015.3",
+            "protocol": "thinking",
+            "text": "r1 = (301.2) + (53.8) + (56.3) + (194.0) + (410.0)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(301.2) + (53.8) + (56.3) + (194.0) + (410.0)\"]}}",
+            "finished": true,
+            "generated_tokens": 91,
+            "prompt_tokens": 132,
+            "load_seconds": 0.6666947920020903,
+            "service_seconds": 0.844470584008377,
+            "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(301.2) + (53.8) + (56.3) + (194.0) + (410.0)\"]}}",
+            "calculator": {
+              "status": "executed",
+              "steps": [
+                "(301.2) + (53.8) + (56.3) + (194.0) + (410.0)"
+              ],
+              "values": [
+                "10153/10"
+              ],
+              "answer": "1015.3"
+            },
+            "id": "345e0b8585b8cb4b2a1437634180feb1aa8122c4e77079c2df9cb4077a9f01a9",
+            "revision": "345e0b8585b8cb4b2a1437634180feb1aa8122c4e77079c2df9cb4077a9f01a9",
+            "question": "what are the total pre-tax catastrophe losses in the last five years?\\\\n Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+            "source_open": true,
+            "artifact_bytes": 216,
+            "restore_seconds": 0.00013962500088382512,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "RE/2016/page_40.pdf-1/1/0",
+          "gold": "1068.6",
+          "correct": true,
+          "batch_answer": "1068.6",
+          "reply": {
+            "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "1068.6",
+            "protocol": "thinking",
+            "text": "r1 = (301.2) + (53.8) + (56.3) + (194.0) + (463.3)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(301.2) + (53.8) + (56.3) + (194.0) + (463.3)\"]}}",
+            "finished": true,
+            "generated_tokens": 91,
+            "prompt_tokens": 132,
+            "load_seconds": 0.0,
+            "service_seconds": 0.8083285000029719,
+            "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(301.2) + (53.8) + (56.3) + (194.0) + (463.3)\"]}}",
+            "calculator": {
+              "status": "executed",
+              "steps": [
+                "(301.2) + (53.8) + (56.3) + (194.0) + (463.3)"
+              ],
+              "values": [
+                "5343/5"
+              ],
+              "answer": "1068.6"
+            },
+            "id": "921fe2ad51d6566dbde8a5567d335f3672d43146e31f8d797f2d4d2477b89856",
+            "revision": "921fe2ad51d6566dbde8a5567d335f3672d43146e31f8d797f2d4d2477b89856",
+            "question": "what are the total pre-tax catastrophe losses in the last five years?\\\\n Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+            "source_open": true,
+            "artifact_bytes": 278,
+            "restore_seconds": 7.191699114628136e-05,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "RE/2016/page_40.pdf-1/0/1",
+          "gold": "194.0",
+          "correct": true,
+          "batch_answer": "194.0",
+          "reply": {
+            "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "194.0",
+            "protocol": "thinking",
+            "text": "</think>\n\n194.0",
+            "finished": true,
+            "generated_tokens": 7,
+            "prompt_tokens": 112,
+            "load_seconds": 0.6548235410009511,
+            "service_seconds": 0.15798495800117962,
+            "assistant_answer": "194.0",
+            "calculator": {
+              "status": "ordinary",
+              "answer": "194.0"
+            },
+            "id": "345e0b8585b8cb4b2a1437634180feb1aa8122c4e77079c2df9cb4077a9f01a9",
+            "revision": "345e0b8585b8cb4b2a1437634180feb1aa8122c4e77079c2df9cb4077a9f01a9",
+            "question": "What number appears in row \"2013\" under \"pre-tax catastrophe losses\"?",
+            "source_open": true,
+            "artifact_bytes": 216,
+            "restore_seconds": 0.0001252919901162386,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "RE/2016/page_40.pdf-1/1/1",
+          "gold": "194.0",
+          "correct": true,
+          "batch_answer": "194.0",
+          "reply": {
+            "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "194.0",
+            "protocol": "thinking",
+            "text": "</think>\n\n194.0",
+            "finished": true,
+            "generated_tokens": 7,
+            "prompt_tokens": 112,
+            "load_seconds": 0.0,
+            "service_seconds": 0.12449245899915695,
+            "assistant_answer": "194.0",
+            "calculator": {
+              "status": "ordinary",
+              "answer": "194.0"
+            },
+            "id": "921fe2ad51d6566dbde8a5567d335f3672d43146e31f8d797f2d4d2477b89856",
+            "revision": "921fe2ad51d6566dbde8a5567d335f3672d43146e31f8d797f2d4d2477b89856",
+            "question": "What number appears in row \"2013\" under \"pre-tax catastrophe losses\"?",
+            "source_open": true,
+            "artifact_bytes": 278,
+            "restore_seconds": 5.9707992477342486e-05,
+            "status": "answered"
+          }
+        }
+      ],
+      "complete": true
+    },
+    "ORLY": {
+      "commands": [
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpi5i48o6m/ORLY",
+            "ingest",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpi5i48o6m/filing.txt"
+          ],
+          "seconds": 0.030462374998023733
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpi5i48o6m/ORLY",
+            "revise",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpi5i48o6m/filing.txt",
+            "--parent",
+            "5e92c9eed285ab330cc758ad3176a742f5a588e1ce4179b2d83a7bd1faa9ef3e"
+          ],
+          "seconds": 0.03098866700020153
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpi5i48o6m/ORLY",
+            "compare",
+            "5e92c9eed285ab330cc758ad3176a742f5a588e1ce4179b2d83a7bd1faa9ef3e",
+            "c487cc990ac2aab1fc58eeed6bdb39ee256c4f8aff2e1745f39675a392e3d1c9",
+            "what was the difference in the five year total return for o 2019reilly automotive inc . vs the s&p 500 retail index? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+            "--reader",
+            "generalist-chat",
+            "--calculator",
+            "--weights",
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/calculator-program-12031-2048.safetensors",
+            "--max-tokens",
+            "192"
+          ],
+          "seconds": 2.3946649999998044
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpi5i48o6m/ORLY",
+            "compare",
+            "5e92c9eed285ab330cc758ad3176a742f5a588e1ce4179b2d83a7bd1faa9ef3e",
+            "c487cc990ac2aab1fc58eeed6bdb39ee256c4f8aff2e1745f39675a392e3d1c9",
+            "What number appears in row \"s&p 500 retail index\" under \"december 31 , 2016\"?",
+            "--reader",
+            "generalist-chat",
+            "--calculator",
+            "--weights",
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/calculator-program-12031-2048.safetensors",
+            "--max-tokens",
+            "192"
+          ],
+          "seconds": 1.8110498339956393
+        }
+      ],
+      "versions": [
+        {
+          "revision": "5e92c9eed285ab330cc758ad3176a742f5a588e1ce4179b2d83a7bd1faa9ef3e",
+          "parent": null,
+          "artifact_bytes": 408,
+          "seconds": 0.000949583001784049
+        },
+        {
+          "revision": "c487cc990ac2aab1fc58eeed6bdb39ee256c4f8aff2e1745f39675a392e3d1c9",
+          "parent": "5e92c9eed285ab330cc758ad3176a742f5a588e1ce4179b2d83a7bd1faa9ef3e",
+          "artifact_bytes": 470,
+          "seconds": 0.0008947080059442669
+        }
+      ],
+      "answers": [
+        {
+          "id": "ORLY/2017/page_30.pdf-4/0/0",
+          "gold": "4",
+          "correct": false,
+          "batch_answer": "44",
+          "reply": {
+            "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "44",
+            "protocol": "thinking",
+            "text": "r1 = (144) - (100)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(144) - (100)\"]}}",
+            "finished": true,
+            "generated_tokens": 39,
+            "prompt_tokens": 273,
+            "load_seconds": 0.6534212090045912,
+            "service_seconds": 0.47863070799212437,
+            "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(144) - (100)\"]}}",
+            "calculator": {
+              "status": "executed",
+              "steps": [
+                "(144) - (100)"
+              ],
+              "values": [
+                "44"
+              ],
+              "answer": "44"
+            },
+            "id": "5e92c9eed285ab330cc758ad3176a742f5a588e1ce4179b2d83a7bd1faa9ef3e",
+            "revision": "5e92c9eed285ab330cc758ad3176a742f5a588e1ce4179b2d83a7bd1faa9ef3e",
+            "question": "what was the difference in the five year total return for o 2019reilly automotive inc . vs the s&p 500 retail index? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+            "source_open": true,
+            "artifact_bytes": 408,
+            "restore_seconds": 0.00011287500092294067,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "ORLY/2017/page_30.pdf-4/1/0",
+          "gold": "39",
+          "correct": false,
+          "batch_answer": "44",
+          "reply": {
+            "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "44",
+            "protocol": "thinking",
+            "text": "r1 = (144) - (100)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(144) - (100)\"]}}",
+            "finished": true,
+            "generated_tokens": 39,
+            "prompt_tokens": 273,
+            "load_seconds": 0.0,
+            "service_seconds": 0.4443196249922039,
+            "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(144) - (100)\"]}}",
+            "calculator": {
+              "status": "executed",
+              "steps": [
+                "(144) - (100)"
+              ],
+              "values": [
+                "44"
+              ],
+              "answer": "44"
+            },
+            "id": "c487cc990ac2aab1fc58eeed6bdb39ee256c4f8aff2e1745f39675a392e3d1c9",
+            "revision": "c487cc990ac2aab1fc58eeed6bdb39ee256c4f8aff2e1745f39675a392e3d1c9",
+            "question": "what was the difference in the five year total return for o 2019reilly automotive inc . vs the s&p 500 retail index? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+            "source_open": true,
+            "artifact_bytes": 470,
+            "restore_seconds": 6.791698979213834e-05,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "ORLY/2017/page_30.pdf-4/0/1",
+          "gold": "206",
+          "correct": true,
+          "batch_answer": "206",
+          "reply": {
+            "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "206",
+            "protocol": "thinking",
+            "text": "</think>\n\n206",
+            "finished": true,
+            "generated_tokens": 5,
+            "prompt_tokens": 247,
+            "load_seconds": 0.6509827500121901,
+            "service_seconds": 0.1959120410028845,
+            "assistant_answer": "206",
+            "calculator": {
+              "status": "ordinary",
+              "answer": "206"
+            },
+            "id": "5e92c9eed285ab330cc758ad3176a742f5a588e1ce4179b2d83a7bd1faa9ef3e",
+            "revision": "5e92c9eed285ab330cc758ad3176a742f5a588e1ce4179b2d83a7bd1faa9ef3e",
+            "question": "What number appears in row \"s&p 500 retail index\" under \"december 31 , 2016\"?",
+            "source_open": true,
+            "artifact_bytes": 408,
+            "restore_seconds": 0.00014400000509340316,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "ORLY/2017/page_30.pdf-4/1/1",
+          "gold": "206",
+          "correct": true,
+          "batch_answer": "206",
+          "reply": {
+            "release": "153b3e55f49fadfc8b69327757b1ceb61c11149b59fb7cecbd6732ea4d1d3e3b",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "206",
+            "protocol": "thinking",
+            "text": "</think>\n\n206",
+            "finished": true,
+            "generated_tokens": 5,
+            "prompt_tokens": 247,
+            "load_seconds": 0.0,
+            "service_seconds": 0.1588002500066068,
+            "assistant_answer": "206",
+            "calculator": {
+              "status": "ordinary",
+              "answer": "206"
+            },
+            "id": "c487cc990ac2aab1fc58eeed6bdb39ee256c4f8aff2e1745f39675a392e3d1c9",
+            "revision": "c487cc990ac2aab1fc58eeed6bdb39ee256c4f8aff2e1745f39675a392e3d1c9",
+            "question": "What number appears in row \"s&p 500 retail index\" under \"december 31 , 2016\"?",
+            "source_open": true,
+            "artifact_bytes": 470,
+            "restore_seconds": 5.2041010349057615e-05,
+            "status": "answered"
+          }
+        }
+      ],
+      "complete": false
+    }
+  }
+}

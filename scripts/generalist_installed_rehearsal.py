@@ -19,13 +19,20 @@ from scripts.generalist_material import OUT
 from scripts.middle_depth_budget import worker
 
 
-def run(arm, cli):
+def run(arm, cli, remaining=False):
     if digest(PANEL) != read(PIN)["evaluation"]:
         raise ValueError("Different exhibit sources")
-    cases = {
-        w["company"]: w for w in read(PANEL)["worlds"] if w["company"] in ("ORLY", "RE")
-    }
-    if cases.keys() != {"ORLY", "RE"}:
+    selected = {"ORLY", "RE"}
+    if remaining:
+        old, new = (
+            read(FINANCE / "exhibits" / (a + ".json"))["complete"]
+            for a in (PROGRAM, ACTORS[0])
+        )
+        if old.keys() != new.keys():
+            raise ValueError("Different company cohorts")
+        selected = {key for key in old if old[key] != new[key]} - selected
+    cases = {w["company"]: w for w in read(PANEL)["worlds"] if w["company"] in selected}
+    if cases.keys() != selected or not selected:
         raise ValueError("Selected demonstration sources unavailable")
     cli = cli.resolve()
     (wheel,) = cli.parents[2].glob("*.whl")
@@ -145,9 +152,15 @@ def run(arm, cli):
                 "complete": all(r["correct"] for r in answers),
             }
     save(
-        FOLDER / "installed" / (arm + ".json"),
+        FOLDER
+        / ("installed-other-switches" if remaining else "installed")
+        / (arm + ".json"),
         {
-            "scope": "Two deliberately selected company examples from the open panel.",
+            "scope": (
+                "All remaining disagreements on open-panel company completion."
+                if remaining
+                else "Two deliberately selected company examples from the open panel."
+            ),
             "sources": digest(PANEL),
             "wheel": digest(wheel),
             "package": package,
@@ -165,5 +178,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("arm", choices=(PROGRAM, ACTORS[0]))
     p.add_argument("--cli", type=Path, default=INSTALL)
+    p.add_argument("--remaining-switches", action="store_true")
     args = p.parse_args()
-    run(args.arm, args.cli)
+    run(args.arm, args.cli, args.remaining_switches)
