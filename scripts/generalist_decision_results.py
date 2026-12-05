@@ -119,6 +119,40 @@ def training(seed):
     }
 
 
+def expanded_effect(jobs):
+    """Pair the focal change with the identical FinQA source under compact evidence."""
+    deltas, interactions = [], []
+    for arm, hard in zip(ARMS, HARD, strict=True):
+        expanded = [
+            read(CONTEXT / (name + ".json"))["complete"] for name in (arm, hard)
+        ]
+        compact = [jobs[name]["exhibits"] for name in (arm, hard)]
+        ids = sorted(expanded[0])
+        if len(ids) != 64 or any(sorted(r) != ids for r in expanded + compact):
+            raise ValueError("Changed full-filing intervention sources")
+
+        def difference(x, ordered):
+            return np.array([int(x[0][k]) - int(x[1][k]) for k in ordered])
+
+        d = difference(expanded, ids)
+        deltas.append(d)
+        interactions.append(d - difference(compact, ids))
+    result = {}
+    for name, values in (
+        ("expanded", deltas),
+        ("expanded_minus_compact", interactions),
+    ):
+        d = np.mean(values, axis=0)
+        draws = np.random.default_rng(42019).choice(d, (20000, len(d))).mean(axis=1)
+        result[name] = {
+            "sources": len(d),
+            "orders": len(values),
+            "gain": float(d.mean()),
+            "interval": np.quantile(draws, [0.025, 0.975]).tolist(),
+        }
+    return result
+
+
 def parent_partition(jobs, arm, hard):
     """Locate every changed source by whether the frozen teacher solved it."""
     result = {}
@@ -346,6 +380,7 @@ def report():
         "comparisons": comparisons,
         "service": service,
         "worker_seconds": {"fit": fit, "eval": evaluation},
+        "secondary_full_filing": expanded_effect(jobs),
         "across_orders": effect(
             [(jobs[a], jobs[h]) for a, h in zip(ARMS, HARD, strict=True)]
         ),
