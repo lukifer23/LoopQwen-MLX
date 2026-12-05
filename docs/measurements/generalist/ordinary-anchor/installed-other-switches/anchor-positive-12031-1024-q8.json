@@ -1,0 +1,461 @@
+{
+  "scope": "All remaining disagreements on open-panel company completion.",
+  "sources": "063fe1e3432a7c779df158557ea7de64bfbdd3f2673e9e1eb77e7616c6cdc5d7",
+  "wheel": "624fcd85c88646f700c4c9ef2deac5f47b9d7aedaa7badb128678d35f1d34129",
+  "package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+  "release": "5734836815bd9569c67cd253ce0f265f995ce3f0b793a926c16318a24e487264",
+  "results": {
+    "PPG": {
+      "commands": [
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpocr06vom/PPG",
+            "ingest",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpocr06vom/filing.txt"
+          ],
+          "seconds": 0.037416292005218565
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpocr06vom/PPG",
+            "revise",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpocr06vom/filing.txt",
+            "--parent",
+            "b60d93b837824c41e3a7c09bf83c6739d86ef073b8cd83e2bd1e89996626fad0"
+          ],
+          "seconds": 0.03341037499194499
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpocr06vom/PPG",
+            "compare",
+            "b60d93b837824c41e3a7c09bf83c6739d86ef073b8cd83e2bd1e89996626fad0",
+            "3e9b96f4a3dcbedfefa4f97bf594dda340c037ed1a7450de861b49be7f902201",
+            "what was the percentage change in net sales of the commodity chemicals business that will be reclassified and reported as discontinued operations from 2011 to 2012? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+            "--reader",
+            "generalist-chat",
+            "--calculator",
+            "--weights",
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/anchor-positive-12031-1024.safetensors",
+            "--max-tokens",
+            "192"
+          ],
+          "seconds": 3.0833670830033952
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpocr06vom/PPG",
+            "compare",
+            "b60d93b837824c41e3a7c09bf83c6739d86ef073b8cd83e2bd1e89996626fad0",
+            "3e9b96f4a3dcbedfefa4f97bf594dda340c037ed1a7450de861b49be7f902201",
+            "What number appears in row \"income before income taxes\" under \"year-ended 2011\"?",
+            "--reader",
+            "generalist-chat",
+            "--calculator",
+            "--weights",
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/anchor-positive-12031-1024.safetensors",
+            "--max-tokens",
+            "192"
+          ],
+          "seconds": 1.7200446250062669
+        }
+      ],
+      "versions": [
+        {
+          "revision": "b60d93b837824c41e3a7c09bf83c6739d86ef073b8cd83e2bd1e89996626fad0",
+          "parent": null,
+          "artifact_bytes": 227,
+          "seconds": 0.001033916007145308
+        },
+        {
+          "revision": "3e9b96f4a3dcbedfefa4f97bf594dda340c037ed1a7450de861b49be7f902201",
+          "parent": "b60d93b837824c41e3a7c09bf83c6739d86ef073b8cd83e2bd1e89996626fad0",
+          "artifact_bytes": 289,
+          "seconds": 0.0010718330013332888
+        }
+      ],
+      "answers": [
+        {
+          "id": "PPG/2012/page_76.pdf-4/0/0",
+          "gold": "-2.354968408960368",
+          "correct": true,
+          "batch_answer": "-2.354968408960368",
+          "reply": {
+            "release": "5734836815bd9569c67cd253ce0f265f995ce3f0b793a926c16318a24e487264",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "-2.354968408960368",
+            "protocol": "thinking",
+            "text": "r1 = (1700) - (1741)\nr2 = (r1) / (1741)\nr3 = r2 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(1700) - (1741)\",\"(r1) / (1741)\",\"r2 * 100\"]}}",
+            "finished": true,
+            "generated_tokens": 87,
+            "prompt_tokens": 150,
+            "load_seconds": 0.6493080420041224,
+            "service_seconds": 0.8159610410075402,
+            "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(1700) - (1741)\",\"(r1) / (1741)\",\"r2 * 100\"]}}",
+            "calculator": {
+              "status": "executed",
+              "steps": [
+                "(1700) - (1741)",
+                "(r1) / (1741)",
+                "r2 * 100"
+              ],
+              "values": [
+                "-41",
+                "-41/1741",
+                "-4100/1741"
+              ],
+              "answer": "-2.354968408960368"
+            },
+            "id": "b60d93b837824c41e3a7c09bf83c6739d86ef073b8cd83e2bd1e89996626fad0",
+            "revision": "b60d93b837824c41e3a7c09bf83c6739d86ef073b8cd83e2bd1e89996626fad0",
+            "question": "what was the percentage change in net sales of the commodity chemicals business that will be reclassified and reported as discontinued operations from 2011 to 2012? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+            "source_open": true,
+            "artifact_bytes": 227,
+            "restore_seconds": 0.00012399999832268804,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "PPG/2012/page_76.pdf-4/1/0",
+          "gold": "10.33888569787478",
+          "correct": true,
+          "batch_answer": "10.33888569787478",
+          "reply": {
+            "release": "5734836815bd9569c67cd253ce0f265f995ce3f0b793a926c16318a24e487264",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "10.33888569787478",
+            "protocol": "thinking",
+            "text": "r1 = (1921) - (1741)\nr2 = (r1) / (1741)\nr3 = r2 * 100\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(1921) - (1741)\",\"(r1) / (1741)\",\"r2 * 100\"]}}",
+            "finished": true,
+            "generated_tokens": 87,
+            "prompt_tokens": 150,
+            "load_seconds": 0.0,
+            "service_seconds": 0.7812967499921797,
+            "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(1921) - (1741)\",\"(r1) / (1741)\",\"r2 * 100\"]}}",
+            "calculator": {
+              "status": "executed",
+              "steps": [
+                "(1921) - (1741)",
+                "(r1) / (1741)",
+                "r2 * 100"
+              ],
+              "values": [
+                "180",
+                "180/1741",
+                "18000/1741"
+              ],
+              "answer": "10.33888569787478"
+            },
+            "id": "3e9b96f4a3dcbedfefa4f97bf594dda340c037ed1a7450de861b49be7f902201",
+            "revision": "3e9b96f4a3dcbedfefa4f97bf594dda340c037ed1a7450de861b49be7f902201",
+            "question": "what was the percentage change in net sales of the commodity chemicals business that will be reclassified and reported as discontinued operations from 2011 to 2012? Give the numerical answer in percentage points. Give at least four decimal places for a non-integer result.",
+            "source_open": true,
+            "artifact_bytes": 289,
+            "restore_seconds": 6.741700053680688e-05,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "PPG/2012/page_76.pdf-4/0/1",
+          "gold": "376",
+          "correct": true,
+          "batch_answer": "376",
+          "reply": {
+            "release": "5734836815bd9569c67cd253ce0f265f995ce3f0b793a926c16318a24e487264",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "376",
+            "protocol": "thinking",
+            "text": "</think>\n\n376",
+            "finished": true,
+            "generated_tokens": 5,
+            "prompt_tokens": 114,
+            "load_seconds": 0.6510017090040492,
+            "service_seconds": 0.14526791700336616,
+            "assistant_answer": "376",
+            "calculator": {
+              "status": "ordinary",
+              "answer": "376"
+            },
+            "id": "b60d93b837824c41e3a7c09bf83c6739d86ef073b8cd83e2bd1e89996626fad0",
+            "revision": "b60d93b837824c41e3a7c09bf83c6739d86ef073b8cd83e2bd1e89996626fad0",
+            "question": "What number appears in row \"income before income taxes\" under \"year-ended 2011\"?",
+            "source_open": true,
+            "artifact_bytes": 227,
+            "restore_seconds": 0.00013337499694898725,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "PPG/2012/page_76.pdf-4/1/1",
+          "gold": "376",
+          "correct": true,
+          "batch_answer": "376",
+          "reply": {
+            "release": "5734836815bd9569c67cd253ce0f265f995ce3f0b793a926c16318a24e487264",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "376",
+            "protocol": "thinking",
+            "text": "</think>\n\n376",
+            "finished": true,
+            "generated_tokens": 5,
+            "prompt_tokens": 114,
+            "load_seconds": 0.0,
+            "service_seconds": 0.11011304099520203,
+            "assistant_answer": "376",
+            "calculator": {
+              "status": "ordinary",
+              "answer": "376"
+            },
+            "id": "3e9b96f4a3dcbedfefa4f97bf594dda340c037ed1a7450de861b49be7f902201",
+            "revision": "3e9b96f4a3dcbedfefa4f97bf594dda340c037ed1a7450de861b49be7f902201",
+            "question": "What number appears in row \"income before income taxes\" under \"year-ended 2011\"?",
+            "source_open": true,
+            "artifact_bytes": 289,
+            "restore_seconds": 7.487500261049718e-05,
+            "status": "answered"
+          }
+        }
+      ],
+      "complete": true
+    },
+    "EL": {
+      "commands": [
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpocr06vom/EL",
+            "ingest",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpocr06vom/filing.txt"
+          ],
+          "seconds": 0.029772959009278566
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpocr06vom/EL",
+            "revise",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpocr06vom/filing.txt",
+            "--parent",
+            "bd473a68b06bcb2a10ba5c68f986ff8022ca3c063833c7982bc58222d6e81253"
+          ],
+          "seconds": 0.029879333000280894
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpocr06vom/EL",
+            "compare",
+            "bd473a68b06bcb2a10ba5c68f986ff8022ca3c063833c7982bc58222d6e81253",
+            "c5704a75cff5d18a68e258bef0ac5183673aff79afd4dfa464daf60d9e49a300",
+            "what is the variation observed in the low and average foreign exchange contracts , in millions of dollars? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+            "--reader",
+            "generalist-chat",
+            "--calculator",
+            "--weights",
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/anchor-positive-12031-1024.safetensors",
+            "--max-tokens",
+            "192"
+          ],
+          "seconds": 2.5854502500005765
+        },
+        {
+          "argv": [
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-audio/env/bin/loopqwen",
+            "procedure",
+            "--store",
+            "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpocr06vom/EL",
+            "compare",
+            "bd473a68b06bcb2a10ba5c68f986ff8022ca3c063833c7982bc58222d6e81253",
+            "c5704a75cff5d18a68e258bef0ac5183673aff79afd4dfa464daf60d9e49a300",
+            "What number appears in row \"foreign exchange contracts\" under \"year ended june 30 2014 low\"?",
+            "--reader",
+            "generalist-chat",
+            "--calculator",
+            "--weights",
+            "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/anchor-positive-12031-1024.safetensors",
+            "--max-tokens",
+            "192"
+          ],
+          "seconds": 1.7356285419955384
+        }
+      ],
+      "versions": [
+        {
+          "revision": "bd473a68b06bcb2a10ba5c68f986ff8022ca3c063833c7982bc58222d6e81253",
+          "parent": null,
+          "artifact_bytes": 239,
+          "seconds": 0.0009231660078512505
+        },
+        {
+          "revision": "c5704a75cff5d18a68e258bef0ac5183673aff79afd4dfa464daf60d9e49a300",
+          "parent": "bd473a68b06bcb2a10ba5c68f986ff8022ca3c063833c7982bc58222d6e81253",
+          "artifact_bytes": 301,
+          "seconds": 0.0009951659885700792
+        }
+      ],
+      "answers": [
+        {
+          "id": "EL/2014/page_70.pdf-2/0/0",
+          "gold": "11.5",
+          "correct": false,
+          "batch_answer": "11.5",
+          "reply": {
+            "release": "5734836815bd9569c67cd253ce0f265f995ce3f0b793a926c16318a24e487264",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "4.25",
+            "protocol": "thinking",
+            "text": "r1 = (27.4) - (18.9)\nr2 = (r1) / (2)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(27.4) - (18.9)\",\"(r1) / (2)\"]}}",
+            "finished": true,
+            "generated_tokens": 63,
+            "prompt_tokens": 131,
+            "load_seconds": 0.6601583750016289,
+            "service_seconds": 0.6592009169980884,
+            "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(27.4) - (18.9)\",\"(r1) / (2)\"]}}",
+            "calculator": {
+              "status": "executed",
+              "steps": [
+                "(27.4) - (18.9)",
+                "(r1) / (2)"
+              ],
+              "values": [
+                "17/2",
+                "17/4"
+              ],
+              "answer": "4.25"
+            },
+            "id": "bd473a68b06bcb2a10ba5c68f986ff8022ca3c063833c7982bc58222d6e81253",
+            "revision": "bd473a68b06bcb2a10ba5c68f986ff8022ca3c063833c7982bc58222d6e81253",
+            "question": "what is the variation observed in the low and average foreign exchange contracts , in millions of dollars? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+            "source_open": true,
+            "artifact_bytes": 239,
+            "restore_seconds": 9.520798630546778e-05,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "EL/2014/page_70.pdf-2/1/0",
+          "gold": "14",
+          "correct": true,
+          "batch_answer": "14",
+          "reply": {
+            "release": "5734836815bd9569c67cd253ce0f265f995ce3f0b793a926c16318a24e487264",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "14",
+            "protocol": "thinking",
+            "text": "r1 = (21.4) - (7.4)\n</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(21.4) - (7.4)\"]}}",
+            "finished": true,
+            "generated_tokens": 41,
+            "prompt_tokens": 131,
+            "load_seconds": 0.0,
+            "service_seconds": 0.43107495800359175,
+            "assistant_answer": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(21.4) - (7.4)\"]}}",
+            "calculator": {
+              "status": "executed",
+              "steps": [
+                "(21.4) - (7.4)"
+              ],
+              "values": [
+                "14"
+              ],
+              "answer": "14"
+            },
+            "id": "c5704a75cff5d18a68e258bef0ac5183673aff79afd4dfa464daf60d9e49a300",
+            "revision": "c5704a75cff5d18a68e258bef0ac5183673aff79afd4dfa464daf60d9e49a300",
+            "question": "what is the variation observed in the low and average foreign exchange contracts , in millions of dollars? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+            "source_open": true,
+            "artifact_bytes": 301,
+            "restore_seconds": 7.008299871813506e-05,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "EL/2014/page_70.pdf-2/0/1",
+          "gold": "7.4",
+          "correct": true,
+          "batch_answer": "7.4",
+          "reply": {
+            "release": "5734836815bd9569c67cd253ce0f265f995ce3f0b793a926c16318a24e487264",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "7.4",
+            "protocol": "thinking",
+            "text": "</think>\n\n7.4",
+            "finished": true,
+            "generated_tokens": 5,
+            "prompt_tokens": 116,
+            "load_seconds": 0.67106983299891,
+            "service_seconds": 0.1444335829874035,
+            "assistant_answer": "7.4",
+            "calculator": {
+              "status": "ordinary",
+              "answer": "7.4"
+            },
+            "id": "bd473a68b06bcb2a10ba5c68f986ff8022ca3c063833c7982bc58222d6e81253",
+            "revision": "bd473a68b06bcb2a10ba5c68f986ff8022ca3c063833c7982bc58222d6e81253",
+            "question": "What number appears in row \"foreign exchange contracts\" under \"year ended june 30 2014 low\"?",
+            "source_open": true,
+            "artifact_bytes": 239,
+            "restore_seconds": 0.00014274999557528645,
+            "status": "answered"
+          }
+        },
+        {
+          "id": "EL/2014/page_70.pdf-2/1/1",
+          "gold": "7.4",
+          "correct": true,
+          "batch_answer": "7.4",
+          "reply": {
+            "release": "5734836815bd9569c67cd253ce0f265f995ce3f0b793a926c16318a24e487264",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "7.4",
+            "protocol": "thinking",
+            "text": "</think>\n\n7.4",
+            "finished": true,
+            "generated_tokens": 5,
+            "prompt_tokens": 116,
+            "load_seconds": 0.0,
+            "service_seconds": 0.10802687499381136,
+            "assistant_answer": "7.4",
+            "calculator": {
+              "status": "ordinary",
+              "answer": "7.4"
+            },
+            "id": "c5704a75cff5d18a68e258bef0ac5183673aff79afd4dfa464daf60d9e49a300",
+            "revision": "c5704a75cff5d18a68e258bef0ac5183673aff79afd4dfa464daf60d9e49a300",
+            "question": "What number appears in row \"foreign exchange contracts\" under \"year ended june 30 2014 low\"?",
+            "source_open": true,
+            "artifact_bytes": 301,
+            "restore_seconds": 5.120800051372498e-05,
+            "status": "answered"
+          }
+        }
+      ],
+      "complete": false
+    }
+  }
+}
