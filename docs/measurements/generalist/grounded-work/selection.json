@@ -1,0 +1,72 @@
+{
+  "arm": "grounded-12031-2048-q8",
+  "design": "eb7c23f87d0ad75741537ed74b5a112105ebc8a2e6ed65d7aa5124be2c39082a",
+  "retention_and_original": {
+    "arm": "grounded-12031-2048-q8",
+    "weights": "1ea93c630cd7cac804d29175358bd3195e9795eb7e339ced1ce1cc13a35611e8",
+    "precision": 8,
+    "macro": 0.4017857142857143,
+    "worst_domain_gain": -0.0625,
+    "seconds": 96.17260887799057,
+    "prose_penalties": {
+      "books": 0.030838742852211,
+      "documentation": 0.04440002495215989
+    },
+    "prose_ok": true,
+    "development_pass": false,
+    "measurement_hashes": {
+      "docs/measurements/generalist/scores/development/thinking/batch-8/grounded-12031-2048-q8.json": "ab1dda3db116f68e6dc16b110416935b883131edf1b90e7ebe2fcad106fb5930",
+      "docs/measurements/generalist/comparison/development/thinking/grounded-12031-2048-q8.json": "a75a27e7b55a72f68448c40ca20ba5aef8abc21733edc1ccd00d25982cf09599",
+      "docs/measurements/generalist/retention/grounded-12031-2048-q8.json": "082442148a132876ac5595c0cf396b37ccd2af90d5d94f260016964a3ac0fead"
+    }
+  },
+  "protocols": {
+    "thinking": {
+      "base_quality_and_service": false,
+      "matched_gain_and_interval": false,
+      "domain_comparator": "trajectory-answer-12031-2048-q8",
+      "minimum_domain_gain": -0.0625,
+      "comparisons": {
+        "trajectory-full-12031-2048-q8": {
+          "macro_gain": 0.008928571428571428,
+          "interval": [
+            -0.04017857142857143,
+            0.05803571428571429
+          ]
+        },
+        "trajectory-answer-12031-2048-q8": {
+          "macro_gain": 0.008928571428571428,
+          "interval": [
+            -0.04017857142857143,
+            0.05803571428571429
+          ]
+        }
+      },
+      "passed": false
+    },
+    "thinking-long": {
+      "base_quality_and_service": false,
+      "matched_gain_and_interval": false,
+      "domain_comparator": "trajectory-full-12031-2048-q8",
+      "minimum_domain_gain": -0.0625,
+      "comparisons": {
+        "trajectory-full-12031-2048-q8": {
+          "macro_gain": -0.004464285714285714,
+          "interval": [
+            -0.05357142857142857,
+            0.044642857142857144
+          ]
+        },
+        "trajectory-answer-12031-2048-q8": {
+          "macro_gain": 0.004464285714285714,
+          "interval": [
+            -0.044642857142857144,
+            0.05357142857142857
+          ]
+        }
+      },
+      "passed": false
+    }
+  },
+  "passed": false
+}

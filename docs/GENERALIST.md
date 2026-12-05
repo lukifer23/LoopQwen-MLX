@@ -759,3 +759,28 @@ The released adapter has 18,692,941 bytes. The two local optimizer generations a
 .venv/bin/python -m scripts.generalist_calculator_fit program --until 2048
 .venv/bin/python -m scripts.generalist_clean_inputs --calculator-results
 ```
+
+## Reusing a grounded calculation after a source amendment
+
+The installed exhibit reader can persist its chosen program for a particular document edition, question, release, answer allowance and index. On a direct amendment it compares the authenticated documents, finds a single changed numeric body cell, checks that the old value is unique and binds its signed occurrences in the program to the new value. Ambiguities take the existing fresh-reader path. The source remains open. Named-cell questions run directly against the edition. This artifact records the answer procedure for a particular question. A genuinely new question gets its own read. [Frozen rule, workload and systems threshold](../research/diagnostics/generalist/revision-calculation.md)
+
+Across 116 source units the program reader avoided 55/64 and 39/52 amended arithmetic calls respectively. Its full four-answer totals moved from 48 to 50 FinQA companies and from 32 to 33 TAT-QA tables. It rescued three and spoiled two individual answers. A fresh installed consumer reproduced all 94 eligible replies from serialized prior native programs after the source filename was overwritten. The combined caches for both editions measured 78,890 and 52,819 bytes, in addition to the documents, index and installed release. PPG illustrates the cost of a stale interpretation. The fresh read correctly delivered 10.3389%, while the rebound program returned −9.3701%. These are observed output and storage effects. Avoided calls alone do not establish wall-time savings. [FinQA outcomes](measurements/generalist/calculator-learning/revision-reuse/exhibits/calculator-program-12031-2048-q8.json) · [TAT-QA outcomes](measurements/generalist/calculator-learning/revision-reuse/calculator-tatqa/calculator-program-12031-2048-q8.json) · [Fresh-process restaurations](measurements/generalist/calculator-learning/revision-reuse/installed-restores.json)
+
+For your own captioned pipe-delimited exhibit, use the printed revision IDs from ingest and revise. Supply the same question and cache directory to both asks. Each invocation starts a separate process. The comparison also works through the existing two-edition compare command.
+
+```sh
+.venv/bin/python -m scripts.generalist_document_install --manifest docs/measurements/generalist/calculator-learning/revision-reuse/install.json
+cli=outputs/reader-54454a471b6c6104/env/bin/loopqwen
+"$cli" procedure --store ./editions ingest original.txt
+"$cli" procedure --store ./editions revise amended.txt --parent "$original_id"
+"$cli" procedure --store ./editions compare "$original_id" "$amended_id" "$question" \
+  --reader exhibit-grounded --example-index research/data/generalist-exhibit-examples.sqlite \
+  --weights adapters/generalist/calculator-program-12031-2048.safetensors \
+  --calculation-cache ./saved-calculations
+```
+
+## Extending source-grounded intermediate supervision
+
+The 2,048-update grounded reader delivered 90 exact and 93 screened ordinary answers in 96.17 seconds. The full-work and answer-only twins each delivered 88 exact. Against each matched objective its two-answer advantage had a paired 95% interval of −4.02 to +5.80 points. It repaired five requests missed by both controls and spoiled eight that both solved. Untouched Base delivered 19 exact and 53 screened answers in 280.16 seconds. At the longer allowance grounded again delivered 90 exact and 93 screened in 102.22 seconds. Base rose to 56 exact and 104 screened. The full-work and answer-only readers delivered 91 and 89 exact at the longer allowance. This closed the grounded comparison before replication. The active adapter and verified two-generation recovery remain available. The upcoming matched positive and contrastive human-product fits address evidence-sensitive delivery. [Decision, prose retention and paired intervals](measurements/generalist/grounded-work/selection.json) · [All three readers by request](measurements/generalist/grounded-work/outcomes-2048-thinking.json) · [Restore](measurements/generalist/verified-resume/grounded-12031-2048.json)
+
+Block verification also missed its token-equality gate on the second preference seed (22/28) and Base (6/28). The second seed’s sequential and block streams delivered 15 and 14 exact answers in 46.03 and 25.47 seconds. Base delivered four and three in 135.67 and 92.23 seconds. Each faster run spoiled one exact answer and rescued zero. [Second seed](measurements/generalist/prompt-lookup/preference-28019-2048-q8-answers.json) · [Base](measurements/generalist/prompt-lookup/base-answers.json)

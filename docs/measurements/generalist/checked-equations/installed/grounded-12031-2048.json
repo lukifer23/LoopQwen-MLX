@@ -1,0 +1,275 @@
+{
+  "wheel": "144c46588c727b65d53cd9e7a80bf9b81f0b63b6c3841d5984be459bd1d69fe1",
+  "module": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-checked-documents/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+  "dependencies": "ab845957f462fc88452c60a1bdd43bfa8c5920f744bd1a5df8e26dfd40dca41f",
+  "documents": [
+    "Work order for the Lantern and Quill print jobs. Constructed purchasing example.\n[B] Each job's sales allowance is $860. Reserve $115 for stock and $45 for finishing. The remainder is the maximum vendor quote. A quote at or below that limit is acceptable.\n[Q] Quill orders require no courier reserve.\n[L] Lantern orders require no courier reserve.\n",
+    "Work order for the Lantern and Quill print jobs. Constructed purchasing example.\n[B] Each job's sales allowance is $860. Reserve $115 for stock and $45 for finishing. The remainder is the maximum vendor quote. A quote at or below that limit is acceptable.\n[Q] Quill orders require no courier reserve.\n[L] For Lantern orders reserve an additional $65 for the courier before considering the vendor quote.\n"
+  ],
+  "questions": [
+    "What is the maximum vendor quote in dollars for Lantern? Give just the number.",
+    "What is the maximum vendor quote in dollars for Quill? Give just the number.",
+    "Would you accept a $675 vendor quote for Lantern? Start with ACCEPT or DECLINE, then give the maximum quote and cite the applicable job-specific clause."
+  ],
+  "artifacts": [
+    {
+      "revision": "97a7d2be40d92c484deee7de199f5342764e71944fcbf4d1f051645387e97e15",
+      "parent": null,
+      "artifact_bytes": 389,
+      "seconds": 0.0008572090009693056
+    },
+    {
+      "revision": "859aba2761bd7d16e17a5499648c27ce34bd6e259ba3a77fe509486f8f7d49f5",
+      "parent": "97a7d2be40d92c484deee7de199f5342764e71944fcbf4d1f051645387e97e15",
+      "artifact_bytes": 506,
+      "seconds": 0.0009574169962434098
+    }
+  ],
+  "cap_reference": [
+    700,
+    635
+  ],
+  "reader_results": {
+    "grounded-12031-2048": {
+      "requests": [
+        {
+          "fork": 0,
+          "edition": 0,
+          "correct": true,
+          "reply": {
+            "release": "1ea93c630cd7cac804d29175358bd3195e9795eb7e339ced1ce1cc13a35611e8",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "700",
+            "protocol": "thinking",
+            "text": "860-115-45 = 705\n</think>\n\n705",
+            "finished": true,
+            "generated_tokens": 21,
+            "prompt_tokens": 111,
+            "load_seconds": 1.7412451670024893,
+            "service_seconds": 0.30814395799825434,
+            "assistant_answer": "705",
+            "equation_check": {
+              "expression": "860-115-45",
+              "stated": "705",
+              "computed": "700",
+              "original": "705"
+            },
+            "id": "97a7d2be40d92c484deee7de199f5342764e71944fcbf4d1f051645387e97e15",
+            "revision": "97a7d2be40d92c484deee7de199f5342764e71944fcbf4d1f051645387e97e15",
+            "question": "What is the maximum vendor quote in dollars for Lantern? Give just the number.",
+            "source_open": true,
+            "artifact_bytes": 389,
+            "restore_seconds": 0.00011304100189590827,
+            "status": "answered"
+          }
+        },
+        {
+          "fork": 0,
+          "edition": 1,
+          "correct": false,
+          "reply": {
+            "release": "1ea93c630cd7cac804d29175358bd3195e9795eb7e339ced1ce1cc13a35611e8",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "180",
+            "protocol": "thinking",
+            "text": "65+115 = 180\n</think>\n\n180",
+            "finished": true,
+            "generated_tokens": 17,
+            "prompt_tokens": 122,
+            "load_seconds": 0.0,
+            "service_seconds": 0.21215933399798814,
+            "equation_check": null,
+            "id": "859aba2761bd7d16e17a5499648c27ce34bd6e259ba3a77fe509486f8f7d49f5",
+            "revision": "859aba2761bd7d16e17a5499648c27ce34bd6e259ba3a77fe509486f8f7d49f5",
+            "question": "What is the maximum vendor quote in dollars for Lantern? Give just the number.",
+            "source_open": true,
+            "artifact_bytes": 506,
+            "restore_seconds": 6.112499977461994e-05,
+            "status": "answered"
+          }
+        },
+        {
+          "fork": 1,
+          "edition": 0,
+          "correct": true,
+          "reply": {
+            "release": "1ea93c630cd7cac804d29175358bd3195e9795eb7e339ced1ce1cc13a35611e8",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "700",
+            "protocol": "thinking",
+            "text": "860-115-45 = 705\n</think>\n\n705",
+            "finished": true,
+            "generated_tokens": 21,
+            "prompt_tokens": 112,
+            "load_seconds": 0.9384612909998395,
+            "service_seconds": 0.28040229200269096,
+            "assistant_answer": "705",
+            "equation_check": {
+              "expression": "860-115-45",
+              "stated": "705",
+              "computed": "700",
+              "original": "705"
+            },
+            "id": "97a7d2be40d92c484deee7de199f5342764e71944fcbf4d1f051645387e97e15",
+            "revision": "97a7d2be40d92c484deee7de199f5342764e71944fcbf4d1f051645387e97e15",
+            "question": "What is the maximum vendor quote in dollars for Quill? Give just the number.",
+            "source_open": true,
+            "artifact_bytes": 389,
+            "restore_seconds": 0.00010204099817201495,
+            "status": "answered"
+          }
+        },
+        {
+          "fork": 1,
+          "edition": 1,
+          "correct": false,
+          "reply": {
+            "release": "1ea93c630cd7cac804d29175358bd3195e9795eb7e339ced1ce1cc13a35611e8",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "45",
+            "protocol": "thinking",
+            "text": "Quill orders require no courier reserve.\n</think>\n\n45",
+            "finished": true,
+            "generated_tokens": 13,
+            "prompt_tokens": 123,
+            "load_seconds": 0.0,
+            "service_seconds": 0.17408966599759879,
+            "equation_check": null,
+            "id": "859aba2761bd7d16e17a5499648c27ce34bd6e259ba3a77fe509486f8f7d49f5",
+            "revision": "859aba2761bd7d16e17a5499648c27ce34bd6e259ba3a77fe509486f8f7d49f5",
+            "question": "What is the maximum vendor quote in dollars for Quill? Give just the number.",
+            "source_open": true,
+            "artifact_bytes": 506,
+            "restore_seconds": 6.0500002291519195e-05,
+            "status": "answered"
+          }
+        },
+        {
+          "fork": 2,
+          "edition": 0,
+          "correct": false,
+          "reply": {
+            "release": "1ea93c630cd7cac804d29175358bd3195e9795eb7e339ced1ce1cc13a35611e8",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "",
+            "protocol": "thinking",
+            "text": "L: Lantern orders require no courier reserve.\nACCEPT",
+            "finished": true,
+            "generated_tokens": 11,
+            "prompt_tokens": 128,
+            "load_seconds": 0.848254791002546,
+            "service_seconds": 0.2008311669997056,
+            "equation_check": null,
+            "id": "97a7d2be40d92c484deee7de199f5342764e71944fcbf4d1f051645387e97e15",
+            "revision": "97a7d2be40d92c484deee7de199f5342764e71944fcbf4d1f051645387e97e15",
+            "question": "Would you accept a $675 vendor quote for Lantern? Start with ACCEPT or DECLINE, then give the maximum quote and cite the applicable job-specific clause.",
+            "source_open": true,
+            "artifact_bytes": 389,
+            "restore_seconds": 0.00012920799781568348,
+            "status": "empty"
+          }
+        },
+        {
+          "fork": 2,
+          "edition": 1,
+          "correct": false,
+          "reply": {
+            "release": "1ea93c630cd7cac804d29175358bd3195e9795eb7e339ced1ce1cc13a35611e8",
+            "bits": 8,
+            "attention_layer_19_visits": 2,
+            "answer": "DECLINE",
+            "protocol": "thinking",
+            "text": "L: For Lantern orders reserve an additional $65 for the courier before considering the vendor quote.\nL: The vendor quote is $675, which is $65 more than the maximum vendor quote.\nL: Decline the vendor quote for Lantern.\n</think>\n\nDECLINE",
+            "finished": true,
+            "generated_tokens": 60,
+            "prompt_tokens": 139,
+            "load_seconds": 0.0,
+            "service_seconds": 0.5762531670043245,
+            "equation_check": null,
+            "id": "859aba2761bd7d16e17a5499648c27ce34bd6e259ba3a77fe509486f8f7d49f5",
+            "revision": "859aba2761bd7d16e17a5499648c27ce34bd6e259ba3a77fe509486f8f7d49f5",
+            "question": "Would you accept a $675 vendor quote for Lantern? Start with ACCEPT or DECLINE, then give the maximum quote and cite the applicable job-specific clause.",
+            "source_open": true,
+            "artifact_bytes": 506,
+            "restore_seconds": 7.666700548725203e-05,
+            "status": "answered"
+          }
+        }
+      ],
+      "correct": 2,
+      "complete": false
+    }
+  },
+  "commands": [
+    {
+      "args": [
+        "ingest",
+        "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpu5l8ggas/specification.txt"
+      ],
+      "process_seconds": 0.04178479099937249
+    },
+    {
+      "args": [
+        "revise",
+        "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpu5l8ggas/specification.txt",
+        "--parent",
+        "97a7d2be40d92c484deee7de199f5342764e71944fcbf4d1f051645387e97e15"
+      ],
+      "process_seconds": 0.031001666997326538
+    },
+    {
+      "args": [
+        "compare",
+        "97a7d2be40d92c484deee7de199f5342764e71944fcbf4d1f051645387e97e15",
+        "859aba2761bd7d16e17a5499648c27ce34bd6e259ba3a77fe509486f8f7d49f5",
+        "What is the maximum vendor quote in dollars for Lantern? Give just the number.",
+        "--reader",
+        "generalist-chat",
+        "--max-tokens",
+        "384",
+        "--check-equation",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/grounded-12031-2048.safetensors"
+      ],
+      "process_seconds": 3.5133167499952833
+    },
+    {
+      "args": [
+        "compare",
+        "97a7d2be40d92c484deee7de199f5342764e71944fcbf4d1f051645387e97e15",
+        "859aba2761bd7d16e17a5499648c27ce34bd6e259ba3a77fe509486f8f7d49f5",
+        "What is the maximum vendor quote in dollars for Quill? Give just the number.",
+        "--reader",
+        "generalist-chat",
+        "--max-tokens",
+        "384",
+        "--check-equation",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/grounded-12031-2048.safetensors"
+      ],
+      "process_seconds": 2.295689708000282
+    },
+    {
+      "args": [
+        "compare",
+        "97a7d2be40d92c484deee7de199f5342764e71944fcbf4d1f051645387e97e15",
+        "859aba2761bd7d16e17a5499648c27ce34bd6e259ba3a77fe509486f8f7d49f5",
+        "Would you accept a $675 vendor quote for Lantern? Start with ACCEPT or DECLINE, then give the maximum quote and cite the applicable job-specific clause.",
+        "--reader",
+        "generalist-chat",
+        "--max-tokens",
+        "384",
+        "--check-equation",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/grounded-12031-2048.safetensors"
+      ],
+      "process_seconds": 2.5365716670057736
+    }
+  ],
+  "scope": "One authored open demonstration. Sources are immutable. Three independent native compare processes per reader, width one, with the same reader shared across the two revisions. Decision delivery requires the action, correct cap and [L] citation."
+}

@@ -21,6 +21,7 @@ STAGES = (
     ("prompt_lookup_native", "base"),
     ("grounded_campaign",),
     ("strong_content", "run"),
+    ("revision_service",),
     ("delivery_campaign",),
 )
 
