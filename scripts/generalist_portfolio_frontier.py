@@ -1,0 +1,112 @@
+"""Compare every frozen reader with all 688 ordinary and publisher requests available."""
+
+from pathlib import Path
+
+from loopqwen.io import digest, read, save
+from scripts.generalist_anchor_workload import workload
+from scripts.generalist_calculator_results import FOLDER as EXHIBITS
+from scripts.generalist_decision_teacher import ARMS, FOLDER
+from scripts.generalist_material import OUT
+
+ENROLLMENT = Path("research/diagnostics/generalist/decision-portfolio.json")
+
+
+def enroll():
+    ordinary = OUT / "scores/development/thinking-calculator/batch-8"
+    folders = (ordinary, EXHIBITS / "exhibits", EXHIBITS / "calculator-tatqa")
+    existing = sorted(
+        set.intersection(
+            *({p.stem for p in folder.glob("*.json")} for folder in folders)
+        )
+        - set(ARMS)
+    )
+    files = {
+        str(folder / (arm + ".json")): digest(folder / (arm + ".json"))
+        for arm in existing
+        for folder in folders
+    }
+    save(
+        ENROLLMENT,
+        {
+            "comparators": existing,
+            "new": ARMS,
+            "historical_records": files,
+            "scope": "Open historical comparisons on one fixed 688-query workload. Include every reader with complete native thinking and calculator-scored ordinary, FinQA and TAT-QA records at enrollment, plus both preserved readers. Equal job weighting. Retention-qualified frontier requires separately measured book and documentation penalties <=0.10 nats/token. Missing retention or long-budget results are unknown. Historical service times are separate runs on the same Mac. This description cannot promote a general release.",
+        },
+    )
+
+
+def frontier(rows):
+    return sorted(
+        name
+        for name, row in rows.items()
+        if not any(
+            other["correct"] >= row["correct"]
+            and other["seconds"] <= row["seconds"]
+            and (other["correct"] > row["correct"] or other["seconds"] < row["seconds"])
+            for other in rows.values()
+        )
+    )
+
+
+def main():
+    pin = read(ENROLLMENT)
+    for f, v in pin["historical_records"].items():
+        if digest(Path(f)) != v:
+            raise ValueError(f)
+    rows = {}
+    base = read(OUT / "retention/base.json")["summary"]
+    expected = None
+    for arm in [*pin["comparators"], *pin["new"]]:
+        jobs, stats = workload(arm)
+        ids = {k: set(v) for k, v in jobs.items()}
+        if expected is not None and ids != expected:
+            raise ValueError("Historical source sets differ")
+        expected = ids
+        row = {
+            "correct": stats["total_correct"],
+            "seconds": stats["total_seconds"],
+            "jobs": stats["correct"],
+            "retention": None,
+            "long_content": None,
+            "inputs": stats["sources"],
+        }
+        retention = OUT / "retention" / (arm + ".json")
+        if retention.exists():
+            summary = read(retention)["summary"]
+            row["retention"] = {
+                f: summary[f]["nll"] - base[f]["nll"]
+                for f in ("books", "documentation")
+            }
+            row["inputs"][str(retention)] = digest(retention)
+        long = OUT / "content/development/thinking-long" / (arm + ".json")
+        if long.exists():
+            data = read(long)
+            row["long_content"] = sum(r["screen"] for r in data["rows"])
+            row["inputs"][str(long)] = digest(long)
+        rows[arm] = row
+    qualified = {
+        a: r
+        for a, r in rows.items()
+        if r["retention"] is not None and max(r["retention"].values()) <= 0.1
+    }
+    save(
+        FOLDER / "portfolio-frontier.json",
+        {
+            "enrollment": digest(ENROLLMENT),
+            "rows": rows,
+            "unrestricted": frontier(rows),
+            "retention_qualified": frontier(qualified),
+            "jobs": 340,
+            "requests": 688,
+        },
+    )
+    print("All:", frontier(rows), "Retention-qualified:", frontier(qualified))
+
+
+if __name__ == "__main__":
+    import argparse
+
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--enroll", action="store_true")
+    enroll() if cli.parse_args().enroll else main()
