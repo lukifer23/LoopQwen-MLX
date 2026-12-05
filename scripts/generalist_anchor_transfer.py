@@ -16,14 +16,14 @@ LIMIT = ("ordinary-anchor-transfer", 430)
 
 
 def identity():
-    return dict(
-        actors=ACTORS,
-        design=digest(DESIGN),
-        training=digest(PIN),
-        audio=digest(AUDIO / "enrollment.json"),
-        install=digest(AUDIO / "install.json"),
-        development=digest(DATA / "development.json"),
-    )
+    return {
+        "actors": ACTORS,
+        "design": digest(DESIGN),
+        "training": digest(PIN),
+        "audio": digest(AUDIO / "enrollment.json"),
+        "install": digest(AUDIO / "install.json"),
+        "development": digest(DATA / "development.json"),
+    }
 
 
 def verify():
@@ -35,28 +35,54 @@ def verify():
 
 def campaign():
     verify()
-    run, grade = commands(Path("outputs/generalist-anchor/transfer"), FOLDER / "transfer-commands.json")
+    run, grade = commands(
+        Path("outputs/generalist-anchor/transfer"), FOLDER / "transfer-commands.json"
+    )
     for arm in ACTORS:
         run("audio_work_order", arm)
         grade(arm, "thinking-long")
         for comparator in ("base", PARENT):
-            run("compare", arm, "development", "--protocol", "thinking-long", "--control", comparator)
-    run("compare", ACTORS[1], "development", "--protocol", "thinking-long", "--control", ACTORS[0])
+            run(
+                "compare",
+                arm,
+                "development",
+                "--protocol",
+                "thinking-long",
+                "--control",
+                comparator,
+            )
+    run(
+        "compare",
+        ACTORS[1],
+        "development",
+        "--protocol",
+        "thinking-long",
+        "--control",
+        ACTORS[0],
+    )
     analyses = OUT / "comparison/development/thinking-long"
     actors = {}
     for arm in ("base", PARENT, "calculator-program-12031-2048-q8", *ACTORS):
         audio = read(AUDIO / (arm + ".json"))
-        actors[arm] = dict(
-            audio_correct=sum(r["correct"] for r in audio["replies"]),
-            audio_complete=audio["complete"],
-            audio_replies=[r["reply"]["answer"] for r in audio["replies"]],
-            audio_seconds=sum(row["seconds"] for row in audio["commands"]),
-        )
+        actors[arm] = {
+            "audio_correct": sum(r["correct"] for r in audio["replies"]),
+            "audio_complete": audio["complete"],
+            "audio_replies": [r["reply"]["answer"] for r in audio["replies"]],
+            "audio_seconds": sum(row["seconds"] for row in audio["commands"]),
+        }
         report = analyses / (arm + ".json")
         if report.is_file():
-            actors[arm]["long_vs_base"] = {k: read(report)[k] for k in ("primary", "screen", "service")}
-    save(FOLDER / "transfer.json", dict(enrollment=digest(ENROLL), actors=actors,
-         matched=read(analyses / (ACTORS[1] + "-vs-" + ACTORS[0] + ".json"))))
+            actors[arm]["long_vs_base"] = {
+                k: read(report)[k] for k in ("primary", "screen", "service")
+            }
+    save(
+        FOLDER / "transfer.json",
+        {
+            "enrollment": digest(ENROLL),
+            "actors": actors,
+            "matched": read(analyses / (ACTORS[1] + "-vs-" + ACTORS[0] + ".json")),
+        },
+    )
 
 
 if __name__ == "__main__":

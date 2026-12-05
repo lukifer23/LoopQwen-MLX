@@ -53,8 +53,16 @@ def build():
     rows = []
 
     def add(row, prompt, family):
-        rows.append(dict(id=row["id"], group=row["group"], family=family, prompt=prompt,
-                         prompt_ids=prompt_ids(tok, prompt, False), cap=row["cap"]))
+        rows.append(
+            {
+                "id": row["id"],
+                "group": row["group"],
+                "family": family,
+                "prompt": prompt,
+                "prompt_ids": prompt_ids(tok, prompt, False),
+                "cap": row["cap"],
+            }
+        )
 
     for rr in originals:
         source = sources[rr["key"]]
@@ -68,15 +76,37 @@ def build():
         prose = "\n".join(source["pre_text"] + source["post_text"]).strip()
         if not prose or not rr["prompt"].startswith(HEADING):
             raise ValueError("Missing original filing or governing exhibit")
-        add(rr, "Context from the original filing. The displayed exhibit governs this question.\n"
-            + prose + "\n\n" + rr["prompt"], "expanded-" + rr["family"])
-    if len(originals) != 32 or len(compact) != 256 or len({r["id"] for r in rows}) != 288:
+        add(
+            rr,
+            "Context from the original filing. The displayed exhibit governs this question.\n"
+            + prose
+            + "\n\n"
+            + rr["prompt"],
+            "expanded-" + rr["family"],
+        )
+    if (
+        len(originals) != 32
+        or len(compact) != 256
+        or len({r["id"] for r in rows}) != 288
+    ):
         raise ValueError("Different financial selection")
     save(PUBLIC, rows)
-    save(PIN, dict(design=digest(DESIGN), sha256=digest(PUBLIC), original=digest(dev),
-        compact=digest(REQUESTS), worlds=digest(PANEL), publishers=source_hashes,
-        lengths={f: [min(s), max(s), sum(s)] for f in sorted({r["family"] for r in rows})
-                 if (s := [len(r["prompt_ids"]) for r in rows if r["family"] == f])}))
+    save(
+        PIN,
+        {
+            "design": digest(DESIGN),
+            "sha256": digest(PUBLIC),
+            "original": digest(dev),
+            "compact": digest(REQUESTS),
+            "worlds": digest(PANEL),
+            "publishers": source_hashes,
+            "lengths": {
+                f: [min(s), max(s), sum(s)]
+                for f in sorted({r["family"] for r in rows})
+                if (s := [len(r["prompt_ids"]) for r in rows if r["family"] == f])
+            },
+        },
+    )
 
 
 def analyze(arm):
@@ -84,14 +114,27 @@ def analyze(arm):
     source = read(PUBLIC)
     batches = list(rows_for(arm, SPLIT))
     generated = [r for _, b in batches for r in b["rows"]]
-    if (pin["sha256"] != digest(PUBLIC) or any(b["identity"]["cohort"] != pin["sha256"] for _, b in batches)
-            or [r["id"] for r in generated] != [r["id"] for r in source]):
+    if (
+        pin["sha256"] != digest(PUBLIC)
+        or any(b["identity"]["cohort"] != pin["sha256"] for _, b in batches)
+        or [r["id"] for r in generated] != [r["id"] for r in source]
+    ):
         raise ValueError("Incomplete or unmatched report-context generations")
-    ordinary = {r["id"]: r for r in read(DATA / "development.json") if r["family"] == "financial-reports"}
-    checked = {r["id"] for r in read(ROOT / "finance-interventions.json")["sources"] if "calculated" in r}
+    ordinary = {
+        r["id"]: r
+        for r in read(DATA / "development.json")
+        if r["family"] == "financial-reports"
+    }
+    checked = {
+        r["id"]
+        for r in read(ROOT / "finance-interventions.json")["sources"]
+        if "calculated" in r
+    }
     if len(checked) != 28:
         raise ValueError("Independent reference changed")
-    scores = read(OUT / "scores/development/thinking-calculator/batch-8" / (arm + ".json"))
+    scores = read(
+        OUT / "scores/development/thinking-calculator/batch-8" / (arm + ".json")
+    )
     original = {r["id"]: r["primary"] for r in scores["rows"] if r["id"] in ordinary}
     prior = read(EXHIBITS / "exhibits" / (arm + ".json"))
     prior_answers = {r["id"]: r["correct"] for r in prior["rows"]}
@@ -108,11 +151,22 @@ def analyze(arm):
             before = original[key]
         else:
             gold = exact[key]
-            hit = not r["capped"] and correct(action["answer"], gold["gold"][0], key.endswith("/0"))
+            hit = not r["capped"] and correct(
+                action["answer"], gold["gold"][0], key.endswith("/0")
+            )
             groups.setdefault(r["group"], []).append(hit)
             before = prior_answers[key]
-        replies.append(dict(id=key, group=r["group"], family=public["family"], before=before,
-                            correct=hit, action=action, capped=r["capped"]))
+        replies.append(
+            {
+                "id": key,
+                "group": r["group"],
+                "family": public["family"],
+                "before": before,
+                "correct": hit,
+                "action": action,
+                "capped": r["capped"],
+            }
+        )
     if len(groups) != 64 or any(len(flags) != 4 for flags in groups.values()):
         raise ValueError("Incomplete company group")
     complete = {key: all(flags) for key, flags in groups.items()}
@@ -120,17 +174,36 @@ def analyze(arm):
     conditions = {}
     for name in sorted({row["family"] for row in replies}):
         selected = [r for r in replies if r["family"] == name]
-        conditions[name] = dict(n=len(selected), correct=sum(r["correct"] for r in selected),
-            previous=sum(r["before"] for r in selected), capped=sum(r["capped"] for r in selected))
+        conditions[name] = {
+            "n": len(selected),
+            "correct": sum(r["correct"] for r in selected),
+            "previous": sum(r["before"] for r in selected),
+            "capped": sum(r["capped"] for r in selected),
+        }
     cost["batch_seconds"] = sum(b["batch_seconds"] for _, b in batches)
     cost["prompt_tokens"] = sum(r["prompt_tokens"] for r in generated)
     cost["generated_tokens"] = sum(len(r["ids"]) for r in generated)
-    save(FOLDER / (arm + ".json"), dict(enrollment=digest(PIN), raw={str(p): digest(p) for p,_ in batches},
-        conditions=conditions, cost=cost, answers=replies, complete=complete, effect=effect,
-        material_distraction=effect["gain"] <= -0.05 and effect["interval"][1] < 0,
-        table_vs_original=paired(tables, original),
-        audited_table_vs_original=paired({k:tables[k] for k in checked}, {k:original[k] for k in checked})))
-    print(arm, sum(tables.values()), "of 32", sum(complete.values()), "of 64", flush=True)
+    save(
+        FOLDER / (arm + ".json"),
+        {
+            "enrollment": digest(PIN),
+            "raw": {str(p): digest(p) for p, _ in batches},
+            "conditions": conditions,
+            "cost": cost,
+            "answers": replies,
+            "complete": complete,
+            "effect": effect,
+            "material_distraction": effect["gain"] <= -0.05
+            and effect["interval"][1] < 0,
+            "table_vs_original": paired(tables, original),
+            "audited_table_vs_original": paired(
+                {k: tables[k] for k in checked}, {k: original[k] for k in checked}
+            ),
+        },
+    )
+    print(
+        arm, sum(tables.values()), "of 32", sum(complete.values()), "of 64", flush=True
+    )
 
 
 if __name__ == "__main__":
@@ -140,7 +213,9 @@ if __name__ == "__main__":
     if phase == "build":
         build()
     elif phase == "run":
-        run, _ = commands(Path("outputs/generalist-report-context"), FOLDER / "commands.json")
+        run, _ = commands(
+            Path("outputs/generalist-report-context"), FOLDER / "commands.json"
+        )
         for arm in ARMS:
             run("evaluate", arm, SPLIT)
             run("report_context", arm)
