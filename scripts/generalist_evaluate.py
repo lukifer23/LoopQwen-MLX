@@ -93,7 +93,7 @@ def run(arm, split, width=8, protocol="thinking"):
         )
     reserved = protocol == "thinking-reserve"
     if reserved and (
-        split not in {"development", "finance-interventions"} or width != 8
+        split not in {"development", "finance-interventions", "service-forks"} or width != 8
     ):
         raise ValueError(
             "Answer reservation uses the enrolled development protocols at width eight"
@@ -133,6 +133,14 @@ def run(arm, split, width=8, protocol="thinking"):
         if pin["design"] != digest(proposals.DESIGN):
             raise ValueError("Training proposal design changed")
         group_budget = proposals.BUDGET
+    elif split == "service-forks" and protocol in {"thinking-reserve", "thinking-long"}:
+        from scripts.generalist_service_budget import DESIGN, ENROLL, PARENT, LIMIT
+
+        enrolled = read(ENROLL)
+        if (arm not in {"base", PARENT} or width != 8 or enrolled["design"] != digest(DESIGN)
+            or enrolled["worlds"] != pin["worlds"] or enrolled["public"] != digest(path)):
+            raise ValueError("Different service budget intervention")
+        group_budget = LIMIT
     elif split in {"delivery-pairs", "service-forks"}:
         from scripts.generalist_delivery_fit import EVAL_LIMIT
         from scripts.generalist_delivery_pairs import ACTORS

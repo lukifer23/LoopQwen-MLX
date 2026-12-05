@@ -219,7 +219,7 @@ def enroll():
     print(read(PIN)["complete"], timing)
 
 
-def score(arm):
+def score(arm, protocol="thinking"):
     pin = read(PIN)
     if (
         digest(PUBLIC) != pin["sha256"]
@@ -235,7 +235,7 @@ def score(arm):
     seconds = 0.0
     for start in range(0, len(requests), 8):
         path = (
-            OUT / "generation" / SPLIT / "thinking/batch-8" / arm / f"{start:04}.json"
+            OUT / "generation" / SPLIT / protocol / "batch-8" / arm / f"{start:04}.json"
         )
         b = read(path)
         inputs[path.name] = digest(path)
@@ -253,7 +253,12 @@ def score(arm):
             }
     complete = {w["group"]: all(per[k]["correct"] for k in w["gold"]) for w in worlds}
     save(
-        FOLDER / "service-forks" / (arm + ".json"),
+        (
+            FOLDER / "service-forks"
+            if protocol == "thinking"
+            else FOLDER / "service-budget" / protocol
+        )
+        / (arm + ".json"),
         {
             "inputs": inputs,
             "worlds": pin["worlds"],
