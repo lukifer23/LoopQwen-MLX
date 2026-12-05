@@ -5,18 +5,29 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from loopqwen import REVISION
 from loopqwen import revision_calculation as cache
 from loopqwen.io import digest, read, save
 from loopqwen.procedure_cli import ingest
 from scripts.generalist_calculator_data import PANEL
 from scripts.generalist_calculator_results import ACTORS, FOLDER, correct, paired
 from scripts.generalist_calculator_transfer import SPLIT, TRANSFER
-from scripts.generalist_fit import RELEASE
 from scripts.generalist_material import ROOT
 
 DESIGN = ROOT / "revision-calculation.md"
 DEST = FOLDER / "revision-reuse"
+
+
+def native_release(arm, split):
+    sources = read(FOLDER / split / (arm + ".json"))["raw"]
+    identities = set()
+    for name, sha in sources.items():
+        path = Path(name)
+        if digest(path) != sha:
+            raise ValueError("Changed raw generation: " + name)
+        identities.add(read(path)["identity"]["model"])
+    if len(identities) != 1:
+        raise ValueError("Expected one frozen model identity per condition")
+    return identities.pop()
 
 
 def panel(arm, split, worlds):
@@ -29,11 +40,7 @@ def panel(arm, split, worlds):
     fresh = {}
     stats = Counter()
     rows = []
-    release = (
-        digest(RELEASE / (arm.removesuffix("-q8") + ".safetensors"))
-        if arm != "base"
-        else REVISION
-    )
+    release = native_release(arm, split)
     began = time.perf_counter()
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp)

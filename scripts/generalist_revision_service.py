@@ -1,6 +1,7 @@
 """Price original and amended work through isolated installed CLI processes."""
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -15,7 +16,14 @@ from scripts.generalist_calculator_results import ACTORS, correct, paired
 from scripts.generalist_exhibit_retrieval import INDEX
 from scripts.generalist_fit import BUDGET, RELEASE
 from scripts.generalist_material import OUT
-from scripts.generalist_revision_calculation import DESIGN, DEST, PANEL, SPLIT, TRANSFER
+from scripts.generalist_revision_calculation import (
+    DESIGN,
+    DEST,
+    PANEL,
+    SPLIT,
+    TRANSFER,
+    native_release,
+)
 from scripts.middle_depth_budget import worker
 
 
@@ -50,11 +58,7 @@ def run():
     ).strip()
     if not Path(package).is_relative_to(install_dir / "env"):
         raise ValueError("Expected the isolated install")
-    prices = {}
-    cards = {}
     for split, worlds in (("exhibits", PANEL), (SPLIT, TRANSFER)):
-        totals = Counter()
-        fresh, cached = {}, {}
         for number, world in enumerate(read(worlds)["worlds"][:12]):
             dest = DEST / "timing" / split / f"{number:02d}.json"
             identity = dict(
@@ -173,9 +177,64 @@ def run():
                             ),
                         ),
                     )
+    summarize()
+
+
+def summarize():
+    receipt = read(DEST / "install.json")
+    prices = {}
+    cards = {}
+    for split, worlds in (("exhibits", PANEL), (SPLIT, TRANSFER)):
+        release = native_release(ARM, split)
+        totals = Counter()
+        fresh, cached = {}, {}
+        for number, world in enumerate(read(worlds)["worlds"][:12]):
+            dest = DEST / "timing" / split / f"{number:02d}.json"
+            identity = dict(
+                id=world["id"],
+                wheel=receipt["wheel"],
+                release=release,
+                design=digest(DESIGN),
+                worlds=digest(worlds),
+                index=digest(INDEX),
+            )
             record = read(dest)
             if record["identity"] != identity or len(record["replies"]) != 8:
                 raise ValueError("Timing panel identity changed")
+            parent = None
+            for edition, (rec, _) in enumerate(record["editions"]):
+                doc = world["forks"][2 * edition]["prompt"].rsplit("\n\n", 1)[0]
+                body = json.dumps(
+                    dict(version=1, parent=parent, text=doc),
+                    ensure_ascii=False,
+                    separators=(",", ":"),
+                ).encode()
+                revision = hashlib.sha256(body).hexdigest()
+                if (rec["revision"], rec["parent"], rec["artifact_bytes"]) != (
+                    revision,
+                    parent,
+                    len(body),
+                ):
+                    raise ValueError(
+                        "Installed edition differs from the enrolled public document"
+                    )
+                parent = revision
+            for r in record["replies"]:
+                ed, q = r["edition"], r["query"]
+                fork = world["forks"][2 * ed + q]
+                output = r["output"]
+                if (
+                    output["revision"],
+                    output["question"],
+                    r["gold"],
+                    r["correct"],
+                ) != (
+                    record["editions"][ed][0]["revision"],
+                    fork["prompt"].rsplit("\n\n", 1)[1],
+                    fork["gold"],
+                    correct(output["answer"], fork["gold"], q == 0),
+                ):
+                    raise ValueError("Installed question, grade or source differs")
             totals["cache_bytes"] += record["cache_bytes"]
             totals["source_bytes"] += sum(
                 e[0]["artifact_bytes"] for e in record["editions"]
@@ -217,9 +276,10 @@ def run():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", nargs="?", choices=("measure",))
-    if parser.parse_args().phase is not None:
-        run()
+    parser.add_argument("phase", nargs="?", choices=("measure", "summarize"))
+    phase = parser.parse_args().phase
+    if phase is not None:
+        (run if phase == "measure" else summarize)()
     else:
         from scripts.generalist_campaign import commands
 
