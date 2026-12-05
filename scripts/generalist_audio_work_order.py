@@ -112,6 +112,8 @@ def run(arm, cli):
     from scripts.generalist_fit import BUDGET, OUT, RELEASE
     from scripts.middle_depth_budget import worker
 
+    from scripts.generalist_technical_rehearsal import ARMS as TECHNICAL, BOOK, LIMIT as TECHNICAL_LIMIT
+
     budget = ("generalist-installed-audio", 150)
     additional = None
     if arm in CONTINUATIONS:
@@ -119,6 +121,8 @@ def run(arm, cli):
 
         verify()
         budget, additional = EVAL_LIMIT, LIMIT
+    elif arm in (BOOK, *TECHNICAL.values()):
+        budget, additional = TECHNICAL_LIMIT, ("technical-installed-audio", 120)
     elif arm in FILING_ARMS:
         budget = FILING_LIMIT
     elif arm not in ACTORS:
@@ -259,8 +263,10 @@ def run(arm, cli):
 
 
 if __name__ == "__main__":
+    from scripts.generalist_technical_rehearsal import ARMS as TECHNICAL, BOOK
+
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("phase", choices=("enroll", *ACTORS, *CONTINUATIONS, *FILING_ARMS))
+    p.add_argument("phase", choices=("enroll", *ACTORS, *CONTINUATIONS, *FILING_ARMS, BOOK, *TECHNICAL.values()))
     p.add_argument("--cli", type=Path, default=INSTALL)
     args = p.parse_args()
     enroll() if args.phase == "enroll" else run(args.phase, args.cli)
