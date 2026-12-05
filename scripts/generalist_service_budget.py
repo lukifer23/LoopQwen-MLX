@@ -87,7 +87,56 @@ def run():
         raise RuntimeError(incomplete)
 
 
+def figure():
+    import numpy as np
+    from matplotlib import pyplot as plt
+
+    result = read(DEST / "result.json")
+    if result["incomplete"] or result["pin"] != digest(ENROLL):
+        raise ValueError("Incomplete or mismatched intervention")
+    conditions = ("thinking", "thinking-reserve", "thinking-long")
+    fig, axes = plt.subplots(1, 2, figsize=(7.8, 2.8), constrained_layout=True)
+    for j, (arm, label, color) in enumerate(
+        (
+            ("base", "Untouched Base", "#365c80"),
+            (PARENT, "Preference reader", "#3f775b"),
+        )
+    ):
+        rows = [result["conditions"][f"{policy}/{arm}"] for policy in conditions]
+        for ax, field in zip(axes, ("complete", "seconds"), strict=True):
+            values = [r[field] for r in rows]
+            bars = ax.bar(
+                np.arange(3) + (j - 0.5) * 0.38, values, 0.36, color=color, label=label
+            )
+            ax.bar_label(
+                bars, fmt="%d" if field == "complete" else "%.1f", padding=2, fontsize=8
+            )
+    for ax, label, limit in zip(
+        axes,
+        ("Complete groups (out of 24)", "Native seconds for 96 requests"),
+        (25, 98),
+        strict=True,
+    ):
+        ax.set_xticks(
+            [0, 1, 2], ["192 tokens", "192 with\nreservation", "1,024 tokens"]
+        )
+        ax.set(ylabel=label, ylim=(0, limit))
+        ax.spines[["right", "top"]].set_visible(False)
+    axes[1].legend(frameon=False, loc="upper left", fontsize=8)
+    path = Path("paper/generalist/service-allowances.pdf")
+    fig.savefig(path, metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+    print(path, digest(path))
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=("enroll", "run"))
-    (enroll if p.parse_args().action == "enroll" else run)()
+    p.add_argument("action", choices=("enroll", "run", "figure"))
+    action = p.parse_args().action
+    if action == "enroll":
+        enroll()
+    elif action == "run":
+        run()
+        figure()
+    else:
+        figure()
