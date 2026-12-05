@@ -129,6 +129,12 @@ def run(arm, repeat=False):
         budget = PROCEDURE_TRANSFER
     if arm.startswith("average-"):
         budget = WEIGHT_AVERAGE
+    if arm.startswith("preserved-"):
+        from scripts.generalist_decision_teacher import ARMS, DESIGN, EVAL, PIN
+
+        if arm not in ARMS or read(PIN)["design"] != digest(DESIGN):
+            raise ValueError("Different decision distillation retention protocol")
+        budget = EVAL
     if arm.startswith("nonfiction-"):
         from scripts.generalist_technical_rehearsal import ARMS, DESIGN, LIMIT, PIN
 
