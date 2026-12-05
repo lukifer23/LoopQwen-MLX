@@ -48,7 +48,9 @@ def pressure_stop(pid, launched):
 
 
 def wait_for_memory():
+    import fcntl
     import psutil
+    from loopqwen.worker import lease_path, stable_lease_path
 
     while True:
         pressure = int(
@@ -57,8 +59,19 @@ def wait_for_memory():
             )
         )
         if pressure == 1 and psutil.virtual_memory().available >= 1.5 * 2**30:
-            return
-        time.sleep(30)
+            for path in (stable_lease_path(), lease_path()):
+                if not path.exists():
+                    continue
+                with path.open() as lock:
+                    try:
+                        fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                    except BlockingIOError:
+                        break
+            else:
+                return
+            time.sleep(1)
+        else:
+            time.sleep(30)
 
 
 def commands(logroot, receipt):
@@ -76,7 +89,7 @@ def commands(logroot, receipt):
             raise ValueError(args)
         path = logroot / ("-".join([script, *map(str, args)]) + ".log")
         wait = os.environ.get("LOOPQWEN_WAIT_FOR_IDLE") == "1" and (
-            script in {"evaluate", "delivery_fit", "retention"}
+            script in {"evaluate", "delivery_fit", "retention", "revision_service"}
             or (script == "grounded_work" and args[:1] == ("fit",))
         )
         cooldown = 0

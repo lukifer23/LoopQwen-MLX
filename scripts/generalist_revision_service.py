@@ -1,5 +1,6 @@
 """Price original and amended work through isolated installed CLI processes."""
 
+import argparse
 import json
 import os
 import subprocess
@@ -215,4 +216,15 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("phase", nargs="?", choices=("measure",))
+    if parser.parse_args().phase is not None:
+        run()
+    else:
+        from scripts.generalist_campaign import commands
+
+        dispatch, _ = commands(
+            Path("outputs/generalist-revision-reader-timing"),
+            DEST / "service-commands.json",
+        )
+        dispatch("revision_service", "measure")
