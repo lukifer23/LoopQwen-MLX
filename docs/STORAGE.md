@@ -103,3 +103,9 @@ The usual `unpack` commands still take the original archive paths. To materializ
 .venv/bin/python -m loopqwen.transport_delta restore exports/tool-language-01.lqzip
 .venv/bin/python -m loopqwen.transport_delta restore exports/tool-language-packed-03.lqzip
 ```
+
+The optional historical reentry Base ZIP can also be rebuilt offline from the certified standalone Base tensor and its export inventory. An isolated reconstruction produced the original 1,196,502,704 bytes, archive SHA-256 and all members. Retiring the redundant ZIP increased available APFS space by 1,196,576,768 bytes during the measurement. A second fresh process rebuilt and verified it after retirement in 93.23 seconds. The installed distribution check restores into its temporary directory when needed. To materialize the original ZIP for an external program, run the command below. [Reconstruction and original checksum](measurements/generalist/storage/reentry-reference-recovery.json) · [Retirement and second restore](measurements/generalist/storage/reentry-reference-retirement.json)
+
+```sh
+.venv/bin/python scripts/reentry_distribution.py restore-reference
+```
