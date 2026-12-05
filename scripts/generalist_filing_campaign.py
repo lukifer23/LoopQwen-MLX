@@ -5,13 +5,14 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from loopqwen.io import digest, read, save
+from loopqwen.store import Store
 from scripts.generalist_anchor_data import ACTORS as ANCHORS
 from scripts.generalist_anchor_workload import workload
 from scripts.generalist_calculator_results import paired
 from scripts.generalist_campaign import commands
 from scripts.generalist_delivery_fit import positions
 from scripts.generalist_filing_fit import ARMS, DESIGN, FOLDER, MODES, PIN, TRAIN
-from scripts.generalist_fit import RELEASE
+from scripts.generalist_fit import RELEASE, STORE
 from scripts.generalist_material import OUT, lines
 from scripts.generalist_report_context import FOLDER as CONTEXT
 from scripts.generalist_report_context import analyze
@@ -69,7 +70,7 @@ def exposure(mode):
     charge = [
         read(p)
         for p in (OUT / "charges").glob("*.json")
-        if read(p)["job"] == arm.removesuffix("-q8")
+        if read(p).get("budget_group") == "generalist-filing-context-" + mode
     ]
     if not charge or any(r["status"] == "running" for r in charge):
         raise ValueError("Missing final fitting charges")
@@ -173,6 +174,30 @@ def summary():
     print(primary, flush=True)
 
 
+def fit_arm(mode, run):
+    if mode == "compact":
+        run("filing_fit", mode)
+        return
+    from scripts.generalist_filing_checkpoint import LINEAGE, QUAL, identity
+
+    db = Store(root=STORE)
+    try:
+        gens = db.generations(LINEAGE)
+    finally:
+        db.close()
+    step = gens[0]["step"] if gens else 0
+    if step < 192:
+        run("filing_fit", "filing", "--until", 192)
+    proof = read(QUAL) if QUAL.is_file() else {}
+    if step <= 192 and (
+        step < 192
+        or proof.get("generation") != gens[0]["manifest"]
+        or proof.get("identity") != identity()
+    ):
+        run("filing_checkpoint", "qualify")
+    run("filing_checkpoint", "resume")
+
+
 def campaign():
     problems = {}
     for mode, arm in zip(MODES, ARMS, strict=True):
@@ -182,7 +207,7 @@ def campaign():
                     Path("outputs/generalist-filing"),
                     FOLDER / (mode + "-fit-commands.json"),
                 )
-                run("filing_fit", mode)
+                fit_arm(mode, run)
             grade_arm(mode)
         except (RuntimeError, ValueError, FileNotFoundError) as exc:
             problems[mode] = str(exc)
