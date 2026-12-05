@@ -1,0 +1,242 @@
+"""Score parent-guided decision preservation with paired source-level uncertainty."""
+
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+
+from loopqwen.io import digest, read, save
+from scripts.generalist_anchor_workload import workload
+from scripts.generalist_audio_work_order import FOLDER as AUDIO
+from scripts.generalist_calculator_results import paired
+from scripts.generalist_decision_teacher import (
+    ARMS,
+    FOLDER,
+    PIN,
+    SEEDS,
+    TEACHER,
+    checked,
+    key,
+    schedule,
+)
+from scripts.generalist_delivery_fit import positions
+from scripts.generalist_filing_campaign import CONTEXT
+from scripts.generalist_material import OUT
+from scripts.generalist_select import evidence
+
+STRATA = ("exhibits", "calculator-tatqa")
+HARD = tuple(f"nonfiction-mixed-{seed}-512-q8" for seed in SEEDS)
+
+
+def effect(pairs):
+    """Average fitting orders within a source, preserving the two publisher sizes."""
+    rng = np.random.default_rng(42019)
+    draws = np.zeros(20000)
+    observed = 0.0
+    for family, n in zip(STRATA, (64, 52), strict=True):
+        differences = []
+        for candidate, control in pairs:
+            a, b = candidate[family], control[family]
+            if (
+                a.keys() != b.keys()
+                or len(a) != n
+                or a.keys() != pairs[0][0][family].keys()
+            ):
+                raise ValueError("Unpaired publisher sources")
+            differences.append([int(a[k]) - int(b[k]) for k in sorted(a)])
+        d = np.mean(differences, axis=0)
+        draws += rng.choice(d, (len(draws), n)).sum(axis=1)
+        observed += d.sum()
+    interval = np.quantile(draws / 116, [0.025, 0.975]).tolist()
+    return {
+        "sources": 116,
+        "orders": len(pairs),
+        "gain": observed / 116,
+        "interval": interval,
+        "passed": bool(observed / 116 >= 0.05 and interval[0] > 0),
+    }
+
+
+def training(seed):
+    ref = {}
+    cache = read(FOLDER / "teacher.json")
+    for name, sha in cache["packs"].items():
+        if digest(Path(name)) != sha:
+            raise ValueError(name)
+        for r in read(name)["rows"]:
+            if r["key"] in ref:
+                raise ValueError("Duplicate parent answer")
+            ref[r["key"]] = r
+    if len(ref) != 192:
+        raise ValueError("Incomplete teacher")
+    counts, norms, packs = Counter(), {}, {}
+    rows = read(schedule(seed))
+    for end in range(64, 513, 64):
+        p = FOLDER / "fit" / f"preserved-{seed}-{end}.json"
+        pack = read(p)
+        if pack["identity"]["enrollment"] != digest(PIN) or pack["identity"][
+            "teacher"
+        ] != digest(FOLDER / "teacher.json"):
+            raise ValueError(p)
+        for i, (r, record) in enumerate(
+            zip(rows[end - 64 : end], pack["records"], strict=True), end - 63
+        ):
+            t = ref.get(key(r))
+            accepted = t is not None and t["accepted"]
+            expected = (
+                i,
+                r["family"],
+                r["source"],
+                len(positions(r)),
+                len(r["compact"]) + len(r["a"]) - 1,
+                len(t["positions"]) if accepted else 0,
+                len(r["compact"]) + len(t["tokens"]) - 1 if accepted else 0,
+            )
+            fields = (
+                "step",
+                "family",
+                "source",
+                "targets",
+                "shifted",
+                "soft_targets",
+                "extra_shifted",
+            )
+            if tuple(record[k] for k in fields) != expected:
+                raise ValueError((p, i))
+            counts.update({k: record[k] for k in fields[3:]})
+            if "gradient_norms" in record:
+                norms.setdefault(r["family"], record["gradient_norms"])
+        packs[str(p)] = digest(p)
+    return {
+        "training": digest(schedule(seed)),
+        "packs": packs,
+        "updates": len(rows),
+        "tokens": counts,
+        "first_gradient_norms": norms,
+        "optimizer_seconds": pack["seconds"],
+    }
+
+
+def parent_partition(jobs, arm, hard):
+    """Locate every changed source by whether the frozen teacher solved it."""
+    result = {}
+    for family in jobs[arm]:
+        groups = {k: [] for k in ("restored_parent", "surpassed_parent", "lost_parent", "lost_control_gain")}
+        for source, old in jobs[hard][family].items():
+            new = jobs[arm][family][source]
+            if old == new:
+                continue
+            parent = jobs[TEACHER][family][source]
+            if new:
+                group = "restored_parent" if parent else "surpassed_parent"
+            else:
+                group = "lost_parent" if parent else "lost_control_gain"
+            groups[group].append(source)
+        result[family] = groups
+    return result
+
+
+def report():
+    checked()
+    jobs, arms = {}, {}
+    for arm in dict.fromkeys(("base", TEACHER, *HARD, *ARMS)):
+        jobs[arm], cost = workload(arm)
+        context = read(CONTEXT / (arm + ".json"))
+        arms[arm] = {
+            "workload": cost,
+            "expanded": sum(context["complete"].values()),
+            "expanded_seconds": context["cost"],
+        }
+    comparisons = {}
+    service = {}
+    for seed, arm, hard in zip(SEEDS, ARMS, HARD, strict=True):
+        tag = arm.removesuffix("-q8")
+        entry = arms[arm]
+        entry["training"] = training(seed)
+        entry["retention"] = evidence(arm)
+        entry["storage"] = read(OUT / "storage" / (tag + ".json"))["totals"]
+        recovery = read(OUT / "verified-resume" / (tag + ".json"))
+        if [r["optimizer_step"] for r in recovery["generations"]] != [512, 448]:
+            raise ValueError("Unexpected recovery horizon")
+        audio = read(AUDIO / (arm + ".json"))
+        entry["audio"] = {
+            "correct": sum(r["correct"] for r in audio["replies"]),
+            "complete": audio["complete"],
+            "responses": [r["reply"]["answer"] for r in audio["replies"]],
+            "transcript": digest(AUDIO / (arm + ".json")),
+        }
+        decisions = effect([(jobs[arm], jobs[hard])])
+        views = {}
+        for control in ("base", hard, TEACHER):
+            results = {s: paired(jobs[arm][s], jobs[control][s]) for s in jobs[arm]}
+            results["expanded"] = paired(
+                read(CONTEXT / (arm + ".json"))["complete"],
+                read(CONTEXT / (control + ".json"))["complete"],
+            )
+            views[control] = results
+        long = read(OUT / "comparison/development/thinking-long" / (arm + ".json"))
+        content = long["screen"]
+        gates = {
+            "actions": decisions["passed"],
+            "retain": entry["retention"]["prose_ok"],
+            "content": content["macro_gain"] >= 0.05 and content["interval"][0] > 0,
+        }
+        comparisons[arm] = {
+            "matched_primary": decisions,
+            "parent_partition": parent_partition(jobs, arm, hard),
+            "paired": views,
+            "long": long,
+            "gates": gates,
+        }
+        service[arm] = {}
+        for split, protocol, n in (
+            ("development", "thinking", 224),
+            ("development", "thinking-long", 224),
+            ("calculator-exhibits", "thinking", 256),
+            ("calculator-tatqa", "thinking", 208),
+            ("report-context", "thinking", 288),
+        ):
+            root = OUT / "generation" / split / protocol / "batch-8"
+
+            def rows(name, root=root):
+                return [
+                    r
+                    for p in sorted((root / name).glob("*.json"))
+                    for r in read(p)["rows"]
+                ]
+
+            actual = rows(arm)
+            if len(actual) != n or len({r["id"] for r in actual}) != n:
+                raise ValueError(root)
+            for control in ("base", hard):
+                if [(r["id"], r["prompt_tokens"]) for r in actual] != [
+                    (r["id"], r["prompt_tokens"]) for r in rows(control)
+                ]:
+                    raise ValueError("Different service enrollment or prompt length")
+            service[arm][split + "/" + protocol] = {
+                "requests": n,
+                "capped": sum(r["capped"] for r in actual),
+            }
+    charges = [read(p) for p in sorted((FOLDER / "charges").glob("*.json"))]
+    if any(r["status"] == "running" for r in charges):
+        raise ValueError("Unsettled charges")
+    fit = sum(r["seconds"] for r in charges if r["stage"] == "fit")
+    evaluation = sum(r["seconds"] for r in charges if r["stage"] == "eval")
+    result = {
+        "arms": arms,
+        "comparisons": comparisons,
+        "service": service,
+        "worker_seconds": {"fit": fit, "eval": evaluation},
+        "across_orders": effect(
+            [(jobs[a], jobs[h]) for a, h in zip(ARMS, HARD, strict=True)]
+        ),
+        "passed": all(all(c["gates"].values()) for c in comparisons.values()),
+        "teacher": digest(FOLDER / "teacher.json"),
+    }
+    save(FOLDER / "result.json", result)
+    return result
+
+
+if __name__ == "__main__":
+    result = report()
+    print(result["passed"], result["across_orders"], result["worker_seconds"])

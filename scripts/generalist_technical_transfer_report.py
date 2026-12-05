@@ -151,9 +151,16 @@ def main():
     )
 
 
-def rebuild_long():
+def rebuild_long(decisions=False):
     protocol = "thinking-long"
-    arms = ("base", PARENT, *(arm for _, arm in PAIRS))
+    pairs = [(arm, ("base", PARENT)) for _, arm in PAIRS]
+    output = FOLDER
+    if decisions:
+        from scripts.generalist_decision_results import ARMS, HARD
+        from scripts.generalist_decision_teacher import FOLDER as DECISIONS
+        output = DECISIONS
+        pairs = [(arm, ("base", control)) for arm, control in zip(ARMS, HARD, strict=True)]
+    arms = tuple(dict.fromkeys(name for arm, controls in pairs for name in (arm, *controls)))
     raw = OUT / "generation/development" / protocol / "batch-8"
     inputs = [
         Path("loopqwen"),
@@ -175,8 +182,8 @@ def rebuild_long():
                 if script == "score":
                     root = root / "batch-8"
                 paths.append(root / (arm + ".json"))
-        for _, arm in PAIRS:
-            for control in ("base", PARENT):
+        for arm, controls in pairs:
+            for control in controls:
                 run(
                     "compare",
                     arm,
@@ -194,7 +201,7 @@ def rebuild_long():
             if read(checkout / p) != read(p):
                 raise ValueError(p)
     save(
-        FOLDER / "clean-allowance.json",
+        output / "clean-allowance.json",
         {
             "commit": commit,
             "cohort": digest(cohort),
@@ -208,4 +215,6 @@ def rebuild_long():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rebuild-long", action="store_true")
-    rebuild_long() if parser.parse_args().rebuild_long else main()
+    parser.add_argument("--decisions", action="store_true")
+    args = parser.parse_args()
+    rebuild_long(args.decisions) if args.rebuild_long or args.decisions else main()
