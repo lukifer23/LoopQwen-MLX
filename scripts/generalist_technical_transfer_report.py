@@ -1,11 +1,16 @@
 """Compare completed and incomplete authored work orders and manual transfer jobs."""
 
+import argparse
+import subprocess
+import time
 from collections import defaultdict
+from pathlib import Path
 
 from loopqwen.io import digest, read, save
 from scripts.generalist_audio_work_order import FOLDER as AUDIO
 from scripts.generalist_calculator_results import correct
-from scripts.generalist_material import OUT
+from scripts.generalist_material import DATA, OUT, ROOT
+from scripts.generalist_rehearsal_rebuild import scoring_tree
 from scripts.generalist_technical_manuals import DEST, PIN, READERS
 from scripts.generalist_technical_results import FOLDER, PAIRS, PARENT
 
@@ -141,10 +146,66 @@ def main():
             "evaluation_tranche_seconds": sum(
                 r["seconds"] for r in charges if r["stage"] == "eval"
             ),
-            "scope": "One WAV work order and two GNU manual lineages, all open development sources. No selection from these examples. Each manual's six altered-return or verified-return responses across the two sources are correlated with the six baseline responses.",
+            "scope": "One WAV work order and two GNU manual lineages, all open development sources. No selection from these examples. Each return condition reuses the same six source editions.",
+        },
+    )
+
+
+def rebuild_long():
+    protocol = "thinking-long"
+    arms = ("base", PARENT, *(arm for _, arm in PAIRS))
+    raw = OUT / "generation/development" / protocol / "batch-8"
+    inputs = [
+        Path("loopqwen"),
+        Path("scripts"),
+        Path("experiments"),
+        Path("research/experiments"),
+        ROOT,
+        *(raw / arm for arm in arms),
+    ]
+    cohort = DATA / "development.json"
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    begin = time.monotonic()
+    paths = []
+    with scoring_tree(commit, inputs, (cohort,), ifeval=True) as (checkout, run):
+        for arm in arms:
+            for script, folder in (("score", "scores"), ("content", "content")):
+                run(script, arm, "development", "--protocol", protocol)
+                root = OUT / folder / "development" / protocol
+                if script == "score":
+                    root = root / "batch-8"
+                paths.append(root / (arm + ".json"))
+        for _, arm in PAIRS:
+            for control in ("base", PARENT):
+                run(
+                    "compare",
+                    arm,
+                    "development",
+                    "--protocol",
+                    protocol,
+                    "--control",
+                    control,
+                )
+                key = arm if control == "base" else arm + "-vs-" + control
+                paths.append(
+                    OUT / "comparison/development" / protocol / (key + ".json")
+                )
+        for p in paths:
+            if read(checkout / p) != read(p):
+                raise ValueError(p)
+    save(
+        FOLDER / "clean-allowance.json",
+        {
+            "commit": commit,
+            "cohort": digest(cohort),
+            "answers": 224 * len(arms),
+            "seconds": time.monotonic() - begin,
+            "regenerated": {str(p): digest(p) for p in paths},
         },
     )
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rebuild-long", action="store_true")
+    rebuild_long() if parser.parse_args().rebuild_long else main()

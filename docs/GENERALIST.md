@@ -1019,4 +1019,8 @@ Including the installed audio demonstration, GNU manual tests and long ordinary 
 .venv/bin/python -m scripts.generalist_technical_manuals nonfiction-mixed-59117-512-q8
 .venv/bin/python -m scripts.generalist_audio_work_order nonfiction-mixed-59117-512-q8
 .venv/bin/python -m scripts.generalist_technical_transfer_report
+.venv/bin/python -m scripts.generalist_technical_transfer_report --rebuild-long
 ```
+
+
+A clean scoring tree regenerated the 896 long-budget ordinary answers’ scores for Base, the table parent and both mixed releases, including the strict grader, content screen, paired differences and native service times, in 14.98 seconds. The local post-campaign Git pack saved 18,296,832 private APFS bytes. All 43 generalist inference deltas verified afterward. [Clean ordinary-score reconstruction](measurements/generalist/technical-rehearsal/clean-allowance.json) · [Post-pack checks and storage](measurements/generalist/storage/technical-git-repack.json)
