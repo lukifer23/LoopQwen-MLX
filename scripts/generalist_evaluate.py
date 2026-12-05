@@ -161,6 +161,14 @@ def run(arm, split, width=8, protocol="thinking"):
         ):
             raise ValueError("Different source-discrimination enrollment")
         group_budget = EVAL_LIMIT
+    elif arm.endswith("-once") and arm.startswith(("anchor-", "rehearsal-")):
+        from scripts.generalist_rehearsal_visits import DESIGN, LIMIT, ONCE, PIN, SPLITS
+
+        registered = read(PIN)
+        if (arm not in ONCE or split not in SPLITS or width != 8 or protocol != "thinking"
+                or registered["design"] != digest(DESIGN) or registered["cohorts"][split] != digest(path)):
+            raise ValueError("Different physical visit intervention")
+        group_budget = LIMIT
     elif arm.startswith("rehearsal-"):
         from scripts.generalist_rehearsal_repeat import ARM, DESIGN, EVAL_LIMIT, PIN
 
