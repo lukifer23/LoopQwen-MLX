@@ -72,7 +72,8 @@ def main(filings=False, repair=False, technical=False, decisions=False):
         splits += ("report-context",)
         output = FILINGS
         if decisions:
-            from scripts.generalist_decision_teacher import ARMS as PRESERVED, FOLDER as DECISIONS
+            from scripts.generalist_decision_teacher import ARMS as PRESERVED
+            from scripts.generalist_decision_teacher import FOLDER as DECISIONS
 
             output = DECISIONS
             models = PRESERVED
