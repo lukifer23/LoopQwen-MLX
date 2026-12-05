@@ -9,6 +9,7 @@ import numpy as np
 from loopqwen.io import digest, read, save
 from scripts.generalist_anchor_workload import workload
 from scripts.generalist_audio_work_order import FOLDER as AUDIO
+from scripts.generalist_calculator_results import FOLDER as EXHIBITS
 from scripts.generalist_calculator_results import paired
 from scripts.generalist_decision_teacher import (
     ARMS,
@@ -145,6 +146,48 @@ def parent_partition(jobs, arm, hard):
     return result
 
 
+def examples(arm, hard):
+    selected = {}
+    for corpus, label in zip(STRATA, ("company", "sampling_unit"), strict=True):
+        a, b = (read(EXHIBITS / corpus / (name + ".json")) for name in (arm, hard))
+        previous = {r["id"]: r for r in b["rows"]}
+        ordered = sorted(a["rows"], key=lambda r: r["id"])
+        for direction in (True, False):
+            differing = [
+                r
+                for r in ordered
+                if r["correct"] == direction
+                and previous[r["id"]]["correct"] != direction
+            ]
+            if not differing:
+                continue
+            source = next(
+                (
+                    r[label]
+                    for r in differing
+                    if a["complete"][r[label]] != b["complete"][r[label]]
+                ),
+                differing[0][label],
+            )
+            rows = [r for r in ordered if r[label] == source]
+            if len(rows) != 4:
+                raise ValueError("Incomplete source example")
+            selected[corpus + ("/rescue" if direction else "/spoil")] = {
+                "source": source,
+                "complete": [b["complete"][source], a["complete"][source]],
+                "forks": [
+                    {
+                        "id": r["id"],
+                        "reference": r["gold"],
+                        "hard": previous[r["id"]]["delivery"]["answer"],
+                        "guided": r["delivery"]["answer"],
+                    }
+                    for r in rows
+                ],
+            }
+    return selected
+
+
 def report():
     checked()
     jobs, arms = {}, {}
@@ -203,6 +246,7 @@ def report():
         comparisons[arm] = {
             "matched_primary": decisions,
             "parent_partition": parent_partition(jobs, arm, hard),
+            "examples": examples(arm, hard),
             "paired": views,
             "long": long,
             "gates": gates,
