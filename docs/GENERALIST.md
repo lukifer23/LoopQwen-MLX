@@ -1032,3 +1032,16 @@ The prospective [decision-distillation design](../research/diagnostics/generalis
 The frozen eight-bit parent generated 192 answers in 56.17 worker seconds, including replay to extract token probabilities. It qualified on 58/64 amended or original calculations, 64/64 stable cells, 14/16 grounded reading, 14/16 inference, 5/16 report arithmetic and 0/16 worked arithmetic. It qualified on all four questions for 29/32 training sources. Single-request recomputation agreed with the native batch's chosen token at all 2,407 selected positions. The accepted arithmetic actions were checked against executable source expressions. The ordinary answers used the training labels. [Parent generations, token probabilities and rejection counts](measurements/generalist/decision-distillation/teacher.json)
 
 Order 48109 finished 512 updates in 187.54 optimizer seconds. The portable release SHA-256 is `d6414d988576466a403a309fdabd97ba541a2f1b4b8464646a75f9725ece04ba`. The hard stream supplied 24,808 supervised positions in 114,305 shifted inputs. The additional forward and backward passes processed 39,530 shifted inputs. [Release manifest](../adapters/generalist/preserved-48109-512.json)
+
+Order 59117 completed the identical hard and soft exposure in 187.52 optimizer seconds. The two fits plus the shared teacher cost 437.01 native worker seconds. For each released delta a fresh process materialized optimizer steps 448 and 512 and checked every file against its manifest. Both can resume from their local store; the portable adapter and its manifest are sufficient for inference. [Second release](../adapters/generalist/preserved-59117-512.json) · [First restore](measurements/generalist/verified-resume/preserved-48109-512.json) · [Second restore](measurements/generalist/verified-resume/preserved-59117-512.json)
+
+Reproduce or resume using the enrolled training inputs on this Mac:
+
+```sh
+.venv/bin/python -m scripts.generalist_sources --calculator --technical --restore
+.venv/bin/python -m scripts.generalist_decision_teacher teacher
+.venv/bin/python -m scripts.generalist_decision_fit 48109
+.venv/bin/python -m scripts.generalist_decision_fit 59117
+.venv/bin/python -m scripts.generalist_decision_campaign 48109
+.venv/bin/python -m scripts.generalist_decision_campaign 59117
+```
