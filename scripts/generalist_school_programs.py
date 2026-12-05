@@ -8,6 +8,9 @@ from fractions import Fraction
 from loopqwen.calculator_tool import execute
 from loopqwen.io import digest, read, save
 from scripts.audit_gsm_equations import amount
+from scripts.generalist_calculator_data import PIN as PREVIOUS_PIN
+from scripts.generalist_calculator_data import TRAIN as PREVIOUS_POOL
+from scripts.generalist_calculator_data import school
 from scripts.generalist_material import DATA, EXT, OUT, ROOT, fingerprint, lines
 
 POOL = DATA / "trajectory.jsonl"
@@ -127,6 +130,17 @@ def build():
     if len(enrolled) != 512:
         raise ValueError("Expected the original 512 screened training sources")
     rows = {}
+    if digest(PREVIOUS_POOL) != read(PREVIOUS_PIN)["training"]:
+        raise ValueError("Historical calculator corpus differs")
+    previous = {
+        r["id"].removeprefix("gsm-")
+        for r in lines(PREVIOUS_POOL)
+        if r["family"] == "school-program"
+    }
+    if len(previous) != 512:
+        raise ValueError("Expected all prior school programs")
+    prior_status = Counter()
+    rejections = {}
     reasons = Counter()
     seen = set()
     for r in lines(SOURCE):
@@ -140,7 +154,18 @@ def build():
             record = linked(r["question"], r["answer"])
         except (ValueError, ArithmeticError) as exc:
             reasons[str(exc)] += 1
+            rejections[key] = str(exc)
             continue
+        if key in previous:
+            raise ValueError("Historical program training source repeated")
+        try:
+            old = school(r)
+        except (ArithmeticError, ValueError, SyntaxError):
+            prior_status["outside_previous_builder"] += 1
+        else:
+            if old["steps"] != record["steps"]:
+                raise ValueError("Reference compilers disagree")
+            prior_status["agrees_with_previous_builder"] += 1
         rows[key] = record
     if seen != enrolled:
         raise ValueError("Missing training sources")
@@ -151,6 +176,10 @@ def build():
             "source": digest(SOURCE),
             "accepted": rows,
             "rejected": reasons,
+            "rejections_by_source": rejections,
+            "historical_calculator_pool": digest(PREVIOUS_POOL),
+            "historical_program_overlap": len(rows.keys() & previous),
+            "reference_compiler": prior_status,
             "scope": "Training-only public source IDs index the enrolled publisher questions. Offsets identify printed numbers or explicit number words. They certify numerical support, not a unique semantic role. Every published equality, linked intermediate, dependency and final result was checked. No model outputs or evaluation examples enter this material.",
         },
     )
