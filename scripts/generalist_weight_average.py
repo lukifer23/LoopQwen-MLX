@@ -19,6 +19,8 @@ HORIZONS = {"seed": 3072, "preference": 2048}
 
 
 def names(stage):
+    if stage == "filing-dose":
+        return ["anchor-positive-12031-1024", "filing-compact-37003-1024"], "dose-table-37003-half"
     horizon = HORIZONS[stage]
     return [
         f"{stage}-{seed}-{horizon}" for seed in (12031, 28019)
@@ -43,7 +45,7 @@ def merge(stage):
     paths = [RELEASE / (name + ".safetensors") for name in parent_names]
     destination = RELEASE / (tag + ".safetensors")
     receipt = OUT / "weight-average" / (tag + ".json")
-    declared = digest(ROOT / "weight-average.md")
+    declared = digest(ROOT / ("filing-dose.md" if stage == "filing-dose" else "weight-average.md"))
     parents = {
         name: digest(path) for name, path in zip(parent_names, paths, strict=True)
     }
@@ -157,5 +159,5 @@ def merge(stage):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("stage", choices=HORIZONS)
+    p.add_argument("stage", choices=(*HORIZONS, "filing-dose"))
     merge(p.parse_args().stage)

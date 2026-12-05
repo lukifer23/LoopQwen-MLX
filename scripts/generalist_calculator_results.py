@@ -553,9 +553,10 @@ if __name__ == "__main__":
     from scripts.generalist_rehearsal_repeat import ARM as repeated
 
     from scripts.generalist_filing_fit import ARMS as filing_arms
+    from scripts.generalist_filing_dose import ARM as dose
     from scripts.generalist_rehearsal_visits import ONCE
 
-    cli.add_argument("--arm", choices=(*ACTORS, *anchored, repeated, *ONCE, *filing_arms))
+    cli.add_argument("--arm", choices=(*ACTORS, *anchored, repeated, *ONCE, *filing_arms, dose))
     a = cli.parse_args()
     if a.phase == "qualification":
         audit()

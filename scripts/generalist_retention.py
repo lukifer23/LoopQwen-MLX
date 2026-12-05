@@ -129,6 +129,10 @@ def run(arm, repeat=False):
         budget = PROCEDURE_TRANSFER
     if arm.startswith("average-"):
         budget = WEIGHT_AVERAGE
+    if arm == "dose-table-37003-half-q8":
+        from scripts.generalist_filing_dose import LIMIT
+
+        budget = LIMIT
     if arm.startswith("calculator-"):
         from scripts.generalist_calculator_fit import EVAL_BUDGET
 

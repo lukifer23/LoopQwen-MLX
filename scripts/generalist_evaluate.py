@@ -146,6 +146,13 @@ def run(arm, split, width=8, protocol="thinking"):
         if pin["design"] != digest(DESIGN):
             raise ValueError("Different practical publisher evaluation")
         group_budget = LIMIT
+    elif arm == "dose-table-37003-half-q8":
+        from scripts.generalist_filing_dose import LIMIT, retained
+
+        if (not retained(arm)["passed"] or width != 8 or protocol != "thinking"
+                or split not in {"development", "calculator-exhibits", "calculator-tatqa", "report-context"}):
+            raise ValueError("Midpoint retention prerequisite or service protocol differs")
+        group_budget = LIMIT
     elif arm.startswith("filing-"):
         from scripts.generalist_filing_fit import ARMS, DESIGN, EVAL_LIMIT, PIN
 

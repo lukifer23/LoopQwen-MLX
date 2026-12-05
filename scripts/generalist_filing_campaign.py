@@ -112,6 +112,13 @@ def grade_arm(mode):
     exposure(mode)
     run("recovery", tag)
     run("lineage_storage", tag)
+    grade_service(arm, run, grade)
+    run("retention", arm)
+    run("retention_effects", arm, "base")
+    run("audio_work_order", arm)
+
+
+def grade_service(arm, run, grade):
     grade(arm)
     run("compare", arm, "development")
     run("calculator_results", "ordinary", "--arm", arm)
@@ -127,9 +134,6 @@ def grade_arm(mode):
         run("calculator_results", phase, "--arm", arm)
     run("evaluate", arm, "report-context")
     analyze(arm)
-    run("retention", arm)
-    run("retention_effects", arm, "base")
-    run("audio_work_order", arm)
 
 
 def summary():
