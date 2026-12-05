@@ -56,12 +56,13 @@ def scoring_tree(commit, inputs, sources, *, ifeval=False):
         yield clean, run
 
 
-def main(filings=False, repair=False):
+def main(filings=False, repair=False, technical=False):
+    expanded = filings or repair or technical
     models = ("base", PARENT, PROGRAM, *ACTORS, ARM)
     sources = (DATA / "development.json", REQUESTS, PANEL, PUBLIC)
     output = FOLDER
     splits = ("development", "calculator-exhibits", "calculator-tatqa")
-    if filings or repair:
+    if expanded:
         from scripts.generalist_filing_campaign import ARMS, CONTEXT
         from scripts.generalist_filing_campaign import FOLDER as FILINGS
         from scripts.generalist_report_context import PUBLIC as EXPANDED
@@ -70,7 +71,20 @@ def main(filings=False, repair=False):
         sources += (EXPANDED,)
         splits += ("report-context",)
         output = FILINGS
-        if repair:
+        if technical:
+            from scripts.generalist_technical_rehearsal import ARMS as NEW_ARMS
+            from scripts.generalist_technical_rehearsal import BOOK
+            from scripts.generalist_technical_rehearsal import (
+                FOLDER as TECHNICAL_RESULTS,
+            )
+
+            output = TECHNICAL_RESULTS
+            models = (BOOK, *NEW_ARMS.values())
+            reports = {
+                k: v["workload"]
+                for k, v in read(output / "result.json")["arms"].items()
+            }
+        elif repair:
             from scripts.generalist_prose_repair import ARM as REPAIRED
             from scripts.generalist_prose_repair import FOLDER as REPAIR_RESULTS
 
@@ -129,7 +143,7 @@ def main(filings=False, repair=False):
                 result[corpus] = sum(actual["complete"].values())
             if result != reports[arm]["correct"]:
                 raise ValueError("Different published portfolio counts")
-            if filings or repair:
+            if expanded:
                 run("report_context", arm)
                 path = CONTEXT / (arm + ".json")
                 actual, expected = read(clean / path), read(path)
@@ -145,8 +159,8 @@ def main(filings=False, repair=False):
         output / "clean-workload.json",
         {
             "commit": commit,
-            "answers": (976 if filings or repair else 688) * len(models),
-            "jobs": (436 if filings or repair else 340) * len(models),
+            "answers": (976 if expanded else 688) * len(models),
+            "jobs": (436 if expanded else 340) * len(models),
             "seconds": time.monotonic() - started,
             "checked": checks,
             "supplied": {str(p): digest(p) for p in sources},
@@ -161,4 +175,5 @@ if __name__ == "__main__":
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--filings", action="store_true")
     selection.add_argument("--repair", action="store_true")
+    selection.add_argument("--technical", action="store_true")
     main(**vars(parser.parse_args()))

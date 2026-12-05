@@ -129,6 +129,12 @@ def run(arm, repeat=False):
         budget = PROCEDURE_TRANSFER
     if arm.startswith("average-"):
         budget = WEIGHT_AVERAGE
+    if arm.startswith("nonfiction-"):
+        from scripts.generalist_technical_rehearsal import ARMS, DESIGN, LIMIT, PIN
+
+        if arm not in ARMS.values() or read(PIN)["design"] != digest(DESIGN):
+            raise ValueError("Different technical rehearsal release")
+        budget = LIMIT
     if arm == "prose-repair-48109-512-q8":
         from scripts.generalist_prose_repair import EVAL_LIMIT
 

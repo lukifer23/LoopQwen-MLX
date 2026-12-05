@@ -168,6 +168,14 @@ def run(arm, split, width=8, protocol="thinking"):
             if cross_pin["design"] != digest(crossing.DESIGN) or cross_pin["arm"] != arm:
                 raise ValueError("Different trained reader prompt crossing")
             group_budget = crossing.LIMIT
+    elif arm.startswith("nonfiction-"):
+        from scripts.generalist_technical_rehearsal import ARMS, DESIGN, LIMIT, PIN
+
+        if (arm not in ARMS.values() or width != 8 or protocol != "thinking"
+                or split not in {"development", "calculator-exhibits", "calculator-tatqa", "report-context"}
+                or read(PIN)["design"] != digest(DESIGN)):
+            raise ValueError("Different technical rehearsal service protocol")
+        group_budget = LIMIT
     elif arm == "prose-repair-48109-512-q8":
         from scripts.generalist_prose_repair import DESIGN, EVAL_LIMIT, PIN
 
