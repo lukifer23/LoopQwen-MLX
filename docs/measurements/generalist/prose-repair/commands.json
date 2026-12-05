@@ -1,0 +1,251 @@
+[
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_recovery",
+      "prose-repair-48109-512"
+    ],
+    "returncode": 0,
+    "elapsed": 0.9015969580068486,
+    "local_log": "outputs/generalist-filing/recovery-prose-repair-48109-512.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_lineage_storage",
+      "prose-repair-48109-512"
+    ],
+    "returncode": 0,
+    "elapsed": 0.9075408749922644,
+    "local_log": "outputs/generalist-filing/lineage_storage-prose-repair-48109-512.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention",
+      "prose-repair-48109-512-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 32.62419587500335,
+    "local_log": "outputs/generalist-filing/retention-prose-repair-48109-512-q8.log",
+    "pid": 86824,
+    "idle_seconds": 80.02101858299284,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention_effects",
+      "prose-repair-48109-512-q8",
+      "base"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8100140409951564,
+    "local_log": "outputs/generalist-filing/retention_effects-prose-repair-48109-512-q8-base.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "prose-repair-48109-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 128.46737608300464,
+    "local_log": "outputs/generalist-filing/evaluate-prose-repair-48109-512-q8-development---protocol-thinking.log",
+    "pid": 87058,
+    "idle_seconds": 0.0037820839934283867,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "prose-repair-48109-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 2.3484044170036213,
+    "local_log": "outputs/generalist-filing/score-prose-repair-48109-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "prose-repair-48109-512-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7450342920055846,
+    "local_log": "outputs/generalist-filing/content-prose-repair-48109-512-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "prose-repair-48109-512-q8",
+      "development"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7970639589912025,
+    "local_log": "outputs/generalist-filing/compare-prose-repair-48109-512-q8-development.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_calculator_results",
+      "ordinary",
+      "--arm",
+      "prose-repair-48109-512-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.815645584007143,
+    "local_log": "outputs/generalist-filing/calculator_results-ordinary---arm-prose-repair-48109-512-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "prose-repair-48109-512-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator"
+    ],
+    "returncode": 0,
+    "elapsed": 2.3510849169979338,
+    "local_log": "outputs/generalist-filing/score-prose-repair-48109-512-q8-development---protocol-thinking-calculator.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "prose-repair-48109-512-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7460831670032348,
+    "local_log": "outputs/generalist-filing/content-prose-repair-48109-512-q8-development---protocol-thinking-calculator.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "prose-repair-48109-512-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator",
+      "--control",
+      "base"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7862852080143057,
+    "local_log": "outputs/generalist-filing/compare-prose-repair-48109-512-q8-development---protocol-thinking-calculator---control-base.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "prose-repair-48109-512-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator",
+      "--control",
+      "anchor-positive-12031-1024-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.7799644999904558,
+    "local_log": "outputs/generalist-filing/compare-prose-repair-48109-512-q8-development---protocol-thinking-calculator---control-anchor-positive-12031-1024-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "prose-repair-48109-512-q8",
+      "calculator-exhibits"
+    ],
+    "returncode": 0,
+    "elapsed": 67.06525025000155,
+    "local_log": "outputs/generalist-filing/evaluate-prose-repair-48109-512-q8-calculator-exhibits.log",
+    "pid": 88814,
+    "idle_seconds": 219.2709996670019,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_calculator_results",
+      "exhibits",
+      "--arm",
+      "prose-repair-48109-512-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8619970830040984,
+    "local_log": "outputs/generalist-filing/calculator_results-exhibits---arm-prose-repair-48109-512-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "prose-repair-48109-512-q8",
+      "calculator-tatqa"
+    ],
+    "returncode": 0,
+    "elapsed": 59.294959584003664,
+    "local_log": "outputs/generalist-filing/evaluate-prose-repair-48109-512-q8-calculator-tatqa.log",
+    "pid": 89302,
+    "idle_seconds": 0.003687040996737778,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_calculator_results",
+      "transfer",
+      "--arm",
+      "prose-repair-48109-512-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.836158541002078,
+    "local_log": "outputs/generalist-filing/calculator_results-transfer---arm-prose-repair-48109-512-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "prose-repair-48109-512-q8",
+      "report-context"
+    ],
+    "returncode": 0,
+    "elapsed": 146.566283416003,
+    "local_log": "outputs/generalist-filing/evaluate-prose-repair-48109-512-q8-report-context.log",
+    "pid": 89732,
+    "idle_seconds": 0.003947459001210518,
+    "pressure_stop": null
+  }
+]

@@ -1,0 +1,184 @@
+{
+  "training": "64000f0608cc4b4189d99721d1457217e34965f468d120ae9b8d861bf2c542e2",
+  "retention": {
+    "arm": "prose-repair-48109-512-q8",
+    "weights": "c13cb87917d5f4a9a69f482ab618cb9f3b90fc04ebd94542a9e925a321b61230",
+    "precision": 8,
+    "macro": 0.39285714285714285,
+    "worst_domain_gain": -0.125,
+    "seconds": 86.56621645700943,
+    "prose_penalties": {
+      "books": 0.07090137898921967,
+      "documentation": 0.1117013872911532
+    },
+    "prose_ok": false,
+    "development_pass": false,
+    "measurement_hashes": {
+      "docs/measurements/generalist/scores/development/thinking/batch-8/prose-repair-48109-512-q8.json": "739b4572caecee4974311f94652ed65d2410bf0b500e17425ac8ba6638210ea4",
+      "docs/measurements/generalist/comparison/development/thinking/prose-repair-48109-512-q8.json": "eaad6924c02b558afa0acab8573c704fc44a9cb79d586030ae0aedca6973e08e",
+      "docs/measurements/generalist/retention/prose-repair-48109-512-q8.json": "485bd92bf8deb920a044b091447d8c98dac547d3cc68cfc92752806ef4f3a10c"
+    }
+  },
+  "workload": {
+    "sources": {
+      "docs/measurements/generalist/scores/development/thinking-calculator/batch-8/prose-repair-48109-512-q8.json": "4d14328286927231f80107ca5f974ce32bcd9b51adec2ce02fe4abd02cd80ded",
+      "docs/measurements/generalist/calculator-learning/exhibits/prose-repair-48109-512-q8.json": "c86d786bfc2d0a3ae25403e8c1c52751381ccb491b939100f24dce067935cbe0",
+      "docs/measurements/generalist/calculator-learning/calculator-tatqa/prose-repair-48109-512-q8.json": "fc148097597b4495d77ff0925d5874876ece02b025c1187a5a3339c946cb5844"
+    },
+    "correct": {
+      "ordinary": 88,
+      "exhibits": 39,
+      "calculator-tatqa": 23
+    },
+    "seconds": {
+      "ordinary": 86.56639512300899,
+      "exhibits": 48.504367658882984,
+      "calculator-tatqa": 39.94422883710649
+    },
+    "total_correct": 150,
+    "total_seconds": 175.01499161899847,
+    "correct_jobs_per_minute": 51.42416610568245
+  },
+  "expanded": 37,
+  "comparisons": {
+    "base": {
+      "ordinary": {
+        "gain": 0.3080357142857143,
+        "interval": [
+          0.23660714285714285,
+          0.3794642857142857
+        ],
+        "rescues": 78,
+        "spoils": 9,
+        "both_wrong": 127,
+        "both_correct": 10
+      },
+      "exhibits": {
+        "gain": 0.609375,
+        "interval": [
+          0.484375,
+          0.71875
+        ],
+        "rescues": 39,
+        "spoils": 0,
+        "both_wrong": 25,
+        "both_correct": 0
+      },
+      "calculator-tatqa": {
+        "gain": 0.4423076923076923,
+        "interval": [
+          0.3076923076923077,
+          0.5769230769230769
+        ],
+        "rescues": 23,
+        "spoils": 0,
+        "both_wrong": 29,
+        "both_correct": 0
+      },
+      "expanded": {
+        "gain": 0.578125,
+        "interval": [
+          0.453125,
+          0.703125
+        ],
+        "rescues": 37,
+        "spoils": 0,
+        "both_wrong": 27,
+        "both_correct": 0
+      }
+    },
+    "anchor-positive-12031-1024-q8": {
+      "ordinary": {
+        "gain": -0.044642857142857144,
+        "interval": [
+          -0.08482142857142858,
+          -0.008928571428571428
+        ],
+        "rescues": 5,
+        "spoils": 15,
+        "both_wrong": 121,
+        "both_correct": 83
+      },
+      "exhibits": {
+        "gain": -0.109375,
+        "interval": [
+          -0.20351562499999964,
+          -0.015625
+        ],
+        "rescues": 2,
+        "spoils": 9,
+        "both_wrong": 16,
+        "both_correct": 37
+      },
+      "calculator-tatqa": {
+        "gain": -0.07692307692307693,
+        "interval": [
+          -0.21153846153846154,
+          0.057692307692307696
+        ],
+        "rescues": 4,
+        "spoils": 8,
+        "both_wrong": 21,
+        "both_correct": 19
+      },
+      "expanded": {
+        "gain": 0.046875,
+        "interval": [
+          -0.0625,
+          0.15625
+        ],
+        "rescues": 8,
+        "spoils": 5,
+        "both_wrong": 22,
+        "both_correct": 29
+      }
+    },
+    "filing-compact-37003-1024-q8": {
+      "ordinary": {
+        "gain": -0.05803571428571429,
+        "interval": [
+          -0.10267857142857142,
+          -0.013392857142857142
+        ],
+        "rescues": 7,
+        "spoils": 20,
+        "both_wrong": 116,
+        "both_correct": 81
+      },
+      "exhibits": {
+        "gain": -0.0625,
+        "interval": [
+          -0.15625,
+          0.03125
+        ],
+        "rescues": 3,
+        "spoils": 7,
+        "both_wrong": 18,
+        "both_correct": 36
+      },
+      "calculator-tatqa": {
+        "gain": -0.07692307692307693,
+        "interval": [
+          -0.15384615384615385,
+          -0.019230769230769232
+        ],
+        "rescues": 0,
+        "spoils": 4,
+        "both_wrong": 25,
+        "both_correct": 23
+      },
+      "expanded": {
+        "gain": -0.0625,
+        "interval": [
+          -0.15625,
+          0.03125
+        ],
+        "rescues": 3,
+        "spoils": 7,
+        "both_wrong": 20,
+        "both_correct": 34
+      }
+    }
+  },
+  "eligible_for_replication": false
+}
