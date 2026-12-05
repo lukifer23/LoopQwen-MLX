@@ -146,6 +146,13 @@ def run(arm, split, width=8, protocol="thinking"):
         if pin["design"] != digest(DESIGN):
             raise ValueError("Different practical publisher evaluation")
         group_budget = LIMIT
+    elif arm == "prose-repair-48109-512-q8":
+        from scripts.generalist_prose_repair import DESIGN, EVAL_LIMIT, PIN
+
+        if (read(PIN)["design"] != digest(DESIGN) or width != 8 or protocol != "thinking"
+                or split not in {"development", "calculator-exhibits", "calculator-tatqa", "report-context"}):
+            raise ValueError("Different prose repair service protocol")
+        group_budget = EVAL_LIMIT
     elif arm == "dose-table-37003-half-q8":
         from scripts.generalist_filing_dose import LIMIT, retained
 

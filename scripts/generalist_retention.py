@@ -129,6 +129,10 @@ def run(arm, repeat=False):
         budget = PROCEDURE_TRANSFER
     if arm.startswith("average-"):
         budget = WEIGHT_AVERAGE
+    if arm == "prose-repair-48109-512-q8":
+        from scripts.generalist_prose_repair import EVAL_LIMIT
+
+        budget = EVAL_LIMIT
     if arm == "dose-table-37003-half-q8":
         from scripts.generalist_filing_dose import LIMIT
 
