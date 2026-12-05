@@ -129,6 +129,7 @@ def run(arm, split, width=8, protocol="thinking"):
     rows = read(path)
     root = OUT / "generation" / split / protocol / f"batch-{width}" / arm
     group_budget = None
+    additional_budget = None
     if teaching:
         if pin["design"] != digest(proposals.DESIGN):
             raise ValueError("Training proposal design changed")
@@ -164,6 +165,15 @@ def run(arm, split, width=8, protocol="thinking"):
         from scripts.generalist_delivery_fit import EVAL_LIMIT
 
         group_budget = EVAL_LIMIT
+        if split == "finance-interventions":
+            from scripts.generalist_delivery_tool_returns import ACTORS, DESIGN, ENROLL, LIMIT
+
+            registration = read(ENROLL)
+            if (arm not in ACTORS[2:] or protocol != "thinking" or width != 8
+                    or registration["design"] != digest(DESIGN)
+                    or registration["sources"] != digest(ROOT / "finance-interventions.json")):
+                raise ValueError("Different financial tool-return intervention")
+            additional_budget = ("delivery-tool-returns", LIMIT)
     elif split == "calculator-tatqa":
         from scripts import generalist_calculator_transfer as cross_publisher
 
@@ -237,6 +247,7 @@ def run(arm, split, width=8, protocol="thinking"):
             root=OUT,
             budgets=BUDGET,
             group_budget=group_budget,
+            additional_budget=additional_budget,
         ) as guard,
         ExitStack() as resources,
     ):

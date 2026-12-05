@@ -96,7 +96,7 @@ def recover_charge(path, ended=None):
 
 
 @contextmanager
-def worker(stage, job, *, root=ROOT, budgets=None, group_budget=None):
+def worker(stage, job, *, root=ROOT, budgets=None, group_budget=None, additional_budget=None):
     require_metal()
     acquire()
     ledger = root / "charges"
@@ -106,6 +106,10 @@ def worker(stage, job, *, root=ROOT, budgets=None, group_budget=None):
     if group_budget is not None:
         group, limit = group_budget
         used = sum(r["seconds"] for r in past if r.get("budget_group") == group)
+        credit = min(credit, limit - used)
+    if additional_budget is not None:
+        name, limit = additional_budget
+        used = sum(r["seconds"] for r in past if r.get("additional_budget") == name)
         credit = min(credit, limit - used)
     if job.startswith("middle-read/"):
         limits_by_stage = {"profile": 180, "fit": 1200, "short": 360}
@@ -197,6 +201,8 @@ def worker(stage, job, *, root=ROOT, budgets=None, group_budget=None):
     )
     if group_budget is not None:
         record["budget_group"] = group_budget[0]
+    if additional_budget is not None:
+        record["additional_budget"] = additional_budget[0]
     save(path, record)
     last = 0.0
     heartbeat = start
