@@ -1024,3 +1024,11 @@ Including the installed audio demonstration, GNU manual tests and long ordinary 
 
 
 A clean scoring tree regenerated the 896 long-budget ordinary answers’ scores for Base, the table parent and both mixed releases, including the strict grader, content screen, paired differences and native service times, in 14.98 seconds. The local post-campaign Git pack saved 18,296,832 private APFS bytes. All 43 generalist inference deltas verified afterward. [Clean ordinary-score reconstruction](measurements/generalist/technical-rehearsal/clean-allowance.json) · [Post-pack checks and storage](measurements/generalist/storage/technical-git-repack.json)
+
+## Preserving decisions while repairing prose
+
+The prospective [decision-distillation design](../research/diagnostics/generalist/decision-distillation.md) uses the same 512 hard examples, objective positions and initialization as each mixed technical-rehearsal control. Each of two training orders gets one additional loss on the pre-repair parent's certified free answers. The intervention adds teacher information and training compute. The shared untouched Base remains the whole-model comparator.
+
+The frozen eight-bit parent generated 192 answers in 56.17 worker seconds, including replay to extract token probabilities. It qualified on 58/64 amended or original calculations, 64/64 stable cells, 14/16 grounded reading, 14/16 inference, 5/16 report arithmetic and 0/16 worked arithmetic. It qualified on all four questions for 29/32 training sources. Single-request recomputation agreed with the native batch's chosen token at all 2,407 selected positions. The accepted arithmetic actions were checked against executable source expressions. The ordinary answers used the training labels. [Parent generations, token probabilities and rejection counts](measurements/generalist/decision-distillation/teacher.json)
+
+Order 48109 finished 512 updates in 187.54 optimizer seconds. The portable release SHA-256 is `d6414d988576466a403a309fdabd97ba541a2f1b4b8464646a75f9725ece04ba`. The hard stream supplied 24,808 supervised positions in 114,305 shifted inputs. The additional forward and backward passes processed 39,530 shifted inputs. [Release manifest](../adapters/generalist/preserved-48109-512.json)
