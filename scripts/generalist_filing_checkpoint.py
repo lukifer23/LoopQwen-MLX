@@ -21,6 +21,7 @@ from scripts.generalist_filing_fit import FOLDER, PIN, SEED, TRAIN, fit
 from scripts.generalist_fit import BUDGET, STORE
 from scripts.generalist_material import OUT, ROOT, lines
 from scripts.middle_depth_budget import worker
+from scripts.procedure_release import publish_delta
 
 DESIGN = ROOT / "filing-checkpointing.md"
 QUAL = FOLDER / "checkpoint-qualification.json"
@@ -95,9 +96,14 @@ def qualify():
             state = read(path / "state.json")
             if state["identity"]["enrollment"] != digest(PIN):
                 raise ValueError("Different resumed data")
-            model, _ = load_native(
-                candidate=True, weights=path / "adapter.safetensors", seed=SEED
+            verified_delta = Path(tmp) / "interrupted.safetensors"
+            publish_delta(
+                path / "adapter.safetensors",
+                verified_delta,
+                state,
+                generations[0]["manifest"],
             )
+            model, _ = load_native(candidate=True, weights=verified_delta, seed=SEED)
             model.train()
 
             def calculate(r, checkpoint):
