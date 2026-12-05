@@ -76,6 +76,7 @@ def enroll():
 
 def score(arm, pin, rows, gold):
     figures, outcomes, generous, records, sources = {}, {}, {}, [], {}
+    loads = {}
     for i, batch in enumerate(pin["batches"]):
         split = batch["split"]
         root = OUT / "generation"
@@ -88,6 +89,10 @@ def score(arm, pin, rows, gold):
             )
             cohort = pin["inputs"][split]
         pack = read(path)
+        # The worker copies its one measured load duration into each batch receipt.
+        loads.setdefault(
+            pack["load_seconds"], pack.get("weight_restore_or_verification_seconds")
+        )
         sources[str(path)] = digest(path)
         if pack["identity"]["cohort"] != cohort:
             raise ValueError(path)
@@ -139,6 +144,13 @@ def score(arm, pin, rows, gold):
         "complete": complete,
         "records": records,
         "batches": sources,
+        "loads": [
+            {
+                "load_including_restore_seconds": total,
+                "restore_or_verify_seconds": restore,
+            }
+            for total, restore in loads.items()
+        ],
     }
 
 

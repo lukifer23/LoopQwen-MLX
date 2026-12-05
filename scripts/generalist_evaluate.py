@@ -301,10 +301,12 @@ def run(arm, split, width=8, protocol="thinking"):
         ExitStack() as resources,
     ):
         start = time.monotonic()
+        restore_seconds = 0.0
         if arm == "strong-q4":
             from scripts.generalist_judge import judge_weights
 
             resources.enter_context(judge_weights())
+            restore_seconds = time.monotonic() - start
         model, tok, model_identity, bits, _ = load_arm(arm)
         stops = [
             tok.encode(token, add_special_tokens=False)
@@ -432,6 +434,8 @@ def run(arm, split, width=8, protocol="thinking"):
                     "identity": identity,
                     "rows": results,
                     "load_seconds": load_seconds,
+                    **({"weight_restore_or_verification_seconds": restore_seconds}
+                       if practical else {}),
                     "batch_seconds": seconds,
                     "performance": asdict(generated.stats),
                     "peak_mlx": mx.get_peak_memory(),
