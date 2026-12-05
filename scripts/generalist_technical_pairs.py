@@ -8,8 +8,9 @@ from loopqwen.io import read, save
 from scripts.generalist_anchor_workload import workload
 from scripts.generalist_calculator_results import FOLDER as CALCULATOR
 from scripts.generalist_filing_campaign import CONTEXT
+from scripts.generalist_filing_edits import measure as amended_operands
 from scripts.generalist_material import OUT
-from scripts.generalist_technical_results import FOLDER, PAIRS
+from scripts.generalist_technical_results import FOLDER, PAIRS, PARENT
 
 
 def source_interval(values):
@@ -110,6 +111,10 @@ def main():
         FOLDER / "pooled.json",
         {
             "pairs": PAIRS,
+            "expanded_operand_counts": {
+                a: amended_operands(a)["counts"]
+                for a in [PARENT, *(a for pair in PAIRS for a in pair)]
+            },
             "effects": pooled,
             "examples": examples,
             "scope": "Mean of the two order-specific differences per independent source. Percent-correct fractions for service, NLL nats/token for retention. Source bootstrap conditions on the two trained orders. Does not estimate variation over additional fits.",
