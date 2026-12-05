@@ -1,0 +1,560 @@
+[
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_anchor_fit",
+      "soft"
+    ],
+    "returncode": 0,
+    "elapsed": 80.85342537499673,
+    "local_log": "outputs/generalist-anchor/anchor_fit-soft.log",
+    "pid": 58166,
+    "idle_seconds": 0.004465749996597879,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_anchor_fit",
+      "positive"
+    ],
+    "returncode": 0,
+    "elapsed": 350.4341215000022,
+    "local_log": "outputs/generalist-anchor/anchor_fit-positive.log",
+    "pid": 58753,
+    "idle_seconds": 0.00413579199812375,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_recovery",
+      "anchor-positive-12031-1024"
+    ],
+    "returncode": 0,
+    "elapsed": 1.0045926669990877,
+    "local_log": "outputs/generalist-anchor/recovery-anchor-positive-12031-1024.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_lineage_storage",
+      "anchor-positive-12031-1024"
+    ],
+    "returncode": 0,
+    "elapsed": 0.925703250002698,
+    "local_log": "outputs/generalist-anchor/lineage_storage-anchor-positive-12031-1024.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "anchor-positive-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 86.99370812499546,
+    "local_log": "outputs/generalist-anchor/evaluate-anchor-positive-12031-1024-q8-development---protocol-thinking.log",
+    "pid": 60470,
+    "idle_seconds": 15.191522125009215,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "anchor-positive-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 2.666768790993956,
+    "local_log": "outputs/generalist-anchor/score-anchor-positive-12031-1024-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "anchor-positive-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8228348749980796,
+    "local_log": "outputs/generalist-anchor/content-anchor-positive-12031-1024-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "anchor-positive-12031-1024-q8",
+      "development"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8541219170001568,
+    "local_log": "outputs/generalist-anchor/compare-anchor-positive-12031-1024-q8-development.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_calculator_results",
+      "ordinary",
+      "--arm",
+      "anchor-positive-12031-1024-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8565620409935946,
+    "local_log": "outputs/generalist-anchor/calculator_results-ordinary---arm-anchor-positive-12031-1024-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "anchor-positive-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator"
+    ],
+    "returncode": 0,
+    "elapsed": 2.6079424579947954,
+    "local_log": "outputs/generalist-anchor/score-anchor-positive-12031-1024-q8-development---protocol-thinking-calculator.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "anchor-positive-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator"
+    ],
+    "returncode": 0,
+    "elapsed": 0.825828916989849,
+    "local_log": "outputs/generalist-anchor/content-anchor-positive-12031-1024-q8-development---protocol-thinking-calculator.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "anchor-positive-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator",
+      "--control",
+      "base"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8329282499908004,
+    "local_log": "outputs/generalist-anchor/compare-anchor-positive-12031-1024-q8-development---protocol-thinking-calculator---control-base.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "anchor-positive-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator",
+      "--control",
+      "preference-12031-2048-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8596658750029746,
+    "local_log": "outputs/generalist-anchor/compare-anchor-positive-12031-1024-q8-development---protocol-thinking-calculator---control-preference-12031-2048-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "anchor-positive-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator",
+      "--control",
+      "calculator-program-12031-2048-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8265569579962175,
+    "local_log": "outputs/generalist-anchor/compare-anchor-positive-12031-1024-q8-development---protocol-thinking-calculator---control-calculator-program-12031-2048-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "anchor-positive-12031-1024-q8",
+      "calculator-exhibits"
+    ],
+    "returncode": 0,
+    "elapsed": 51.24620516700088,
+    "local_log": "outputs/generalist-anchor/evaluate-anchor-positive-12031-1024-q8-calculator-exhibits.log",
+    "pid": 61047,
+    "idle_seconds": 6.091703083002358,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_calculator_results",
+      "exhibits",
+      "--arm",
+      "anchor-positive-12031-1024-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8293268330016872,
+    "local_log": "outputs/generalist-anchor/calculator_results-exhibits---arm-anchor-positive-12031-1024-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "anchor-positive-12031-1024-q8",
+      "calculator-tatqa"
+    ],
+    "returncode": 0,
+    "elapsed": 41.465799792000325,
+    "local_log": "outputs/generalist-anchor/evaluate-anchor-positive-12031-1024-q8-calculator-tatqa.log",
+    "pid": 61408,
+    "idle_seconds": 0.0038137920055305585,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_calculator_results",
+      "transfer",
+      "--arm",
+      "anchor-positive-12031-1024-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8259529170027236,
+    "local_log": "outputs/generalist-anchor/calculator_results-transfer---arm-anchor-positive-12031-1024-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention",
+      "anchor-positive-12031-1024-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 32.78062437499466,
+    "local_log": "outputs/generalist-anchor/retention-anchor-positive-12031-1024-q8.log",
+    "pid": 61669,
+    "idle_seconds": 0.003709917000378482,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention_effects",
+      "anchor-positive-12031-1024-q8",
+      "base"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8112488339975243,
+    "local_log": "outputs/generalist-anchor/retention_effects-anchor-positive-12031-1024-q8-base.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_anchor_fit",
+      "anchored"
+    ],
+    "returncode": 0,
+    "elapsed": 351.9432183339959,
+    "local_log": "outputs/generalist-anchor/anchor_fit-anchored.log",
+    "pid": 61842,
+    "idle_seconds": 0.003916916000889614,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_recovery",
+      "anchor-anchored-12031-1024"
+    ],
+    "returncode": 0,
+    "elapsed": 0.9501906250079628,
+    "local_log": "outputs/generalist-anchor/recovery-anchor-anchored-12031-1024.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_lineage_storage",
+      "anchor-anchored-12031-1024"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8904506670078263,
+    "local_log": "outputs/generalist-anchor/lineage_storage-anchor-anchored-12031-1024.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "anchor-anchored-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 187.46072966599604,
+    "local_log": "outputs/generalist-anchor/evaluate-anchor-anchored-12031-1024-q8-development---protocol-thinking.log",
+    "pid": 66465,
+    "idle_seconds": 347.37117212500016,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "anchor-anchored-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 2.572380792000331,
+    "local_log": "outputs/generalist-anchor/score-anchor-anchored-12031-1024-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "anchor-anchored-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8074466250109253,
+    "local_log": "outputs/generalist-anchor/content-anchor-anchored-12031-1024-q8-development---protocol-thinking.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "anchor-anchored-12031-1024-q8",
+      "development"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8381079999962822,
+    "local_log": "outputs/generalist-anchor/compare-anchor-anchored-12031-1024-q8-development.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_calculator_results",
+      "ordinary",
+      "--arm",
+      "anchor-anchored-12031-1024-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.9454410420003114,
+    "local_log": "outputs/generalist-anchor/calculator_results-ordinary---arm-anchor-anchored-12031-1024-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_score",
+      "anchor-anchored-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator"
+    ],
+    "returncode": 0,
+    "elapsed": 2.5191576670040376,
+    "local_log": "outputs/generalist-anchor/score-anchor-anchored-12031-1024-q8-development---protocol-thinking-calculator.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_content",
+      "anchor-anchored-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8401391249935841,
+    "local_log": "outputs/generalist-anchor/content-anchor-anchored-12031-1024-q8-development---protocol-thinking-calculator.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "anchor-anchored-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator",
+      "--control",
+      "base"
+    ],
+    "returncode": 0,
+    "elapsed": 0.839070707996143,
+    "local_log": "outputs/generalist-anchor/compare-anchor-anchored-12031-1024-q8-development---protocol-thinking-calculator---control-base.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "anchor-anchored-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator",
+      "--control",
+      "preference-12031-2048-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8664187499962281,
+    "local_log": "outputs/generalist-anchor/compare-anchor-anchored-12031-1024-q8-development---protocol-thinking-calculator---control-preference-12031-2048-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "anchor-anchored-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator",
+      "--control",
+      "calculator-program-12031-2048-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8926809589902405,
+    "local_log": "outputs/generalist-anchor/compare-anchor-anchored-12031-1024-q8-development---protocol-thinking-calculator---control-calculator-program-12031-2048-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "anchor-anchored-12031-1024-q8",
+      "calculator-exhibits"
+    ],
+    "returncode": 0,
+    "elapsed": 151.8769122090016,
+    "local_log": "outputs/generalist-anchor/evaluate-anchor-anchored-12031-1024-q8-calculator-exhibits.log",
+    "pid": 70415,
+    "idle_seconds": 426.75655545799236,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_calculator_results",
+      "exhibits",
+      "--arm",
+      "anchor-anchored-12031-1024-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.9200150830001803,
+    "local_log": "outputs/generalist-anchor/calculator_results-exhibits---arm-anchor-anchored-12031-1024-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_evaluate",
+      "anchor-anchored-12031-1024-q8",
+      "calculator-tatqa"
+    ],
+    "returncode": 0,
+    "elapsed": 38.43681420799112,
+    "local_log": "outputs/generalist-anchor/evaluate-anchor-anchored-12031-1024-q8-calculator-tatqa.log",
+    "pid": 72266,
+    "idle_seconds": 155.15015862500877,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_calculator_results",
+      "transfer",
+      "--arm",
+      "anchor-anchored-12031-1024-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.9086092920042574,
+    "local_log": "outputs/generalist-anchor/calculator_results-transfer---arm-anchor-anchored-12031-1024-q8.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention",
+      "anchor-anchored-12031-1024-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 32.770564708000165,
+    "local_log": "outputs/generalist-anchor/retention-anchor-anchored-12031-1024-q8.log",
+    "pid": 72970,
+    "idle_seconds": 48.64398316699953,
+    "pressure_stop": null
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_retention_effects",
+      "anchor-anchored-12031-1024-q8",
+      "base"
+    ],
+    "returncode": 0,
+    "elapsed": 0.782348542008549,
+    "local_log": "outputs/generalist-anchor/retention_effects-anchor-anchored-12031-1024-q8-base.log"
+  },
+  {
+    "command": [
+      "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/.venv/bin/python",
+      "-m",
+      "scripts.generalist_compare",
+      "anchor-anchored-12031-1024-q8",
+      "development",
+      "--protocol",
+      "thinking-calculator",
+      "--control",
+      "anchor-positive-12031-1024-q8"
+    ],
+    "returncode": 0,
+    "elapsed": 0.8288253750069998,
+    "local_log": "outputs/generalist-anchor/compare-anchor-anchored-12031-1024-q8-development---protocol-thinking-calculator---control-anchor-positive-12031-1024-q8.log"
+  }
+]

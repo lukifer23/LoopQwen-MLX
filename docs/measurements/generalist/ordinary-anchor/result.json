@@ -1,0 +1,1503 @@
+{
+  "design": "1de7e980589f40216d8774c80771c7b653d1952634fbafe99ec7d4e2675ad362",
+  "actors": {
+    "anchor-positive-12031-1024-q8": {
+      "original": {
+        "arm": "anchor-positive-12031-1024-q8",
+        "weights": "5734836815bd9569c67cd253ce0f265f995ce3f0b793a926c16318a24e487264",
+        "precision": 8,
+        "macro": 0.41964285714285715,
+        "worst_domain_gain": -0.125,
+        "seconds": 85.06125691901252,
+        "prose_penalties": {
+          "books": 0.09669741243124008,
+          "documentation": 0.06447257618937208
+        },
+        "prose_ok": true,
+        "development_pass": false,
+        "measurement_hashes": {
+          "docs/measurements/generalist/scores/development/thinking/batch-8/anchor-positive-12031-1024-q8.json": "813eb76d1573027c236d071024ac66adc0c65b416a53d2f32ef57944a64a85e5",
+          "docs/measurements/generalist/comparison/development/thinking/anchor-positive-12031-1024-q8.json": "9d9498ae1f2d96924e415e6c6ca092f69691ffec9db932b950ad1f3e89b43faa",
+          "docs/measurements/generalist/retention/anchor-positive-12031-1024-q8.json": "03533795806339d321c0aa9adcfd48a30de9a0e43530ad5e1f9194c9d1f50544"
+        }
+      },
+      "vs_preference": {
+        "primary": {
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 21,
+              "base": 21,
+              "gain": 0.0,
+              "rescued": 4,
+              "spoiled": 4,
+              "interval": [
+                -0.15625,
+                0.15625
+              ]
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 8,
+              "base": 9,
+              "gain": -0.03125,
+              "rescued": 1,
+              "spoiled": 2,
+              "interval": [
+                -0.15625,
+                0.0625
+              ]
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 0,
+              "base": 3,
+              "gain": -0.09375,
+              "rescued": 0,
+              "spoiled": 3,
+              "interval": [
+                -0.21875,
+                0.0
+              ]
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 5,
+              "base": 8,
+              "gain": -0.09375,
+              "rescued": 1,
+              "spoiled": 4,
+              "interval": [
+                -0.21875,
+                0.03125
+              ]
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 17,
+              "base": 13,
+              "gain": 0.125,
+              "rescued": 7,
+              "spoiled": 3,
+              "interval": [
+                -0.0625,
+                0.3125
+              ]
+            },
+            "science": {
+              "n": 32,
+              "candidate": 23,
+              "base": 24,
+              "gain": -0.03125,
+              "rescued": 3,
+              "spoiled": 4,
+              "interval": [
+                -0.1875,
+                0.125
+              ]
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 24,
+              "base": 19,
+              "gain": 0.15625,
+              "rescued": 6,
+              "spoiled": 1,
+              "interval": [
+                0.0,
+                0.3125
+              ]
+            }
+          },
+          "macro_gain": 0.004464285714285714,
+          "interval": [
+            -0.049107142857142856,
+            0.0625
+          ],
+          "quality_threshold": false
+        },
+        "screen": {
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 21,
+              "base": 21,
+              "gain": 0.0,
+              "rescued": 4,
+              "spoiled": 4,
+              "interval": [
+                -0.15625,
+                0.15625
+              ]
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 8,
+              "base": 9,
+              "gain": -0.03125,
+              "rescued": 1,
+              "spoiled": 2,
+              "interval": [
+                -0.15625,
+                0.0625
+              ]
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 0,
+              "base": 3,
+              "gain": -0.09375,
+              "rescued": 0,
+              "spoiled": 3,
+              "interval": [
+                -0.21875,
+                0.0
+              ]
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 5,
+              "base": 8,
+              "gain": -0.09375,
+              "rescued": 1,
+              "spoiled": 4,
+              "interval": [
+                -0.21875,
+                0.03125
+              ]
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 19,
+              "base": 19,
+              "gain": 0.0,
+              "rescued": 4,
+              "spoiled": 4,
+              "interval": [
+                -0.1875,
+                0.1875
+              ]
+            },
+            "science": {
+              "n": 32,
+              "candidate": 23,
+              "base": 25,
+              "gain": -0.0625,
+              "rescued": 2,
+              "spoiled": 4,
+              "interval": [
+                -0.21875,
+                0.09375
+              ]
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 24,
+              "base": 26,
+              "gain": -0.0625,
+              "rescued": 0,
+              "spoiled": 2,
+              "interval": [
+                -0.15625,
+                0.0
+              ]
+            }
+          },
+          "macro_gain": -0.049107142857142856,
+          "interval": [
+            -0.10267857142857142,
+            0.0
+          ],
+          "quality_threshold": false
+        },
+        "service": {
+          "candidate_seconds": 85.06276845897082,
+          "base_seconds": 131.99341308501607,
+          "relative_time": 0.6444470710381772,
+          "candidate_correct_per_minute": 69.12542474838635,
+          "base_correct_per_minute": 44.09310937547601,
+          "speed_threshold": true
+        }
+      },
+      "vs_program": {
+        "primary": {
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 21,
+              "base": 18,
+              "gain": 0.09375,
+              "rescued": 7,
+              "spoiled": 4,
+              "interval": [
+                -0.125,
+                0.28125
+              ]
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 8,
+              "base": 12,
+              "gain": -0.125,
+              "rescued": 0,
+              "spoiled": 4,
+              "interval": [
+                -0.25,
+                -0.03125
+              ]
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 0,
+              "base": 1,
+              "gain": -0.03125,
+              "rescued": 0,
+              "spoiled": 1,
+              "interval": [
+                -0.09375,
+                0.0
+              ]
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 5,
+              "base": 3,
+              "gain": 0.0625,
+              "rescued": 2,
+              "spoiled": 0,
+              "interval": [
+                0.0,
+                0.15625
+              ]
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 17,
+              "base": 6,
+              "gain": 0.34375,
+              "rescued": 12,
+              "spoiled": 1,
+              "interval": [
+                0.15625,
+                0.53125
+              ]
+            },
+            "science": {
+              "n": 32,
+              "candidate": 23,
+              "base": 21,
+              "gain": 0.0625,
+              "rescued": 6,
+              "spoiled": 4,
+              "interval": [
+                -0.125,
+                0.25
+              ]
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 24,
+              "base": 24,
+              "gain": 0.0,
+              "rescued": 3,
+              "spoiled": 3,
+              "interval": [
+                -0.15625,
+                0.15625
+              ]
+            }
+          },
+          "macro_gain": 0.05803571428571429,
+          "interval": [
+            0.0,
+            0.11607142857142858
+          ],
+          "quality_threshold": false
+        },
+        "screen": {
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 21,
+              "base": 18,
+              "gain": 0.09375,
+              "rescued": 7,
+              "spoiled": 4,
+              "interval": [
+                -0.125,
+                0.28125
+              ]
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 8,
+              "base": 12,
+              "gain": -0.125,
+              "rescued": 0,
+              "spoiled": 4,
+              "interval": [
+                -0.25,
+                -0.03125
+              ]
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 0,
+              "base": 1,
+              "gain": -0.03125,
+              "rescued": 0,
+              "spoiled": 1,
+              "interval": [
+                -0.09375,
+                0.0
+              ]
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 5,
+              "base": 3,
+              "gain": 0.0625,
+              "rescued": 2,
+              "spoiled": 0,
+              "interval": [
+                0.0,
+                0.15625
+              ]
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 19,
+              "base": 8,
+              "gain": 0.34375,
+              "rescued": 12,
+              "spoiled": 1,
+              "interval": [
+                0.15625,
+                0.53125
+              ]
+            },
+            "science": {
+              "n": 32,
+              "candidate": 23,
+              "base": 21,
+              "gain": 0.0625,
+              "rescued": 6,
+              "spoiled": 4,
+              "interval": [
+                -0.125,
+                0.25
+              ]
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 24,
+              "base": 25,
+              "gain": -0.03125,
+              "rescued": 2,
+              "spoiled": 3,
+              "interval": [
+                -0.15625,
+                0.09375
+              ]
+            }
+          },
+          "macro_gain": 0.05357142857142857,
+          "interval": [
+            -0.004464285714285714,
+            0.10725446428571266
+          ],
+          "quality_threshold": false
+        },
+        "service": {
+          "candidate_seconds": 85.06276845897082,
+          "base_seconds": 213.53955154302093,
+          "relative_time": 0.39834666619983783,
+          "candidate_correct_per_minute": 69.12542474838635,
+          "base_correct_per_minute": 23.8831633912677,
+          "speed_threshold": true
+        }
+      },
+      "exhibits": {
+        "exhibits": {
+          "count": 46,
+          "groups": 64,
+          "effect": {
+            "gain": 0.03125,
+            "interval": [
+              -0.03125,
+              0.09375
+            ],
+            "rescues": 3,
+            "spoils": 1,
+            "both_wrong": 17,
+            "both_correct": 43
+          }
+        },
+        "calculator-tatqa": {
+          "count": 27,
+          "groups": 52,
+          "effect": {
+            "gain": 0.0,
+            "interval": [
+              -0.09615384615384616,
+              0.09615384615384616
+            ],
+            "rescues": 3,
+            "spoils": 3,
+            "both_wrong": 22,
+            "both_correct": 24
+          }
+        }
+      },
+      "vs_base": {
+        "primary": {
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 21,
+              "base": 1,
+              "gain": 0.625,
+              "rescued": 20,
+              "spoiled": 0,
+              "interval": [
+                0.4375,
+                0.78125
+              ]
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 8,
+              "base": 0,
+              "gain": 0.25,
+              "rescued": 8,
+              "spoiled": 0,
+              "interval": [
+                0.09375,
+                0.40625
+              ]
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 0,
+              "base": 3,
+              "gain": -0.09375,
+              "rescued": 0,
+              "spoiled": 3,
+              "interval": [
+                -0.21875,
+                0.0
+              ]
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 5,
+              "base": 5,
+              "gain": 0.0,
+              "rescued": 1,
+              "spoiled": 1,
+              "interval": [
+                -0.09375,
+                0.09375
+              ]
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 17,
+              "base": 10,
+              "gain": 0.21875,
+              "rescued": 8,
+              "spoiled": 1,
+              "interval": [
+                0.0625,
+                0.375
+              ]
+            },
+            "science": {
+              "n": 32,
+              "candidate": 23,
+              "base": 0,
+              "gain": 0.71875,
+              "rescued": 23,
+              "spoiled": 0,
+              "interval": [
+                0.5625,
+                0.875
+              ]
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 24,
+              "base": 0,
+              "gain": 0.75,
+              "rescued": 24,
+              "spoiled": 0,
+              "interval": [
+                0.59375,
+                0.875
+              ]
+            }
+          },
+          "macro_gain": 0.35267857142857145,
+          "interval": [
+            0.29464285714285715,
+            0.40625
+          ],
+          "quality_threshold": false
+        },
+        "screen": {
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 21,
+              "base": 4,
+              "gain": 0.53125,
+              "rescued": 18,
+              "spoiled": 1,
+              "interval": [
+                0.34375,
+                0.71875
+              ]
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 8,
+              "base": 0,
+              "gain": 0.25,
+              "rescued": 8,
+              "spoiled": 0,
+              "interval": [
+                0.09375,
+                0.40625
+              ]
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 0,
+              "base": 4,
+              "gain": -0.125,
+              "rescued": 0,
+              "spoiled": 4,
+              "interval": [
+                -0.25,
+                -0.03125
+              ]
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 5,
+              "base": 5,
+              "gain": 0.0,
+              "rescued": 1,
+              "spoiled": 1,
+              "interval": [
+                -0.09375,
+                0.09375
+              ]
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 19,
+              "base": 14,
+              "gain": 0.15625,
+              "rescued": 6,
+              "spoiled": 1,
+              "interval": [
+                0.0,
+                0.3125
+              ]
+            },
+            "science": {
+              "n": 32,
+              "candidate": 23,
+              "base": 1,
+              "gain": 0.6875,
+              "rescued": 22,
+              "spoiled": 0,
+              "interval": [
+                0.53125,
+                0.84375
+              ]
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 24,
+              "base": 25,
+              "gain": -0.03125,
+              "rescued": 2,
+              "spoiled": 3,
+              "interval": [
+                -0.15625,
+                0.09375
+              ]
+            }
+          },
+          "macro_gain": 0.20982142857142858,
+          "interval": [
+            0.15178571428571427,
+            0.26339285714285715
+          ],
+          "quality_threshold": false
+        },
+        "service": {
+          "candidate_seconds": 85.06276845897082,
+          "base_seconds": 280.1563244639801,
+          "relative_time": 0.3036260866918512,
+          "candidate_correct_per_minute": 69.12542474838635,
+          "base_correct_per_minute": 4.069156754469666,
+          "speed_threshold": true
+        }
+      },
+      "retained": false
+    },
+    "anchor-anchored-12031-1024-q8": {
+      "original": {
+        "arm": "anchor-anchored-12031-1024-q8",
+        "weights": "70febe2deb687e7e07f760cce166ff72ebb0623fe721579a457e0086477592d1",
+        "precision": 8,
+        "macro": 0.4017857142857143,
+        "worst_domain_gain": -0.15625,
+        "seconds": 92.95647391703096,
+        "prose_penalties": {
+          "books": 0.09672406315803528,
+          "documentation": 0.06039609311631433
+        },
+        "prose_ok": true,
+        "development_pass": false,
+        "measurement_hashes": {
+          "docs/measurements/generalist/scores/development/thinking/batch-8/anchor-anchored-12031-1024-q8.json": "419f2235727edbd46a8e18b957d1be3dbea51a4c51ec41486c351ce59ce81f67",
+          "docs/measurements/generalist/comparison/development/thinking/anchor-anchored-12031-1024-q8.json": "d304dc830e64a6c0bcd6f5cfea26715cd850f42bc9b1aca38acd70e09082beb3",
+          "docs/measurements/generalist/retention/anchor-anchored-12031-1024-q8.json": "89acc3d1b30ec0df85014f2deec252678c9195b8d536a764c54bca3863fb53cf"
+        }
+      },
+      "vs_preference": {
+        "primary": {
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 21,
+              "base": 21,
+              "gain": 0.0,
+              "rescued": 4,
+              "spoiled": 4,
+              "interval": [
+                -0.15625,
+                0.15625
+              ]
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 8,
+              "base": 9,
+              "gain": -0.03125,
+              "rescued": 1,
+              "spoiled": 2,
+              "interval": [
+                -0.15625,
+                0.0625
+              ]
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 1,
+              "base": 3,
+              "gain": -0.0625,
+              "rescued": 0,
+              "spoiled": 2,
+              "interval": [
+                -0.15625,
+                0.0
+              ]
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 6,
+              "base": 8,
+              "gain": -0.0625,
+              "rescued": 2,
+              "spoiled": 4,
+              "interval": [
+                -0.21875,
+                0.09375
+              ]
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 16,
+              "base": 13,
+              "gain": 0.09375,
+              "rescued": 6,
+              "spoiled": 3,
+              "interval": [
+                -0.09375,
+                0.28125
+              ]
+            },
+            "science": {
+              "n": 32,
+              "candidate": 23,
+              "base": 24,
+              "gain": -0.03125,
+              "rescued": 3,
+              "spoiled": 4,
+              "interval": [
+                -0.1875,
+                0.125
+              ]
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 21,
+              "base": 19,
+              "gain": 0.0625,
+              "rescued": 3,
+              "spoiled": 1,
+              "interval": [
+                -0.0625,
+                0.1875
+              ]
+            }
+          },
+          "macro_gain": -0.004464285714285714,
+          "interval": [
+            -0.05803571428571429,
+            0.049107142857142856
+          ],
+          "quality_threshold": false
+        },
+        "screen": {
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 21,
+              "base": 21,
+              "gain": 0.0,
+              "rescued": 4,
+              "spoiled": 4,
+              "interval": [
+                -0.15625,
+                0.15625
+              ]
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 8,
+              "base": 9,
+              "gain": -0.03125,
+              "rescued": 1,
+              "spoiled": 2,
+              "interval": [
+                -0.15625,
+                0.0625
+              ]
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 1,
+              "base": 3,
+              "gain": -0.0625,
+              "rescued": 0,
+              "spoiled": 2,
+              "interval": [
+                -0.15625,
+                0.0
+              ]
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 6,
+              "base": 8,
+              "gain": -0.0625,
+              "rescued": 2,
+              "spoiled": 4,
+              "interval": [
+                -0.21875,
+                0.09375
+              ]
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 19,
+              "base": 19,
+              "gain": 0.0,
+              "rescued": 4,
+              "spoiled": 4,
+              "interval": [
+                -0.15625,
+                0.1875
+              ]
+            },
+            "science": {
+              "n": 32,
+              "candidate": 23,
+              "base": 25,
+              "gain": -0.0625,
+              "rescued": 2,
+              "spoiled": 4,
+              "interval": [
+                -0.21875,
+                0.09375
+              ]
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 24,
+              "base": 26,
+              "gain": -0.0625,
+              "rescued": 0,
+              "spoiled": 2,
+              "interval": [
+                -0.15625,
+                0.0
+              ]
+            }
+          },
+          "macro_gain": -0.04017857142857143,
+          "interval": [
+            -0.09375,
+            0.008928571428571428
+          ],
+          "quality_threshold": false
+        },
+        "service": {
+          "candidate_seconds": 92.95816991705215,
+          "base_seconds": 131.99341308501607,
+          "relative_time": 0.7042637033499423,
+          "candidate_correct_per_minute": 61.96335411013069,
+          "base_correct_per_minute": 44.09310937547601,
+          "speed_threshold": true
+        }
+      },
+      "vs_program": {
+        "primary": {
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 21,
+              "base": 18,
+              "gain": 0.09375,
+              "rescued": 7,
+              "spoiled": 4,
+              "interval": [
+                -0.125,
+                0.28125
+              ]
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 8,
+              "base": 12,
+              "gain": -0.125,
+              "rescued": 0,
+              "spoiled": 4,
+              "interval": [
+                -0.25,
+                -0.03125
+              ]
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 1,
+              "base": 1,
+              "gain": 0.0,
+              "rescued": 1,
+              "spoiled": 1,
+              "interval": [
+                -0.09375,
+                0.09375
+              ]
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 6,
+              "base": 3,
+              "gain": 0.09375,
+              "rescued": 3,
+              "spoiled": 0,
+              "interval": [
+                0.0,
+                0.21875
+              ]
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 16,
+              "base": 6,
+              "gain": 0.3125,
+              "rescued": 11,
+              "spoiled": 1,
+              "interval": [
+                0.125,
+                0.5
+              ]
+            },
+            "science": {
+              "n": 32,
+              "candidate": 23,
+              "base": 21,
+              "gain": 0.0625,
+              "rescued": 5,
+              "spoiled": 3,
+              "interval": [
+                -0.09375,
+                0.21875
+              ]
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 21,
+              "base": 24,
+              "gain": -0.09375,
+              "rescued": 1,
+              "spoiled": 4,
+              "interval": [
+                -0.21875,
+                0.03125
+              ]
+            }
+          },
+          "macro_gain": 0.049107142857142856,
+          "interval": [
+            -0.004464285714285714,
+            0.10267857142857142
+          ],
+          "quality_threshold": false
+        },
+        "screen": {
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 21,
+              "base": 18,
+              "gain": 0.09375,
+              "rescued": 7,
+              "spoiled": 4,
+              "interval": [
+                -0.125,
+                0.28125
+              ]
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 8,
+              "base": 12,
+              "gain": -0.125,
+              "rescued": 0,
+              "spoiled": 4,
+              "interval": [
+                -0.25,
+                -0.03125
+              ]
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 1,
+              "base": 1,
+              "gain": 0.0,
+              "rescued": 1,
+              "spoiled": 1,
+              "interval": [
+                -0.09375,
+                0.09375
+              ]
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 6,
+              "base": 3,
+              "gain": 0.09375,
+              "rescued": 3,
+              "spoiled": 0,
+              "interval": [
+                0.0,
+                0.21875
+              ]
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 19,
+              "base": 8,
+              "gain": 0.34375,
+              "rescued": 13,
+              "spoiled": 2,
+              "interval": [
+                0.15625,
+                0.5625
+              ]
+            },
+            "science": {
+              "n": 32,
+              "candidate": 23,
+              "base": 21,
+              "gain": 0.0625,
+              "rescued": 5,
+              "spoiled": 3,
+              "interval": [
+                -0.09375,
+                0.21875
+              ]
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 24,
+              "base": 25,
+              "gain": -0.03125,
+              "rescued": 2,
+              "spoiled": 3,
+              "interval": [
+                -0.15625,
+                0.09375
+              ]
+            }
+          },
+          "macro_gain": 0.0625,
+          "interval": [
+            0.004464285714285714,
+            0.12053571428571429
+          ],
+          "quality_threshold": false
+        },
+        "service": {
+          "candidate_seconds": 92.95816991705215,
+          "base_seconds": 213.53955154302093,
+          "relative_time": 0.4353206197416044,
+          "candidate_correct_per_minute": 61.96335411013069,
+          "base_correct_per_minute": 23.8831633912677,
+          "speed_threshold": true
+        }
+      },
+      "exhibits": {
+        "exhibits": {
+          "count": 40,
+          "groups": 64,
+          "effect": {
+            "gain": -0.0625,
+            "interval": [
+              -0.140625,
+              0.0
+            ],
+            "rescues": 1,
+            "spoils": 5,
+            "both_wrong": 19,
+            "both_correct": 39
+          }
+        },
+        "calculator-tatqa": {
+          "count": 13,
+          "groups": 52,
+          "effect": {
+            "gain": -0.2692307692307692,
+            "interval": [
+              -0.40384615384615385,
+              -0.1346153846153846
+            ],
+            "rescues": 2,
+            "spoils": 16,
+            "both_wrong": 23,
+            "both_correct": 11
+          }
+        }
+      },
+      "vs_base": {
+        "primary": {
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 21,
+              "base": 1,
+              "gain": 0.625,
+              "rescued": 20,
+              "spoiled": 0,
+              "interval": [
+                0.4375,
+                0.78125
+              ]
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 8,
+              "base": 0,
+              "gain": 0.25,
+              "rescued": 8,
+              "spoiled": 0,
+              "interval": [
+                0.09375,
+                0.40625
+              ]
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 1,
+              "base": 3,
+              "gain": -0.0625,
+              "rescued": 0,
+              "spoiled": 2,
+              "interval": [
+                -0.15625,
+                0.0
+              ]
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 6,
+              "base": 5,
+              "gain": 0.03125,
+              "rescued": 2,
+              "spoiled": 1,
+              "interval": [
+                -0.0625,
+                0.15625
+              ]
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 16,
+              "base": 10,
+              "gain": 0.1875,
+              "rescued": 8,
+              "spoiled": 2,
+              "interval": [
+                0.0,
+                0.375
+              ]
+            },
+            "science": {
+              "n": 32,
+              "candidate": 23,
+              "base": 0,
+              "gain": 0.71875,
+              "rescued": 23,
+              "spoiled": 0,
+              "interval": [
+                0.5625,
+                0.875
+              ]
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 21,
+              "base": 0,
+              "gain": 0.65625,
+              "rescued": 21,
+              "spoiled": 0,
+              "interval": [
+                0.5,
+                0.8125
+              ]
+            }
+          },
+          "macro_gain": 0.34375,
+          "interval": [
+            0.2857142857142857,
+            0.4017857142857143
+          ],
+          "quality_threshold": false
+        },
+        "screen": {
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 21,
+              "base": 4,
+              "gain": 0.53125,
+              "rescued": 18,
+              "spoiled": 1,
+              "interval": [
+                0.34375,
+                0.71875
+              ]
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 8,
+              "base": 0,
+              "gain": 0.25,
+              "rescued": 8,
+              "spoiled": 0,
+              "interval": [
+                0.09375,
+                0.40625
+              ]
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 1,
+              "base": 4,
+              "gain": -0.09375,
+              "rescued": 0,
+              "spoiled": 3,
+              "interval": [
+                -0.21875,
+                0.0
+              ]
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 6,
+              "base": 5,
+              "gain": 0.03125,
+              "rescued": 2,
+              "spoiled": 1,
+              "interval": [
+                -0.0625,
+                0.15625
+              ]
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 19,
+              "base": 14,
+              "gain": 0.15625,
+              "rescued": 6,
+              "spoiled": 1,
+              "interval": [
+                0.0,
+                0.3125
+              ]
+            },
+            "science": {
+              "n": 32,
+              "candidate": 23,
+              "base": 1,
+              "gain": 0.6875,
+              "rescued": 22,
+              "spoiled": 0,
+              "interval": [
+                0.53125,
+                0.84375
+              ]
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 24,
+              "base": 25,
+              "gain": -0.03125,
+              "rescued": 2,
+              "spoiled": 3,
+              "interval": [
+                -0.15625,
+                0.09375
+              ]
+            }
+          },
+          "macro_gain": 0.21875,
+          "interval": [
+            0.16071428571428573,
+            0.27232142857142855
+          ],
+          "quality_threshold": false
+        },
+        "service": {
+          "candidate_seconds": 92.95816991705215,
+          "base_seconds": 280.1563244639801,
+          "relative_time": 0.3318082149132558,
+          "candidate_correct_per_minute": 61.96335411013069,
+          "base_correct_per_minute": 4.069156754469666,
+          "speed_threshold": true
+        }
+      },
+      "retained": false
+    }
+  },
+  "matched": {
+    "primary": {
+      "families": {
+        "commonsense": {
+          "n": 32,
+          "candidate": 21,
+          "base": 21,
+          "gain": 0.0,
+          "rescued": 0,
+          "spoiled": 0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "deduction": {
+          "n": 32,
+          "candidate": 8,
+          "base": 8,
+          "gain": 0.0,
+          "rescued": 0,
+          "spoiled": 0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "financial-reports": {
+          "n": 32,
+          "candidate": 1,
+          "base": 0,
+          "gain": 0.03125,
+          "rescued": 1,
+          "spoiled": 0,
+          "interval": [
+            0.0,
+            0.09375
+          ]
+        },
+        "grade-school-math": {
+          "n": 32,
+          "candidate": 6,
+          "base": 5,
+          "gain": 0.03125,
+          "rescued": 1,
+          "spoiled": 0,
+          "interval": [
+            0.0,
+            0.09375
+          ]
+        },
+        "instruction-following": {
+          "n": 32,
+          "candidate": 16,
+          "base": 17,
+          "gain": -0.03125,
+          "rescued": 2,
+          "spoiled": 3,
+          "interval": [
+            -0.15625,
+            0.09375
+          ]
+        },
+        "science": {
+          "n": 32,
+          "candidate": 23,
+          "base": 23,
+          "gain": 0.0,
+          "rescued": 1,
+          "spoiled": 1,
+          "interval": [
+            -0.09375,
+            0.09375
+          ]
+        },
+        "story-comprehension": {
+          "n": 32,
+          "candidate": 21,
+          "base": 24,
+          "gain": -0.09375,
+          "rescued": 0,
+          "spoiled": 3,
+          "interval": [
+            -0.21875,
+            0.0
+          ]
+        }
+      },
+      "macro_gain": -0.008928571428571428,
+      "interval": [
+        -0.04017857142857143,
+        0.022321428571428572
+      ],
+      "quality_threshold": false
+    },
+    "screen": {
+      "families": {
+        "commonsense": {
+          "n": 32,
+          "candidate": 21,
+          "base": 21,
+          "gain": 0.0,
+          "rescued": 0,
+          "spoiled": 0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "deduction": {
+          "n": 32,
+          "candidate": 8,
+          "base": 8,
+          "gain": 0.0,
+          "rescued": 0,
+          "spoiled": 0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "financial-reports": {
+          "n": 32,
+          "candidate": 1,
+          "base": 0,
+          "gain": 0.03125,
+          "rescued": 1,
+          "spoiled": 0,
+          "interval": [
+            0.0,
+            0.09375
+          ]
+        },
+        "grade-school-math": {
+          "n": 32,
+          "candidate": 6,
+          "base": 5,
+          "gain": 0.03125,
+          "rescued": 1,
+          "spoiled": 0,
+          "interval": [
+            0.0,
+            0.09375
+          ]
+        },
+        "instruction-following": {
+          "n": 32,
+          "candidate": 19,
+          "base": 19,
+          "gain": 0.0,
+          "rescued": 2,
+          "spoiled": 2,
+          "interval": [
+            -0.125,
+            0.125
+          ]
+        },
+        "science": {
+          "n": 32,
+          "candidate": 23,
+          "base": 23,
+          "gain": 0.0,
+          "rescued": 1,
+          "spoiled": 1,
+          "interval": [
+            -0.09375,
+            0.09375
+          ]
+        },
+        "story-comprehension": {
+          "n": 32,
+          "candidate": 24,
+          "base": 24,
+          "gain": 0.0,
+          "rescued": 0,
+          "spoiled": 0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "macro_gain": 0.008928571428571428,
+      "interval": [
+        -0.013392857142857142,
+        0.03571428571428571
+      ],
+      "quality_threshold": false
+    },
+    "service": {
+      "candidate_seconds": 92.95816991705215,
+      "base_seconds": 85.06276845897082,
+      "relative_time": 1.0928185339028742,
+      "candidate_correct_per_minute": 61.96335411013069,
+      "base_correct_per_minute": 69.12542474838635,
+      "speed_threshold": false
+    },
+    "scope": "One fitted seed at this operating point. The content screen requires independent review of supported answers. Broad success also requires the retention, transfer, long-budget and replication checks.",
+    "candidate": "anchor-anchored-12031-1024-q8",
+    "control": "anchor-positive-12031-1024-q8"
+  },
+  "eligible_for_replication": false
+}
