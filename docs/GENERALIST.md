@@ -866,7 +866,7 @@ Bypassing the second attention visit at each positive seed preserved its exact o
 
 ## Training on filings and on their tables
 
-Both continuations start from the first positive rehearsal release. They train on the same 1,024 requests in the same order, including 384 amended or stable decisions from 96 publisher training pages. The filing arm sees the surrounding narrative on those 384 requests. The twin sees the governing exhibit alone. All 193 underlying operands were independently rebound to their source. The training schedule contains 559,312 and 249,528 shifted positions respectively and selects the same 32,996 answer targets per arm. [Registered comparison](../research/diagnostics/generalist/filing-context-fit.md) · [Source and overlap audit](measurements/generalist/filing-context-fit/source-audit.json)
+Here the full filing is the FinQA source page rendered from all supplied pre-table and post-table text, followed by the governing exhibit. Both continuations start from the first positive rehearsal release. They train on the same 1,024 requests in the same order, including 384 amended or stable decisions from 96 publisher training pages. The filing arm sees the surrounding narrative on those 384 requests. The twin sees the governing exhibit alone. All 193 underlying operands were independently rebound to their source. The training schedule contains 559,312 and 249,528 shifted positions respectively and selects the same 32,996 answer targets per arm. [Registered comparison](../research/diagnostics/generalist/filing-context-fit.md) · [Source and overlap audit](measurements/generalist/filing-context-fit/source-audit.json)
 
 The table twin finished all 1,024 updates in 313.75 worker seconds. Both of its latest AdamW states restored in fresh processes. Its portable delta occupies 18,692,941 bytes and its release and two-generation inventory occupies 93,532,160 private APFS bytes. The original filing worker stopped after its step-192 save when MLX reached 10.30 GB. Activation checkpointing on longer rows reproduced all 1,241,600 selected vocabulary logits and their greedy tokens on a 1,376-token example. Relative gradient distance was 0.00740 against 0.00746 between independent reference passes. The 2,880-token maximum-length example differentiated in 4.41 seconds and the qualification peaked at 6.35 GB. The recovery retains the original 8 GiB ceiling and optimizer. [Compact exposure](measurements/generalist/filing-context-fit/compact-exposure.json) · [Portable release](../adapters/generalist/filing-compact-37003-1024.json) · [Two optimizer generations](measurements/generalist/verified-resume/filing-compact-37003-1024.json) · [Native numerical proof](measurements/generalist/filing-context-fit/checkpoint-qualification.json)
 
@@ -897,4 +897,16 @@ For EOG, the filing twin converted interest growth to the requested percentages 
 .venv/bin/python -m scripts.generalist_filing_edits
 .venv/bin/python -m scripts.generalist_filing_figure
 .venv/bin/python -m scripts.generalist_rehearsal_rebuild --filings
+```
+
+A fresh checkout regenerated all 3,904 native-answer decisions underlying the four-reader comparison in 26.96 seconds, including each original or amended source decision, both presentations and their native batch timings. [Clean reproduction receipt](measurements/generalist/filing-context-fit/clean-workload.json)
+
+## Repairing prose retention after learning the amended tables
+
+A 512-update native continuation of the table reader consumed 114,305 shifted positions and 24,808 selected answer tokens. It read four 96-token prefixes with 64 printed continuation targets from each of 64 training books, plus all four forks from 32 training pages and 16 ordinary examples from each of eight families. Thirteen of the 256 sampled book targets shared a consecutive 32-token span with prior prose training. No book source file intersected the retention corpus. The remaining 256 requests replay earlier training material. The fit took 145.25 worker seconds (142.51 synchronized optimization), peaked at 5.34 GB MLX allocation and saved an 18,692,941-byte inference delta. Both step-448 and step-512 optimizer generations restored. Their release and generation inventory occupied 93,523,968 private APFS bytes. [Registered outcome and limits](../research/diagnostics/generalist/prose-repair.md) · [Every logged update and source-overlap check](measurements/generalist/prose-repair/exposure.json) · [Release](../adapters/generalist/prose-repair-48109-512.json) · [Fresh optimizer recovery](measurements/generalist/verified-resume/prose-repair-48109-512.json)
+
+```sh
+.venv/bin/python -m scripts.generalist_prose_repair fit
+.venv/bin/python -m scripts.generalist_prose_repair_audit
+.venv/bin/python -m scripts.generalist_prose_repair evaluate
 ```

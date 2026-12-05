@@ -1,0 +1,95 @@
+{
+  "training": "64000f0608cc4b4189d99721d1457217e34965f468d120ae9b8d861bf2c542e2",
+  "sources": 64,
+  "sampled_targets": 24808,
+  "logged_updates": 512,
+  "families": {
+    "grounded-reading": {
+      "updates": 16,
+      "targets": 107,
+      "shifted": 6875,
+      "seconds": 7.86099699800252
+    },
+    "raw-book": {
+      "updates": 256,
+      "targets": 16384,
+      "shifted": 40704,
+      "seconds": 53.538253793958575
+    },
+    "edited-report": {
+      "updates": 64,
+      "targets": 3888,
+      "shifted": 19699,
+      "seconds": 23.321342294017086
+    },
+    "table-reasoning": {
+      "updates": 16,
+      "targets": 606,
+      "shifted": 8125,
+      "seconds": 9.922686834004708
+    },
+    "report-arithmetic": {
+      "updates": 16,
+      "targets": 134,
+      "shifted": 2923,
+      "seconds": 3.519561330002034
+    },
+    "prose-rehearsal": {
+      "updates": 16,
+      "targets": 1024,
+      "shifted": 2544,
+      "seconds": 3.3375835830083815
+    },
+    "inference": {
+      "updates": 16,
+      "targets": 67,
+      "shifted": 826,
+      "seconds": 1.536728458973812
+    },
+    "stable-cell": {
+      "updates": 64,
+      "targets": 472,
+      "shifted": 14183,
+      "seconds": 16.83269679301884
+    },
+    "worked-arithmetic": {
+      "updates": 16,
+      "targets": 84,
+      "shifted": 1212,
+      "seconds": 1.9557527100114385
+    },
+    "everyday-conversations": {
+      "updates": 16,
+      "targets": 1018,
+      "shifted": 9517,
+      "seconds": 11.61041850199399
+    },
+    "written-instructions": {
+      "updates": 16,
+      "targets": 1024,
+      "shifted": 7697,
+      "seconds": 9.075863707999815
+    }
+  },
+  "prose_target_overlap": {
+    "training.jsonl": {
+      "sha256": "9cc6ea657dca702518cad35a1c9d303c9dd138a412314ba91e9e36c8b4940832",
+      "passages_with_32_token_overlap": 13
+    },
+    "distill.jsonl": {
+      "sha256": "c1cb35975f3211ad0a0254b9fb02947aa2452952212df6d6602f301ab0cc22fc",
+      "passages_with_32_token_overlap": 9
+    },
+    "trajectory.jsonl": {
+      "sha256": "f11f3d8a40798963f143089eb5f9f9317b33c39eddee8ba57eaa6503dac6b4bb",
+      "passages_with_32_token_overlap": 4
+    },
+    "filing-context-fit.jsonl": {
+      "sha256": "d7d489a625096924d2385aae0b0cf2b6a9a93218f4aebfc70d3a5c19f7b2d522",
+      "passages_with_32_token_overlap": 0
+    }
+  },
+  "passages_with_any_prior_32_token_overlap": 13,
+  "worker_seconds": 145.24633154198818,
+  "peak_mlx": 5341156080
+}
