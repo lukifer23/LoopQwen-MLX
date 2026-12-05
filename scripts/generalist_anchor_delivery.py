@@ -9,6 +9,12 @@ from scripts.generalist_calculator_results import correct, numeric, paired, rows
 from scripts.generalist_score import numeric as last_number
 
 
+def last_ordinary(action):
+    if action["status"] == "ordinary" and numeric(action["answer"]) is None:
+        return last_number(action["answer"])
+    return None
+
+
 def analyze():
     results = {}
     for corpus, split, unit in (
@@ -36,11 +42,7 @@ def analyze():
                     raise ValueError("Original scalar score disagrees")
                 # The alternate extraction is used only on finished ordinary text.
                 # It can match a stray number and has no place in the released score.
-                value = (
-                    last_number(ans)
-                    if action["status"] == "ordinary" and numeric(ans) is None
-                    else None
-                )
+                value = last_ordinary(action)
                 recovered = not r["capped"] and (
                     hit
                     or (value is not None and correct(str(value), row["gold"], changed))

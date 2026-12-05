@@ -13,6 +13,7 @@ from loopqwen.generalist_calculator import deliver
 from loopqwen.generalist_cli import prompt_ids
 from loopqwen.io import digest, read, save
 from loopqwen.model_loader import local_snapshot
+from scripts.generalist_anchor_delivery import last_ordinary
 from scripts.generalist_calculator_data import PANEL
 from scripts.generalist_calculator_results import correct, numeric, paired
 from scripts.generalist_calculator_transfer import TRANSFER
@@ -77,6 +78,7 @@ def enroll():
 def score(arm, pin, rows, gold):
     figures, outcomes, generous, records, sources = {}, {}, {}, [], {}
     loads = {}
+    last_matches = defaultdict(lambda: defaultdict(list))
     for i, batch in enumerate(pin["batches"]):
         split = batch["split"]
         root = OUT / "generation"
@@ -117,6 +119,11 @@ def score(arm, pin, rows, gold):
                 and correct(literals[0], target, affected)
             )
             unit = q["group"]
+            last = last_ordinary(action)
+            last_hit = hit or (
+                finished and last is not None and correct(str(last), target, affected)
+            )
+            last_matches[split][unit].append(last_hit)
             outcomes.setdefault(split, defaultdict(list))[unit].append(hit)
             generous.setdefault(split, defaultdict(list))[unit].append(relaxed)
             counts["unfinished"] += r["capped"]
@@ -128,6 +135,7 @@ def score(arm, pin, rows, gold):
                     "gold": target,
                     "correct": hit,
                     "single_literal": relaxed,
+                    "last_number_match": last_hit,
                 }
             )
     complete = {}
@@ -138,6 +146,9 @@ def score(arm, pin, rows, gold):
         figures[split]["complete"] = sum(complete[split].values())
         figures[split]["single_literal_complete"] = sum(
             all(v) for v in generous[split].values()
+        )
+        figures[split]["last_number_complete"] = sum(
+            all(v) for v in last_matches[split].values()
         )
     return {
         "counts": figures,
