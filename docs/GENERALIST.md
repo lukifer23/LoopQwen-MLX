@@ -1045,3 +1045,5 @@ Reproduce or resume using the enrolled training inputs on this Mac:
 .venv/bin/python -m scripts.generalist_decision_campaign 48109
 .venv/bin/python -m scripts.generalist_decision_campaign 59117
 ```
+
+At the first order the guided reader solved 39/64 FinQA and 24/52 TAT-QA sources; its matched control solved 37 and 20. All six changed complete groups were rescues. The paired stratified gain of 5.17 percentage points (95% interval 1.72–9.48) cleared the registered action threshold for this order. FinQA’s 86/128 affected answers and 116/128 stable answers were unchanged in aggregate. Correcting original-edition answers for State Street and Zimmer completed two groups. Two other individual answers regressed on sources already incomplete. On all 340 jobs the guided reader scored 156 in 174.61 seconds, versus 149 in 175.15 seconds for its control. [FinQA answers](measurements/generalist/calculator-learning/exhibits/preserved-48109-512-q8.json) · [TAT-QA answers](measurements/generalist/calculator-learning/calculator-tatqa/preserved-48109-512-q8.json)
