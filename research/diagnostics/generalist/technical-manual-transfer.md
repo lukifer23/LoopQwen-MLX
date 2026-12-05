@@ -1,0 +1,9 @@
+# Does better CPython retention transfer beyond Python?
+
+This secondary diagnostic follows the first mixed reader’s CPython retention result. Reuse the historical, open GNU Make and Tar manuals, including the original, relevant and irrelevant amendments from the earlier procedure experiment. Keep the held generalist field sealed. This diagnostic does not select releases or alter the registered primary endpoint.
+
+For each manual, enroll one 96-token prompt and 64-token continuation from each of 16 distinct Info nodes chosen by hash after excluding index and licensing material and any 32-token overlap with rehearsal training or registered retention. Report per-manual NLL and elapsed time separately. There are two source lineages. The sampled nodes do not establish uncertainty across new manuals.
+
+For each of the six manual editions supply the two operative excerpts and the original question. Compare passage alone, passage with the numerically verified calculator return, and passage with an otherwise identical return incremented by one. Explicitly allow checking a supplied return. Use the existing native thinking CLI with its bounded arithmetic executor, model-selected operands, 192-token budget and strict numerical delivery. The correct return is calculated separately from the executable reference. Report each original and revised answer, unchanged controls, capped replies, action and latency. The two independent sources and constructed edits remain visible in every interpretation.
+
+Run all four rehearsal conditions and untouched BF16 Base. Fit no model and vary no prompts on this panel. Complete the main comparisons first. Reserve at most 290 seconds inside the 1,800-second second-tranche evaluation budget for 90 free responses and 160 likelihood rows. Save each finished arm. Preserve individual replies on a resource stop.
