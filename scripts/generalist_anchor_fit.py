@@ -1,9 +1,11 @@
 """Recover ordinary delivery while rehearsing executable decisions in one shared reader."""
 
 import argparse
+import time
 from pathlib import Path
 
 import mlx.core as mx
+import mlx.optimizers as optim
 from mlx import nn
 
 from loopqwen.episodic import project
@@ -13,7 +15,7 @@ from loopqwen.research.distill_training import bucket_kl
 from scripts.generalist_anchor_data import DESIGN, FIT_LIMIT, FOLDER, MODES, PIN, TRAIN
 from scripts.generalist_delivery_fit import positions
 from scripts.generalist_fit import BUDGET, RELEASE
-from scripts.generalist_material import OUT, lines
+from scripts.generalist_material import OUT, ROOT, lines
 from scripts.generalist_optimizer import train
 from scripts.middle_depth_budget import worker
 
@@ -34,6 +36,7 @@ def identity():
     return dict(
         data=digest(TRAIN),
         design=digest(DESIGN),
+        gradient_design=digest(ROOT / "ordinary-anchor-gradients.md"),
         parent=digest(PARENT),
         teacher=digest(TEACHER),
         implementation=digest(Path(__file__)),
@@ -150,29 +153,64 @@ def fit(mode, until):
             row["soft"] = ref
     ident.update(mode=mode, seed=12031, labels=digest(FOLDER / "teacher.json"))
 
+    first_soft = {}
+    for row in rows:
+        if row["soft"]["positions"]:
+            first_soft.setdefault(row["family"], row)
+
     def prepare(model):
         gradient = nn.value_and_grad(model, objective)
+
+        def gradient_magnitudes(arguments, weight):
+            mx.synchronize()
+            began = time.monotonic()
+            norms = {}
+            for term, ix in (("positive_l2", 1), ("kl_l2", 2)):
+
+                def component(net, *args):
+                    return objective(net, *args, weight)[ix]
+
+                _, grads = nn.value_and_grad(model, component)(model, *arguments)
+                _, norm = optim.clip_grad_norm(grads, 1)
+                norms[term] = float(norm)
+                del grads
+            ratio = (
+                norms["kl_l2"] / norms["positive_l2"] if norms["positive_l2"] else None
+            )
+            return dict(
+                **norms,
+                kl_over_positive=ratio,
+                weighted_ratio=weight * ratio if ratio is not None else None,
+                seconds=time.monotonic() - began,
+            )
 
         def compute(r):
             pos = positions(r)
             ref = r["soft"]
             x = mx.array([r["p"] + r["a"][:-1]])
-            loss, grads = gradient(
-                model,
+            arguments = (
                 x,
                 mx.array([len(r["p"]) - 1 + i for i in pos]),
                 mx.array([r["a"][i] for i in pos]),
                 mx.array([pos.index(i) for i in ref["positions"]], dtype=mx.int32),
                 mx.array(ref["ids"], dtype=mx.int32),
                 mx.array(ref["mass"], dtype=mx.float32),
-                float(mode == "anchored"),
             )
+            weight = float(mode == "anchored")
+            loss, grads = gradient(model, *arguments, weight)
             total, ce, kl = loss
             mx.eval(total, ce, kl)
+            diagnostics = {}
+            if r is first_soft.get(r["family"]):
+                mx.eval(grads)
+                diagnostics["gradient_components"] = gradient_magnitudes(
+                    arguments, weight
+                )
             return (
                 total,
                 grads,
                 dict(
+                    **diagnostics,
                     source=r["source"],
                     family=r["family"],
                     positive=float(ce),

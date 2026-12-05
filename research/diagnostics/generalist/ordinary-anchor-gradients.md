@@ -1,0 +1,3 @@
+# Measuring the ordinary-answer anchor
+
+Before producing the reference probabilities or fitting either reader, select the first training row in corpus order from each family with at least one retained parent position. At the actual pre-update weights compute separate parameter gradients for positive cross entropy and the nine-bucket KL. Use the norms over every trainable parameter before clipping, record the ratio for coefficient one and the ratio at the coefficient used by that arm, and synchronize and charge the additional backwards to the same fit allowance. These descriptive probes reuse the actual training prefixes, labels and projections. They cannot select a release or an evaluation example.
