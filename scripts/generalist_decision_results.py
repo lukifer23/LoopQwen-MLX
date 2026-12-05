@@ -227,6 +227,7 @@ def report():
                 "width": 8,
                 "stops": [248044, 248046],
             }
+            costs = {}
             for name in ("base", hard, arm):
                 batches = [read(p) for p in sorted((root / name).glob("*.json"))]
                 for batch in batches:
@@ -237,10 +238,32 @@ def report():
                 actual = [r for batch in batches for r in batch["rows"]]
                 if [(r["id"], r["prompt_tokens"]) for r in actual] != expected:
                     raise ValueError("Different service enrollment or prompt length")
+                costs[name] = {
+                    "prompt_tokens": sum(
+                        b["performance"]["prompt_tokens"] for b in batches
+                    ),
+                    "generation_tokens": sum(
+                        b["performance"]["generation_tokens"] for b in batches
+                    ),
+                    "generation_steps": sum(
+                        b["performance"]["generation_steps"] for b in batches
+                    ),
+                    "prefill_seconds": sum(
+                        b["performance"]["prompt_time"] for b in batches
+                    ),
+                    "decode_seconds": sum(
+                        b["performance"]["decode_time"] for b in batches
+                    ),
+                    "first_batch_load_seconds": batches[0]["load_seconds"],
+                    "native_service_seconds": sum(b["batch_seconds"] for b in batches),
+                    "peak_mlx_bytes": max(b["peak_mlx"] for b in batches),
+                    "capped": sum(r["capped"] for r in actual),
+                }
             service[arm][split + "/" + protocol] = {
                 "requests": n,
                 "capped": sum(r["capped"] for r in actual),
                 "cohort": frozen["cohort"],
+                "costs": costs,
             }
     charges = [read(p) for p in sorted((FOLDER / "charges").glob("*.json"))]
     if any(r["status"] == "running" for r in charges):
