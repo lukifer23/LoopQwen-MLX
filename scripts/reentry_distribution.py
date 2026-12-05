@@ -159,14 +159,35 @@ def assemble():
         )
 
 
+def restore_reference(path):
+    """Reconstruct the original optional ZIP from the certified standalone Base."""
+    expected = read(RECEIPT)["reference"]
+    base = EXPORT / "standalone-middle-576/base"
+    members = {name: base / Path(name).name for name in expected["members"]}
+    if {name: digest(p) for name, p in members.items()} != expected["members"]:
+        raise ValueError("Certified Base or export inventory differs")
+    if not path.exists():
+        with TemporaryDirectory(dir=path.parent) as tmp:
+            output = Path(tmp) / "reference.zip"
+            hashes = write_archive(output, members, checksum_name="reference/SHA256SUMS")
+            if hashes != expected["members"] or digest(output) != expected["sha256"]:
+                raise ValueError("Rebuilt optional reference differs from the original ZIP")
+            try:
+                os.link(output, path)
+            except FileExistsError:
+                pass
+    if path.stat().st_size != expected["bytes"] or digest(path) != expected["sha256"]:
+        raise ValueError("Different bytes at reference destination")
+    verify_members(path, expected["members"], "reference/SHA256SUMS")
+    return path
+
+
 def installed():
     report = read(RECEIPT)
-    assert (
-        digest(MODEL) == report["recurrent"]["sha256"]
-        and digest(REFERENCE) == report["reference"]["sha256"]
-    )
+    assert digest(MODEL) == report["recurrent"]["sha256"]
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
+        reference = restore_reference(REFERENCE if REFERENCE.exists() else work / REFERENCE.name)
         with ZipFile(MODEL) as z:
             z.extractall(work)
         assert not (work / "checkpoint/model.safetensors").exists()
@@ -230,7 +251,7 @@ def installed():
             standalone["turns"][0]["prompt_ids"]
             == read(RESULT / "trained-parity.json")["ids"]
         )
-        with ZipFile(REFERENCE) as z:
+        with ZipFile(reference) as z:
             z.extractall(work)
         full = execute([*args, "--compare-base"])
         (candidate,) = full["runs"]["recurrent"]
@@ -310,8 +331,14 @@ def installed():
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=["assemble", "installed"])
-    if p.parse_args().action == "assemble":
+    p.add_argument("action", choices=["assemble", "installed", "restore-reference"])
+    p.add_argument("--output", type=Path, help="Destination for restore-reference")
+    args = p.parse_args()
+    if args.output and args.action != "restore-reference":
+        p.error("--output is for restore-reference")
+    if args.action == "restore-reference":
+        print(restore_reference(args.output or REFERENCE))
+    elif args.action == "assemble":
         assemble()
     else:
         installed()

@@ -1,0 +1,18 @@
+{
+  "archive": "exports/loopqwen-reentry-reference-01.zip",
+  "bytes": 1196502704,
+  "private_bytes": 1196503040,
+  "sha256": "63a61762e07b895a68511d1395befa1cd1de01cbe7a26956537bf54d49d1dc69",
+  "members": {
+    "checkpoint/model.safetensors": "98a608c74cfb5ca1beb41c33f76dfd119e5e69eeefabda089eb2c077eac23617",
+    "checkpoint/tool-export-files.json": "e296d289a70a1dbe4de592fda55d6c650e7de46fcb2b38aa110b6199d7d15a3f"
+  },
+  "fresh_restore_and_verify_seconds": 92.67912220800645,
+  "source": "exports/standalone-middle-576/base",
+  "command": [
+    ".venv/bin/python",
+    "scripts/reentry_distribution.py",
+    "restore-reference"
+  ],
+  "restored_original_identically": true
+}
