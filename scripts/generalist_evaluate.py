@@ -71,6 +71,9 @@ def load_arm(name):
 def run(arm, split, width=8, protocol="thinking"):
     direct = protocol == "native-direct"
     teaching = split == "strong-content-training"
+    practical = split == "publisher-service"
+    if practical and (arm not in {"instruct-q4", "strong-q4"} or width != 8 or not direct):
+        raise ValueError("Publisher service uses the enrolled direct instruction readers")
     if teaching:
         from scripts import generalist_strong_content as proposals
 
@@ -81,6 +84,7 @@ def run(arm, split, width=8, protocol="thinking"):
     if (
         direct
         and not teaching
+        and not practical
         and (
             split != "development"
             or width != 8
@@ -121,6 +125,7 @@ def run(arm, split, width=8, protocol="thinking"):
             "delivery-pairs",
             "service-forks",
             "report-context",
+            "publisher-service",
         }
         else read(ROOT / "panels.json")["splits"][split]
     )
@@ -135,6 +140,12 @@ def run(arm, split, width=8, protocol="thinking"):
         if pin["design"] != digest(proposals.DESIGN):
             raise ValueError("Training proposal design changed")
         group_budget = proposals.BUDGET
+    elif practical:
+        from scripts.generalist_publisher_service import DESIGN, LIMIT
+
+        if pin["design"] != digest(DESIGN):
+            raise ValueError("Different practical publisher evaluation")
+        group_budget = LIMIT
     elif arm.startswith("filing-"):
         from scripts.generalist_filing_fit import ARMS, DESIGN, EVAL_LIMIT, PIN
 
@@ -330,7 +341,7 @@ def run(arm, split, width=8, protocol="thinking"):
             ).hexdigest()
             expected = (
                 pin["direct_prompt_ids_sha256"]
-                if teaching
+                if teaching or practical
                 else "99ea243bc7bc2016179900f3a5791abf5455b73e02b7071d9c24c78d29e57c41"
             )
             if fingerprint != expected:
@@ -339,9 +350,9 @@ def run(arm, split, width=8, protocol="thinking"):
                 )
             identity["prompt_ids_sha256"] = fingerprint
             identity["design"] = digest(
-                proposals.DESIGN if teaching else ROOT / "native-direct.md"
+                proposals.DESIGN if teaching else ROOT / "publisher-service.md" if practical else ROOT / "native-direct.md"
             )
-            if arm == "strong-q4" and not teaching:
+            if arm == "strong-q4" and not teaching and not practical:
                 identity["practical_extension"] = digest(ROOT / "strong-direct.md")
         if reserved:
             from scripts.generalist_answer_reserve import RESERVED, generate_reserved
@@ -445,6 +456,7 @@ if __name__ == "__main__":
             "delivery-pairs",
             "service-forks",
             "report-context",
+            "publisher-service",
             "training-errors",
             "seed-proposals",
             "strong-content-training",
