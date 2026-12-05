@@ -137,6 +137,12 @@ def run(arm, repeat=False):
         from scripts.generalist_grounded_work import EVAL_BUDGET
 
         budget = EVAL_BUDGET
+    if arm.startswith("rehearsal-"):
+        from scripts.generalist_rehearsal_repeat import ARM, EVAL_LIMIT
+
+        if arm != ARM:
+            raise ValueError("Unexpected rehearsal release")
+        budget = EVAL_LIMIT
     if arm.startswith("anchor-"):
         from scripts.generalist_anchor_data import EVAL_LIMIT
 

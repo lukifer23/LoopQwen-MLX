@@ -154,6 +154,14 @@ def run(arm, split, width=8, protocol="thinking"):
         ):
             raise ValueError("Different source-discrimination enrollment")
         group_budget = EVAL_LIMIT
+    elif arm.startswith("rehearsal-"):
+        from scripts.generalist_rehearsal_repeat import ARM, DESIGN, EVAL_LIMIT, PIN
+
+        if (arm != ARM or width != 8 or read(PIN)["design"] != digest(DESIGN)
+                or split not in {"development", "calculator-exhibits", "calculator-tatqa"}
+                or protocol not in ({"thinking", "thinking-long"} if split == "development" else {"thinking"})):
+            raise ValueError("Different rehearsal repetition enrollment")
+        group_budget = EVAL_LIMIT
     elif arm.startswith("anchor-"):
         from scripts.generalist_anchor_data import ACTORS as anchored, DESIGN, PIN as enrollment, EVAL_LIMIT
 
