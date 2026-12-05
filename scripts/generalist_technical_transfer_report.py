@@ -5,6 +5,7 @@ from collections import defaultdict
 from loopqwen.io import digest, read, save
 from scripts.generalist_audio_work_order import FOLDER as AUDIO
 from scripts.generalist_calculator_results import correct
+from scripts.generalist_material import OUT
 from scripts.generalist_technical_manuals import DEST, PIN, READERS
 from scripts.generalist_technical_results import FOLDER, PAIRS, PARENT
 
@@ -91,17 +92,51 @@ def main():
             for s in a.keys() & b.keys()
             if a[s]["nodes"] == b[s]["nodes"] == 16
         }
+    allowance = {}
+    for _, arm in PAIRS:
+        results = OUT / "comparison/development/thinking-long" / (arm + ".json")
+        folder = OUT / "generation/development/thinking-long/batch-8" / arm
+        replies = [r for p in sorted(folder.glob("*.json")) for r in read(p)["rows"]]
+        long = {
+            "requests": len(replies),
+            "unfinished": sum(r["capped"] for r in replies),
+        }
+        if results.exists():
+            result = read(results)
+            if len(replies) != 224 or len({r["id"] for r in replies}) != 224:
+                raise ValueError("Incomplete long-budget cohort")
+            long["comparison"] = digest(results)
+            long["service"] = result["service"]
+            for key in ("primary", "screen"):
+                effect = result[key]
+                long[key] = {
+                    "correct": sum(v["candidate"] for v in effect["families"].values()),
+                    "base": sum(v["base"] for v in effect["families"].values()),
+                    "rescues": sum(v["rescued"] for v in effect["families"].values()),
+                    "spoils": sum(v["spoiled"] for v in effect["families"].values()),
+                    "gain": effect["macro_gain"],
+                    "interval": effect["interval"],
+                }
+            long["material_screen_gain"] = (
+                long["screen"]["gain"] >= 0.05 and long["screen"]["interval"][0] > 0
+            )
+        allowance[arm] = long
     save(
         FOLDER / "transfer.json",
         {
             "arms": arms,
+            "long_allowance": allowance,
             "parent_audio": digest(AUDIO / (PARENT + ".json")),
             "manual_nll_mixed_minus_book": changes,
             "worker_seconds": {
                 group: sum(
                     r["seconds"] for r in charges if r.get("additional_budget") == group
                 )
-                for group in ("technical-installed-audio", "technical-manual-transfer")
+                for group in (
+                    "technical-installed-audio",
+                    "technical-manual-transfer",
+                    "technical-ordinary-long",
+                )
             },
             "evaluation_tranche_seconds": sum(
                 r["seconds"] for r in charges if r["stage"] == "eval"
