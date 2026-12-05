@@ -26,10 +26,10 @@ def grades():
     return reviewed
 
 
-def items(arms, start, count):
+def items(arms, start, count, protocols=ALLOWANCES):
     by_request = {}
     reviewed = grades()
-    for protocol in ALLOWANCES:
+    for protocol in protocols:
         packet, _, _ = collect(arms, protocol)
         for row in packet:
             key = row["request"]
@@ -80,10 +80,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("items", "report"))
     parser.add_argument("--arms", nargs="+", choices=ACTORS, default=ACTORS)
+    parser.add_argument("--protocols", nargs="+", choices=ALLOWANCES, default=ALLOWANCES)
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=32)
     args = parser.parse_args()
     if args.action == "report":
         report()
     else:
-        items(args.arms, args.start, args.count)
+        items(args.arms, args.start, args.count, args.protocols)
