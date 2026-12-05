@@ -161,6 +161,11 @@ def run(arm, split, width=8, protocol="thinking"):
                 or width != 8 or protocol not in {"thinking","thinking-long"} or read(enrollment)["design"] != digest(DESIGN)):
             raise ValueError("Different ordinary-anchor evaluation")
         group_budget = EVAL_LIMIT
+        if protocol == "thinking-long":
+            from scripts.generalist_anchor_transfer import LIMIT, verify
+
+            verify()
+            additional_budget = LIMIT
     elif arm.startswith("delivery-"):
         from scripts.generalist_delivery_fit import EVAL_LIMIT
 

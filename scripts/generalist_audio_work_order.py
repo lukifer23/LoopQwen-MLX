@@ -13,6 +13,8 @@ from pathlib import Path
 from loopqwen import REVISION
 from loopqwen.io import digest, read, save
 
+from scripts.generalist_anchor_data import ACTORS as CONTINUATIONS, EVAL_LIMIT
+
 DOCUMENT = Path("examples/procedure/audio-work-order.txt")
 FOLDER = Path("docs/measurements/generalist/calculator-learning/audio")
 ACTORS = tuple(
@@ -108,6 +110,15 @@ def run(arm, cli):
     from scripts.generalist_fit import BUDGET, OUT, RELEASE
     from scripts.middle_depth_budget import worker
 
+    budget = ("generalist-installed-audio", 150)
+    additional = None
+    if arm in CONTINUATIONS:
+        from scripts.generalist_anchor_transfer import LIMIT, verify
+
+        verify()
+        budget, additional = EVAL_LIMIT, LIMIT
+    elif arm not in ACTORS:
+        raise ValueError(arm)
     cli = cli.resolve()
     enrollment = FOLDER / "enrollment.json"
     pin = read(enrollment)
@@ -146,7 +157,8 @@ def run(arm, cli):
             "installed-audio-" + arm,
             root=OUT,
             budgets=BUDGET,
-            group_budget=("generalist-installed-audio", 150),
+            group_budget=budget,
+            additional_budget=additional,
         ) as guard,
     ):
         tmp = Path(t)
@@ -244,7 +256,7 @@ def run(arm, cli):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("phase", choices=("enroll", *ACTORS))
+    p.add_argument("phase", choices=("enroll", *ACTORS, *CONTINUATIONS))
     p.add_argument("--cli", type=Path, default=INSTALL)
     args = p.parse_args()
     enroll() if args.phase == "enroll" else run(args.phase, args.cli)
