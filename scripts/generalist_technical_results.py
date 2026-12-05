@@ -79,7 +79,71 @@ def evaluate(mode):
     grade_service(arm, run, grade)
 
 
+def accounting():
+    stages = Counter()
+    runs = []
+    for p in sorted((FOLDER / "charges").glob("*.json")):
+        r = read(p)
+        if r["status"] == "running":
+            raise ValueError("Unsettled worker charge")
+        stages[r["stage"]] += r["seconds"]
+        runs.append(
+            {
+                "receipt": str(p),
+                **{k: r[k] for k in ("stage", "job", "seconds", "status", "initial")},
+                "final": r.get("final"),
+            }
+        )
+    records = {}
+    for arm in ARMS.values():
+        splits = {}
+        for split, expected in (
+            ("development", 224),
+            ("calculator-exhibits", 256),
+            ("calculator-tatqa", 208),
+            ("report-context", 288),
+        ):
+            folder = OUT / "generation" / split / "thinking/batch-8" / arm
+            batches = [read(p) for p in sorted(folder.glob("*.json"))]
+            rows = [r for b in batches for r in b["rows"]]
+            if len(rows) != expected or len({r["id"] for r in rows}) != expected:
+                raise ValueError(folder)
+            splits[split] = {
+                "requests": expected,
+                "unfinished": sum(r["capped"] for r in rows),
+                "native_seconds": sum(b["batch_seconds"] for b in batches),
+            }
+        tag = arm.removesuffix("-q8")
+        retention = read(OUT / "retention" / (arm + ".json"))
+        restore = read(OUT / "verified-resume" / (tag + ".json"))
+        if len(retention["rows"]) != 390 or sorted(
+            r["optimizer_step"] for r in restore["generations"]
+        ) != [448, 512]:
+            raise ValueError(arm)
+        records[arm] = {
+            "service": splits,
+            "likelihood_rows": len(retention["rows"]),
+            "optimizer_steps": [448, 512],
+            "live_private_bytes": read(OUT / "storage" / (tag + ".json"))["totals"][
+                "apfs_private"
+            ],
+        }
+    return {
+        "stages_seconds": stages,
+        "new_free_generations": sum(
+            v["requests"] for a in records.values() for v in a["service"].values()
+        ),
+        "new_likelihood_rows": sum(a["likelihood_rows"] for a in records.values()),
+        "release_and_optimizer_private_bytes": sum(
+            a["live_private_bytes"] for a in records.values()
+        ),
+        "arms": records,
+        "charges": runs,
+    }
+
+
 def report():
+    save(FOLDER / "execution.json", accounting())
     summaries = {}
     jobs = {}
     for arm in ("base", PARENT, BOOK, *ARMS.values()):
