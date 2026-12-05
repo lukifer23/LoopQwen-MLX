@@ -15,28 +15,30 @@ LABELS = ROOT / "direct-instruction-delivery.json"
 DESIGN = ROOT / "direct-instruction-delivery.md"
 
 
-def collect(arms=ARMS):
-    panel = {
-        r["id"]: r
-        for r in read(DATA / "development.json")
-        if r["family"] == "instruction-following"
-    }
+def collect(arms=ARMS, protocol="native-direct"):
+    cohort = DATA / "development.json"
+    enrolled = read(ROOT / "panels.json")["splits"]["development"]["sha256"]
+    if digest(cohort) != enrolled:
+        raise ValueError("Changed development cohort")
+    panel = {r["id"]: r for r in read(cohort) if r["family"] == "instruction-following"}
     if len(panel) != 32:
         raise ValueError("Incomplete enrolled instruction panel")
     packet = defaultdict(dict)
     assignments = {}
     inputs = {}
     for arm in arms:
-        scores = OUT / "scores/development/native-direct/batch-8" / (arm + ".json")
+        scores = OUT / "scores/development" / protocol / "batch-8" / (arm + ".json")
         strict = {r["id"]: r["primary"] for r in read(scores)["rows"]}
         inputs[str(scores)] = digest(scores)
         per = {}
-        folder = OUT / "generation/development/native-direct/batch-8" / arm
+        folder = OUT / "generation/development" / protocol / "batch-8" / arm
         for f in sorted(folder.glob("*.json")):
             batch = read(f)
             if (
-                batch["identity"]["cohort"] != digest(DATA / "development.json")
-                or batch["identity"]["prompt_ids_sha256"]
+                batch["identity"]["cohort"] != enrolled
+                or batch["identity"]["protocol"] != protocol
+                or protocol == "native-direct"
+                and batch["identity"]["prompt_ids_sha256"]
                 != "99ea243bc7bc2016179900f3a5791abf5455b73e02b7071d9c24c78d29e57c41"
             ):
                 raise ValueError("Different common prompts")
@@ -44,6 +46,10 @@ def collect(arms=ARMS):
                 key = r["id"]
                 if key not in panel:
                     continue
+                if protocol.startswith("thinking") and r["prompt_tokens"] != len(
+                    panel[key]["prompt_ids"]
+                ):
+                    raise ValueError("Different thinking prefix")
                 inputs[str(f)] = digest(f)
                 rid = None
                 if not r["capped"] and r["visible"].strip():
@@ -69,9 +75,7 @@ def collect(arms=ARMS):
     return items, assignments, inputs
 
 
-def run():
-    items, assignments, inputs = collect()
-    review = read(LABELS)
+def summarize(items, assignments, review, comparisons):
     if review.keys() != {k for row in items for k in row["replies"]}:
         raise ValueError("Review must label every unique completed reply")
     counts = {}
@@ -100,7 +104,7 @@ def run():
             c["strict"] += r["strict"]
             c["strict_and_complete"] += r["strict"] and v == "complete"
         counts[arm] = c
-    for arm, control in ((ARMS[1], ARMS[0]), (ARMS[2], ARMS[0]), (ARMS[2], ARMS[1])):
+    for arm, control in comparisons:
         result = {}
         for criteria in (("complete",), ("complete", "partial")):
             d = np.array(
@@ -120,6 +124,13 @@ def run():
                 ).tolist(),
             }
         effects[arm + "-vs-" + control] = result
+    return counts, effects
+
+
+def run():
+    items, assignments, inputs = collect()
+    comparisons = [(ARMS[1], ARMS[0]), (ARMS[2], ARMS[0]), (ARMS[2], ARMS[1])]
+    counts, effects = summarize(items, assignments, read(LABELS), comparisons)
     save(
         OUT / "practical-direct/instruction-delivery.json",
         {
