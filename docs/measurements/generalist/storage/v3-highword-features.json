@@ -1,0 +1,67 @@
+{
+  "generation": {
+    "generation": "gen-1168f394f8ef",
+    "manifest_sha256": "cf8e04be7b2ccc4859b784c403470df74b3c62739bf531c721995ec20037e590"
+  },
+  "source": {
+    "evidence.npy": {
+      "bytes": 4204023808,
+      "blocks": 4204023808,
+      "private": 4204023808,
+      "sha256": "d66dd01fa1a60aefd90bee802f551ed1806661aa82c2a02a356aeb32b620dca4"
+    },
+    "targets.npy": {
+      "bytes": 316698624,
+      "blocks": 316698624,
+      "private": 316698624,
+      "sha256": "d97765ee171eed17560d99a0b05257537f61ba4cf76b3aad6cb293fbf89ff378"
+    }
+  },
+  "packed": {
+    "evidence.npy.high16": {
+      "bytes": 2102011904,
+      "blocks": 2102013952,
+      "private": 2102013952,
+      "sha256": "7693bf4ec2f4328c489330cc58d6a59eb94068acc03bbce0754c9888132c9935"
+    },
+    "targets.npy.high16": {
+      "bytes": 158349312,
+      "blocks": 158351360,
+      "private": 158351360,
+      "sha256": "3f4541dbebe335c3b8fad244c9ab996e1b6a1da48c627970fb61b03926234292"
+    }
+  },
+  "rows": {
+    "sources": 6900,
+    "verified_feature_slices": 13800,
+    "normal_padded_batch": [
+      "c69b86b8100a746e738b",
+      "d6ec7d918756fee95ad9",
+      "7695c0d43c314357a678:suf"
+    ],
+    "alternating_random_pread_us_median_p95": {
+      "raw": [
+        15.8125,
+        44.5
+      ],
+      "packed": [
+        24.042,
+        60.292
+      ]
+    }
+  },
+  "pack_and_compare_seconds": 9.481902583996998,
+  "volume_free_before": 147471110144,
+  "volume_free_staged": 147469402112,
+  "restored_files": {
+    "evidence.npy": "d66dd01fa1a60aefd90bee802f551ed1806661aa82c2a02a356aeb32b620dca4",
+    "targets.npy": "d97765ee171eed17560d99a0b05257537f61ba4cf76b3aad6cb293fbf89ff378",
+    "index.json": "cc3ad8f1b6de868ac5484cf9ceadc6552630c26a91b61e5b6e997a935a191f35"
+  },
+  "restore_and_verify_seconds": 9.195334875010303,
+  "volume_free_after_retirement": 151989682176,
+  "volume_free_during_restore": 147451199488,
+  "volume_free_after_audit": 151990751232,
+  "private_bytes_recovered": 2260357120,
+  "scope": "Original float32 streams had zero low halfwords throughout. Same CURRENT, index and manifest hashes, all original bits reconstructed. Timing covers alternating reads of both cached arrays for every key; operating-system volume free space also reflects other processes."
+}
