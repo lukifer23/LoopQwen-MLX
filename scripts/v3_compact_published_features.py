@@ -113,7 +113,7 @@ def audit():
         prior = sizes(files)
         start = time.monotonic()
         free = shutil.disk_usage(ROOT).free
-        pack(ROOT)
+        pack(ROOT, expected=current)
         packed = sizes([sidecar(p) for p in files])
         if (
             sum(v["blocks"] for v in packed.values())
@@ -134,7 +134,7 @@ def audit():
             "volume_free_staged": shutil.disk_usage(ROOT).free,
         }
         save(PENDING, interim)
-    pack(ROOT, retire=True)
+    pack(ROOT, retire=True, expected=current)
     free = shutil.disk_usage(ROOT).free
     start = time.monotonic()
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp:

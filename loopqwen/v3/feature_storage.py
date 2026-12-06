@@ -157,8 +157,10 @@ def convert(source, dest, info, packing):
             tmp.unlink(missing_ok=True)
 
 
-def pack(root, retire=False):
-    with generation(root) as (directory, manifest, _):
+def pack(root, retire=False, *, expected=None):
+    with generation(root) as (directory, manifest, pointer):
+        if expected is not None and json.loads(pointer) != expected:
+            raise CacheError("Active generation differs from the audited generation")
         for name in NAMES:
             raw = directory / name
             info = manifest["files"][name]

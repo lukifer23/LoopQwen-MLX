@@ -427,6 +427,9 @@ def test_lossless_packed_cache_restores_original_generation(tmp_path):
     before = features.Cache(root, verify_digest=True)
     directory = before.directory
     hashes = {p.name: digest(p) for p in directory.iterdir() if p.is_file()}
+    with pytest.raises(storage.CacheError, match="audited generation"):
+        storage.pack(root, retire=True, expected={"generation": "gen-retired"})
+    assert all((directory / name).exists() for name in storage.NAMES)
     expected = [np.asarray(x) for x in before.batch(["b", "a"]).values() if hasattr(x, "shape")]
     storage.pack(root, retire=True)
     packed = features.Cache(root, verify_digest=True)
