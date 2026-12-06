@@ -206,6 +206,8 @@ def campaign():
         try:
             run("evaluate", ARM, split, "--protocol", protocol)
             if split == "development":
+                for scorer in ("score", "content"):
+                    run(scorer, ARM, split, "--protocol", protocol)
                 delivered(ARM, run)
             else:
                 run(
