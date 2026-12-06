@@ -6,7 +6,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from loopqwen.io import digest, save
+from loopqwen.io import digest, read, save
 from scripts.generalist_calendar_handoff import PIN as CALENDAR
 from scripts.generalist_calendar_handoff import PUBLIC, WORLDS
 from scripts.generalist_decision_teacher import schedule as mixed
@@ -54,6 +54,7 @@ def main():
         run("calendar_handoff", "build")
         run("operand_probe", "build")
         outputs = (SCHOOL, TRAIN, PIN, WORLDS, PUBLIC, CALENDAR, PROBE, PROBE_LABELS)
+
         # This first native enrollment recorded __file__ as an absolute path.
         # Normalize that one metadata key while checking the actual builder hash.
         def portable(root):
@@ -77,7 +78,9 @@ def main():
             "commit": commit,
             "supplied": {str(p): digest(p) for p in files},
             "rebuilt": {str(p): digest(p) for p in outputs if p != PIN},
-            "canonical_enrollment": hashlib.sha256(json.dumps(canonical,sort_keys=True).encode()).hexdigest(),
+            "canonical_enrollment": hashlib.sha256(
+                json.dumps(canonical, sort_keys=True).encode()
+            ).hexdigest(),
             "metadata_normalization": "The original enrollment contains the absolute builder pathname. Its local prefix was normalized after verifying the builder hash. All other enrollment values and all token files matched.",
             "seconds": time.monotonic() - begin,
             "scope": "Fresh git archive and offline tokenizer. Recreated all 1,536 token rows from the named upstream pools, both order identities, all public operand labels, the calendar with two executable implementations, and the independent diagnostic labels.",
