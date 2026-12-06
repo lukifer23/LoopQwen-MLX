@@ -365,13 +365,47 @@ def scores(arm):
     )
 
 
+def campaign():
+    from scripts.generalist_campaign import commands
+    from scripts.generalist_clearance_return import DEST as returns
+
+    if not (returns / "disposition.json").is_file():
+        raise ValueError("The preceding clearance-return evaluation is still pending")
+    run_command, _ = commands(
+        Path("outputs/generalist-service-retry"),
+        DEST / "commands.json",
+        wait_for_idle=True,
+    )
+    states = {}
+    for arm in ARMS:
+        error = None
+        try:
+            if len(list((CHOICES / arm).glob("*.json"))) < 28:
+                run_command("service_retry", "run", arm)
+        except RuntimeError as exc:
+            error = str(exc)
+        samples = sorted((SECOND / arm).glob("*.json"))
+        choices = sorted((CHOICES / arm).glob("*.json"))
+        if len(choices) == 28:
+            scores(arm)
+        states[arm] = {
+            "sampled": sum(len(read(p)["rows"]) for p in samples),
+            "selected": sum(len(read(p)["rows"]) for p in choices),
+            "planned": 224,
+            "error": error,
+        }
+        save(DEST / "disposition.json", {"registration": digest(PIN), "arms": states})
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("phase", choices=("enroll", "run", "score"))
+    cli.add_argument("phase", choices=("enroll", "run", "score", "campaign"))
     cli.add_argument("arm", choices=ARMS, nargs="?")
     args = cli.parse_args()
     if args.phase == "enroll":
         enroll()
+    elif args.phase == "campaign":
+        campaign()
     else:
         if args.arm is None:
             cli.error("Select an enrolled reader")

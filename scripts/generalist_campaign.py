@@ -97,6 +97,7 @@ def commands(logroot, receipt, *, wait_for_idle=None):
         wait = idle and (
             script in {"evaluate", "delivery_fit", "retention", "revision_service", "anchor_fit", "service_scale_fit"}
             or (script == "grounded_work" and args[:1] == ("fit",))
+            or (script == "service_retry" and args[:1] == ("run",))
         )
         cooldown = 0
         while True:

@@ -223,7 +223,11 @@ if __name__ == "__main__":
     if cli.parse_args().scale:
         from scripts.generalist_service_scale_fit import (
             ARMS as scaled,
+        )
+        from scripts.generalist_service_scale_fit import (
             FOLDER as folder,
+        )
+        from scripts.generalist_service_scale_fit import (
             PARENT as parent,
         )
 
