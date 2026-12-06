@@ -1,5 +1,7 @@
 """Rebuild the schedules, training labels and independent calendar in a fresh offline checkout."""
 
+import hashlib
+import json
 import subprocess
 import time
 from pathlib import Path
@@ -52,15 +54,31 @@ def main():
         run("calendar_handoff", "build")
         run("operand_probe", "build")
         outputs = (SCHOOL, TRAIN, PIN, WORLDS, PUBLIC, CALENDAR, PROBE, PROBE_LABELS)
+        # This first native enrollment recorded __file__ as an absolute path.
+        # Normalize that one metadata key while checking the actual builder hash.
+        def portable(root):
+            pin = read(root / PIN)
+            builder = Path("scripts/generalist_operand_data.py")
+            sha = pin["inputs"].pop(str((root / builder).resolve()))
+            if sha != digest(root / builder):
+                raise ValueError("Different operand schedule builder")
+            pin["inputs"][str(builder)] = sha
+            return pin
+
+        canonical = portable(Path.cwd())
+        if portable(clean) != canonical:
+            raise ValueError("Nonreproducible training enrollment")
         for p in outputs:
-            if digest(clean / p) != digest(p):
+            if p != PIN and digest(clean / p) != digest(p):
                 raise ValueError(f"Nonreproducible inputs: {p}")
     save(
         FOLDER / "clean-inputs.json",
         {
             "commit": commit,
             "supplied": {str(p): digest(p) for p in files},
-            "rebuilt": {str(p): digest(p) for p in outputs},
+            "rebuilt": {str(p): digest(p) for p in outputs if p != PIN},
+            "canonical_enrollment": hashlib.sha256(json.dumps(canonical,sort_keys=True).encode()).hexdigest(),
+            "metadata_normalization": "The original enrollment contains the absolute builder pathname. Its local prefix was normalized after verifying the builder hash. All other enrollment values and all token files matched.",
             "seconds": time.monotonic() - begin,
             "scope": "Fresh git archive and offline tokenizer. Recreated all 1,536 token rows from the named upstream pools, both order identities, all public operand labels, the calendar with two executable implementations, and the independent diagnostic labels.",
         },
