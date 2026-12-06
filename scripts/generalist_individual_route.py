@@ -304,7 +304,58 @@ def score():
     print("Selected for live price", qualify)
 
 
+def rebuild():
+    import subprocess
+
+    from scripts.generalist_rehearsal_rebuild import scoring_tree
+
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    inputs = [
+        Path("scripts"),
+        Path("loopqwen"),
+        Path("experiments"),
+        Path("research/experiments"),
+        ROOT,
+        TUTOR / "result.json",
+        TUTOR / "disagreements.json",
+        OUT / "generation/strong-content-training/native-direct/batch-8",
+        OUT / "generation/development/native-direct/batch-8" / LARGE,
+        *(FIRST / arm for arm in (*READERS, BASE)),
+    ]
+    with scoring_tree(commit, inputs, (COHORT, PUBLIC, TRAIN), ifeval=True) as (
+        clean,
+        run,
+    ):
+        run("individual_route", "enroll")
+        for arm in (*READERS, BASE, LARGE):
+            protocol = "native-direct" if arm == LARGE else LONG
+            if arm != LARGE:
+                run("calculator_results", "ordinary-long", "--arm", arm)
+            run("score", arm, "development", "--protocol", protocol)
+            run("content", arm, "development", "--protocol", protocol)
+        run("individual_route", "score")
+        checks = {}
+        for name in ("selection.json", "result.json"):
+            path = DEST / name
+            if digest(clean / path) != digest(path):
+                raise ValueError(f"Clean reconstruction differs for {path}")
+            checks[name] = digest(path)
+        index = Path(read(DEST / "selection.json")["index"]["path"])
+        if digest(clean / index) != digest(index):
+            raise ValueError("Clean lexical index bytes differ")
+        checks[str(index)] = digest(index)
+    save(
+        DEST / "clean.json",
+        {
+            "source_commit": commit,
+            "verified": checks,
+            "scope": "Fresh source archive, separately rebuilt lexical index, table scores, instruction checks, source joins, dispatches and outcomes. The local public cohort, training prompts, Base tokenizer and instruction grading environment were supplied offline.",
+        },
+    )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("stage", choices=("enroll", "score"))
-    enrollment() if p.parse_args().stage == "enroll" else score()
+    stages = {"enroll": enrollment, "score": score, "rebuild": rebuild}
+    p.add_argument("stage", choices=tuple(stages))
+    stages[p.parse_args().stage]()
