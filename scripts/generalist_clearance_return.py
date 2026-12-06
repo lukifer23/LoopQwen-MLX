@@ -3,6 +3,7 @@
 import argparse
 import random
 from collections import Counter, defaultdict
+from pathlib import Path
 
 import numpy as np
 from transformers import AutoTokenizer
@@ -14,8 +15,9 @@ from loopqwen.io import digest, read, save
 from loopqwen.model_loader import local_snapshot
 from scripts.generalist_calendar_handoff import PUBLIC as ORIGINAL
 from scripts.generalist_calendar_handoff import WORLDS
+from scripts.generalist_campaign import commands
 from scripts.generalist_material import DATA, OUT, ROOT
-from scripts.generalist_service_scale_fit import ARMS, FOLDER
+from scripts.generalist_service_scale_fit import ARMS, EVAL, FOLDER
 
 SPLIT = "clearance-return"
 PIN = ROOT / (SPLIT + ".json")
@@ -228,11 +230,51 @@ def summary(arm):
     }
 
 
+def campaign():
+    if not all((FOLDER / (a + ".json")).exists() for a in ARMS):
+        raise ValueError(
+            "Primary comparisons must finish before the return intervention"
+        )
+    run, _ = commands(
+        Path("outputs/generalist-service-scale/clearance-return"),
+        DEST / "commands.json",
+        wait_for_idle=True,
+    )
+    outcomes = {}
+    for arm in READERS:
+        ledger = [read(p) for p in (FOLDER / "charges").glob("*.json")]
+        time_left = min(
+            EVAL[1] - sum(r["seconds"] for r in ledger if r["stage"] == "eval"),
+            LIMIT[1]
+            - sum(
+                r["seconds"] for r in ledger if r.get("additional_budget") == LIMIT[0]
+            ),
+        )
+        observed = summary(arm)
+        error = None
+        if observed["observed"] < observed["planned"] and time_left > 0:
+            try:
+                run("evaluate", arm, SPLIT)
+            except RuntimeError as exc:
+                error = str(exc)
+            observed = summary(arm)
+        save(DEST / (arm + ".json"), observed)
+        outcomes[arm] = {
+            "observed": observed["observed"],
+            "planned": observed["planned"],
+            "error": error,
+            "result": digest(DEST / (arm + ".json")),
+        }
+    save(DEST / "disposition.json", {"registration": digest(PIN), "arms": outcomes})
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("phase", choices=("build", *READERS))
+    cli.add_argument("phase", choices=("build", "run", *READERS))
     phase = cli.parse_args().phase
     if phase == "build":
         build()
+    elif phase == "run":
+        campaign()
     else:
         save(DEST / (phase + ".json"), summary(phase))
