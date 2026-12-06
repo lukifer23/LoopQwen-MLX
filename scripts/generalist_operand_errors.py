@@ -6,10 +6,11 @@ from fractions import Fraction
 import numpy as np
 
 from loopqwen.io import digest, read, save
-from scripts.generalist_decision_programs import expression
+from scripts.generalist_calculator_results import FOLDER as EXHIBITS
+from scripts.generalist_decision_programs import audit_service, expression
 from scripts.generalist_material import DATA, EXT, OUT, lines
 from scripts.generalist_operand_campaign import LONG, PARENT
-from scripts.generalist_operand_data import ARMS, FOLDER, TRAIN
+from scripts.generalist_operand_data import ARMS, FOLDER, SEEDS, TRAIN
 from scripts.generalist_operand_probe import PROBE, PUBLIC, READERS
 from scripts.generalist_operand_results import flags
 from scripts.generalist_school_programs import linked, public_values
@@ -24,6 +25,58 @@ def composition(tree):
         leaves.update(a)
         operators.update(b)
     return leaves, operators
+
+
+def financial_disagreements():
+    result = {}
+    for seed in SEEDS:
+        aligned, hard = [
+            f"operand-{mode}-{seed}-1536-q8" for mode in ("aligned", "hard")
+        ]
+        for family, unit in (
+            ("exhibits", "company"),
+            ("calculator-tatqa", "sampling_unit"),
+        ):
+            a, b = [
+                read(EXHIBITS / family / (arm + ".json")) for arm in (aligned, hard)
+            ]
+            if (
+                a["complete"].keys() != b["complete"].keys()
+                or a["cohort"] != b["cohort"]
+            ):
+                raise ValueError(family)
+            pairs = {}
+            for label, win in (("rescue", True), ("spoil", False)):
+                groups = sorted(
+                    k
+                    for k, v in a["complete"].items()
+                    if v == win and b["complete"][k] != v
+                )
+                item = {"groups": groups}
+                if groups:
+                    group = groups[0]
+                    left, right = [
+                        [r for r in side["rows"] if r[unit] == group] for side in (a, b)
+                    ]
+                    if len(left) != 4 or any(
+                        x["id"] != y["id"] or x["gold"] != y["gold"]
+                        for x, y in zip(left, right, strict=True)
+                    ):
+                        raise ValueError(group)
+                    item["first_lexicographic_example"] = [
+                        {
+                            "id": x["id"],
+                            "gold": x["gold"],
+                            "aligned": x["delivery"],
+                            "hard": y["delivery"],
+                            "aligned_correct": x["correct"],
+                            "hard_correct": y["correct"],
+                        }
+                        for x, y in zip(left, right, strict=True)
+                    ]
+                pairs[label] = item
+            result[f"{seed}/{family}"] = pairs
+    return result
 
 
 def diagnostic():
@@ -147,6 +200,10 @@ def diagnostic():
             "arms": arms,
             "location_shortcuts": shortcuts,
             "paired_probes": changes,
+            "financial_disagreements": financial_disagreements(),
+            "financial_programs": {
+                arm: audit_service(arm) for arm in ("base", PARENT, *ARMS)
+            },
             "scope": "Probes condition on the reference calculation prefix. Free equation analysis scores only actual executable proposals. Expanded trees commute addition and multiplication. Matching numerical leaves cannot identify which of two equal-valued source mentions was used. Unlabelled questions remain in the 32-source release metric.",
         },
     )
