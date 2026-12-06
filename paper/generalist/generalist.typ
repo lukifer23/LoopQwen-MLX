@@ -568,6 +568,8 @@ Both full-working readers benefited from the actual return. Correct decisions ro
 
 For a packet reaching Cedar at 11:27 UTC, the second compact reader declined without help. With the real inclusive cutoff of 11:27 it accepted, and with the other edition's 11:00 cutoff it declined. On another source it correctly declined a 07:19 arrival at Olive unaided, then accepted after receiving the real cutoff of 07:12. The value interventions identify sensitivity to a particular intermediate result. The residual errors include failure to compare two explicitly given times. The separate executable calendar system had delivered every answer on the earlier full six-question jobs.
 
+Comparing the full and compact targets on each source separately, 13 of 340 jobs improved at both training orders, four deteriorated at both and 274 had equal outcomes at both orders. Two ordinary math prompts illustrate the opposing effects. A student needed a total of 42 points and had 15 and 18. Full working yielded 9 at both orders, compact 3 and 12. Another user had read 15 of 39 pages, with four days remaining. Compact returned the correct 6 at both orders and full working returned 5 at both.
+
 == When a second attempt changes a delivered answer
 
 For each of 224 ordinary requests we generated a new sample at temperature 0.7 and top-p 0.9 from exactly the first attempt's public prompt. Both attempts used the same 1,024-token limit. When both delivered different usable answers, the serving reader compared the proposals in both orders. It could use the question, answers and completion status. Correctness labels entered only after recording the selections.
