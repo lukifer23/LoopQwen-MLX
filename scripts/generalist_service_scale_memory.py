@@ -10,7 +10,7 @@ from loopqwen.io import read, save
 from scripts.generalist_service_scale_fit import FOLDER
 
 
-def monitor(dispatcher, folder=FOLDER):
+def monitor(dispatcher, folder=FOLDER, *, children=False):
     owner = psutil.Process(dispatcher)
     while owner.is_running() and owner.status() != psutil.STATUS_ZOMBIE:
         for path in (folder / "charges").glob("*.json"):
@@ -48,6 +48,24 @@ def monitor(dispatcher, folder=FOLDER):
                 minimum_free_volume=min(r["minimum_free_volume"], free),
                 minimum_available_ram=min(r["minimum_available_ram"], available),
             )
+            if children:
+                resident = {}
+                try:
+                    descendants = proc.children(recursive=True)
+                except psutil.NoSuchProcess:
+                    descendants = []
+                for child in descendants:
+                    try:
+                        resident[str(child.pid)] = child.memory_info().rss
+                    except psutil.NoSuchProcess:
+                        continue
+                r["peak_observed_child_rss"] = max(
+                    r.get("peak_observed_child_rss", 0),
+                    max(resident.values(), default=0),
+                )
+                r["peak_sum_of_process_rss"] = max(
+                    r.get("peak_sum_of_process_rss", 0), rss + sum(resident.values())
+                )
             save(file, r)
         time.sleep(5)
 
@@ -55,9 +73,15 @@ def monitor(dispatcher, folder=FOLDER):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("dispatcher", type=int)
-    cli.add_argument("--modulation", action="store_true")
+    study = cli.add_mutually_exclusive_group()
+    study.add_argument("--modulation", action="store_true")
+    study.add_argument("--packing", action="store_true")
     args = cli.parse_args()
-    if args.modulation:
+    if args.packing:
+        from scripts.generalist_static_packing import DEST
+
+        monitor(args.dispatcher, DEST, children=True)
+    elif args.modulation:
         from scripts.generalist_modulation_fit import DEST
 
         monitor(args.dispatcher, DEST)
