@@ -2,7 +2,8 @@
   "complete": [
     "scale-compact-91009-6144-q8",
     "scale-full-91009-6144-q8",
-    "scale-compact-102181-6144-q8"
+    "scale-compact-102181-6144-q8",
+    "scale-full-102181-6144-q8"
   ],
   "registered": [
     "scale-compact-91009-6144-q8",
@@ -225,6 +226,284 @@
         "both_correct": 0,
         "material": false
       }
+    },
+    "102181": {
+      "content": {
+        "sources": 64,
+        "orders": 1,
+        "gain": -0.046875,
+        "interval": [
+          -0.140625,
+          0.046875
+        ],
+        "families": {
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 24,
+            "control": 26,
+            "gain": -0.0625,
+            "interval": [
+              -0.21875,
+              0.09375
+            ],
+            "rescues": 2,
+            "spoils": 4,
+            "both_wrong": 4,
+            "both_correct": 22
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 12,
+            "control": 13,
+            "gain": -0.03125,
+            "interval": [
+              -0.15625,
+              0.0625
+            ],
+            "rescues": 1,
+            "spoils": 2,
+            "both_wrong": 18,
+            "both_correct": 11
+          }
+        },
+        "candidate": 36,
+        "control": 39,
+        "rescues": 3,
+        "spoils": 6,
+        "both_wrong": 22,
+        "both_correct": 33,
+        "material": false
+      },
+      "capped_before_close": {
+        "scale-compact-102181-6144-q8": 0,
+        "scale-full-102181-6144-q8": 0
+      },
+      "mechanism_gate": false,
+      "all_ordinary": {
+        "sources": 224,
+        "orders": 1,
+        "gain": -0.026785714285714284,
+        "interval": [
+          -0.07142857142857142,
+          0.017857142857142856
+        ],
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 13,
+            "control": 13,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 19,
+            "both_correct": 13
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 10,
+            "control": 9,
+            "gain": 0.03125,
+            "interval": [
+              -0.125,
+              0.1875
+            ],
+            "rescues": 4,
+            "spoils": 3,
+            "both_wrong": 19,
+            "both_correct": 6
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 0,
+            "control": 1,
+            "gain": -0.03125,
+            "interval": [
+              -0.09375,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 1,
+            "both_wrong": 31,
+            "both_correct": 0
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 5,
+            "control": 7,
+            "gain": -0.0625,
+            "interval": [
+              -0.21875,
+              0.09375
+            ],
+            "rescues": 2,
+            "spoils": 4,
+            "both_wrong": 23,
+            "both_correct": 3
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 12,
+            "control": 13,
+            "gain": -0.03125,
+            "interval": [
+              -0.15625,
+              0.0625
+            ],
+            "rescues": 1,
+            "spoils": 2,
+            "both_wrong": 18,
+            "both_correct": 11
+          },
+          "science": {
+            "n": 32,
+            "candidate": 22,
+            "control": 23,
+            "gain": -0.03125,
+            "interval": [
+              -0.15625,
+              0.0625
+            ],
+            "rescues": 1,
+            "spoils": 2,
+            "both_wrong": 8,
+            "both_correct": 21
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 24,
+            "control": 26,
+            "gain": -0.0625,
+            "interval": [
+              -0.21875,
+              0.09375
+            ],
+            "rescues": 2,
+            "spoils": 4,
+            "both_wrong": 4,
+            "both_correct": 22
+          }
+        },
+        "candidate": 86,
+        "control": 92,
+        "rescues": 10,
+        "spoils": 16,
+        "both_wrong": 122,
+        "both_correct": 76,
+        "material": false
+      },
+      "numerical": {
+        "sources": 64,
+        "orders": 1,
+        "gain": -0.046875,
+        "interval": [
+          -0.125,
+          0.03125
+        ],
+        "families": {
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 5,
+            "control": 7,
+            "gain": -0.0625,
+            "interval": [
+              -0.21875,
+              0.09375
+            ],
+            "rescues": 2,
+            "spoils": 4,
+            "both_wrong": 23,
+            "both_correct": 3
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 0,
+            "control": 1,
+            "gain": -0.03125,
+            "interval": [
+              -0.09375,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 1,
+            "both_wrong": 31,
+            "both_correct": 0
+          }
+        },
+        "candidate": 5,
+        "control": 8,
+        "rescues": 2,
+        "spoils": 5,
+        "both_wrong": 54,
+        "both_correct": 3,
+        "material": false
+      }
     }
+  },
+  "pooled_at_fixed_orders": {
+    "story_and_instructions": {
+      "sources": 64,
+      "orders": 2,
+      "gain": -0.0625,
+      "interval": [
+        -0.140625,
+        0.015625
+      ],
+      "families": {},
+      "material": false
+    },
+    "all_ordinary": {
+      "sources": 224,
+      "orders": 2,
+      "gain": -0.03125,
+      "interval": [
+        -0.07142857142857142,
+        0.008928571428571428
+      ],
+      "families": {},
+      "material": false
+    },
+    "numerical": {
+      "sources": 64,
+      "orders": 2,
+      "gain": -0.0546875,
+      "interval": [
+        -0.1328125,
+        0.015625
+      ],
+      "families": {},
+      "material": false
+    },
+    "content_vs_base": {
+      "compact": {
+        "sources": 224,
+        "orders": 2,
+        "gain": -0.0625,
+        "interval": [
+          -0.125,
+          0.0
+        ],
+        "families": {},
+        "material": false
+      },
+      "full": {
+        "sources": 224,
+        "orders": 2,
+        "gain": -0.03125,
+        "interval": [
+          -0.09375,
+          0.033482142857142856
+        ],
+        "families": {},
+        "material": false
+      }
+    }
+  },
+  "whole_model_pass": {
+    "compact": false,
+    "full": false
   }
 }

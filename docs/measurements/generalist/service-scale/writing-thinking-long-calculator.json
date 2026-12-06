@@ -1,0 +1,1675 @@
+{
+  "design": "c6a7d55ffaf92f9997f420fc2841ff3aac35040e13f2bfd3e308665728260638",
+  "rubric": "21a25ce1a83003df9e30701ebfb9e255eb310f9794ea73a5a6b60cc6e8bbf705",
+  "grades": {
+    "research/diagnostics/generalist/direct-instruction-delivery.json": "a50a17b6f9d477fabad78ccd5c5d0da3bc8df07d589571b0a9d7cade6f64d1aa",
+    "research/diagnostics/generalist/sibling-instruction.json": "18ccfabdeeffd9d31625284555fb5b632b83d2fd2043a354fba69c16a16af123",
+    "research/diagnostics/generalist/grounded-delivery-review.json": "b9fa91db40de5a06ffe474461dea1570d0ee870cbe9facf21efbbb9bae4766c6",
+    "research/diagnostics/generalist/rehearsal-writing.json": "d28af3f177fdfc11a460e2158104b0c27affe1fc629afd29f0641500174aaccc",
+    "research/diagnostics/generalist/scale-writing.json": "3fa060df9b78d356faef2dc76815cd143cf2080b6ffd8cfb499bd0aba516c591"
+  },
+  "inputs": {
+    "docs/measurements/generalist/scores/development/thinking-long-calculator/batch-8/base.json": "a2ad16fec7f1ee827d1c61f0d5c972c3ad62e418f93de27a1b0a1cd954419b17",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0000.json": "7f292d8cdc42ca5640ab956787d0a17e787b7de2c0564252a9ccccc3d91d6c41",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0008.json": "b838d108a6081f3824c74102749b6a5bed09bdbc0d5a6c98a45da1060f485e34",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0024.json": "91a714ce04f21b4991c0cc89c77a512a7554ada7752d0503d4b093f3b37f5935",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0032.json": "c44c675fe587f5d8a3e06be03adab764ecce5e2c179563fbb4af10f7274244da",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0040.json": "17fe1b881689e49ea6ffb0c0d9ae0789a9a48433957fe36d04e7067ecae93b0a",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0048.json": "636321ba2775707b1aabcf1545a13f7b2e7e39b7b71b2df1fafaddcf672a5b59",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0056.json": "00e190a394757aae553332ada3981596808c1c70d6707bceb67597ad43559b1c",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0064.json": "aa56aec01999d9647e31ffd2a9951f0c8a6b183e98497c656a49708053ab9b03",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0072.json": "aaed189a02e2340707b8db12f99161ba4b85ae275bbe5d35753e3dc8d349b27f",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0080.json": "896c5c887ac4dc6ba18f5a2788212176870678df5f39476a361a5da47be724ca",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0088.json": "eeda55f595f52efccd51d4a5a86fa946a88c8f3bf2b98afc7f228e6e3b3521dd",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0096.json": "f9e4739cbd1bcd7cc00ef9ce4b843a81192bacdec850ee5ab478726e846f9117",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0104.json": "4f59026569abd41c99478e5d975230b4600f202db87821191975dc0f326ed3b1",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0112.json": "1bb2a1163505ad7857c7eda0573ab2ae65c70bbba6e0713534a6630af581727e",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0128.json": "16c14bf32aa0dd33338d6d4b192bc1fdd3de2530a86932de650d2e1510795b0b",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0136.json": "cf4d949de03443984ad740e3cdf6939e371d811ed098e415a733b363c288d47e",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0144.json": "6e110872c51a87a933163d861df5d11b9b3fc485f834cb424dc0c2dd2c0290bf",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0152.json": "423ba6b6a0cbe30e5f831cd0d1bd8c9111269176cc17bbfb90a2e0e99f386fa8",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0160.json": "3cde5ea8ce198d15ace349eaf3d3831c9d7d1d1a40f77dab079f37569e8a5d09",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0168.json": "6ce09a3395204ee3594df7d52531293d9ef1fa28ce04a662588018737c37ad38",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0192.json": "3dd3b44c7f958f39fc784559af8caf9df8e11f7defb26dfe5cd413341723557a",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0208.json": "4ff7aeca043d7d99bd49b7fbc8cef19ec40adf54867b64426c5d36151daf07fe",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0216.json": "01733e70074f0cba8f8f254cc5e60d6da135122266fb25ebd5c8cdc24ecb4734",
+    "docs/measurements/generalist/scores/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8.json": "646634cf84a1daf142475ef3fd240908a259b8e9de9ac9b093d98dfd1ae58f80",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0000.json": "8f5de06af863e7c5152583446f36681001c44d04455ef902a9d49871fc993d16",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0008.json": "e077779a02f217c4e9b2243f85e6ad84e5c8c8d176132b6c35eb23065b9501db",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0024.json": "a8416827f21f4e6cd22de2c0af7fd8706736b57d4a623a8d8bb7a03959defa77",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0032.json": "2910505e64fcb71f6f8280076e79179782b10785a3d0a97b6e0839533d468b5d",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0040.json": "0114e2ebf8e74cbb0faa058ece3b1258f90e646ff878685615c0d9744b2396c6",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0048.json": "7eff76de2252e28cfd3943a518878ba93827f69f552f723a2059eee0e3e1028d",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0056.json": "9bc275d0261a57e98b1e54e4810e16789b7bfb8456c7ab0a08a6c3286478d504",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0064.json": "c0d4b18a0520e2de76d04cddda9d564b4a5aba300e70046e65b3a5f942f9d8a2",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0072.json": "17f3d1954174fc2b76313e10d295b1bb35b4d7d162faedc5f17406058c2eca10",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0080.json": "0840998887a747baa4e2098bed6a8847f4957655816a545cc8e78957e15c0100",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0088.json": "f55fd087f13b18f913384a3fcbe5899a49e91d372a686bdd152b784f76a55687",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0096.json": "5950dca4a2b0de373d3ca0112394ed74d383cf0bbd3f600241ef82ed83aafc5f",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0104.json": "7e644c94aa3624be8376a21d270484db62cff8d0820b59f243690e7b2fbd01ea",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0112.json": "73e7747fa4b8088a52a18eeda9666413f234a690db9e0ad78ae2c001a7fca791",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0128.json": "afcf6ae3d6d4f94b9b5269d51c83d00a5cdf51b18130ebd7a63f88a094c8ce39",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0136.json": "14d3e68b58f8c1ac9fa3b7906878ea97d6f70c10636120ac44e5aef648aeeb3d",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0144.json": "b436bcd320b39a173c200ecc492d59f2f8ff54305249ae7ef1db415fed73847f",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0152.json": "74f0d467c1db3dc7b8c12a0ad2e46af413f1a74c4fe033219ad76ced24c11783",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0160.json": "8f0f19ec169249f37c0dca968d637be0b85e421941681488a0f30c073ab4b73a",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0168.json": "808ad0fa57afb00f152b009e4a277eec4545532dfb66b6f1d7f5741f767a0c72",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0192.json": "66257da4e4034e5671ba3311cc73e01262f89770d29c0e6270bd9f7a5abbc7d9",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0208.json": "c585293cedc714f566037ce81ed8e73593a61ea7e667a423daa9d88bc049b543",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0216.json": "db758e2c57a8483a60d97564e843e784d57679b7f6107ce9a046b2fbc8a4bca1",
+    "docs/measurements/generalist/scores/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8.json": "6e20c360ace2f926807b03144e391ca1303ec5f3fd94760e6ff73f36f43959e3",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0000.json": "e5d08b5e8c7524a7ded45b0889b3e4ddb8ca9e013241a3003664ab3d19e6daf6",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0008.json": "9e7b439da87d195a4494b66c7078e79c9792f7ea9754cda0b0478fd208c4c832",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0024.json": "9f7cfca327c0ab4410ee70252a78824493610a4328644b8c448630619469e093",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0032.json": "ef1f2d05cf3da726fedf2ad56df3ef6e38c68960c9050f32999d5181106e4018",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0040.json": "c83c86b13391e34d4cedb7d1c7d0e222240776073d8a4aa3abf4053b8a0c3cd9",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0048.json": "57573c33c4ee5d55c95721595369cac6afb057323d571efbf8ffe8a2ed1c239d",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0056.json": "b93a10afd0f357b5ccecce7f3887f99d3810d9bbd0787aa3dfdb06221849bf56",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0064.json": "ddebaee4db4f687bcebd64ec30b12a31a6fc1c98edf1ab12e0bbc9349b0dd60e",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0072.json": "aa489909ef934ac44358443fc404d232f5b45bb957a998788109aff74129fa4e",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0080.json": "e3b270787871cb4bf15e30e2a74ff3fcbc64c7b2e164d2382a4e32704c62fb4a",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0088.json": "fb7fd06b8357701789098061be16fc047524da96b1293a5c0027f4ef1836d3a4",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0096.json": "9232444fdb4f88e7e052a97613af0d2318cb544fd3c777dcfc6b38c12be2f99c",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0104.json": "a3591827874d6af6e97d758c1ea0eaab9b17e45de0d27cb6609612fa67ba7d08",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0112.json": "08f01be73f686a829b95abe94e061105d3a4c342dd5b8f4774568c5e87a2649d",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0128.json": "519fc2c8cd53c2abca94cfa81367027e14a9b06a81d009ea07576c83fa1af860",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0136.json": "346d373a6c1c84aa6d15e9e81d2ccbea8c272805c5e43659ee19eb848ce441b5",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0144.json": "985144b54610afa66821ab6e0b7d3b203cd90a8c4f9c8c4e6b797514ecea43ef",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0152.json": "9b6356a9545c264bc0e41dff9c4faac5cb7b22e813b24409f493e57d77135e5c",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0160.json": "f01caa187c719e4c07f4acb0a0886388db0cf0be05b3f9ec0965193fb242a1a4",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0168.json": "2e590feac0ade29a069ed22717aa590f5432819826f7bae91481f88ca6e19c5e",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0192.json": "8f8ea68966182e16b6bb8c1dfce9f0ef83b5c4ee86b6ca72b59738e17396e928",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0208.json": "da6a812a8f50a31671de2c83fc6e33949ed71eaf5cc19ecbb5badd7024bdd0e7",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-91009-6144-q8/0216.json": "9eb81970c75d20272d0359d546a23ac1471def975a37c69f6718588c46907ada",
+    "docs/measurements/generalist/scores/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8.json": "40f641f0e08a334453713a0440e9f0a89dc8435b3e93715dc6f0188aabb6e03a",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0000.json": "ea3f1b9e10cd355a91b05f7cad77785130c68527cc1d70defa8d0291ec20849e",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0008.json": "ed974be6f780d817bc651343050fcc9524952654d74aa212424fb2c04c368144",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0024.json": "1493031cb862e1d8465bf5157eaac19de9ba366c1ace4fc13bbe7392b33ff1c3",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0032.json": "f3f20b388a9918621d56fe1f938d99d9e6d8d50678beb57c687793ac03f59b0b",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0040.json": "d8d1f0b0fc507131b6287cbc0fcbcc0f3caa85266d16b2a1406141d923d8d009",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0048.json": "bb1f3b2a5090d146a53a1bfea23ca348b1a4ab01969636046bab4308c8cf7629",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0056.json": "02cf283d710ab93195e078db03bfc8f2198da921f4b3d47021e7e43721ec0e9c",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0064.json": "217a6436ba0363d2a83a7a77b7bcd5f3c0c707197d2040e370914020a9d322bc",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0072.json": "a62b7718bd36c69f32b8deb76995bf9ffebd379e60a8e273256ddc24aecf54de",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0080.json": "1a15162bab66483a1dbaff2ab1dff710c4727a999d4777d7234897af662c12f4",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0088.json": "66d9878fd807c2168140462db15c4295fd593746e37a990e63156a9266f8488a",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0096.json": "4aa0614f13755b1300cc22996ea92a7909791d10a6b3dd754da5ab717657cd06",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0104.json": "7a13e87a3b83ea62bac774171b4402725b9619ee447d525cf3923ff43de565bf",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0112.json": "35ab411ac8ed0c00e420dff1335343f133808af86398b9b2ed17437e60617f9d",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0128.json": "6ccffa04552c883c2a054f1062ca31fa0a8d8e7bb4ba732d04d8e761d02fd3f6",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0136.json": "ce059791b2181e129cf3ade289e5897048b32fd9d9a0ee18313a1d41674360ed",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0144.json": "ea3c15b19ea964f183038500396b2b2d573cd35d6785d0418c71f5925f0e76ba",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0152.json": "7836488170577096e6b496093ec19ec94fc630020b8c1a92733a8d66ae23b4a2",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0160.json": "936c0e6f86dfe71407b82dfd19dd337492694d8cd5f8ef93e4c96d9041c99134",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0168.json": "2968ef377ce135704390b83ab8748afa022cd544ab0f5f6170b029e9ca699cb1",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0192.json": "58a3c30d203bebea11073bcf22e526adb3d426bba4587ff183cb90b9cdd377db",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0208.json": "9115907e8afc68cbc698407f938d452718dcd7f7f37026dc0858008ac4055b86",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-91009-6144-q8/0216.json": "7338b0d800e7cec88c9e8f59f582ed0cee26323b84c201a5d4a18aed2e852ec7",
+    "docs/measurements/generalist/scores/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8.json": "89a8a0f783b3e2b7fea8a297cfce9768422668b868460df4bef34672c8bb2bbf",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0000.json": "550c514ca5bfaadcd247e9b20b4df139ce25eb080bb3b8c19f73d70a6079fc8b",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0008.json": "9a3588b3eb6a6f88e521d4c33e687d73a861b6804f2385a46cbfd028ee30776f",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0024.json": "ea596ed389fc995ba7a20c5a31142cef1a873d1df95c58fceea2fc136032088a",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0032.json": "927263637fd734c4f5e90a40ae1f09e954d7fec68924fe3570ff538173987d62",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0040.json": "5ff8ad011d336b9006ef3e9395215b62b2adf10837ba9c6e1bda9db9fcc4978a",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0048.json": "8dceabfe2c4146ac14408ac34137fe488ef35c929a2fc3ea3577f13b1bb521c4",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0056.json": "7cdd2f06ba00a7154af207dd602f40c74fa092b7ac2126344c057792b9a3d798",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0064.json": "58424756f27645de9e6abb7d2eef533c09eb39d2517b652eb813331fc808d629",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0072.json": "97d5e6efc21feb00dfd546e0d8e966bdea01b0f94228e1a221ded9421ce952b7",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0080.json": "e1afffb1cbd3ec2a9cb91a6b142d8ebcbbfc107071240239de38f2f6da7a7dc8",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0088.json": "cdeddc6284c9b20f59bab463cd67fedf8f71ac7015beaa04f18ab89acaad2ed2",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0096.json": "60e71bf5bb6a22bf157df18b6b6f3478f31bb63e12f7f02710dd037dd022b65a",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0104.json": "aed29dcb347c6490d242cc0657d93af878fd35d1f4f768016693e0f616829c95",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0112.json": "7d23c110e2a4f56205720e9d952ebf3a702a926bf5c4bc627e324003689a3202",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0128.json": "a395eae0200d32a997ca4387f00ea55e65d7cba7cb5cfc869f4a7788748c9183",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0136.json": "26b2d28f6a21ed094f8c188be117c581ed019c0f46fc8af3bc22cdafb4322159",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0144.json": "37897d4708d3b719b20365589f0c21e5292f68261c9b1090cc747e0683cdde70",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0152.json": "70d4e1a0ab1d7a5ec62904ba72565a9daee29b472b5cdf5c943c51274e057f0b",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0160.json": "3cad9c6e9c802704a115ddaef96d82aa3e329a142c9eee7846f053b8ea945210",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0168.json": "9d311f1e3ff64ea789997a3781a8a3176e5b191526c602e3e8ef16e719030b55",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0192.json": "7c799f2040a32b0eef31f41a1dc00b1b22b7b1f2f21128612cf5d18523e61133",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0208.json": "7eacce2e01f74ff25eaccaab11c0dcbdadd64870c390d0406412baf70093f9e3",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-compact-102181-6144-q8/0216.json": "c0da5da7d842b9aa8e08ed1375b0417be6a1d86bcd30519b868bcf07a2371ac4",
+    "docs/measurements/generalist/scores/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8.json": "5af0fad5be95b38a38a0f8e7965d3b4e3e4a68e300a6e6c39be265d8d93da652",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0000.json": "4ede115149c3e48d62fb3da56deb1baa93d30df886820b2338d3809099a1d59c",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0008.json": "ba7b597d9e3f6c56c5566bcbb313ca3ee68ad1b548068ac5e9687cb54cf98e5e",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0024.json": "1a8e6da8a34e7baf5a411ffb30ca4ea63608113abb14ad35682e8cfa9c55b367",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0032.json": "e168f246b8c241156f98eed276f125fc6bedf1f65c5ff235174210cffbeccb99",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0040.json": "36026c1fa21bd784af18aac23ec6b4a0d540a1f10d0b975e0fec101bbe8d9692",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0048.json": "a5cdd4a431447774061eec1230313854dd61bb56941e9edda44e7d3e128add46",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0056.json": "fb1c21298a34b0f92a5ccad3188a0b6a7d358c141c54fdb721141682c33190b0",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0064.json": "bef4c3b92844a04341dbfd608d2946ae6079122a06b682ba152eeaff16220232",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0072.json": "4a662bbe5d967a2437b4520ae266c441cb47e34d737d5cdd62836ebe19452cb7",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0080.json": "c65d8bf9c72a09d6ce42d7b841edf5ca06ce0dec49be46971fe7aff2b142a017",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0088.json": "750359a23e50a2b92e3539a267fe8ea90469b94f9249e6c804c1fe98ad4c8b15",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0096.json": "727e1567ed494ccbd10949f77abad8b9bf8a6ee1fc9703d21b022126491c02cc",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0104.json": "c49ad223aaef6f229dff4a960168e7c76cc500748431b39232da08e3ed2e4b2d",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0112.json": "080ac002871b77ed2e87b2b28a26abf25f130d773982a782e19b0f82f21f8ef0",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0128.json": "ad8cc7740ce399b5308e1f7ed969274d69291c5ca34fa1677b280a1beac2bf7f",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0136.json": "0967fa50c9a1d52d5d6dd306acfa6c09bcf92b8caaa6dc1004c4bb5238b87f0d",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0144.json": "34e55f0db97727c08550f143e33c8787e7cdd73f0cb2ed83fbabf1a743af150f",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0152.json": "f1cafa9f4bd0b028c593178c3a67b87db0022f2dea2834730b078591f0b80b0d",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0160.json": "c1ae4068086042e5c2cb91ee8ee75c7b9d5cd9bd896203b659318fc88372217a",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0168.json": "4a61d9f6bed45e9890f6c7bd758c94aa8ca4f015c51203676367541956be70b5",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0192.json": "19d348b5eff01ce9cfde72b6eea3720d8330e27021120fb92a0a4fffde7b916b",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0208.json": "a3e12e5828e4581726732f7f028ec06d058120965f78222e861fec59d7b3d9ed",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/scale-full-102181-6144-q8/0216.json": "98385ebaea34cd117702f2534eb2a55fb6d985cdabe4ce69a91460385630e0cf"
+  },
+  "counts": {
+    "base": {
+      "unfinished": 10,
+      "strict": 12,
+      "strict_and_complete": 1,
+      "partial": 14,
+      "complete": 3,
+      "absent": 5
+    },
+    "anchor-positive-12031-1024-q8": {
+      "unfinished": 4,
+      "strict": 17,
+      "strict_and_complete": 3,
+      "absent": 11,
+      "complete": 5,
+      "partial": 12
+    },
+    "scale-compact-91009-6144-q8": {
+      "absent": 17,
+      "strict": 11,
+      "strict_and_complete": 0,
+      "partial": 13,
+      "complete": 2
+    },
+    "scale-full-91009-6144-q8": {
+      "partial": 15,
+      "strict": 14,
+      "strict_and_complete": 0,
+      "absent": 15,
+      "unfinished": 1,
+      "complete": 1
+    },
+    "scale-compact-102181-6144-q8": {
+      "absent": 15,
+      "strict": 12,
+      "strict_and_complete": 0,
+      "partial": 11,
+      "unfinished": 4,
+      "complete": 2
+    },
+    "scale-full-102181-6144-q8": {
+      "absent": 15,
+      "strict": 12,
+      "strict_and_complete": 0,
+      "partial": 10,
+      "unfinished": 6,
+      "complete": 1
+    }
+  },
+  "effects": {
+    "anchor-positive-12031-1024-q8-vs-base": {
+      "complete": {
+        "rescues": 3,
+        "spoils": 1,
+        "difference": 0.0625,
+        "paired_interval": [
+          -0.0625,
+          0.1875
+        ]
+      },
+      "complete+partial": {
+        "rescues": 4,
+        "spoils": 4,
+        "difference": 0.0,
+        "paired_interval": [
+          -0.15625,
+          0.15625
+        ]
+      }
+    },
+    "scale-compact-91009-6144-q8-vs-base": {
+      "complete": {
+        "rescues": 1,
+        "spoils": 2,
+        "difference": -0.03125,
+        "paired_interval": [
+          -0.125,
+          0.0625
+        ]
+      },
+      "complete+partial": {
+        "rescues": 6,
+        "spoils": 8,
+        "difference": -0.0625,
+        "paired_interval": [
+          -0.28125,
+          0.15625
+        ]
+      }
+    },
+    "scale-full-91009-6144-q8-vs-base": {
+      "complete": {
+        "rescues": 0,
+        "spoils": 2,
+        "difference": -0.0625,
+        "paired_interval": [
+          -0.15625,
+          0.0
+        ]
+      },
+      "complete+partial": {
+        "rescues": 7,
+        "spoils": 8,
+        "difference": -0.03125,
+        "paired_interval": [
+          -0.25,
+          0.21875
+        ]
+      }
+    },
+    "scale-compact-102181-6144-q8-vs-base": {
+      "complete": {
+        "rescues": 1,
+        "spoils": 2,
+        "difference": -0.03125,
+        "paired_interval": [
+          -0.125,
+          0.0625
+        ]
+      },
+      "complete+partial": {
+        "rescues": 5,
+        "spoils": 9,
+        "difference": -0.125,
+        "paired_interval": [
+          -0.34375,
+          0.09375
+        ]
+      }
+    },
+    "scale-full-102181-6144-q8-vs-base": {
+      "complete": {
+        "rescues": 0,
+        "spoils": 2,
+        "difference": -0.0625,
+        "paired_interval": [
+          -0.15625,
+          0.0
+        ]
+      },
+      "complete+partial": {
+        "rescues": 5,
+        "spoils": 11,
+        "difference": -0.1875,
+        "paired_interval": [
+          -0.40625,
+          0.03125
+        ]
+      }
+    },
+    "scale-compact-91009-6144-q8-vs-anchor-positive-12031-1024-q8": {
+      "complete": {
+        "rescues": 1,
+        "spoils": 4,
+        "difference": -0.09375,
+        "paired_interval": [
+          -0.21875,
+          0.03125
+        ]
+      },
+      "complete+partial": {
+        "rescues": 3,
+        "spoils": 5,
+        "difference": -0.0625,
+        "paired_interval": [
+          -0.21875,
+          0.09375
+        ]
+      }
+    },
+    "scale-full-91009-6144-q8-vs-anchor-positive-12031-1024-q8": {
+      "complete": {
+        "rescues": 0,
+        "spoils": 4,
+        "difference": -0.125,
+        "paired_interval": [
+          -0.25,
+          -0.03125
+        ]
+      },
+      "complete+partial": {
+        "rescues": 4,
+        "spoils": 5,
+        "difference": -0.03125,
+        "paired_interval": [
+          -0.21875,
+          0.15625
+        ]
+      }
+    },
+    "scale-compact-102181-6144-q8-vs-anchor-positive-12031-1024-q8": {
+      "complete": {
+        "rescues": 1,
+        "spoils": 4,
+        "difference": -0.09375,
+        "paired_interval": [
+          -0.21875,
+          0.03125
+        ]
+      },
+      "complete+partial": {
+        "rescues": 2,
+        "spoils": 6,
+        "difference": -0.125,
+        "paired_interval": [
+          -0.28125,
+          0.03125
+        ]
+      }
+    },
+    "scale-full-102181-6144-q8-vs-anchor-positive-12031-1024-q8": {
+      "complete": {
+        "rescues": 0,
+        "spoils": 4,
+        "difference": -0.125,
+        "paired_interval": [
+          -0.25,
+          -0.03125
+        ]
+      },
+      "complete+partial": {
+        "rescues": 2,
+        "spoils": 8,
+        "difference": -0.1875,
+        "paired_interval": [
+          -0.375,
+          0.0
+        ]
+      }
+    },
+    "scale-full-91009-6144-q8-vs-scale-compact-91009-6144-q8": {
+      "complete": {
+        "rescues": 0,
+        "spoils": 1,
+        "difference": -0.03125,
+        "paired_interval": [
+          -0.09375,
+          0.0
+        ]
+      },
+      "complete+partial": {
+        "rescues": 3,
+        "spoils": 2,
+        "difference": 0.03125,
+        "paired_interval": [
+          -0.09375,
+          0.15625
+        ]
+      }
+    },
+    "scale-compact-102181-6144-q8-vs-scale-compact-91009-6144-q8": {
+      "complete": {
+        "rescues": 0,
+        "spoils": 0,
+        "difference": 0.0,
+        "paired_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "complete+partial": {
+        "rescues": 1,
+        "spoils": 3,
+        "difference": -0.0625,
+        "paired_interval": [
+          -0.1875,
+          0.0625
+        ]
+      }
+    },
+    "scale-full-102181-6144-q8-vs-scale-compact-91009-6144-q8": {
+      "complete": {
+        "rescues": 0,
+        "spoils": 1,
+        "difference": -0.03125,
+        "paired_interval": [
+          -0.09375,
+          0.0
+        ]
+      },
+      "complete+partial": {
+        "rescues": 1,
+        "spoils": 5,
+        "difference": -0.125,
+        "paired_interval": [
+          -0.28125,
+          0.0
+        ]
+      }
+    },
+    "scale-compact-102181-6144-q8-vs-scale-full-91009-6144-q8": {
+      "complete": {
+        "rescues": 1,
+        "spoils": 0,
+        "difference": 0.03125,
+        "paired_interval": [
+          0.0,
+          0.09375
+        ]
+      },
+      "complete+partial": {
+        "rescues": 2,
+        "spoils": 5,
+        "difference": -0.09375,
+        "paired_interval": [
+          -0.25,
+          0.0625
+        ]
+      }
+    },
+    "scale-full-102181-6144-q8-vs-scale-full-91009-6144-q8": {
+      "complete": {
+        "rescues": 0,
+        "spoils": 0,
+        "difference": 0.0,
+        "paired_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "complete+partial": {
+        "rescues": 0,
+        "spoils": 5,
+        "difference": -0.15625,
+        "paired_interval": [
+          -0.28125,
+          -0.03125
+        ]
+      }
+    },
+    "scale-full-102181-6144-q8-vs-scale-compact-102181-6144-q8": {
+      "complete": {
+        "rescues": 0,
+        "spoils": 1,
+        "difference": -0.03125,
+        "paired_interval": [
+          -0.09375,
+          0.0
+        ]
+      },
+      "complete+partial": {
+        "rescues": 2,
+        "spoils": 4,
+        "difference": -0.0625,
+        "paired_interval": [
+          -0.21875,
+          0.09375
+        ]
+      }
+    }
+  },
+  "assignments": {
+    "base": {
+      "instruction-following/2464": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/337": {
+        "key": "e4fd0bff98686ee4",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1139": {
+        "key": "0dacee91041670d4",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2759": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2807": {
+        "key": "9b786bccbdab6fe2",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2035": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1216": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1342": {
+        "key": "887ef949102bfd52",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1548": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2314": {
+        "key": "9a46f4e49f3832b1",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2372": {
+        "key": "026822f3de3f9851",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1845": {
+        "key": "392b31f23dbe88ee",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2243": {
+        "key": "d97ba697af2779d5",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2209": {
+        "key": "4f3e1d0834699702",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/227": {
+        "key": "9b374ea52326faa0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2273": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2887": {
+        "key": "a7f7caa32edc258c",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3114": {
+        "key": "37fd201f8f26a17f",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1147": {
+        "key": "514c691bc2721ae3",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2739": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2667": {
+        "key": "6ade7dc4357913bd",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2577": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/3401": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1999": {
+        "key": "c78eb09434a5055e",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2517": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/3057": {
+        "key": "4b58ae16b68b8bbc",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/3131": {
+        "key": "c0be45f861f91b9b",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2904": {
+        "key": "848463588b339447",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/1012": {
+        "key": "56833d5c9e25ba2f",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2292": {
+        "key": "2e769a11ce46b273",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/3025": {
+        "key": "8a50dfd06cd1e826",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2713": {
+        "key": "9a19d0c90a483d92",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      }
+    },
+    "anchor-positive-12031-1024-q8": {
+      "instruction-following/2464": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/337": {
+        "key": "8f6dec34acef10c9",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/1139": {
+        "key": "435811db97529670",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2759": {
+        "key": "22ed895e2238b68e",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2807": {
+        "key": "183f6608263c709c",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2035": {
+        "key": "7263adfe6ae4c53f",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/1216": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1342": {
+        "key": "c8874846b20fd7ff",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1548": {
+        "key": "4ca1440aaf096894",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2314": {
+        "key": "ac40f1eaf0d2d648",
+        "capped": false,
+        "strict": true,
+        "grade": "complete"
+      },
+      "instruction-following/2372": {
+        "key": "e3e6b333ba730112",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1845": {
+        "key": "ad7f138e63c29fa2",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2243": {
+        "key": "0eb915f45f5012e0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2209": {
+        "key": "6545b04ff00571ef",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/227": {
+        "key": "9b374ea52326faa0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2273": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2887": {
+        "key": "154d28c185510300",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3114": {
+        "key": "d730f230d8ab6cdf",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/1147": {
+        "key": "8617eeb333bb91e5",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2739": {
+        "key": "8ed4db6e29d02007",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2667": {
+        "key": "563bcce869c8fb40",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2577": {
+        "key": "3555b054b411a8af",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/3401": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1999": {
+        "key": "e21d6d47f7986f8d",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2517": {
+        "key": "c1827c848138c47c",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3057": {
+        "key": "5560ff87137ccc24",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/3131": {
+        "key": "5abbda5221afdc64",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2904": {
+        "key": "c1cefaf307de9937",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/1012": {
+        "key": "f9e33eb29f09551d",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2292": {
+        "key": "19af83347cfafe3a",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3025": {
+        "key": "d60b0548f1af3d05",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2713": {
+        "key": "9a19d0c90a483d92",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      }
+    },
+    "scale-compact-91009-6144-q8": {
+      "instruction-following/2464": {
+        "key": "fe42de6b1c77acdc",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/337": {
+        "key": "81cd9f5ff965c659",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/1139": {
+        "key": "abc4e1353e5c3cbc",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2759": {
+        "key": "21230a04453046f7",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2807": {
+        "key": "18eaf0457a6d90f4",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2035": {
+        "key": "c23b71502960eeac",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/1216": {
+        "key": "aeac77e1299b6065",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1342": {
+        "key": "0d9fee1a5997ab92",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/1548": {
+        "key": "b18689f5365088cd",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2314": {
+        "key": "f1eea0a976f44ee7",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2372": {
+        "key": "c6e78db2df80df7a",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1845": {
+        "key": "53d9ba19f4ab5336",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2243": {
+        "key": "02c2901b9fcbc5f0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2209": {
+        "key": "d403c192f97bf3de",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/227": {
+        "key": "9b374ea52326faa0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2273": {
+        "key": "727048c5d5aa68c6",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2887": {
+        "key": "08e3de0c67e377ee",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/3114": {
+        "key": "f86eff854108ab4d",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1147": {
+        "key": "6c2bc0db550a160c",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2739": {
+        "key": "f61373c4925f1bb1",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2667": {
+        "key": "563bcce869c8fb40",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2577": {
+        "key": "eb4282e96f4eb3b1",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/3401": {
+        "key": "2d09c400802e7520",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/1999": {
+        "key": "9df700f7bb533fb7",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2517": {
+        "key": "5cef095d93b5721a",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3057": {
+        "key": "f3c77cc370378bd5",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/3131": {
+        "key": "813697371ffadf5c",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2904": {
+        "key": "e79d78c3cbe73eeb",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/1012": {
+        "key": "4d086d97cd941504",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2292": {
+        "key": "2c6dc04e0d9df6ca",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/3025": {
+        "key": "13a519bb1fae2302",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2713": {
+        "key": "9a19d0c90a483d92",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      }
+    },
+    "scale-full-91009-6144-q8": {
+      "instruction-following/2464": {
+        "key": "605bbb63797654ba",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/337": {
+        "key": "81cd9f5ff965c659",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/1139": {
+        "key": "469c7ca11f57af33",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2759": {
+        "key": "6bb8b4a9ecd3a5bc",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2807": {
+        "key": "f916206c26cf1497",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2035": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1216": {
+        "key": "03b6a1e88191c5e3",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1342": {
+        "key": "cbc228346a276c84",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1548": {
+        "key": "f05d4330b0612174",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2314": {
+        "key": "51ba10c1f0fa5ad3",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2372": {
+        "key": "f4a3aeb80afc7d3f",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1845": {
+        "key": "50613f0313e471ef",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2243": {
+        "key": "2df4f11f78713198",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2209": {
+        "key": "c4adae46914fdf3a",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/227": {
+        "key": "9b374ea52326faa0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2273": {
+        "key": "364f581cadf1559b",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2887": {
+        "key": "198e3136fa417ba8",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/3114": {
+        "key": "cb6c6d480127f479",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1147": {
+        "key": "9f966534eceadf20",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2739": {
+        "key": "1368689732b5b98c",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2667": {
+        "key": "563bcce869c8fb40",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2577": {
+        "key": "8f74fb0fa80248ab",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/3401": {
+        "key": "ef46f9f95524b8c1",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/1999": {
+        "key": "e64311af3eb0bce5",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2517": {
+        "key": "5cef095d93b5721a",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3057": {
+        "key": "f3c77cc370378bd5",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/3131": {
+        "key": "1c80a2ddeb568ae2",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2904": {
+        "key": "c1cefaf307de9937",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/1012": {
+        "key": "4d086d97cd941504",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2292": {
+        "key": "b1768754b17ae380",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/3025": {
+        "key": "25628a88e3e939a3",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2713": {
+        "key": "9a19d0c90a483d92",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      }
+    },
+    "scale-compact-102181-6144-q8": {
+      "instruction-following/2464": {
+        "key": "4373219661813a10",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/337": {
+        "key": "81cd9f5ff965c659",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/1139": {
+        "key": "abc4e1353e5c3cbc",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2759": {
+        "key": "8b4250831664103d",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2807": {
+        "key": "18eaf0457a6d90f4",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2035": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1216": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1342": {
+        "key": "bdc298b0ca3c0a0c",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/1548": {
+        "key": "cf45c6a9509f709d",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2314": {
+        "key": "9e8e6aff0749be5e",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2372": {
+        "key": "367d2bc77bf1f2c1",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1845": {
+        "key": "7b642395a7a4036f",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2243": {
+        "key": "db4a56c078104f35",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2209": {
+        "key": "13fe322aab17974e",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/227": {
+        "key": "9b374ea52326faa0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2273": {
+        "key": "727048c5d5aa68c6",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2887": {
+        "key": "08e3de0c67e377ee",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/3114": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1147": {
+        "key": "6c2bc0db550a160c",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2739": {
+        "key": "a9bf2f7b70b45eb6",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2667": {
+        "key": "563bcce869c8fb40",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2577": {
+        "key": "a6af79012e69241b",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/3401": {
+        "key": "7dd1a0e1d8cf858b",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/1999": {
+        "key": "9df700f7bb533fb7",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2517": {
+        "key": "695566c7a01f787b",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3057": {
+        "key": "f3c77cc370378bd5",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/3131": {
+        "key": "f5d3725de5a459e2",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2904": {
+        "key": "e79d78c3cbe73eeb",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/1012": {
+        "key": "4d086d97cd941504",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2292": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/3025": {
+        "key": "ad8295fc16f4ad5f",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2713": {
+        "key": "9a19d0c90a483d92",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      }
+    },
+    "scale-full-102181-6144-q8": {
+      "instruction-following/2464": {
+        "key": "55b829773b824020",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/337": {
+        "key": "179d04272438a122",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/1139": {
+        "key": "469c7ca11f57af33",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2759": {
+        "key": "21230a04453046f7",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2807": {
+        "key": "0e24acd1540f297b",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2035": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1216": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1342": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/1548": {
+        "key": "f05d4330b0612174",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/2314": {
+        "key": "aebab4bb750e1fe0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2372": {
+        "key": "c5d207a709a19271",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1845": {
+        "key": "4c4f8b5c4a404ba4",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2243": {
+        "key": "c1c6bf19f9d9d1d3",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2209": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/227": {
+        "key": "9b374ea52326faa0",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/2273": {
+        "key": "fe5fd9bc5acbcb03",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2887": {
+        "key": "477209d1df449922",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/3114": {
+        "key": "b3b2ef8b6e6debb9",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/1147": {
+        "key": "fbd25b60b18f8f01",
+        "capped": false,
+        "strict": false,
+        "grade": "complete"
+      },
+      "instruction-following/2739": {
+        "key": "a81518af0fdbd517",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2667": {
+        "key": "563bcce869c8fb40",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/2577": {
+        "key": "65385a0f8e04f081",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/3401": {
+        "key": "7dd1a0e1d8cf858b",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/1999": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2517": {
+        "key": "16366930a6a9df28",
+        "capped": false,
+        "strict": true,
+        "grade": "partial"
+      },
+      "instruction-following/3057": {
+        "key": "f3c77cc370378bd5",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/3131": {
+        "key": null,
+        "capped": true,
+        "strict": false,
+        "grade": "unfinished"
+      },
+      "instruction-following/2904": {
+        "key": "c1cefaf307de9937",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      },
+      "instruction-following/1012": {
+        "key": "51e235b83bdb536e",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2292": {
+        "key": "f2ce45b08a72c17c",
+        "capped": false,
+        "strict": false,
+        "grade": "absent"
+      },
+      "instruction-following/3025": {
+        "key": "090d2e3163e61080",
+        "capped": false,
+        "strict": false,
+        "grade": "partial"
+      },
+      "instruction-following/2713": {
+        "key": "9a19d0c90a483d92",
+        "capped": false,
+        "strict": true,
+        "grade": "absent"
+      }
+    }
+  },
+  "scope": "All 32 IFEval requests, completed visible answers, actor identities and rule scores withheld during review. Single automated reviewer. Exact duplicate texts for the same request share a grade across arms and allowances."
+}
