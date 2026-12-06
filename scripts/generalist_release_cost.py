@@ -269,14 +269,153 @@ def preference_replica_cost():
     print(arm, total, incremental, service)
 
 
+def scale_cost():
+    from scripts.generalist_fit import RELEASE
+    from scripts.generalist_service_scale_fit import ARMS, FOLDER, PARENT, PIN
+
+    pref = "preference-12031-2048"
+    prog = "calculator-program-12031-2048"
+    parent = PARENT.removesuffix("-q8")
+    releases = {k: read(RELEASE / (k + ".json")) for k in (pref, prog, parent)}
+    if (
+        releases[prog]["identity"]["parent"] != releases[pref]["sha256"]
+        or releases[parent]["identity"]["parent"] != releases[prog]["sha256"]
+        or releases[parent]["identity"]["teacher"] != releases[pref]["sha256"]
+        or read(PIN)["parent"] != releases[parent]["sha256"]
+    ):
+        raise ValueError("Changed trained parent chain")
+    previous = OUT / "release-cost" / (pref + "-q8.json")
+    primary = read(previous)
+    invoices = {
+        k: v
+        for k, v in primary["charges_and_comparisons"].items()
+        if Path(k).parent == OUT / "charges"
+    }
+    stages = dict(primary["stages"])
+    if abs(sum(read(k)["seconds"] for k in invoices) - sum(stages.values())) > 1e-4:
+        raise ValueError("Preference learner bill differs")
+    for label, job in (
+        ("calculator_program", prog),
+        (
+            "student_proposals",
+            "generate-preference-12031-2048-q8-strong-content-training-native-direct-b8",
+        ),
+        (
+            "strong_teacher_proposals",
+            "generate-strong-q4-strong-content-training-native-direct-b8",
+        ),
+        ("anchor_teacher_distributions", "ordinary-anchor/soft"),
+        ("ordinary_anchor", parent),
+    ):
+        runs = [
+            (p, r)
+            for p in sorted((OUT / "charges").glob("*.json"))
+            if (r := read(p))["job"] == job
+        ]
+        finish = min(r["dispatch"] for _, r in runs if r["status"] == "finished")
+        used = [(p, r) for p, r in runs if r["dispatch"] <= finish]
+        if any(r["status"] == "running" for _, r in used):
+            raise ValueError(job)
+        stages[label] = sum(r["seconds"] for _, r in used)
+        invoices.update({str(p): digest(p) for p, _ in used})
+    if any(digest(Path(k)) != sha for k, sha in invoices.items()):
+        raise ValueError("Changed ancestor invoices")
+    portfolio = FOLDER / "long-portfolio/result.json"
+    service = read(portfolio)["rows"]
+    common = sum(stages.values())
+    records = {}
+    phases = {}
+    phases_invoices = {}
+    for arm in ("base", PARENT, *(a for a in ARMS if a in service)):
+        raw = sorted(
+            (OUT / "generation/development/thinking-long/batch-8" / arm).glob("*.json")
+        )
+        batches = [read(p) for p in raw]
+        if len(raw) != 28 or sum(len(b["rows"]) for b in batches) != 224:
+            raise ValueError(arm)
+        phases_invoices.update({str(p): digest(p) for p in raw})
+        keys = (
+            "prompt_tokens",
+            "prompt_time",
+            "generation_tokens",
+            "generation_steps",
+            "decode_time",
+        )
+        phases[arm] = {k: sum(b["performance"][k] for b in batches) for k in keys}
+        phases[arm].update(
+            stored_output_tokens=sum(len(r["ids"]) for b in batches for r in b["rows"]),
+            batch_seconds=sum(b["batch_seconds"] for b in batches),
+        )
+    for arm in ARMS:
+        if arm not in service:
+            continue
+        f = read(FOLDER / (arm + "-fit.json"))
+        tag = arm.removesuffix("-q8")
+        side = read(RELEASE / (tag + ".json"))
+        if (
+            side["identity"]["enrollment"] != digest(PIN)
+            or f["weights"] != side["sha256"]
+        ):
+            raise ValueError(arm)
+        increment = f["worker_seconds"]
+        records[arm] = {}
+        for ref in ("base", PARENT):
+            upfront = increment + (common if ref == "base" else 0)
+            saving = service[ref]["seconds"] - service[arm]["seconds"]
+            a, b = phases[arm], phases[ref]
+            if a["prompt_tokens"] != b["prompt_tokens"]:
+                raise ValueError("Different input exposure")
+            sa, sb = [x["decode_time"] / x["generation_steps"] for x in (a, b)]
+            volume = (b["generation_steps"] - a["generation_steps"]) * (sa + sb) / 2
+            rate = (sb - sa) * (a["generation_steps"] + b["generation_steps"]) / 2
+            if abs(rate + volume - (b["decode_time"] - a["decode_time"])) > 1e-6:
+                raise ValueError("Decode time decomposition failed")
+            records[arm][ref] = {
+                "native_preparation_seconds": upfront,
+                "portfolio_seconds_saved": saving,
+                "portfolio_content_change": service[arm]["content"]
+                - service[ref]["content"],
+                "portfolio_workloads_to_offset_preparation": math.ceil(upfront / saving)
+                if saving > 0
+                else None,
+                "ordinary_prefill_seconds_saved": b["prompt_time"] - a["prompt_time"],
+                "ordinary_decode_seconds_saved": b["decode_time"] - a["decode_time"],
+                "ordinary_iteration_count_contribution": volume,
+                "ordinary_seconds_per_iteration_contribution": rate,
+            }
+    save(
+        FOLDER / "lifetime-cost.json",
+        {
+            "parent_native_seconds": common,
+            "stages": stages,
+            "ancestor_invoices": invoices,
+            "portfolio_sha256": digest(portfolio),
+            "phases": phases,
+            "ordinary_batch_hashes": phases_invoices,
+            "comparisons": records,
+            "scope": "Charged local native dependencies of a single served release. Shared predecessors are paid once. Includes recorded learner, tutor and mining failures and the soft cache consumed by the hard-only anchor. Excludes public pretraining, CPU dataset preparation, research selection and evaluation. The time crossover repeats the same 340-job service mix and asserts no quality equivalence. Ordinary decode attribution is an algebraic symmetric decomposition; the per-iteration term includes precision, batch occupancy, lengths and machine variation.",
+        },
+    )
+    print(
+        round(common, 2),
+        {
+            a: {k: v["portfolio_workloads_to_offset_preparation"] for k, v in d.items()}
+            for a, d in records.items()
+        },
+    )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     modes = p.add_mutually_exclusive_group()
     modes.add_argument("--average", choices=("seed", "preference"))
     modes.add_argument("--revision", choices=("contrast", "preserve"))
     modes.add_argument("--preference-replica", action="store_true")
+    modes.add_argument("--scale", action="store_true")
     args = p.parse_args()
-    if args.preference_replica:
+    if args.scale:
+        scale_cost()
+    elif args.preference_replica:
         preference_replica_cost()
     elif args.average:
         average_cost(args.average)
