@@ -64,14 +64,13 @@ def instruction_flags(instructions):
     return json.loads(proc.stdout.strip().splitlines()[-1])
 
 
-def score(arm, split, width=8, protocol="thinking"):
-    source = {r["id"]: r for r in read(DATA / (split + ".json"))}
-    folder = OUT / "generation" / split / protocol / f"batch-{width}" / arm
+def grade_batches(source, files):
+    """Grade exactly the ordered source IDs supplied by the caller."""
     records = []
     cost = 0.0
     tokens = 0
     instructions = []
-    for p in sorted(folder.glob("*.json")):
+    for p in files:
         batch = read(p)
         cost += batch["batch_seconds"]
         for r in batch["rows"]:
@@ -126,6 +125,13 @@ def score(arm, split, width=8, protocol="thinking"):
         tokens=tokens,
         jobs_per_minute=60 * sum(r["primary"] for r in records) / cost,
     )
+    return summary, records
+
+
+def score(arm, split, width=8, protocol="thinking"):
+    source = {r["id"]: r for r in read(DATA / (split + ".json"))}
+    folder = OUT / "generation" / split / protocol / f"batch-{width}" / arm
+    summary, records = grade_batches(source, sorted(folder.glob("*.json")))
     save(
         OUT / "scores" / split / protocol / f"batch-{width}" / (arm + ".json"),
         dict(**summary, rows=records),

@@ -14,7 +14,7 @@ from scripts.generalist_decision_results import effect
 from scripts.generalist_delivery_fit import positions
 from scripts.generalist_fit import RELEASE
 from scripts.generalist_operand_campaign import LONG, delivered
-from scripts.generalist_operand_results import NUMERIC, flags, paired_sources
+from scripts.generalist_operand_results import NUMERIC, flags, native, paired_sources
 from scripts.generalist_service_scale_fit import (
     ARMS,
     FOLDER,
@@ -129,6 +129,19 @@ def arm_receipt(arm):
     broad = paired_sources([(a, base)], "content")
     fin = effect([(stats[arm]["publishers"], stats[PARENT]["publishers"])])
     retain = read(OUT / "retention-effects" / (arm + "-vs-base.json"))
+    fit = read(FOLDER / (arm + "-fit.json"))
+    if read(OUT / "retention" / (arm + ".json"))["weights"] != fit["weights"]:
+        raise ValueError("Evaluation and restored fit differ")
+    measured = native(arm, allow_partial=True)
+    primary_workloads = (
+        "development/thinking-long",
+        "calculator-exhibits/thinking",
+        "calculator-tatqa/thinking",
+    )
+    if any(
+        measured[k]["requests"] != measured[k]["planned"] for k in primary_workloads
+    ):
+        raise ValueError("Incomplete service workload")
     gates = {
         "material_content": broad["material"],
         "family_floor": all(v["gain"] >= 0 for v in broad["families"].values()),
@@ -141,7 +154,8 @@ def arm_receipt(arm):
         {
             "enrollment": digest(PIN),
             "arm": arm,
-            **read(FOLDER / (arm + "-fit.json")),
+            **fit,
+            "native": {k: measured[k] for k in primary_workloads},
             "gates": gates,
             "content": broad,
             "strict": paired_sources([(a, base)], "exact"),

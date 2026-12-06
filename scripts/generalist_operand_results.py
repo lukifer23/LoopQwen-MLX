@@ -208,6 +208,8 @@ def paired_sources(pairs, measure, selected=None):
 
 def native(arm, allow_partial=False):
     service = {}
+    retention = read(OUT / "retention" / (arm + ".json"))
+    identity = (retention["weights"], {8: "int8/g64", 16: "bf16"}[retention["bits"]])
     for split, protocol, n in (
         ("development", "thinking", 224),
         ("development", "thinking-long", 224),
@@ -220,6 +222,13 @@ def native(arm, allow_partial=False):
         base = [read(p) for p in sorted((root / "base").glob("*.json"))]
         native_policy = ("cohort", "protocol", "width", "stops")
         for cand, control in zip(b, base[: len(b)], strict=True):
+            if (
+                cand["identity"]["model"],
+                cand["identity"]["quantization"],
+            ) != identity:
+                raise ValueError(
+                    "Different release or precision on retention and generation"
+                )
             if any(
                 cand["identity"][k] != control["identity"][k] for k in native_policy
             ):

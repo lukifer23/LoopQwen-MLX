@@ -8,7 +8,7 @@ from loopqwen.io import digest, read, save
 from scripts.generalist_calculator_results import paired
 from scripts.generalist_material import DATA, OUT, ROOT
 from scripts.generalist_operand_data import ARMS, FOLDER
-from scripts.generalist_score import score
+from scripts.generalist_score import grade_batches, score
 
 SPLIT = "operand-visit"
 PIN = ROOT / (SPLIT + ".json")
@@ -50,11 +50,12 @@ def enroll():
     print(chosen)
 
 
-def analyze(arm):
+def analyze(arm, observed=False):
     from scripts.generalist_evaluate import run
 
-    run(arm, SPLIT, 8, PROTOCOL)
-    score(arm, SPLIT, 8, PROTOCOL)
+    if not observed:
+        run(arm, SPLIT, 8, PROTOCOL)
+        score(arm, SPLIT, 8, PROTOCOL)
     full = arm.removesuffix("-once")
 
     def records(split, a):
@@ -63,12 +64,21 @@ def analyze(arm):
         ]
         return {r["id"]: r for r in rows}
 
-    b, a = records(SPLIT, arm), records("development", full)
     raw = OUT / "generation"
+    files = sorted((raw / SPLIT / PROTOCOL / "batch-8" / arm).glob("*.json"))
+    planned = read(PIN)["batch_offsets"]
+    if not files or len(files) > len(planned):
+        raise ValueError("Missing or unexpected visit batches")
+    source = read(PUBLIC)
+    expected = {r["id"]: r for r in source[: 8 * len(files)]}
+    _, graded = grade_batches(expected, files)
+    b = {r["id"]: r for r in graded}
+    a = records("development", full)
+    partial = len(files) != len(planned)
     n_unchanged = 0
     out = []
     old_total = new_total = 0.0
-    for i, offset in enumerate(read(PIN)["batch_offsets"]):
+    for i, offset in enumerate(planned[: len(files)]):
         p = raw / "development" / PROTOCOL / "batch-8" / full / f"{offset:04d}.json"
         q = raw / SPLIT / PROTOCOL / "batch-8" / arm / f"{i * 8:04d}.json"
         before, after = read(p), read(q)
@@ -93,9 +103,10 @@ def analyze(arm):
         new_total += after["batch_seconds"]
     keys = sorted(b)
     save(
-        FOLDER / "visit" / (arm + ".json"),
+        FOLDER / "visit" / (arm + ("-partial.json" if partial else ".json")),
         {
             "enrollment": digest(PIN),
+            **({"planned": len(source), "observed": len(b)} if partial else {}),
             "rows": out,
             "identical_tokens": n_unchanged,
             "once_vs_full": paired(
@@ -110,5 +121,10 @@ def analyze(arm):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("phase", choices=("build", *READERS))
-    a = cli.parse_args().phase
-    enroll() if a == "build" else analyze(a)
+    cli.add_argument(
+        "--observed",
+        action="store_true",
+        help="Grade the recorded prefix without running more inference.",
+    )
+    args = cli.parse_args()
+    enroll() if args.phase == "build" else analyze(args.phase, args.observed)
