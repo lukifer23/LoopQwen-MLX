@@ -57,6 +57,28 @@ def scoring_tree(commit, inputs, sources, *, ifeval=False):
         yield clean, run
 
 
+def publisher_outcomes(checkout, run, arm):
+    result = {}
+    for phase, corpus in (
+        ("exhibits", "exhibits"),
+        ("transfer", "calculator-tatqa"),
+    ):
+        run("calculator_results", phase, "--arm", arm)
+        path = EXHIBITS / corpus / (arm + ".json")
+        actual, expected = read(checkout / path), read(path)
+        for record in (actual, expected):
+            del (
+                record["cpu_delivery_seconds"],
+                record["service_plus_delivery_seconds"],
+            )
+        if actual != expected:
+            raise ValueError(
+                "Different executable outcomes or native cost for " + arm
+            )
+        result[corpus] = sum(actual["complete"].values())
+    return result
+
+
 def main(filings=False, repair=False, technical=False, decisions=False, operands=False):
     expanded = filings or repair or technical or decisions or operands
     models = ("base", PARENT, PROGRAM, *ACTORS, ARM)
@@ -140,23 +162,7 @@ def main(filings=False, repair=False, technical=False, decisions=False, operands
                     raise ValueError(f"Different ordinary {k} for {arm}")
             n = sum(r["primary"] for r in actual["rows"])
             result = {"ordinary": n}
-            for phase, corpus in (
-                ("exhibits", "exhibits"),
-                ("transfer", "calculator-tatqa"),
-            ):
-                run("calculator_results", phase, "--arm", arm)
-                path = EXHIBITS / corpus / (arm + ".json")
-                actual, expected = read(clean / path), read(path)
-                for record in (actual, expected):
-                    del (
-                        record["cpu_delivery_seconds"],
-                        record["service_plus_delivery_seconds"],
-                    )
-                if actual != expected:
-                    raise ValueError(
-                        "Different executable outcomes or native cost for " + arm
-                    )
-                result[corpus] = sum(actual["complete"].values())
+            result.update(publisher_outcomes(clean, run, arm))
             if result != reports[arm]["correct"]:
                 raise ValueError("Different published portfolio counts")
             if expanded:

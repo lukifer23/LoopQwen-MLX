@@ -4,11 +4,19 @@ import subprocess
 from pathlib import Path
 
 from loopqwen.io import digest, read, save
+from scripts.generalist_calculator_transfer import PUBLIC as TAT_PUBLIC
 from scripts.generalist_calendar_handoff import DEST, PUBLIC, READERS, SPLIT, WORLDS
 from scripts.generalist_material import DATA, OUT, ROOT
 from scripts.generalist_operand_campaign import LONG, PARENT
 from scripts.generalist_operand_data import FOLDER
-from scripts.generalist_rehearsal_rebuild import scoring_tree
+from scripts.generalist_rehearsal_rebuild import (
+    EXHIBITS,
+    PANEL,
+    REQUESTS,
+    TRANSFER,
+    publisher_outcomes,
+    scoring_tree,
+)
 
 
 def rebuild():
@@ -24,13 +32,21 @@ def rebuild():
         Path("research/experiments"),
         ROOT,
         WORLDS,
+        EXHIBITS / "qualification.json",
+        TRANSFER,
+        *(
+            OUT / "generation" / split / "thinking/batch-8" / a
+            for a in arms
+            for split in ("calculator-exhibits", "calculator-tatqa")
+        ),
         *(raw / a for a in arms),
         *(calendar / a for a in calendars),
     ]
-    sources = [DATA / "development.json", PUBLIC]
+    sources = [DATA / "development.json", PUBLIC, REQUESTS, PANEL, TAT_PUBLIC]
     checks = {}
     with scoring_tree(commit, inputs, sources, ifeval=True) as (checkout, run):
         for a in arms:
+            checks[a + "/publishers"] = publisher_outcomes(checkout, run, a)
             run("calculator_results", "ordinary-long", "--arm", a)
             for policy in ("thinking-long", LONG):
                 run("score", a, "development", "--protocol", policy)
