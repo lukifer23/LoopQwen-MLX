@@ -38,6 +38,7 @@
       }
     }
   },
+  "precision_scope": "Normal approximation using observed development variance of paired source-level content differences, equal family weights, independent within-family source lineages and the reserved counts, without opening confirmation answers. Power concerns a positive lower bound at a true five-point effect. It omits the simultaneous point-estimate, family-floor, latency, retention and replication requirements.",
   "plus_scaled_exposure": {
     "requests": 208,
     "lineages": 206,
@@ -56,6 +57,30 @@
             -0.10582323422545198,
             0.0288918239019045
           ]
+        },
+        "content_precision_forecast": {
+          "paired_development_variance_by_family": {
+            "instruction-following": 0.28125,
+            "commonsense": 0.46451612903225803,
+            "financial-reports": 0.05465367965367966,
+            "science": 0.2651209677419355,
+            "grade-school-math": 0.33118279569892456,
+            "story-comprehension": 0.07384615384615385,
+            "deduction": 0.3709677419354839
+          },
+          "available_independent_confirmation_groups": {
+            "instruction-following": 160,
+            "commonsense": 156,
+            "financial-reports": 57,
+            "science": 157,
+            "grade-school-math": 160,
+            "story-comprehension": 139,
+            "deduction": 41
+          },
+          "projected_95_percent_half_width": 0.038627254958503734,
+          "power_positive_lower_bound_at_true_five_points": 0.7180498989970148,
+          "equal_groups_per_family_for_80_percent_power": 118,
+          "balanced_total_independent_groups": 826
         }
       },
       "scale-full-91009-6144-q8": {
@@ -72,6 +97,30 @@
             -0.061074157697141564,
             0.07048719929264284
           ]
+        },
+        "content_precision_forecast": {
+          "paired_development_variance_by_family": {
+            "instruction-following": 0.25806451612903225,
+            "commonsense": 0.42795698924731196,
+            "financial-reports": 0.04545454545454546,
+            "science": 0.24193548387096775,
+            "grade-school-math": 0.2731182795698927,
+            "story-comprehension": 0.11846153846153847,
+            "deduction": 0.43548387096774194
+          },
+          "available_independent_confirmation_groups": {
+            "instruction-following": 160,
+            "commonsense": 156,
+            "financial-reports": 57,
+            "science": 157,
+            "grade-school-math": 160,
+            "story-comprehension": 139,
+            "deduction": 41
+          },
+          "projected_95_percent_half_width": 0.03947375779312731,
+          "power_positive_lower_bound_at_true_five_points": 0.6993919278380002,
+          "equal_groups_per_family_for_80_percent_power": 116,
+          "balanced_total_independent_groups": 812
         }
       }
     }

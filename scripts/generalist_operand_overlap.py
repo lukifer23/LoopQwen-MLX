@@ -145,7 +145,37 @@ def scaled_exposure():
     return results
 
 
-def lineage_results(readers, audit=None):
+def planning_precision(differences, groups, future_n):
+    import math
+    from statistics import NormalDist
+
+    normal = NormalDist()
+    by_family = {family: [] for family in future_n}
+    for (family, _), indices in groups.items():
+        by_family[family].append(float(differences[indices].mean()))
+    variances = {k: float(np.var(v, ddof=1)) for k, v in by_family.items()}
+    strata = len(variances)
+    se = math.sqrt(sum(v / future_n[k] for k, v in variances.items())) / strata
+    z = normal.inv_cdf(0.975)
+    offset = 0.05
+    required = math.ceil(
+        (z + normal.inv_cdf(0.80)) ** 2
+        * sum(variances.values())
+        / (strata * offset) ** 2
+    )
+    return {
+        "paired_development_variance_by_family": variances,
+        "available_independent_confirmation_groups": future_n,
+        "projected_95_percent_half_width": z * se,
+        "power_positive_lower_bound_at_true_five_points": normal.cdf(offset / se - z)
+        if se
+        else 1.0,
+        "equal_groups_per_family_for_80_percent_power": required,
+        "balanced_total_independent_groups": strata * required,
+    }
+
+
+def lineage_results(readers, audit=None, future_n=None):
     cases = read(DATA / "development.json")
     previous = (
         audit
@@ -170,6 +200,10 @@ def lineage_results(readers, audit=None):
         )
         estimates = macro_interval(values, groups)
         arms[arm] = dict(zip(("strict", "content"), estimates, strict=True))
+        if future_n is not None:
+            arms[arm]["content_precision_forecast"] = planning_precision(
+                values[:, 1], groups, future_n
+            )
     return {"requests": len(keep), "lineages": len(groups), "vs_base": arms}
 
 
@@ -180,6 +214,7 @@ def sensitivity(scale=False):
         fitted = [a for a in study.ARMS if (study.FOLDER / (a + ".json")).exists()]
         if not fitted:
             raise ValueError("No graded scaled reader")
+        screened = scaled_exposure()
         save(
             study.FOLDER / "lineage-sensitivity.json",
             {
@@ -187,8 +222,11 @@ def sensitivity(scale=False):
                 "source_screen": digest(OUT / "source-exposure.json"),
                 "scope": "Historical 208-request exposure screen. The two company-year duplicates each share their issuer vote. New prompt duplication and publisher split checks are recorded with the scaled training corpus.",
                 **lineage_results(fitted),
+                "precision_scope": "Normal approximation using observed development variance of paired source-level content differences, equal family weights, independent within-family source lineages and the reserved counts, without opening confirmation answers. Power concerns a positive lower bound at a true five-point effect. It omits the simultaneous point-estimate, family-floor, latency, retention and replication requirements.",
                 "plus_scaled_exposure": lineage_results(
-                    fitted, scaled_exposure()["development"]
+                    fitted,
+                    screened["development"],
+                    screened["confirmation"]["retained_lineages_by_family"],
                 ),
             },
         )
