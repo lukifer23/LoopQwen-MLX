@@ -402,6 +402,65 @@ def scores(arm):
     )
 
 
+def summarize():
+    from scripts.generalist_operand_costs import worker_costs
+
+    reports = {
+        arm: read(DEST / (arm + ".json"))
+        for arm in ARMS
+        if (DEST / (arm + ".json")).exists()
+    }
+    decisions = {}
+    for arm, result in reports.items():
+        rows = result["rows"]
+        decisions[arm] = {
+            policy: {
+                r["id"]: r["retry"] if r.get(selector, False) else r["first"]
+                for r in rows
+            }
+            for policy, selector in (
+                ("greedy", ""),
+                ("checked", "checked_retry"),
+                ("longest", "longest_quota_retry"),
+            )
+        }
+    fitted = [a for a in ARMS if a != "base" and a in reports]
+    matched = {}
+    if len(fitted) == 2:
+        for compared in ("greedy", "longest"):
+            pairs = [(decisions[a]["checked"], decisions[a][compared]) for a in fitted]
+            matched["pooled_vs_" + compared] = paired_sources(pairs, "content")
+        matched["replicated_revision_gate"] = all(
+            reports[a]["revision_material"] for a in fitted
+        )
+        matched["replicated_broad_service_gate"] = all(
+            reports[a]["broad_quality_and_time"]
+            and all(
+                v["nll_penalty"] <= 0.10
+                for v in read(OUT / "retention-effects" / (a + "-vs-base.json"))[
+                    "measurements"
+                ].values()
+            )
+            for a in fitted
+        )
+    if "base" in reports:
+        for a in fitted:
+            matched[a + "_vs_checked_base"] = paired_sources(
+                [(decisions[a]["checked"], decisions["base"]["checked"])], "content"
+            )
+    save(
+        DEST / "result.json",
+        {
+            "registration": digest(PIN),
+            "complete": list(reports),
+            "worker_costs": worker_costs(DEST),
+            "matched": matched,
+            "inputs": {a: digest(DEST / (a + ".json")) for a in reports},
+            "scope": "Source-stratified resampling at fixed fitted orders. Both candidate training orders share the initial weights and the same 224 open questions. The checked Base comparison uses Base's own two attempts and its own verifier costs.",
+        },
+    )
+
+
 def campaign():
     from scripts.generalist_campaign import commands
     from scripts.generalist_clearance_return import DEST as returns
@@ -439,13 +498,16 @@ def campaign():
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("phase", choices=("enroll", "run", "score", "campaign"))
+    cli.add_argument("phase", choices=("enroll", "run", "score", "campaign", "summary"))
     cli.add_argument("arm", choices=ARMS, nargs="?")
     args = cli.parse_args()
     if args.phase == "enroll":
         enroll()
     elif args.phase == "campaign":
         campaign()
+        summarize()
+    elif args.phase == "summary":
+        summarize()
     else:
         if args.arm is None:
             cli.error("Select an enrolled reader")
