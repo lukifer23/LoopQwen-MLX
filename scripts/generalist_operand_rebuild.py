@@ -20,7 +20,7 @@ from scripts.generalist_rehearsal_rebuild import (
 )
 
 
-def rebuild(*, scale=False, modulation=False):
+def rebuild(*, scale=False, modulation=False, precision=False):
     folder = FOLDER
     arms = (*READERS, PARENT)
     calendars = [a for a in READERS if (DEST / (a + ".json")).exists()]
@@ -35,11 +35,17 @@ def rebuild(*, scale=False, modulation=False):
         if (OUT / "content/development" / LONG / (QUANTIZED_BASE + ".json")).exists():
             arms += (QUANTIZED_BASE,)
         calendars = []
-    elif scale:
+    elif scale or precision:
         from scripts import generalist_service_scale_fit as study
 
         folder = study.FOLDER
         arms = ("base", study.PARENT, *study.ARMS)
+        if precision:
+            from scripts.generalist_service_precision import ARM
+            from scripts.generalist_service_precision import DEST as PRECISION
+
+            folder = PRECISION
+            arms += (ARM,)
         calendars = []
     raw = OUT / "generation/development/thinking-long/batch-8"
     calendar = OUT / "generation" / SPLIT / "thinking/batch-8"
@@ -117,4 +123,5 @@ if __name__ == "__main__":
     study = cli.add_mutually_exclusive_group()
     study.add_argument("--scale", action="store_true")
     study.add_argument("--modulation", action="store_true")
+    study.add_argument("--precision", action="store_true")
     rebuild(**vars(cli.parse_args()))
