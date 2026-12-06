@@ -49,15 +49,22 @@ def frontier(rows):
     )
 
 
-def main():
+def main(operands=False):
     pin = read(ENROLLMENT)
+    model_names = [*pin["comparators"], *pin["new"]]
+    destination = FOLDER
+    if operands:
+        from scripts.generalist_operand_data import ARMS as NEW, FOLDER as OPERANDS
+
+        model_names.extend(NEW)
+        destination = OPERANDS
     for f, v in pin["historical_records"].items():
         if digest(Path(f)) != v:
             raise ValueError(f)
     rows = {}
     base = read(OUT / "retention/base.json")["summary"]
     expected = None
-    for arm in [*pin["comparators"], *pin["new"]]:
+    for arm in model_names:
         jobs, stats = workload(arm)
         ids = {k: set(v) for k, v in jobs.items()}
         if expected is not None and ids != expected:
@@ -82,7 +89,7 @@ def main():
         long = OUT / "content/development/thinking-long" / (arm + ".json")
         if long.exists():
             data = read(long)
-            row["long_content"] = sum(r["screen"] for r in data["rows"])
+            row["long_content"] = sum(v["visible_content_screen"] for v in data["by_family"].values())
             row["inputs"][str(long)] = digest(long)
         rows[arm] = row
     qualified = {
@@ -91,7 +98,7 @@ def main():
         if r["retention"] is not None and max(r["retention"].values()) <= 0.1
     }
     save(
-        FOLDER / "portfolio-frontier.json",
+        destination / "portfolio-frontier.json",
         {
             "enrollment": digest(ENROLLMENT),
             "rows": rows,
@@ -109,4 +116,6 @@ if __name__ == "__main__":
 
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--enroll", action="store_true")
-    enroll() if cli.parse_args().enroll else main()
+    cli.add_argument("--operands", action="store_true")
+    args = cli.parse_args()
+    enroll() if args.enroll else main(args.operands)
