@@ -141,7 +141,8 @@ def installed_commands(cli, tmp, guard):
         commands.append(
             {"args": list(map(str, args)), "seconds": time.monotonic() - start}
         )
-        guard()
+        if guard is not None:
+            guard()
         return json.loads(proc.stdout)
 
     return commands, call

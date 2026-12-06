@@ -2,17 +2,19 @@
 
 import argparse
 import tempfile
+from contextlib import nullcontext
 from pathlib import Path
 
 from loopqwen import REVISION
 from loopqwen.io import digest, read, save
 from scripts.generalist_audio_work_order import FOLDER as AUDIO
-from scripts.generalist_audio_work_order import INSTALL, installed_commands
+from scripts.generalist_audio_work_order import installed_commands
 from scripts.generalist_calendar_handoff import WORLDS
 from scripts.generalist_fit import BUDGET, OUT, RELEASE
 from scripts.generalist_operand_data import ARMS, EVAL, FOLDER
 from scripts.middle_depth_budget import worker
 
+INSTALL = Path("outputs/generalist-operand/installed/env/bin/loopqwen")
 DEST = FOLDER / "installed-calendar"
 PIN = DEST / "enrollment.json"
 READERS = ("base", *ARMS[:2])
@@ -36,7 +38,7 @@ def enrollment():
     }
 
 
-def run(arm, cli):
+def run(arm, cli, replay=None):
     pin = read(PIN)
     if pin != enrollment():
         raise ValueError("Installed demo enrollment changed")
@@ -56,20 +58,30 @@ def run(arm, cli):
     if weights and release != read(weights.with_suffix(".json"))["sha256"]:
         raise ValueError("Adapter differs")
     identity = {"release": release, "wheel": pin["wheel"], "enrollment": digest(PIN)}
-    result = DEST / (arm + ".json")
+    result = DEST / (arm + ".json") if replay is None else replay
+    if replay is not None and (
+        replay.resolve().is_relative_to(OUT.resolve()) or replay.exists()
+    ):
+        raise ValueError(
+            "Select a new replay transcript outside the measurement archive"
+        )
     if result.exists():
         d = read(result)
         if d["identity"] != identity or len(d["replies"]) != 6:
             raise ValueError(result)
         return
     with (
-        worker(
-            "eval",
-            "installed-calendar-" + arm,
-            root=OUT,
-            budgets=BUDGET,
-            group_budget=EVAL,
-            additional_budget=LIMIT,
+        (
+            nullcontext()
+            if replay is not None
+            else worker(
+                "eval",
+                "installed-calendar-" + arm,
+                root=OUT,
+                budgets=BUDGET,
+                group_budget=EVAL,
+                additional_budget=LIMIT,
+            )
         ) as guard,
         tempfile.TemporaryDirectory() as t,
     ):
@@ -133,8 +145,13 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("arm", choices=("enroll", *READERS))
     cli.add_argument("--cli", type=Path, default=INSTALL)
+    cli.add_argument(
+        "--replay",
+        type=Path,
+        help="Run a new independent demonstration and write its transcript outside the campaign archive.",
+    )
     args = cli.parse_args()
     if args.arm == "enroll":
         save(PIN, enrollment())
     else:
-        run(args.arm, args.cli)
+        run(args.arm, args.cli, args.replay)
