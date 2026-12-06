@@ -33,6 +33,7 @@ def exposure(arm):
     packs = {}
     sums = Counter()
     family = defaultdict(Counter)
+    durations, supported, gate_curve = [], [], {}
     for end in range(64, len(rows) + 1, 64):
         p = FOLDER / "fit" / f"{tag}-{end}.json"
         pack = read(p)
@@ -41,6 +42,7 @@ def exposure(arm):
         for i, (r, step) in enumerate(
             zip(rows[end - 64 : end], pack["records"], strict=True), end - 63
         ):
+            durations.append(step["seconds"])
             n = len(r.get("uses", []))
             expected = (
                 i,
@@ -68,10 +70,19 @@ def exposure(arm):
             sums.update(values)
             family[r["family"]].update(values)
             if n:
+                if not np.isclose(
+                    step["loss"],
+                    step["ce"] + (0.25 if mode == "aligned" else 0) * step["pointer"],
+                    rtol=2e-5,
+                    atol=1e-6,
+                ):
+                    raise ValueError("Recorded combined objective differs")
+                supported.append(step)
                 sums.update(
                     operand_hits_before_update=round(n * step["accuracy"]),
                     operand_nll_sum_before_update=n * step["pointer"],
                 )
+        gate_curve[end] = pack["gate"]
         packs[str(p)] = digest(p)
     if (
         sums["targets"] != read(PIN)["targets"]
@@ -93,6 +104,15 @@ def exposure(arm):
         "optimizer_seconds": pack["seconds"],
         "worker_seconds": sum(r["seconds"] for r in charges),
         "peak_mlx_bytes": max(r["final"]["peak"] for r in charges if r.get("final")),
+        "targets_per_optimizer_second": sums["targets"] / pack["seconds"],
+        "step_seconds_median_p95": np.quantile(durations, [0.5, 0.95]).tolist(),
+        "optimizer_step_seconds_sum": sum(durations),
+        "first_operands": supported[0],
+        "eligible_gradient_median_p95": np.quantile(
+            [r["gradient_norm"] for r in supported], [0.5, 0.95]
+        ).tolist(),
+        "eligible_above_clip_norm": sum(r["gradient_norm"] > 1 for r in supported),
+        "gate_by_update": gate_curve,
     }
 
 
@@ -213,6 +233,9 @@ def native(arm):
             "capped": sum(r["capped"] for r in rows),
             "seconds": sum(p["batch_seconds"] for p in b),
             "cold_load": b[0]["load_seconds"],
+            "native_batch_seconds_median_p95": np.quantile(
+                [p["batch_seconds"] for p in b], [0.5, 0.95]
+            ).tolist(),
             "peak_mlx_bytes": max(p["peak_mlx"] for p in b),
             **{
                 k: sum(p["performance"][k] for p in b)
