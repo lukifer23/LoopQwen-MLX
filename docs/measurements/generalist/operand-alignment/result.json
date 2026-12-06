@@ -522,7 +522,26 @@
       }
     },
     "operand-hard-62213-1536-q8": {
-      "workload": null,
+      "workload": {
+        "sources": {
+          "docs/measurements/generalist/scores/development/thinking-calculator/batch-8/operand-hard-62213-1536-q8.json": "3cd2f6414470ae6b9ba908f50060b0431b581ed740545f90678698afa54f0b26",
+          "docs/measurements/generalist/calculator-learning/exhibits/operand-hard-62213-1536-q8.json": "698ed88e8a015d4446cab0ea9b5aa61ae8d5ebfbf3cb6202df3b7d7f8c0a0785",
+          "docs/measurements/generalist/calculator-learning/calculator-tatqa/operand-hard-62213-1536-q8.json": "fc4f6e96b87d8ac8257841a343621cff5bc1ff9460cd34c146dee32596cccfb9"
+        },
+        "correct": {
+          "ordinary": 70,
+          "exhibits": 41,
+          "calculator-tatqa": 26
+        },
+        "seconds": {
+          "ordinary": 161.9867041240359,
+          "exhibits": 47.976435487988056,
+          "calculator-tatqa": 39.371723836273304
+        },
+        "total_correct": 137,
+        "total_seconds": 249.33486344829726,
+        "correct_jobs_per_minute": 32.96771212143191
+      },
       "long_seconds": 217.42525199796364,
       "expanded": null,
       "actions": {
@@ -668,8 +687,21 @@
       },
       "service": {
         "development/thinking": {
-          "requests": 0,
-          "planned": 224
+          "requests": 224,
+          "planned": 224,
+          "capped": 37,
+          "seconds": 161.98519770502753,
+          "cold_load": 0.6708997499954421,
+          "native_batch_seconds_median_p95": [
+            7.047756520500116,
+            8.617273689905414
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 55163,
+          "generation_tokens": 29850,
+          "generation_steps": 15615,
+          "prompt_time": 24.877365528882365,
+          "decode_time": 135.4318095321214
         },
         "development/thinking-long": {
           "requests": 224,
@@ -723,16 +755,41 @@
           "decode_time": 18.59282395223272
         },
         "report-context/thinking": {
-          "requests": 0,
-          "planned": 288
+          "requests": 160,
+          "planned": 288,
+          "capped": 0,
+          "seconds": 66.25652745900152,
+          "cold_load": 0.6482235830044374,
+          "native_batch_seconds_median_p95": [
+            3.4627939999991213,
+            4.3398310523880355
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 132653,
+          "generation_tokens": 6705,
+          "generation_steps": 1842,
+          "prompt_time": 46.5426720053365,
+          "decode_time": 19.051869125731173
         }
       },
       "retention": {
         "arm": "operand-hard-62213-1536-q8",
-        "missing": [
-          "docs/measurements/generalist/scores/development/thinking/batch-8/operand-hard-62213-1536-q8.json",
-          "docs/measurements/generalist/comparison/development/thinking/operand-hard-62213-1536-q8.json"
-        ]
+        "weights": "37e7d27fe6d1e1983a0fd5dd0fefb8bdb966d76e26c70011f5b396330c12a32b",
+        "precision": 8,
+        "macro": 0.3080357142857143,
+        "worst_domain_gain": -0.21875,
+        "seconds": 161.98519770502753,
+        "prose_penalties": {
+          "books": 0.07785393297672272,
+          "documentation": 0.019904030900862457
+        },
+        "prose_ok": true,
+        "development_pass": false,
+        "measurement_hashes": {
+          "docs/measurements/generalist/scores/development/thinking/batch-8/operand-hard-62213-1536-q8.json": "f9b3611ec8bc48340b582c6e4c0249c42d3aa615b5e8cd5230cc092ceaea52b0",
+          "docs/measurements/generalist/comparison/development/thinking/operand-hard-62213-1536-q8.json": "4ea113680f5c895ebb2565ca13416fc6a20e579258c44f5b11b0d1922e9e8fdb",
+          "docs/measurements/generalist/retention/operand-hard-62213-1536-q8.json": "3c4acbf1f291ff276062ed4fff120ae66a5e1dd85b190d69f0fc2b43769cf25f"
+        }
       },
       "training": {
         "sums": {

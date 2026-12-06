@@ -109,11 +109,14 @@ def build():
     )
 
 
-def analyze(arm):
+def analyze(arm, *, observed=False):
     pin = read(PIN)
     source = read(PUBLIC)
     batches = list(rows_for(arm, SPLIT))
     generated = [r for _, b in batches for r in b["rows"]]
+    planned = len(source)
+    if observed:
+        source = source[:len(generated)]
     if (
         pin["sha256"] != digest(PUBLIC)
         or any(b["identity"]["cohort"] != pin["sha256"] for _, b in batches)
@@ -167,6 +170,18 @@ def analyze(arm):
                 "capped": r["capped"],
             }
         )
+    if observed and len(generated) < planned:
+        complete = {k: all(v) for k, v in groups.items() if len(v) == 4}
+        save(FOLDER / (arm + "-partial.json"), {
+            "enrollment": digest(PIN),
+            "raw": {str(p): digest(p) for p, _ in batches},
+            "observed": len(replies), "planned": planned, "answers": replies,
+            "complete_groups": complete,
+            "compact_correct_on_same_groups": {k: prior["complete"][k] for k in complete},
+            "partial_groups": {k: len(v) for k,v in groups.items() if len(v) < 4},
+            "scope": "Ordered prefix completed before budget stop. Complete groups require all four forks. No extrapolation to missing sources.",
+        })
+        return
     if len(groups) != 64 or any(len(flags) != 4 for flags in groups.values()):
         raise ValueError("Incomplete company group")
     complete = {key: all(flags) for key, flags in groups.items()}
@@ -215,7 +230,9 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("build", "run", *ARMS, *FILING_ARMS, REPAIRED, *TECHNICAL_ARMS.values(), *preserved, *operand))
-    phase = parser.parse_args().phase
+    parser.add_argument("--observed", action="store_true", help="Grade only the saved prefix after an interrupted evaluation.")
+    args = parser.parse_args()
+    phase = args.phase
     if phase == "build":
         build()
     elif phase == "run":
@@ -226,4 +243,4 @@ if __name__ == "__main__":
             run("evaluate", arm, SPLIT)
             run("report_context", arm)
     else:
-        analyze(phase)
+        analyze(phase, observed=args.observed)
