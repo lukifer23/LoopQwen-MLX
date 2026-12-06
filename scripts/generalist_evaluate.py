@@ -185,6 +185,12 @@ def run(arm, split, width=8, protocol="thinking"):
                 or pin["design"] != digest(DESIGN) or pin["worlds"] != digest(WORLDS)):
             raise ValueError("Changed independent handoff transfer protocol")
         group_budget, additional_budget = EVAL, ("operand-calendar-transfer", 400)
+    elif arm.startswith("scale-"):
+        from scripts.generalist_service_scale_fit import ARMS, DESIGN, EVAL, PIN
+
+        if arm not in ARMS or width != 8 or read(PIN)["design"] != digest(DESIGN) or (split,protocol) not in {("development","thinking-long"), ("calculator-exhibits","thinking"), ("calculator-tatqa","thinking")}:
+            raise ValueError("Different scale-study comparison")
+        group_budget=EVAL
     elif arm.startswith("operand-"):
         from scripts.generalist_operand_data import ARMS, DESIGN, EVAL, PIN
 

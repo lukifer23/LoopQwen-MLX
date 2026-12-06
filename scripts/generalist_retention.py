@@ -129,6 +129,12 @@ def run(arm, repeat=False):
         budget = PROCEDURE_TRANSFER
     if arm.startswith("average-"):
         budget = WEIGHT_AVERAGE
+    if arm.startswith("scale-"):
+        from scripts.generalist_service_scale_fit import ARMS, DESIGN, EVAL, PIN
+
+        if arm not in ARMS or read(PIN)["design"] != digest(DESIGN):
+            raise ValueError("Different scale-study retention protocol")
+        budget=EVAL
     if arm.startswith("operand-"):
         from scripts.generalist_operand_data import ARMS, DESIGN, EVAL, PIN
 

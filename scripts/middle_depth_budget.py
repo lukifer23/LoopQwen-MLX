@@ -103,6 +103,7 @@ def worker(stage, job, *, root=ROOT, budgets=None, group_budget=None, additional
         "technical-rehearsal": {"fit": 900, "eval": 1800},
         "decision-distillation": {"fit": 800, "eval": 1300},
         "operand-alignment": {"fit": 3600, "eval": 2400},
+        "service-scale": {"fit": 6600, "eval": 1800},
     }
     if group_budget:
         tranche, _, kind = group_budget[0].rpartition("-")

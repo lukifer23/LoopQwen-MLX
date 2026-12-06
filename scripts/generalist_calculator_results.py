@@ -555,12 +555,13 @@ if __name__ == "__main__":
     from scripts.generalist_filing_fit import ARMS as filing_arms
     from scripts.generalist_filing_dose import ARM as dose
     from scripts.generalist_operand_data import ARMS as operand
+    from scripts.generalist_service_scale_fit import ARMS as scaled
     from scripts.generalist_decision_teacher import ARMS as preserved
     from scripts.generalist_technical_rehearsal import ARMS as nonfiction
     from scripts.generalist_prose_repair import ARM as repaired
     from scripts.generalist_rehearsal_visits import ONCE
 
-    cli.add_argument("--arm", choices=(*ACTORS, *anchored, repeated, *ONCE, *filing_arms, dose, repaired, *nonfiction.values(), *preserved, *operand))
+    cli.add_argument("--arm", choices=(*ACTORS, *anchored, repeated, *ONCE, *filing_arms, dose, repaired, *nonfiction.values(), *preserved, *operand, *scaled))
     a = cli.parse_args()
     if a.phase == "qualification":
         audit()
