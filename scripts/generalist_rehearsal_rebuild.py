@@ -10,6 +10,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from loopqwen.io import digest, read, save
+from loopqwen.store import clone_or_copy
 from scripts.generalist_anchor_campaign import PROGRAM, PROTOCOL
 from scripts.generalist_anchor_data import ACTORS, FOLDER
 from scripts.generalist_calculator_data import PANEL, REQUESTS
@@ -35,7 +36,7 @@ def scoring_tree(commit, inputs, sources, *, ifeval=False):
         for path in sources:
             dest = clean / path
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(path.read_bytes())
+            clone_or_copy(path, dest)
         if ifeval:
             benchmark = Path("data/standard-five/env")
             (clean / benchmark).parent.mkdir(parents=True, exist_ok=True)
