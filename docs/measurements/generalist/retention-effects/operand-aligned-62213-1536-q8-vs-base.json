@@ -1,0 +1,89 @@
+{
+  "candidate": "operand-aligned-62213-1536-q8",
+  "comparison": "base",
+  "inputs": [
+    "a45bf484ed66c5a8b3a1acf8edb3ef9c07991dca503dfd518123900c985831da",
+    "ee18649834aeec375bec597a9ceaf95db538906f30fa0775fe05083a36ec3c4b"
+  ],
+  "bootstraps": 20000,
+  "measurements": {
+    "books": {
+      "sources": 8,
+      "nll_penalty": 0.08361994475126266,
+      "interval": [
+        0.04720377177000046,
+        0.1169477179646492
+      ]
+    },
+    "documentation": {
+      "sources": 27,
+      "nll_penalty": 0.02128093489618213,
+      "interval": [
+        0.011056147564064573,
+        0.03169110119342804
+      ]
+    }
+  },
+  "choice_discrimination": {
+    "arc_challenge": {
+      "groups": 50,
+      "candidate": 24,
+      "control": 25,
+      "rescues": 3,
+      "spoils": 4,
+      "gain": -0.02,
+      "interval": [
+        -0.12,
+        0.08
+      ]
+    },
+    "hellaswag": {
+      "groups": 50,
+      "candidate": 26,
+      "control": 26,
+      "rescues": 1,
+      "spoils": 1,
+      "gain": 0.0,
+      "interval": [
+        -0.06,
+        0.06
+      ]
+    },
+    "openbookqa": {
+      "groups": 50,
+      "candidate": 13,
+      "control": 15,
+      "rescues": 0,
+      "spoils": 2,
+      "gain": -0.04,
+      "interval": [
+        -0.1,
+        0.0
+      ]
+    },
+    "sciq": {
+      "groups": 50,
+      "candidate": 48,
+      "control": 49,
+      "rescues": 0,
+      "spoils": 1,
+      "gain": -0.02,
+      "interval": [
+        -0.06,
+        0.0
+      ]
+    },
+    "winogrande": {
+      "groups": 50,
+      "candidate": 33,
+      "control": 33,
+      "rescues": 2,
+      "spoils": 2,
+      "gain": 0.0,
+      "interval": [
+        -0.08,
+        0.08
+      ]
+    }
+  }
+}
