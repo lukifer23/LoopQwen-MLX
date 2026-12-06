@@ -269,6 +269,29 @@ def preference_replica_cost():
     print(arm, total, incremental, service)
 
 
+def price_service(a, b, upfront, saving, content_change):
+    """Decompose measured decode time and price repeated 340-job workloads."""
+    if a["prompt_tokens"] != b["prompt_tokens"]:
+        raise ValueError("Different input exposure")
+    sa, sb = [x["decode_time"] / x["generation_steps"] for x in (a, b)]
+    volume = (b["generation_steps"] - a["generation_steps"]) * (sa + sb) / 2
+    rate = (sb - sa) * (a["generation_steps"] + b["generation_steps"]) / 2
+    if abs(rate + volume - (b["decode_time"] - a["decode_time"])) > 1e-6:
+        raise ValueError("Decode time decomposition failed")
+    return {
+        "native_preparation_seconds": upfront,
+        "portfolio_seconds_saved": saving,
+        "portfolio_content_change": content_change,
+        "portfolio_workloads_to_offset_preparation": math.ceil(upfront / saving)
+        if saving > 0
+        else None,
+        "ordinary_prefill_seconds_saved": b["prompt_time"] - a["prompt_time"],
+        "ordinary_decode_seconds_saved": b["decode_time"] - a["decode_time"],
+        "ordinary_iteration_count_contribution": volume,
+        "ordinary_seconds_per_iteration_contribution": rate,
+    }
+
+
 def scale_cost():
     from scripts.generalist_fit import RELEASE
     from scripts.generalist_service_scale_fit import ARMS, FOLDER, PARENT, PIN
@@ -362,27 +385,10 @@ def scale_cost():
         for ref in ("base", PARENT):
             upfront = increment + (common if ref == "base" else 0)
             saving = service[ref]["seconds"] - service[arm]["seconds"]
-            a, b = phases[arm], phases[ref]
-            if a["prompt_tokens"] != b["prompt_tokens"]:
-                raise ValueError("Different input exposure")
-            sa, sb = [x["decode_time"] / x["generation_steps"] for x in (a, b)]
-            volume = (b["generation_steps"] - a["generation_steps"]) * (sa + sb) / 2
-            rate = (sb - sa) * (a["generation_steps"] + b["generation_steps"]) / 2
-            if abs(rate + volume - (b["decode_time"] - a["decode_time"])) > 1e-6:
-                raise ValueError("Decode time decomposition failed")
-            records[arm][ref] = {
-                "native_preparation_seconds": upfront,
-                "portfolio_seconds_saved": saving,
-                "portfolio_content_change": service[arm]["content"]
-                - service[ref]["content"],
-                "portfolio_workloads_to_offset_preparation": math.ceil(upfront / saving)
-                if saving > 0
-                else None,
-                "ordinary_prefill_seconds_saved": b["prompt_time"] - a["prompt_time"],
-                "ordinary_decode_seconds_saved": b["decode_time"] - a["decode_time"],
-                "ordinary_iteration_count_contribution": volume,
-                "ordinary_seconds_per_iteration_contribution": rate,
-            }
+            records[arm][ref] = price_service(
+                phases[arm], phases[ref], upfront, saving,
+                service[arm]["content"] - service[ref]["content"],
+            )
     save(
         FOLDER / "lifetime-cost.json",
         {

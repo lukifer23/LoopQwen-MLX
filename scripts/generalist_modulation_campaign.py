@@ -10,10 +10,13 @@ from scripts.generalist_modulation_fit import ARMS, DEST, DIAGONAL, PIN, SEEDS, 
 from scripts.generalist_operand_campaign import LONG, delivered
 from scripts.generalist_operand_costs import worker_costs
 from scripts.generalist_operand_results import flags, paired_sources
+from scripts.generalist_release_cost import price_service
 from scripts.generalist_service_precision import ARM as QBASE
 from scripts.generalist_service_precision import DEST as PRECISION
 from scripts.generalist_service_precision import contrast
 from scripts.generalist_service_scale_campaign import arm_receipt, fitted, grade_arm
+from scripts.generalist_service_scale_fit import FOLDER as SCALE
+from scripts.generalist_service_scale_fit import PARENT
 
 
 def results():
@@ -43,13 +46,33 @@ def results():
         "portfolio": {
             a: {
                 ctrl: contrast(a, ctrl)
-                for ctrl in (("base", QBASE) if quantized else ("base",))
+                for ctrl in (("base", QBASE, PARENT) if quantized else ("base", PARENT))
             }
             for a in done
         },
     }
+    ancestors = SCALE / "lifetime-cost.json"
+    lifetime = read(ancestors)
+    result["ancestor_costs"] = digest(ancestors)
+    phases = dict(lifetime["phases"])
+    if quantized:
+        phases[QBASE] = read(PRECISION / "result.json")["native"][
+            "development/thinking-long"
+        ]
     for a in done:
-        result["portfolio"][a]["broad_gates"] = read(DEST / (a + ".json"))["gates"]
+        receipt = read(DEST / (a + ".json"))
+        for ctrl, scored in result["portfolio"][a].items():
+            upfront = receipt["worker_seconds"]
+            if ctrl != PARENT:
+                upfront += lifetime["parent_native_seconds"]
+            scored["lifetime_cost"] = price_service(
+                receipt["native"]["development/thinking-long"],
+                phases[ctrl],
+                upfront,
+                scored["control_seconds"] - scored["seconds"],
+                scored["success"] - scored["control"],
+            )
+        result["portfolio"][a]["broad_gates"] = receipt["gates"]
     if set(done) == set(ARMS):
         result["replicated_broad"] = {
             m: all(
