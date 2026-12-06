@@ -1,0 +1,284 @@
+{
+  "identity": {
+    "model": "3c5dd999fc9646a0f6c0b71e61992e8f09abad8b787b1ef4ace52c0994f13094",
+    "quantization": "int8/g64",
+    "cohort": "04b599672b39ea1c9546687f377d1c468b4840fc3e84d5f77014515dd0b4d62b",
+    "protocol": "thinking-long-calculator",
+    "width": 8,
+    "stops": [
+      248044,
+      248046
+    ],
+    "raw_generation": "efbe08a9a8de13168098c4f95256ebb3eb477a0329773d7135c164932ec1818b",
+    "calculator": {
+      "loopqwen/generalist_calculator.py": "c9748115597aef17cf622b894ddff2e17e9af98349333bc2f990e3375fa03055",
+      "loopqwen/calculator_tool.py": "ed5e6f5909ec4d546016f8f1617f733100c04bd0c8d64f97e2e3c06a457e9582",
+      "loopqwen/tool_session.py": "1d5a533702453a92ee759abca73eb9ec1ed9ec4b74a5bef46402651f0c986422"
+    }
+  },
+  "rows": [
+    {
+      "id": "financial-reports/STT/2006/page_95.pdf-3",
+      "family": "financial-reports",
+      "group": "STT/2006",
+      "prompt_tokens": 1235,
+      "ids": [
+        248069,
+        271,
+        12,
+        16,
+        23,
+        21,
+        14,
+        17,
+        21,
+        283,
+        471,
+        21,
+        24,
+        13,
+        17,
+        18,
+        4
+      ],
+      "text": "</think>\n\n-186/26 = -69.23%",
+      "visible": "-186/26 = -69.23%",
+      "closed_thought": true,
+      "capped": false,
+      "assistant_visible": "-186/26 = -69.23%",
+      "action": {
+        "status": "ordinary",
+        "answer": "-186/26 = -69.23%"
+      }
+    },
+    {
+      "id": "story-comprehension/34pgfrqonobxfi49dzxaeqtil33jw4",
+      "family": "story-comprehension",
+      "group": "34pgfrqonobxfi49dzxaeqtil33jw4",
+      "prompt_tokens": 379,
+      "ids": [
+        248069,
+        271,
+        64,
+        2236
+      ],
+      "text": "</think>\n\na book",
+      "visible": "a book",
+      "closed_thought": true,
+      "capped": false,
+      "assistant_visible": "a book",
+      "action": {
+        "status": "ordinary",
+        "answer": "a book"
+      }
+    },
+    {
+      "id": "financial-reports/NCLH/2018/page_97.pdf-1",
+      "family": "financial-reports",
+      "group": "NCLH/2018",
+      "prompt_tokens": 1006,
+      "ids": [
+        248069,
+        271,
+        16,
+        13,
+        18,
+        4
+      ],
+      "text": "</think>\n\n1.3%",
+      "visible": "1.3%",
+      "closed_thought": true,
+      "capped": false,
+      "assistant_visible": "1.3%",
+      "action": {
+        "status": "ordinary",
+        "answer": "1.3%"
+      }
+    },
+    {
+      "id": "story-comprehension/3m23y66po27sk68t9btk8xlstkw6sf",
+      "family": "story-comprehension",
+      "group": "3m23y66po27sk68t9btk8xlstkw6sf",
+      "prompt_tokens": 419,
+      "ids": [
+        248069,
+        271,
+        49,
+        13357,
+        41011,
+        321,
+        55260
+      ],
+      "text": "</think>\n\nRoosevelt and Churchill",
+      "visible": "Roosevelt and Churchill",
+      "closed_thought": true,
+      "capped": false,
+      "assistant_visible": "Roosevelt and Churchill",
+      "action": {
+        "status": "ordinary",
+        "answer": "Roosevelt and Churchill"
+      }
+    },
+    {
+      "id": "instruction-following/2807",
+      "family": "instruction-following",
+      "group": "2807",
+      "prompt_tokens": 48,
+      "ids": [
+        248069,
+        271,
+        2362,
+        15037,
+        51553,
+        14967,
+        364,
+        77398,
+        2372
+      ],
+      "text": "</think>\n\n<<copyright infringement lawyer for witches>>",
+      "visible": "<<copyright infringement lawyer for witches>>",
+      "closed_thought": true,
+      "capped": false,
+      "assistant_visible": "<<copyright infringement lawyer for witches>>",
+      "action": {
+        "status": "ordinary",
+        "answer": "<<copyright infringement lawyer for witches>>"
+      }
+    },
+    {
+      "id": "grade-school-math/a87ec9b9ddea5d14246050b4cce3d6ed4d72c7660641b5710bcb688887ff1556",
+      "family": "grade-school-math",
+      "group": "Terry eats 2 yogurts a day.  They are currently on sale at 4 yogurts for $5.00.  How much does he spend on yogurt over 30 days?",
+      "prompt_tokens": 52,
+      "ids": [
+        248069,
+        271,
+        4754,
+        591,
+        3147,
+        34420,
+        2129,
+        15889,
+        21624,
+        23326,
+        35580,
+        17,
+        9,
+        18,
+        15,
+        2129,
+        81,
+        16,
+        14,
+        19,
+        2129,
+        81,
+        17,
+        9,
+        20,
+        1293,
+        3307
+      ],
+      "text": "</think>\n\n{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"2*30\",\"r1/4\",\"r2*5\"]}}",
+      "visible": "75",
+      "closed_thought": true,
+      "capped": false,
+      "assistant_visible": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"2*30\",\"r1/4\",\"r2*5\"]}}",
+      "action": {
+        "status": "executed",
+        "steps": [
+          "2*30",
+          "r1/4",
+          "r2*5"
+        ],
+        "values": [
+          "60",
+          "15",
+          "75"
+        ],
+        "answer": "75"
+      }
+    },
+    {
+      "id": "financial-reports/AMT/2006/page_104.pdf-4",
+      "family": "financial-reports",
+      "group": "AMT/2006",
+      "prompt_tokens": 997,
+      "ids": [
+        248069,
+        271,
+        3,
+        220,
+        18,
+        20,
+        19,
+        18,
+        15,
+        16,
+        21
+      ],
+      "text": "</think>\n\n$ 3543016",
+      "visible": "$ 3543016",
+      "closed_thought": true,
+      "capped": false,
+      "assistant_visible": "$ 3543016",
+      "action": {
+        "status": "ordinary",
+        "answer": "$ 3543016"
+      }
+    },
+    {
+      "id": "instruction-following/2035",
+      "family": "instruction-following",
+      "group": "2035",
+      "prompt_tokens": 48,
+      "ids": [
+        248069,
+        271,
+        9,
+        760,
+        7993,
+        369,
+        264,
+        7993,
+        11,
+        279,
+        5388,
+        369,
+        264,
+        5388,
+        11,
+        321,
+        279,
+        7993,
+        369,
+        264,
+        7993,
+        4749
+      ],
+      "text": "</think>\n\n*The cat is a cat, the dog is a dog, and the cat is a cat.*",
+      "visible": "*The cat is a cat, the dog is a dog, and the cat is a cat.*",
+      "closed_thought": true,
+      "capped": false,
+      "assistant_visible": "*The cat is a cat, the dog is a dog, and the cat is a cat.*",
+      "action": {
+        "status": "ordinary",
+        "answer": "*The cat is a cat, the dog is a dog, and the cat is a cat.*"
+      }
+    }
+  ],
+  "load_seconds": 0.6563804579927819,
+  "batch_seconds": 2.233347583998693,
+  "performance": {
+    "prompt_tokens": 4176,
+    "prompt_time": 1.741017039938015,
+    "generation_tokens": 111,
+    "generation_steps": 31,
+    "decode_time": 0.3874881229858147,
+    "wall_time": 2.226661624998087,
+    "peak_memory": 2.563825668
+  },
+  "peak_mlx": 2563825668,
+  "device_batch_seconds": 2.233310750001692,
+  "cpu_delivery_seconds": 3.6833997000940144e-05
+}
