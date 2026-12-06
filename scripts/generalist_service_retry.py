@@ -402,6 +402,53 @@ def scores(arm):
     )
 
 
+def rebuild():
+    import subprocess
+
+    from scripts.generalist_rehearsal_rebuild import scoring_tree
+
+    disposition = read(DEST / "disposition.json")
+    arms = [a for a in ARMS if disposition["arms"][a]["selected"]]
+    if not arms:
+        raise ValueError("No observed selections")
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    inputs = [
+        Path("loopqwen"),
+        Path("scripts"),
+        Path("experiments"),
+        Path("research/experiments"),
+        ROOT,
+        *(FIRST / a for a in set(arms) | {"base"}),
+        *(SECOND / a for a in arms),
+        *(CHOICES / a for a in arms),
+    ]
+    with scoring_tree(commit, inputs, [COHORT], ifeval=True) as (checkout, run_script):
+        run_script("service_retry", "enroll")
+        if digest(checkout / PIN) != digest(PIN):
+            raise ValueError("Reconstructed public enrollment differs")
+        for a in dict.fromkeys(["base", *arms]):
+            run_script("calculator_results", "ordinary-long", "--arm", a)
+            run_script("score", a, "development", "--protocol", LONG)
+            run_script("content", a, "development", "--protocol", LONG)
+        checks = {}
+        for a in arms:
+            run_script("service_retry", "score", a)
+            suffix = "" if disposition["arms"][a]["selected"] == 224 else "-partial"
+            result = DEST / (a + suffix + ".json")
+            if read(checkout / result) != read(result):
+                raise ValueError(result)
+            checks[a] = digest(result)
+    save(
+        DEST / "clean-results.json",
+        {
+            "source_commit": commit,
+            "public_cohort": digest(COHORT),
+            "reconstructed_enrollment": digest(PIN),
+            "regraded": checks,
+        },
+    )
+
+
 def summarize():
     from scripts.generalist_operand_costs import worker_costs
 
@@ -498,7 +545,9 @@ def campaign():
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("phase", choices=("enroll", "run", "score", "campaign", "summary"))
+    cli.add_argument(
+        "phase", choices=("enroll", "run", "score", "campaign", "summary", "rebuild")
+    )
     cli.add_argument("arm", choices=ARMS, nargs="?")
     args = cli.parse_args()
     if args.phase == "enroll":
@@ -508,6 +557,8 @@ if __name__ == "__main__":
         summarize()
     elif args.phase == "summary":
         summarize()
+    elif args.phase == "rebuild":
+        rebuild()
     else:
         if args.arm is None:
             cli.error("Select an enrolled reader")
