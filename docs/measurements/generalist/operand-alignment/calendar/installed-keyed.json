@@ -1,0 +1,5228 @@
+{
+  "worlds": "41da6502cc2fcc5d56b3e88dcb22447dcf7279889d5a8ea3fb395c0b303f623b",
+  "rows": [
+    {
+      "world": "handoff-00",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "48bcf9ca3c3b3ff98f8e2089f92dc4560c22ebb84d8f588579fac19603702aef",
+            "cutoffs": {
+              "Indigo": 712,
+              "Juniper": 476
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "b55f71c714f0ee1b237aa8e6663e9fc01f5beb4244a6051f2812d57c04d6bc0a",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "af431f24e11e3d507454c882e62c0832bbaf741d60b901f3b58c374dae3d0293",
+            "cutoffs": {
+              "Indigo": 735,
+              "Juniper": 476
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04489095800090581,
+          "reply": {
+            "revision": "b55f71c714f0ee1b237aa8e6663e9fc01f5beb4244a6051f2812d57c04d6bc0a",
+            "parent": null,
+            "artifact_bytes": 191,
+            "seconds": 0.012408374997903593
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "b55f71c714f0ee1b237aa8e6663e9fc01f5beb4244a6051f2812d57c04d6bc0a"
+          ],
+          "wall_seconds": 0.045026916995993815,
+          "reply": {
+            "revision": "84749e5ddfbb598e4ca4a74d3a3e2f2a78a4784ae4710c652b3ad1e9d00143f5",
+            "parent": "b55f71c714f0ee1b237aa8e6663e9fc01f5beb4244a6051f2812d57c04d6bc0a",
+            "artifact_bytes": 253,
+            "seconds": 0.011715250002453104
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "b55f71c714f0ee1b237aa8e6663e9fc01f5beb4244a6051f2812d57c04d6bc0a",
+            "84749e5ddfbb598e4ca4a74d3a3e2f2a78a4784ae4710c652b3ad1e9d00143f5",
+            "What is the last on-time UTC receipt for Indigo? Return UTC HH:MM."
+          ],
+          "wall_seconds": 0.03587899998819921,
+          "reply": [
+            {
+              "revision": "b55f71c714f0ee1b237aa8e6663e9fc01f5beb4244a6051f2812d57c04d6bc0a",
+              "question": "What is the last on-time UTC receipt for Indigo? Return UTC HH:MM.",
+              "result": {
+                "value": "11:52"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.0032258749997708946
+            },
+            {
+              "revision": "84749e5ddfbb598e4ca4a74d3a3e2f2a78a4784ae4710c652b3ad1e9d00143f5",
+              "question": "What is the last on-time UTC receipt for Indigo? Return UTC HH:MM.",
+              "result": {
+                "value": "12:15"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 7.329200161620975e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "b55f71c714f0ee1b237aa8e6663e9fc01f5beb4244a6051f2812d57c04d6bc0a",
+            "84749e5ddfbb598e4ca4a74d3a3e2f2a78a4784ae4710c652b3ad1e9d00143f5",
+            "A packet for Indigo arrived at 11:47 UTC. Is it on time? Return YES or NO."
+          ],
+          "wall_seconds": 0.03547487499599811,
+          "reply": [
+            {
+              "revision": "b55f71c714f0ee1b237aa8e6663e9fc01f5beb4244a6051f2812d57c04d6bc0a",
+              "question": "A packet for Indigo arrived at 11:47 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.0033905829914147034
+            },
+            {
+              "revision": "84749e5ddfbb598e4ca4a74d3a3e2f2a78a4784ae4710c652b3ad1e9d00143f5",
+              "question": "A packet for Indigo arrived at 11:47 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 7.750000804662704e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "b55f71c714f0ee1b237aa8e6663e9fc01f5beb4244a6051f2812d57c04d6bc0a",
+            "84749e5ddfbb598e4ca4a74d3a3e2f2a78a4784ae4710c652b3ad1e9d00143f5",
+            "Give the UTC cutoff for Juniper as HH:MM."
+          ],
+          "wall_seconds": 0.03485500000533648,
+          "reply": [
+            {
+              "revision": "b55f71c714f0ee1b237aa8e6663e9fc01f5beb4244a6051f2812d57c04d6bc0a",
+              "question": "Give the UTC cutoff for Juniper as HH:MM.",
+              "result": {
+                "value": "07:56"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.003203667001798749
+            },
+            {
+              "revision": "84749e5ddfbb598e4ca4a74d3a3e2f2a78a4784ae4710c652b3ad1e9d00143f5",
+              "question": "Give the UTC cutoff for Juniper as HH:MM.",
+              "result": {
+                "value": "07:56"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 6.745800783392042e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-01",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "cc202575cf83a66e6dbf368583e9aaab16d8fd60e8c032e22e06cdb18d27470a",
+            "cutoffs": {
+              "Indigo": 989,
+              "Kestrel": 624
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "e2ae4dd145f5e15d6ebfea6f01eb29ed8fcf2d646acf290776d8ba065caa6cff",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "c376d67dba45352e70eebc5237dde9530c0058b98aa236e2f1af794a12f961ea",
+            "cutoffs": {
+              "Indigo": 989,
+              "Kestrel": 608
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04165379100595601,
+          "reply": {
+            "revision": "e2ae4dd145f5e15d6ebfea6f01eb29ed8fcf2d646acf290776d8ba065caa6cff",
+            "parent": null,
+            "artifact_bytes": 191,
+            "seconds": 0.010868084005778655
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "e2ae4dd145f5e15d6ebfea6f01eb29ed8fcf2d646acf290776d8ba065caa6cff"
+          ],
+          "wall_seconds": 0.04092074999061879,
+          "reply": {
+            "revision": "bc073c98ea2cc8186d83b0cc1a84b6f9ecacae66b8d0541487e4039e9d85a008",
+            "parent": "e2ae4dd145f5e15d6ebfea6f01eb29ed8fcf2d646acf290776d8ba065caa6cff",
+            "artifact_bytes": 253,
+            "seconds": 0.010355457998230122
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "e2ae4dd145f5e15d6ebfea6f01eb29ed8fcf2d646acf290776d8ba065caa6cff",
+            "bc073c98ea2cc8186d83b0cc1a84b6f9ecacae66b8d0541487e4039e9d85a008",
+            "At Kestrel, when does eligibility end in UTC? Answer HH:MM."
+          ],
+          "wall_seconds": 0.03350983400014229,
+          "reply": [
+            {
+              "revision": "e2ae4dd145f5e15d6ebfea6f01eb29ed8fcf2d646acf290776d8ba065caa6cff",
+              "question": "At Kestrel, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "10:24"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.00327912499778904
+            },
+            {
+              "revision": "bc073c98ea2cc8186d83b0cc1a84b6f9ecacae66b8d0541487e4039e9d85a008",
+              "question": "At Kestrel, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "10:08"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 6.345799192786217e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "e2ae4dd145f5e15d6ebfea6f01eb29ed8fcf2d646acf290776d8ba065caa6cff",
+            "bc073c98ea2cc8186d83b0cc1a84b6f9ecacae66b8d0541487e4039e9d85a008",
+            "Can Kestrel accept a 10:31 UTC submission under this edition? Reply YES or NO."
+          ],
+          "wall_seconds": 0.03344775000005029,
+          "reply": [
+            {
+              "revision": "e2ae4dd145f5e15d6ebfea6f01eb29ed8fcf2d646acf290776d8ba065caa6cff",
+              "question": "Can Kestrel accept a 10:31 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.003314333996968344
+            },
+            {
+              "revision": "bc073c98ea2cc8186d83b0cc1a84b6f9ecacae66b8d0541487e4039e9d85a008",
+              "question": "Can Kestrel accept a 10:31 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 6.541699985973537e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "e2ae4dd145f5e15d6ebfea6f01eb29ed8fcf2d646acf290776d8ba065caa6cff",
+            "bc073c98ea2cc8186d83b0cc1a84b6f9ecacae66b8d0541487e4039e9d85a008",
+            "When must Indigo have its packet? Return HH:MM in UTC."
+          ],
+          "wall_seconds": 0.03406933299265802,
+          "reply": [
+            {
+              "revision": "e2ae4dd145f5e15d6ebfea6f01eb29ed8fcf2d646acf290776d8ba065caa6cff",
+              "question": "When must Indigo have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "16:29"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.0031811249937163666
+            },
+            {
+              "revision": "bc073c98ea2cc8186d83b0cc1a84b6f9ecacae66b8d0541487e4039e9d85a008",
+              "question": "When must Indigo have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "16:29"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 6.245799886528403e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-02",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "4cd445ab30546a18faa26fb9bf4b78770cce7bcb08b2a50e686c5c75b1d28120",
+            "cutoffs": {
+              "Cedar": 687,
+              "Rowan": 1023
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "7fbc9f728e95bbdc5611a0deb12b775879314ec6a8c96f0933652a84dbe5ccc1",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "53114b7fa02d3698e37e6d6b7fcbc5447d05ee64ef4d36f6178a9752708aec35",
+            "cutoffs": {
+              "Cedar": 660,
+              "Rowan": 1023
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.0413224160001846,
+          "reply": {
+            "revision": "7fbc9f728e95bbdc5611a0deb12b775879314ec6a8c96f0933652a84dbe5ccc1",
+            "parent": null,
+            "artifact_bytes": 189,
+            "seconds": 0.010839750000741333
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "7fbc9f728e95bbdc5611a0deb12b775879314ec6a8c96f0933652a84dbe5ccc1"
+          ],
+          "wall_seconds": 0.04074095799296629,
+          "reply": {
+            "revision": "c8fc16fef3ab98bfea26aed184007ccca3590b32fedb2fb68faf4360ec7e08a6",
+            "parent": "7fbc9f728e95bbdc5611a0deb12b775879314ec6a8c96f0933652a84dbe5ccc1",
+            "artifact_bytes": 251,
+            "seconds": 0.010621749999700114
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "7fbc9f728e95bbdc5611a0deb12b775879314ec6a8c96f0933652a84dbe5ccc1",
+            "c8fc16fef3ab98bfea26aed184007ccca3590b32fedb2fb68faf4360ec7e08a6",
+            "What is the last on-time UTC receipt for Cedar? Return UTC HH:MM."
+          ],
+          "wall_seconds": 0.03388558300503064,
+          "reply": [
+            {
+              "revision": "7fbc9f728e95bbdc5611a0deb12b775879314ec6a8c96f0933652a84dbe5ccc1",
+              "question": "What is the last on-time UTC receipt for Cedar? Return UTC HH:MM.",
+              "result": {
+                "value": "11:27"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.0032794169965200126
+            },
+            {
+              "revision": "c8fc16fef3ab98bfea26aed184007ccca3590b32fedb2fb68faf4360ec7e08a6",
+              "question": "What is the last on-time UTC receipt for Cedar? Return UTC HH:MM.",
+              "result": {
+                "value": "11:00"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 6.979099998716265e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "7fbc9f728e95bbdc5611a0deb12b775879314ec6a8c96f0933652a84dbe5ccc1",
+            "c8fc16fef3ab98bfea26aed184007ccca3590b32fedb2fb68faf4360ec7e08a6",
+            "A packet for Cedar arrived at 11:27 UTC. Is it on time? Return YES or NO."
+          ],
+          "wall_seconds": 0.03381249999802094,
+          "reply": [
+            {
+              "revision": "7fbc9f728e95bbdc5611a0deb12b775879314ec6a8c96f0933652a84dbe5ccc1",
+              "question": "A packet for Cedar arrived at 11:27 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.0034037080040434375
+            },
+            {
+              "revision": "c8fc16fef3ab98bfea26aed184007ccca3590b32fedb2fb68faf4360ec7e08a6",
+              "question": "A packet for Cedar arrived at 11:27 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 6.949999078642577e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "7fbc9f728e95bbdc5611a0deb12b775879314ec6a8c96f0933652a84dbe5ccc1",
+            "c8fc16fef3ab98bfea26aed184007ccca3590b32fedb2fb68faf4360ec7e08a6",
+            "Give the UTC cutoff for Rowan as HH:MM."
+          ],
+          "wall_seconds": 0.03373429199564271,
+          "reply": [
+            {
+              "revision": "7fbc9f728e95bbdc5611a0deb12b775879314ec6a8c96f0933652a84dbe5ccc1",
+              "question": "Give the UTC cutoff for Rowan as HH:MM.",
+              "result": {
+                "value": "17:03"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.0033678339968901128
+            },
+            {
+              "revision": "c8fc16fef3ab98bfea26aed184007ccca3590b32fedb2fb68faf4360ec7e08a6",
+              "question": "Give the UTC cutoff for Rowan as HH:MM.",
+              "result": {
+                "value": "17:03"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 6.516699795611203e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-03",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "4fbd946e294e4368a197a63a5aec849e262ea9dc8103a2c77ff9bfa515eaa94a",
+            "cutoffs": {
+              "Kestrel": 578,
+              "Rowan": 813
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "b1a4d827bd6cb9b02e53eda58a54ca714757887cede2df521d32b5e45a3e4323",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "c356d4003ffd6473813b5e1560e51387adb425add65b3d428b77854bdffed0f7",
+            "cutoffs": {
+              "Kestrel": 578,
+              "Rowan": 787
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04117041701101698,
+          "reply": {
+            "revision": "b1a4d827bd6cb9b02e53eda58a54ca714757887cede2df521d32b5e45a3e4323",
+            "parent": null,
+            "artifact_bytes": 190,
+            "seconds": 0.010230207990389317
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "b1a4d827bd6cb9b02e53eda58a54ca714757887cede2df521d32b5e45a3e4323"
+          ],
+          "wall_seconds": 0.04108733400062192,
+          "reply": {
+            "revision": "3e20f3410428e91708f1e135d35459f18924f445d58c842f27aa8c9f7c88068a",
+            "parent": "b1a4d827bd6cb9b02e53eda58a54ca714757887cede2df521d32b5e45a3e4323",
+            "artifact_bytes": 252,
+            "seconds": 0.010282542003551498
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "b1a4d827bd6cb9b02e53eda58a54ca714757887cede2df521d32b5e45a3e4323",
+            "3e20f3410428e91708f1e135d35459f18924f445d58c842f27aa8c9f7c88068a",
+            "At Rowan, when does eligibility end in UTC? Answer HH:MM."
+          ],
+          "wall_seconds": 0.03362358300364576,
+          "reply": [
+            {
+              "revision": "b1a4d827bd6cb9b02e53eda58a54ca714757887cede2df521d32b5e45a3e4323",
+              "question": "At Rowan, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "13:33"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.003253041999414563
+            },
+            {
+              "revision": "3e20f3410428e91708f1e135d35459f18924f445d58c842f27aa8c9f7c88068a",
+              "question": "At Rowan, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "13:07"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 6.420801219064742e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "b1a4d827bd6cb9b02e53eda58a54ca714757887cede2df521d32b5e45a3e4323",
+            "3e20f3410428e91708f1e135d35459f18924f445d58c842f27aa8c9f7c88068a",
+            "Can Rowan accept a 13:08 UTC submission under this edition? Reply YES or NO."
+          ],
+          "wall_seconds": 0.03323349999845959,
+          "reply": [
+            {
+              "revision": "b1a4d827bd6cb9b02e53eda58a54ca714757887cede2df521d32b5e45a3e4323",
+              "question": "Can Rowan accept a 13:08 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.003267208012402989
+            },
+            {
+              "revision": "3e20f3410428e91708f1e135d35459f18924f445d58c842f27aa8c9f7c88068a",
+              "question": "Can Rowan accept a 13:08 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 6.716600910294801e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "b1a4d827bd6cb9b02e53eda58a54ca714757887cede2df521d32b5e45a3e4323",
+            "3e20f3410428e91708f1e135d35459f18924f445d58c842f27aa8c9f7c88068a",
+            "When must Kestrel have its packet? Return HH:MM in UTC."
+          ],
+          "wall_seconds": 0.033188375004101545,
+          "reply": [
+            {
+              "revision": "b1a4d827bd6cb9b02e53eda58a54ca714757887cede2df521d32b5e45a3e4323",
+              "question": "When must Kestrel have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "09:38"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.0031799579883227125
+            },
+            {
+              "revision": "3e20f3410428e91708f1e135d35459f18924f445d58c842f27aa8c9f7c88068a",
+              "question": "When must Kestrel have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "09:38"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 6.424999446608126e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-04",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "17004a546e2ee8a8d57b1f0631fe93f414c448f3b33bf137037146f5a4b41594",
+            "cutoffs": {
+              "Rowan": 980,
+              "Kestrel": 662
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "021de01f6ecb7627dafd09cf8af0ae4f96bcb6e9a274dbc002d9a2ce78738bd7",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "6f2125719371a247e6190aa7b82540db457567a5ca551eb2cca76298e0f36cd9",
+            "cutoffs": {
+              "Rowan": 990,
+              "Kestrel": 662
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04088770800444763,
+          "reply": {
+            "revision": "021de01f6ecb7627dafd09cf8af0ae4f96bcb6e9a274dbc002d9a2ce78738bd7",
+            "parent": null,
+            "artifact_bytes": 190,
+            "seconds": 0.010123625004780479
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "021de01f6ecb7627dafd09cf8af0ae4f96bcb6e9a274dbc002d9a2ce78738bd7"
+          ],
+          "wall_seconds": 0.0401697079942096,
+          "reply": {
+            "revision": "8a8e1920756412179389d518f0a39355328e324c37220675b5e74b1f0c9781f4",
+            "parent": "021de01f6ecb7627dafd09cf8af0ae4f96bcb6e9a274dbc002d9a2ce78738bd7",
+            "artifact_bytes": 252,
+            "seconds": 0.009804041997995228
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "021de01f6ecb7627dafd09cf8af0ae4f96bcb6e9a274dbc002d9a2ce78738bd7",
+            "8a8e1920756412179389d518f0a39355328e324c37220675b5e74b1f0c9781f4",
+            "What is the last on-time UTC receipt for Rowan? Return UTC HH:MM."
+          ],
+          "wall_seconds": 0.03402099999948405,
+          "reply": [
+            {
+              "revision": "021de01f6ecb7627dafd09cf8af0ae4f96bcb6e9a274dbc002d9a2ce78738bd7",
+              "question": "What is the last on-time UTC receipt for Rowan? Return UTC HH:MM.",
+              "result": {
+                "value": "16:20"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.00308174999372568
+            },
+            {
+              "revision": "8a8e1920756412179389d518f0a39355328e324c37220675b5e74b1f0c9781f4",
+              "question": "What is the last on-time UTC receipt for Rowan? Return UTC HH:MM.",
+              "result": {
+                "value": "16:30"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 5.9582991525530815e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "021de01f6ecb7627dafd09cf8af0ae4f96bcb6e9a274dbc002d9a2ce78738bd7",
+            "8a8e1920756412179389d518f0a39355328e324c37220675b5e74b1f0c9781f4",
+            "A packet for Rowan arrived at 16:30 UTC. Is it on time? Return YES or NO."
+          ],
+          "wall_seconds": 0.03655912500107661,
+          "reply": [
+            {
+              "revision": "021de01f6ecb7627dafd09cf8af0ae4f96bcb6e9a274dbc002d9a2ce78738bd7",
+              "question": "A packet for Rowan arrived at 16:30 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.0031808749918127432
+            },
+            {
+              "revision": "8a8e1920756412179389d518f0a39355328e324c37220675b5e74b1f0c9781f4",
+              "question": "A packet for Rowan arrived at 16:30 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 6.716699863318354e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "021de01f6ecb7627dafd09cf8af0ae4f96bcb6e9a274dbc002d9a2ce78738bd7",
+            "8a8e1920756412179389d518f0a39355328e324c37220675b5e74b1f0c9781f4",
+            "Give the UTC cutoff for Kestrel as HH:MM."
+          ],
+          "wall_seconds": 0.05967449999297969,
+          "reply": [
+            {
+              "revision": "021de01f6ecb7627dafd09cf8af0ae4f96bcb6e9a274dbc002d9a2ce78738bd7",
+              "question": "Give the UTC cutoff for Kestrel as HH:MM.",
+              "result": {
+                "value": "11:02"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.005579541000770405
+            },
+            {
+              "revision": "8a8e1920756412179389d518f0a39355328e324c37220675b5e74b1f0c9781f4",
+              "question": "Give the UTC cutoff for Kestrel as HH:MM.",
+              "result": {
+                "value": "11:02"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 8.870799501892179e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-05",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "de82273aebe1c54161629b054a76932e9175fc48096ccdf3328e0460b19480fa",
+            "cutoffs": {
+              "Saffron": 799,
+              "Indigo": 414
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "546081a77791a79bd62445e5a2f68e55ce9c1324e532014272b3ab5730a86594",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "4deb711ba54fb20ea6d90f9e974f46c0d3d3bdf79ead9fb49ce8ddf60f2177df",
+            "cutoffs": {
+              "Saffron": 799,
+              "Indigo": 384
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04305762499279808,
+          "reply": {
+            "revision": "546081a77791a79bd62445e5a2f68e55ce9c1324e532014272b3ab5730a86594",
+            "parent": null,
+            "artifact_bytes": 191,
+            "seconds": 0.011213334000785835
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "546081a77791a79bd62445e5a2f68e55ce9c1324e532014272b3ab5730a86594"
+          ],
+          "wall_seconds": 0.0420565840031486,
+          "reply": {
+            "revision": "f642376bf41e5114699ebfc7e181596aa082cdf5dbf88b38c1c7336d7ed1ff63",
+            "parent": "546081a77791a79bd62445e5a2f68e55ce9c1324e532014272b3ab5730a86594",
+            "artifact_bytes": 253,
+            "seconds": 0.01089704199694097
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "546081a77791a79bd62445e5a2f68e55ce9c1324e532014272b3ab5730a86594",
+            "f642376bf41e5114699ebfc7e181596aa082cdf5dbf88b38c1c7336d7ed1ff63",
+            "At Indigo, when does eligibility end in UTC? Answer HH:MM."
+          ],
+          "wall_seconds": 0.03350283298641443,
+          "reply": [
+            {
+              "revision": "546081a77791a79bd62445e5a2f68e55ce9c1324e532014272b3ab5730a86594",
+              "question": "At Indigo, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "06:54"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.0033713329903548583
+            },
+            {
+              "revision": "f642376bf41e5114699ebfc7e181596aa082cdf5dbf88b38c1c7336d7ed1ff63",
+              "question": "At Indigo, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "06:24"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 7.062499935273081e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "546081a77791a79bd62445e5a2f68e55ce9c1324e532014272b3ab5730a86594",
+            "f642376bf41e5114699ebfc7e181596aa082cdf5dbf88b38c1c7336d7ed1ff63",
+            "Can Indigo accept a 06:58 UTC submission under this edition? Reply YES or NO."
+          ],
+          "wall_seconds": 0.034648750006454065,
+          "reply": [
+            {
+              "revision": "546081a77791a79bd62445e5a2f68e55ce9c1324e532014272b3ab5730a86594",
+              "question": "Can Indigo accept a 06:58 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.0033008750033332035
+            },
+            {
+              "revision": "f642376bf41e5114699ebfc7e181596aa082cdf5dbf88b38c1c7336d7ed1ff63",
+              "question": "Can Indigo accept a 06:58 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 7.5459000072442e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "546081a77791a79bd62445e5a2f68e55ce9c1324e532014272b3ab5730a86594",
+            "f642376bf41e5114699ebfc7e181596aa082cdf5dbf88b38c1c7336d7ed1ff63",
+            "When must Saffron have its packet? Return HH:MM in UTC."
+          ],
+          "wall_seconds": 0.034881875006249174,
+          "reply": [
+            {
+              "revision": "546081a77791a79bd62445e5a2f68e55ce9c1324e532014272b3ab5730a86594",
+              "question": "When must Saffron have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "13:19"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.0035450409923214465
+            },
+            {
+              "revision": "f642376bf41e5114699ebfc7e181596aa082cdf5dbf88b38c1c7336d7ed1ff63",
+              "question": "When must Saffron have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "13:19"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 7.566700514871627e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-06",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "bd42c90ae2c65986fb8f2851974293b39fe7ce27378dc3960a827a3694c4a8d4",
+            "cutoffs": {
+              "Olive": 328,
+              "Plover": 416
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "5f11a07dd69cc3d451e7be97c334d9a0fcb726bd8be432977ec3611308d2b142",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "19359a4a97d60c9464d9da38daabf3e109f0ebd6b623c15c43dd73d874b2673f",
+            "cutoffs": {
+              "Olive": 350,
+              "Plover": 416
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.043311540997819975,
+          "reply": {
+            "revision": "5f11a07dd69cc3d451e7be97c334d9a0fcb726bd8be432977ec3611308d2b142",
+            "parent": null,
+            "artifact_bytes": 189,
+            "seconds": 0.011220041997148655
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "5f11a07dd69cc3d451e7be97c334d9a0fcb726bd8be432977ec3611308d2b142"
+          ],
+          "wall_seconds": 0.04406041601032484,
+          "reply": {
+            "revision": "de7245b9486a98193e76b0da53722a173119bffd8c9f65383707951681dbfd32",
+            "parent": "5f11a07dd69cc3d451e7be97c334d9a0fcb726bd8be432977ec3611308d2b142",
+            "artifact_bytes": 251,
+            "seconds": 0.011060040997108445
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "5f11a07dd69cc3d451e7be97c334d9a0fcb726bd8be432977ec3611308d2b142",
+            "de7245b9486a98193e76b0da53722a173119bffd8c9f65383707951681dbfd32",
+            "What is the last on-time UTC receipt for Olive? Return UTC HH:MM."
+          ],
+          "wall_seconds": 0.03414316700946074,
+          "reply": [
+            {
+              "revision": "5f11a07dd69cc3d451e7be97c334d9a0fcb726bd8be432977ec3611308d2b142",
+              "question": "What is the last on-time UTC receipt for Olive? Return UTC HH:MM.",
+              "result": {
+                "value": "05:28"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.003288957988843322
+            },
+            {
+              "revision": "de7245b9486a98193e76b0da53722a173119bffd8c9f65383707951681dbfd32",
+              "question": "What is the last on-time UTC receipt for Olive? Return UTC HH:MM.",
+              "result": {
+                "value": "05:50"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 6.112499977461994e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "5f11a07dd69cc3d451e7be97c334d9a0fcb726bd8be432977ec3611308d2b142",
+            "de7245b9486a98193e76b0da53722a173119bffd8c9f65383707951681dbfd32",
+            "A packet for Olive arrived at 06:01 UTC. Is it on time? Return YES or NO."
+          ],
+          "wall_seconds": 0.03320820898807142,
+          "reply": [
+            {
+              "revision": "5f11a07dd69cc3d451e7be97c334d9a0fcb726bd8be432977ec3611308d2b142",
+              "question": "A packet for Olive arrived at 06:01 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.0032065830018837005
+            },
+            {
+              "revision": "de7245b9486a98193e76b0da53722a173119bffd8c9f65383707951681dbfd32",
+              "question": "A packet for Olive arrived at 06:01 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 6.53750030323863e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "5f11a07dd69cc3d451e7be97c334d9a0fcb726bd8be432977ec3611308d2b142",
+            "de7245b9486a98193e76b0da53722a173119bffd8c9f65383707951681dbfd32",
+            "Give the UTC cutoff for Plover as HH:MM."
+          ],
+          "wall_seconds": 0.03447741600393783,
+          "reply": [
+            {
+              "revision": "5f11a07dd69cc3d451e7be97c334d9a0fcb726bd8be432977ec3611308d2b142",
+              "question": "Give the UTC cutoff for Plover as HH:MM.",
+              "result": {
+                "value": "06:56"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.003285708007751964
+            },
+            {
+              "revision": "de7245b9486a98193e76b0da53722a173119bffd8c9f65383707951681dbfd32",
+              "question": "Give the UTC cutoff for Plover as HH:MM.",
+              "result": {
+                "value": "06:56"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 8.016600622795522e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-07",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "28063e304381f043529454cd554f019976ef469b3febe7e3945231573addc0db",
+            "cutoffs": {
+              "Indigo": 369,
+              "Alder": 1011
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "4d68f96d74b68574790b51720d1e71703ef511a0dab4520d1487bdd8b7c96bfb",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "79d315b19661dc7f2dc127a064fae668b39d9a80c9277dbf32d62b222c545539",
+            "cutoffs": {
+              "Indigo": 369,
+              "Alder": 995
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04335650001303293,
+          "reply": {
+            "revision": "4d68f96d74b68574790b51720d1e71703ef511a0dab4520d1487bdd8b7c96bfb",
+            "parent": null,
+            "artifact_bytes": 190,
+            "seconds": 0.011639375006780028
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "4d68f96d74b68574790b51720d1e71703ef511a0dab4520d1487bdd8b7c96bfb"
+          ],
+          "wall_seconds": 0.04359866700542625,
+          "reply": {
+            "revision": "1619840ddb4c501b45ac9de96ae7df5de6e7596d7a58c53a11ffdb13a38d947e",
+            "parent": "4d68f96d74b68574790b51720d1e71703ef511a0dab4520d1487bdd8b7c96bfb",
+            "artifact_bytes": 251,
+            "seconds": 0.011477666994323954
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "4d68f96d74b68574790b51720d1e71703ef511a0dab4520d1487bdd8b7c96bfb",
+            "1619840ddb4c501b45ac9de96ae7df5de6e7596d7a58c53a11ffdb13a38d947e",
+            "At Alder, when does eligibility end in UTC? Answer HH:MM."
+          ],
+          "wall_seconds": 0.03452458399988245,
+          "reply": [
+            {
+              "revision": "4d68f96d74b68574790b51720d1e71703ef511a0dab4520d1487bdd8b7c96bfb",
+              "question": "At Alder, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "16:51"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.003091124992351979
+            },
+            {
+              "revision": "1619840ddb4c501b45ac9de96ae7df5de6e7596d7a58c53a11ffdb13a38d947e",
+              "question": "At Alder, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "16:35"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 5.950000195298344e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "4d68f96d74b68574790b51720d1e71703ef511a0dab4520d1487bdd8b7c96bfb",
+            "1619840ddb4c501b45ac9de96ae7df5de6e7596d7a58c53a11ffdb13a38d947e",
+            "Can Alder accept a 16:35 UTC submission under this edition? Reply YES or NO."
+          ],
+          "wall_seconds": 0.044352541997795925,
+          "reply": [
+            {
+              "revision": "4d68f96d74b68574790b51720d1e71703ef511a0dab4520d1487bdd8b7c96bfb",
+              "question": "Can Alder accept a 16:35 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.004172125001787208
+            },
+            {
+              "revision": "1619840ddb4c501b45ac9de96ae7df5de6e7596d7a58c53a11ffdb13a38d947e",
+              "question": "Can Alder accept a 16:35 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 0.00010887499956879765
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "4d68f96d74b68574790b51720d1e71703ef511a0dab4520d1487bdd8b7c96bfb",
+            "1619840ddb4c501b45ac9de96ae7df5de6e7596d7a58c53a11ffdb13a38d947e",
+            "When must Indigo have its packet? Return HH:MM in UTC."
+          ],
+          "wall_seconds": 0.03691450000042096,
+          "reply": [
+            {
+              "revision": "4d68f96d74b68574790b51720d1e71703ef511a0dab4520d1487bdd8b7c96bfb",
+              "question": "When must Indigo have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "06:09"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.003270874993177131
+            },
+            {
+              "revision": "1619840ddb4c501b45ac9de96ae7df5de6e7596d7a58c53a11ffdb13a38d947e",
+              "question": "When must Indigo have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "06:09"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 6.37090124655515e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-08",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "abbc22e2268279654cde72e3dd31930dfd4e75ffd4244eb52d1dfd0434924e02",
+            "cutoffs": {
+              "Olive": 558,
+              "Rowan": 971
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "19b411fa2e2eb16badd511b24f2a9b07221d06fba4cf8830ad6e8eb0d86f5915",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "a311551d2073263a5a1b426dc04d46b5219e1470409c7830342ee0cc86ab2f2c",
+            "cutoffs": {
+              "Olive": 576,
+              "Rowan": 971
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.043911333006690256,
+          "reply": {
+            "revision": "19b411fa2e2eb16badd511b24f2a9b07221d06fba4cf8830ad6e8eb0d86f5915",
+            "parent": null,
+            "artifact_bytes": 188,
+            "seconds": 0.011692959000356495
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "19b411fa2e2eb16badd511b24f2a9b07221d06fba4cf8830ad6e8eb0d86f5915"
+          ],
+          "wall_seconds": 0.04060274999937974,
+          "reply": {
+            "revision": "7b86769d7aa8ddf32414d10f6ac7bb0c632ecdb834d9341d9a00d5e0b7f563f4",
+            "parent": "19b411fa2e2eb16badd511b24f2a9b07221d06fba4cf8830ad6e8eb0d86f5915",
+            "artifact_bytes": 250,
+            "seconds": 0.010413833006168716
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "19b411fa2e2eb16badd511b24f2a9b07221d06fba4cf8830ad6e8eb0d86f5915",
+            "7b86769d7aa8ddf32414d10f6ac7bb0c632ecdb834d9341d9a00d5e0b7f563f4",
+            "What is the last on-time UTC receipt for Olive? Return UTC HH:MM."
+          ],
+          "wall_seconds": 0.03641283301112708,
+          "reply": [
+            {
+              "revision": "19b411fa2e2eb16badd511b24f2a9b07221d06fba4cf8830ad6e8eb0d86f5915",
+              "question": "What is the last on-time UTC receipt for Olive? Return UTC HH:MM.",
+              "result": {
+                "value": "09:18"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.0032601250131847337
+            },
+            {
+              "revision": "7b86769d7aa8ddf32414d10f6ac7bb0c632ecdb834d9341d9a00d5e0b7f563f4",
+              "question": "What is the last on-time UTC receipt for Olive? Return UTC HH:MM.",
+              "result": {
+                "value": "09:36"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 6.833299994468689e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "19b411fa2e2eb16badd511b24f2a9b07221d06fba4cf8830ad6e8eb0d86f5915",
+            "7b86769d7aa8ddf32414d10f6ac7bb0c632ecdb834d9341d9a00d5e0b7f563f4",
+            "A packet for Olive arrived at 09:36 UTC. Is it on time? Return YES or NO."
+          ],
+          "wall_seconds": 0.03523329099698458,
+          "reply": [
+            {
+              "revision": "19b411fa2e2eb16badd511b24f2a9b07221d06fba4cf8830ad6e8eb0d86f5915",
+              "question": "A packet for Olive arrived at 09:36 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.0032399999909102917
+            },
+            {
+              "revision": "7b86769d7aa8ddf32414d10f6ac7bb0c632ecdb834d9341d9a00d5e0b7f563f4",
+              "question": "A packet for Olive arrived at 09:36 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 7.116699998732656e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "19b411fa2e2eb16badd511b24f2a9b07221d06fba4cf8830ad6e8eb0d86f5915",
+            "7b86769d7aa8ddf32414d10f6ac7bb0c632ecdb834d9341d9a00d5e0b7f563f4",
+            "Give the UTC cutoff for Rowan as HH:MM."
+          ],
+          "wall_seconds": 0.03378429199801758,
+          "reply": [
+            {
+              "revision": "19b411fa2e2eb16badd511b24f2a9b07221d06fba4cf8830ad6e8eb0d86f5915",
+              "question": "Give the UTC cutoff for Rowan as HH:MM.",
+              "result": {
+                "value": "16:11"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.0031477080046897754
+            },
+            {
+              "revision": "7b86769d7aa8ddf32414d10f6ac7bb0c632ecdb834d9341d9a00d5e0b7f563f4",
+              "question": "Give the UTC cutoff for Rowan as HH:MM.",
+              "result": {
+                "value": "16:11"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 6.062501051928848e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-09",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "82d2878273ac1a1d917082775a0b0cc1b80f1d1f4dcc520bb468e10fb5f9889a",
+            "cutoffs": {
+              "Birch": 945,
+              "Indigo": 789
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "487c172b984976c50b113e2879fb7ead8d1b1a7681f95bade57550391d1888e3",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "3c6d838cfb1b2672f6c8ea7b0f047847d3883c243bfc2f221d00b76b892c0709",
+            "cutoffs": {
+              "Birch": 945,
+              "Indigo": 779
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04504941700724885,
+          "reply": {
+            "revision": "487c172b984976c50b113e2879fb7ead8d1b1a7681f95bade57550391d1888e3",
+            "parent": null,
+            "artifact_bytes": 189,
+            "seconds": 0.01173499999276828
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "487c172b984976c50b113e2879fb7ead8d1b1a7681f95bade57550391d1888e3"
+          ],
+          "wall_seconds": 0.04331445800198708,
+          "reply": {
+            "revision": "c572d9ff789a1955452e62f97ab3e77be8b31c7f13e7aa4e2fb2c27b5a27d73e",
+            "parent": "487c172b984976c50b113e2879fb7ead8d1b1a7681f95bade57550391d1888e3",
+            "artifact_bytes": 251,
+            "seconds": 0.010597832995699719
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "487c172b984976c50b113e2879fb7ead8d1b1a7681f95bade57550391d1888e3",
+            "c572d9ff789a1955452e62f97ab3e77be8b31c7f13e7aa4e2fb2c27b5a27d73e",
+            "At Indigo, when does eligibility end in UTC? Answer HH:MM."
+          ],
+          "wall_seconds": 0.03598858299665153,
+          "reply": [
+            {
+              "revision": "487c172b984976c50b113e2879fb7ead8d1b1a7681f95bade57550391d1888e3",
+              "question": "At Indigo, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "13:09"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.0033364580012857914
+            },
+            {
+              "revision": "c572d9ff789a1955452e62f97ab3e77be8b31c7f13e7aa4e2fb2c27b5a27d73e",
+              "question": "At Indigo, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "12:59"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 7.45839934097603e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "487c172b984976c50b113e2879fb7ead8d1b1a7681f95bade57550391d1888e3",
+            "c572d9ff789a1955452e62f97ab3e77be8b31c7f13e7aa4e2fb2c27b5a27d73e",
+            "Can Indigo accept a 12:59 UTC submission under this edition? Reply YES or NO."
+          ],
+          "wall_seconds": 0.03493033300037496,
+          "reply": [
+            {
+              "revision": "487c172b984976c50b113e2879fb7ead8d1b1a7681f95bade57550391d1888e3",
+              "question": "Can Indigo accept a 12:59 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.00331874999392312
+            },
+            {
+              "revision": "c572d9ff789a1955452e62f97ab3e77be8b31c7f13e7aa4e2fb2c27b5a27d73e",
+              "question": "Can Indigo accept a 12:59 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 6.137500167824328e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "487c172b984976c50b113e2879fb7ead8d1b1a7681f95bade57550391d1888e3",
+            "c572d9ff789a1955452e62f97ab3e77be8b31c7f13e7aa4e2fb2c27b5a27d73e",
+            "When must Birch have its packet? Return HH:MM in UTC."
+          ],
+          "wall_seconds": 0.033721458006766625,
+          "reply": [
+            {
+              "revision": "487c172b984976c50b113e2879fb7ead8d1b1a7681f95bade57550391d1888e3",
+              "question": "When must Birch have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "15:45"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.003150458011077717
+            },
+            {
+              "revision": "c572d9ff789a1955452e62f97ab3e77be8b31c7f13e7aa4e2fb2c27b5a27d73e",
+              "question": "When must Birch have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "15:45"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 6.0708000091835856e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-10",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "0f59baf70b95b3d3de8f41377bd74efe88e04b4175544772e745f29344b46491",
+            "cutoffs": {
+              "Indigo": 982,
+              "Plover": 720
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "52bf6ac9f22d2cee6f93b722ca79ee40dcb0b5901cf03cba0edea21e76ea3ad2",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "b82678995e6a63721840c2c87b60cf936f9f6dcf52c7460bf413032585be017b",
+            "cutoffs": {
+              "Indigo": 1009,
+              "Plover": 720
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04213970899581909,
+          "reply": {
+            "revision": "52bf6ac9f22d2cee6f93b722ca79ee40dcb0b5901cf03cba0edea21e76ea3ad2",
+            "parent": null,
+            "artifact_bytes": 190,
+            "seconds": 0.010590750011033379
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "52bf6ac9f22d2cee6f93b722ca79ee40dcb0b5901cf03cba0edea21e76ea3ad2"
+          ],
+          "wall_seconds": 0.04104774999723304,
+          "reply": {
+            "revision": "d69e034080df14d3b3d0a2e7fcbbea2cfbc4a9bf0d02cbea9a823dd5f765926f",
+            "parent": "52bf6ac9f22d2cee6f93b722ca79ee40dcb0b5901cf03cba0edea21e76ea3ad2",
+            "artifact_bytes": 253,
+            "seconds": 0.01043608300096821
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "52bf6ac9f22d2cee6f93b722ca79ee40dcb0b5901cf03cba0edea21e76ea3ad2",
+            "d69e034080df14d3b3d0a2e7fcbbea2cfbc4a9bf0d02cbea9a823dd5f765926f",
+            "What is the last on-time UTC receipt for Indigo? Return UTC HH:MM."
+          ],
+          "wall_seconds": 0.03480133300763555,
+          "reply": [
+            {
+              "revision": "52bf6ac9f22d2cee6f93b722ca79ee40dcb0b5901cf03cba0edea21e76ea3ad2",
+              "question": "What is the last on-time UTC receipt for Indigo? Return UTC HH:MM.",
+              "result": {
+                "value": "16:22"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.0037412919919006526
+            },
+            {
+              "revision": "d69e034080df14d3b3d0a2e7fcbbea2cfbc4a9bf0d02cbea9a823dd5f765926f",
+              "question": "What is the last on-time UTC receipt for Indigo? Return UTC HH:MM.",
+              "result": {
+                "value": "16:49"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 7.679199916310608e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "52bf6ac9f22d2cee6f93b722ca79ee40dcb0b5901cf03cba0edea21e76ea3ad2",
+            "d69e034080df14d3b3d0a2e7fcbbea2cfbc4a9bf0d02cbea9a823dd5f765926f",
+            "A packet for Indigo arrived at 16:14 UTC. Is it on time? Return YES or NO."
+          ],
+          "wall_seconds": 0.03355024999473244,
+          "reply": [
+            {
+              "revision": "52bf6ac9f22d2cee6f93b722ca79ee40dcb0b5901cf03cba0edea21e76ea3ad2",
+              "question": "A packet for Indigo arrived at 16:14 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.0032951659959508106
+            },
+            {
+              "revision": "d69e034080df14d3b3d0a2e7fcbbea2cfbc4a9bf0d02cbea9a823dd5f765926f",
+              "question": "A packet for Indigo arrived at 16:14 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 6.86670100549236e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "52bf6ac9f22d2cee6f93b722ca79ee40dcb0b5901cf03cba0edea21e76ea3ad2",
+            "d69e034080df14d3b3d0a2e7fcbbea2cfbc4a9bf0d02cbea9a823dd5f765926f",
+            "Give the UTC cutoff for Plover as HH:MM."
+          ],
+          "wall_seconds": 0.033378457999788225,
+          "reply": [
+            {
+              "revision": "52bf6ac9f22d2cee6f93b722ca79ee40dcb0b5901cf03cba0edea21e76ea3ad2",
+              "question": "Give the UTC cutoff for Plover as HH:MM.",
+              "result": {
+                "value": "12:00"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.0034085000079357997
+            },
+            {
+              "revision": "d69e034080df14d3b3d0a2e7fcbbea2cfbc4a9bf0d02cbea9a823dd5f765926f",
+              "question": "Give the UTC cutoff for Plover as HH:MM.",
+              "result": {
+                "value": "12:00"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 7.245798769872636e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-11",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "fc4c01c6eebea2e3e5157d8802a955c700e9555c0aeeb629db2778f9fc0d1afa",
+            "cutoffs": {
+              "Indigo": 915,
+              "Kestrel": 965
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "246056dfbeeeea31ec2e91f2614e4e66812ab9bfd72061cfe63cc6d2e9bc7aaa",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "39a0496f684c68fe2029ee5cb758ff82b550cf7207a24206790376abb295a4ca",
+            "cutoffs": {
+              "Indigo": 915,
+              "Kestrel": 979
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04126845800783485,
+          "reply": {
+            "revision": "246056dfbeeeea31ec2e91f2614e4e66812ab9bfd72061cfe63cc6d2e9bc7aaa",
+            "parent": null,
+            "artifact_bytes": 191,
+            "seconds": 0.010100832994794473
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "246056dfbeeeea31ec2e91f2614e4e66812ab9bfd72061cfe63cc6d2e9bc7aaa"
+          ],
+          "wall_seconds": 0.04109558300115168,
+          "reply": {
+            "revision": "3958ea9123befae8a4db6872af02767f29555f98fc6c2efcfb417d5ce90b063d",
+            "parent": "246056dfbeeeea31ec2e91f2614e4e66812ab9bfd72061cfe63cc6d2e9bc7aaa",
+            "artifact_bytes": 253,
+            "seconds": 0.010464249993674457
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "246056dfbeeeea31ec2e91f2614e4e66812ab9bfd72061cfe63cc6d2e9bc7aaa",
+            "3958ea9123befae8a4db6872af02767f29555f98fc6c2efcfb417d5ce90b063d",
+            "At Kestrel, when does eligibility end in UTC? Answer HH:MM."
+          ],
+          "wall_seconds": 0.03357183400657959,
+          "reply": [
+            {
+              "revision": "246056dfbeeeea31ec2e91f2614e4e66812ab9bfd72061cfe63cc6d2e9bc7aaa",
+              "question": "At Kestrel, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "16:05"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.003216042008716613
+            },
+            {
+              "revision": "3958ea9123befae8a4db6872af02767f29555f98fc6c2efcfb417d5ce90b063d",
+              "question": "At Kestrel, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "16:19"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 5.741699715144932e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "246056dfbeeeea31ec2e91f2614e4e66812ab9bfd72061cfe63cc6d2e9bc7aaa",
+            "3958ea9123befae8a4db6872af02767f29555f98fc6c2efcfb417d5ce90b063d",
+            "Can Kestrel accept a 16:06 UTC submission under this edition? Reply YES or NO."
+          ],
+          "wall_seconds": 0.033313250009086914,
+          "reply": [
+            {
+              "revision": "246056dfbeeeea31ec2e91f2614e4e66812ab9bfd72061cfe63cc6d2e9bc7aaa",
+              "question": "Can Kestrel accept a 16:06 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.003236624994315207
+            },
+            {
+              "revision": "3958ea9123befae8a4db6872af02767f29555f98fc6c2efcfb417d5ce90b063d",
+              "question": "Can Kestrel accept a 16:06 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 6.374999065883458e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "246056dfbeeeea31ec2e91f2614e4e66812ab9bfd72061cfe63cc6d2e9bc7aaa",
+            "3958ea9123befae8a4db6872af02767f29555f98fc6c2efcfb417d5ce90b063d",
+            "When must Indigo have its packet? Return HH:MM in UTC."
+          ],
+          "wall_seconds": 0.03314887499436736,
+          "reply": [
+            {
+              "revision": "246056dfbeeeea31ec2e91f2614e4e66812ab9bfd72061cfe63cc6d2e9bc7aaa",
+              "question": "When must Indigo have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "15:15"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.0032336669974029064
+            },
+            {
+              "revision": "3958ea9123befae8a4db6872af02767f29555f98fc6c2efcfb417d5ce90b063d",
+              "question": "When must Indigo have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "15:15"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 5.7999990531243384e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-12",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "ad9e53d39c8c2fff2f6d93d44a1f78a6ea75ac399e1a05fdf764707d4ef9a18d",
+            "cutoffs": {
+              "Olive": 414,
+              "Kestrel": 1043
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "4a85ea352a672761e4ed31c6235122004817ac9ae3b69ab07e9d30db4bf4bb47",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "749e6dc254aea9c47257604e8af247901d4e5c3082a32b36c701992c60f61b8e",
+            "cutoffs": {
+              "Olive": 432,
+              "Kestrel": 1043
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04179958300665021,
+          "reply": {
+            "revision": "4a85ea352a672761e4ed31c6235122004817ac9ae3b69ab07e9d30db4bf4bb47",
+            "parent": null,
+            "artifact_bytes": 191,
+            "seconds": 0.011140292001073249
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "4a85ea352a672761e4ed31c6235122004817ac9ae3b69ab07e9d30db4bf4bb47"
+          ],
+          "wall_seconds": 0.04073991700715851,
+          "reply": {
+            "revision": "bc7fa43e760d59aa08a5567560eb2f898023e2c93aa60fce63c7519a88e8950b",
+            "parent": "4a85ea352a672761e4ed31c6235122004817ac9ae3b69ab07e9d30db4bf4bb47",
+            "artifact_bytes": 253,
+            "seconds": 0.010509584011742845
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "4a85ea352a672761e4ed31c6235122004817ac9ae3b69ab07e9d30db4bf4bb47",
+            "bc7fa43e760d59aa08a5567560eb2f898023e2c93aa60fce63c7519a88e8950b",
+            "What is the last on-time UTC receipt for Olive? Return UTC HH:MM."
+          ],
+          "wall_seconds": 0.033723832995747216,
+          "reply": [
+            {
+              "revision": "4a85ea352a672761e4ed31c6235122004817ac9ae3b69ab07e9d30db4bf4bb47",
+              "question": "What is the last on-time UTC receipt for Olive? Return UTC HH:MM.",
+              "result": {
+                "value": "06:54"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.0030376250069821253
+            },
+            {
+              "revision": "bc7fa43e760d59aa08a5567560eb2f898023e2c93aa60fce63c7519a88e8950b",
+              "question": "What is the last on-time UTC receipt for Olive? Return UTC HH:MM.",
+              "result": {
+                "value": "07:12"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 5.908300227019936e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "4a85ea352a672761e4ed31c6235122004817ac9ae3b69ab07e9d30db4bf4bb47",
+            "bc7fa43e760d59aa08a5567560eb2f898023e2c93aa60fce63c7519a88e8950b",
+            "A packet for Olive arrived at 07:19 UTC. Is it on time? Return YES or NO."
+          ],
+          "wall_seconds": 0.03364424999745097,
+          "reply": [
+            {
+              "revision": "4a85ea352a672761e4ed31c6235122004817ac9ae3b69ab07e9d30db4bf4bb47",
+              "question": "A packet for Olive arrived at 07:19 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.003253957998822443
+            },
+            {
+              "revision": "bc7fa43e760d59aa08a5567560eb2f898023e2c93aa60fce63c7519a88e8950b",
+              "question": "A packet for Olive arrived at 07:19 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 6.17500045336783e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "4a85ea352a672761e4ed31c6235122004817ac9ae3b69ab07e9d30db4bf4bb47",
+            "bc7fa43e760d59aa08a5567560eb2f898023e2c93aa60fce63c7519a88e8950b",
+            "Give the UTC cutoff for Kestrel as HH:MM."
+          ],
+          "wall_seconds": 0.03331816699937917,
+          "reply": [
+            {
+              "revision": "4a85ea352a672761e4ed31c6235122004817ac9ae3b69ab07e9d30db4bf4bb47",
+              "question": "Give the UTC cutoff for Kestrel as HH:MM.",
+              "result": {
+                "value": "17:23"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.0031547920079901814
+            },
+            {
+              "revision": "bc7fa43e760d59aa08a5567560eb2f898023e2c93aa60fce63c7519a88e8950b",
+              "question": "Give the UTC cutoff for Kestrel as HH:MM.",
+              "result": {
+                "value": "17:23"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 5.8457997511141e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-13",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "9cc5382c679cdc352578822be66bbf1a0a1fab9be1b62c2bd1d1664266325c72",
+            "cutoffs": {
+              "Birch": 572,
+              "Alder": 925
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "652e047eaedb70cbb589c4943912d99f58a254b8e23f35731b08736ad096bccd",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "78be6bda7c462c8806b9e28a55ef7658955dda624359be6471333a3059802a69",
+            "cutoffs": {
+              "Birch": 572,
+              "Alder": 914
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.042324833004386164,
+          "reply": {
+            "revision": "652e047eaedb70cbb589c4943912d99f58a254b8e23f35731b08736ad096bccd",
+            "parent": null,
+            "artifact_bytes": 188,
+            "seconds": 0.010350208001909778
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "652e047eaedb70cbb589c4943912d99f58a254b8e23f35731b08736ad096bccd"
+          ],
+          "wall_seconds": 0.04114708300039638,
+          "reply": {
+            "revision": "9335b919865f2f72f31b4d384e208d8fda8ce0f654d0e923a622c6fcdc464709",
+            "parent": "652e047eaedb70cbb589c4943912d99f58a254b8e23f35731b08736ad096bccd",
+            "artifact_bytes": 250,
+            "seconds": 0.010912499987171032
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "652e047eaedb70cbb589c4943912d99f58a254b8e23f35731b08736ad096bccd",
+            "9335b919865f2f72f31b4d384e208d8fda8ce0f654d0e923a622c6fcdc464709",
+            "At Alder, when does eligibility end in UTC? Answer HH:MM."
+          ],
+          "wall_seconds": 0.044436249998398125,
+          "reply": [
+            {
+              "revision": "652e047eaedb70cbb589c4943912d99f58a254b8e23f35731b08736ad096bccd",
+              "question": "At Alder, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "15:25"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.010286249991622753
+            },
+            {
+              "revision": "9335b919865f2f72f31b4d384e208d8fda8ce0f654d0e923a622c6fcdc464709",
+              "question": "At Alder, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "15:14"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 0.0003208330017514527
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "652e047eaedb70cbb589c4943912d99f58a254b8e23f35731b08736ad096bccd",
+            "9335b919865f2f72f31b4d384e208d8fda8ce0f654d0e923a622c6fcdc464709",
+            "Can Alder accept a 15:15 UTC submission under this edition? Reply YES or NO."
+          ],
+          "wall_seconds": 0.05372470899601467,
+          "reply": [
+            {
+              "revision": "652e047eaedb70cbb589c4943912d99f58a254b8e23f35731b08736ad096bccd",
+              "question": "Can Alder accept a 15:15 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.0033927499898709357
+            },
+            {
+              "revision": "9335b919865f2f72f31b4d384e208d8fda8ce0f654d0e923a622c6fcdc464709",
+              "question": "Can Alder accept a 15:15 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 8.304200309794396e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "652e047eaedb70cbb589c4943912d99f58a254b8e23f35731b08736ad096bccd",
+            "9335b919865f2f72f31b4d384e208d8fda8ce0f654d0e923a622c6fcdc464709",
+            "When must Birch have its packet? Return HH:MM in UTC."
+          ],
+          "wall_seconds": 0.033769458008464426,
+          "reply": [
+            {
+              "revision": "652e047eaedb70cbb589c4943912d99f58a254b8e23f35731b08736ad096bccd",
+              "question": "When must Birch have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "09:32"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.003183416003594175
+            },
+            {
+              "revision": "9335b919865f2f72f31b4d384e208d8fda8ce0f654d0e923a622c6fcdc464709",
+              "question": "When must Birch have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "09:32"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 7.370799721684307e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-14",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "1ebff161af6348c4f36c9d406402fe489edd020766b9297552bd1cf3d4aaea1f",
+            "cutoffs": {
+              "Juniper": 630,
+              "Larch": 822
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "4ad3ab3e6c91413c3dd58a5924fe947bc135e3b8acd0119a67a0693b20a474e2",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "d4a0f0e6ddd75f123bc52156f2d31ec33dc891ee97a5857e312e5f2062e2f34a",
+            "cutoffs": {
+              "Juniper": 651,
+              "Larch": 822
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04273812500468921,
+          "reply": {
+            "revision": "4ad3ab3e6c91413c3dd58a5924fe947bc135e3b8acd0119a67a0693b20a474e2",
+            "parent": null,
+            "artifact_bytes": 190,
+            "seconds": 0.010815957997692749
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "4ad3ab3e6c91413c3dd58a5924fe947bc135e3b8acd0119a67a0693b20a474e2"
+          ],
+          "wall_seconds": 0.04238549999718089,
+          "reply": {
+            "revision": "9aa8add465c522d666f0c6fa78af92541962493a9c2f24d266f33d3bd1a1f000",
+            "parent": "4ad3ab3e6c91413c3dd58a5924fe947bc135e3b8acd0119a67a0693b20a474e2",
+            "artifact_bytes": 252,
+            "seconds": 0.01083949999883771
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "4ad3ab3e6c91413c3dd58a5924fe947bc135e3b8acd0119a67a0693b20a474e2",
+            "9aa8add465c522d666f0c6fa78af92541962493a9c2f24d266f33d3bd1a1f000",
+            "What is the last on-time UTC receipt for Juniper? Return UTC HH:MM."
+          ],
+          "wall_seconds": 0.034964083999511786,
+          "reply": [
+            {
+              "revision": "4ad3ab3e6c91413c3dd58a5924fe947bc135e3b8acd0119a67a0693b20a474e2",
+              "question": "What is the last on-time UTC receipt for Juniper? Return UTC HH:MM.",
+              "result": {
+                "value": "10:30"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.0031122090003918856
+            },
+            {
+              "revision": "9aa8add465c522d666f0c6fa78af92541962493a9c2f24d266f33d3bd1a1f000",
+              "question": "What is the last on-time UTC receipt for Juniper? Return UTC HH:MM.",
+              "result": {
+                "value": "10:51"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 6.0000005760230124e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "4ad3ab3e6c91413c3dd58a5924fe947bc135e3b8acd0119a67a0693b20a474e2",
+            "9aa8add465c522d666f0c6fa78af92541962493a9c2f24d266f33d3bd1a1f000",
+            "A packet for Juniper arrived at 10:51 UTC. Is it on time? Return YES or NO."
+          ],
+          "wall_seconds": 0.037495707991183735,
+          "reply": [
+            {
+              "revision": "4ad3ab3e6c91413c3dd58a5924fe947bc135e3b8acd0119a67a0693b20a474e2",
+              "question": "A packet for Juniper arrived at 10:51 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.0038406670064432546
+            },
+            {
+              "revision": "9aa8add465c522d666f0c6fa78af92541962493a9c2f24d266f33d3bd1a1f000",
+              "question": "A packet for Juniper arrived at 10:51 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 0.00010254100197926164
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "4ad3ab3e6c91413c3dd58a5924fe947bc135e3b8acd0119a67a0693b20a474e2",
+            "9aa8add465c522d666f0c6fa78af92541962493a9c2f24d266f33d3bd1a1f000",
+            "Give the UTC cutoff for Larch as HH:MM."
+          ],
+          "wall_seconds": 0.03590479100239463,
+          "reply": [
+            {
+              "revision": "4ad3ab3e6c91413c3dd58a5924fe947bc135e3b8acd0119a67a0693b20a474e2",
+              "question": "Give the UTC cutoff for Larch as HH:MM.",
+              "result": {
+                "value": "13:42"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.0034259579988429323
+            },
+            {
+              "revision": "9aa8add465c522d666f0c6fa78af92541962493a9c2f24d266f33d3bd1a1f000",
+              "question": "Give the UTC cutoff for Larch as HH:MM.",
+              "result": {
+                "value": "13:42"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 8.749999688006938e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-15",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "81c7e91327386f2a2d2df68680cea2364768a67b3ae9cb2762f950c7518dfa33",
+            "cutoffs": {
+              "Juniper": 479,
+              "Kestrel": 647
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "5fbb0d8f2fbee0afe02d63320aa449bb45e9aaa73f635f657e60a472415176e7",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "15bcca8d7f20ce36dbdab43a02dbc5f570750dc445def31787ed22745ee9ac3d",
+            "cutoffs": {
+              "Juniper": 479,
+              "Kestrel": 657
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04321029200218618,
+          "reply": {
+            "revision": "5fbb0d8f2fbee0afe02d63320aa449bb45e9aaa73f635f657e60a472415176e7",
+            "parent": null,
+            "artifact_bytes": 192,
+            "seconds": 0.011281917002634145
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "5fbb0d8f2fbee0afe02d63320aa449bb45e9aaa73f635f657e60a472415176e7"
+          ],
+          "wall_seconds": 0.042205541001749225,
+          "reply": {
+            "revision": "9275a64e3fe017c0fd773d16b39b34de3b92d38b92e9c98c5f733bce4789d03e",
+            "parent": "5fbb0d8f2fbee0afe02d63320aa449bb45e9aaa73f635f657e60a472415176e7",
+            "artifact_bytes": 254,
+            "seconds": 0.010580832997220568
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "5fbb0d8f2fbee0afe02d63320aa449bb45e9aaa73f635f657e60a472415176e7",
+            "9275a64e3fe017c0fd773d16b39b34de3b92d38b92e9c98c5f733bce4789d03e",
+            "At Kestrel, when does eligibility end in UTC? Answer HH:MM."
+          ],
+          "wall_seconds": 0.034291542004211806,
+          "reply": [
+            {
+              "revision": "5fbb0d8f2fbee0afe02d63320aa449bb45e9aaa73f635f657e60a472415176e7",
+              "question": "At Kestrel, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "10:47"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 192,
+              "seconds": 0.0033306669938610867
+            },
+            {
+              "revision": "9275a64e3fe017c0fd773d16b39b34de3b92d38b92e9c98c5f733bce4789d03e",
+              "question": "At Kestrel, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "10:57"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 254,
+              "seconds": 7.220800034701824e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "5fbb0d8f2fbee0afe02d63320aa449bb45e9aaa73f635f657e60a472415176e7",
+            "9275a64e3fe017c0fd773d16b39b34de3b92d38b92e9c98c5f733bce4789d03e",
+            "Can Kestrel accept a 10:48 UTC submission under this edition? Reply YES or NO."
+          ],
+          "wall_seconds": 0.03444474999560043,
+          "reply": [
+            {
+              "revision": "5fbb0d8f2fbee0afe02d63320aa449bb45e9aaa73f635f657e60a472415176e7",
+              "question": "Can Kestrel accept a 10:48 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 192,
+              "seconds": 0.003340791998198256
+            },
+            {
+              "revision": "9275a64e3fe017c0fd773d16b39b34de3b92d38b92e9c98c5f733bce4789d03e",
+              "question": "Can Kestrel accept a 10:48 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 254,
+              "seconds": 6.554200081154704e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "5fbb0d8f2fbee0afe02d63320aa449bb45e9aaa73f635f657e60a472415176e7",
+            "9275a64e3fe017c0fd773d16b39b34de3b92d38b92e9c98c5f733bce4789d03e",
+            "When must Juniper have its packet? Return HH:MM in UTC."
+          ],
+          "wall_seconds": 0.03508670799783431,
+          "reply": [
+            {
+              "revision": "5fbb0d8f2fbee0afe02d63320aa449bb45e9aaa73f635f657e60a472415176e7",
+              "question": "When must Juniper have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "07:59"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 192,
+              "seconds": 0.003264041995862499
+            },
+            {
+              "revision": "9275a64e3fe017c0fd773d16b39b34de3b92d38b92e9c98c5f733bce4789d03e",
+              "question": "When must Juniper have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "07:59"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 254,
+              "seconds": 6.758399831596762e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-16",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "ae1ca59fa8a0289b77afef8f69fa73252a45482e20dfbc856707cf61b4c96feb",
+            "cutoffs": {
+              "Saffron": 484,
+              "Larch": 638
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "23ea37578733b51b1e0ab733e2fb8f6382da1b3f69889b2c18e48ea9eac71333",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "082cae2635b3d32e2319206f09802e318a89df441df09784a46009605ac89d2f",
+            "cutoffs": {
+              "Saffron": 509,
+              "Larch": 638
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04257362500356976,
+          "reply": {
+            "revision": "23ea37578733b51b1e0ab733e2fb8f6382da1b3f69889b2c18e48ea9eac71333",
+            "parent": null,
+            "artifact_bytes": 190,
+            "seconds": 0.011617374999332242
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "23ea37578733b51b1e0ab733e2fb8f6382da1b3f69889b2c18e48ea9eac71333"
+          ],
+          "wall_seconds": 0.04637450000154786,
+          "reply": {
+            "revision": "512d72bdea2640768094387e2025738f0e4d37cf229f5d895ce1dc3ae8806a24",
+            "parent": "23ea37578733b51b1e0ab733e2fb8f6382da1b3f69889b2c18e48ea9eac71333",
+            "artifact_bytes": 252,
+            "seconds": 0.013342292004381306
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "23ea37578733b51b1e0ab733e2fb8f6382da1b3f69889b2c18e48ea9eac71333",
+            "512d72bdea2640768094387e2025738f0e4d37cf229f5d895ce1dc3ae8806a24",
+            "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM."
+          ],
+          "wall_seconds": 0.04297966700687539,
+          "reply": [
+            {
+              "revision": "23ea37578733b51b1e0ab733e2fb8f6382da1b3f69889b2c18e48ea9eac71333",
+              "question": "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM.",
+              "result": {
+                "value": "08:04"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.003542667007423006
+            },
+            {
+              "revision": "512d72bdea2640768094387e2025738f0e4d37cf229f5d895ce1dc3ae8806a24",
+              "question": "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM.",
+              "result": {
+                "value": "08:29"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 8.81249870872125e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "23ea37578733b51b1e0ab733e2fb8f6382da1b3f69889b2c18e48ea9eac71333",
+            "512d72bdea2640768094387e2025738f0e4d37cf229f5d895ce1dc3ae8806a24",
+            "A packet for Saffron arrived at 08:03 UTC. Is it on time? Return YES or NO."
+          ],
+          "wall_seconds": 0.03589420800562948,
+          "reply": [
+            {
+              "revision": "23ea37578733b51b1e0ab733e2fb8f6382da1b3f69889b2c18e48ea9eac71333",
+              "question": "A packet for Saffron arrived at 08:03 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.0031839580042287707
+            },
+            {
+              "revision": "512d72bdea2640768094387e2025738f0e4d37cf229f5d895ce1dc3ae8806a24",
+              "question": "A packet for Saffron arrived at 08:03 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 6.437499541789293e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "23ea37578733b51b1e0ab733e2fb8f6382da1b3f69889b2c18e48ea9eac71333",
+            "512d72bdea2640768094387e2025738f0e4d37cf229f5d895ce1dc3ae8806a24",
+            "Give the UTC cutoff for Larch as HH:MM."
+          ],
+          "wall_seconds": 0.03488458300125785,
+          "reply": [
+            {
+              "revision": "23ea37578733b51b1e0ab733e2fb8f6382da1b3f69889b2c18e48ea9eac71333",
+              "question": "Give the UTC cutoff for Larch as HH:MM.",
+              "result": {
+                "value": "10:38"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.003311624997877516
+            },
+            {
+              "revision": "512d72bdea2640768094387e2025738f0e4d37cf229f5d895ce1dc3ae8806a24",
+              "question": "Give the UTC cutoff for Larch as HH:MM.",
+              "result": {
+                "value": "10:38"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 7.291699876077473e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-17",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "3fca7a5c62276eb04b29355c2a2739d30e91d259814cdbb5ad86afd2774b6981",
+            "cutoffs": {
+              "Maple": 424,
+              "Kestrel": 768
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "671d871f9fc9cd6a128ccbfd9363cbf88f03a4201ec1d68c13d735b0cbae74e5",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "16e4ffb453f226cb6b7ff21d7870a030b458e7bb67350c9f73fba043cbccf2d2",
+            "cutoffs": {
+              "Maple": 424,
+              "Kestrel": 740
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04136562500207219,
+          "reply": {
+            "revision": "671d871f9fc9cd6a128ccbfd9363cbf88f03a4201ec1d68c13d735b0cbae74e5",
+            "parent": null,
+            "artifact_bytes": 190,
+            "seconds": 0.010905417002504691
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "671d871f9fc9cd6a128ccbfd9363cbf88f03a4201ec1d68c13d735b0cbae74e5"
+          ],
+          "wall_seconds": 0.04581349999352824,
+          "reply": {
+            "revision": "5b0ac280936f3dfdc2f3c230e714cf98aad92b35f48797a0210b5e221ec6e9c6",
+            "parent": "671d871f9fc9cd6a128ccbfd9363cbf88f03a4201ec1d68c13d735b0cbae74e5",
+            "artifact_bytes": 252,
+            "seconds": 0.011493250000057742
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "671d871f9fc9cd6a128ccbfd9363cbf88f03a4201ec1d68c13d735b0cbae74e5",
+            "5b0ac280936f3dfdc2f3c230e714cf98aad92b35f48797a0210b5e221ec6e9c6",
+            "At Kestrel, when does eligibility end in UTC? Answer HH:MM."
+          ],
+          "wall_seconds": 0.03680191699822899,
+          "reply": [
+            {
+              "revision": "671d871f9fc9cd6a128ccbfd9363cbf88f03a4201ec1d68c13d735b0cbae74e5",
+              "question": "At Kestrel, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "12:48"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.003443666995735839
+            },
+            {
+              "revision": "5b0ac280936f3dfdc2f3c230e714cf98aad92b35f48797a0210b5e221ec6e9c6",
+              "question": "At Kestrel, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "12:20"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 8.470799366477877e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "671d871f9fc9cd6a128ccbfd9363cbf88f03a4201ec1d68c13d735b0cbae74e5",
+            "5b0ac280936f3dfdc2f3c230e714cf98aad92b35f48797a0210b5e221ec6e9c6",
+            "Can Kestrel accept a 12:21 UTC submission under this edition? Reply YES or NO."
+          ],
+          "wall_seconds": 0.03739816599409096,
+          "reply": [
+            {
+              "revision": "671d871f9fc9cd6a128ccbfd9363cbf88f03a4201ec1d68c13d735b0cbae74e5",
+              "question": "Can Kestrel accept a 12:21 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.0034601669904077426
+            },
+            {
+              "revision": "5b0ac280936f3dfdc2f3c230e714cf98aad92b35f48797a0210b5e221ec6e9c6",
+              "question": "Can Kestrel accept a 12:21 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 7.500000356230885e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "671d871f9fc9cd6a128ccbfd9363cbf88f03a4201ec1d68c13d735b0cbae74e5",
+            "5b0ac280936f3dfdc2f3c230e714cf98aad92b35f48797a0210b5e221ec6e9c6",
+            "When must Maple have its packet? Return HH:MM in UTC."
+          ],
+          "wall_seconds": 0.03642937500262633,
+          "reply": [
+            {
+              "revision": "671d871f9fc9cd6a128ccbfd9363cbf88f03a4201ec1d68c13d735b0cbae74e5",
+              "question": "When must Maple have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "07:04"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.0034338330005994067
+            },
+            {
+              "revision": "5b0ac280936f3dfdc2f3c230e714cf98aad92b35f48797a0210b5e221ec6e9c6",
+              "question": "When must Maple have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "07:04"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 7.0416004746221e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-18",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "c9c745c81d7b37330f269be5880368f2607c89e2b68085ab0e4a1f4e5732f50c",
+            "cutoffs": {
+              "Indigo": 572,
+              "Rowan": 923
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "6b400b2c455dbe97a86e5a281f42d3c1dd6971a1a2efdce19cb23117893c4964",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "d95935412704ffcf458a0c5a3b0d2494e2120b2724ae53cc063287e318e742fd",
+            "cutoffs": {
+              "Indigo": 553,
+              "Rowan": 923
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04564983399177436,
+          "reply": {
+            "revision": "6b400b2c455dbe97a86e5a281f42d3c1dd6971a1a2efdce19cb23117893c4964",
+            "parent": null,
+            "artifact_bytes": 189,
+            "seconds": 0.011980165989371017
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "6b400b2c455dbe97a86e5a281f42d3c1dd6971a1a2efdce19cb23117893c4964"
+          ],
+          "wall_seconds": 0.0452321250049863,
+          "reply": {
+            "revision": "e82711f8dee2d539f47530b0473fb883acdd99c7ca6a25ba0d945ab3e8febf30",
+            "parent": "6b400b2c455dbe97a86e5a281f42d3c1dd6971a1a2efdce19cb23117893c4964",
+            "artifact_bytes": 251,
+            "seconds": 0.011438082990935072
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "6b400b2c455dbe97a86e5a281f42d3c1dd6971a1a2efdce19cb23117893c4964",
+            "e82711f8dee2d539f47530b0473fb883acdd99c7ca6a25ba0d945ab3e8febf30",
+            "What is the last on-time UTC receipt for Indigo? Return UTC HH:MM."
+          ],
+          "wall_seconds": 0.037322875010431744,
+          "reply": [
+            {
+              "revision": "6b400b2c455dbe97a86e5a281f42d3c1dd6971a1a2efdce19cb23117893c4964",
+              "question": "What is the last on-time UTC receipt for Indigo? Return UTC HH:MM.",
+              "result": {
+                "value": "09:32"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.003383874995051883
+            },
+            {
+              "revision": "e82711f8dee2d539f47530b0473fb883acdd99c7ca6a25ba0d945ab3e8febf30",
+              "question": "What is the last on-time UTC receipt for Indigo? Return UTC HH:MM.",
+              "result": {
+                "value": "09:13"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 8.266700024250895e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "6b400b2c455dbe97a86e5a281f42d3c1dd6971a1a2efdce19cb23117893c4964",
+            "e82711f8dee2d539f47530b0473fb883acdd99c7ca6a25ba0d945ab3e8febf30",
+            "A packet for Indigo arrived at 09:32 UTC. Is it on time? Return YES or NO."
+          ],
+          "wall_seconds": 0.036911250004777685,
+          "reply": [
+            {
+              "revision": "6b400b2c455dbe97a86e5a281f42d3c1dd6971a1a2efdce19cb23117893c4964",
+              "question": "A packet for Indigo arrived at 09:32 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.00390437500027474
+            },
+            {
+              "revision": "e82711f8dee2d539f47530b0473fb883acdd99c7ca6a25ba0d945ab3e8febf30",
+              "question": "A packet for Indigo arrived at 09:32 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 0.00011225001071579754
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "6b400b2c455dbe97a86e5a281f42d3c1dd6971a1a2efdce19cb23117893c4964",
+            "e82711f8dee2d539f47530b0473fb883acdd99c7ca6a25ba0d945ab3e8febf30",
+            "Give the UTC cutoff for Rowan as HH:MM."
+          ],
+          "wall_seconds": 0.03698491600516718,
+          "reply": [
+            {
+              "revision": "6b400b2c455dbe97a86e5a281f42d3c1dd6971a1a2efdce19cb23117893c4964",
+              "question": "Give the UTC cutoff for Rowan as HH:MM.",
+              "result": {
+                "value": "15:23"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.00362233399937395
+            },
+            {
+              "revision": "e82711f8dee2d539f47530b0473fb883acdd99c7ca6a25ba0d945ab3e8febf30",
+              "question": "Give the UTC cutoff for Rowan as HH:MM.",
+              "result": {
+                "value": "15:23"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 8.199999865610152e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-19",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "fc7c0acd038b85ef0fd562a92f1c2c8781563a425303b1481e40dbac1069be33",
+            "cutoffs": {
+              "Alder": 445,
+              "Indigo": 564
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "cf8f4879608d87c25a535e7c8a88ecf6ab36d11e6bee38671a80dac7b85b448f",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "6eae6bdac199eeb95b2a0973f600b2f6239028ae5cf49b85245951d889e5a047",
+            "cutoffs": {
+              "Alder": 445,
+              "Indigo": 540
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.046958541992353275,
+          "reply": {
+            "revision": "cf8f4879608d87c25a535e7c8a88ecf6ab36d11e6bee38671a80dac7b85b448f",
+            "parent": null,
+            "artifact_bytes": 189,
+            "seconds": 0.01179766700079199
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "cf8f4879608d87c25a535e7c8a88ecf6ab36d11e6bee38671a80dac7b85b448f"
+          ],
+          "wall_seconds": 0.04447329200047534,
+          "reply": {
+            "revision": "2e1a111fb41dc0b9cadc73c7e3d115d90d62adfe19cf708554e41a78e268c2e3",
+            "parent": "cf8f4879608d87c25a535e7c8a88ecf6ab36d11e6bee38671a80dac7b85b448f",
+            "artifact_bytes": 251,
+            "seconds": 0.011733624996850267
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "cf8f4879608d87c25a535e7c8a88ecf6ab36d11e6bee38671a80dac7b85b448f",
+            "2e1a111fb41dc0b9cadc73c7e3d115d90d62adfe19cf708554e41a78e268c2e3",
+            "At Indigo, when does eligibility end in UTC? Answer HH:MM."
+          ],
+          "wall_seconds": 0.037314792003598996,
+          "reply": [
+            {
+              "revision": "cf8f4879608d87c25a535e7c8a88ecf6ab36d11e6bee38671a80dac7b85b448f",
+              "question": "At Indigo, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "09:24"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.0036865420115645975
+            },
+            {
+              "revision": "2e1a111fb41dc0b9cadc73c7e3d115d90d62adfe19cf708554e41a78e268c2e3",
+              "question": "At Indigo, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "09:00"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 8.483401325065643e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "cf8f4879608d87c25a535e7c8a88ecf6ab36d11e6bee38671a80dac7b85b448f",
+            "2e1a111fb41dc0b9cadc73c7e3d115d90d62adfe19cf708554e41a78e268c2e3",
+            "Can Indigo accept a 09:01 UTC submission under this edition? Reply YES or NO."
+          ],
+          "wall_seconds": 0.03766291699139401,
+          "reply": [
+            {
+              "revision": "cf8f4879608d87c25a535e7c8a88ecf6ab36d11e6bee38671a80dac7b85b448f",
+              "question": "Can Indigo accept a 09:01 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.0034983329969691113
+            },
+            {
+              "revision": "2e1a111fb41dc0b9cadc73c7e3d115d90d62adfe19cf708554e41a78e268c2e3",
+              "question": "Can Indigo accept a 09:01 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 7.004100189078599e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "cf8f4879608d87c25a535e7c8a88ecf6ab36d11e6bee38671a80dac7b85b448f",
+            "2e1a111fb41dc0b9cadc73c7e3d115d90d62adfe19cf708554e41a78e268c2e3",
+            "When must Alder have its packet? Return HH:MM in UTC."
+          ],
+          "wall_seconds": 0.037964166986057535,
+          "reply": [
+            {
+              "revision": "cf8f4879608d87c25a535e7c8a88ecf6ab36d11e6bee38671a80dac7b85b448f",
+              "question": "When must Alder have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "07:25"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.003798249992541969
+            },
+            {
+              "revision": "2e1a111fb41dc0b9cadc73c7e3d115d90d62adfe19cf708554e41a78e268c2e3",
+              "question": "When must Alder have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "07:25"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 7.116699998732656e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-20",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "17ad139f5fd4af3551c891e10ea37b2e9d290d517aedc9bb2b572bcacd1c4f69",
+            "cutoffs": {
+              "Cedar": 1022,
+              "Olive": 734
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "2ccd5b89e6f0d7bf6e377a16b63b379515a9591cd0ca4db65391c9fc23e9222d",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "478f21f8a80dd87174e064f329f0cd9c829ac6b8b65b2eb3878e57fac97dfdfe",
+            "cutoffs": {
+              "Cedar": 1033,
+              "Olive": 734
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04702887500752695,
+          "reply": {
+            "revision": "2ccd5b89e6f0d7bf6e377a16b63b379515a9591cd0ca4db65391c9fc23e9222d",
+            "parent": null,
+            "artifact_bytes": 189,
+            "seconds": 0.012341082998318598
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "2ccd5b89e6f0d7bf6e377a16b63b379515a9591cd0ca4db65391c9fc23e9222d"
+          ],
+          "wall_seconds": 0.04626945899508428,
+          "reply": {
+            "revision": "be892b9b15d167ab80486d1f123a4931727d7d63ffa4a9d0b871a4ab29cdbace",
+            "parent": "2ccd5b89e6f0d7bf6e377a16b63b379515a9591cd0ca4db65391c9fc23e9222d",
+            "artifact_bytes": 251,
+            "seconds": 0.012085500013199635
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "2ccd5b89e6f0d7bf6e377a16b63b379515a9591cd0ca4db65391c9fc23e9222d",
+            "be892b9b15d167ab80486d1f123a4931727d7d63ffa4a9d0b871a4ab29cdbace",
+            "What is the last on-time UTC receipt for Cedar? Return UTC HH:MM."
+          ],
+          "wall_seconds": 0.037702833011280745,
+          "reply": [
+            {
+              "revision": "2ccd5b89e6f0d7bf6e377a16b63b379515a9591cd0ca4db65391c9fc23e9222d",
+              "question": "What is the last on-time UTC receipt for Cedar? Return UTC HH:MM.",
+              "result": {
+                "value": "17:02"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.0033826250000856817
+            },
+            {
+              "revision": "be892b9b15d167ab80486d1f123a4931727d7d63ffa4a9d0b871a4ab29cdbace",
+              "question": "What is the last on-time UTC receipt for Cedar? Return UTC HH:MM.",
+              "result": {
+                "value": "17:13"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 7.779098814353347e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "2ccd5b89e6f0d7bf6e377a16b63b379515a9591cd0ca4db65391c9fc23e9222d",
+            "be892b9b15d167ab80486d1f123a4931727d7d63ffa4a9d0b871a4ab29cdbace",
+            "A packet for Cedar arrived at 17:13 UTC. Is it on time? Return YES or NO."
+          ],
+          "wall_seconds": 0.03685620799660683,
+          "reply": [
+            {
+              "revision": "2ccd5b89e6f0d7bf6e377a16b63b379515a9591cd0ca4db65391c9fc23e9222d",
+              "question": "A packet for Cedar arrived at 17:13 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.0034778330009430647
+            },
+            {
+              "revision": "be892b9b15d167ab80486d1f123a4931727d7d63ffa4a9d0b871a4ab29cdbace",
+              "question": "A packet for Cedar arrived at 17:13 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 6.983301136642694e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "2ccd5b89e6f0d7bf6e377a16b63b379515a9591cd0ca4db65391c9fc23e9222d",
+            "be892b9b15d167ab80486d1f123a4931727d7d63ffa4a9d0b871a4ab29cdbace",
+            "Give the UTC cutoff for Olive as HH:MM."
+          ],
+          "wall_seconds": 0.03667395800584927,
+          "reply": [
+            {
+              "revision": "2ccd5b89e6f0d7bf6e377a16b63b379515a9591cd0ca4db65391c9fc23e9222d",
+              "question": "Give the UTC cutoff for Olive as HH:MM.",
+              "result": {
+                "value": "12:14"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.0034225410054204985
+            },
+            {
+              "revision": "be892b9b15d167ab80486d1f123a4931727d7d63ffa4a9d0b871a4ab29cdbace",
+              "question": "Give the UTC cutoff for Olive as HH:MM.",
+              "result": {
+                "value": "12:14"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 7.133299368433654e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-21",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "b5e00eb1f03d748ed90fdc5f8268908214fb34af0b2fa29747fa9f932dd5f44f",
+            "cutoffs": {
+              "Olive": 497,
+              "Plover": 950
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "bf9844656f8f5682f34626d93e9082c0bbe5eb1c47b899248715af8ed47cf06c",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "10947aaa7745f927365228963fba0ed55a970ba7165636fdfee1ab0624470c97",
+            "cutoffs": {
+              "Olive": 497,
+              "Plover": 923
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04677020800590981,
+          "reply": {
+            "revision": "bf9844656f8f5682f34626d93e9082c0bbe5eb1c47b899248715af8ed47cf06c",
+            "parent": null,
+            "artifact_bytes": 189,
+            "seconds": 0.012259625000297092
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "bf9844656f8f5682f34626d93e9082c0bbe5eb1c47b899248715af8ed47cf06c"
+          ],
+          "wall_seconds": 0.04637537500821054,
+          "reply": {
+            "revision": "51d0ecc39c68748223f9000b9373a3a90e7121db0e52dee5ed75651abab378b2",
+            "parent": "bf9844656f8f5682f34626d93e9082c0bbe5eb1c47b899248715af8ed47cf06c",
+            "artifact_bytes": 251,
+            "seconds": 0.011687416001223028
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "bf9844656f8f5682f34626d93e9082c0bbe5eb1c47b899248715af8ed47cf06c",
+            "51d0ecc39c68748223f9000b9373a3a90e7121db0e52dee5ed75651abab378b2",
+            "At Plover, when does eligibility end in UTC? Answer HH:MM."
+          ],
+          "wall_seconds": 0.03700670899706893,
+          "reply": [
+            {
+              "revision": "bf9844656f8f5682f34626d93e9082c0bbe5eb1c47b899248715af8ed47cf06c",
+              "question": "At Plover, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "15:50"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.0033935419924091548
+            },
+            {
+              "revision": "51d0ecc39c68748223f9000b9373a3a90e7121db0e52dee5ed75651abab378b2",
+              "question": "At Plover, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "15:23"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 6.59159995848313e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "bf9844656f8f5682f34626d93e9082c0bbe5eb1c47b899248715af8ed47cf06c",
+            "51d0ecc39c68748223f9000b9373a3a90e7121db0e52dee5ed75651abab378b2",
+            "Can Plover accept a 15:51 UTC submission under this edition? Reply YES or NO."
+          ],
+          "wall_seconds": 0.03714874999423046,
+          "reply": [
+            {
+              "revision": "bf9844656f8f5682f34626d93e9082c0bbe5eb1c47b899248715af8ed47cf06c",
+              "question": "Can Plover accept a 15:51 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.0035557079972932115
+            },
+            {
+              "revision": "51d0ecc39c68748223f9000b9373a3a90e7121db0e52dee5ed75651abab378b2",
+              "question": "Can Plover accept a 15:51 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 7.779200677759945e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "bf9844656f8f5682f34626d93e9082c0bbe5eb1c47b899248715af8ed47cf06c",
+            "51d0ecc39c68748223f9000b9373a3a90e7121db0e52dee5ed75651abab378b2",
+            "When must Olive have its packet? Return HH:MM in UTC."
+          ],
+          "wall_seconds": 0.0369337500014808,
+          "reply": [
+            {
+              "revision": "bf9844656f8f5682f34626d93e9082c0bbe5eb1c47b899248715af8ed47cf06c",
+              "question": "When must Olive have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "08:17"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.003395750012714416
+            },
+            {
+              "revision": "51d0ecc39c68748223f9000b9373a3a90e7121db0e52dee5ed75651abab378b2",
+              "question": "When must Olive have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "08:17"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 8.691700350027531e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-22",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "f02a85cef3caefe7120e1724e7f98b8ff3480fbef4edfd8b18a962abff316e8d",
+            "cutoffs": {
+              "Saffron": 789,
+              "Indigo": 961
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "9f729b3179ded2d7f52dd665f2179bb3b095ef0a0afd3ffaaeb4a6c841c57304",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "1bc1514ee3fd1fa2cece8ac9cec350bfd966f991ed0512699029f6215f8264a8",
+            "cutoffs": {
+              "Saffron": 804,
+              "Indigo": 961
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04629254101018887,
+          "reply": {
+            "revision": "9f729b3179ded2d7f52dd665f2179bb3b095ef0a0afd3ffaaeb4a6c841c57304",
+            "parent": null,
+            "artifact_bytes": 191,
+            "seconds": 0.011948166997171938
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "9f729b3179ded2d7f52dd665f2179bb3b095ef0a0afd3ffaaeb4a6c841c57304"
+          ],
+          "wall_seconds": 0.04612762499891687,
+          "reply": {
+            "revision": "658d5970522e80508e479698965294645db3ed70f70badac598e4ca28246c30d",
+            "parent": "9f729b3179ded2d7f52dd665f2179bb3b095ef0a0afd3ffaaeb4a6c841c57304",
+            "artifact_bytes": 253,
+            "seconds": 0.012701917003141716
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "9f729b3179ded2d7f52dd665f2179bb3b095ef0a0afd3ffaaeb4a6c841c57304",
+            "658d5970522e80508e479698965294645db3ed70f70badac598e4ca28246c30d",
+            "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM."
+          ],
+          "wall_seconds": 0.03753729199524969,
+          "reply": [
+            {
+              "revision": "9f729b3179ded2d7f52dd665f2179bb3b095ef0a0afd3ffaaeb4a6c841c57304",
+              "question": "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM.",
+              "result": {
+                "value": "13:09"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.003523207997204736
+            },
+            {
+              "revision": "658d5970522e80508e479698965294645db3ed70f70badac598e4ca28246c30d",
+              "question": "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM.",
+              "result": {
+                "value": "13:24"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 9.179199696518481e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "9f729b3179ded2d7f52dd665f2179bb3b095ef0a0afd3ffaaeb4a6c841c57304",
+            "658d5970522e80508e479698965294645db3ed70f70badac598e4ca28246c30d",
+            "A packet for Saffron arrived at 13:24 UTC. Is it on time? Return YES or NO."
+          ],
+          "wall_seconds": 0.03703733299334999,
+          "reply": [
+            {
+              "revision": "9f729b3179ded2d7f52dd665f2179bb3b095ef0a0afd3ffaaeb4a6c841c57304",
+              "question": "A packet for Saffron arrived at 13:24 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.0036597500002244487
+            },
+            {
+              "revision": "658d5970522e80508e479698965294645db3ed70f70badac598e4ca28246c30d",
+              "question": "A packet for Saffron arrived at 13:24 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 9.070899977814406e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "9f729b3179ded2d7f52dd665f2179bb3b095ef0a0afd3ffaaeb4a6c841c57304",
+            "658d5970522e80508e479698965294645db3ed70f70badac598e4ca28246c30d",
+            "Give the UTC cutoff for Indigo as HH:MM."
+          ],
+          "wall_seconds": 0.036843583002337255,
+          "reply": [
+            {
+              "revision": "9f729b3179ded2d7f52dd665f2179bb3b095ef0a0afd3ffaaeb4a6c841c57304",
+              "question": "Give the UTC cutoff for Indigo as HH:MM.",
+              "result": {
+                "value": "16:01"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 191,
+              "seconds": 0.0035936670028604567
+            },
+            {
+              "revision": "658d5970522e80508e479698965294645db3ed70f70badac598e4ca28246c30d",
+              "question": "Give the UTC cutoff for Indigo as HH:MM.",
+              "result": {
+                "value": "16:01"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 253,
+              "seconds": 8.266700024250895e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-23",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "77ee259422642a6f582e703dbcf4a0269ed050acbe3671d49542acab0106cca2",
+            "cutoffs": {
+              "Larch": 363,
+              "Saffron": 669
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "b3ec10d0da4c3cc841f45070e26aec5aa446647681c9e72fdca13114a0dfa273",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "fd5308284d716a46331af40fa95872c4955728bd441c83de5a7a5065e09ba012",
+            "cutoffs": {
+              "Larch": 363,
+              "Saffron": 655
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04661787499208003,
+          "reply": {
+            "revision": "b3ec10d0da4c3cc841f45070e26aec5aa446647681c9e72fdca13114a0dfa273",
+            "parent": null,
+            "artifact_bytes": 190,
+            "seconds": 0.01232174999313429
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "b3ec10d0da4c3cc841f45070e26aec5aa446647681c9e72fdca13114a0dfa273"
+          ],
+          "wall_seconds": 0.04567791600129567,
+          "reply": {
+            "revision": "6a2220ff74d986f4c649296f46a17617051e85aa2315f4df57bb7eaee6c0d68d",
+            "parent": "b3ec10d0da4c3cc841f45070e26aec5aa446647681c9e72fdca13114a0dfa273",
+            "artifact_bytes": 252,
+            "seconds": 0.012204792001284659
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "b3ec10d0da4c3cc841f45070e26aec5aa446647681c9e72fdca13114a0dfa273",
+            "6a2220ff74d986f4c649296f46a17617051e85aa2315f4df57bb7eaee6c0d68d",
+            "At Saffron, when does eligibility end in UTC? Answer HH:MM."
+          ],
+          "wall_seconds": 0.03824820800218731,
+          "reply": [
+            {
+              "revision": "b3ec10d0da4c3cc841f45070e26aec5aa446647681c9e72fdca13114a0dfa273",
+              "question": "At Saffron, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "11:09"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.0036394580092746764
+            },
+            {
+              "revision": "6a2220ff74d986f4c649296f46a17617051e85aa2315f4df57bb7eaee6c0d68d",
+              "question": "At Saffron, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "10:55"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 6.962499173823744e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "b3ec10d0da4c3cc841f45070e26aec5aa446647681c9e72fdca13114a0dfa273",
+            "6a2220ff74d986f4c649296f46a17617051e85aa2315f4df57bb7eaee6c0d68d",
+            "Can Saffron accept a 10:55 UTC submission under this edition? Reply YES or NO."
+          ],
+          "wall_seconds": 0.036608790993341245,
+          "reply": [
+            {
+              "revision": "b3ec10d0da4c3cc841f45070e26aec5aa446647681c9e72fdca13114a0dfa273",
+              "question": "Can Saffron accept a 10:55 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.0035492500028340146
+            },
+            {
+              "revision": "6a2220ff74d986f4c649296f46a17617051e85aa2315f4df57bb7eaee6c0d68d",
+              "question": "Can Saffron accept a 10:55 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 8.337499457411468e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "b3ec10d0da4c3cc841f45070e26aec5aa446647681c9e72fdca13114a0dfa273",
+            "6a2220ff74d986f4c649296f46a17617051e85aa2315f4df57bb7eaee6c0d68d",
+            "When must Larch have its packet? Return HH:MM in UTC."
+          ],
+          "wall_seconds": 0.037005457998020574,
+          "reply": [
+            {
+              "revision": "b3ec10d0da4c3cc841f45070e26aec5aa446647681c9e72fdca13114a0dfa273",
+              "question": "When must Larch have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "06:03"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.0033309159916825593
+            },
+            {
+              "revision": "6a2220ff74d986f4c649296f46a17617051e85aa2315f4df57bb7eaee6c0d68d",
+              "question": "When must Larch have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "06:03"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 6.720799137838185e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-24",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "af60668c2180295eb03b0431bb880a59ba468fb1512927ee92e3cbde97ffd2f9",
+            "cutoffs": {
+              "Saffron": 563,
+              "Alder": 944
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "36471d5733af47a6b56544034e98bd8dbc164ef396a93e8c295a5e7addd6937d",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "024354c95dcaf0cf327b4ed76bda6595ab96dd80fde8d318f99d9d086faac974",
+            "cutoffs": {
+              "Saffron": 577,
+              "Alder": 944
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.046902665999368764,
+          "reply": {
+            "revision": "36471d5733af47a6b56544034e98bd8dbc164ef396a93e8c295a5e7addd6937d",
+            "parent": null,
+            "artifact_bytes": 190,
+            "seconds": 0.011962749995291233
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "36471d5733af47a6b56544034e98bd8dbc164ef396a93e8c295a5e7addd6937d"
+          ],
+          "wall_seconds": 0.045794792007654905,
+          "reply": {
+            "revision": "e437c387bfd10bb4b8af43441a268b3a77a4054c896e029e896e2dad58ed3f78",
+            "parent": "36471d5733af47a6b56544034e98bd8dbc164ef396a93e8c295a5e7addd6937d",
+            "artifact_bytes": 252,
+            "seconds": 0.011795000013080426
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "36471d5733af47a6b56544034e98bd8dbc164ef396a93e8c295a5e7addd6937d",
+            "e437c387bfd10bb4b8af43441a268b3a77a4054c896e029e896e2dad58ed3f78",
+            "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM."
+          ],
+          "wall_seconds": 0.037913833002676256,
+          "reply": [
+            {
+              "revision": "36471d5733af47a6b56544034e98bd8dbc164ef396a93e8c295a5e7addd6937d",
+              "question": "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM.",
+              "result": {
+                "value": "09:23"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.003445750000537373
+            },
+            {
+              "revision": "e437c387bfd10bb4b8af43441a268b3a77a4054c896e029e896e2dad58ed3f78",
+              "question": "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM.",
+              "result": {
+                "value": "09:37"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 8.800000068731606e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "36471d5733af47a6b56544034e98bd8dbc164ef396a93e8c295a5e7addd6937d",
+            "e437c387bfd10bb4b8af43441a268b3a77a4054c896e029e896e2dad58ed3f78",
+            "A packet for Saffron arrived at 09:37 UTC. Is it on time? Return YES or NO."
+          ],
+          "wall_seconds": 0.036901165993185714,
+          "reply": [
+            {
+              "revision": "36471d5733af47a6b56544034e98bd8dbc164ef396a93e8c295a5e7addd6937d",
+              "question": "A packet for Saffron arrived at 09:37 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.0034214589977636933
+            },
+            {
+              "revision": "e437c387bfd10bb4b8af43441a268b3a77a4054c896e029e896e2dad58ed3f78",
+              "question": "A packet for Saffron arrived at 09:37 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 7.38340022508055e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "36471d5733af47a6b56544034e98bd8dbc164ef396a93e8c295a5e7addd6937d",
+            "e437c387bfd10bb4b8af43441a268b3a77a4054c896e029e896e2dad58ed3f78",
+            "Give the UTC cutoff for Alder as HH:MM."
+          ],
+          "wall_seconds": 0.03636879198893439,
+          "reply": [
+            {
+              "revision": "36471d5733af47a6b56544034e98bd8dbc164ef396a93e8c295a5e7addd6937d",
+              "question": "Give the UTC cutoff for Alder as HH:MM.",
+              "result": {
+                "value": "15:44"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 190,
+              "seconds": 0.0033976670092670247
+            },
+            {
+              "revision": "e437c387bfd10bb4b8af43441a268b3a77a4054c896e029e896e2dad58ed3f78",
+              "question": "Give the UTC cutoff for Alder as HH:MM.",
+              "result": {
+                "value": "15:44"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 252,
+              "seconds": 7.912500586826354e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-25",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "5958d8c8693e4d071d2d6a9801511cbf7eda9f86892a8b75d0b7b88bf55d4cca",
+            "cutoffs": {
+              "Indigo": 492,
+              "Olive": 461
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "a7762262825a09528b3da3cd73b8113a898fa36c353b415e01195fb252b7fbbb",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "dfc4a24a161792d32eb142e11f90d63f90cf092079e901d0bc666c6ed6e75bb5",
+            "cutoffs": {
+              "Indigo": 492,
+              "Olive": 439
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04195245799201075,
+          "reply": {
+            "revision": "a7762262825a09528b3da3cd73b8113a898fa36c353b415e01195fb252b7fbbb",
+            "parent": null,
+            "artifact_bytes": 189,
+            "seconds": 0.010719625002820976
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "a7762262825a09528b3da3cd73b8113a898fa36c353b415e01195fb252b7fbbb"
+          ],
+          "wall_seconds": 0.04127400000288617,
+          "reply": {
+            "revision": "9cd43ec4bfa8b18fb438ac170f6aee58db1c5cc9991547096b5263117ad06b74",
+            "parent": "a7762262825a09528b3da3cd73b8113a898fa36c353b415e01195fb252b7fbbb",
+            "artifact_bytes": 251,
+            "seconds": 0.010170416993787512
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "a7762262825a09528b3da3cd73b8113a898fa36c353b415e01195fb252b7fbbb",
+            "9cd43ec4bfa8b18fb438ac170f6aee58db1c5cc9991547096b5263117ad06b74",
+            "At Olive, when does eligibility end in UTC? Answer HH:MM."
+          ],
+          "wall_seconds": 0.036677416996099055,
+          "reply": [
+            {
+              "revision": "a7762262825a09528b3da3cd73b8113a898fa36c353b415e01195fb252b7fbbb",
+              "question": "At Olive, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "07:41"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.0032451250008307397
+            },
+            {
+              "revision": "9cd43ec4bfa8b18fb438ac170f6aee58db1c5cc9991547096b5263117ad06b74",
+              "question": "At Olive, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "07:19"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 6.270800076890737e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "a7762262825a09528b3da3cd73b8113a898fa36c353b415e01195fb252b7fbbb",
+            "9cd43ec4bfa8b18fb438ac170f6aee58db1c5cc9991547096b5263117ad06b74",
+            "Can Olive accept a 07:44 UTC submission under this edition? Reply YES or NO."
+          ],
+          "wall_seconds": 0.035945041992818005,
+          "reply": [
+            {
+              "revision": "a7762262825a09528b3da3cd73b8113a898fa36c353b415e01195fb252b7fbbb",
+              "question": "Can Olive accept a 07:44 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.0033425830042688176
+            },
+            {
+              "revision": "9cd43ec4bfa8b18fb438ac170f6aee58db1c5cc9991547096b5263117ad06b74",
+              "question": "Can Olive accept a 07:44 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 6.458300049416721e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "a7762262825a09528b3da3cd73b8113a898fa36c353b415e01195fb252b7fbbb",
+            "9cd43ec4bfa8b18fb438ac170f6aee58db1c5cc9991547096b5263117ad06b74",
+            "When must Indigo have its packet? Return HH:MM in UTC."
+          ],
+          "wall_seconds": 0.03551050000532996,
+          "reply": [
+            {
+              "revision": "a7762262825a09528b3da3cd73b8113a898fa36c353b415e01195fb252b7fbbb",
+              "question": "When must Indigo have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "08:12"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.00397783299558796
+            },
+            {
+              "revision": "9cd43ec4bfa8b18fb438ac170f6aee58db1c5cc9991547096b5263117ad06b74",
+              "question": "When must Indigo have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "08:12"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 9.683299867901951e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-26",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "d0b08a142bbd6ef3065b9755383570612881f58e61d671d2468e6d6e64838138",
+            "cutoffs": {
+              "Cedar": 963,
+              "Indigo": 834
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "88a1711e21467363fe3b80c65ac9470ef97c72f258c5e7e1f30db31e73b9f835",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "3cb9c1c61e5236945caee3d99f55a2046b43af782e7c3ee5e2191d59f5052c61",
+            "cutoffs": {
+              "Cedar": 949,
+              "Indigo": 834
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04326358300750144,
+          "reply": {
+            "revision": "88a1711e21467363fe3b80c65ac9470ef97c72f258c5e7e1f30db31e73b9f835",
+            "parent": null,
+            "artifact_bytes": 189,
+            "seconds": 0.01029891699727159
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "88a1711e21467363fe3b80c65ac9470ef97c72f258c5e7e1f30db31e73b9f835"
+          ],
+          "wall_seconds": 0.043765750000602566,
+          "reply": {
+            "revision": "fcd95bb2816edb54432c86a3869be16551826b2757e5e488d4eb396c09307cd1",
+            "parent": "88a1711e21467363fe3b80c65ac9470ef97c72f258c5e7e1f30db31e73b9f835",
+            "artifact_bytes": 251,
+            "seconds": 0.01054808399931062
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "88a1711e21467363fe3b80c65ac9470ef97c72f258c5e7e1f30db31e73b9f835",
+            "fcd95bb2816edb54432c86a3869be16551826b2757e5e488d4eb396c09307cd1",
+            "What is the last on-time UTC receipt for Cedar? Return UTC HH:MM."
+          ],
+          "wall_seconds": 0.032776915992144495,
+          "reply": [
+            {
+              "revision": "88a1711e21467363fe3b80c65ac9470ef97c72f258c5e7e1f30db31e73b9f835",
+              "question": "What is the last on-time UTC receipt for Cedar? Return UTC HH:MM.",
+              "result": {
+                "value": "16:03"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.00303166700177826
+            },
+            {
+              "revision": "fcd95bb2816edb54432c86a3869be16551826b2757e5e488d4eb396c09307cd1",
+              "question": "What is the last on-time UTC receipt for Cedar? Return UTC HH:MM.",
+              "result": {
+                "value": "15:49"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 6.0417005443014205e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "88a1711e21467363fe3b80c65ac9470ef97c72f258c5e7e1f30db31e73b9f835",
+            "fcd95bb2816edb54432c86a3869be16551826b2757e5e488d4eb396c09307cd1",
+            "A packet for Cedar arrived at 16:03 UTC. Is it on time? Return YES or NO."
+          ],
+          "wall_seconds": 0.03628229101013858,
+          "reply": [
+            {
+              "revision": "88a1711e21467363fe3b80c65ac9470ef97c72f258c5e7e1f30db31e73b9f835",
+              "question": "A packet for Cedar arrived at 16:03 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.003300583004602231
+            },
+            {
+              "revision": "fcd95bb2816edb54432c86a3869be16551826b2757e5e488d4eb396c09307cd1",
+              "question": "A packet for Cedar arrived at 16:03 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 7.162500696722418e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "88a1711e21467363fe3b80c65ac9470ef97c72f258c5e7e1f30db31e73b9f835",
+            "fcd95bb2816edb54432c86a3869be16551826b2757e5e488d4eb396c09307cd1",
+            "Give the UTC cutoff for Indigo as HH:MM."
+          ],
+          "wall_seconds": 0.03378529200563207,
+          "reply": [
+            {
+              "revision": "88a1711e21467363fe3b80c65ac9470ef97c72f258c5e7e1f30db31e73b9f835",
+              "question": "Give the UTC cutoff for Indigo as HH:MM.",
+              "result": {
+                "value": "13:54"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 189,
+              "seconds": 0.0031252500048140064
+            },
+            {
+              "revision": "fcd95bb2816edb54432c86a3869be16551826b2757e5e488d4eb396c09307cd1",
+              "question": "Give the UTC cutoff for Indigo as HH:MM.",
+              "result": {
+                "value": "13:54"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 251,
+              "seconds": 5.9250000049360096e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-27",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "464be920b4ad98ce83691f2cd2217ae3bd15f2b15728b4b37dfd219b5e42b2d2",
+            "cutoffs": {
+              "Alder": 771,
+              "Larch": 655
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "c0778bce9fb3e86a5f1bd1183d4cd7fcf1e875a58c74c514fd4696d965117a61",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "96e4a9183468115c5377cd6dbb71368a895e91f29d844d2f03e6e28d87bb12ea",
+            "cutoffs": {
+              "Alder": 771,
+              "Larch": 628
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04203070800576825,
+          "reply": {
+            "revision": "c0778bce9fb3e86a5f1bd1183d4cd7fcf1e875a58c74c514fd4696d965117a61",
+            "parent": null,
+            "artifact_bytes": 188,
+            "seconds": 0.010921791006694548
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "c0778bce9fb3e86a5f1bd1183d4cd7fcf1e875a58c74c514fd4696d965117a61"
+          ],
+          "wall_seconds": 0.040686082997126505,
+          "reply": {
+            "revision": "a868b41eac2e17d10fb77e4ddc85e18f47b653a7f94edebd12dd49c7034c7bad",
+            "parent": "c0778bce9fb3e86a5f1bd1183d4cd7fcf1e875a58c74c514fd4696d965117a61",
+            "artifact_bytes": 250,
+            "seconds": 0.010092875003465451
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "c0778bce9fb3e86a5f1bd1183d4cd7fcf1e875a58c74c514fd4696d965117a61",
+            "a868b41eac2e17d10fb77e4ddc85e18f47b653a7f94edebd12dd49c7034c7bad",
+            "At Larch, when does eligibility end in UTC? Answer HH:MM."
+          ],
+          "wall_seconds": 0.03396345899091102,
+          "reply": [
+            {
+              "revision": "c0778bce9fb3e86a5f1bd1183d4cd7fcf1e875a58c74c514fd4696d965117a61",
+              "question": "At Larch, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "10:55"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.003229541005566716
+            },
+            {
+              "revision": "a868b41eac2e17d10fb77e4ddc85e18f47b653a7f94edebd12dd49c7034c7bad",
+              "question": "At Larch, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "10:28"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 6.216698966454715e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "c0778bce9fb3e86a5f1bd1183d4cd7fcf1e875a58c74c514fd4696d965117a61",
+            "a868b41eac2e17d10fb77e4ddc85e18f47b653a7f94edebd12dd49c7034c7bad",
+            "Can Larch accept a 10:29 UTC submission under this edition? Reply YES or NO."
+          ],
+          "wall_seconds": 0.034287500006030314,
+          "reply": [
+            {
+              "revision": "c0778bce9fb3e86a5f1bd1183d4cd7fcf1e875a58c74c514fd4696d965117a61",
+              "question": "Can Larch accept a 10:29 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.0034787920012604445
+            },
+            {
+              "revision": "a868b41eac2e17d10fb77e4ddc85e18f47b653a7f94edebd12dd49c7034c7bad",
+              "question": "Can Larch accept a 10:29 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 7.037499744910747e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "c0778bce9fb3e86a5f1bd1183d4cd7fcf1e875a58c74c514fd4696d965117a61",
+            "a868b41eac2e17d10fb77e4ddc85e18f47b653a7f94edebd12dd49c7034c7bad",
+            "When must Alder have its packet? Return HH:MM in UTC."
+          ],
+          "wall_seconds": 0.03405800000473391,
+          "reply": [
+            {
+              "revision": "c0778bce9fb3e86a5f1bd1183d4cd7fcf1e875a58c74c514fd4696d965117a61",
+              "question": "When must Alder have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "12:51"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.003346875004353933
+            },
+            {
+              "revision": "a868b41eac2e17d10fb77e4ddc85e18f47b653a7f94edebd12dd49c7034c7bad",
+              "question": "When must Alder have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "12:51"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 7.420800102408975e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-28",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "3fa4b74fd53dcd40c048e998398feb5096721732d578b75e9e3065b8bd7060c9",
+            "cutoffs": {
+              "Saffron": 531,
+              "Kestrel": 441
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "da7a00db6225d1646d2b4fc023866ff6df7301d935b9dfb6cc3899db881b27d9",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "d36ac5d58a61b3b7b1551e3241f49e355f3603393eaf77a73d342e9f12367724",
+            "cutoffs": {
+              "Saffron": 558,
+              "Kestrel": 441
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.041572458008886315,
+          "reply": {
+            "revision": "da7a00db6225d1646d2b4fc023866ff6df7301d935b9dfb6cc3899db881b27d9",
+            "parent": null,
+            "artifact_bytes": 192,
+            "seconds": 0.010758791991975158
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "da7a00db6225d1646d2b4fc023866ff6df7301d935b9dfb6cc3899db881b27d9"
+          ],
+          "wall_seconds": 0.041500125007587485,
+          "reply": {
+            "revision": "846969e48d8a0727b90be2ad59472339ec6e234813e8d1c1e1f688e44ca10c90",
+            "parent": "da7a00db6225d1646d2b4fc023866ff6df7301d935b9dfb6cc3899db881b27d9",
+            "artifact_bytes": 254,
+            "seconds": 0.011021500002243556
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "da7a00db6225d1646d2b4fc023866ff6df7301d935b9dfb6cc3899db881b27d9",
+            "846969e48d8a0727b90be2ad59472339ec6e234813e8d1c1e1f688e44ca10c90",
+            "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM."
+          ],
+          "wall_seconds": 0.03419362498971168,
+          "reply": [
+            {
+              "revision": "da7a00db6225d1646d2b4fc023866ff6df7301d935b9dfb6cc3899db881b27d9",
+              "question": "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM.",
+              "result": {
+                "value": "08:51"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 192,
+              "seconds": 0.0033960830041905865
+            },
+            {
+              "revision": "846969e48d8a0727b90be2ad59472339ec6e234813e8d1c1e1f688e44ca10c90",
+              "question": "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM.",
+              "result": {
+                "value": "09:18"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 254,
+              "seconds": 7.229098991956562e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "da7a00db6225d1646d2b4fc023866ff6df7301d935b9dfb6cc3899db881b27d9",
+            "846969e48d8a0727b90be2ad59472339ec6e234813e8d1c1e1f688e44ca10c90",
+            "A packet for Saffron arrived at 09:19 UTC. Is it on time? Return YES or NO."
+          ],
+          "wall_seconds": 0.03389329099445604,
+          "reply": [
+            {
+              "revision": "da7a00db6225d1646d2b4fc023866ff6df7301d935b9dfb6cc3899db881b27d9",
+              "question": "A packet for Saffron arrived at 09:19 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 192,
+              "seconds": 0.003492584000923671
+            },
+            {
+              "revision": "846969e48d8a0727b90be2ad59472339ec6e234813e8d1c1e1f688e44ca10c90",
+              "question": "A packet for Saffron arrived at 09:19 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 254,
+              "seconds": 6.900000153109431e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "da7a00db6225d1646d2b4fc023866ff6df7301d935b9dfb6cc3899db881b27d9",
+            "846969e48d8a0727b90be2ad59472339ec6e234813e8d1c1e1f688e44ca10c90",
+            "Give the UTC cutoff for Kestrel as HH:MM."
+          ],
+          "wall_seconds": 0.033271958003751934,
+          "reply": [
+            {
+              "revision": "da7a00db6225d1646d2b4fc023866ff6df7301d935b9dfb6cc3899db881b27d9",
+              "question": "Give the UTC cutoff for Kestrel as HH:MM.",
+              "result": {
+                "value": "07:21"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 192,
+              "seconds": 0.0032544159912504256
+            },
+            {
+              "revision": "846969e48d8a0727b90be2ad59472339ec6e234813e8d1c1e1f688e44ca10c90",
+              "question": "Give the UTC cutoff for Kestrel as HH:MM.",
+              "result": {
+                "value": "07:21"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 254,
+              "seconds": 6.150000263005495e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-29",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "411bee474c949982092a10ba24781183efc6fea6d4cb442d06ff05282b1612da",
+            "cutoffs": {
+              "Cedar": 900,
+              "Birch": 831
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "dec7a28a4ea76a3a7e09f77ae8b8d0146afbc7edb80844ac08ed1be72f4637fd",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "efb67997e08c9729dcc16851e43b7d2ddcebd9c6eb3d2b28c6e1ec87c8b55433",
+            "cutoffs": {
+              "Cedar": 900,
+              "Birch": 816
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04104383300000336,
+          "reply": {
+            "revision": "dec7a28a4ea76a3a7e09f77ae8b8d0146afbc7edb80844ac08ed1be72f4637fd",
+            "parent": null,
+            "artifact_bytes": 188,
+            "seconds": 0.010783332996652462
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "dec7a28a4ea76a3a7e09f77ae8b8d0146afbc7edb80844ac08ed1be72f4637fd"
+          ],
+          "wall_seconds": 0.040747374994680285,
+          "reply": {
+            "revision": "81b602410bd6a1041f624fefe991810a572107cdd78dfcf2e77d37b2adba42f2",
+            "parent": "dec7a28a4ea76a3a7e09f77ae8b8d0146afbc7edb80844ac08ed1be72f4637fd",
+            "artifact_bytes": 250,
+            "seconds": 0.010149166992050596
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "dec7a28a4ea76a3a7e09f77ae8b8d0146afbc7edb80844ac08ed1be72f4637fd",
+            "81b602410bd6a1041f624fefe991810a572107cdd78dfcf2e77d37b2adba42f2",
+            "At Birch, when does eligibility end in UTC? Answer HH:MM."
+          ],
+          "wall_seconds": 0.033115250000264496,
+          "reply": [
+            {
+              "revision": "dec7a28a4ea76a3a7e09f77ae8b8d0146afbc7edb80844ac08ed1be72f4637fd",
+              "question": "At Birch, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "13:51"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.003071667000767775
+            },
+            {
+              "revision": "81b602410bd6a1041f624fefe991810a572107cdd78dfcf2e77d37b2adba42f2",
+              "question": "At Birch, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "13:36"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 5.745800444856286e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "dec7a28a4ea76a3a7e09f77ae8b8d0146afbc7edb80844ac08ed1be72f4637fd",
+            "81b602410bd6a1041f624fefe991810a572107cdd78dfcf2e77d37b2adba42f2",
+            "Can Birch accept a 13:36 UTC submission under this edition? Reply YES or NO."
+          ],
+          "wall_seconds": 0.03322570800082758,
+          "reply": [
+            {
+              "revision": "dec7a28a4ea76a3a7e09f77ae8b8d0146afbc7edb80844ac08ed1be72f4637fd",
+              "question": "Can Birch accept a 13:36 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.0032695830013835803
+            },
+            {
+              "revision": "81b602410bd6a1041f624fefe991810a572107cdd78dfcf2e77d37b2adba42f2",
+              "question": "Can Birch accept a 13:36 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 6.391700298991054e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "dec7a28a4ea76a3a7e09f77ae8b8d0146afbc7edb80844ac08ed1be72f4637fd",
+            "81b602410bd6a1041f624fefe991810a572107cdd78dfcf2e77d37b2adba42f2",
+            "When must Cedar have its packet? Return HH:MM in UTC."
+          ],
+          "wall_seconds": 0.0330819579976378,
+          "reply": [
+            {
+              "revision": "dec7a28a4ea76a3a7e09f77ae8b8d0146afbc7edb80844ac08ed1be72f4637fd",
+              "question": "When must Cedar have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "15:00"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.0031599579961039126
+            },
+            {
+              "revision": "81b602410bd6a1041f624fefe991810a572107cdd78dfcf2e77d37b2adba42f2",
+              "question": "When must Cedar have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "15:00"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 6.504199700430036e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-30",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "5b718538ba7de8bc4b7ac590926795970b0e64013e56717fda5d6caacceb6119",
+            "cutoffs": {
+              "Alder": 458,
+              "Olive": 866
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "ce377c028a56a59b213b511022fb6d3284f52652a20e85f749c101b22f1a1087",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "a8b60401476a64c8fc5be4ecf0777b31be9cc02e44a975abafa16961bc7167e6",
+            "cutoffs": {
+              "Alder": 489,
+              "Olive": 866
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04145216700271703,
+          "reply": {
+            "revision": "ce377c028a56a59b213b511022fb6d3284f52652a20e85f749c101b22f1a1087",
+            "parent": null,
+            "artifact_bytes": 188,
+            "seconds": 0.010589999990770593
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "ce377c028a56a59b213b511022fb6d3284f52652a20e85f749c101b22f1a1087"
+          ],
+          "wall_seconds": 0.0420026659994619,
+          "reply": {
+            "revision": "7c09884fad7b8fd4921921435b24f181a920af95a8c205a93510c4fbdb844452",
+            "parent": "ce377c028a56a59b213b511022fb6d3284f52652a20e85f749c101b22f1a1087",
+            "artifact_bytes": 250,
+            "seconds": 0.010764790989924222
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "ce377c028a56a59b213b511022fb6d3284f52652a20e85f749c101b22f1a1087",
+            "7c09884fad7b8fd4921921435b24f181a920af95a8c205a93510c4fbdb844452",
+            "What is the last on-time UTC receipt for Alder? Return UTC HH:MM."
+          ],
+          "wall_seconds": 0.03441604200634174,
+          "reply": [
+            {
+              "revision": "ce377c028a56a59b213b511022fb6d3284f52652a20e85f749c101b22f1a1087",
+              "question": "What is the last on-time UTC receipt for Alder? Return UTC HH:MM.",
+              "result": {
+                "value": "07:38"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.0032094579946715385
+            },
+            {
+              "revision": "7c09884fad7b8fd4921921435b24f181a920af95a8c205a93510c4fbdb844452",
+              "question": "What is the last on-time UTC receipt for Alder? Return UTC HH:MM.",
+              "result": {
+                "value": "08:09"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 6.187500548548996e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "ce377c028a56a59b213b511022fb6d3284f52652a20e85f749c101b22f1a1087",
+            "7c09884fad7b8fd4921921435b24f181a920af95a8c205a93510c4fbdb844452",
+            "A packet for Alder arrived at 07:34 UTC. Is it on time? Return YES or NO."
+          ],
+          "wall_seconds": 0.034436540998285636,
+          "reply": [
+            {
+              "revision": "ce377c028a56a59b213b511022fb6d3284f52652a20e85f749c101b22f1a1087",
+              "question": "A packet for Alder arrived at 07:34 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.003132291996735148
+            },
+            {
+              "revision": "7c09884fad7b8fd4921921435b24f181a920af95a8c205a93510c4fbdb844452",
+              "question": "A packet for Alder arrived at 07:34 UTC. Is it on time? Return YES or NO.",
+              "result": {
+                "value": "YES"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 6.254200707189739e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "ce377c028a56a59b213b511022fb6d3284f52652a20e85f749c101b22f1a1087",
+            "7c09884fad7b8fd4921921435b24f181a920af95a8c205a93510c4fbdb844452",
+            "Give the UTC cutoff for Olive as HH:MM."
+          ],
+          "wall_seconds": 0.03446908399928361,
+          "reply": [
+            {
+              "revision": "ce377c028a56a59b213b511022fb6d3284f52652a20e85f749c101b22f1a1087",
+              "question": "Give the UTC cutoff for Olive as HH:MM.",
+              "result": {
+                "value": "14:26"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.003239040990592912
+            },
+            {
+              "revision": "7c09884fad7b8fd4921921435b24f181a920af95a8c205a93510c4fbdb844452",
+              "question": "Give the UTC cutoff for Olive as HH:MM.",
+              "result": {
+                "value": "14:26"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 6.204198871273547e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    },
+    {
+      "world": "handoff-31",
+      "states": [
+        {
+          "version": 2,
+          "parent": null,
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "e41575c292321e9d872781c46627458eeb12b4119c3bf6ba11f52ec3139dc2ef",
+            "cutoffs": {
+              "Alder": 617,
+              "Maple": 568
+            }
+          }
+        },
+        {
+          "version": 2,
+          "parent": "d9dd1f54cd7848b4ccb3615b5743bfec6fde7b0990bd52d7ed335be479202627",
+          "calendar": {
+            "kind": "calendar-cutoffs-v1",
+            "source_sha256": "b35e4c9ca111025a2b50c5d8ce436520d6c94048d3191fc29494923cfd3e0743",
+            "cutoffs": {
+              "Alder": 617,
+              "Maple": 547
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "args": [
+            "ingest",
+            "card.txt",
+            "--representation",
+            "calendar"
+          ],
+          "wall_seconds": 0.04231558300671168,
+          "reply": {
+            "revision": "d9dd1f54cd7848b4ccb3615b5743bfec6fde7b0990bd52d7ed335be479202627",
+            "parent": null,
+            "artifact_bytes": 188,
+            "seconds": 0.010965416993713006
+          }
+        },
+        {
+          "args": [
+            "revise",
+            "card.txt",
+            "--parent",
+            "d9dd1f54cd7848b4ccb3615b5743bfec6fde7b0990bd52d7ed335be479202627"
+          ],
+          "wall_seconds": 0.04203774999768939,
+          "reply": {
+            "revision": "8c6a446d462374fef432a8a4ef9f6c0480565bebe83346da45f5c544038f3dfd",
+            "parent": "d9dd1f54cd7848b4ccb3615b5743bfec6fde7b0990bd52d7ed335be479202627",
+            "artifact_bytes": 250,
+            "seconds": 0.010693167001591064
+          }
+        },
+        {
+          "args": [
+            "compare",
+            "d9dd1f54cd7848b4ccb3615b5743bfec6fde7b0990bd52d7ed335be479202627",
+            "8c6a446d462374fef432a8a4ef9f6c0480565bebe83346da45f5c544038f3dfd",
+            "At Maple, when does eligibility end in UTC? Answer HH:MM."
+          ],
+          "wall_seconds": 0.03431333298794925,
+          "reply": [
+            {
+              "revision": "d9dd1f54cd7848b4ccb3615b5743bfec6fde7b0990bd52d7ed335be479202627",
+              "question": "At Maple, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "09:28"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.0031962909997673705
+            },
+            {
+              "revision": "8c6a446d462374fef432a8a4ef9f6c0480565bebe83346da45f5c544038f3dfd",
+              "question": "At Maple, when does eligibility end in UTC? Answer HH:MM.",
+              "result": {
+                "value": "09:07"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 6.78750075167045e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "d9dd1f54cd7848b4ccb3615b5743bfec6fde7b0990bd52d7ed335be479202627",
+            "8c6a446d462374fef432a8a4ef9f6c0480565bebe83346da45f5c544038f3dfd",
+            "Can Maple accept a 09:37 UTC submission under this edition? Reply YES or NO."
+          ],
+          "wall_seconds": 0.03546654200181365,
+          "reply": [
+            {
+              "revision": "d9dd1f54cd7848b4ccb3615b5743bfec6fde7b0990bd52d7ed335be479202627",
+              "question": "Can Maple accept a 09:37 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.0037577500042971224
+            },
+            {
+              "revision": "8c6a446d462374fef432a8a4ef9f6c0480565bebe83346da45f5c544038f3dfd",
+              "question": "Can Maple accept a 09:37 UTC submission under this edition? Reply YES or NO.",
+              "result": {
+                "value": "NO"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 7.712500519119203e-05
+            }
+          ]
+        },
+        {
+          "args": [
+            "compare",
+            "d9dd1f54cd7848b4ccb3615b5743bfec6fde7b0990bd52d7ed335be479202627",
+            "8c6a446d462374fef432a8a4ef9f6c0480565bebe83346da45f5c544038f3dfd",
+            "When must Alder have its packet? Return HH:MM in UTC."
+          ],
+          "wall_seconds": 0.03442637500120327,
+          "reply": [
+            {
+              "revision": "d9dd1f54cd7848b4ccb3615b5743bfec6fde7b0990bd52d7ed335be479202627",
+              "question": "When must Alder have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "10:17"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 188,
+              "seconds": 0.003431084012845531
+            },
+            {
+              "revision": "8c6a446d462374fef432a8a4ef9f6c0480565bebe83346da45f5c544038f3dfd",
+              "question": "When must Alder have its packet? Return HH:MM in UTC.",
+              "result": {
+                "value": "10:17"
+              },
+              "status": "answered",
+              "source_open": false,
+              "artifact_bytes": 250,
+              "seconds": 6.758299423381686e-05
+            }
+          ]
+        }
+      ],
+      "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+      "answered": 6,
+      "unsupported": 0
+    }
+  ],
+  "complete": 32,
+  "correct": 192,
+  "artifact_bytes": 14122,
+  "command_seconds": 6.203428323060507,
+  "total_seconds": 6.747093957994366,
+  "scope": "Fresh process per ingest, revision and two-edition comparison. Three later questions per world. Source deleted before all queries. Total also includes driver, version verification and local file I/O.",
+  "installation": "843789456ecc42b3e527bcd55288570e7e2148aabf21e68d5ef04f400e381721"
+}

@@ -72,8 +72,9 @@ def compare(root, g):
     with mx.stream(mx.cpu):
         a, b = dense.batch(keys), compact.batch(keys)
         for k, v in a.items():
-            if isinstance(v, mx.array):
-                if not np.array_equal(np.asarray(v), np.asarray(b[k])):
+            if isinstance(v, (mx.array, np.ndarray)):
+                left, right = np.asarray(v), np.asarray(b[k])
+                if left.dtype != right.dtype or not np.array_equal(left, right):
                     raise ValueError(k)
             elif v != b[k]:
                 raise ValueError(k)

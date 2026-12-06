@@ -1,0 +1,264 @@
+{
+  "identity": {
+    "release": "5b31a58b9e5ed7816961870e65cd87ad2c2ff5bce03aeb01994f5a833050d2c2",
+    "wheel": "624fcd85c88646f700c4c9ef2deac5f47b9d7aedaa7badb128678d35f1d34129",
+    "enrollment": "52919bf8c8d1df0ece3944dbad9e170f624fdf007b43dd42ddc04772bb2a39b9"
+  },
+  "versions": [
+    {
+      "revision": "97de4c6524c4b3e88d25ade0704c95a75327feffe69a8664cd759fdca0382982",
+      "parent": null,
+      "artifact_bytes": 483,
+      "seconds": 0.0007622919947607443
+    },
+    {
+      "revision": "f66cdfa8e9dfb66ae89dcfa0b183c37906ef2a5d29a6d1063b993d003bd87cff",
+      "parent": "97de4c6524c4b3e88d25ade0704c95a75327feffe69a8664cd759fdca0382982",
+      "artifact_bytes": 545,
+      "seconds": 0.0008444160048384219
+    }
+  ],
+  "commands": [
+    {
+      "args": [
+        "ingest",
+        "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpeu_gd2oa/handoff.txt"
+      ],
+      "seconds": 0.02927333299885504
+    },
+    {
+      "args": [
+        "revise",
+        "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpeu_gd2oa/handoff.txt",
+        "--parent",
+        "97de4c6524c4b3e88d25ade0704c95a75327feffe69a8664cd759fdca0382982"
+      ],
+      "seconds": 0.02973912499146536
+    },
+    {
+      "args": [
+        "compare",
+        "97de4c6524c4b3e88d25ade0704c95a75327feffe69a8664cd759fdca0382982",
+        "f66cdfa8e9dfb66ae89dcfa0b183c37906ef2a5d29a6d1063b993d003bd87cff",
+        "What is the last on-time UTC receipt for Rowan? Return UTC HH:MM.",
+        "--reader",
+        "generalist-chat",
+        "--calculator",
+        "--max-tokens",
+        "384",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/operand-aligned-62213-1536.safetensors"
+      ],
+      "seconds": 1.927736375000677
+    },
+    {
+      "args": [
+        "compare",
+        "97de4c6524c4b3e88d25ade0704c95a75327feffe69a8664cd759fdca0382982",
+        "f66cdfa8e9dfb66ae89dcfa0b183c37906ef2a5d29a6d1063b993d003bd87cff",
+        "A packet for Rowan arrived at 16:30 UTC. Is it on time? Return YES or NO.",
+        "--reader",
+        "generalist-chat",
+        "--calculator",
+        "--max-tokens",
+        "384",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/operand-aligned-62213-1536.safetensors"
+      ],
+      "seconds": 1.8272335000074236
+    },
+    {
+      "args": [
+        "compare",
+        "97de4c6524c4b3e88d25ade0704c95a75327feffe69a8664cd759fdca0382982",
+        "f66cdfa8e9dfb66ae89dcfa0b183c37906ef2a5d29a6d1063b993d003bd87cff",
+        "Give the UTC cutoff for Kestrel as HH:MM.",
+        "--reader",
+        "generalist-chat",
+        "--calculator",
+        "--max-tokens",
+        "384",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/operand-aligned-62213-1536.safetensors"
+      ],
+      "seconds": 3.5405412079999223
+    }
+  ],
+  "replies": [
+    {
+      "gold": "16:20",
+      "reply": {
+        "release": "5b31a58b9e5ed7816961870e65cd87ad2c2ff5bce03aeb01994f5a833050d2c2",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "2027-02-11 04:04",
+        "protocol": "thinking",
+        "text": "</think>\n\n2027-02-11 04:04",
+        "finished": true,
+        "generated_tokens": 18,
+        "prompt_tokens": 185,
+        "load_seconds": 0.7158763330080546,
+        "service_seconds": 0.267550750009832,
+        "assistant_answer": "2027-02-11 04:04",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "2027-02-11 04:04"
+        },
+        "id": "97de4c6524c4b3e88d25ade0704c95a75327feffe69a8664cd759fdca0382982",
+        "revision": "97de4c6524c4b3e88d25ade0704c95a75327feffe69a8664cd759fdca0382982",
+        "question": "What is the last on-time UTC receipt for Rowan? Return UTC HH:MM.",
+        "source_open": true,
+        "artifact_bytes": 483,
+        "restore_seconds": 9.708400466479361e-05,
+        "status": "answered"
+      },
+      "correct": false
+    },
+    {
+      "gold": "16:30",
+      "reply": {
+        "release": "5b31a58b9e5ed7816961870e65cd87ad2c2ff5bce03aeb01994f5a833050d2c2",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "12:36",
+        "protocol": "thinking",
+        "text": "</think>\n\n12:36",
+        "finished": true,
+        "generated_tokens": 7,
+        "prompt_tokens": 185,
+        "load_seconds": 0.0,
+        "service_seconds": 0.14507745899027213,
+        "assistant_answer": "12:36",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "12:36"
+        },
+        "id": "f66cdfa8e9dfb66ae89dcfa0b183c37906ef2a5d29a6d1063b993d003bd87cff",
+        "revision": "f66cdfa8e9dfb66ae89dcfa0b183c37906ef2a5d29a6d1063b993d003bd87cff",
+        "question": "What is the last on-time UTC receipt for Rowan? Return UTC HH:MM.",
+        "source_open": true,
+        "artifact_bytes": 545,
+        "restore_seconds": 6.566698721144348e-05,
+        "status": "answered"
+      },
+      "correct": false
+    },
+    {
+      "gold": "NO",
+      "reply": {
+        "release": "5b31a58b9e5ed7816961870e65cd87ad2c2ff5bce03aeb01994f5a833050d2c2",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "NO",
+        "protocol": "thinking",
+        "text": "</think>\n\nNO",
+        "finished": true,
+        "generated_tokens": 3,
+        "prompt_tokens": 192,
+        "load_seconds": 0.7232100410037674,
+        "service_seconds": 0.1501394579972839,
+        "assistant_answer": "NO",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "NO"
+        },
+        "id": "97de4c6524c4b3e88d25ade0704c95a75327feffe69a8664cd759fdca0382982",
+        "revision": "97de4c6524c4b3e88d25ade0704c95a75327feffe69a8664cd759fdca0382982",
+        "question": "A packet for Rowan arrived at 16:30 UTC. Is it on time? Return YES or NO.",
+        "source_open": true,
+        "artifact_bytes": 483,
+        "restore_seconds": 0.00011720899783540517,
+        "status": "answered"
+      },
+      "correct": true
+    },
+    {
+      "gold": "YES",
+      "reply": {
+        "release": "5b31a58b9e5ed7816961870e65cd87ad2c2ff5bce03aeb01994f5a833050d2c2",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "NO",
+        "protocol": "thinking",
+        "text": "</think>\n\nNO",
+        "finished": true,
+        "generated_tokens": 3,
+        "prompt_tokens": 192,
+        "load_seconds": 0.0,
+        "service_seconds": 0.11465879100433085,
+        "assistant_answer": "NO",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "NO"
+        },
+        "id": "f66cdfa8e9dfb66ae89dcfa0b183c37906ef2a5d29a6d1063b993d003bd87cff",
+        "revision": "f66cdfa8e9dfb66ae89dcfa0b183c37906ef2a5d29a6d1063b993d003bd87cff",
+        "question": "A packet for Rowan arrived at 16:30 UTC. Is it on time? Return YES or NO.",
+        "source_open": true,
+        "artifact_bytes": 545,
+        "restore_seconds": 6.008300988469273e-05,
+        "status": "answered"
+      },
+      "correct": false
+    },
+    {
+      "gold": "11:02",
+      "reply": {
+        "release": "5b31a58b9e5ed7816961870e65cd87ad2c2ff5bce03aeb01994f5a833050d2c2",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "12:00",
+        "protocol": "thinking",
+        "text": "Okay, let's see. The user wants the UTC cutoff for Kestrel. The problem states that the cutoff is the opening time minus the preparation time. For Kestrel, the opening time is 12:36 Europe/Paris | UTC+01:00, and the preparation time is 34 min.\n\nSo, I need to subtract 34 minutes from 12:36. Let me do that calculation. 12:36 minus 34 minutes. Starting from the minutes, 36 minus 34 is 12, so that leaves 12:00. Wait, but since the opening time is 12:36 and I'm subtracting 34, the cutoff should be 12:00. Let me double-check. 12:36 minus 34 is indeed 12:00. So the cutoff is 12:00 UTC.\n</think>\n\n12:00",
+        "finished": true,
+        "generated_tokens": 211,
+        "prompt_tokens": 180,
+        "load_seconds": 0.7237263339920901,
+        "service_seconds": 1.827927667007316,
+        "assistant_answer": "12:00",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "12:00"
+        },
+        "id": "97de4c6524c4b3e88d25ade0704c95a75327feffe69a8664cd759fdca0382982",
+        "revision": "97de4c6524c4b3e88d25ade0704c95a75327feffe69a8664cd759fdca0382982",
+        "question": "Give the UTC cutoff for Kestrel as HH:MM.",
+        "source_open": true,
+        "artifact_bytes": 483,
+        "restore_seconds": 0.00010845900396816432,
+        "status": "answered"
+      },
+      "correct": false
+    },
+    {
+      "gold": "11:02",
+      "reply": {
+        "release": "5b31a58b9e5ed7816961870e65cd87ad2c2ff5bce03aeb01994f5a833050d2c2",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "12:36",
+        "protocol": "thinking",
+        "text": "</think>\n\n12:36",
+        "finished": true,
+        "generated_tokens": 7,
+        "prompt_tokens": 180,
+        "load_seconds": 0.0,
+        "service_seconds": 0.1485612919932464,
+        "assistant_answer": "12:36",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "12:36"
+        },
+        "id": "f66cdfa8e9dfb66ae89dcfa0b183c37906ef2a5d29a6d1063b993d003bd87cff",
+        "revision": "f66cdfa8e9dfb66ae89dcfa0b183c37906ef2a5d29a6d1063b993d003bd87cff",
+        "question": "Give the UTC cutoff for Kestrel as HH:MM.",
+        "source_open": true,
+        "artifact_bytes": 545,
+        "restore_seconds": 6.037500861566514e-05,
+        "status": "answered"
+      },
+      "correct": false
+    }
+  ],
+  "complete": false
+}

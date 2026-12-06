@@ -89,6 +89,16 @@ def installed_example(cli):
         "Who signed this card?",
     )
     expected = (("09:55", "10:10"), ("NO", "YES"), ("15:30", "15:30"), (None, None))
+    revised = original.replace("Edition 1.", "Edition 2.").replace("35 min.", "20 min.")
+    return {
+        "source": str(source),
+        "example_sha256": digest(source),
+        **installed_pair(cli, (original, revised), questions, expected),
+    }
+
+
+def installed_pair(cli, documents, questions, expected):
+    cli = cli.resolve()
     env = os.environ.copy()
     env.pop("PYTHONPATH", None)
     commands = []
@@ -130,11 +140,9 @@ def installed_example(cli):
             return reply
 
         path = tmp / "card.txt"
-        path.write_text(original)
+        path.write_text(documents[0])
         one = run("ingest", path.name, "--representation", "calendar")
-        path.write_text(
-            original.replace("Edition 1.", "Edition 2.").replace("35 min.", "20 min.")
-        )
+        path.write_text(documents[1])
         two = run("revise", path.name, "--parent", one["revision"])
         path.unlink()
         stored = []
@@ -163,13 +171,40 @@ def installed_example(cli):
                 ):
                     raise ValueError("Unexpected installed answer")
     return {
-        "source": str(source),
-        "example_sha256": digest(source),
         "states": stored,
         "commands": commands,
         "installed_package": module,
-        "answered": 6,
-        "unsupported": 2,
+        "answered": sum(v is not None for row in expected for v in row),
+        "unsupported": sum(v is None for row in expected for v in row),
+    }
+
+
+def installed_panel(cli):
+    cases = []
+    begin = time.perf_counter()
+    for w in read(WORLDS):
+        old, new = w["editions"]
+        if old["questions"] != new["questions"]:
+            raise ValueError("Expected identical later questions")
+        result = installed_pair(
+            cli,
+            (old["document"], new["document"]),
+            old["questions"],
+            list(zip(old["gold"], new["gold"], strict=True)),
+        )
+        cases.append({"world": w["id"], **result})
+    times = [c["wall_seconds"] for w in cases for c in w["commands"]]
+    return {
+        "worlds": digest(WORLDS),
+        "rows": cases,
+        "complete": len(cases),
+        "correct": sum(w["answered"] for w in cases),
+        "artifact_bytes": sum(
+            c["reply"]["artifact_bytes"] for w in cases for c in w["commands"][:2]
+        ),
+        "command_seconds": sum(times),
+        "total_seconds": time.perf_counter() - begin,
+        "scope": "Fresh process per ingest, revision and two-edition comparison. Three later questions per world. Source deleted before all queries. Total also includes driver, version verification and local file I/O.",
     }
 
 
@@ -177,8 +212,8 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="task", required=True)
     sub.add_parser("benchmark")
-    demo = sub.add_parser("demo")
-    demo.add_argument("--cli", type=Path, required=True)
+    for command in ("demo", "installed-panel"):
+        sub.add_parser(command).add_argument("--cli", type=Path, required=True)
     compile_cli = sub.add_parser("write")
     compile_cli.add_argument("document", type=Path)
     compile_cli.add_argument("folder", type=Path)
@@ -188,6 +223,8 @@ if __name__ == "__main__":
     a = cli.parse_args()
     if a.task == "benchmark":
         benchmark()
+    elif a.task == "installed-panel":
+        print(json.dumps(installed_panel(a.cli), indent=2))
     elif a.task == "demo":
         print(json.dumps(installed_example(a.cli), indent=2))
     elif a.task == "write":
