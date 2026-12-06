@@ -171,7 +171,8 @@ def results():
     from scripts.generalist_operand_costs import worker_costs
 
     native_rows = native(ARM, allow_partial=True)
-    matched = {s: native_rows[s + "/" + p] for s, p in PANELS.items()}
+    keys = [f"{split}/{protocol}" for split, protocol in PANELS.items()]
+    matched = {key: native_rows[key] for key in keys}
     complete = all(r["requests"] == r["planned"] for r in matched.values())
     result = {
         "registration": digest(PIN),
