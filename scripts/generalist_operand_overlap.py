@@ -3,6 +3,8 @@
 import argparse
 from collections import Counter
 
+import numpy as np
+
 from loopqwen.io import digest, read, save
 from scripts.generalist_calculator_results import PANEL
 from scripts.generalist_material import DATA, OUT
@@ -73,19 +75,16 @@ def sensitivity():
         a = flags(arm, LONG)
         # macro_interval resamples independent groups in strata of family and then
         # weights families equally. A company appearing in two years gets one vote.
-        keys = [(f, g) for f, g in groups]
-        values = [
+        values = np.array(
             [
-                sum(
-                    int(a[cases[i]["id"]][m]) - int(base[cases[i]["id"]][m])
-                    for i in groups[k]
-                )
-                / len(groups[k])
-                for m in ("exact", "content")
+                [
+                    int(a[r["id"]][m]) - int(base[r["id"]][m])
+                    for m in ("exact", "content")
+                ]
+                for r in cases
             ]
-            for k in keys
-        ]
-        estimates = macro_interval(values, keys)
+        )
+        estimates = macro_interval(values, groups)
         arms[arm] = dict(zip(("strict", "content"), estimates, strict=True))
     save(
         FOLDER / "lineage-sensitivity.json",
