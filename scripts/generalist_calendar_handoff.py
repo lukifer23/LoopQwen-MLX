@@ -232,7 +232,7 @@ def build():
     print(transitions, shortcut, flush=True)
 
 
-def analyze(arm):
+def available(arm):
     pin = read(PIN)
     if pin["worlds"] != digest(WORLDS) or pin["sha256"] != digest(PUBLIC):
         raise ValueError("Cohort changed")
@@ -249,10 +249,10 @@ def analyze(arm):
         )
     ]
     rs = [r for b in batches for r in b["rows"]]
-    if [r["id"] for r in rs] != list(gold) or any(
+    if [r["id"] for r in rs] != list(gold)[: len(rs)] or any(
         b["identity"]["cohort"] != digest(PUBLIC) for b in batches
     ):
-        raise ValueError("Incomplete transfer responses")
+        raise ValueError("Transfer prefix or cohort differs")
     decisions = {}
     results = []
     for r in rs:
@@ -269,8 +269,8 @@ def analyze(arm):
                 "capped": r["capped"],
             }
         )
-    complete = {s: all(v) for s, v in decisions.items()}
-    summary = {
+    complete = {s: all(v) for s, v in decisions.items() if len(v) == 6}
+    return {
         "enrollment": digest(PIN),
         "rows": results,
         "complete": complete,
@@ -278,13 +278,21 @@ def analyze(arm):
         "capped": sum(r["capped"] for r in results),
         "native_seconds": sum(b["batch_seconds"] for b in batches),
     }
+
+
+def analyze(arm):
+    summary = available(arm)
+    if len(summary["rows"]) != 192 or len(summary["complete"]) != 32:
+        raise ValueError("Incomplete transfer responses")
     if arm != "base":
-        summary["vs_base"] = paired(complete, read(DEST / "base.json")["complete"])
+        summary["vs_base"] = paired(
+            summary["complete"], read(DEST / "base.json")["complete"]
+        )
     save(DEST / (arm + ".json"), summary)
     print(
         arm,
         summary["correct"],
-        sum(complete.values()),
+        sum(summary["complete"].values()),
         summary["native_seconds"],
         flush=True,
     )

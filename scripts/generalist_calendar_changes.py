@@ -6,7 +6,14 @@ from collections import Counter, defaultdict
 import numpy as np
 
 from loopqwen.io import digest, read, save
-from scripts.generalist_calendar_handoff import DEST, PIN, READERS, WORLDS, minute
+from scripts.generalist_calendar_handoff import (
+    DEST,
+    PIN,
+    READERS,
+    WORLDS,
+    available,
+    minute,
+)
 from scripts.generalist_operand_demo import DEST as INSTALLED
 
 
@@ -60,13 +67,11 @@ def report():
     arms = {}
     for a in READERS:
         path = DEST / (a + ".json")
-        if not path.exists():
-            continue
-        d = read(path)
-        if d["enrollment"] != digest(PIN) or len(d["rows"]) != 192:
+        d = available(a)
+        if path.exists() and any(read(path)[k] != v for k, v in d.items()):
             raise ValueError(a)
         requests = {r["id"]: r for r in d["rows"]}
-        cases = [world_result(w, requests) for w in worlds]
+        cases = [world_result(w, requests) for w in worlds if w["id"] in d["complete"]]
         events = Counter()
         strata = defaultdict(Counter)
         for r in cases:
@@ -75,7 +80,11 @@ def report():
         if events["complete"] != sum(d["complete"].values()):
             raise ValueError(a)
         arms[a] = {
-            "raw_scores": digest(path),
+            "complete_score_file": digest(path) if path.exists() else None,
+            "observed_requests": len(requests),
+            "planned_requests": 192,
+            "observed_six_fork_worlds": len(cases),
+            "planned_worlds": len(worlds),
             "worlds": cases,
             "events": events,
             "transitions": strata,
