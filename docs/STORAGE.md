@@ -122,3 +122,5 @@ The first comparison stopped at a NumPy array truth-value check before retiremen
 .venv/bin/python -m scripts.v3_compact_published_features
 .venv/bin/python -m loopqwen.v3.feature_storage restore checkpoints/loopqwen-v3/features --destination outputs/restored-v3-features
 ```
+
+Five historical Phase 3 snapshot tensors and three Phase 4 JSON logs had byte-identical local sources. Replacing the output copies with independently writable APFS clones released **35,889,152 private bytes**. A fresh isolated Python process verified both SHA-256 values in each pair and opened every tensor header or JSON record. The output paths and modification times are preserved. [Files and allocation measurements](measurements/generalist/storage/legacy-snapshot-clones.json)
