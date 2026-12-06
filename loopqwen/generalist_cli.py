@@ -255,7 +255,7 @@ def replies(args, supplied_requests=None):
             "service_seconds": time.monotonic() - begin,
         }
         if checked:
-            reply["revision"] = revision
+            reply["answer_selection"] = revision
         if getattr(args, "calculator", False) or described or checked:
             from .generalist_calculator import deliver
 

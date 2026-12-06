@@ -93,6 +93,8 @@ def add_commands(parser):
             action="store_true",
             help="Execute the chat reader's completed calculate action against its generated operands",
         )
+        action.add_argument("--checked-retry", action="store_true",
+                            help="Sample and check a second reply to the stored edition with the same generalist reader")
         action.add_argument("--describe-calculator", action="store_true",
                             help="Describe private calculator execution to the chat reader")
         action.add_argument("--direct-answer", action="store_true",
@@ -362,6 +364,7 @@ def run(args):
         or getattr(args, "describe_calculator", False)
         or getattr(args, "direct_answer", False)
         or getattr(args, "instruct_4b", None) is not None
+        or getattr(args, "checked_retry", False)
         or getattr(args, "check_equation", False)
         or (
             getattr(args, "max_tokens", None) is not None
@@ -383,6 +386,7 @@ def run(args):
             args.check_equation,
             calculator=getattr(args, "calculator", False),
             describe_calculator=getattr(args, "describe_calculator", False),
+            checked_retry=getattr(args, "checked_retry", False),
             direct=getattr(args, "direct_answer", False),
             instruct_4b=getattr(args,"instruct_4b",None),
         )

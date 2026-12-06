@@ -84,6 +84,7 @@ def chat_revisions(
     *,
     calculator=False,
     describe_calculator=False,
+    checked_retry=False,
     direct=False,
     instruct_4b=None,
 ):
@@ -108,6 +109,7 @@ def chat_revisions(
         check_equation=check_equation,
         calculator=calculator,
         describe_calculator=describe_calculator,
+        checked_retry=checked_retry,
         direct_answer=direct,
         instruct_4b=instruct_4b,
     )
