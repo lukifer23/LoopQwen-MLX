@@ -116,13 +116,15 @@ def exposure(arm):
     }
 
 
-def flags(arm, protocol):
-    exact = read(OUT / "scores/development" / protocol / "batch-8" / (arm + ".json"))[
-        "rows"
-    ]
+def flags(arm, protocol, *, results=OUT):
+    exact = read(
+        results / "scores/development" / protocol / "batch-8" / (arm + ".json")
+    )["rows"]
     screen = {
         r["id"]: r["screen"]
-        for r in read(OUT / "content/development" / protocol / (arm + ".json"))["rows"]
+        for r in read(results / "content/development" / protocol / (arm + ".json"))[
+            "rows"
+        ]
     }
     if (
         len(exact) != 224

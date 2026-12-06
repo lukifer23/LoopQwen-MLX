@@ -8,6 +8,7 @@ from loopqwen.io import digest, read, save
 from scripts.generalist_calculator_results import FOLDER as EXHIBITS
 from scripts.generalist_material import DATA, OUT, ROOT
 from scripts.generalist_operand_campaign import LONG
+from scripts.generalist_operand_results import flags
 from scripts.generalist_portfolio_frontier import frontier
 from scripts.generalist_rehearsal_rebuild import scoring_tree
 from scripts.generalist_service_scale_fit import ARMS, FOLDER
@@ -89,18 +90,14 @@ def measure():
                     / (arm + ".json")
                 )
                 c = read(tree / OUT / "content/development" / LONG / (arm + ".json"))
-                content = {r["id"]: r["screen"] for r in c["rows"]}
-                if len(content) != 224 or content.keys() != {
-                    r["id"] for r in s["rows"]
-                }:
-                    raise ValueError(arm)
+                grades = flags(arm, LONG, results=tree / OUT)
                 passed = {
-                    r["id"]: {
-                        "strict": r["primary"],
-                        "content": content[r["id"]],
-                        "finished_content": content[r["id"]] and not r["capped"],
+                    key: {
+                        "strict": row["exact"],
+                        "content": row["content"],
+                        "finished_content": row["finished_content"],
                     }
-                    for r in s["rows"]
+                    for key, row in grades.items()
                 }
                 sources = [
                     *sorted((RAW / arm).glob("*.json")),
