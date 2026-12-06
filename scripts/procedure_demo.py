@@ -11,7 +11,7 @@ from scripts.procedure_transfer import git_world
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def main(binary):
+def main(binary, output=ROOT / "docs/measurements/procedure/installed-demo.json"):
     binary = Path(binary).resolve()
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -62,6 +62,7 @@ def main(binary):
         unsupported = run("ask", revised["revision"], "When does the carrier depart?")
         if (
             [p["result"]["cap_cents"] for p in paired["Ash"]] != [1470000, 1430000]
+            or [p["result"]["action"] for p in paired["Ash"]] != ["accept", "decline"]
             or [p["result"]["action"] for p in paired["Birch"]] != ["accept", "accept"]
             or own["result"]["margin_cents"] != 0
             or unsupported["status"] != "unsupported"
@@ -78,7 +79,7 @@ def main(binary):
                 raise ValueError("installed Git-parent answer differs")
             row["installed"] = receipt
         save(
-            ROOT / "docs/measurements/procedure/installed-demo.json",
+            output,
             dict(
                 signal_book=route,
                 first=first,
@@ -106,4 +107,5 @@ def main(binary):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--binary", type=Path, default=ROOT / ".venv/bin/loopqwen")
-    main(p.parse_args().binary)
+    p.add_argument("--output", type=Path, default=ROOT / "docs/measurements/procedure/installed-demo.json")
+    main(**vars(p.parse_args()))

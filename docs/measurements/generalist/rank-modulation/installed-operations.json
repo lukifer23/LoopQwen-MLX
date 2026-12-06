@@ -1,0 +1,456 @@
+{
+  "signal_book": {
+    "A": [
+      {
+        "revision": "da79c7a36b1db779d766af1c6dada513a5bb73ab21fe9febeda796c5ed692603",
+        "question": "Start at A. Apply bell then whistle. Where do you finish?",
+        "result": {
+          "value": "A",
+          "path": [
+            "A",
+            "C",
+            "A"
+          ],
+          "evidence": [
+            "On bell: A becomes C; B becomes A; C becomes D; D becomes B.",
+            "On whistle: D becomes D; A becomes B; B becomes C; C becomes A."
+          ]
+        },
+        "status": "answered",
+        "source_open": true,
+        "artifact_bytes": 304,
+        "seconds": 0.00026266698841936886
+      },
+      {
+        "revision": "df2449af199e03e0a1dcef4168e14f14f413c9dd8f5620e724049a087e141986",
+        "question": "Start at A. Apply bell then whistle. Where do you finish?",
+        "result": {
+          "value": "D",
+          "path": [
+            "A",
+            "D",
+            "D"
+          ],
+          "evidence": [
+            "On bell: A becomes D; B becomes A; C becomes C; D becomes B.",
+            "On whistle: D becomes D; A becomes B; B becomes C; C becomes A."
+          ]
+        },
+        "status": "answered",
+        "source_open": true,
+        "artifact_bytes": 428,
+        "seconds": 8.82500025909394e-05
+      }
+    ],
+    "B": [
+      {
+        "revision": "da79c7a36b1db779d766af1c6dada513a5bb73ab21fe9febeda796c5ed692603",
+        "question": "Start at B. Apply bell then whistle. Where do you finish?",
+        "result": {
+          "value": "B",
+          "path": [
+            "B",
+            "A",
+            "B"
+          ],
+          "evidence": [
+            "On bell: A becomes C; B becomes A; C becomes D; D becomes B.",
+            "On whistle: D becomes D; A becomes B; B becomes C; C becomes A."
+          ]
+        },
+        "status": "answered",
+        "source_open": true,
+        "artifact_bytes": 304,
+        "seconds": 0.0002564160095062107
+      },
+      {
+        "revision": "df2449af199e03e0a1dcef4168e14f14f413c9dd8f5620e724049a087e141986",
+        "question": "Start at B. Apply bell then whistle. Where do you finish?",
+        "result": {
+          "value": "B",
+          "path": [
+            "B",
+            "A",
+            "B"
+          ],
+          "evidence": [
+            "On bell: A becomes D; B becomes A; C becomes C; D becomes B.",
+            "On whistle: D becomes D; A becomes B; B becomes C; C becomes A."
+          ]
+        },
+        "status": "answered",
+        "source_open": true,
+        "artifact_bytes": 428,
+        "seconds": 7.97079992480576e-05
+      }
+    ]
+  },
+  "first": {
+    "revision": "634c0cda60f71118702a913414ef2d687e896fd726e15521695ba4622c36eaf1",
+    "parent": null,
+    "artifact_bytes": 520,
+    "seconds": 0.0012722920073429123
+  },
+  "revised": {
+    "revision": "cc78bd4788ac592ea3f354a1fcb80cf1a0129046038275c64cc35ee158113ae5",
+    "parent": "634c0cda60f71118702a913414ef2d687e896fd726e15521695ba4622c36eaf1",
+    "artifact_bytes": 633,
+    "seconds": 0.0012947080103913322
+  },
+  "paired": {
+    "Ash": [
+      {
+        "revision": "634c0cda60f71118702a913414ef2d687e896fd726e15521695ba4622c36eaf1",
+        "question": "Store Ash, offer 14,500 dollars",
+        "result": {
+          "cap_cents": 1470000,
+          "offer_cents": 1450000,
+          "action": "accept",
+          "margin_cents": 20000,
+          "clauses": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "operands_cents": [
+            1790000,
+            -160000,
+            -125000,
+            -35000
+          ],
+          "rationale": "The signed clauses total 1470000 cents. The offer is 1450000 cents.",
+          "evidence": [
+            "[A1] Store Ash expects 17,900 dollars in proceeds.",
+            "[A2] Store Ash requires 1,600 dollars for contribution.",
+            "[A3] Store Ash deducts 1,250 dollars for recon.",
+            "[A4] Store Ash deducts 350 dollars for fees."
+          ]
+        },
+        "status": "answered",
+        "source_open": true,
+        "artifact_bytes": 520,
+        "seconds": 0.00030529200739692897
+      },
+      {
+        "revision": "cc78bd4788ac592ea3f354a1fcb80cf1a0129046038275c64cc35ee158113ae5",
+        "question": "Store Ash, offer 14,500 dollars",
+        "result": {
+          "cap_cents": 1430000,
+          "offer_cents": 1450000,
+          "action": "decline",
+          "margin_cents": -20000,
+          "clauses": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5"
+          ],
+          "operands_cents": [
+            1790000,
+            -160000,
+            -125000,
+            -35000,
+            -40000
+          ],
+          "rationale": "The signed clauses total 1430000 cents. The offer is 1450000 cents.",
+          "evidence": [
+            "[A1] Store Ash expects 17,900 dollars in proceeds.",
+            "[A2] Store Ash requires 1,600 dollars for contribution.",
+            "[A3] Store Ash deducts 1,250 dollars for recon.",
+            "[A4] Store Ash deducts 350 dollars for fees.",
+            "[A5] Store Ash deducts 400 dollars for transport."
+          ]
+        },
+        "status": "answered",
+        "source_open": true,
+        "artifact_bytes": 633,
+        "seconds": 9.920800221152604e-05
+      }
+    ],
+    "Birch": [
+      {
+        "revision": "634c0cda60f71118702a913414ef2d687e896fd726e15521695ba4622c36eaf1",
+        "question": "Store Birch, offer 14,500 dollars",
+        "result": {
+          "cap_cents": 1470000,
+          "offer_cents": 1450000,
+          "action": "accept",
+          "margin_cents": 20000,
+          "clauses": [
+            "B1",
+            "B2",
+            "B3",
+            "B4"
+          ],
+          "operands_cents": [
+            1790000,
+            -160000,
+            -125000,
+            -35000
+          ],
+          "rationale": "The signed clauses total 1470000 cents. The offer is 1450000 cents.",
+          "evidence": [
+            "[B1] Store Birch expects 17,900 dollars in proceeds.",
+            "[B2] Store Birch requires 1,600 dollars for contribution.",
+            "[B3] Store Birch deducts 1,250 dollars for recon.",
+            "[B4] Store Birch deducts 350 dollars for fees."
+          ]
+        },
+        "status": "answered",
+        "source_open": true,
+        "artifact_bytes": 520,
+        "seconds": 0.0004125830018892884
+      },
+      {
+        "revision": "cc78bd4788ac592ea3f354a1fcb80cf1a0129046038275c64cc35ee158113ae5",
+        "question": "Store Birch, offer 14,500 dollars",
+        "result": {
+          "cap_cents": 1470000,
+          "offer_cents": 1450000,
+          "action": "accept",
+          "margin_cents": 20000,
+          "clauses": [
+            "B1",
+            "B2",
+            "B3",
+            "B4"
+          ],
+          "operands_cents": [
+            1790000,
+            -160000,
+            -125000,
+            -35000
+          ],
+          "rationale": "The signed clauses total 1470000 cents. The offer is 1450000 cents.",
+          "evidence": [
+            "[B1] Store Birch expects 17,900 dollars in proceeds.",
+            "[B2] Store Birch requires 1,600 dollars for contribution.",
+            "[B3] Store Birch deducts 1,250 dollars for recon.",
+            "[B4] Store Birch deducts 350 dollars for fees."
+          ]
+        },
+        "status": "answered",
+        "source_open": true,
+        "artifact_bytes": 633,
+        "seconds": 0.00010295800166204572
+      }
+    ]
+  },
+  "independent_offer": {
+    "revision": "cc78bd4788ac592ea3f354a1fcb80cf1a0129046038275c64cc35ee158113ae5",
+    "question": "Store Ash, offer 1430000 cents",
+    "result": {
+      "cap_cents": 1430000,
+      "offer_cents": 1430000,
+      "action": "accept",
+      "margin_cents": 0,
+      "clauses": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "operands_cents": [
+        1790000,
+        -160000,
+        -125000,
+        -35000,
+        -40000
+      ],
+      "rationale": "The signed clauses total 1430000 cents. The offer is 1430000 cents.",
+      "evidence": [
+        "[A1] Store Ash expects 17,900 dollars in proceeds.",
+        "[A2] Store Ash requires 1,600 dollars for contribution.",
+        "[A3] Store Ash deducts 1,250 dollars for recon.",
+        "[A4] Store Ash deducts 350 dollars for fees.",
+        "[A5] Store Ash deducts 400 dollars for transport."
+      ]
+    },
+    "status": "answered",
+    "source_open": true,
+    "artifact_bytes": 633,
+    "seconds": 0.00026516600337345153
+  },
+  "unsupported": {
+    "revision": "cc78bd4788ac592ea3f354a1fcb80cf1a0129046038275c64cc35ee158113ae5",
+    "question": "When does the carrier depart?",
+    "result": null,
+    "status": "unsupported",
+    "source_open": true,
+    "artifact_bytes": 633,
+    "seconds": 0.0002127499901689589
+  },
+  "git": {
+    "id": "git-77",
+    "files": [
+      "press.txt",
+      "oven.txt",
+      "crane.txt"
+    ],
+    "rows": [
+      {
+        "edition": 0,
+        "revision": "367abc140069e5799bdab23e40568e6693fae2cd",
+        "parents": [
+          "a224e06ace536e2a4628b492e1f7b6a523835037",
+          "38590db153e9ea9db3a78cd26fce33c8ea9947c8"
+        ],
+        "query": "367abc140069e5799bdab23e40568e6693fae2cd^1:press.txt",
+        "actual": "D",
+        "reference": "D",
+        "seconds": 0.007819332997314632,
+        "installed": {
+          "revision": "367abc140069e5799bdab23e40568e6693fae2cd",
+          "parent": "a224e06ace536e2a4628b492e1f7b6a523835037",
+          "rank": 1,
+          "path": "press.txt",
+          "content": "D\n",
+          "seconds": 0.014743541003554128
+        }
+      },
+      {
+        "edition": 0,
+        "revision": "367abc140069e5799bdab23e40568e6693fae2cd",
+        "parents": [
+          "a224e06ace536e2a4628b492e1f7b6a523835037",
+          "38590db153e9ea9db3a78cd26fce33c8ea9947c8"
+        ],
+        "query": "367abc140069e5799bdab23e40568e6693fae2cd^1:oven.txt",
+        "actual": "F",
+        "reference": "F",
+        "seconds": 0.0076169999956618994,
+        "installed": {
+          "revision": "367abc140069e5799bdab23e40568e6693fae2cd",
+          "parent": "a224e06ace536e2a4628b492e1f7b6a523835037",
+          "rank": 1,
+          "path": "oven.txt",
+          "content": "F\n",
+          "seconds": 0.019202499999664724
+        }
+      },
+      {
+        "edition": 0,
+        "revision": "367abc140069e5799bdab23e40568e6693fae2cd",
+        "parents": [
+          "a224e06ace536e2a4628b492e1f7b6a523835037",
+          "38590db153e9ea9db3a78cd26fce33c8ea9947c8"
+        ],
+        "query": "367abc140069e5799bdab23e40568e6693fae2cd^2:press.txt",
+        "actual": "B",
+        "reference": "B",
+        "seconds": 0.007286541993380524,
+        "installed": {
+          "revision": "367abc140069e5799bdab23e40568e6693fae2cd",
+          "parent": "38590db153e9ea9db3a78cd26fce33c8ea9947c8",
+          "rank": 2,
+          "path": "press.txt",
+          "content": "B\n",
+          "seconds": 0.015890666996710934
+        }
+      },
+      {
+        "edition": 0,
+        "revision": "367abc140069e5799bdab23e40568e6693fae2cd",
+        "parents": [
+          "a224e06ace536e2a4628b492e1f7b6a523835037",
+          "38590db153e9ea9db3a78cd26fce33c8ea9947c8"
+        ],
+        "query": "367abc140069e5799bdab23e40568e6693fae2cd^2:oven.txt",
+        "actual": "F",
+        "reference": "F",
+        "seconds": 0.007474458005162887,
+        "installed": {
+          "revision": "367abc140069e5799bdab23e40568e6693fae2cd",
+          "parent": "38590db153e9ea9db3a78cd26fce33c8ea9947c8",
+          "rank": 2,
+          "path": "oven.txt",
+          "content": "F\n",
+          "seconds": 0.01419579199864529
+        }
+      },
+      {
+        "edition": 1,
+        "revision": "13cf26a4d87e369cf674eeff03803b58cbaf38bc",
+        "parents": [
+          "38590db153e9ea9db3a78cd26fce33c8ea9947c8",
+          "a224e06ace536e2a4628b492e1f7b6a523835037"
+        ],
+        "query": "13cf26a4d87e369cf674eeff03803b58cbaf38bc^1:press.txt",
+        "actual": "B",
+        "reference": "B",
+        "seconds": 0.007177166000474244,
+        "installed": {
+          "revision": "13cf26a4d87e369cf674eeff03803b58cbaf38bc",
+          "parent": "38590db153e9ea9db3a78cd26fce33c8ea9947c8",
+          "rank": 1,
+          "path": "press.txt",
+          "content": "B\n",
+          "seconds": 0.015834457997698337
+        }
+      },
+      {
+        "edition": 1,
+        "revision": "13cf26a4d87e369cf674eeff03803b58cbaf38bc",
+        "parents": [
+          "38590db153e9ea9db3a78cd26fce33c8ea9947c8",
+          "a224e06ace536e2a4628b492e1f7b6a523835037"
+        ],
+        "query": "13cf26a4d87e369cf674eeff03803b58cbaf38bc^1:oven.txt",
+        "actual": "F",
+        "reference": "F",
+        "seconds": 0.007157540996558964,
+        "installed": {
+          "revision": "13cf26a4d87e369cf674eeff03803b58cbaf38bc",
+          "parent": "38590db153e9ea9db3a78cd26fce33c8ea9947c8",
+          "rank": 1,
+          "path": "oven.txt",
+          "content": "F\n",
+          "seconds": 0.016899541995371692
+        }
+      },
+      {
+        "edition": 1,
+        "revision": "13cf26a4d87e369cf674eeff03803b58cbaf38bc",
+        "parents": [
+          "38590db153e9ea9db3a78cd26fce33c8ea9947c8",
+          "a224e06ace536e2a4628b492e1f7b6a523835037"
+        ],
+        "query": "13cf26a4d87e369cf674eeff03803b58cbaf38bc^2:press.txt",
+        "actual": "D",
+        "reference": "D",
+        "seconds": 0.007333000001381151,
+        "installed": {
+          "revision": "13cf26a4d87e369cf674eeff03803b58cbaf38bc",
+          "parent": "a224e06ace536e2a4628b492e1f7b6a523835037",
+          "rank": 2,
+          "path": "press.txt",
+          "content": "D\n",
+          "seconds": 0.01640066600521095
+        }
+      },
+      {
+        "edition": 1,
+        "revision": "13cf26a4d87e369cf674eeff03803b58cbaf38bc",
+        "parents": [
+          "38590db153e9ea9db3a78cd26fce33c8ea9947c8",
+          "a224e06ace536e2a4628b492e1f7b6a523835037"
+        ],
+        "query": "13cf26a4d87e369cf674eeff03803b58cbaf38bc^2:oven.txt",
+        "actual": "F",
+        "reference": "F",
+        "seconds": 0.008010709003428929,
+        "installed": {
+          "revision": "13cf26a4d87e369cf674eeff03803b58cbaf38bc",
+          "parent": "a224e06ace536e2a4628b492e1f7b6a523835037",
+          "rank": 2,
+          "path": "oven.txt",
+          "content": "F\n",
+          "seconds": 0.017098166004871018
+        }
+      }
+    ]
+  }
+}
