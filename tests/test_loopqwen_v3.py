@@ -414,3 +414,41 @@ def test_recall_pairs_differ_only_in_the_queried_code():
         diffs = [i for i, (a, b) in enumerate(zip(p["a"], p["b"])) if a["code"] != b["code"]]
         assert diffs == [p["q"]]
         assert [u["name"] for u in p["a"]] == [u["name"] for u in p["b"]]
+
+
+def test_lossless_packed_cache_restores_original_generation(tmp_path):
+    import numpy as np
+    from loopqwen.io import digest
+    from loopqwen.v3 import feature_storage as storage
+    from loopqwen.v3 import features
+
+    root = tmp_path / "live"
+    _write(root, ["a", "b"])
+    before = features.Cache(root, verify_digest=True)
+    directory = before.directory
+    hashes = {p.name: digest(p) for p in directory.iterdir() if p.is_file()}
+    expected = [np.asarray(x) for x in before.batch(["b", "a"]).values() if hasattr(x, "shape")]
+    storage.pack(root, retire=True)
+    packed = features.Cache(root, verify_digest=True)
+    assert all(not (directory / name).exists() for name in storage.NAMES)
+    observed = [np.asarray(x) for x in packed.batch(["b", "a"]).values() if hasattr(x, "shape")]
+    assert expected and all(np.array_equal(x, y) for x, y in zip(expected, observed, strict=True))
+    other = tmp_path / "restored"
+    target = storage.restore(root, other)
+    assert hashes == {p.name: digest(p) for p in target.iterdir() if p.is_file()}
+    assert (root/"CURRENT.json").read_bytes() == (other/"CURRENT.json").read_bytes()
+    assert len(features.Cache(other, verify_digest=True)) == 2
+    storage.restore(root, None)
+    assert all(digest(directory / k) == v for k, v in hashes.items())
+
+
+def test_nonzero_low_bits_are_never_discarded(tmp_path):
+    import numpy as np
+    from loopqwen.io import digest
+    from loopqwen.v3.feature_storage import CacheError, convert
+
+    raw, packed = tmp_path / "raw", tmp_path / "high"
+    raw.write_bytes(np.array([0x3f800001], dtype="<u4").tobytes())
+    with pytest.raises(CacheError, match="Nonzero low bits"):
+        convert(raw, packed, {"bytes": 4, "sha256": digest(raw)}, True)
+    assert not packed.exists()

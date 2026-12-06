@@ -31,6 +31,7 @@ from loopqwen.hardware import require_metal
 from loopqwen.io import read, save
 from loopqwen.ordinary_model import ordinary
 from loopqwen.worker import acquire
+from loopqwen.v3.feature_storage import CacheError, NAMES, Payload
 
 BASE = Path("exports/standalone-middle-576/base")
 MAX_PROMPT = 768
@@ -117,10 +118,6 @@ def _sha256(path, block=1 << 24):
         while chunk := handle.read(block):
             h.update(chunk)
     return h.hexdigest()
-
-
-class CacheError(RuntimeError):
-    pass
 
 
 class Writer:
@@ -254,32 +251,6 @@ class Writer:
         return manifest
 
 
-class _Unbuffered:
-    """Slice-able float32 rows read straight from disk, bypassing the buffer cache."""
-
-    def __init__(self, path, hidden):
-        import fcntl
-        import os
-
-        self.fd = os.open(path, os.O_RDONLY)
-        try:
-            fcntl.fcntl(self.fd, fcntl.F_NOCACHE, 1)
-        except OSError:
-            pass
-        self.hidden = hidden
-
-    def __getitem__(self, span):
-        import os
-
-        rows = span.stop - span.start
-        if rows <= 0:
-            return np.zeros((0, self.hidden), np.float32)
-        raw = os.pread(self.fd, rows * self.hidden * 4, span.start * self.hidden * 4)
-        if len(raw) != rows * self.hidden * 4:
-            raise CacheError("short read from a published feature payload")
-        return np.frombuffer(raw, dtype=np.float32).reshape(rows, self.hidden)
-
-
 class Cache:
     """Read-only access to a published feature generation."""
 
@@ -299,6 +270,8 @@ class Cache:
             raise CacheError(f"stale or mismatched cache; differing identity fields: {diff}")
         body = read(self.directory / "index.json")
         for name, info in manifest["files"].items():
+            if name in NAMES:
+                continue
             path = self.directory / name
             if path.stat().st_size != info["bytes"]:
                 raise CacheError(f"{name} size changed since publication")
@@ -312,8 +285,8 @@ class Cache:
             raise CacheError("duplicate keys in a published index")
         # Rows are read with pread under F_NOCACHE: a multi-GB read-only payload must not
         # grow the unified buffer cache and push the machine into memory pressure.
-        self.evidence = _Unbuffered(self.directory / "evidence.npy", self.hidden)
-        self.targets = _Unbuffered(self.directory / "targets.npy", self.hidden)
+        self.evidence = Payload(self.directory / "evidence.npy", self.hidden, manifest["files"]["evidence.npy"], verify_digest)
+        self.targets = Payload(self.directory / "targets.npy", self.hidden, manifest["files"]["targets.npy"], verify_digest)
         self.meta = {k: v for k, v in body.items() if k != "rows"}
 
     def __len__(self):
