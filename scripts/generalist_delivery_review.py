@@ -18,9 +18,10 @@ NEW = ROOT / "grounded-delivery-review.json"
 def suite(rehearsal, scale=False, modulation=False):
     if modulation:
         from scripts.generalist_modulation_fit import ARMS, DESIGN as design, DEST
+        from scripts.generalist_service_precision import ARM as quantized_base
         from scripts.generalist_service_scale_fit import PARENT
 
-        return (("base", PARENT, *ARMS), ("thinking-long-calculator",), DEST,
+        return (("base", PARENT, *ARMS, quantized_base), ("thinking-long-calculator",), DEST,
                 design, ROOT / "modulation-writing.json")
     if scale:
         from scripts.generalist_service_scale_fit import ARMS, FOLDER, PARENT
