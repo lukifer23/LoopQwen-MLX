@@ -66,5 +66,44 @@
     }
   },
   "private_bytes_released": 35889152,
-  "scope": "Verified independent APFS clones of old output snapshots and exported state logs. Only output paths were replaced. File contents, modification times and original training checkpoints were preserved. Fresh isolated Python reopened every tensor header or JSON record and verified both files."
+  "scope": "Verified independent APFS clones of old output snapshots and exported state logs. Only output paths were replaced. File contents, modification times and original training checkpoints were preserved. Fresh isolated Python reopened every tensor header or JSON record and verified both files.",
+  "protected_a12_after_cleanup": {
+    "pause": "bac9ee44cc183f8f05788656547c877a8a1a91cc2314982394ad853051548d97",
+    "portable": {
+      "mixed": {
+        "step": 1750,
+        "sha256": "bbdc26cc8b404cc22276ef6c96a05e3d17fe24541e99322e24d1e35245c17443"
+      },
+      "twin": {
+        "step": 1750,
+        "sha256": "5b4f46e579d5f7b257a9144fd494f9271acf3e56f2ff26ebee69c431166a1845"
+      }
+    },
+    "optimizer": {
+      "a12/mixed": [
+        {
+          "step": 1850,
+          "manifest": "a62d3c860db73746a2baac9aeb00c683037c134749229bcae08c81aa3b735710",
+          "verified_files": 4
+        },
+        {
+          "step": 1800,
+          "manifest": "d37f05442e86a10c5d41508b7beff3c39d219000972a18040666abb3b942dd2e",
+          "verified_files": 4
+        }
+      ],
+      "a12/twin": [
+        {
+          "step": 1750,
+          "manifest": "28e5c1fd116db58d5b9f358e81ea8c76adaf4e8432e8153eb2518e9b6d3d313d",
+          "verified_files": 4
+        },
+        {
+          "step": 1700,
+          "manifest": "a484941684bef74504e01283d1cd425ecb8a95f9e160274e850317114835d73d",
+          "verified_files": 4
+        }
+      ]
+    }
+  }
 }
