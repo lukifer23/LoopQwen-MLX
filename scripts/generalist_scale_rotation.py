@@ -1,5 +1,6 @@
 """Audit scaled checkpoint rotation against the store journal, index and live files."""
 
+import argparse
 import json
 import sqlite3
 from collections import defaultdict
@@ -10,10 +11,10 @@ from scripts.generalist_fit import STORE
 from scripts.generalist_service_scale_fit import ARMS, FOLDER, OUT
 
 
-def audit(arm, events, db):
+def audit(arm, events, db, folder=FOLDER):
     tag = arm.removesuffix("-q8")
     proof = OUT / "verified-resume" / (tag + ".json")
-    fit = read(FOLDER / (arm + "-fit.json"))
+    fit = read(folder / (arm + "-fit.json"))
     verified = read(proof)
     lineage = verified["lineage"]
     reason = "retained rotation in " + lineage
@@ -47,7 +48,7 @@ def audit(arm, events, db):
     ):
         raise ValueError(("Incomplete generation rotation", arm))
     for key, hashes in removals.items():
-        pack = FOLDER / "fit" / f"{lineage.split('/')[-1]}-{published[key]}.json"
+        pack = folder / "fit" / f"{lineage.split('/')[-1]}-{published[key]}.json"
         if read(pack)["manifest"] != key:
             raise ValueError(("Training receipt changed", pack))
         for sha in hashes:
@@ -71,19 +72,25 @@ def audit(arm, events, db):
     }
 
 
-def report():
+def report(modulation=False):
+    arms, folder, prefix = ARMS, FOLDER, "generalist/scale-"
+    if modulation:
+        from scripts.generalist_modulation_fit import ARMS as MODULATED
+        from scripts.generalist_modulation_fit import DEST
+
+        arms, folder, prefix = MODULATED, DEST, "generalist/modulation-"
     with (STORE / "journal/events.jsonl").open() as f:
-        events = [json.loads(line) for line in f if "generalist/scale-" in line]
+        events = [json.loads(line) for line in f if prefix in line]
     with closing(sqlite3.connect(f"file:{STORE}/index.sqlite?mode=ro", uri=True)) as db:
         rows = {
-            arm: audit(arm, events, db)
-            for arm in ARMS
-            if (FOLDER / (arm + "-fit.json")).is_file()
+            arm: audit(arm, events, db, folder)
+            for arm in arms
+            if (folder / (arm + "-fit.json")).is_file()
         }
     if not rows:
         raise ValueError("No completed native fits")
     save(
-        FOLDER / "checkpoint-rotation.json",
+        folder / "checkpoint-rotation.json",
         {
             "arms": rows,
             "scope": "The journal supplies cumulative logical bytes rotated out. The index and live blob paths were checked for each removed tensor and sidecar. The retained total measures APFS private bytes for the published release, sidecar and latest two optimizer generations. Volume-wide free space includes other applications.",
@@ -99,4 +106,6 @@ def report():
 
 
 if __name__ == "__main__":
-    report()
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--modulation", action="store_true")
+    report(**vars(cli.parse_args()))
