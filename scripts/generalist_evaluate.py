@@ -553,6 +553,7 @@ if __name__ == "__main__":
             "delivery-pairs",
             "service-forks",
             "report-context",
+            "calendar-handoff",
             "publisher-service",
             "publisher-scalar-service",
             "publisher-calculator-contract",
