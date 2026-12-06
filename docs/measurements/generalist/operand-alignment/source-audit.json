@@ -1,0 +1,77 @@
+{
+  "fit": "7fcd34f0af9066e5f8d09d3819c6234a575c488f9010860574a3e4736d557a2e",
+  "public_panels": {
+    "development": {
+      "source": "04b599672b39ea1c9546687f377d1c468b4840fc3e84d5f77014515dd0b4d62b",
+      "requests": 224,
+      "identical_fit_prompt_ids": 0
+    },
+    "calendar-handoff": {
+      "source": "400e58f29d2e4573017533ccbaf6612d0fe3e0a660a504692f457886b8492fe3",
+      "requests": 192,
+      "identical_fit_prompt_ids": 0
+    },
+    "calculator-exhibits": {
+      "source": "abb89b9edc0d4ab4a6e45abfd21f589c41378b98393f5dd6f2311c5ce41ba90b",
+      "requests": 256,
+      "identical_fit_prompt_ids": 0
+    },
+    "calculator-tatqa": {
+      "source": "836d86cbcb9968cd0d1b6b0e1407ff335e63dfaaec1d73e2aeafae2b1b25de00",
+      "requests": 208,
+      "identical_fit_prompt_ids": 0
+    },
+    "report-context": {
+      "source": "dc92dc8799482053d545641a40836e2bca6b0db8ba9089aa3733dc4175bde1a2",
+      "requests": 288,
+      "identical_fit_prompt_ids": 0
+    }
+  },
+  "finqa": {
+    "issuer": {
+      "training": 57,
+      "service": 64,
+      "overlap": []
+    },
+    "filing": {
+      "training": 128,
+      "service": 64,
+      "overlap": []
+    },
+    "page_request": {
+      "training": 128,
+      "service": 64,
+      "overlap": []
+    }
+  },
+  "sources_per_training_family": {
+    "checked-math": 9,
+    "checked-report": 7,
+    "edited-report": 128,
+    "everyday-conversations": 64,
+    "explained-science": 29,
+    "grounded-inference": 19,
+    "grounded-reading": 64,
+    "inference": 64,
+    "prose-rehearsal": 41,
+    "raw-book": 64,
+    "raw-technical": 5,
+    "report-arithmetic": 64,
+    "school-program": 256,
+    "stable-cell": 128,
+    "table-reasoning": 64,
+    "written-instructions": 64
+  },
+  "previous_exposure": "67c657e150f3831fdee876b9202536f0479581f22c38273630148087bb327bfc",
+  "retained_ordinary_requests": 208,
+  "retained_ordinary_lineages": {
+    "story-comprehension": 26,
+    "commonsense": 31,
+    "instruction-following": 32,
+    "grade-school-math": 31,
+    "science": 32,
+    "financial-reports": 22,
+    "deduction": 32
+  },
+  "scope": "Identical token sequences are checked against this continuation. Issuer intersections use the 128 training FinQA pages. The earlier encounter audit also checks chapter and issuer-year lineages. These checks do not enumerate pretraining exposure."
+}
