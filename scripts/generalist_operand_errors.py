@@ -79,7 +79,7 @@ def financial_disagreements():
     return result
 
 
-def diagnostic():
+def ordinary_equations(readers):
     dev = {r["source"]: r for r in read(PUBLIC)}
     source = {
         r["question"]: r["answer"] for r in lines(EXT / "gsm-test-official.jsonl")
@@ -91,7 +91,7 @@ def diagnostic():
     }
     reference = {k: linked(prompts[k], source[prompts[k]])["steps"] for k in dev}
     arms = {}
-    for arm in ("base", PARENT, *ARMS):
+    for arm in readers:
         root = OUT / "generation/development" / LONG / "batch-8" / arm
         raw = {
             r["id"]: r
@@ -144,6 +144,12 @@ def diagnostic():
             "rows": records,
         }
 
+    return arms
+
+
+def diagnostic():
+    dev = {r["source"]: r for r in read(PUBLIC)}
+    arms = ordinary_equations(("base", PARENT, *ARMS))
     rows = {
         "training": [r for r in read(TRAIN) if r.get("uses")],
         "development": list(dev.values()),
@@ -210,4 +216,32 @@ def diagnostic():
 
 
 if __name__ == "__main__":
-    diagnostic()
+    import argparse
+
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--scale", action="store_true")
+    if cli.parse_args().scale:
+        from scripts.generalist_service_scale_fit import (
+            ARMS as scaled,
+            FOLDER as folder,
+            PARENT as parent,
+        )
+
+        readers = [
+            "base",
+            parent,
+            *(a for a in scaled if (folder / (a + ".json")).exists()),
+        ]
+        results = ordinary_equations(readers)
+        save(
+            folder / "school-actions.json",
+            {
+                "reference_subset": digest(PUBLIC),
+                "arms": results,
+                "scope": "All 32 ordinary school questions and all 14 linked reference programs. Expanded canonical trees commute addition and multiplication. Equally valued literals cannot identify a specific mention. Algebraically distinct correct programs still receive final-answer credit.",
+            },
+        )
+        for a, v in results.items():
+            print(a, dict(v["reference_subset"]))
+    else:
+        diagnostic()
