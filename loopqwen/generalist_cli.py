@@ -57,7 +57,7 @@ def add_command(sub):
         "--bits",
         type=int,
         choices=[4, 8, 16],
-        help="Deployment precision (adapter default 4, Base default 16)",
+        help="Deployment precision (Base 16, rank-modulated adapters 8, other adapters 4)",
     )
     p.add_argument(
         "--single-visit",
@@ -142,7 +142,7 @@ def replies(args, supplied_requests=None):
         load_instruction_4b,
         load_instruction_q4,
     )
-    from .io import digest
+    from .io import digest, read
 
     if args.max_tokens < 1:
         raise ValueError("max-tokens must be positive")
@@ -159,6 +159,9 @@ def replies(args, supplied_requests=None):
     larger = getattr(args, "instruct_4b", None)
     direct = getattr(args, "direct_answer", False)
     bits = args.bits or (4 if trained or instruction or larger else 16)
+    if trained and args.bits is None:
+        if read(args.weights.with_suffix(".json")).get("parameterization") == "rank-modulation-v1":
+            bits = 8
     if instruction or larger:
         if bits != 4:
             raise ValueError("--instruct uses the evaluated four-bit checkpoint")
