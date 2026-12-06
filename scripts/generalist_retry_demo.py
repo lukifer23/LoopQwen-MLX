@@ -22,7 +22,7 @@ QUESTIONS = [
 ]
 
 
-def design():
+def design(destination=DEST, readers=READERS):
     original = SOURCE.read_text()
     amended = original.replace("edition one", "edition two").replace(
         "84 people", "88 people"
@@ -39,23 +39,24 @@ def design():
             ["YES" if v >= 66 else "NO" for v in caps],
             ["Cedar", "Cedar"],
         ],
-        "install": digest(DEST / "install.json"),
-        "readers": list(READERS),
+        "install": digest(destination / "install.json"),
+        "readers": list(readers),
         "cap": 128,
         "evaluation_worker_seconds": 90,
         "scope": "New manually authored work order, chosen after the first compact release on ordinary development. Saved raw text remains available inside each revision. Each source file is deleted before asking. The two presentations of each question are forks of different editions of one work order, a single independent source. Replay a separate ordinary greedy query to check the first attempt in the installed comparison. A response receives credit if it is finished and the trimmed final string matches, ignoring case.",
     }
 
 
-def run(arm, cli, replay=None):
+def run(arm, cli, replay=None, *, destination=DEST, readers=READERS, budget=None):
     from scripts.middle_depth_budget import worker
 
-    pin = read(STUDY / "enrollment.json")
-    if pin != design():
+    study = destination / "matinee"
+    pin = read(study / "enrollment.json")
+    if pin != design(destination, readers) or arm not in readers:
         raise ValueError("Changed installed demonstration")
     cli = cli.resolve()
     [wheel] = cli.parents[2].glob("*.whl")
-    if digest(wheel) != read(DEST / "install.json")["wheel"]:
+    if digest(wheel) != read(destination / "install.json")["wheel"]:
         raise ValueError("Different installed release")
     weights = (
         (RELEASE / (arm.removesuffix("-q8") + ".safetensors")).resolve()
@@ -63,15 +64,15 @@ def run(arm, cli, replay=None):
         else None
     )
     model = digest(weights) if weights else REVISION
-    target = STUDY / (arm + ".json") if replay is None else replay
+    target = study / (arm + ".json") if replay is None else replay
     if replay is not None and (
-        target.exists() or target.resolve().is_relative_to(DEST.resolve())
+        target.exists() or target.resolve().is_relative_to(destination.resolve())
     ):
         raise ValueError("Use a fresh replay transcript outside the archive")
     if target.is_file():
         receipt = read(target)
         if receipt["model"] != model or receipt["design"] != digest(
-            STUDY / "enrollment.json"
+            study / "enrollment.json"
         ):
             raise ValueError(target)
         return
@@ -79,8 +80,11 @@ def run(arm, cli, replay=None):
         worker(
             "eval",
             "installed-retry-" + arm,
-            root=STUDY,
-            budgets={"eval": pin["evaluation_worker_seconds"]},
+            root=destination if budget else study,
+            budgets=budget or {"eval": pin["evaluation_worker_seconds"]},
+            group_budget=("installed-matinee", pin["evaluation_worker_seconds"])
+            if budget
+            else None,
         )
         if replay is None
         else nullcontext()
@@ -132,7 +136,7 @@ def run(arm, cli, replay=None):
         save(
             target,
             {
-                "design": digest(STUDY / "enrollment.json"),
+                "design": digest(study / "enrollment.json"),
                 "model": model,
                 "versions": versions,
                 "plain_greedy": before,
@@ -157,11 +161,30 @@ def run(arm, cli, replay=None):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("phase", choices=("enroll", *READERS))
-    cli.add_argument("--cli", type=Path, default=INSTALL)
+    cli.add_argument("phase")
+    cli.add_argument("--cli", type=Path)
+    cli.add_argument("--modulation", action="store_true")
     cli.add_argument("--replay", type=Path)
     a = cli.parse_args()
+    destination, readers, executable, budget = DEST, READERS, INSTALL, None
+    if a.modulation:
+        from scripts.generalist_modulation_fit import ARMS as MODULATED
+        from scripts.generalist_modulation_fit import DEST as MODULATION
+        from scripts.generalist_modulation_fit import LIMITS
+
+        destination, readers, budget = MODULATION, MODULATED[:2], LIMITS
+        wheel = read(destination / "install.json")["wheel"]
+        executable = Path("outputs") / ("reader-" + wheel[:16]) / "env/bin/loopqwen"
     if a.phase == "enroll":
-        save(STUDY / "enrollment.json", design())
+        save(destination / "matinee/enrollment.json", design(destination, readers))
+    elif a.phase not in readers:
+        cli.error("Select one of the enrolled readers: " + ", ".join(readers))
     else:
-        run(a.phase, a.cli, a.replay)
+        run(
+            a.phase,
+            a.cli or executable,
+            a.replay,
+            destination=destination,
+            readers=readers,
+            budget=budget,
+        )
