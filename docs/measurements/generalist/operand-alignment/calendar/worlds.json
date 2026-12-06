@@ -1,0 +1,1090 @@
+[
+  {
+    "id": "handoff-00",
+    "target": "Indigo",
+    "control": "Juniper",
+    "receipt": "11:47",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-01-01. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 39 min.\nDesk Indigo | AMBER | opens 2027-01-01 06:46 America/Chicago | UTC-06:00 | preparation 15 min\nDesk Juniper | BLUE | opens 2027-01-01 14:00 Asia/Kolkata | UTC+05:30 | preparation 34 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Indigo? Return UTC HH:MM.",
+          "A packet for Indigo arrived at 11:47 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Juniper as HH:MM."
+        ],
+        "gold": [
+          "11:52",
+          "YES",
+          "07:56"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-01-01. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 16 min.\nDesk Indigo | AMBER | opens 2027-01-01 06:46 America/Chicago | UTC-06:00 | preparation 15 min\nDesk Juniper | BLUE | opens 2027-01-01 14:00 Asia/Kolkata | UTC+05:30 | preparation 34 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Indigo? Return UTC HH:MM.",
+          "A packet for Indigo arrived at 11:47 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Juniper as HH:MM."
+        ],
+        "gold": [
+          "12:15",
+          "YES",
+          "07:56"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-01",
+    "target": "Kestrel",
+    "control": "Indigo",
+    "receipt": "10:31",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-01-11. Edition 1.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 15 min.\nDesk Indigo | BLUE | opens 2027-01-11 09:53 America/Denver | UTC-07:00 | preparation 24 min\nDesk Kestrel | AMBER | opens 2027-01-11 12:12 Europe/Paris | UTC+01:00 | preparation 33 min",
+        "questions": [
+          "At Kestrel, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Kestrel accept a 10:31 UTC submission under this edition? Reply YES or NO.",
+          "When must Indigo have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "10:24",
+          "NO",
+          "16:29"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-01-11. Edition 2.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 31 min.\nDesk Indigo | BLUE | opens 2027-01-11 09:53 America/Denver | UTC-07:00 | preparation 24 min\nDesk Kestrel | AMBER | opens 2027-01-11 12:12 Europe/Paris | UTC+01:00 | preparation 33 min",
+        "questions": [
+          "At Kestrel, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Kestrel accept a 10:31 UTC submission under this edition? Reply YES or NO.",
+          "When must Indigo have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "10:08",
+          "NO",
+          "16:29"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-02",
+    "target": "Cedar",
+    "control": "Rowan",
+    "receipt": "11:27",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-01-21. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 17 min.\nDesk Cedar | AMBER | opens 2027-01-21 22:30 Australia/Adelaide | UTC+10:30 | preparation 16 min\nDesk Rowan | BLUE | opens 2027-01-21 11:26 America/Chicago | UTC-06:00 | preparation 23 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Cedar? Return UTC HH:MM.",
+          "A packet for Cedar arrived at 11:27 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Rowan as HH:MM."
+        ],
+        "gold": [
+          "11:27",
+          "YES",
+          "17:03"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-01-21. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 44 min.\nDesk Cedar | AMBER | opens 2027-01-21 22:30 Australia/Adelaide | UTC+10:30 | preparation 16 min\nDesk Rowan | BLUE | opens 2027-01-21 11:26 America/Chicago | UTC-06:00 | preparation 23 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Cedar? Return UTC HH:MM.",
+          "A packet for Cedar arrived at 11:27 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Rowan as HH:MM."
+        ],
+        "gold": [
+          "11:00",
+          "NO",
+          "17:03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-03",
+    "target": "Rowan",
+    "control": "Kestrel",
+    "receipt": "13:08",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-01-31. Edition 1.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 29 min.\nDesk Kestrel | BLUE | opens 2027-01-31 09:55 Europe/London | UTC+00:00 | preparation 17 min\nDesk Rowan | AMBER | opens 2027-01-31 15:46 Europe/Paris | UTC+01:00 | preparation 44 min",
+        "questions": [
+          "At Rowan, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Rowan accept a 13:08 UTC submission under this edition? Reply YES or NO.",
+          "When must Kestrel have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "13:33",
+          "YES",
+          "09:38"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-01-31. Edition 2.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 55 min.\nDesk Kestrel | BLUE | opens 2027-01-31 09:55 Europe/London | UTC+00:00 | preparation 17 min\nDesk Rowan | AMBER | opens 2027-01-31 15:46 Europe/Paris | UTC+01:00 | preparation 44 min",
+        "questions": [
+          "At Rowan, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Rowan accept a 13:08 UTC submission under this edition? Reply YES or NO.",
+          "When must Kestrel have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "13:07",
+          "NO",
+          "09:38"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-04",
+    "target": "Rowan",
+    "control": "Kestrel",
+    "receipt": "16:30",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-02-10. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 37 min.\nDesk Rowan | AMBER | opens 2027-02-11 04:04 Australia/Adelaide | UTC+10:30 | preparation 37 min\nDesk Kestrel | BLUE | opens 2027-02-10 12:36 Europe/Paris | UTC+01:00 | preparation 34 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Rowan? Return UTC HH:MM.",
+          "A packet for Rowan arrived at 16:30 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Kestrel as HH:MM."
+        ],
+        "gold": [
+          "16:20",
+          "NO",
+          "11:02"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-02-10. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 27 min.\nDesk Rowan | AMBER | opens 2027-02-11 04:04 Australia/Adelaide | UTC+10:30 | preparation 37 min\nDesk Kestrel | BLUE | opens 2027-02-10 12:36 Europe/Paris | UTC+01:00 | preparation 34 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Rowan? Return UTC HH:MM.",
+          "A packet for Rowan arrived at 16:30 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Kestrel as HH:MM."
+        ],
+        "gold": [
+          "16:30",
+          "YES",
+          "11:02"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-05",
+    "target": "Indigo",
+    "control": "Saffron",
+    "receipt": "06:58",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-02-20. Edition 1.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 20 min.\nDesk Saffron | BLUE | opens 2027-02-20 19:18 Asia/Kolkata | UTC+05:30 | preparation 29 min\nDesk Indigo | AMBER | opens 2027-02-20 07:58 Europe/London | UTC+00:00 | preparation 44 min",
+        "questions": [
+          "At Indigo, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Indigo accept a 06:58 UTC submission under this edition? Reply YES or NO.",
+          "When must Saffron have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "06:54",
+          "NO",
+          "13:19"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-02-20. Edition 2.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 50 min.\nDesk Saffron | BLUE | opens 2027-02-20 19:18 Asia/Kolkata | UTC+05:30 | preparation 29 min\nDesk Indigo | AMBER | opens 2027-02-20 07:58 Europe/London | UTC+00:00 | preparation 44 min",
+        "questions": [
+          "At Indigo, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Indigo accept a 06:58 UTC submission under this edition? Reply YES or NO.",
+          "When must Saffron have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "06:24",
+          "NO",
+          "13:19"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-06",
+    "target": "Olive",
+    "control": "Plover",
+    "receipt": "06:01",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-03-02. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 36 min.\nDesk Olive | AMBER | opens 2027-03-02 15:40 Asia/Tokyo | UTC+09:00 | preparation 36 min\nDesk Plover | BLUE | opens 2027-03-02 02:20 America/Toronto | UTC-05:00 | preparation 24 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Olive? Return UTC HH:MM.",
+          "A packet for Olive arrived at 06:01 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Plover as HH:MM."
+        ],
+        "gold": [
+          "05:28",
+          "NO",
+          "06:56"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-03-02. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 14 min.\nDesk Olive | AMBER | opens 2027-03-02 15:40 Asia/Tokyo | UTC+09:00 | preparation 36 min\nDesk Plover | BLUE | opens 2027-03-02 02:20 America/Toronto | UTC-05:00 | preparation 24 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Olive? Return UTC HH:MM.",
+          "A packet for Olive arrived at 06:01 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Plover as HH:MM."
+        ],
+        "gold": [
+          "05:50",
+          "NO",
+          "06:56"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-07",
+    "target": "Alder",
+    "control": "Indigo",
+    "receipt": "16:35",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-03-12. Edition 1.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 30 min.\nDesk Indigo | BLUE | opens 2027-03-12 00:47 America/Chicago | UTC-06:00 | preparation 38 min\nDesk Alder | AMBER | opens 2027-03-13 02:34 Asia/Tokyo | UTC+09:00 | preparation 13 min",
+        "questions": [
+          "At Alder, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Alder accept a 16:35 UTC submission under this edition? Reply YES or NO.",
+          "When must Indigo have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "16:51",
+          "YES",
+          "06:09"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-03-12. Edition 2.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 46 min.\nDesk Indigo | BLUE | opens 2027-03-12 00:47 America/Chicago | UTC-06:00 | preparation 38 min\nDesk Alder | AMBER | opens 2027-03-13 02:34 Asia/Tokyo | UTC+09:00 | preparation 13 min",
+        "questions": [
+          "At Alder, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Alder accept a 16:35 UTC submission under this edition? Reply YES or NO.",
+          "When must Indigo have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "16:35",
+          "YES",
+          "06:09"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-08",
+    "target": "Olive",
+    "control": "Rowan",
+    "receipt": "09:36",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-03-22. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 30 min.\nDesk Olive | AMBER | opens 2027-03-22 06:24 America/Toronto | UTC-04:00 | preparation 36 min\nDesk Rowan | BLUE | opens 2027-03-22 10:52 America/Denver | UTC-06:00 | preparation 41 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Olive? Return UTC HH:MM.",
+          "A packet for Olive arrived at 09:36 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Rowan as HH:MM."
+        ],
+        "gold": [
+          "09:18",
+          "NO",
+          "16:11"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-03-22. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 12 min.\nDesk Olive | AMBER | opens 2027-03-22 06:24 America/Toronto | UTC-04:00 | preparation 36 min\nDesk Rowan | BLUE | opens 2027-03-22 10:52 America/Denver | UTC-06:00 | preparation 41 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Olive? Return UTC HH:MM.",
+          "A packet for Olive arrived at 09:36 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Rowan as HH:MM."
+        ],
+        "gold": [
+          "09:36",
+          "YES",
+          "16:11"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-09",
+    "target": "Indigo",
+    "control": "Birch",
+    "receipt": "12:59",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-04-01. Edition 1.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 25 min.\nDesk Birch | BLUE | opens 2027-04-02 02:48 Australia/Adelaide | UTC+10:30 | preparation 33 min\nDesk Indigo | AMBER | opens 2027-04-01 19:22 Asia/Kolkata | UTC+05:30 | preparation 18 min",
+        "questions": [
+          "At Indigo, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Indigo accept a 12:59 UTC submission under this edition? Reply YES or NO.",
+          "When must Birch have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "13:09",
+          "YES",
+          "15:45"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-04-01. Edition 2.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 35 min.\nDesk Birch | BLUE | opens 2027-04-02 02:48 Australia/Adelaide | UTC+10:30 | preparation 33 min\nDesk Indigo | AMBER | opens 2027-04-01 19:22 Asia/Kolkata | UTC+05:30 | preparation 18 min",
+        "questions": [
+          "At Indigo, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Indigo accept a 12:59 UTC submission under this edition? Reply YES or NO.",
+          "When must Birch have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "12:59",
+          "YES",
+          "15:45"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-10",
+    "target": "Indigo",
+    "control": "Plover",
+    "receipt": "16:14",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-04-11. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 52 min.\nDesk Indigo | AMBER | opens 2027-04-11 18:29 Europe/London | UTC+01:00 | preparation 15 min\nDesk Plover | BLUE | opens 2027-04-11 08:20 America/Toronto | UTC-04:00 | preparation 20 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Indigo? Return UTC HH:MM.",
+          "A packet for Indigo arrived at 16:14 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Plover as HH:MM."
+        ],
+        "gold": [
+          "16:22",
+          "YES",
+          "12:00"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-04-11. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 25 min.\nDesk Indigo | AMBER | opens 2027-04-11 18:29 Europe/London | UTC+01:00 | preparation 15 min\nDesk Plover | BLUE | opens 2027-04-11 08:20 America/Toronto | UTC-04:00 | preparation 20 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Indigo? Return UTC HH:MM.",
+          "A packet for Indigo arrived at 16:14 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Plover as HH:MM."
+        ],
+        "gold": [
+          "16:49",
+          "YES",
+          "12:00"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-11",
+    "target": "Kestrel",
+    "control": "Indigo",
+    "receipt": "16:06",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-04-21. Edition 1.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 38 min.\nDesk Indigo | BLUE | opens 2027-04-21 09:36 America/Denver | UTC-06:00 | preparation 21 min\nDesk Kestrel | AMBER | opens 2027-04-21 19:23 Europe/Paris | UTC+02:00 | preparation 40 min",
+        "questions": [
+          "At Kestrel, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Kestrel accept a 16:06 UTC submission under this edition? Reply YES or NO.",
+          "When must Indigo have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "16:05",
+          "NO",
+          "15:15"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-04-21. Edition 2.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 24 min.\nDesk Indigo | BLUE | opens 2027-04-21 09:36 America/Denver | UTC-06:00 | preparation 21 min\nDesk Kestrel | AMBER | opens 2027-04-21 19:23 Europe/Paris | UTC+02:00 | preparation 40 min",
+        "questions": [
+          "At Kestrel, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Kestrel accept a 16:06 UTC submission under this edition? Reply YES or NO.",
+          "When must Indigo have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "16:19",
+          "YES",
+          "15:15"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-12",
+    "target": "Olive",
+    "control": "Kestrel",
+    "receipt": "07:19",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-05-01. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 39 min.\nDesk Olive | AMBER | opens 2027-05-01 01:52 America/Denver | UTC-06:00 | preparation 19 min\nDesk Kestrel | BLUE | opens 2027-05-02 02:49 Asia/Tokyo | UTC+09:00 | preparation 26 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Olive? Return UTC HH:MM.",
+          "A packet for Olive arrived at 07:19 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Kestrel as HH:MM."
+        ],
+        "gold": [
+          "06:54",
+          "NO",
+          "17:23"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-05-01. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 21 min.\nDesk Olive | AMBER | opens 2027-05-01 01:52 America/Denver | UTC-06:00 | preparation 19 min\nDesk Kestrel | BLUE | opens 2027-05-02 02:49 Asia/Tokyo | UTC+09:00 | preparation 26 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Olive? Return UTC HH:MM.",
+          "A packet for Olive arrived at 07:19 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Kestrel as HH:MM."
+        ],
+        "gold": [
+          "07:12",
+          "NO",
+          "17:23"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-13",
+    "target": "Alder",
+    "control": "Birch",
+    "receipt": "15:15",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-05-11. Edition 1.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 28 min.\nDesk Birch | BLUE | opens 2027-05-11 05:14 America/Chicago | UTC-05:00 | preparation 42 min\nDesk Alder | AMBER | opens 2027-05-12 01:26 Asia/Tokyo | UTC+09:00 | preparation 33 min",
+        "questions": [
+          "At Alder, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Alder accept a 15:15 UTC submission under this edition? Reply YES or NO.",
+          "When must Birch have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "15:25",
+          "YES",
+          "09:32"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-05-11. Edition 2.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 39 min.\nDesk Birch | BLUE | opens 2027-05-11 05:14 America/Chicago | UTC-05:00 | preparation 42 min\nDesk Alder | AMBER | opens 2027-05-12 01:26 Asia/Tokyo | UTC+09:00 | preparation 33 min",
+        "questions": [
+          "At Alder, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Alder accept a 15:15 UTC submission under this edition? Reply YES or NO.",
+          "When must Birch have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "15:14",
+          "NO",
+          "09:32"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-14",
+    "target": "Juniper",
+    "control": "Larch",
+    "receipt": "10:51",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-05-21. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 38 min.\nDesk Juniper | AMBER | opens 2027-05-21 12:43 Europe/London | UTC+01:00 | preparation 35 min\nDesk Larch | BLUE | opens 2027-05-21 16:28 Europe/Paris | UTC+02:00 | preparation 46 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Juniper? Return UTC HH:MM.",
+          "A packet for Juniper arrived at 10:51 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Larch as HH:MM."
+        ],
+        "gold": [
+          "10:30",
+          "NO",
+          "13:42"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-05-21. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 17 min.\nDesk Juniper | AMBER | opens 2027-05-21 12:43 Europe/London | UTC+01:00 | preparation 35 min\nDesk Larch | BLUE | opens 2027-05-21 16:28 Europe/Paris | UTC+02:00 | preparation 46 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Juniper? Return UTC HH:MM.",
+          "A packet for Juniper arrived at 10:51 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Larch as HH:MM."
+        ],
+        "gold": [
+          "10:51",
+          "YES",
+          "13:42"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-15",
+    "target": "Kestrel",
+    "control": "Juniper",
+    "receipt": "10:48",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-05-31. Edition 1.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 30 min.\nDesk Juniper | BLUE | opens 2027-05-31 09:34 Europe/London | UTC+01:00 | preparation 35 min\nDesk Kestrel | AMBER | opens 2027-05-31 20:36 Asia/Tokyo | UTC+09:00 | preparation 19 min",
+        "questions": [
+          "At Kestrel, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Kestrel accept a 10:48 UTC submission under this edition? Reply YES or NO.",
+          "When must Juniper have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "10:47",
+          "NO",
+          "07:59"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-05-31. Edition 2.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 20 min.\nDesk Juniper | BLUE | opens 2027-05-31 09:34 Europe/London | UTC+01:00 | preparation 35 min\nDesk Kestrel | AMBER | opens 2027-05-31 20:36 Asia/Tokyo | UTC+09:00 | preparation 19 min",
+        "questions": [
+          "At Kestrel, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Kestrel accept a 10:48 UTC submission under this edition? Reply YES or NO.",
+          "When must Juniper have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "10:57",
+          "YES",
+          "07:59"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-16",
+    "target": "Saffron",
+    "control": "Larch",
+    "receipt": "08:03",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-06-10. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 52 min.\nDesk Saffron | AMBER | opens 2027-06-10 11:37 Europe/Paris | UTC+02:00 | preparation 41 min\nDesk Larch | BLUE | opens 2027-06-10 06:03 America/Chicago | UTC-05:00 | preparation 25 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM.",
+          "A packet for Saffron arrived at 08:03 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Larch as HH:MM."
+        ],
+        "gold": [
+          "08:04",
+          "YES",
+          "10:38"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-06-10. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 27 min.\nDesk Saffron | AMBER | opens 2027-06-10 11:37 Europe/Paris | UTC+02:00 | preparation 41 min\nDesk Larch | BLUE | opens 2027-06-10 06:03 America/Chicago | UTC-05:00 | preparation 25 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM.",
+          "A packet for Saffron arrived at 08:03 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Larch as HH:MM."
+        ],
+        "gold": [
+          "08:29",
+          "YES",
+          "10:38"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-17",
+    "target": "Kestrel",
+    "control": "Maple",
+    "receipt": "12:21",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-06-20. Edition 1.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 27 min.\nDesk Maple | BLUE | opens 2027-06-20 16:40 Asia/Tokyo | UTC+09:00 | preparation 36 min\nDesk Kestrel | AMBER | opens 2027-06-20 14:49 Europe/London | UTC+01:00 | preparation 34 min",
+        "questions": [
+          "At Kestrel, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Kestrel accept a 12:21 UTC submission under this edition? Reply YES or NO.",
+          "When must Maple have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "12:48",
+          "YES",
+          "07:04"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-06-20. Edition 2.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 55 min.\nDesk Maple | BLUE | opens 2027-06-20 16:40 Asia/Tokyo | UTC+09:00 | preparation 36 min\nDesk Kestrel | AMBER | opens 2027-06-20 14:49 Europe/London | UTC+01:00 | preparation 34 min",
+        "questions": [
+          "At Kestrel, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Kestrel accept a 12:21 UTC submission under this edition? Reply YES or NO.",
+          "When must Maple have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "12:20",
+          "NO",
+          "07:04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-18",
+    "target": "Indigo",
+    "control": "Rowan",
+    "receipt": "09:32",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-06-30. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 21 min.\nDesk Indigo | AMBER | opens 2027-06-30 19:46 Australia/Adelaide | UTC+09:30 | preparation 23 min\nDesk Rowan | BLUE | opens 2027-06-30 16:44 Europe/London | UTC+01:00 | preparation 21 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Indigo? Return UTC HH:MM.",
+          "A packet for Indigo arrived at 09:32 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Rowan as HH:MM."
+        ],
+        "gold": [
+          "09:32",
+          "YES",
+          "15:23"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-06-30. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 40 min.\nDesk Indigo | AMBER | opens 2027-06-30 19:46 Australia/Adelaide | UTC+09:30 | preparation 23 min\nDesk Rowan | BLUE | opens 2027-06-30 16:44 Europe/London | UTC+01:00 | preparation 21 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Indigo? Return UTC HH:MM.",
+          "A packet for Indigo arrived at 09:32 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Rowan as HH:MM."
+        ],
+        "gold": [
+          "09:13",
+          "NO",
+          "15:23"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-19",
+    "target": "Indigo",
+    "control": "Alder",
+    "receipt": "09:01",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-07-10. Edition 1.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 29 min.\nDesk Alder | BLUE | opens 2027-07-10 13:41 Asia/Kolkata | UTC+05:30 | preparation 46 min\nDesk Indigo | AMBER | opens 2027-07-10 06:37 America/Toronto | UTC-04:00 | preparation 44 min",
+        "questions": [
+          "At Indigo, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Indigo accept a 09:01 UTC submission under this edition? Reply YES or NO.",
+          "When must Alder have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "09:24",
+          "YES",
+          "07:25"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-07-10. Edition 2.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 53 min.\nDesk Alder | BLUE | opens 2027-07-10 13:41 Asia/Kolkata | UTC+05:30 | preparation 46 min\nDesk Indigo | AMBER | opens 2027-07-10 06:37 America/Toronto | UTC-04:00 | preparation 44 min",
+        "questions": [
+          "At Indigo, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Indigo accept a 09:01 UTC submission under this edition? Reply YES or NO.",
+          "When must Alder have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "09:00",
+          "NO",
+          "07:25"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-20",
+    "target": "Cedar",
+    "control": "Olive",
+    "receipt": "17:13",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-07-20. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 24 min.\nDesk Cedar | AMBER | opens 2027-07-20 23:19 Asia/Kolkata | UTC+05:30 | preparation 23 min\nDesk Olive | BLUE | opens 2027-07-20 22:29 Australia/Adelaide | UTC+09:30 | preparation 45 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Cedar? Return UTC HH:MM.",
+          "A packet for Cedar arrived at 17:13 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Olive as HH:MM."
+        ],
+        "gold": [
+          "17:02",
+          "NO",
+          "12:14"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-07-20. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 13 min.\nDesk Cedar | AMBER | opens 2027-07-20 23:19 Asia/Kolkata | UTC+05:30 | preparation 23 min\nDesk Olive | BLUE | opens 2027-07-20 22:29 Australia/Adelaide | UTC+09:30 | preparation 45 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Cedar? Return UTC HH:MM.",
+          "A packet for Cedar arrived at 17:13 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Olive as HH:MM."
+        ],
+        "gold": [
+          "17:13",
+          "YES",
+          "12:14"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-21",
+    "target": "Plover",
+    "control": "Olive",
+    "receipt": "15:51",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-07-30. Edition 1.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 23 min.\nDesk Olive | BLUE | opens 2027-07-30 18:28 Australia/Adelaide | UTC+09:30 | preparation 41 min\nDesk Plover | AMBER | opens 2027-07-30 18:30 Europe/Paris | UTC+02:00 | preparation 17 min",
+        "questions": [
+          "At Plover, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Plover accept a 15:51 UTC submission under this edition? Reply YES or NO.",
+          "When must Olive have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "15:50",
+          "NO",
+          "08:17"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-07-30. Edition 2.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 50 min.\nDesk Olive | BLUE | opens 2027-07-30 18:28 Australia/Adelaide | UTC+09:30 | preparation 41 min\nDesk Plover | AMBER | opens 2027-07-30 18:30 Europe/Paris | UTC+02:00 | preparation 17 min",
+        "questions": [
+          "At Plover, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Plover accept a 15:51 UTC submission under this edition? Reply YES or NO.",
+          "When must Olive have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "15:23",
+          "NO",
+          "08:17"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-22",
+    "target": "Saffron",
+    "control": "Indigo",
+    "receipt": "13:24",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-08-09. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 42 min.\nDesk Saffron | AMBER | opens 2027-08-09 23:26 Asia/Tokyo | UTC+09:00 | preparation 35 min\nDesk Indigo | BLUE | opens 2027-08-09 10:40 America/Denver | UTC-06:00 | preparation 39 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM.",
+          "A packet for Saffron arrived at 13:24 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Indigo as HH:MM."
+        ],
+        "gold": [
+          "13:09",
+          "NO",
+          "16:01"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-08-09. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 27 min.\nDesk Saffron | AMBER | opens 2027-08-09 23:26 Asia/Tokyo | UTC+09:00 | preparation 35 min\nDesk Indigo | BLUE | opens 2027-08-09 10:40 America/Denver | UTC-06:00 | preparation 39 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM.",
+          "A packet for Saffron arrived at 13:24 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Indigo as HH:MM."
+        ],
+        "gold": [
+          "13:24",
+          "YES",
+          "16:01"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-23",
+    "target": "Saffron",
+    "control": "Larch",
+    "receipt": "10:55",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-08-19. Edition 1.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 20 min.\nDesk Larch | BLUE | opens 2027-08-19 02:46 America/Toronto | UTC-04:00 | preparation 43 min\nDesk Saffron | AMBER | opens 2027-08-19 12:47 Europe/London | UTC+01:00 | preparation 18 min",
+        "questions": [
+          "At Saffron, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Saffron accept a 10:55 UTC submission under this edition? Reply YES or NO.",
+          "When must Larch have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "11:09",
+          "YES",
+          "06:03"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-08-19. Edition 2.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 34 min.\nDesk Larch | BLUE | opens 2027-08-19 02:46 America/Toronto | UTC-04:00 | preparation 43 min\nDesk Saffron | AMBER | opens 2027-08-19 12:47 Europe/London | UTC+01:00 | preparation 18 min",
+        "questions": [
+          "At Saffron, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Saffron accept a 10:55 UTC submission under this edition? Reply YES or NO.",
+          "When must Larch have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "10:55",
+          "YES",
+          "06:03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-24",
+    "target": "Saffron",
+    "control": "Alder",
+    "receipt": "09:37",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-08-29. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 41 min.\nDesk Saffron | AMBER | opens 2027-08-29 12:29 Europe/Paris | UTC+02:00 | preparation 25 min\nDesk Alder | BLUE | opens 2027-08-29 21:45 Asia/Kolkata | UTC+05:30 | preparation 31 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM.",
+          "A packet for Saffron arrived at 09:37 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Alder as HH:MM."
+        ],
+        "gold": [
+          "09:23",
+          "NO",
+          "15:44"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-08-29. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 27 min.\nDesk Saffron | AMBER | opens 2027-08-29 12:29 Europe/Paris | UTC+02:00 | preparation 25 min\nDesk Alder | BLUE | opens 2027-08-29 21:45 Asia/Kolkata | UTC+05:30 | preparation 31 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM.",
+          "A packet for Saffron arrived at 09:37 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Alder as HH:MM."
+        ],
+        "gold": [
+          "09:37",
+          "YES",
+          "15:44"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-25",
+    "target": "Olive",
+    "control": "Indigo",
+    "receipt": "07:44",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-09-08. Edition 1.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 20 min.\nDesk Indigo | BLUE | opens 2027-09-08 04:42 America/Toronto | UTC-04:00 | preparation 30 min\nDesk Olive | AMBER | opens 2027-09-08 10:32 Europe/Paris | UTC+02:00 | preparation 31 min",
+        "questions": [
+          "At Olive, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Olive accept a 07:44 UTC submission under this edition? Reply YES or NO.",
+          "When must Indigo have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "07:41",
+          "NO",
+          "08:12"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-09-08. Edition 2.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 42 min.\nDesk Indigo | BLUE | opens 2027-09-08 04:42 America/Toronto | UTC-04:00 | preparation 30 min\nDesk Olive | AMBER | opens 2027-09-08 10:32 Europe/Paris | UTC+02:00 | preparation 31 min",
+        "questions": [
+          "At Olive, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Olive accept a 07:44 UTC submission under this edition? Reply YES or NO.",
+          "When must Indigo have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "07:19",
+          "NO",
+          "08:12"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-26",
+    "target": "Cedar",
+    "control": "Indigo",
+    "receipt": "16:03",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-09-18. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 17 min.\nDesk Cedar | AMBER | opens 2027-09-18 18:39 Europe/Paris | UTC+02:00 | preparation 19 min\nDesk Indigo | BLUE | opens 2027-09-18 23:59 Australia/Adelaide | UTC+09:30 | preparation 35 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Cedar? Return UTC HH:MM.",
+          "A packet for Cedar arrived at 16:03 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Indigo as HH:MM."
+        ],
+        "gold": [
+          "16:03",
+          "YES",
+          "13:54"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-09-18. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 31 min.\nDesk Cedar | AMBER | opens 2027-09-18 18:39 Europe/Paris | UTC+02:00 | preparation 19 min\nDesk Indigo | BLUE | opens 2027-09-18 23:59 Australia/Adelaide | UTC+09:30 | preparation 35 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Cedar? Return UTC HH:MM.",
+          "A packet for Cedar arrived at 16:03 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Indigo as HH:MM."
+        ],
+        "gold": [
+          "15:49",
+          "NO",
+          "13:54"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-27",
+    "target": "Larch",
+    "control": "Alder",
+    "receipt": "10:29",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-09-28. Edition 1.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 27 min.\nDesk Alder | BLUE | opens 2027-09-28 15:27 Europe/Paris | UTC+02:00 | preparation 36 min\nDesk Larch | AMBER | opens 2027-09-28 06:38 America/Chicago | UTC-05:00 | preparation 16 min",
+        "questions": [
+          "At Larch, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Larch accept a 10:29 UTC submission under this edition? Reply YES or NO.",
+          "When must Alder have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "10:55",
+          "YES",
+          "12:51"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-09-28. Edition 2.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 54 min.\nDesk Alder | BLUE | opens 2027-09-28 15:27 Europe/Paris | UTC+02:00 | preparation 36 min\nDesk Larch | AMBER | opens 2027-09-28 06:38 America/Chicago | UTC-05:00 | preparation 16 min",
+        "questions": [
+          "At Larch, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Larch accept a 10:29 UTC submission under this edition? Reply YES or NO.",
+          "When must Alder have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "10:28",
+          "NO",
+          "12:51"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-28",
+    "target": "Saffron",
+    "control": "Kestrel",
+    "receipt": "09:19",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-10-08. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 44 min.\nDesk Saffron | AMBER | opens 2027-10-08 04:50 America/Chicago | UTC-05:00 | preparation 15 min\nDesk Kestrel | BLUE | opens 2027-10-08 13:09 Asia/Kolkata | UTC+05:30 | preparation 18 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM.",
+          "A packet for Saffron arrived at 09:19 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Kestrel as HH:MM."
+        ],
+        "gold": [
+          "08:51",
+          "NO",
+          "07:21"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-10-08. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 17 min.\nDesk Saffron | AMBER | opens 2027-10-08 04:50 America/Chicago | UTC-05:00 | preparation 15 min\nDesk Kestrel | BLUE | opens 2027-10-08 13:09 Asia/Kolkata | UTC+05:30 | preparation 18 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Saffron? Return UTC HH:MM.",
+          "A packet for Saffron arrived at 09:19 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Kestrel as HH:MM."
+        ],
+        "gold": [
+          "09:18",
+          "NO",
+          "07:21"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-29",
+    "target": "Birch",
+    "control": "Cedar",
+    "receipt": "13:36",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-10-18. Edition 1.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 23 min.\nDesk Cedar | BLUE | opens 2027-10-18 11:46 America/Toronto | UTC-04:00 | preparation 46 min\nDesk Birch | AMBER | opens 2027-10-19 01:05 Australia/Adelaide | UTC+10:30 | preparation 21 min",
+        "questions": [
+          "At Birch, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Birch accept a 13:36 UTC submission under this edition? Reply YES or NO.",
+          "When must Cedar have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "13:51",
+          "YES",
+          "15:00"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-10-18. Edition 2.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 38 min.\nDesk Cedar | BLUE | opens 2027-10-18 11:46 America/Toronto | UTC-04:00 | preparation 46 min\nDesk Birch | AMBER | opens 2027-10-19 01:05 Australia/Adelaide | UTC+10:30 | preparation 21 min",
+        "questions": [
+          "At Birch, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Birch accept a 13:36 UTC submission under this edition? Reply YES or NO.",
+          "When must Cedar have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "13:36",
+          "YES",
+          "15:00"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-30",
+    "target": "Alder",
+    "control": "Olive",
+    "receipt": "07:34",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-10-28. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 59 min.\nDesk Alder | AMBER | opens 2027-10-28 03:05 America/Denver | UTC-06:00 | preparation 28 min\nDesk Olive | BLUE | opens 2027-10-29 01:19 Australia/Adelaide | UTC+10:30 | preparation 23 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Alder? Return UTC HH:MM.",
+          "A packet for Alder arrived at 07:34 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Olive as HH:MM."
+        ],
+        "gold": [
+          "07:38",
+          "YES",
+          "14:26"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-10-28. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 28 min.\nDesk Alder | AMBER | opens 2027-10-28 03:05 America/Denver | UTC-06:00 | preparation 28 min\nDesk Olive | BLUE | opens 2027-10-29 01:19 Australia/Adelaide | UTC+10:30 | preparation 23 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Alder? Return UTC HH:MM.",
+          "A packet for Alder arrived at 07:34 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Olive as HH:MM."
+        ],
+        "gold": [
+          "08:09",
+          "YES",
+          "14:26"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "handoff-31",
+    "target": "Maple",
+    "control": "Alder",
+    "receipt": "09:37",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-11-07. Edition 1.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 12 min.\nDesk Alder | BLUE | opens 2027-11-07 21:08 Australia/Adelaide | UTC+10:30 | preparation 21 min\nDesk Maple | AMBER | opens 2027-11-07 04:04 America/Chicago | UTC-06:00 | preparation 24 min",
+        "questions": [
+          "At Maple, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Maple accept a 09:37 UTC submission under this edition? Reply YES or NO.",
+          "When must Alder have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "09:28",
+          "NO",
+          "10:17"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-11-07. Edition 2.\nWork back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.\nAMBER clearance 33 min.\nDesk Alder | BLUE | opens 2027-11-07 21:08 Australia/Adelaide | UTC+10:30 | preparation 21 min\nDesk Maple | AMBER | opens 2027-11-07 04:04 America/Chicago | UTC-06:00 | preparation 24 min",
+        "questions": [
+          "At Maple, when does eligibility end in UTC? Answer HH:MM.",
+          "Can Maple accept a 09:37 UTC submission under this edition? Reply YES or NO.",
+          "When must Alder have its packet? Return HH:MM in UTC."
+        ],
+        "gold": [
+          "09:07",
+          "NO",
+          "10:17"
+        ]
+      }
+    ]
+  }
+]

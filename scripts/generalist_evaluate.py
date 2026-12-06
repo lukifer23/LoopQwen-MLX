@@ -133,6 +133,7 @@ def run(arm, split, width=8, protocol="thinking"):
             "strong-content-training",
             "calculator-exhibits",
             "calculator-tatqa",
+            "calendar-handoff",
             "delivery-pairs",
             "service-forks",
             "report-context",
@@ -168,6 +169,14 @@ def run(arm, split, width=8, protocol="thinking"):
             if cross_pin["design"] != digest(crossing.DESIGN) or cross_pin["arm"] != arm:
                 raise ValueError("Different trained reader prompt crossing")
             group_budget = crossing.LIMIT
+    elif split == "calendar-handoff":
+        from scripts.generalist_calendar_handoff import DESIGN, READERS, WORLDS
+        from scripts.generalist_operand_data import EVAL
+
+        if (arm not in READERS or width != 8 or protocol != "thinking"
+                or pin["design"] != digest(DESIGN) or pin["worlds"] != digest(WORLDS)):
+            raise ValueError("Changed independent handoff transfer protocol")
+        group_budget, additional_budget = EVAL, ("operand-calendar-transfer", 400)
     elif arm.startswith("operand-"):
         from scripts.generalist_operand_data import ARMS, DESIGN, EVAL, PIN
 
