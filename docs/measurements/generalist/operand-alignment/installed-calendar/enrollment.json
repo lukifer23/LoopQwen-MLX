@@ -1,0 +1,46 @@
+{
+  "worlds": "41da6502cc2fcc5d56b3e88dcb22447dcf7279889d5a8ea3fb395c0b303f623b",
+  "world": {
+    "id": "handoff-04",
+    "target": "Rowan",
+    "control": "Kestrel",
+    "receipt": "16:30",
+    "editions": [
+      {
+        "document": "Shift handoff card for 2027-02-10. Edition 1.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 37 min.\nDesk Rowan | AMBER | opens 2027-02-11 04:04 Australia/Adelaide | UTC+10:30 | preparation 37 min\nDesk Kestrel | BLUE | opens 2027-02-10 12:36 Europe/Paris | UTC+01:00 | preparation 34 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Rowan? Return UTC HH:MM.",
+          "A packet for Rowan arrived at 16:30 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Kestrel as HH:MM."
+        ],
+        "gold": [
+          "16:20",
+          "NO",
+          "11:02"
+        ]
+      },
+      {
+        "document": "Shift handoff card for 2027-02-10. Edition 2.\nA desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.\nAMBER clearance 27 min.\nDesk Rowan | AMBER | opens 2027-02-11 04:04 Australia/Adelaide | UTC+10:30 | preparation 37 min\nDesk Kestrel | BLUE | opens 2027-02-10 12:36 Europe/Paris | UTC+01:00 | preparation 34 min",
+        "questions": [
+          "What is the last on-time UTC receipt for Rowan? Return UTC HH:MM.",
+          "A packet for Rowan arrived at 16:30 UTC. Is it on time? Return YES or NO.",
+          "Give the UTC cutoff for Kestrel as HH:MM."
+        ],
+        "gold": [
+          "16:30",
+          "YES",
+          "11:02"
+        ]
+      }
+    ]
+  },
+  "actors": [
+    "base",
+    "operand-hard-62213-1536-q8",
+    "operand-aligned-62213-1536-q8"
+  ],
+  "cap": 384,
+  "worker_seconds": 85,
+  "wheel": "624fcd85c88646f700c4c9ef2deac5f47b9d7aedaa7badb128678d35f1d34129",
+  "selection": "First NO to YES world in the fixed generation order. Secondary installed service check, selected before the calendar scores."
+}

@@ -106,8 +106,48 @@ def enroll():
     return pin
 
 
-def run(arm, cli):
+def installed_commands(cli, tmp, guard):
     from loopqwen.worker import child_lease
+
+    child = child_lease()
+    child["env"].pop("PYTHONPATH", None)
+    child["env"]["HF_HUB_OFFLINE"] = "1"
+    module = subprocess.check_output(
+        [
+            cli.with_name("python"),
+            "-I",
+            "-c",
+            "import loopqwen; print(loopqwen.__file__)",
+        ],
+        cwd=tmp,
+        env=child["env"],
+        text=True,
+    ).strip()
+    if not Path(module).is_relative_to(cli.parents[1]):
+        raise ValueError("Demonstration is not using its installed package")
+    commands = []
+
+    def call(*args):
+        start = time.monotonic()
+        proc = subprocess.run(
+            [cli, "procedure", "--store", tmp / "versions", *args],
+            cwd=tmp,
+            text=True,
+            capture_output=True,
+            check=True,
+            timeout=55,
+            **child,
+        )
+        commands.append(
+            {"args": list(map(str, args)), "seconds": time.monotonic() - start}
+        )
+        guard()
+        return json.loads(proc.stdout)
+
+    return commands, call
+
+
+def run(arm, cli):
     from scripts.generalist_calculator_results import correct
     from scripts.generalist_fit import BUDGET, OUT, RELEASE
     from scripts.middle_depth_budget import worker
@@ -174,41 +214,7 @@ def run(arm, cli):
         ) as guard,
     ):
         tmp = Path(t)
-        child = child_lease()
-        child["env"].pop("PYTHONPATH", None)
-        child["env"]["HF_HUB_OFFLINE"] = "1"
-        module = subprocess.check_output(
-            [
-                cli.with_name("python"),
-                "-I",
-                "-c",
-                "import loopqwen; print(loopqwen.__file__)",
-            ],
-            cwd=t,
-            env=child["env"],
-            text=True,
-        ).strip()
-        if not Path(module).is_relative_to(cli.parents[1]):
-            raise ValueError("Demonstration is not using its installed package")
-        commands = []
-
-        def call(*args):
-            start = time.monotonic()
-            proc = subprocess.run(
-                [cli, "procedure", "--store", tmp / "versions", *args],
-                cwd=t,
-                text=True,
-                capture_output=True,
-                check=True,
-                timeout=55,
-                **child,
-            )
-            commands.append(
-                {"args": list(map(str, args)), "seconds": time.monotonic() - start}
-            )
-            guard()
-            return json.loads(proc.stdout)
-
+        commands, call = installed_commands(cli, tmp, guard)
         source = tmp / "handoff.txt"
         versions = []
         for text, row in zip(editions(), pin["documents"], strict=True):
