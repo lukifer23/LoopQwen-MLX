@@ -56,8 +56,8 @@ def scoring_tree(commit, inputs, sources, *, ifeval=False):
         yield clean, run
 
 
-def main(filings=False, repair=False, technical=False, decisions=False):
-    expanded = filings or repair or technical or decisions
+def main(filings=False, repair=False, technical=False, decisions=False, operands=False):
+    expanded = filings or repair or technical or decisions or operands
     models = ("base", PARENT, PROGRAM, *ACTORS, ARM)
     sources = (DATA / "development.json", REQUESTS, PANEL, PUBLIC)
     output = FOLDER
@@ -71,7 +71,13 @@ def main(filings=False, repair=False, technical=False, decisions=False):
         sources += (EXPANDED,)
         splits += ("report-context",)
         output = FILINGS
-        if decisions:
+        if operands:
+            from scripts.generalist_operand_data import ARMS as OPERAND_ARMS
+            from scripts.generalist_operand_data import FOLDER as OPERAND_RESULTS
+
+            models, output = OPERAND_ARMS, OPERAND_RESULTS
+            reports = {k: v["workload"] for k, v in read(output / "result.json")["arms"].items()}
+        elif decisions:
             from scripts.generalist_decision_teacher import ARMS as PRESERVED
             from scripts.generalist_decision_teacher import FOLDER as DECISIONS
 
@@ -184,4 +190,5 @@ if __name__ == "__main__":
     selection.add_argument("--repair", action="store_true")
     selection.add_argument("--technical", action="store_true")
     selection.add_argument("--decisions", action="store_true")
+    selection.add_argument("--operands", action="store_true")
     main(**vars(parser.parse_args()))

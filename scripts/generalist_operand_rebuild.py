@@ -1,0 +1,71 @@
+"""Regrade native replies for the primary endpoint and its sealed-off calendar diagnostic."""
+
+import subprocess
+from pathlib import Path
+
+from loopqwen.io import digest, read, save
+from scripts.generalist_calendar_handoff import DEST, PUBLIC, READERS, SPLIT, WORLDS
+from scripts.generalist_material import DATA, OUT, ROOT
+from scripts.generalist_operand_campaign import LONG, PARENT
+from scripts.generalist_operand_data import FOLDER
+from scripts.generalist_rehearsal_rebuild import scoring_tree
+
+
+def rebuild():
+    arms = (*READERS, PARENT)
+    raw = OUT / "generation/development/thinking-long/batch-8"
+    calendar = OUT / "generation" / SPLIT / "thinking/batch-8"
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    inputs = [
+        Path("loopqwen"),
+        Path("scripts"),
+        Path("experiments"),
+        Path("research/experiments"),
+        ROOT,
+        WORLDS,
+        *(raw / a for a in arms),
+        *(calendar / a for a in READERS),
+    ]
+    sources = [DATA / "development.json", PUBLIC]
+    checks = {}
+    with scoring_tree(commit, inputs, sources, ifeval=True) as (checkout, run):
+        for a in arms:
+            run("calculator_results", "ordinary-long", "--arm", a)
+            for policy in ("thinking-long", LONG):
+                run("score", a, "development", "--protocol", policy)
+                run("content", a, "development", "--protocol", policy)
+                path = OUT / "scores/development" / policy / "batch-8" / (a + ".json")
+                left, right = read(checkout / path), read(path)
+                for k in ("rows", "families", "macro", "tokens"):
+                    if left[k] != right[k]:
+                        raise ValueError((path, k))
+                screened = OUT / "content/development" / policy / (a + ".json")
+                if read(checkout / screened) != read(screened):
+                    raise ValueError(screened)
+                checks[a + "/" + policy] = {
+                    "answers": len(left["rows"]),
+                    "strict": sum(v["primary"] for v in left["rows"]),
+                    "content": sum(
+                        v["visible_content_screen"]
+                        for v in read(screened)["by_family"].values()
+                    ),
+                }
+            if a in READERS:
+                run("calendar_handoff", a)
+                p = DEST / (a + ".json")
+                if read(checkout / p) != read(p):
+                    raise ValueError(p)
+                checks[a + "/" + SPLIT] = {"answers": 192, "result": digest(p)}
+    save(
+        FOLDER / "clean-primary.json",
+        {
+            "source_commit": commit,
+            "inputs": {str(p): digest(p) for p in sources},
+            "outcomes": checks,
+            "scope": "Recomputed visible answers, strict and content decisions, plus whole-calendar jobs from raw tokens. CPU action interpretation times vary across invocations.",
+        },
+    )
+
+
+if __name__ == "__main__":
+    rebuild()

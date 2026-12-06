@@ -107,7 +107,8 @@ def flags(arm, protocol):
     if (
         len(exact) != 224
         or len({r["group"] for r in exact}) != 224
-        or set(screen) != {r["id"] for r in exact}
+        or set(screen)
+        != {r["id"] for r in exact if r["family"] != "instruction-following"}
     ):
         raise ValueError("Ordinary sources differ")
     return {
@@ -115,7 +116,7 @@ def flags(arm, protocol):
             "family": r["family"],
             "group": r["group"],
             "exact": bool(r["primary"]),
-            "content": bool(screen[r["id"]]),
+            "content": bool(screen.get(r["id"], r.get("strict_checker", False))),
         }
         for r in exact
     }
