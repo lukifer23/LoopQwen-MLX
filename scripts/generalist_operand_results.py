@@ -9,6 +9,7 @@ from loopqwen.io import digest, read, save
 from scripts.generalist_anchor_workload import workload
 from scripts.generalist_calculator_results import FOLDER as EXHIBITS
 from scripts.generalist_calculator_results import paired
+from scripts.generalist_decision_results import effect
 from scripts.generalist_delivery_fit import positions
 from scripts.generalist_filing_campaign import CONTEXT
 from scripts.generalist_operand_campaign import LONG, PARENT
@@ -332,6 +333,20 @@ def main():
         "whole_model_pass": primary["whole_model_pass"],
         "alignment_pass": primary["alignment_pass"],
     }
+
+    def publishers(name):
+        return {
+            k: read(EXHIBITS / k / (name + ".json"))["complete"]
+            for k in ("exhibits", "calculator-tatqa")
+        }
+
+    result["financial_alignment_across_orders"] = effect(
+        [
+            (publishers(a), publishers(a.replace("-aligned-", "-hard-")))
+            for a in ARMS
+            if "-aligned-" in a
+        ]
+    )
     save(FOLDER / "result.json", result)
     print(
         result["whole_model_pass"],

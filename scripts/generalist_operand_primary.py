@@ -43,7 +43,7 @@ def report():
                 "families": all(v["gain"] >= 0 for v in content["families"].values()),
                 "speed": expense <= 0.75 * costs("base"),
                 "prose": all(v["nll_penalty"] <= 0.1 for v in measurements.values()),
-                "financial_preservation": finance["gain"] >= -0.03,
+                "financial_preservation": bool(finance["gain"] >= -0.03),
             }
             rows[a] = {
                 "content": content,

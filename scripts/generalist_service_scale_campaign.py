@@ -134,7 +134,7 @@ def arm_receipt(arm):
         "family_floor": all(v["gain"] >= 0 for v in broad["families"].values()),
         "latency": stats[arm]["seconds"] <= 0.75 * stats["base"]["seconds"],
         "prose": all(v["nll_penalty"] <= 0.10 for v in retain["measurements"].values()),
-        "financial_preservation": fin["gain"] >= -0.03,
+        "financial_preservation": bool(fin["gain"] >= -0.03),
     }
     save(
         result,

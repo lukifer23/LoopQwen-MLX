@@ -114,18 +114,7 @@ def supplements():
             save(ledger, attempts)
 
 
-def campaign(arm):
-    if arm == "controls":
-        run, _ = runner(arm)
-        for name in ("base", PARENT):
-            delivered(name, run)
-        return
-    available = primary()
-    if len(available) == len(ARMS):
-        from scripts.generalist_operand_primary import report
-
-        report()
-        supplements()
+def secondary(arm):
     run, grade = runner(arm)
     # Each remaining request uses its original generation and scoring protocol.
     if not (
@@ -152,7 +141,33 @@ def campaign(arm):
         expanded(arm)
 
 
+def campaign(arm):
+    if arm == "controls":
+        run, _ = runner(arm)
+        for name in ("base", PARENT):
+            delivered(name, run)
+        return
+    available = primary()
+    if len(available) == len(ARMS):
+        from scripts.generalist_operand_primary import report
+
+        report()
+        supplements()
+    secondary(arm)
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("arm", choices=("controls", *ARMS))
-    campaign(cli.parse_args().arm)
+    cli.add_argument(
+        "--secondary",
+        action="store_true",
+        help="Resume the short and expanded panels after primary adjudication.",
+    )
+    args = cli.parse_args()
+    if args.secondary:
+        if args.arm not in ARMS or not (FOLDER / "primary.json").exists():
+            cli.error("Secondary resume requires an adjudicated primary comparison")
+        secondary(args.arm)
+    else:
+        campaign(args.arm)

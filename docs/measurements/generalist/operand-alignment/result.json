@@ -1,0 +1,3729 @@
+{
+  "arms": {
+    "base": {
+      "workload": {
+        "sources": {
+          "docs/measurements/generalist/scores/development/thinking-calculator/batch-8/base.json": "7063e14c4cdb0bfb908167a42ce9d9d7f9abb9a0d7659b2ca607700ca2f302d5",
+          "docs/measurements/generalist/calculator-learning/exhibits/base.json": "31b22f59d4a3adef7c9678021258af80089d71e623cfc7e8a840ae67b444d3c7",
+          "docs/measurements/generalist/calculator-learning/calculator-tatqa/base.json": "8b27b4230d8a543e05a357ed560489f6b27e72d21e15faf4cb315a9a1e6edd75"
+        },
+        "correct": {
+          "ordinary": 19,
+          "exhibits": 0,
+          "calculator-tatqa": 0
+        },
+        "seconds": {
+          "ordinary": 280.1563244639801,
+          "exhibits": 120.38495090397919,
+          "calculator-tatqa": 126.17133367695351
+        },
+        "total_correct": 19,
+        "total_seconds": 526.7126090449128,
+        "correct_jobs_per_minute": 2.1643681590747565
+      },
+      "long_seconds": 447.3395507919777,
+      "expanded": 0,
+      "actions": {
+        "instruction-following": {
+          "ordinary": 32
+        },
+        "story-comprehension": {
+          "ordinary": 32
+        },
+        "commonsense": {
+          "ordinary": 32
+        },
+        "financial-reports": {
+          "ordinary": 32
+        },
+        "science": {
+          "ordinary": 32
+        },
+        "deduction": {
+          "ordinary": 32
+        },
+        "grade-school-math": {
+          "ordinary": 32
+        }
+      },
+      "execution_vs_raw": {
+        "sources": 224,
+        "orders": 1,
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 12,
+            "control": 12,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 20,
+            "both_correct": 12
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 9,
+            "control": 9,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 23,
+            "both_correct": 9
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 4,
+            "control": 4,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 28,
+            "both_correct": 4
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 10,
+            "control": 10,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 22,
+            "both_correct": 10
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 12,
+            "control": 12,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 20,
+            "both_correct": 12
+          },
+          "science": {
+            "n": 32,
+            "candidate": 9,
+            "control": 9,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 23,
+            "both_correct": 9
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 0,
+            "control": 0,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 32,
+            "both_correct": 0
+          }
+        },
+        "candidate": 56,
+        "control": 56,
+        "rescues": 0,
+        "spoils": 0,
+        "both_wrong": 168,
+        "both_correct": 56,
+        "material": false
+      },
+      "service": {
+        "development/thinking": {
+          "requests": 224,
+          "planned": 224,
+          "capped": 164,
+          "seconds": 280.1560431659782,
+          "cold_load": 0.7093110409987275,
+          "native_batch_seconds_median_p95": [
+            10.780909041499399,
+            13.611231448250509
+          ],
+          "peak_mlx_bytes": 2601756170,
+          "prompt_tokens": 55163,
+          "generation_tokens": 67812,
+          "generation_steps": 17026,
+          "prompt_time": 23.360892873348348,
+          "decode_time": 254.2221211749711
+        },
+        "development/thinking-long": {
+          "requests": 224,
+          "planned": 224,
+          "capped": 60,
+          "seconds": 447.33927354199113,
+          "cold_load": 0.5380443330068374,
+          "native_batch_seconds_median_p95": [
+            16.09327897899857,
+            17.05237018749831
+          ],
+          "peak_mlx_bytes": 2601723690,
+          "prompt_tokens": 55163,
+          "generation_tokens": 127112,
+          "generation_steps": 28376,
+          "prompt_time": 23.29537205251836,
+          "decode_time": 421.5058717067441
+        },
+        "calculator-exhibits/thinking": {
+          "requests": 256,
+          "planned": 256,
+          "capped": 250,
+          "seconds": 120.38481037497695,
+          "cold_load": 0.5135997500037774,
+          "native_batch_seconds_median_p95": [
+            3.713647916498303,
+            4.048465799849145
+          ],
+          "peak_mlx_bytes": 2579168562,
+          "prompt_tokens": 55970,
+          "generation_tokens": 49075,
+          "generation_steps": 6226,
+          "prompt_time": 18.662299043069652,
+          "decode_time": 100.51583410990861
+        },
+        "calculator-tatqa/thinking": {
+          "requests": 208,
+          "planned": 208,
+          "capped": 208,
+          "seconds": 126.17121771099482,
+          "cold_load": 0.8325463329965714,
+          "native_batch_seconds_median_p95": [
+            4.41694143749919,
+            6.238643510752809
+          ],
+          "peak_mlx_bytes": 2566585170,
+          "prompt_tokens": 56254,
+          "generation_tokens": 39936,
+          "generation_steps": 5068,
+          "prompt_time": 22.11201554001309,
+          "decode_time": 102.98900313799095
+        },
+        "report-context/thinking": {
+          "requests": 288,
+          "planned": 288,
+          "capped": 256,
+          "seconds": 225.96697558097367,
+          "cold_load": 0.63118533299712,
+          "native_batch_seconds_median_p95": [
+            6.270848312502494,
+            7.546930551750847
+          ],
+          "peak_mlx_bytes": 2753457508,
+          "prompt_tokens": 275639,
+          "generation_tokens": 60213,
+          "generation_steps": 7909,
+          "prompt_time": 89.46027821184543,
+          "decode_time": 134.74532065706444
+        }
+      }
+    },
+    "filing-compact-37003-1024-q8": {
+      "workload": {
+        "sources": {
+          "docs/measurements/generalist/scores/development/thinking-calculator/batch-8/filing-compact-37003-1024-q8.json": "9d17615d26540ebca6acfc98ab34e915da5956511ccd5f36b4f2da975257fcfa",
+          "docs/measurements/generalist/calculator-learning/exhibits/filing-compact-37003-1024-q8.json": "12fe654ea3d87dba7e57292c77c72e8af474153fee31d177968ebd88f01fe1a1",
+          "docs/measurements/generalist/calculator-learning/calculator-tatqa/filing-compact-37003-1024-q8.json": "f9ad8d4a22e264de8adb49617a7fb069cb61786422aef7b5261f026a2d453558"
+        },
+        "correct": {
+          "ordinary": 101,
+          "exhibits": 43,
+          "calculator-tatqa": 27
+        },
+        "seconds": {
+          "ordinary": 77.68084174799151,
+          "exhibits": 47.944375548060634,
+          "calculator-tatqa": 39.88613966104458
+        },
+        "total_correct": 171,
+        "total_seconds": 165.51135695709672,
+        "correct_jobs_per_minute": 61.989703840441365
+      },
+      "long_seconds": 79.16221995899105,
+      "expanded": 41,
+      "actions": {
+        "instruction-following": {
+          "ordinary": 32
+        },
+        "story-comprehension": {
+          "ordinary": 32
+        },
+        "commonsense": {
+          "ordinary": 32
+        },
+        "financial-reports": {
+          "ordinary": 31,
+          "executed": 1
+        },
+        "science": {
+          "ordinary": 32
+        },
+        "deduction": {
+          "ordinary": 32
+        },
+        "grade-school-math": {
+          "ordinary": 28,
+          "executed": 4
+        }
+      },
+      "execution_vs_raw": {
+        "sources": 224,
+        "orders": 1,
+        "gain": 0.004464285714285714,
+        "interval": [
+          0.0,
+          0.013392857142857142
+        ],
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 20,
+            "control": 20,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 12,
+            "both_correct": 20
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 13,
+            "control": 13,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 19,
+            "both_correct": 13
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 1,
+            "control": 1,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 31,
+            "both_correct": 1
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 2,
+            "control": 1,
+            "gain": 0.03125,
+            "interval": [
+              0.0,
+              0.09375
+            ],
+            "rescues": 1,
+            "spoils": 0,
+            "both_wrong": 30,
+            "both_correct": 1
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 19,
+            "control": 19,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 13,
+            "both_correct": 19
+          },
+          "science": {
+            "n": 32,
+            "candidate": 20,
+            "control": 20,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 12,
+            "both_correct": 20
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 26,
+            "control": 26,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 6,
+            "both_correct": 26
+          }
+        },
+        "candidate": 101,
+        "control": 100,
+        "rescues": 1,
+        "spoils": 0,
+        "both_wrong": 123,
+        "both_correct": 100,
+        "material": false
+      },
+      "service": {
+        "development/thinking": {
+          "requests": 224,
+          "planned": 224,
+          "capped": 1,
+          "seconds": 77.68013412300206,
+          "cold_load": 0.6595436250063358,
+          "native_batch_seconds_median_p95": [
+            1.8998489789955784,
+            6.812757647796387
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 55163,
+          "generation_tokens": 8176,
+          "generation_steps": 6013,
+          "prompt_time": 24.757355898516835,
+          "decode_time": 51.3431582202611
+        },
+        "development/thinking-long": {
+          "requests": 224,
+          "planned": 224,
+          "capped": 0,
+          "seconds": 79.16141408294789,
+          "cold_load": 0.6945712919987272,
+          "native_batch_seconds_median_p95": [
+            1.8981511869933456,
+            6.77619876929675
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 55163,
+          "generation_tokens": 8394,
+          "generation_steps": 6231,
+          "prompt_time": 24.752695793795283,
+          "decode_time": 52.826535015556146
+        },
+        "calculator-exhibits/thinking": {
+          "requests": 256,
+          "planned": 256,
+          "capped": 0,
+          "seconds": 47.94106637498771,
+          "cold_load": 1.0338220419944264,
+          "native_batch_seconds_median_p95": [
+            1.4711566465048236,
+            1.9283540018921486
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 55970,
+          "generation_tokens": 9989,
+          "generation_steps": 2649,
+          "prompt_time": 20.239307200637995,
+          "decode_time": 26.648760153912008
+        },
+        "calculator-tatqa/thinking": {
+          "requests": 208,
+          "planned": 208,
+          "capped": 0,
+          "seconds": 39.88376049802173,
+          "cold_load": 0.6559279999928549,
+          "native_batch_seconds_median_p95": [
+            1.558586020502844,
+            1.9480994065015693
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 56254,
+          "generation_tokens": 6998,
+          "generation_steps": 1850,
+          "prompt_time": 20.070186578144785,
+          "decode_time": 18.932243309842306
+        },
+        "report-context/thinking": {
+          "requests": 288,
+          "planned": 288,
+          "capped": 0,
+          "seconds": 129.48499495691794,
+          "cold_load": 0.702177416998893,
+          "native_batch_seconds_median_p95": [
+            3.7117087290025665,
+            5.003882833243551
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 275639,
+          "generation_tokens": 10429,
+          "generation_steps": 2984,
+          "prompt_time": 96.77679324625933,
+          "decode_time": 31.3509372362023
+        }
+      },
+      "retention": {
+        "arm": "filing-compact-37003-1024-q8",
+        "weights": "7be0df72016d681e02f7be8425cd3db7d73c11dddc5d9c49798a444581493077",
+        "precision": 8,
+        "macro": 0.44642857142857145,
+        "worst_domain_gain": -0.125,
+        "seconds": 77.68013412300206,
+        "prose_penalties": {
+          "books": 0.2976025566458702,
+          "documentation": 0.1593500435076376
+        },
+        "prose_ok": false,
+        "development_pass": false,
+        "measurement_hashes": {
+          "docs/measurements/generalist/scores/development/thinking/batch-8/filing-compact-37003-1024-q8.json": "95f0f7e1b2b2d11e7ef8e35e56dffc94c3cc294c08014cb36e9e01b355ddf6b1",
+          "docs/measurements/generalist/comparison/development/thinking/filing-compact-37003-1024-q8.json": "2b0862915f98fea4baf8a13822ae827c20a3e0732200390f1beeb67e2a359cfb",
+          "docs/measurements/generalist/retention/filing-compact-37003-1024-q8.json": "feb6605fdc8061854b23445f5072c94d0b0493e417f0f91afe17c1ffdd52fd47"
+        }
+      }
+    },
+    "operand-hard-62213-1536-q8": {
+      "workload": null,
+      "long_seconds": 217.42525199796364,
+      "expanded": null,
+      "actions": {
+        "instruction-following": {
+          "ordinary": 32
+        },
+        "story-comprehension": {
+          "ordinary": 32
+        },
+        "commonsense": {
+          "ordinary": 32
+        },
+        "financial-reports": {
+          "ordinary": 26,
+          "executed": 6
+        },
+        "science": {
+          "ordinary": 32
+        },
+        "deduction": {
+          "ordinary": 32
+        },
+        "grade-school-math": {
+          "executed": 30,
+          "ordinary": 2
+        }
+      },
+      "execution_vs_raw": {
+        "sources": 224,
+        "orders": 1,
+        "gain": 0.004464285714285714,
+        "interval": [
+          -0.008928571428571428,
+          0.017857142857142856
+        ],
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 18,
+            "control": 18,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 14,
+            "both_correct": 18
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 13,
+            "control": 13,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 19,
+            "both_correct": 13
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 2,
+            "control": 2,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 30,
+            "both_correct": 2
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 2,
+            "control": 1,
+            "gain": 0.03125,
+            "interval": [
+              -0.0625,
+              0.15625
+            ],
+            "rescues": 2,
+            "spoils": 1,
+            "both_wrong": 29,
+            "both_correct": 0
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 8,
+            "control": 8,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 24,
+            "both_correct": 8
+          },
+          "science": {
+            "n": 32,
+            "candidate": 21,
+            "control": 21,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 11,
+            "both_correct": 21
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 15,
+            "control": 15,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 17,
+            "both_correct": 15
+          }
+        },
+        "candidate": 79,
+        "control": 78,
+        "rescues": 2,
+        "spoils": 1,
+        "both_wrong": 144,
+        "both_correct": 77,
+        "material": false
+      },
+      "service": {
+        "development/thinking": {
+          "requests": 0,
+          "planned": 224
+        },
+        "development/thinking-long": {
+          "requests": 224,
+          "planned": 224,
+          "capped": 24,
+          "seconds": 217.42374245899555,
+          "cold_load": 0.6549734580039512,
+          "native_batch_seconds_median_p95": [
+            9.302553000001353,
+            11.238301645599858
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 55163,
+          "generation_tokens": 41786,
+          "generation_steps": 22130,
+          "prompt_time": 24.543090969964396,
+          "decode_time": 190.94472983390733
+        },
+        "calculator-exhibits/thinking": {
+          "requests": 256,
+          "planned": 256,
+          "capped": 0,
+          "seconds": 47.97332887801167,
+          "cold_load": 0.6479417090013158,
+          "native_batch_seconds_median_p95": [
+            1.4670366874997853,
+            1.931591833303537
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 55970,
+          "generation_tokens": 10074,
+          "generation_steps": 2696,
+          "prompt_time": 20.0854259798798,
+          "decode_time": 26.83447690741741
+        },
+        "calculator-tatqa/thinking": {
+          "requests": 208,
+          "planned": 208,
+          "capped": 0,
+          "seconds": 39.36950466601411,
+          "cold_load": 0.6452810839982703,
+          "native_batch_seconds_median_p95": [
+            1.5401788750023115,
+            1.961765094249131
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 56254,
+          "generation_tokens": 7018,
+          "generation_steps": 1844,
+          "prompt_time": 19.9026420522423,
+          "decode_time": 18.59282395223272
+        },
+        "report-context/thinking": {
+          "requests": 0,
+          "planned": 288
+        }
+      },
+      "retention": {
+        "arm": "operand-hard-62213-1536-q8",
+        "missing": [
+          "docs/measurements/generalist/scores/development/thinking/batch-8/operand-hard-62213-1536-q8.json",
+          "docs/measurements/generalist/comparison/development/thinking/operand-hard-62213-1536-q8.json"
+        ]
+      },
+      "training": {
+        "sums": {
+          "updates": 1536,
+          "targets": 71060,
+          "shifted": 467504,
+          "operand_decisions": 1072,
+          "operand_hits_before_update": 343,
+          "operand_nll_sum_before_update": 1440.8559383153915
+        },
+        "families": {
+          "edited-report": {
+            "updates": 256,
+            "targets": 15022,
+            "shifted": 75198,
+            "operand_decisions": 0
+          },
+          "written-instructions": {
+            "updates": 64,
+            "targets": 4096,
+            "shifted": 62796,
+            "operand_decisions": 0
+          },
+          "grounded-reading": {
+            "updates": 64,
+            "targets": 4087,
+            "shifted": 32515,
+            "operand_decisions": 0
+          },
+          "table-reasoning": {
+            "updates": 64,
+            "targets": 4096,
+            "shifted": 70944,
+            "operand_decisions": 0
+          },
+          "checked-math": {
+            "updates": 9,
+            "targets": 45,
+            "shifted": 592,
+            "operand_decisions": 0
+          },
+          "raw-technical": {
+            "updates": 128,
+            "targets": 8192,
+            "shifted": 20352,
+            "operand_decisions": 0
+          },
+          "school-program": {
+            "updates": 256,
+            "targets": 13752,
+            "shifted": 31754,
+            "operand_decisions": 1072
+          },
+          "report-arithmetic": {
+            "updates": 64,
+            "targets": 1926,
+            "shifted": 18145,
+            "operand_decisions": 0
+          },
+          "stable-cell": {
+            "updates": 256,
+            "targets": 1854,
+            "shifted": 53904,
+            "operand_decisions": 0
+          },
+          "raw-book": {
+            "updates": 128,
+            "targets": 8192,
+            "shifted": 20352,
+            "operand_decisions": 0
+          },
+          "everyday-conversations": {
+            "updates": 64,
+            "targets": 4096,
+            "shifted": 61349,
+            "operand_decisions": 0
+          },
+          "inference": {
+            "updates": 64,
+            "targets": 1336,
+            "shifted": 4394,
+            "operand_decisions": 0
+          },
+          "explained-science": {
+            "updates": 29,
+            "targets": 116,
+            "shifted": 2050,
+            "operand_decisions": 0
+          },
+          "prose-rehearsal": {
+            "updates": 64,
+            "targets": 4096,
+            "shifted": 10176,
+            "operand_decisions": 0
+          },
+          "grounded-inference": {
+            "updates": 19,
+            "targets": 84,
+            "shifted": 986,
+            "operand_decisions": 0
+          },
+          "checked-report": {
+            "updates": 7,
+            "targets": 70,
+            "shifted": 1997,
+            "operand_decisions": 0
+          }
+        },
+        "training": "7fcd34f0af9066e5f8d09d3819c6234a575c488f9010860574a3e4736d557a2e",
+        "packs": {
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-64.json": "e18d78c92262d2a487d0241a2c6cde56b8a8191aa312c790df279f6321ba2e1a",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-128.json": "d2d6c9cf46b6617b8603105acd1ecf536f1b66d0bcd566dc31e0b70976047db2",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-192.json": "a560cb1411c1bbcb095efff9eeda094afee20322ce4bbcc55494959c2d83ce9c",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-256.json": "5df4bc2dc19fd28f85c45ae0a427761222d8e5d3fca44ff6ab0cc820fb6c9d9e",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-320.json": "5ba4b436ae43faa76fd0ac2b7a05a7d411918e9f2949dc6c3e003dca5115be43",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-384.json": "a825e3ea3379e83ec844b254b1a94c07545d86825800d5764fefcc48d66ca964",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-448.json": "99616a88e54ebe3cf7a365811898dd4dabfd901ab59e503464f0a23da48f3ec3",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-512.json": "f8ef046ab231b7970fa6ef1c00672884bf6f175c7da1429a03560c431e82829b",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-576.json": "c7284b7a0b9750b1f0a54e2df1020c6903ecd4a60f7b8a223ce2f05cc558f1d2",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-640.json": "a8c7a0fb586165f8bfc00969c3cbb6ba513202ade0b8ef81c60e69e0e6ffd30a",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-704.json": "f22997ef267b5f39e85cb84311a8c48a3acf530539115db50d479f08491c7967",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-768.json": "8a363a433bb484dd1882772965a9432e047500bcbe98ab4e46a5bc983b904f94",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-832.json": "1375a50c2a982e4318ebab0b102c6a216cd1add41d6ab69c3d134d6b63dead30",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-896.json": "a14a4099b185610618628ac572a094a6cedd63caf5426d20c7c0b536df77965b",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-960.json": "aa8576bada8082236692737ba67dc311a799fa717a67ed0f9861dd10434fd2d7",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-1024.json": "88de872c55e8bec7469ae0781998e0996d8decea5646867e7cf280bb866fb3ef",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-1088.json": "ba72408ee5c2d39b4693cd7bab3fed1f6e971c73a4a0b9beb1cac30a602bd0a3",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-1152.json": "df18ee73146b0dfb6892505b00992caf6519dbd55d929d78c2a20ade90875023",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-1216.json": "8467d4d886487235d37b2de82b8c662a94b286b491ecaa6e260ec34689045ab6",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-1280.json": "41fbdc3ff0c166e4271d6e7450e4cd6d05126f0b4922dbd0d8f884eabdd92275",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-1344.json": "bad656d5988a3b49180607adf5956233a7e3725b8d5a0cdcced7b463c01ed1e2",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-1408.json": "d0f2e6fa992ed97c44a699ab48b2e20cb9faad5795d68bfca1439449babf5ba9",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-1472.json": "26266ec26450b416d2bc9ea256ef9d6b6dab12db8836d43c766cd3eb6a2674eb",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-62213-1536.json": "e876ec6f458d119ab8785cb6e402b4e77489df5835df0d57ccb4209c04b5aeb2"
+        },
+        "optimizer_seconds": 601.8601978216902,
+        "worker_seconds": 610.0694859580108,
+        "peak_mlx_bytes": 6134157548,
+        "targets_per_optimizer_second": 118.06728582017405,
+        "step_seconds_median_p95": [
+          0.2086259580028127,
+          1.5031262089978554
+        ],
+        "optimizer_step_seconds_sum": 601.8601978216902,
+        "first_operands": {
+          "step": 10,
+          "source": "cf89d918a5e4f05bb062e1f58893ad99df1fef82e4ad227bf4df5743c9931abe",
+          "family": "school-program",
+          "targets": 64,
+          "shifted": 130,
+          "ce": 0.5093142986297607,
+          "pointer": 1.327301263809204,
+          "accuracy": 0.4000000059604645,
+          "choices": 5,
+          "loss": 0.5093142986297607,
+          "gradient_norm": 8.212797164916992,
+          "seconds": 0.19445941600133665
+        },
+        "eligible_gradient_median_p95": [
+          2.1075127124786377,
+          4.814707756042479
+        ],
+        "eligible_above_clip_norm": 206,
+        "gate_by_update": {
+          "64": 0.002261750865727663,
+          "128": 0.002077824901789427,
+          "192": 0.0012073165271431208,
+          "256": 0.001641467330045998,
+          "320": 0.0012799991527572274,
+          "384": 0.0005646041827276349,
+          "448": 0.00035768994712270796,
+          "512": 0.0004387987719383091,
+          "576": 0.00019732650252990425,
+          "640": 4.130083107156679e-05,
+          "704": 0.0002452317567076534,
+          "768": 0.0008169969078153372,
+          "832": 0.0004848743847105652,
+          "896": 0.0006038022111169994,
+          "960": 0.000625669548753649,
+          "1024": 0.000915554934181273,
+          "1088": 0.0014026835560798645,
+          "1152": 0.0011205414775758982,
+          "1216": 0.0012344312854111195,
+          "1280": 0.0015293771866708994,
+          "1344": 0.0016620889073237777,
+          "1408": 0.0010182458208873868,
+          "1472": 0.0011951019987463951,
+          "1536": 0.0016077161999419332
+        }
+      },
+      "storage": {
+        "logical": 130891366,
+        "allocated_blocks": 130920448,
+        "apfs_private": 93532160
+      }
+    },
+    "operand-aligned-62213-1536-q8": {
+      "workload": {
+        "sources": {
+          "docs/measurements/generalist/scores/development/thinking-calculator/batch-8/operand-aligned-62213-1536-q8.json": "073a526902dc49cf1346ba48bc71a44ca2bcbb10f235416ffccc1460bd4804be",
+          "docs/measurements/generalist/calculator-learning/exhibits/operand-aligned-62213-1536-q8.json": "b3e46080412a13437a286d97753ddde4ff3a8c9a6af465aadefab09519984d1d",
+          "docs/measurements/generalist/calculator-learning/calculator-tatqa/operand-aligned-62213-1536-q8.json": "408eaaf1cc87866861e6f46efa634ffd92ccbc3b028ca45246504debc15e565d"
+        },
+        "correct": {
+          "ordinary": 70,
+          "exhibits": 44,
+          "calculator-tatqa": 28
+        },
+        "seconds": {
+          "ordinary": 163.2274953799788,
+          "exhibits": 47.79095771101129,
+          "calculator-tatqa": 39.461823299963726
+        },
+        "total_correct": 142,
+        "total_seconds": 250.4802763909538,
+        "correct_jobs_per_minute": 34.014654258452836
+      },
+      "long_seconds": 210.36345137395256,
+      "expanded": 40,
+      "actions": {
+        "instruction-following": {
+          "ordinary": 32
+        },
+        "story-comprehension": {
+          "ordinary": 32
+        },
+        "commonsense": {
+          "ordinary": 32
+        },
+        "financial-reports": {
+          "executed": 15,
+          "ordinary": 17
+        },
+        "science": {
+          "ordinary": 32
+        },
+        "deduction": {
+          "ordinary": 32
+        },
+        "grade-school-math": {
+          "executed": 32
+        }
+      },
+      "execution_vs_raw": {
+        "sources": 224,
+        "orders": 1,
+        "gain": 0.013392857142857142,
+        "interval": [
+          -0.004464285714285714,
+          0.03125
+        ],
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 18,
+            "control": 18,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 14,
+            "both_correct": 18
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 12,
+            "control": 12,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 20,
+            "both_correct": 12
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 2,
+            "control": 2,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 30,
+            "both_correct": 2
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 4,
+            "control": 1,
+            "gain": 0.09375,
+            "interval": [
+              -0.03125,
+              0.21875
+            ],
+            "rescues": 4,
+            "spoils": 1,
+            "both_wrong": 27,
+            "both_correct": 0
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 4,
+            "control": 4,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 28,
+            "both_correct": 4
+          },
+          "science": {
+            "n": 32,
+            "candidate": 21,
+            "control": 21,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 11,
+            "both_correct": 21
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 13,
+            "control": 13,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 19,
+            "both_correct": 13
+          }
+        },
+        "candidate": 74,
+        "control": 71,
+        "rescues": 4,
+        "spoils": 1,
+        "both_wrong": 149,
+        "both_correct": 70,
+        "material": false
+      },
+      "service": {
+        "development/thinking": {
+          "requests": 224,
+          "planned": 224,
+          "capped": 37,
+          "seconds": 163.22551396295603,
+          "cold_load": 0.6544378329999745,
+          "native_batch_seconds_median_p95": [
+            7.08273387549707,
+            8.516530058647186
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 55163,
+          "generation_tokens": 29761,
+          "generation_steps": 15910,
+          "prompt_time": 24.614929596718866,
+          "decode_time": 136.85352394371876
+        },
+        "development/thinking-long": {
+          "requests": 224,
+          "planned": 224,
+          "capped": 24,
+          "seconds": 210.36153391495463,
+          "cold_load": 0.6434847499913303,
+          "native_batch_seconds_median_p95": [
+            9.092144104499312,
+            11.180325707999872
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 55163,
+          "generation_tokens": 41864,
+          "generation_steps": 21169,
+          "prompt_time": 24.628224614993087,
+          "decode_time": 183.79382288279885
+        },
+        "calculator-exhibits/thinking": {
+          "requests": 256,
+          "planned": 256,
+          "capped": 0,
+          "seconds": 47.787732793047326,
+          "cold_load": 0.6426890839939006,
+          "native_batch_seconds_median_p95": [
+            1.455968958500307,
+            1.9120047016112949
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 55970,
+          "generation_tokens": 10120,
+          "generation_steps": 2674,
+          "prompt_time": 20.090276320988778,
+          "decode_time": 26.65570596497855
+        },
+        "calculator-tatqa/thinking": {
+          "requests": 208,
+          "planned": 208,
+          "capped": 0,
+          "seconds": 39.45945870698779,
+          "cold_load": 0.6441510840086266,
+          "native_batch_seconds_median_p95": [
+            1.5461012084924732,
+            1.9431238122560899
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 56254,
+          "generation_tokens": 7126,
+          "generation_steps": 1847,
+          "prompt_time": 19.897290731882094,
+          "decode_time": 18.693533726749592
+        },
+        "report-context/thinking": {
+          "requests": 288,
+          "planned": 288,
+          "capped": 7,
+          "seconds": 139.561004165982,
+          "cold_load": 0.6452916249982081,
+          "native_batch_seconds_median_p95": [
+            3.87461277100374,
+            5.763273874752485
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 275639,
+          "generation_tokens": 14787,
+          "generation_steps": 4040,
+          "prompt_time": 95.88383783328754,
+          "decode_time": 42.273197639151476
+        }
+      },
+      "retention": {
+        "arm": "operand-aligned-62213-1536-q8",
+        "weights": "5b31a58b9e5ed7816961870e65cd87ad2c2ff5bce03aeb01994f5a833050d2c2",
+        "precision": 8,
+        "macro": 0.29910714285714285,
+        "worst_domain_gain": -0.125,
+        "seconds": 163.22551396295603,
+        "prose_penalties": {
+          "books": 0.08361994475126266,
+          "documentation": 0.02128093489618199
+        },
+        "prose_ok": true,
+        "development_pass": false,
+        "measurement_hashes": {
+          "docs/measurements/generalist/scores/development/thinking/batch-8/operand-aligned-62213-1536-q8.json": "bc985fccbf8b5722416e644140e91fadb8cbcdaed3f8a1ad1569f46e894b8871",
+          "docs/measurements/generalist/comparison/development/thinking/operand-aligned-62213-1536-q8.json": "a1ba931e823a40b4014a9c1007ad8fc648d1d7fb6187d8d2ec28175f7979dbf0",
+          "docs/measurements/generalist/retention/operand-aligned-62213-1536-q8.json": "ee18649834aeec375bec597a9ceaf95db538906f30fa0775fe05083a36ec3c4b"
+        }
+      },
+      "training": {
+        "sums": {
+          "updates": 1536,
+          "targets": 71060,
+          "shifted": 467504,
+          "operand_decisions": 1072,
+          "operand_hits_before_update": 769,
+          "operand_nll_sum_before_update": 826.303367389366
+        },
+        "families": {
+          "edited-report": {
+            "updates": 256,
+            "targets": 15022,
+            "shifted": 75198,
+            "operand_decisions": 0
+          },
+          "written-instructions": {
+            "updates": 64,
+            "targets": 4096,
+            "shifted": 62796,
+            "operand_decisions": 0
+          },
+          "grounded-reading": {
+            "updates": 64,
+            "targets": 4087,
+            "shifted": 32515,
+            "operand_decisions": 0
+          },
+          "table-reasoning": {
+            "updates": 64,
+            "targets": 4096,
+            "shifted": 70944,
+            "operand_decisions": 0
+          },
+          "checked-math": {
+            "updates": 9,
+            "targets": 45,
+            "shifted": 592,
+            "operand_decisions": 0
+          },
+          "raw-technical": {
+            "updates": 128,
+            "targets": 8192,
+            "shifted": 20352,
+            "operand_decisions": 0
+          },
+          "school-program": {
+            "updates": 256,
+            "targets": 13752,
+            "shifted": 31754,
+            "operand_decisions": 1072
+          },
+          "report-arithmetic": {
+            "updates": 64,
+            "targets": 1926,
+            "shifted": 18145,
+            "operand_decisions": 0
+          },
+          "stable-cell": {
+            "updates": 256,
+            "targets": 1854,
+            "shifted": 53904,
+            "operand_decisions": 0
+          },
+          "raw-book": {
+            "updates": 128,
+            "targets": 8192,
+            "shifted": 20352,
+            "operand_decisions": 0
+          },
+          "everyday-conversations": {
+            "updates": 64,
+            "targets": 4096,
+            "shifted": 61349,
+            "operand_decisions": 0
+          },
+          "inference": {
+            "updates": 64,
+            "targets": 1336,
+            "shifted": 4394,
+            "operand_decisions": 0
+          },
+          "explained-science": {
+            "updates": 29,
+            "targets": 116,
+            "shifted": 2050,
+            "operand_decisions": 0
+          },
+          "prose-rehearsal": {
+            "updates": 64,
+            "targets": 4096,
+            "shifted": 10176,
+            "operand_decisions": 0
+          },
+          "grounded-inference": {
+            "updates": 19,
+            "targets": 84,
+            "shifted": 986,
+            "operand_decisions": 0
+          },
+          "checked-report": {
+            "updates": 7,
+            "targets": 70,
+            "shifted": 1997,
+            "operand_decisions": 0
+          }
+        },
+        "training": "7fcd34f0af9066e5f8d09d3819c6234a575c488f9010860574a3e4736d557a2e",
+        "packs": {
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-64.json": "486cf8f4a0db8a6c35ef1fd9c3387845a3aa4d2430375885cfe09976dc6c9121",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-128.json": "5e95a32cfff8e694198c990db7d4270205ff574f5c6499d6d4b83dd24657fa2e",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-192.json": "37187f5c630a7994480588855662d724082e31f460b611283f761721df02e4e6",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-256.json": "c55d6b1c9b7098065ff41c73e8520bac8952505abbd8101bc3548482dce5d1fb",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-320.json": "31653b83656422c1a70d5d26908f2867269aee67e9bbcebb39ec03a44bcc0ffe",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-384.json": "f6b91c8ef478667a1d269668ba5a478ca2e7ed48d21b7832f6366a363fb2ae7f",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-448.json": "8cdb90b2ba0407e1d4c689b675a98ecd681c8c9654893d49488a98016bb6d4d2",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-512.json": "74e0bfdca3cf0924525f9ab6aca5a47426dda2f1dc8d51066495bff77552e9f4",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-576.json": "17caad2414972b9847b5c6dd87808ade9254465cc2acd343d70029db6f7822bf",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-640.json": "29f68a67e9265616921960fdc373f8387ee91cdbf0a0b966dbd5995e41f847f9",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-704.json": "5b1e138949782c74c5b3f3304474e3bc5d21afa10a215fbcd0893ef4f1e9bdb6",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-768.json": "2d63bafd9edadda0cc51db3078d98ad6fd7ab6e54f352b0587c305ee5a49baf7",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-832.json": "435fe4155e582d40bd69b5224c7722808d855217bc6dac581d37950f057634a2",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-896.json": "ded3f1621db829a90b7fada56f96b74839ec3a8e7e6d374c326f5f996b99c2c4",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-960.json": "a16a4fd9574984c06324a31184c0c5a80f61e022163eb15df53aae396f854aad",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-1024.json": "3e44ff3db0b72b18365b3b366a91d2e1eb914dfd76fbb7f966d905a525f6f864",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-1088.json": "6d903ee9a3268cee1da948669cdf81f7500e61dd053ffa2302270296cbddffb5",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-1152.json": "87b3bdadae0a85bbd74282e503f83eb6025e5b4fa8bd177bddcf0b54f2a402b3",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-1216.json": "6c63a7b1a5dc860be2c9a6c90318b545fd0abe7ecca99c1687640980a216dfee",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-1280.json": "db74a2941ec7605fd2ec5ae9d4c24358aa2ec791f2f1b321b25a3d80802e9af1",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-1344.json": "fe92d480616ae99736a4eb45c717ee4497b09b163f39bd60c96d0fd7bfeafed8",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-1408.json": "0e5fa71a0726fb45b1ca05f90d56ef1abfa8e34556d3741c36571a11a7c47534",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-1472.json": "ec59e2b40d9db1f150afba3aea0d69c5ec866676280fed2b6a296ac38f047c31",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-62213-1536.json": "9666857ba37496c7f92b7410ff4395ea220d33d309fe59769199e1f1b98eb5bb"
+        },
+        "optimizer_seconds": 602.8440342661343,
+        "worker_seconds": 610.0648099169921,
+        "peak_mlx_bytes": 6134157548,
+        "targets_per_optimizer_second": 117.8746009927827,
+        "step_seconds_median_p95": [
+          0.2082116669989773,
+          1.526631239506969
+        ],
+        "optimizer_step_seconds_sum": 602.8440342661343,
+        "first_operands": {
+          "step": 10,
+          "source": "cf89d918a5e4f05bb062e1f58893ad99df1fef82e4ad227bf4df5743c9931abe",
+          "family": "school-program",
+          "targets": 64,
+          "shifted": 130,
+          "ce": 0.5142809152603149,
+          "pointer": 1.3279937505722046,
+          "accuracy": 0.4000000059604645,
+          "choices": 5,
+          "loss": 0.8462793827056885,
+          "gradient_norm": 8.390885353088379,
+          "seconds": 0.19240258300851565
+        },
+        "eligible_gradient_median_p95": [
+          3.916135787963867,
+          9.417302513122552
+        ],
+        "eligible_above_clip_norm": 248,
+        "gate_by_update": {
+          "64": 0.002211609622463584,
+          "128": 0.0023739805910736322,
+          "192": 0.0015044959727674723,
+          "256": 0.002178574213758111,
+          "320": 0.0019073478179052472,
+          "384": 0.0014756122836843133,
+          "448": 0.0011969672050327063,
+          "512": 0.001569773769006133,
+          "576": 0.0014665116323158145,
+          "640": 0.0014085600851103663,
+          "704": 0.0016627473523840308,
+          "768": 0.0019704680889844894,
+          "832": 0.0017187271732836962,
+          "896": 0.0017277933657169342,
+          "960": 0.00169717229437083,
+          "1024": 0.0018701986409723759,
+          "1088": 0.0022908952087163925,
+          "1152": 0.0019234056817367673,
+          "1216": 0.001901645096950233,
+          "1280": 0.0020681091118603945,
+          "1344": 0.002193433465436101,
+          "1408": 0.001585255260579288,
+          "1472": 0.001699186279438436,
+          "1536": 0.0020097261294722557
+        }
+      },
+      "storage": {
+        "logical": 130891228,
+        "allocated_blocks": 130920448,
+        "apfs_private": 93532160
+      }
+    },
+    "operand-hard-73417-1536-q8": {
+      "workload": null,
+      "long_seconds": 197.89240496096318,
+      "expanded": null,
+      "actions": {
+        "instruction-following": {
+          "ordinary": 32
+        },
+        "story-comprehension": {
+          "ordinary": 32
+        },
+        "commonsense": {
+          "ordinary": 32
+        },
+        "financial-reports": {
+          "executed": 6,
+          "ordinary": 26
+        },
+        "science": {
+          "ordinary": 32
+        },
+        "deduction": {
+          "ordinary": 32
+        },
+        "grade-school-math": {
+          "executed": 31,
+          "ordinary": 1
+        }
+      },
+      "execution_vs_raw": {
+        "sources": 224,
+        "orders": 1,
+        "gain": 0.013392857142857142,
+        "interval": [
+          -0.004464285714285714,
+          0.03125
+        ],
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 19,
+            "control": 19,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 13,
+            "both_correct": 19
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 10,
+            "control": 10,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 22,
+            "both_correct": 10
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 2,
+            "control": 2,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 30,
+            "both_correct": 2
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 4,
+            "control": 1,
+            "gain": 0.09375,
+            "interval": [
+              -0.03125,
+              0.21875
+            ],
+            "rescues": 4,
+            "spoils": 1,
+            "both_wrong": 27,
+            "both_correct": 0
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 11,
+            "control": 11,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 21,
+            "both_correct": 11
+          },
+          "science": {
+            "n": 32,
+            "candidate": 21,
+            "control": 21,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 11,
+            "both_correct": 21
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 18,
+            "control": 18,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 14,
+            "both_correct": 18
+          }
+        },
+        "candidate": 85,
+        "control": 82,
+        "rescues": 4,
+        "spoils": 1,
+        "both_wrong": 138,
+        "both_correct": 81,
+        "material": false
+      },
+      "service": {
+        "development/thinking": {
+          "requests": 0,
+          "planned": 224
+        },
+        "development/thinking-long": {
+          "requests": 224,
+          "planned": 224,
+          "capped": 17,
+          "seconds": 197.8907830009848,
+          "cold_load": 0.6577677079912974,
+          "native_batch_seconds_median_p95": [
+            9.021398249999038,
+            10.650390879054612
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 55163,
+          "generation_tokens": 32482,
+          "generation_steps": 20290,
+          "prompt_time": 24.606500407855492,
+          "decode_time": 171.36144429905107
+        },
+        "calculator-exhibits/thinking": {
+          "requests": 256,
+          "planned": 256,
+          "capped": 0,
+          "seconds": 47.82735453901114,
+          "cold_load": 0.6469895420013927,
+          "native_batch_seconds_median_p95": [
+            1.4645738124963827,
+            1.9432392310962314
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 55970,
+          "generation_tokens": 10024,
+          "generation_steps": 2660,
+          "prompt_time": 20.132671372324694,
+          "decode_time": 26.639732600509888
+        },
+        "calculator-tatqa/thinking": {
+          "requests": 208,
+          "planned": 208,
+          "capped": 0,
+          "seconds": 39.35549516697938,
+          "cold_load": 0.6504745419952087,
+          "native_batch_seconds_median_p95": [
+            1.5390895624950645,
+            1.9312528959999327
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 56254,
+          "generation_tokens": 6964,
+          "generation_steps": 1844,
+          "prompt_time": 19.92498307135247,
+          "decode_time": 18.55707273176813
+        },
+        "report-context/thinking": {
+          "requests": 0,
+          "planned": 288
+        }
+      },
+      "retention": {
+        "arm": "operand-hard-73417-1536-q8",
+        "missing": [
+          "docs/measurements/generalist/scores/development/thinking/batch-8/operand-hard-73417-1536-q8.json",
+          "docs/measurements/generalist/comparison/development/thinking/operand-hard-73417-1536-q8.json"
+        ]
+      },
+      "training": {
+        "sums": {
+          "updates": 1536,
+          "targets": 71060,
+          "shifted": 467504,
+          "operand_decisions": 1072,
+          "operand_hits_before_update": 362,
+          "operand_nll_sum_before_update": 1434.7259281277657
+        },
+        "families": {
+          "raw-technical": {
+            "updates": 128,
+            "targets": 8192,
+            "shifted": 20352,
+            "operand_decisions": 0
+          },
+          "edited-report": {
+            "updates": 256,
+            "targets": 15022,
+            "shifted": 75198,
+            "operand_decisions": 0
+          },
+          "stable-cell": {
+            "updates": 256,
+            "targets": 1854,
+            "shifted": 53904,
+            "operand_decisions": 0
+          },
+          "grounded-reading": {
+            "updates": 64,
+            "targets": 4087,
+            "shifted": 32515,
+            "operand_decisions": 0
+          },
+          "school-program": {
+            "updates": 256,
+            "targets": 13752,
+            "shifted": 31754,
+            "operand_decisions": 1072
+          },
+          "explained-science": {
+            "updates": 29,
+            "targets": 116,
+            "shifted": 2050,
+            "operand_decisions": 0
+          },
+          "report-arithmetic": {
+            "updates": 64,
+            "targets": 1926,
+            "shifted": 18145,
+            "operand_decisions": 0
+          },
+          "prose-rehearsal": {
+            "updates": 64,
+            "targets": 4096,
+            "shifted": 10176,
+            "operand_decisions": 0
+          },
+          "written-instructions": {
+            "updates": 64,
+            "targets": 4096,
+            "shifted": 62796,
+            "operand_decisions": 0
+          },
+          "table-reasoning": {
+            "updates": 64,
+            "targets": 4096,
+            "shifted": 70944,
+            "operand_decisions": 0
+          },
+          "raw-book": {
+            "updates": 128,
+            "targets": 8192,
+            "shifted": 20352,
+            "operand_decisions": 0
+          },
+          "everyday-conversations": {
+            "updates": 64,
+            "targets": 4096,
+            "shifted": 61349,
+            "operand_decisions": 0
+          },
+          "inference": {
+            "updates": 64,
+            "targets": 1336,
+            "shifted": 4394,
+            "operand_decisions": 0
+          },
+          "checked-math": {
+            "updates": 9,
+            "targets": 45,
+            "shifted": 592,
+            "operand_decisions": 0
+          },
+          "checked-report": {
+            "updates": 7,
+            "targets": 70,
+            "shifted": 1997,
+            "operand_decisions": 0
+          },
+          "grounded-inference": {
+            "updates": 19,
+            "targets": 84,
+            "shifted": 986,
+            "operand_decisions": 0
+          }
+        },
+        "training": "7fcd34f0af9066e5f8d09d3819c6234a575c488f9010860574a3e4736d557a2e",
+        "packs": {
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-64.json": "c2231afabd1c31ea1b3348dbaedb8b789535264cedd211e66162a5b4a39eeff6",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-128.json": "44a58a1252aecdd78be8c47b50301eaee86d184779029a31748c70efec2a9616",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-192.json": "5752ba197e2d533329a27b1e2becd39aacffceff39bc93814347c3afc4247db7",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-256.json": "c38a27506a7ad174e713d2d1c8511540d1918e848663aaf877800f91b9ff2d4c",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-320.json": "4349924aa83afaeb92f422b11f6e89d909a42fbc4b2eb2564017348fd8ed2e19",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-384.json": "041f4a56fc2a69fb9637c0d67d0ea0964bf92d9d0e558a4d9d6648df0f57a7d4",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-448.json": "1e1ba7cb07d61b98504a9f3791a6a940bca7809a4ae8906584b72fe4d9b32fd7",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-512.json": "866dbe809e559e8887d3c68b0afe9eb70ced264a9ae6a7e68040b577d2ce4a94",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-576.json": "d2b8f5be6b20e8a4ad26aa864fc050cf678da7a74138e454537efb5c1040ec85",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-640.json": "cbc981e92988443b44c7956e3ad46bc124b05dc4c9e373f79e5225689787451f",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-704.json": "a7fcc4717fa36cee5252c4d474e5a3205813b68c4a5ce4100449875887a5ee41",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-768.json": "cf41f5010f4f89f0208f2927ef345a4106a19ecb7292b7a0cc8c1ffff2fb389d",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-832.json": "633fdd83888ff762fe974cb79c17acb67b117e3fbd82e92e33a25396e3fed3c1",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-896.json": "21f21e84fefc5d36d6d0459c9170c0255156a4595b8b5e9fb499a7068ffaa5f6",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-960.json": "7e9fc7984326409e16b0eb0cba6cfe896db8c8c25b3af1abb0ac9309128b5abf",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-1024.json": "bf4ca25767c7239abbbd4a0b332ff9795db854597e99041449cbdcf7374f1a62",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-1088.json": "24c08a2dadd887b1fa6b50c4bae3eb4e20a0900fdd603c01cf4a6b5402669ea2",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-1152.json": "18c15e2f32f47b9f32e7c47dbe181d8adce94a8feaf2eaa40d0fffea2def1cf5",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-1216.json": "65ecf30f84656ad8079795a7e1fd651ff6cbe28bec42895add66fc817580141b",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-1280.json": "6a56694354b435ecdeca451b20b3f558117185b3a8d453cd78363e0f9be96a95",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-1344.json": "cf98bb015b63bafd05d7759dbc1969c9cbe00fb643c6a579505c1954f93abe8f",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-1408.json": "9b86945fb2a58896729ea822bd249706113577cc88b73c94109119c782c40a42",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-1472.json": "a7360b33ada0f7a076b51ed583c75129e0a05b4296d6a6b63ed74d2142367e27",
+          "docs/measurements/generalist/operand-alignment/fit/operand-hard-73417-1536.json": "08ad87d5e73c7fe17e4811d3a2a33b7ea190140ad5021cb2896d9302660adde6"
+        },
+        "optimizer_seconds": 601.4013406777958,
+        "worker_seconds": 608.7250318330043,
+        "peak_mlx_bytes": 6134157548,
+        "targets_per_optimizer_second": 118.15736878789367,
+        "step_seconds_median_p95": [
+          0.209446521497739,
+          1.5081696874913177
+        ],
+        "optimizer_step_seconds_sum": 601.4013406777958,
+        "first_operands": {
+          "step": 12,
+          "source": "77f5d6f5bcb19e7afffc129aa29bc83e59367200dd077c85c885ca52e8cf1075",
+          "family": "school-program",
+          "targets": 64,
+          "shifted": 167,
+          "ce": 0.36268001794815063,
+          "pointer": 1.26957368850708,
+          "accuracy": 0.1666666716337204,
+          "choices": 6,
+          "loss": 0.36268001794815063,
+          "gradient_norm": 6.861289024353027,
+          "seconds": 0.22081412500119768
+        },
+        "eligible_gradient_median_p95": [
+          2.014011859893799,
+          4.282218027114866
+        ],
+        "eligible_above_clip_norm": 213,
+        "gate_by_update": {
+          "64": 0.0013360128505155444,
+          "128": 0.0007948438869789243,
+          "192": 0.0007604752900078893,
+          "256": 0.0009588025277480483,
+          "320": 0.0007844111532904208,
+          "384": 0.001335723209194839,
+          "448": 0.001546445651911199,
+          "512": 0.001381340203806758,
+          "576": 0.0012759348610416055,
+          "640": 0.001621107803657651,
+          "704": 0.0020617381669580936,
+          "768": 0.002476251684129238,
+          "832": 0.0023185131140053272,
+          "896": 0.0027096851263195276,
+          "960": 0.003013084176927805,
+          "1024": 0.0024646413512527943,
+          "1088": 0.0018815224757418036,
+          "1152": 0.001922530122101307,
+          "1216": 0.002042870270088315,
+          "1280": 0.002213285770267248,
+          "1344": 0.002306195441633463,
+          "1408": 0.0021658281330019236,
+          "1472": 0.0019007561495527625,
+          "1536": 0.0015662848018109798
+        }
+      },
+      "storage": {
+        "logical": 130890355,
+        "allocated_blocks": 130920448,
+        "apfs_private": 93532160
+      }
+    },
+    "operand-aligned-73417-1536-q8": {
+      "workload": null,
+      "long_seconds": 196.89947887895687,
+      "expanded": null,
+      "actions": {
+        "instruction-following": {
+          "ordinary": 32
+        },
+        "story-comprehension": {
+          "ordinary": 32
+        },
+        "commonsense": {
+          "ordinary": 32
+        },
+        "financial-reports": {
+          "ordinary": 29,
+          "executed": 3
+        },
+        "science": {
+          "ordinary": 32
+        },
+        "deduction": {
+          "ordinary": 32
+        },
+        "grade-school-math": {
+          "executed": 31,
+          "invalid": 1
+        }
+      },
+      "execution_vs_raw": {
+        "sources": 224,
+        "orders": 1,
+        "gain": 0.004464285714285714,
+        "interval": [
+          -0.008928571428571428,
+          0.017857142857142856
+        ],
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 20,
+            "control": 20,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 12,
+            "both_correct": 20
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 11,
+            "control": 11,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 21,
+            "both_correct": 11
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 2,
+            "control": 2,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 30,
+            "both_correct": 2
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 2,
+            "control": 1,
+            "gain": 0.03125,
+            "interval": [
+              -0.0625,
+              0.125
+            ],
+            "rescues": 2,
+            "spoils": 1,
+            "both_wrong": 29,
+            "both_correct": 0
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 10,
+            "control": 10,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 22,
+            "both_correct": 10
+          },
+          "science": {
+            "n": 32,
+            "candidate": 18,
+            "control": 18,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 14,
+            "both_correct": 18
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 19,
+            "control": 19,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 13,
+            "both_correct": 19
+          }
+        },
+        "candidate": 82,
+        "control": 81,
+        "rescues": 2,
+        "spoils": 1,
+        "both_wrong": 141,
+        "both_correct": 80,
+        "material": false
+      },
+      "service": {
+        "development/thinking": {
+          "requests": 0,
+          "planned": 224
+        },
+        "development/thinking-long": {
+          "requests": 224,
+          "planned": 224,
+          "capped": 15,
+          "seconds": 196.89795016798598,
+          "cold_load": 0.650773624991416,
+          "native_batch_seconds_median_p95": [
+            8.33294420799939,
+            10.781065354395832
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 55163,
+          "generation_tokens": 33662,
+          "generation_steps": 20053,
+          "prompt_time": 24.580067449322087,
+          "decode_time": 170.3550214308343
+        },
+        "calculator-exhibits/thinking": {
+          "requests": 256,
+          "planned": 256,
+          "capped": 0,
+          "seconds": 47.413335041026585,
+          "cold_load": 0.6867825420049485,
+          "native_batch_seconds_median_p95": [
+            1.4608812290025526,
+            1.9179445456451503
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 55970,
+          "generation_tokens": 10021,
+          "generation_steps": 2642,
+          "prompt_time": 20.067226461629616,
+          "decode_time": 26.318009869588423
+        },
+        "calculator-tatqa/thinking": {
+          "requests": 208,
+          "planned": 208,
+          "capped": 0,
+          "seconds": 39.12016037297144,
+          "cold_load": 0.6503523749997839,
+          "native_batch_seconds_median_p95": [
+            1.5415865204995498,
+            1.9176666772473254
+          ],
+          "peak_mlx_bytes": 2563825668,
+          "prompt_tokens": 56254,
+          "generation_tokens": 6909,
+          "generation_steps": 1820,
+          "prompt_time": 19.896448140774737,
+          "decode_time": 18.34832862323674
+        },
+        "report-context/thinking": {
+          "requests": 0,
+          "planned": 288
+        }
+      },
+      "retention": {
+        "arm": "operand-aligned-73417-1536-q8",
+        "missing": [
+          "docs/measurements/generalist/scores/development/thinking/batch-8/operand-aligned-73417-1536-q8.json",
+          "docs/measurements/generalist/comparison/development/thinking/operand-aligned-73417-1536-q8.json"
+        ]
+      },
+      "training": {
+        "sums": {
+          "updates": 1536,
+          "targets": 71060,
+          "shifted": 467504,
+          "operand_decisions": 1072,
+          "operand_hits_before_update": 775,
+          "operand_nll_sum_before_update": 824.3001780696213
+        },
+        "families": {
+          "raw-technical": {
+            "updates": 128,
+            "targets": 8192,
+            "shifted": 20352,
+            "operand_decisions": 0
+          },
+          "edited-report": {
+            "updates": 256,
+            "targets": 15022,
+            "shifted": 75198,
+            "operand_decisions": 0
+          },
+          "stable-cell": {
+            "updates": 256,
+            "targets": 1854,
+            "shifted": 53904,
+            "operand_decisions": 0
+          },
+          "grounded-reading": {
+            "updates": 64,
+            "targets": 4087,
+            "shifted": 32515,
+            "operand_decisions": 0
+          },
+          "school-program": {
+            "updates": 256,
+            "targets": 13752,
+            "shifted": 31754,
+            "operand_decisions": 1072
+          },
+          "explained-science": {
+            "updates": 29,
+            "targets": 116,
+            "shifted": 2050,
+            "operand_decisions": 0
+          },
+          "report-arithmetic": {
+            "updates": 64,
+            "targets": 1926,
+            "shifted": 18145,
+            "operand_decisions": 0
+          },
+          "prose-rehearsal": {
+            "updates": 64,
+            "targets": 4096,
+            "shifted": 10176,
+            "operand_decisions": 0
+          },
+          "written-instructions": {
+            "updates": 64,
+            "targets": 4096,
+            "shifted": 62796,
+            "operand_decisions": 0
+          },
+          "table-reasoning": {
+            "updates": 64,
+            "targets": 4096,
+            "shifted": 70944,
+            "operand_decisions": 0
+          },
+          "raw-book": {
+            "updates": 128,
+            "targets": 8192,
+            "shifted": 20352,
+            "operand_decisions": 0
+          },
+          "everyday-conversations": {
+            "updates": 64,
+            "targets": 4096,
+            "shifted": 61349,
+            "operand_decisions": 0
+          },
+          "inference": {
+            "updates": 64,
+            "targets": 1336,
+            "shifted": 4394,
+            "operand_decisions": 0
+          },
+          "checked-math": {
+            "updates": 9,
+            "targets": 45,
+            "shifted": 592,
+            "operand_decisions": 0
+          },
+          "checked-report": {
+            "updates": 7,
+            "targets": 70,
+            "shifted": 1997,
+            "operand_decisions": 0
+          },
+          "grounded-inference": {
+            "updates": 19,
+            "targets": 84,
+            "shifted": 986,
+            "operand_decisions": 0
+          }
+        },
+        "training": "7fcd34f0af9066e5f8d09d3819c6234a575c488f9010860574a3e4736d557a2e",
+        "packs": {
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-64.json": "7b630b517172bef64adcd985433611116e83f551d7f1dbd6aebd289bca4c819f",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-128.json": "72bfc0095ce0a4df9abbbbc64865452f31d62a4f6d79715db29a82db245c988e",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-192.json": "76ab8099130fa9cbbc755866d3db912067d5ce8494ff7a8f3a5fb7975d0170e9",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-256.json": "7c6c82f859259f645bb9367dbdd945618bc85b1d4e07540fb629904e1c57a350",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-320.json": "c9ffe3b7a5fc5725a67ce56e87068fa71c63cb6294e925a8650407341d27f629",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-384.json": "c0e0fe050ca9e8b0caac1ce3fbb1adf6645cbeb5c0b21ffd7e22ccb41fe10d02",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-448.json": "977b41ec0fefffff6a9f29dfcf3be38073c31f98fe850ffc086e786d8d2b7648",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-512.json": "9fe734b1267c49930af9f1daa819f93e5c5bb19bd930a1299d344057a05be086",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-576.json": "0b87a5df9ba92d0819208f71c914fcf95bd8f8e4e7fce7e14ca411836986eb87",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-640.json": "8773d94f04b956dc659cf5b4d1fe8a81e8d01d5e4652acd120615a507115bad1",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-704.json": "e4b6ffd79398f9654caceb70cba541b8058cc297b463361bda8c62788c0d27c2",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-768.json": "73ff4587f8d7db6bdf4ea0417217b9d83b2c9ce6ca919f40d40cbe4ff4e12a13",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-832.json": "ff517e5357346dbe975339cef4e4420f21088d9f8f7ba93a679a068b36b30b50",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-896.json": "18413399eba8e9b4655e78ebd570c6902db2f98704480ce88901f1ab3fa0afd7",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-960.json": "05ef86e4dd491463d57adda78a277b4805a0c475f049f83ebda14a4ff069791f",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-1024.json": "235c056641a588c64c6ebb935c8214f6600200231cfba44806ed6dadaf9dbb69",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-1088.json": "528dcd2f82064ceae43da92b1197f3f65a94dedf602ff0bffec3a28b39cf4598",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-1152.json": "29672b4e1723f7c7164f6a86641d650c2948642699d9eb3760084a3e0233e41d",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-1216.json": "2649a30df3f811c5f6243d9b23c13c9ba62246eaa2e79e7c6a900f0bdb4984b5",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-1280.json": "1bd20c57a03fcde3d505516dec6205035bdd6a0befab302be19f16075b030d09",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-1344.json": "f2911e3f38ff1e662b3aee8fb78b7cab76de2055891064b8078fee53d4808262",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-1408.json": "abc17c8acba3207d523122bbc51dfde0517f55d0b3e1d3165124cc455b5bdc73",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-1472.json": "ca6af9215152308d7bb1d13cd8329224f8f30e661a556aeeb86fe8a541e22ddb",
+          "docs/measurements/generalist/operand-alignment/fit/operand-aligned-73417-1536.json": "3110e1680954492c36451ab744daa9af771eb39c1fd4e01bf3bac81a92530894"
+        },
+        "optimizer_seconds": 600.4181304421654,
+        "worker_seconds": 607.672743624993,
+        "peak_mlx_bytes": 6134157548,
+        "targets_per_optimizer_second": 118.35085650673031,
+        "step_seconds_median_p95": [
+          0.20873077050055144,
+          1.5054842499921506
+        ],
+        "optimizer_step_seconds_sum": 600.4181304421654,
+        "first_operands": {
+          "step": 12,
+          "source": "77f5d6f5bcb19e7afffc129aa29bc83e59367200dd077c85c885ca52e8cf1075",
+          "family": "school-program",
+          "targets": 64,
+          "shifted": 167,
+          "ce": 0.3664230704307556,
+          "pointer": 1.2712221145629883,
+          "accuracy": 0.1666666716337204,
+          "choices": 6,
+          "loss": 0.6842285990715027,
+          "gradient_norm": 6.847718715667725,
+          "seconds": 0.22045491699827835
+        },
+        "eligible_gradient_median_p95": [
+          3.815497875213623,
+          10.553584098815916
+        ],
+        "eligible_above_clip_norm": 246,
+        "gate_by_update": {
+          "64": 0.001382549642585218,
+          "128": 0.0003503601183183491,
+          "192": 0.00049144949298352,
+          "256": 0.0008194730617105961,
+          "320": 0.0011750106932595372,
+          "384": 0.00208895280957222,
+          "448": 0.002088582841679454,
+          "512": 0.001884478610008955,
+          "576": 0.0017926654545590281,
+          "640": 0.0021613154094666243,
+          "704": 0.0023830805439502,
+          "768": 0.0026202655863016844,
+          "832": 0.002459922106936574,
+          "896": 0.0027796602807939053,
+          "960": 0.003105863695964217,
+          "1024": 0.0025262499693781137,
+          "1088": 0.001758926548063755,
+          "1152": 0.0018356128130108118,
+          "1216": 0.0020232221577316523,
+          "1280": 0.0022888740058988333,
+          "1344": 0.002277707913890481,
+          "1408": 0.0021073161624372005,
+          "1472": 0.0018469138303771615,
+          "1536": 0.0014591952785849571
+        }
+      },
+      "storage": {
+        "logical": 130890274,
+        "allocated_blocks": 130920448,
+        "apfs_private": 93532160
+      }
+    }
+  },
+  "comparisons": {
+    "operand-hard-62213-1536-q8": {
+      "content_vs_base": {
+        "sources": 224,
+        "orders": 1,
+        "gain": -0.08928571428571429,
+        "interval": [
+          -0.16071428571428573,
+          -0.017857142857142856
+        ],
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 18,
+            "control": 14,
+            "gain": 0.125,
+            "interval": [
+              -0.09375,
+              0.34375
+            ],
+            "rescues": 9,
+            "spoils": 5,
+            "both_wrong": 9,
+            "both_correct": 9
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 13,
+            "control": 9,
+            "gain": 0.125,
+            "interval": [
+              -0.09375,
+              0.34375
+            ],
+            "rescues": 9,
+            "spoils": 5,
+            "both_wrong": 14,
+            "both_correct": 4
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 2,
+            "control": 4,
+            "gain": -0.0625,
+            "interval": [
+              -0.15625,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 2,
+            "both_wrong": 28,
+            "both_correct": 2
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 2,
+            "control": 10,
+            "gain": -0.25,
+            "interval": [
+              -0.4375,
+              -0.09375
+            ],
+            "rescues": 1,
+            "spoils": 9,
+            "both_wrong": 21,
+            "both_correct": 1
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 10,
+            "control": 14,
+            "gain": -0.125,
+            "interval": [
+              -0.28125,
+              0.03125
+            ],
+            "rescues": 2,
+            "spoils": 6,
+            "both_wrong": 16,
+            "both_correct": 8
+          },
+          "science": {
+            "n": 32,
+            "candidate": 21,
+            "control": 26,
+            "gain": -0.15625,
+            "interval": [
+              -0.34375,
+              0.03125
+            ],
+            "rescues": 3,
+            "spoils": 8,
+            "both_wrong": 3,
+            "both_correct": 18
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 18,
+            "control": 27,
+            "gain": -0.28125,
+            "interval": [
+              -0.46875,
+              -0.09375
+            ],
+            "rescues": 1,
+            "spoils": 10,
+            "both_wrong": 4,
+            "both_correct": 17
+          }
+        },
+        "candidate": 84,
+        "control": 104,
+        "rescues": 25,
+        "spoils": 45,
+        "both_wrong": 95,
+        "both_correct": 59,
+        "material": false
+      },
+      "strict_vs_base": {
+        "sources": 224,
+        "orders": 1,
+        "gain": 0.10267857142857142,
+        "interval": [
+          0.03125,
+          0.17410714285714285
+        ],
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 18,
+            "control": 12,
+            "gain": 0.1875,
+            "interval": [
+              -0.0625,
+              0.40625
+            ],
+            "rescues": 11,
+            "spoils": 5,
+            "both_wrong": 9,
+            "both_correct": 7
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 13,
+            "control": 9,
+            "gain": 0.125,
+            "interval": [
+              -0.09375,
+              0.34375
+            ],
+            "rescues": 9,
+            "spoils": 5,
+            "both_wrong": 14,
+            "both_correct": 4
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 2,
+            "control": 4,
+            "gain": -0.0625,
+            "interval": [
+              -0.15625,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 2,
+            "both_wrong": 28,
+            "both_correct": 2
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 2,
+            "control": 10,
+            "gain": -0.25,
+            "interval": [
+              -0.4375,
+              -0.09375
+            ],
+            "rescues": 1,
+            "spoils": 9,
+            "both_wrong": 21,
+            "both_correct": 1
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 8,
+            "control": 12,
+            "gain": -0.125,
+            "interval": [
+              -0.34375,
+              0.09375
+            ],
+            "rescues": 4,
+            "spoils": 8,
+            "both_wrong": 16,
+            "both_correct": 4
+          },
+          "science": {
+            "n": 32,
+            "candidate": 21,
+            "control": 9,
+            "gain": 0.375,
+            "interval": [
+              0.15625,
+              0.59375
+            ],
+            "rescues": 14,
+            "spoils": 2,
+            "both_wrong": 9,
+            "both_correct": 7
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 15,
+            "control": 0,
+            "gain": 0.46875,
+            "interval": [
+              0.3125,
+              0.65625
+            ],
+            "rescues": 15,
+            "spoils": 0,
+            "both_wrong": 17,
+            "both_correct": 0
+          }
+        },
+        "candidate": 79,
+        "control": 56,
+        "rescues": 54,
+        "spoils": 31,
+        "both_wrong": 114,
+        "both_correct": 25,
+        "material": true
+      },
+      "numeric_vs_hard": {
+        "sources": 64,
+        "orders": 1,
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": {
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 2,
+            "control": 2,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 30,
+            "both_correct": 2
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 2,
+            "control": 2,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 30,
+            "both_correct": 2
+          }
+        },
+        "candidate": 4,
+        "control": 4,
+        "rescues": 0,
+        "spoils": 0,
+        "both_wrong": 60,
+        "both_correct": 4,
+        "material": false
+      },
+      "finance_vs_parent": {
+        "sources": 116,
+        "orders": 1,
+        "gain": -0.02586206896551724,
+        "interval": [
+          -0.08620689655172414,
+          0.034482758620689655
+        ],
+        "passed": false
+      },
+      "gates": {
+        "content": false,
+        "families": false,
+        "speed": true,
+        "prose": true,
+        "financial_preservation": true
+      },
+      "publisher_pairs": {
+        "base": {
+          "exhibits": {
+            "gain": 0.640625,
+            "interval": [
+              0.515625,
+              0.75
+            ],
+            "rescues": 41,
+            "spoils": 0,
+            "both_wrong": 23,
+            "both_correct": 0
+          },
+          "calculator-tatqa": {
+            "gain": 0.5,
+            "interval": [
+              0.36538461538461536,
+              0.6346153846153846
+            ],
+            "rescues": 26,
+            "spoils": 0,
+            "both_wrong": 26,
+            "both_correct": 0
+          }
+        },
+        "operand-hard-62213-1536-q8": {
+          "exhibits": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 23,
+            "both_correct": 41
+          },
+          "calculator-tatqa": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 26,
+            "both_correct": 26
+          }
+        },
+        "filing-compact-37003-1024-q8": {
+          "exhibits": {
+            "gain": -0.03125,
+            "interval": [
+              -0.109375,
+              0.046875
+            ],
+            "rescues": 2,
+            "spoils": 4,
+            "both_wrong": 19,
+            "both_correct": 39
+          },
+          "calculator-tatqa": {
+            "gain": -0.019230769230769232,
+            "interval": [
+              -0.11538461538461539,
+              0.07692307692307693
+            ],
+            "rescues": 3,
+            "spoils": 4,
+            "both_wrong": 22,
+            "both_correct": 23
+          }
+        }
+      },
+      "expanded_vs_hard": null
+    },
+    "operand-aligned-62213-1536-q8": {
+      "content_vs_base": {
+        "sources": 224,
+        "orders": 1,
+        "gain": -0.10714285714285714,
+        "interval": [
+          -0.17410714285714285,
+          -0.03571428571428571
+        ],
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 18,
+            "control": 14,
+            "gain": 0.125,
+            "interval": [
+              -0.09375,
+              0.34375
+            ],
+            "rescues": 9,
+            "spoils": 5,
+            "both_wrong": 9,
+            "both_correct": 9
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 12,
+            "control": 9,
+            "gain": 0.09375,
+            "interval": [
+              -0.125,
+              0.3125
+            ],
+            "rescues": 8,
+            "spoils": 5,
+            "both_wrong": 15,
+            "both_correct": 4
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 2,
+            "control": 4,
+            "gain": -0.0625,
+            "interval": [
+              -0.15625,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 2,
+            "both_wrong": 28,
+            "both_correct": 2
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 4,
+            "control": 10,
+            "gain": -0.1875,
+            "interval": [
+              -0.34375,
+              -0.03125
+            ],
+            "rescues": 1,
+            "spoils": 7,
+            "both_wrong": 21,
+            "both_correct": 3
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 6,
+            "control": 14,
+            "gain": -0.25,
+            "interval": [
+              -0.4375,
+              -0.09375
+            ],
+            "rescues": 1,
+            "spoils": 9,
+            "both_wrong": 17,
+            "both_correct": 5
+          },
+          "science": {
+            "n": 32,
+            "candidate": 21,
+            "control": 26,
+            "gain": -0.15625,
+            "interval": [
+              -0.34375,
+              0.03125
+            ],
+            "rescues": 3,
+            "spoils": 8,
+            "both_wrong": 3,
+            "both_correct": 18
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 17,
+            "control": 27,
+            "gain": -0.3125,
+            "interval": [
+              -0.5,
+              -0.125
+            ],
+            "rescues": 1,
+            "spoils": 11,
+            "both_wrong": 4,
+            "both_correct": 16
+          }
+        },
+        "candidate": 80,
+        "control": 104,
+        "rescues": 23,
+        "spoils": 47,
+        "both_wrong": 97,
+        "both_correct": 57,
+        "material": false
+      },
+      "strict_vs_base": {
+        "sources": 224,
+        "orders": 1,
+        "gain": 0.08035714285714286,
+        "interval": [
+          0.013392857142857142,
+          0.14732142857142858
+        ],
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 18,
+            "control": 12,
+            "gain": 0.1875,
+            "interval": [
+              -0.0625,
+              0.40625
+            ],
+            "rescues": 11,
+            "spoils": 5,
+            "both_wrong": 9,
+            "both_correct": 7
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 12,
+            "control": 9,
+            "gain": 0.09375,
+            "interval": [
+              -0.125,
+              0.3125
+            ],
+            "rescues": 8,
+            "spoils": 5,
+            "both_wrong": 15,
+            "both_correct": 4
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 2,
+            "control": 4,
+            "gain": -0.0625,
+            "interval": [
+              -0.15625,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 2,
+            "both_wrong": 28,
+            "both_correct": 2
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 4,
+            "control": 10,
+            "gain": -0.1875,
+            "interval": [
+              -0.34375,
+              -0.03125
+            ],
+            "rescues": 1,
+            "spoils": 7,
+            "both_wrong": 21,
+            "both_correct": 3
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 4,
+            "control": 12,
+            "gain": -0.25,
+            "interval": [
+              -0.40625,
+              -0.09375
+            ],
+            "rescues": 0,
+            "spoils": 8,
+            "both_wrong": 20,
+            "both_correct": 4
+          },
+          "science": {
+            "n": 32,
+            "candidate": 21,
+            "control": 9,
+            "gain": 0.375,
+            "interval": [
+              0.15625,
+              0.59375
+            ],
+            "rescues": 14,
+            "spoils": 2,
+            "both_wrong": 9,
+            "both_correct": 7
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 13,
+            "control": 0,
+            "gain": 0.40625,
+            "interval": [
+              0.25,
+              0.59375
+            ],
+            "rescues": 13,
+            "spoils": 0,
+            "both_wrong": 19,
+            "both_correct": 0
+          }
+        },
+        "candidate": 74,
+        "control": 56,
+        "rescues": 47,
+        "spoils": 29,
+        "both_wrong": 121,
+        "both_correct": 27,
+        "material": true
+      },
+      "numeric_vs_hard": {
+        "sources": 64,
+        "orders": 1,
+        "gain": 0.03125,
+        "interval": [
+          0.0,
+          0.078125
+        ],
+        "families": {
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 4,
+            "control": 2,
+            "gain": 0.0625,
+            "interval": [
+              0.0,
+              0.15625
+            ],
+            "rescues": 2,
+            "spoils": 0,
+            "both_wrong": 28,
+            "both_correct": 2
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 2,
+            "control": 2,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 30,
+            "both_correct": 2
+          }
+        },
+        "candidate": 6,
+        "control": 4,
+        "rescues": 2,
+        "spoils": 0,
+        "both_wrong": 58,
+        "both_correct": 4,
+        "material": false
+      },
+      "finance_vs_parent": {
+        "sources": 116,
+        "orders": 1,
+        "gain": 0.017241379310344827,
+        "interval": [
+          -0.034482758620689655,
+          0.06896551724137931
+        ],
+        "passed": false
+      },
+      "gates": {
+        "content": false,
+        "families": false,
+        "speed": true,
+        "prose": true,
+        "financial_preservation": true
+      },
+      "publisher_pairs": {
+        "base": {
+          "exhibits": {
+            "gain": 0.6875,
+            "interval": [
+              0.578125,
+              0.796875
+            ],
+            "rescues": 44,
+            "spoils": 0,
+            "both_wrong": 20,
+            "both_correct": 0
+          },
+          "calculator-tatqa": {
+            "gain": 0.5384615384615384,
+            "interval": [
+              0.40384615384615385,
+              0.6730769230769231
+            ],
+            "rescues": 28,
+            "spoils": 0,
+            "both_wrong": 24,
+            "both_correct": 0
+          }
+        },
+        "operand-hard-62213-1536-q8": {
+          "exhibits": {
+            "gain": 0.046875,
+            "interval": [
+              -0.015625,
+              0.125
+            ],
+            "rescues": 4,
+            "spoils": 1,
+            "both_wrong": 19,
+            "both_correct": 40
+          },
+          "calculator-tatqa": {
+            "gain": 0.038461538461538464,
+            "interval": [
+              0.0,
+              0.09615384615384616
+            ],
+            "rescues": 2,
+            "spoils": 0,
+            "both_wrong": 24,
+            "both_correct": 26
+          }
+        },
+        "filing-compact-37003-1024-q8": {
+          "exhibits": {
+            "gain": 0.015625,
+            "interval": [
+              -0.046875,
+              0.078125
+            ],
+            "rescues": 3,
+            "spoils": 2,
+            "both_wrong": 18,
+            "both_correct": 41
+          },
+          "calculator-tatqa": {
+            "gain": 0.019230769230769232,
+            "interval": [
+              -0.057692307692307696,
+              0.09615384615384616
+            ],
+            "rescues": 3,
+            "spoils": 2,
+            "both_wrong": 22,
+            "both_correct": 25
+          }
+        }
+      },
+      "expanded_vs_hard": null
+    },
+    "operand-hard-73417-1536-q8": {
+      "content_vs_base": {
+        "sources": 224,
+        "orders": 1,
+        "gain": -0.07142857142857142,
+        "interval": [
+          -0.14285714285714285,
+          0.0
+        ],
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 19,
+            "control": 14,
+            "gain": 0.15625,
+            "interval": [
+              -0.0625,
+              0.375
+            ],
+            "rescues": 10,
+            "spoils": 5,
+            "both_wrong": 8,
+            "both_correct": 9
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 10,
+            "control": 9,
+            "gain": 0.03125,
+            "interval": [
+              -0.15625,
+              0.21875
+            ],
+            "rescues": 5,
+            "spoils": 4,
+            "both_wrong": 18,
+            "both_correct": 5
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 2,
+            "control": 4,
+            "gain": -0.0625,
+            "interval": [
+              -0.15625,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 2,
+            "both_wrong": 28,
+            "both_correct": 2
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 4,
+            "control": 10,
+            "gain": -0.1875,
+            "interval": [
+              -0.34375,
+              -0.03125
+            ],
+            "rescues": 1,
+            "spoils": 7,
+            "both_wrong": 21,
+            "both_correct": 3
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 11,
+            "control": 14,
+            "gain": -0.09375,
+            "interval": [
+              -0.3125,
+              0.125
+            ],
+            "rescues": 5,
+            "spoils": 8,
+            "both_wrong": 13,
+            "both_correct": 6
+          },
+          "science": {
+            "n": 32,
+            "candidate": 21,
+            "control": 26,
+            "gain": -0.15625,
+            "interval": [
+              -0.375,
+              0.0625
+            ],
+            "rescues": 4,
+            "spoils": 9,
+            "both_wrong": 2,
+            "both_correct": 17
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 21,
+            "control": 27,
+            "gain": -0.1875,
+            "interval": [
+              -0.375,
+              0.0
+            ],
+            "rescues": 2,
+            "spoils": 8,
+            "both_wrong": 3,
+            "both_correct": 19
+          }
+        },
+        "candidate": 88,
+        "control": 104,
+        "rescues": 27,
+        "spoils": 43,
+        "both_wrong": 93,
+        "both_correct": 61,
+        "material": false
+      },
+      "strict_vs_base": {
+        "sources": 224,
+        "orders": 1,
+        "gain": 0.12946428571428573,
+        "interval": [
+          0.05803571428571429,
+          0.20089285714285715
+        ],
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 19,
+            "control": 12,
+            "gain": 0.21875,
+            "interval": [
+              -0.03125,
+              0.46875
+            ],
+            "rescues": 12,
+            "spoils": 5,
+            "both_wrong": 8,
+            "both_correct": 7
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 10,
+            "control": 9,
+            "gain": 0.03125,
+            "interval": [
+              -0.15625,
+              0.21875
+            ],
+            "rescues": 5,
+            "spoils": 4,
+            "both_wrong": 18,
+            "both_correct": 5
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 2,
+            "control": 4,
+            "gain": -0.0625,
+            "interval": [
+              -0.15625,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 2,
+            "both_wrong": 28,
+            "both_correct": 2
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 4,
+            "control": 10,
+            "gain": -0.1875,
+            "interval": [
+              -0.34375,
+              -0.03125
+            ],
+            "rescues": 1,
+            "spoils": 7,
+            "both_wrong": 21,
+            "both_correct": 3
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 11,
+            "control": 12,
+            "gain": -0.03125,
+            "interval": [
+              -0.21875,
+              0.1875
+            ],
+            "rescues": 5,
+            "spoils": 6,
+            "both_wrong": 15,
+            "both_correct": 6
+          },
+          "science": {
+            "n": 32,
+            "candidate": 21,
+            "control": 9,
+            "gain": 0.375,
+            "interval": [
+              0.15625,
+              0.59375
+            ],
+            "rescues": 15,
+            "spoils": 3,
+            "both_wrong": 8,
+            "both_correct": 6
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 18,
+            "control": 0,
+            "gain": 0.5625,
+            "interval": [
+              0.375,
+              0.71875
+            ],
+            "rescues": 18,
+            "spoils": 0,
+            "both_wrong": 14,
+            "both_correct": 0
+          }
+        },
+        "candidate": 85,
+        "control": 56,
+        "rescues": 56,
+        "spoils": 27,
+        "both_wrong": 112,
+        "both_correct": 29,
+        "material": true
+      },
+      "numeric_vs_hard": {
+        "sources": 64,
+        "orders": 1,
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "families": {
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 4,
+            "control": 4,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 28,
+            "both_correct": 4
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 2,
+            "control": 2,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 30,
+            "both_correct": 2
+          }
+        },
+        "candidate": 6,
+        "control": 6,
+        "rescues": 0,
+        "spoils": 0,
+        "both_wrong": 58,
+        "both_correct": 6,
+        "material": false
+      },
+      "finance_vs_parent": {
+        "sources": 116,
+        "orders": 1,
+        "gain": -0.017241379310344827,
+        "interval": [
+          -0.07758620689655173,
+          0.04310344827586207
+        ],
+        "passed": false
+      },
+      "gates": {
+        "content": false,
+        "families": false,
+        "speed": true,
+        "prose": true,
+        "financial_preservation": true
+      },
+      "publisher_pairs": {
+        "base": {
+          "exhibits": {
+            "gain": 0.625,
+            "interval": [
+              0.5,
+              0.734375
+            ],
+            "rescues": 40,
+            "spoils": 0,
+            "both_wrong": 24,
+            "both_correct": 0
+          },
+          "calculator-tatqa": {
+            "gain": 0.5384615384615384,
+            "interval": [
+              0.40384615384615385,
+              0.6730769230769231
+            ],
+            "rescues": 28,
+            "spoils": 0,
+            "both_wrong": 24,
+            "both_correct": 0
+          }
+        },
+        "operand-hard-73417-1536-q8": {
+          "exhibits": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 24,
+            "both_correct": 40
+          },
+          "calculator-tatqa": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 24,
+            "both_correct": 28
+          }
+        },
+        "filing-compact-37003-1024-q8": {
+          "exhibits": {
+            "gain": -0.046875,
+            "interval": [
+              -0.125,
+              0.03125
+            ],
+            "rescues": 2,
+            "spoils": 5,
+            "both_wrong": 19,
+            "both_correct": 38
+          },
+          "calculator-tatqa": {
+            "gain": 0.019230769230769232,
+            "interval": [
+              -0.057692307692307696,
+              0.09615384615384616
+            ],
+            "rescues": 3,
+            "spoils": 2,
+            "both_wrong": 22,
+            "both_correct": 25
+          }
+        }
+      },
+      "expanded_vs_hard": null
+    },
+    "operand-aligned-73417-1536-q8": {
+      "content_vs_base": {
+        "sources": 224,
+        "orders": 1,
+        "gain": -0.07589285714285714,
+        "interval": [
+          -0.14285714285714285,
+          -0.013392857142857142
+        ],
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 20,
+            "control": 14,
+            "gain": 0.1875,
+            "interval": [
+              -0.03125,
+              0.40625
+            ],
+            "rescues": 10,
+            "spoils": 4,
+            "both_wrong": 8,
+            "both_correct": 10
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 11,
+            "control": 9,
+            "gain": 0.0625,
+            "interval": [
+              -0.125,
+              0.25
+            ],
+            "rescues": 6,
+            "spoils": 4,
+            "both_wrong": 17,
+            "both_correct": 5
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 2,
+            "control": 4,
+            "gain": -0.0625,
+            "interval": [
+              -0.15625,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 2,
+            "both_wrong": 28,
+            "both_correct": 2
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 2,
+            "control": 10,
+            "gain": -0.25,
+            "interval": [
+              -0.40625,
+              -0.09375
+            ],
+            "rescues": 0,
+            "spoils": 8,
+            "both_wrong": 22,
+            "both_correct": 2
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 12,
+            "control": 14,
+            "gain": -0.0625,
+            "interval": [
+              -0.21875,
+              0.09375
+            ],
+            "rescues": 2,
+            "spoils": 4,
+            "both_wrong": 16,
+            "both_correct": 10
+          },
+          "science": {
+            "n": 32,
+            "candidate": 18,
+            "control": 26,
+            "gain": -0.25,
+            "interval": [
+              -0.4375,
+              -0.0625
+            ],
+            "rescues": 2,
+            "spoils": 10,
+            "both_wrong": 4,
+            "both_correct": 16
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 22,
+            "control": 27,
+            "gain": -0.15625,
+            "interval": [
+              -0.3125,
+              0.0
+            ],
+            "rescues": 1,
+            "spoils": 6,
+            "both_wrong": 4,
+            "both_correct": 21
+          }
+        },
+        "candidate": 87,
+        "control": 104,
+        "rescues": 21,
+        "spoils": 38,
+        "both_wrong": 99,
+        "both_correct": 66,
+        "material": false
+      },
+      "strict_vs_base": {
+        "sources": 224,
+        "orders": 1,
+        "gain": 0.11607142857142858,
+        "interval": [
+          0.049107142857142856,
+          0.18303571428571427
+        ],
+        "families": {
+          "commonsense": {
+            "n": 32,
+            "candidate": 20,
+            "control": 12,
+            "gain": 0.25,
+            "interval": [
+              0.03125,
+              0.46875
+            ],
+            "rescues": 12,
+            "spoils": 4,
+            "both_wrong": 8,
+            "both_correct": 8
+          },
+          "deduction": {
+            "n": 32,
+            "candidate": 11,
+            "control": 9,
+            "gain": 0.0625,
+            "interval": [
+              -0.125,
+              0.25
+            ],
+            "rescues": 6,
+            "spoils": 4,
+            "both_wrong": 17,
+            "both_correct": 5
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 2,
+            "control": 4,
+            "gain": -0.0625,
+            "interval": [
+              -0.15625,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 2,
+            "both_wrong": 28,
+            "both_correct": 2
+          },
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 2,
+            "control": 10,
+            "gain": -0.25,
+            "interval": [
+              -0.40625,
+              -0.09375
+            ],
+            "rescues": 0,
+            "spoils": 8,
+            "both_wrong": 22,
+            "both_correct": 2
+          },
+          "instruction-following": {
+            "n": 32,
+            "candidate": 10,
+            "control": 12,
+            "gain": -0.0625,
+            "interval": [
+              -0.21875,
+              0.09375
+            ],
+            "rescues": 2,
+            "spoils": 4,
+            "both_wrong": 18,
+            "both_correct": 8
+          },
+          "science": {
+            "n": 32,
+            "candidate": 18,
+            "control": 9,
+            "gain": 0.28125,
+            "interval": [
+              0.03125,
+              0.5
+            ],
+            "rescues": 13,
+            "spoils": 4,
+            "both_wrong": 10,
+            "both_correct": 5
+          },
+          "story-comprehension": {
+            "n": 32,
+            "candidate": 19,
+            "control": 0,
+            "gain": 0.59375,
+            "interval": [
+              0.4375,
+              0.75
+            ],
+            "rescues": 19,
+            "spoils": 0,
+            "both_wrong": 13,
+            "both_correct": 0
+          }
+        },
+        "candidate": 82,
+        "control": 56,
+        "rescues": 52,
+        "spoils": 26,
+        "both_wrong": 116,
+        "both_correct": 30,
+        "material": true
+      },
+      "numeric_vs_hard": {
+        "sources": 64,
+        "orders": 1,
+        "gain": -0.03125,
+        "interval": [
+          -0.078125,
+          0.0
+        ],
+        "families": {
+          "grade-school-math": {
+            "n": 32,
+            "candidate": 2,
+            "control": 4,
+            "gain": -0.0625,
+            "interval": [
+              -0.15625,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 2,
+            "both_wrong": 28,
+            "both_correct": 2
+          },
+          "financial-reports": {
+            "n": 32,
+            "candidate": 2,
+            "control": 2,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 30,
+            "both_correct": 2
+          }
+        },
+        "candidate": 4,
+        "control": 6,
+        "rescues": 0,
+        "spoils": 2,
+        "both_wrong": 58,
+        "both_correct": 4,
+        "material": false
+      },
+      "finance_vs_parent": {
+        "sources": 116,
+        "orders": 1,
+        "gain": 0.008620689655172414,
+        "interval": [
+          -0.05172413793103448,
+          0.06896551724137931
+        ],
+        "passed": false
+      },
+      "gates": {
+        "content": false,
+        "families": false,
+        "speed": true,
+        "prose": true,
+        "financial_preservation": true
+      },
+      "publisher_pairs": {
+        "base": {
+          "exhibits": {
+            "gain": 0.65625,
+            "interval": [
+              0.53125,
+              0.765625
+            ],
+            "rescues": 42,
+            "spoils": 0,
+            "both_wrong": 22,
+            "both_correct": 0
+          },
+          "calculator-tatqa": {
+            "gain": 0.5576923076923077,
+            "interval": [
+              0.4230769230769231,
+              0.6923076923076923
+            ],
+            "rescues": 29,
+            "spoils": 0,
+            "both_wrong": 23,
+            "both_correct": 0
+          }
+        },
+        "operand-hard-73417-1536-q8": {
+          "exhibits": {
+            "gain": 0.03125,
+            "interval": [
+              0.0,
+              0.078125
+            ],
+            "rescues": 2,
+            "spoils": 0,
+            "both_wrong": 22,
+            "both_correct": 40
+          },
+          "calculator-tatqa": {
+            "gain": 0.019230769230769232,
+            "interval": [
+              -0.038461538461538464,
+              0.09615384615384616
+            ],
+            "rescues": 2,
+            "spoils": 1,
+            "both_wrong": 22,
+            "both_correct": 27
+          }
+        },
+        "filing-compact-37003-1024-q8": {
+          "exhibits": {
+            "gain": -0.015625,
+            "interval": [
+              -0.09375,
+              0.0625
+            ],
+            "rescues": 3,
+            "spoils": 4,
+            "both_wrong": 18,
+            "both_correct": 39
+          },
+          "calculator-tatqa": {
+            "gain": 0.038461538461538464,
+            "interval": [
+              -0.057692307692307696,
+              0.1346153846153846
+            ],
+            "rescues": 4,
+            "spoils": 2,
+            "both_wrong": 21,
+            "both_correct": 25
+          }
+        }
+      },
+      "expanded_vs_hard": null
+    }
+  },
+  "numeric_across_orders": {
+    "sources": 64,
+    "orders": 2,
+    "gain": 0.0,
+    "interval": [
+      -0.0234375,
+      0.0234375
+    ],
+    "families": {},
+    "material": false
+  },
+  "whole_model_pass": {
+    "hard": false,
+    "aligned": false
+  },
+  "alignment_pass": false,
+  "financial_alignment_across_orders": {
+    "sources": 116,
+    "orders": 2,
+    "gain": 0.034482758620689655,
+    "interval": [
+      0.008620689655172414,
+      0.06465517241379311
+    ],
+    "passed": false
+  }
+}
