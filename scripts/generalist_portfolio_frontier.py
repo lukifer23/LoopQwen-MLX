@@ -52,11 +52,15 @@ def frontier(rows):
 def main(operands=False):
     pin = read(ENROLLMENT)
     model_names = [*pin["comparators"], *pin["new"]]
+    incomplete = []
     destination = FOLDER
     if operands:
-        from scripts.generalist_operand_data import ARMS as NEW, FOLDER as OPERANDS
+        from scripts.generalist_operand_data import ARMS as NEW
+        from scripts.generalist_operand_data import FOLDER as OPERANDS
 
-        model_names.extend(NEW)
+        missing = [a for a in NEW if not (OUT/"scores/development/thinking-calculator/batch-8"/(a+".json")).exists()]
+        incomplete.extend(missing)
+        model_names.extend(a for a in NEW if a not in missing)
         destination = OPERANDS
     for f, v in pin["historical_records"].items():
         if digest(Path(f)) != v:
@@ -104,6 +108,7 @@ def main(operands=False):
             "rows": rows,
             "unrestricted": frontier(rows),
             "retention_qualified": frontier(qualified),
+            **({"missing_workload":incomplete} if operands else {}),
             "jobs": 340,
             "requests": 688,
         },

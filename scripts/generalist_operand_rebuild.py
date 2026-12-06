@@ -13,6 +13,7 @@ from scripts.generalist_rehearsal_rebuild import scoring_tree
 
 def rebuild():
     arms = (*READERS, PARENT)
+    calendars = [a for a in READERS if (DEST / (a + ".json")).exists()]
     raw = OUT / "generation/development/thinking-long/batch-8"
     calendar = OUT / "generation" / SPLIT / "thinking/batch-8"
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -24,7 +25,7 @@ def rebuild():
         ROOT,
         WORLDS,
         *(raw / a for a in arms),
-        *(calendar / a for a in READERS),
+        *(calendar / a for a in calendars),
     ]
     sources = [DATA / "development.json", PUBLIC]
     checks = {}
@@ -50,7 +51,7 @@ def rebuild():
                         for v in read(screened)["by_family"].values()
                     ),
                 }
-            if a in READERS:
+            if a in calendars:
                 run("calendar_handoff", a)
                 p = DEST / (a + ".json")
                 if read(checkout / p) != read(p):

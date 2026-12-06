@@ -1,14 +1,22 @@
-"""Run the same native service and long-budget delivery scorer for the four fitted readers."""
+"""Prioritize the registered four-reader comparison under its shared native time limit."""
 
 import argparse
 from pathlib import Path
 
+from loopqwen.io import read, save
+from scripts.generalist_calculator_results import FOLDER as EXHIBITS
 from scripts.generalist_campaign import commands
-from scripts.generalist_filing_campaign import grade_service
-from scripts.generalist_operand_data import ARMS, FOLDER, SOURCE
+from scripts.generalist_operand_data import ARMS, FOLDER, OUT, SOURCE
+from scripts.generalist_report_context import analyze as expanded
 
 LONG = "thinking-long-calculator"
 PARENT = SOURCE.stem + "-q8"
+
+
+def runner(arm):
+    return commands(
+        Path("outputs/generalist-operand") / arm, FOLDER / (arm + "-commands.json")
+    )
 
 
 def delivered(arm, run):
@@ -17,33 +25,131 @@ def delivered(arm, run):
         run(scorer, arm, "development", "--protocol", LONG)
 
 
+def primary():
+    available = [
+        a
+        for a in ARMS
+        if SOURCE.with_name(a.removesuffix("-q8") + ".safetensors").is_file()
+    ]
+    if not available:
+        raise ValueError("No completed release")
+    for arm in available:
+        p = OUT / "comparison/development" / LONG / (arm + "-vs-" + PARENT + ".json")
+        if not p.exists():
+            run, grade = runner(arm)
+            grade(arm, "thinking-long")
+            run(
+                "compare",
+                arm,
+                "development",
+                "--protocol",
+                "thinking-long",
+                "--control",
+                "base",
+            )
+            delivered(arm, run)
+            for control in ("base", PARENT):
+                run(
+                    "compare",
+                    arm,
+                    "development",
+                    "--protocol",
+                    LONG,
+                    "--control",
+                    control,
+                )
+    for arm in available:
+        run, _ = runner(arm)
+        tag = arm.removesuffix("-q8")
+        if not (OUT / "storage" / (tag + ".json")).exists():
+            run("recovery", tag)
+            run("lineage_storage", tag)
+        if not (OUT / "retention-effects" / (arm + "-vs-base.json")).exists():
+            run("retention", arm)
+            run("retention_effects", arm, "base")
+    for split, phase, folder in (
+        ("calculator-exhibits", "exhibits", "exhibits"),
+        ("calculator-tatqa", "transfer", "calculator-tatqa"),
+    ):
+        for arm in available:
+            if not (EXHIBITS / folder / (arm + ".json")).exists():
+                run, _ = runner(arm)
+                run("evaluate", arm, split)
+                run("calculator_results", phase, "--arm", arm)
+    return available
+
+
+def supplements():
+    from scripts.generalist_calendar_handoff import DEST as CALENDAR
+    from scripts.generalist_calendar_handoff import READERS
+    from scripts.generalist_operand_demo import DEST as INSTALLED
+    from scripts.generalist_operand_demo import READERS as DEMOS
+    from scripts.generalist_operand_probe import PROBE
+    from scripts.generalist_operand_probe import READERS as PROBED
+
+    ledger = FOLDER / "early-supplements.json"
+    attempts = read(ledger) if ledger.exists() else {}
+    run, _ = runner("priority-supplements")
+    for phase, readers, directory in (
+        ("installed", DEMOS, INSTALLED),
+        ("calendar", READERS, CALENDAR),
+        ("probe", PROBED, PROBE),
+    ):
+        for arm in readers:
+            key = phase + "/" + arm
+            if (directory / (arm + ".json")).exists() or key in attempts:
+                continue
+            try:
+                if phase == "calendar":
+                    run("evaluate", arm, "calendar-handoff")
+                    run("calendar_handoff", arm)
+                elif phase == "probe":
+                    run("operand_probe", arm)
+                else:
+                    run("operand_demo", arm)
+            except RuntimeError as err:
+                attempts[key] = {"finished": False, "error": str(err)}
+            else:
+                attempts[key] = {"finished": True}
+            save(ledger, attempts)
+
+
 def campaign(arm):
-    run, grade = commands(
-        Path("outputs/generalist-operand") / arm, FOLDER / (arm + "-commands.json")
-    )
     if arm == "controls":
+        run, _ = runner(arm)
         for name in ("base", PARENT):
             delivered(name, run)
         return
-    tag = arm.removesuffix("-q8")
-    run("recovery", tag)
-    run("lineage_storage", tag)
-    run("retention", arm)
-    run("retention_effects", arm, "base")
-    grade_service(arm, run, grade)
-    grade(arm, "thinking-long")
-    run(
-        "compare",
-        arm,
-        "development",
-        "--protocol",
-        "thinking-long",
-        "--control",
-        "base",
-    )
-    delivered(arm, run)
-    for control in ("base", PARENT):
-        run("compare", arm, "development", "--protocol", LONG, "--control", control)
+    available = primary()
+    if len(available) == len(ARMS):
+        from scripts.generalist_operand_primary import report
+
+        report()
+        supplements()
+    run, grade = runner(arm)
+    # Each remaining request uses its original generation and scoring protocol.
+    if not (
+        OUT / "comparison/development/thinking-calculator" / (arm + ".json")
+    ).exists():
+        grade(arm)
+        run("compare", arm, "development")
+        run("calculator_results", "ordinary", "--arm", arm)
+        for script in ("score", "content"):
+            run(script, arm, "development", "--protocol", "thinking-calculator")
+        run(
+            "compare",
+            arm,
+            "development",
+            "--protocol",
+            "thinking-calculator",
+            "--control",
+            "base",
+        )
+    from scripts.generalist_report_context import FOLDER as CONTEXT
+
+    if not (CONTEXT / (arm + ".json")).exists():
+        run("evaluate", arm, "report-context")
+        expanded(arm)
 
 
 if __name__ == "__main__":

@@ -75,7 +75,9 @@ def main(filings=False, repair=False, technical=False, decisions=False, operands
             from scripts.generalist_operand_data import ARMS as OPERAND_ARMS
             from scripts.generalist_operand_data import FOLDER as OPERAND_RESULTS
 
-            models, output = OPERAND_ARMS, OPERAND_RESULTS
+            output = OPERAND_RESULTS
+            model_results = read(output / "result.json")["arms"]
+            models = [a for a in OPERAND_ARMS if model_results[a]["workload"] is not None and model_results[a]["expanded"] is not None]
             reports = {k: v["workload"] for k, v in read(output / "result.json")["arms"].items()}
         elif decisions:
             from scripts.generalist_decision_teacher import ARMS as PRESERVED

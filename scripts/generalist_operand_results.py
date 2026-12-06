@@ -7,8 +7,8 @@ import numpy as np
 
 from loopqwen.io import digest, read, save
 from scripts.generalist_anchor_workload import workload
+from scripts.generalist_calculator_results import FOLDER as EXHIBITS
 from scripts.generalist_calculator_results import paired
-from scripts.generalist_decision_results import effect
 from scripts.generalist_delivery_fit import positions
 from scripts.generalist_filing_campaign import CONTEXT
 from scripts.generalist_operand_campaign import LONG, PARENT
@@ -17,7 +17,6 @@ from scripts.generalist_operand_data import (
     FOLDER,
     OUT,
     PIN,
-    SEEDS,
     TRAIN,
     schedule,
 )
@@ -203,7 +202,7 @@ def paired_sources(pairs, measure, selected=None):
     return out
 
 
-def native(arm):
+def native(arm, allow_partial=False):
     service = {}
     for split, protocol, n in (
         ("development", "thinking", 224),
@@ -216,7 +215,7 @@ def native(arm):
         b = [read(p) for p in sorted((root / arm).glob("*.json"))]
         base = [read(p) for p in sorted((root / "base").glob("*.json"))]
         native_policy = ("cohort", "protocol", "width", "stops")
-        for cand, control in zip(b, base, strict=True):
+        for cand, control in zip(b, base[: len(b)], strict=True):
             if any(
                 cand["identity"][k] != control["identity"][k] for k in native_policy
             ):
@@ -226,10 +225,14 @@ def native(arm):
             ]:
                 raise ValueError("Unpaired generations")
         rows = [r for p in b for r in p["rows"]]
-        if len(rows) != n:
+        if len(rows) > n or (len(rows) != n and not allow_partial):
             raise ValueError(root)
+        if not rows:
+            service[split + "/" + protocol] = {"requests": 0, "planned": n}
+            continue
         service[split + "/" + protocol] = {
-            "requests": n,
+            "requests": len(rows),
+            "planned": n,
             "capped": sum(r["capped"] for r in rows),
             "seconds": sum(p["batch_seconds"] for p in b),
             "cold_load": b[0]["load_seconds"],
@@ -261,23 +264,28 @@ def actions(arm):
 
 
 def main():
-    arms = {}
-    jobs = {}
-    scores = {}
+    from scripts.generalist_operand_primary import report
+
+    report()
+    primary = read(FOLDER / "primary.json")
+    arms, comparisons = {}, {}
     for a in ("base", PARENT, *ARMS):
-        jobs[a], w = workload(a)
-        scores[a] = flags(a, LONG)
-        long = read(OUT / "scores/development" / LONG / "batch-8" / (a + ".json"))
-        context = read(CONTEXT / (a + ".json"))
+        score = OUT / "scores/development/thinking-calculator/batch-8" / (a + ".json")
+        context = CONTEXT / (a + ".json")
+        w = workload(a)[1] if score.exists() else None
         d = {
             "workload": w,
-            "long_seconds": long["seconds"],
-            "expanded": sum(context["complete"].values()),
+            "long_seconds": read(
+                OUT / "scores/development" / LONG / "batch-8" / (a + ".json")
+            )["seconds"],
+            "expanded": sum(read(context)["complete"].values())
+            if context.exists()
+            else None,
             "actions": actions(a),
             "execution_vs_raw": paired_sources(
-                [(scores[a], flags(a, "thinking-long"))], "exact"
+                [(flags(a, LONG), flags(a, "thinking-long"))], "exact"
             ),
-            "service": native(a),
+            "service": native(a, allow_partial=a in ARMS),
         }
         if a != "base":
             d["retention"] = evidence(a)
@@ -288,59 +296,38 @@ def main():
             if [v["optimizer_step"] for v in recovery["generations"]] != [1536, 1472]:
                 raise ValueError(tag)
             d["storage"] = read(OUT / "storage" / (tag + ".json"))["totals"]
-        arms[a] = d
-    comparisons = {}
-    mechanistic = []
-    for seed in SEEDS:
-        hard, aligned = [
-            f"operand-{mode}-{seed}-1536-q8" for mode in ("hard", "aligned")
-        ]
-        mechanistic.append((scores[aligned], scores[hard]))
-        for a in (hard, aligned):
-            primary = paired_sources([(scores[a], scores["base"])], "content")
-            strict = paired_sources([(scores[a], scores["base"])], "exact")
-            numeric = paired_sources([(scores[a], scores[hard])], "exact", NUMERIC)
-            finance = effect([(jobs[a], jobs[PARENT])])
-            gates = {
-                "material_content": primary["material"],
-                "all_families": all(
-                    v["gain"] >= 0 for v in primary["families"].values()
-                ),
-                "speed": arms[a]["long_seconds"] <= 0.75 * arms["base"]["long_seconds"],
-                "retention": arms[a]["retention"]["prose_ok"],
-                "publisher": finance["gain"] >= -0.03,
-            }
+            p = primary["arms"][a]
+            hard = a.replace("-aligned-", "-hard-")
+            hard_ctx = CONTEXT / (hard + ".json")
             comparisons[a] = {
-                "content_vs_base": primary,
-                "strict_vs_base": strict,
-                "numeric_vs_hard": numeric,
-                "finance_vs_parent": finance,
-                "gates": gates,
+                "content_vs_base": p["content"],
+                "strict_vs_base": p["strict"],
+                "numeric_vs_hard": p["numeric_vs_hard"],
+                "finance_vs_parent": p["contrast_vs_parent"],
+                "gates": p["gates"],
                 "publisher_pairs": {
                     c: {
-                        k: paired(jobs[a][k], jobs[c][k])
+                        k: paired(
+                            read(EXHIBITS / k / (a + ".json"))["complete"],
+                            read(EXHIBITS / k / (c + ".json"))["complete"],
+                        )
                         for k in ("exhibits", "calculator-tatqa")
                     }
                     for c in ("base", hard, PARENT)
                 },
                 "expanded_vs_hard": paired(
-                    read(CONTEXT / (a + ".json"))["complete"],
-                    read(CONTEXT / (hard + ".json"))["complete"],
-                ),
+                    read(context)["complete"], read(hard_ctx)["complete"]
+                )
+                if context.exists() and hard_ctx.exists()
+                else None,
             }
+        arms[a] = d
     result = {
         "arms": arms,
         "comparisons": comparisons,
-        "numeric_across_orders": paired_sources(mechanistic, "exact", NUMERIC),
-        "alignment_pass": all(
-            comparisons[a]["numeric_vs_hard"]["material"]
-            for a in ARMS
-            if "-aligned-" in a
-        ),
-        "whole_model_pass": {
-            m: all(all(comparisons[a]["gates"].values()) for a in ARMS if f"-{m}-" in a)
-            for m in ("hard", "aligned")
-        },
+        "numeric_across_orders": primary["numerical_pooled"],
+        "whole_model_pass": primary["whole_model_pass"],
+        "alignment_pass": primary["alignment_pass"],
     }
     save(FOLDER / "result.json", result)
     print(

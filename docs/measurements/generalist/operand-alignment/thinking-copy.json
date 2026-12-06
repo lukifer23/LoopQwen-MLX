@@ -1,0 +1,470 @@
+{
+  "training": "7fcd34f0af9066e5f8d09d3819c6234a575c488f9010860574a3e4736d557a2e",
+  "sources": "04b599672b39ea1c9546687f377d1c468b4840fc3e84d5f77014515dd0b4d62b",
+  "training_by_family": {
+    "school-program": {
+      "rows": 256,
+      "with_thought_close": 256,
+      "positions": 7117,
+      "copied_positions": 47,
+      "selected_positions": 6545,
+      "selected_copied": 44
+    },
+    "table-reasoning": {
+      "rows": 64,
+      "with_thought_close": 64,
+      "positions": 35569,
+      "copied_positions": 3413,
+      "selected_positions": 3448,
+      "selected_copied": 350
+    },
+    "inference": {
+      "rows": 64,
+      "with_thought_close": 64,
+      "positions": 1071,
+      "copied_positions": 215,
+      "selected_positions": 1057,
+      "selected_copied": 215
+    },
+    "grounded-reading": {
+      "rows": 64,
+      "with_thought_close": 64,
+      "positions": 6579,
+      "copied_positions": 6493,
+      "selected_positions": 3714,
+      "selected_copied": 3652
+    },
+    "written-instructions": {
+      "rows": 64,
+      "with_thought_close": 64,
+      "positions": 31941,
+      "copied_positions": 1380,
+      "selected_positions": 2104,
+      "selected_copied": 91
+    },
+    "everyday-conversations": {
+      "rows": 64,
+      "with_thought_close": 64,
+      "positions": 24460,
+      "copied_positions": 232,
+      "selected_positions": 1701,
+      "selected_copied": 14
+    },
+    "prose-rehearsal": {
+      "rows": 64,
+      "with_thought_close": 0,
+      "positions": 4096,
+      "copied_positions": 46,
+      "selected_positions": 4096,
+      "selected_copied": 46
+    },
+    "report-arithmetic": {
+      "rows": 64,
+      "with_thought_close": 64,
+      "positions": 1394,
+      "copied_positions": 96,
+      "selected_positions": 1394,
+      "selected_copied": 96
+    },
+    "raw-book": {
+      "rows": 128,
+      "with_thought_close": 0,
+      "positions": 8192,
+      "copied_positions": 114,
+      "selected_positions": 8192,
+      "selected_copied": 114
+    },
+    "raw-technical": {
+      "rows": 128,
+      "with_thought_close": 0,
+      "positions": 8192,
+      "copied_positions": 926,
+      "selected_positions": 8192,
+      "selected_copied": 926
+    },
+    "stable-cell": {
+      "rows": 256,
+      "with_thought_close": 256,
+      "positions": 0,
+      "copied_positions": 0,
+      "selected_positions": 0,
+      "selected_copied": 0
+    },
+    "edited-report": {
+      "rows": 256,
+      "with_thought_close": 256,
+      "positions": 8022,
+      "copied_positions": 1697,
+      "selected_positions": 6734,
+      "selected_copied": 1371
+    },
+    "explained-science": {
+      "rows": 29,
+      "with_thought_close": 29,
+      "positions": 0,
+      "copied_positions": 0,
+      "selected_positions": 0,
+      "selected_copied": 0
+    },
+    "grounded-inference": {
+      "rows": 19,
+      "with_thought_close": 19,
+      "positions": 0,
+      "copied_positions": 0,
+      "selected_positions": 0,
+      "selected_copied": 0
+    },
+    "checked-report": {
+      "rows": 7,
+      "with_thought_close": 7,
+      "positions": 0,
+      "copied_positions": 0,
+      "selected_positions": 0,
+      "selected_copied": 0
+    },
+    "checked-math": {
+      "rows": 9,
+      "with_thought_close": 9,
+      "positions": 0,
+      "copied_positions": 0,
+      "selected_positions": 0,
+      "selected_copied": 0
+    }
+  },
+  "arms": {
+    "base": {
+      "families": {
+        "story-comprehension": {
+          "requests": 32,
+          "private_positions": 4197,
+          "copied_positions": 446,
+          "majority_copied": 1,
+          "capped_and_majority_copied": 1,
+          "repetition_trigger": 0,
+          "capped_with_trigger": 0,
+          "capped": 10,
+          "capped_before_close": 3
+        },
+        "commonsense": {
+          "requests": 32,
+          "private_positions": 5859,
+          "copied_positions": 1751,
+          "majority_copied": 0,
+          "capped_and_majority_copied": 0,
+          "repetition_trigger": 0,
+          "capped_with_trigger": 0,
+          "capped": 29,
+          "capped_before_close": 25
+        },
+        "instruction-following": {
+          "requests": 32,
+          "private_positions": 12729,
+          "copied_positions": 1751,
+          "majority_copied": 1,
+          "capped_and_majority_copied": 1,
+          "repetition_trigger": 5,
+          "capped_with_trigger": 5,
+          "capped": 15,
+          "capped_before_close": 7
+        },
+        "grade-school-math": {
+          "requests": 32,
+          "private_positions": 11134,
+          "copied_positions": 3396,
+          "majority_copied": 0,
+          "capped_and_majority_copied": 0,
+          "repetition_trigger": 7,
+          "capped_with_trigger": 6,
+          "capped": 27,
+          "capped_before_close": 24
+        },
+        "science": {
+          "requests": 32,
+          "private_positions": 6070,
+          "copied_positions": 2167,
+          "majority_copied": 7,
+          "capped_and_majority_copied": 7,
+          "repetition_trigger": 0,
+          "capped_with_trigger": 0,
+          "capped": 31,
+          "capped_before_close": 31
+        },
+        "financial-reports": {
+          "requests": 32,
+          "private_positions": 8834,
+          "copied_positions": 2205,
+          "majority_copied": 1,
+          "capped_and_majority_copied": 1,
+          "repetition_trigger": 7,
+          "capped_with_trigger": 7,
+          "capped": 20,
+          "capped_before_close": 12
+        },
+        "deduction": {
+          "requests": 32,
+          "private_positions": 8192,
+          "copied_positions": 3891,
+          "majority_copied": 17,
+          "capped_and_majority_copied": 17,
+          "repetition_trigger": 1,
+          "capped_with_trigger": 1,
+          "capped": 32,
+          "capped_before_close": 32
+        }
+      },
+      "raw": {
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0000.json": "56217220bbe6faa8593c2f83b3b8b5f5d7ebeb219b7555f7954a1864c4587bad",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0008.json": "b1d24fcf034c5aaaaa74275d1735b52c6d23690f8fd313336b9cc9c257f6380a",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0016.json": "27e4c9a2f55e9117550261dbadbe60b0c7019f34fd78cb2a6467f2bac04e0d47",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0024.json": "8a47c7de9b4dbf559379bb347f485361ca9abe40e5342f0569ff467107529ad1",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0032.json": "fd986217e0a0a9a8f55af894f81922f021ef423ed1b975e3dd1bd0cb6658fe8e",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0040.json": "5314701d0a40535a459f1f58b0b2d1b21dbd99a217662c0993a58425bc2d08ea",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0048.json": "27586026c3b5e4607a0ef1beab15e4d3be3cb4401972a9caf3e98d54dcf5842e",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0056.json": "f269334155eff3fe749cba5924046b774858782215f9386116db217fafe4bb77",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0064.json": "c20adf918654c9cd94d53199de3120c9d64d0c673353ffaee5538502408d4a79",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0072.json": "dbc00a11a9054ba44188bb19d244bcabd3d5e3d8316b74d9ac91ee8f1e7e3cf0",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0080.json": "efcfbffb4b69070410d25086a18aa2038cde9049fa2091c6438947503d4405cc",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0088.json": "afd34de78dbb2f4e6b0b03f0a78d9785ece8bf18047cfa7d028324f332fb21da",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0096.json": "05b08f1ff550ae25d1b5e9a33bdc2b6dc54360faf266bca69f658f5b0cfa65f7",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0104.json": "4689966e29b46cced2dc496c7c38e14ae74d287fad5951bbdcec2198c97f5b28",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0112.json": "e9fb811f64f5884ab45efae62df1fe739dc8c87f43aaddfbf703fe92e2d777e0",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0120.json": "43ec80f018cf32c639ebb1ffcb6caa153eb6c5a5214e9da6c4fd14e16c2d8f92",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0128.json": "594bd2db5747fcc70c2e90da4e25d52ae8dbf8aea8b13c64b7775c167a51034f",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0136.json": "226757d5bc8bc41b26167cbcf1df50ceec0d79f8f09f4c0daf6e39be8e66f62c",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0144.json": "9644b86ec8c2797604e4f291bc85e60cc78e53f9f10c10b87bb1a3c040928ed7",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0152.json": "f88b2cb4f1a95d4faa26a975a1b0fbf94981e88aa27bc6c8635b9df5d4459187",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0160.json": "6cafa85794e407c099c80387dd31af86256cd77c40dec01aa1b03ae79314e403",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0168.json": "364fb6de246dd023e54e7331b982c152cd330c357f7e8e65b53df3f0f0b7884f",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0176.json": "779f8fc1fbd5499acc513fedef0ea7428f9f7ba94ffaf8f5f97fd94d35d1e732",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0184.json": "32b42588e1aba1a8aad6f20ecd12947bc46020c96af591142b8d534d5477ffb3",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0192.json": "85687bfdffc1ef8334c360912e5c492d29debe09560399bf2f1b99d6a63d31b2",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0200.json": "ded319c772daa945daa03a8f0a550963143d3f99dff87f5697c5ef77e06f2561",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0208.json": "a1389c71eedf5cbd5feae6336421d8379325ffd89b9430e64f15222fd933cc65",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/base/0216.json": "e412ef4f406ccf214bbc63e18f5c2d0b66ca9d4be03b173d3839f8bf29be37b7"
+      }
+    },
+    "filing-compact-37003-1024-q8": {
+      "families": {
+        "story-comprehension": {
+          "requests": 32,
+          "private_positions": 0,
+          "copied_positions": 0,
+          "majority_copied": 0,
+          "capped_and_majority_copied": 0,
+          "repetition_trigger": 0,
+          "capped_with_trigger": 0,
+          "capped": 0,
+          "capped_before_close": 0
+        },
+        "commonsense": {
+          "requests": 32,
+          "private_positions": 0,
+          "copied_positions": 0,
+          "majority_copied": 0,
+          "capped_and_majority_copied": 0,
+          "repetition_trigger": 0,
+          "capped_with_trigger": 0,
+          "capped": 0,
+          "capped_before_close": 0
+        },
+        "instruction-following": {
+          "requests": 32,
+          "private_positions": 0,
+          "copied_positions": 0,
+          "majority_copied": 0,
+          "capped_and_majority_copied": 0,
+          "repetition_trigger": 0,
+          "capped_with_trigger": 0,
+          "capped": 1,
+          "capped_before_close": 0
+        },
+        "grade-school-math": {
+          "requests": 32,
+          "private_positions": 92,
+          "copied_positions": 0,
+          "majority_copied": 0,
+          "capped_and_majority_copied": 0,
+          "repetition_trigger": 0,
+          "capped_with_trigger": 0,
+          "capped": 0,
+          "capped_before_close": 0
+        },
+        "science": {
+          "requests": 32,
+          "private_positions": 0,
+          "copied_positions": 0,
+          "majority_copied": 0,
+          "capped_and_majority_copied": 0,
+          "repetition_trigger": 0,
+          "capped_with_trigger": 0,
+          "capped": 0,
+          "capped_before_close": 0
+        },
+        "financial-reports": {
+          "requests": 32,
+          "private_positions": 18,
+          "copied_positions": 6,
+          "majority_copied": 0,
+          "capped_and_majority_copied": 0,
+          "repetition_trigger": 0,
+          "capped_with_trigger": 0,
+          "capped": 0,
+          "capped_before_close": 0
+        },
+        "deduction": {
+          "requests": 32,
+          "private_positions": 0,
+          "copied_positions": 0,
+          "majority_copied": 0,
+          "capped_and_majority_copied": 0,
+          "repetition_trigger": 0,
+          "capped_with_trigger": 0,
+          "capped": 0,
+          "capped_before_close": 0
+        }
+      },
+      "raw": {
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0000.json": "be3e45f7b43836b6f02d5bbfca5112c81b39737311d8967e9dd3b5aa016f5f0b",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0008.json": "78ca40bd9f2fa64e134b085a288e1cd0d46334f70e01407a865c06a51ce56532",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0016.json": "78f467b00b30300433cc8bf6835404c3e31b9cee3266f3ab1c0b41ec88729920",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0024.json": "1b29410a88aaa489ebd60fec531678b630b562998df775937c6922f630fc6a70",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0032.json": "638f3861ddc670d7871a1a5666bbe09e25e6dbc47a012347432bc78ff32fedab",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0040.json": "fe02c9a65632e5aac3357cb96ed6a1fb122a470bd576baf3f08f2318d198a987",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0048.json": "87a5c3ef26f3aa36bdff7f58e47f00a974a1523295bdef495cbf49eeaafe2c4a",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0056.json": "bac29f171e757ce09224c72bb28bfbdff461d5edbd610a13f6e7d56ce47e1446",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0064.json": "575bf69e8d931ce9a2399a073ed58bf76313d367990710758e63376592ecbaec",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0072.json": "d5527840ac120eb74644c0ef3ec74a56d4b5826cb2c6d6298239a8363d335db8",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0080.json": "7cc6f4727f5056bc84604f14b6441d86a577f9331ee8a88df0a5de83391d5323",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0088.json": "86738d095254c8e0faee038f9390ebbb4961f962daa2929cd9759c0716100699",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0096.json": "c53fc544e64b3bddeb66ef4019d0b548833bfdd8e0b63e9aa3550bd35395d978",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0104.json": "13d3b7f987862daaefbb36b0bf9a9f910c0a69e4dfe5529c144667055b503e6a",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0112.json": "519b020ea69d698501a7dac9986fd757d34469e87bd810e39c2811f6d3af0b4c",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0120.json": "1aec0f2e9778a0cb33f3a9bd15fa1e4d6978e54b7aa877ca5bdb6159f396941d",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0128.json": "9c66696b4e8ef311f0a7d5ab51f8059941236ae4e4d24676fb2ceb3f3e09cb9b",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0136.json": "66b98f712a5c325df90095db5c7777d1f371b69362a629119cb0bad9d43240c5",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0144.json": "8aa2ee83775975d0dddcf634dd38f794365da692bf41726f134dc756877d86d7",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0152.json": "37918a5c75ecdd460d3263e6c1352ee8752d9bde169cf317ca489a81781148d2",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0160.json": "baad517d5c2b75fdf8b1aceb8fb12c501531d0eb239eed411cb9287ff4249ce9",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0168.json": "e6deed00efc6168a82c21d857486b1c15b7449f57ffe0435d766724cc19bbc89",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0176.json": "90961b1099a29c16a9e141434af93bcaa54cae2389fcafceadf6679a3e6fb98e",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0184.json": "146bce28282d9903118944c1edaeddfc03c61abc072c1d7032ebecf753a71351",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0192.json": "e18d3d639d80be9386b2bdacc96f1d285f013eadfd9d52f5d5338e17cac52e9e",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0200.json": "3ca3d6b955ca9d1e4be119b7659b085b6a53c5682291e303b8122f74d6de6f6d",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0208.json": "21bab5c5c7fffffe93fc3983a7d8398eb54b97a0aebfa12c27078b705a7b059d",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/filing-compact-37003-1024-q8/0216.json": "bfda351a89b85ff446345f1bbd72b514a8520ba8361b3e13cec251089bb42c49"
+      }
+    },
+    "operand-aligned-62213-1536-q8": {
+      "families": {
+        "story-comprehension": {
+          "requests": 32,
+          "private_positions": 4359,
+          "copied_positions": 2310,
+          "majority_copied": 18,
+          "capped_and_majority_copied": 8,
+          "repetition_trigger": 4,
+          "capped_with_trigger": 4,
+          "capped": 17,
+          "capped_before_close": 17
+        },
+        "commonsense": {
+          "requests": 32,
+          "private_positions": 0,
+          "copied_positions": 0,
+          "majority_copied": 0,
+          "capped_and_majority_copied": 0,
+          "repetition_trigger": 0,
+          "capped_with_trigger": 0,
+          "capped": 0,
+          "capped_before_close": 0
+        },
+        "instruction-following": {
+          "requests": 32,
+          "private_positions": 18062,
+          "copied_positions": 1587,
+          "majority_copied": 1,
+          "capped_and_majority_copied": 1,
+          "repetition_trigger": 4,
+          "capped_with_trigger": 4,
+          "capped": 20,
+          "capped_before_close": 15
+        },
+        "grade-school-math": {
+          "requests": 32,
+          "private_positions": 1031,
+          "copied_positions": 0,
+          "majority_copied": 0,
+          "capped_and_majority_copied": 0,
+          "repetition_trigger": 0,
+          "capped_with_trigger": 0,
+          "capped": 0,
+          "capped_before_close": 0
+        },
+        "science": {
+          "requests": 32,
+          "private_positions": 29,
+          "copied_positions": 0,
+          "majority_copied": 0,
+          "capped_and_majority_copied": 0,
+          "repetition_trigger": 0,
+          "capped_with_trigger": 0,
+          "capped": 0,
+          "capped_before_close": 0
+        },
+        "financial-reports": {
+          "requests": 32,
+          "private_positions": 898,
+          "copied_positions": 258,
+          "majority_copied": 7,
+          "capped_and_majority_copied": 0,
+          "repetition_trigger": 0,
+          "capped_with_trigger": 0,
+          "capped": 0,
+          "capped_before_close": 0
+        },
+        "deduction": {
+          "requests": 32,
+          "private_positions": 742,
+          "copied_positions": 522,
+          "majority_copied": 8,
+          "capped_and_majority_copied": 0,
+          "repetition_trigger": 0,
+          "capped_with_trigger": 0,
+          "capped": 0,
+          "capped_before_close": 0
+        }
+      },
+      "raw": {
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0000.json": "3eda397635e80b56f5c2a0283756cb58b08dff869bb3804d4fb28833f3d411d5",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0008.json": "389d7e2255cb8a5b3b2191fc82db0f233a3a91371cbf909fdd54b44eaf76b9ec",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0016.json": "d2822e20b1cba0a4f9e9cbb289ba950baa00a7fe0b5193699a7e491799216781",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0024.json": "e9c0383c2b4ad6b73a2ef010171944868f12f92642cefdc967684833a87ba6be",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0032.json": "db791728ab0c6bf87dbbadf1be0db623b151e65fd51cc9bbad4e054f6fc72084",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0040.json": "fbbe46abfa16094c0c87bf7d921584c8670caf961c5ed88efdef5e11c28b0d6c",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0048.json": "b3a7004b140217b09a2ade95c4b284db9577b0026ce702b350d184aa763ed75d",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0056.json": "6e1495dade4924de0716d38d598a0c10125d84918e07029b2a392cc1c5f12384",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0064.json": "49b135ad5fb7374486017cb0da2b760eb90fee4b1e307479c42d2e5d8f5266be",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0072.json": "ddcac50bce19735ddca70355cce83a9175fa09de825504dc3d2b96e3a7e0a63d",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0080.json": "88a79f551e48e870237eeced0b8709e19dda2840610167779fa8edd70a96a3fe",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0088.json": "1f310a0274f4a4c8035dc249b712d9c8e50575012e62c051fcd73e49cd8235ee",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0096.json": "8867121f4fbf6098ebd0d338507ff93a6971649f86908b4664ad8352b863c0d7",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0104.json": "915a441ccbb81ab1ad3249018641c9040b614ebf9f0501eb0d2f4adb624ea988",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0112.json": "a93fcada1a5f0b3dda72d761ed351a93f4db332639b5c651d3396de2929d0de4",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0120.json": "99400a9d6b531b79a85111bd233329e771a883489d924e0854889f76c9fcba8c",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0128.json": "c1476ea7be99a4638eb126989960ae5ed8d3bcaf28e3c5318f5cf30e3c19f465",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0136.json": "eb519bf07851893217944f7382c021dd27c2f30b55e20311525978b978e3c646",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0144.json": "9a91b57c796d7644566a5f8d6e18ff918cbac83a896af786848cf868bbbc71b4",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0152.json": "4f19f99620fd1603bd8542fc8425da9d829721c962d085ad6b3f18cb665ec178",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0160.json": "70a9445cd1649f24222cf12740eb6488dcf80877a0f072cb6874ed5f4f09931a",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0168.json": "f7e3822c12ebefc245c98bfbc2ddc1a6fa6a883b495be1bc380ae5ffacce16c4",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0176.json": "f2658cdbe31c9047789e957d24f821738fb51a3834f3a071527600ba308cb763",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0184.json": "2e89dbd8bb8b05a7742c0f2c6e24f01114b1a963f33dc608f651b731a182cc89",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0192.json": "b866ee93fd5ccf47f1d8743a1e3bff0eb697a2f6709e8c21e7929f80a43ff0ce",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0200.json": "24967a1f0cbda07664dd1276f605ab9dee9be88d5cfe18a205174b93a62ac69c",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0208.json": "71515b77b3063a0f90de40d0a17a048e893a06d736ed54f9c150bc1072947681",
+        "docs/measurements/generalist/generation/development/thinking/batch-8/operand-aligned-62213-1536-q8/0216.json": "5013124a84a5d26b2c62fc9c870b565aaa928f3fa8276327a9b66aba9f8728a0"
+      }
+    }
+  },
+  "scope": "Counts a token covered by an exact contiguous five-token match to the public prompt. For raw continuations the measured target region spans the entire continuation. Repetition uses the existing prefix-only eight-gram trigger. Copying a passage can support a correct response. This diagnostic measures behavior and cannot establish that copies in the corpus caused capped answers."
+}
