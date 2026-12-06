@@ -1,6 +1,8 @@
 """Recover connected calculator programs from previously enrolled publisher training solutions."""
 
+import argparse
 import ast
+import hashlib
 import re
 from collections import Counter, defaultdict
 from fractions import Fraction
@@ -117,6 +119,20 @@ def linked(question, solution):
     }
 
 
+def prior_calculator_sources():
+    # The calculator hashes original UTF-8 bytes. Other enrollments normalize
+    # whitespace and case. Join through the actual publisher text first.
+    canonical = {
+        hashlib.sha256(r["question"].encode()).hexdigest(): fingerprint(r["question"])
+        for r in lines(SOURCE)
+    }
+    return {
+        canonical[r["id"].removeprefix("gsm-")]
+        for r in lines(PREVIOUS_POOL)
+        if r["family"] == "school-program"
+    }
+
+
 def build():
     pin = read(ROOT / "trajectory-data.json")
     if (
@@ -132,11 +148,7 @@ def build():
     rows = {}
     if digest(PREVIOUS_POOL) != read(PREVIOUS_PIN)["training"]:
         raise ValueError("Historical calculator corpus differs")
-    previous = {
-        r["id"].removeprefix("gsm-")
-        for r in lines(PREVIOUS_POOL)
-        if r["family"] == "school-program"
-    }
+    previous = prior_calculator_sources()
     if len(previous) != 512:
         raise ValueError("Expected all prior school programs")
     prior_status = Counter()
@@ -186,5 +198,60 @@ def build():
     print(len(rows), dict(reasons))
 
 
+def remaining():
+    """Recover only training questions absent from the four historical supervised pools."""
+    pools = {
+        DATA / "training.jsonl": "worked-math",
+        DATA / "distill.jsonl": "checked-math",
+        POOL: "worked-arithmetic",
+        PREVIOUS_POOL: "school-program",
+    }
+    if digest(SOURCE) != read(DEST)["source"]:
+        raise ValueError("Publisher training file differs")
+    previous = prior_calculator_sources()
+    for path, family in pools.items():
+        if path != PREVIOUS_POOL:
+            previous.update(
+                r["source_id"] for r in lines(path) if r["family"] == family
+            )
+    seen, accepted, rejected = set(), {}, Counter()
+    for row in lines(SOURCE):
+        k = fingerprint(row["question"])
+        if k in seen:
+            raise ValueError("Publisher question fingerprint repeated")
+        seen.add(k)
+        if k in previous:
+            continue
+        try:
+            accepted[k] = linked(row["question"], row["answer"])
+        except (ValueError, ArithmeticError, SyntaxError) as e:
+            rejected[str(e)] += 1
+    if (
+        previous - seen
+        or accepted.keys() & previous
+        or len(seen) != len(previous) + sum(rejected.values()) + len(accepted)
+    ):
+        raise ValueError("Source partition differs")
+    cache = DATA / "remaining-linked-school.json"
+    save(cache, accepted)
+    save(
+        OUT / "school-programs/remaining.json",
+        {
+            "publisher": digest(SOURCE),
+            "pools": {str(p): digest(p) for p in pools},
+            "excluded_prior_sources": len(previous),
+            "publisher_questions": len(seen),
+            "accepted": len(accepted),
+            "rejected": rejected,
+            "connected_steps": Counter(len(v["steps"]) for v in accepted.values()),
+            "records_sha256": digest(cache),
+            "scope": "Uses only official training questions. Excludes every source in the original worked-math, checked-math, worked-arithmetic and calculator school-program pools. Each accepted program was executed, independently checked, and linked to printed source operands. The generated detailed rows live beside the publisher inputs.",
+        },
+    )
+    print(len(accepted), "additional certified training sources", flush=True)
+
+
 if __name__ == "__main__":
-    build()
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--remaining", action="store_true")
+    remaining() if cli.parse_args().remaining else build()

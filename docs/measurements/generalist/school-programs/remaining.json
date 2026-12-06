@@ -1,0 +1,34 @@
+{
+  "publisher": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+  "pools": {
+    "data/generalist/training.jsonl": "9cc6ea657dca702518cad35a1c9d303c9dd138a412314ba91e9e36c8b4940832",
+    "data/generalist/distill.jsonl": "c1cb35975f3211ad0a0254b9fb02947aa2452952212df6d6602f301ab0cc22fc",
+    "data/generalist/trajectory.jsonl": "f11f3d8a40798963f143089eb5f9f9317b33c39eddee8ba57eaa6503dac6b4bb",
+    "data/generalist/calculator-learning.jsonl": "3a51910d4c662951c2b7d615bae0fd9416106070c94ce606a9239526b61a8b3d"
+  },
+  "excluded_prior_sources": 3584,
+  "publisher_questions": 7473,
+  "accepted": 1553,
+  "rejected": {
+    "unattributed literal": 1577,
+    "ambiguous prior result and public value": 335,
+    "publisher final differs": 257,
+    "Expected 1 through 12 calculations": 74,
+    "multiple prior results of equal value": 62,
+    "Use numbers, arithmetic, parentheses or a prior result": 2,
+    "single step": 9,
+    "unused step": 17,
+    "Unsupported expression": 3
+  },
+  "connected_steps": {
+    "2": 592,
+    "4": 270,
+    "3": 501,
+    "6": 42,
+    "5": 132,
+    "7": 15,
+    "8": 1
+  },
+  "records_sha256": "63c091297f67db49abeedc088904377c5f064c421eafdbe3d2fcbe1004de60c2",
+  "scope": "Uses only official training questions. Excludes every source in the original worked-math, checked-math, worked-arithmetic and calculator school-program pools. Each accepted program was executed, independently checked, and linked to printed source operands. The generated detailed rows live beside the publisher inputs."
+}
