@@ -5,12 +5,17 @@ from collections import Counter, defaultdict
 from loopqwen.io import digest, read, save
 from scripts.generalist_calendar_handoff import (
     READERS as CALENDAR,
+)
+from scripts.generalist_calendar_handoff import (
     SPLIT as CALENDAR_SPLIT,
 )
 from scripts.generalist_operand_data import ARMS, FOLDER, OUT
-from scripts.generalist_operand_demo import DEST as INSTALLED, READERS as DEMOS
-from scripts.generalist_operand_probe import PROBE, READERS as PROBED
-from scripts.generalist_operand_visit import READERS as VISITS, SPLIT as VISIT_SPLIT
+from scripts.generalist_operand_demo import DEST as INSTALLED
+from scripts.generalist_operand_demo import READERS as DEMOS
+from scripts.generalist_operand_probe import PROBE
+from scripts.generalist_operand_probe import READERS as PROBED
+from scripts.generalist_operand_visit import READERS as VISITS
+from scripts.generalist_operand_visit import SPLIT as VISIT_SPLIT
 
 
 def raw(split, protocol, arm):
