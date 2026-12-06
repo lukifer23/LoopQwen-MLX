@@ -15,9 +15,14 @@ from scripts.generalist_operating_point import select
 from scripts.generalist_select import evidence, freeze
 
 
-def pressure_stop(pid, launched):
+def pressure_stop(pid, launched, *, ledger=None):
     """Identify this child's native stop without retrying other failures."""
-    for path in (OUT / "charges").glob("*.json"):
+    paths = (OUT / "charges").glob("*.json")
+    if ledger is not None and ledger != OUT / "charges":
+        from itertools import chain
+
+        paths = chain(ledger.glob("*.json"), paths)
+    for path in paths:
         if path.stat().st_mtime < launched:
             continue
         record = read(path)
@@ -74,7 +79,7 @@ def wait_for_memory():
             time.sleep(30)
 
 
-def commands(logroot, receipt):
+def commands(logroot, receipt, *, wait_for_idle=None):
     logroot.mkdir(parents=True, exist_ok=True)
     disposition = read(receipt) if receipt.exists() else []
 
@@ -88,8 +93,9 @@ def commands(logroot, receipt):
         if any("/" in str(x) for x in args):
             raise ValueError(args)
         path = logroot / ("-".join([script, *map(str, args)]) + ".log")
-        wait = os.environ.get("LOOPQWEN_WAIT_FOR_IDLE") == "1" and (
-            script in {"evaluate", "delivery_fit", "retention", "revision_service", "anchor_fit"}
+        idle = os.environ.get("LOOPQWEN_WAIT_FOR_IDLE") == "1" if wait_for_idle is None else wait_for_idle
+        wait = idle and (
+            script in {"evaluate", "delivery_fit", "retention", "revision_service", "anchor_fit", "service_scale_fit"}
             or (script == "grounded_work" and args[:1] == ("fit",))
         )
         cooldown = 0
@@ -111,7 +117,7 @@ def commands(logroot, receipt):
                 elapsed=time.monotonic() - begin,
                 local_log=str(path),
             )
-            stopped = pressure_stop(child.pid, launched) if rc and wait else None
+            stopped = pressure_stop(child.pid, launched, ledger=receipt.parent / "charges") if rc and wait else None
             if wait:
                 attempt.update(
                     pid=child.pid, idle_seconds=begin - waiting, pressure_stop=stopped

@@ -240,7 +240,7 @@ def run_one(arm):
         return
     _, mode, seed, _, _ = arm.split("-")
     log = Path("outputs/generalist-service-scale") / arm
-    run, grade = commands(log, FOLDER / (arm + "-commands.json"))
+    run, grade = commands(log, FOLDER / (arm + "-commands.json"), wait_for_idle=True)
     tag = arm.removesuffix("-q8")
     if not (RELEASE / (tag + ".safetensors")).exists():
         if not (FOLDER / "fit" / (tag.removesuffix("-6144") + "-64.json")).exists():
