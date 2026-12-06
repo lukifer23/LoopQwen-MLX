@@ -1,0 +1,174 @@
+{
+  "identity": {
+    "registration": "d61044e6eb4ab1fa7f9c5aae027524bc2339eea386387c5c9f9c16bb32a6d136",
+    "original_sha256": "833a07e4a4864c51312222683f24726946a8cd82d5f55789a7bd92b9d757be5f",
+    "model": "3c5dd999fc9646a0f6c0b71e61992e8f09abad8b787b1ef4ace52c0994f13094",
+    "sample_sha256": "79c46909d930aef2a8aee9544b6df6ab7556ce50808c210abc3ae2a285b841f5"
+  },
+  "rows": [
+    {
+      "id": "instruction-following/3401",
+      "first": {
+        "answer": "- 1. Dota 2 is a game that is a bit like a video game.\n- 2. It is a game that is a bit like a video game.\n- 3. It is a game that is a bit like a video game."
+      },
+      "second": {
+        "answer": "Blockbuster: Blizzard will be banned and Dota 2 will be taken from the World Cup."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 1.125,
+      "swapped_b_minus_a": 0.5,
+      "log_odds_for_retry": 0.3125,
+      "comparison_tokens": [
+        205,
+        205
+      ],
+      "first_delivery_seconds": 2.5707995519042015e-05,
+      "second_delivery_seconds": 1.9590079318732023e-06,
+      "selection_seconds": 0.16523179099021945
+    },
+    {
+      "id": "commonsense/winogrande-886",
+      "first": {
+        "answer": "B"
+      },
+      "second": {
+        "answer": "B"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 1.116600469686091e-05,
+      "second_delivery_seconds": 1.291991793550551e-06,
+      "selection_seconds": 3.325000579934567e-05
+    },
+    {
+      "id": "financial-reports/ILMN/2008/page_86.pdf-2",
+      "first": {
+        "answer": "85.71428571428571",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(2.6) - (1.4)\",\"(r1) / (1.4)\",\"r2 * 100\"]}}",
+        "execution": "executed"
+      },
+      "second": {
+        "answer": "85.71428571428571",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(2.6) - (1.4)\",\"(r1) / (1.4)\",\"r2 * 100\"]}}",
+        "execution": "executed"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 0.00018741701205726713,
+      "second_delivery_seconds": 4.7541994717903435e-05,
+      "selection_seconds": 2.8708003810606897e-05
+    },
+    {
+      "id": "deduction/edb15f96d918c22e96e958603c3d9d1e76fd8073274df35c790bc54cb404aed5",
+      "first": {
+        "answer": "uncertain"
+      },
+      "second": {
+        "answer": "uncertain"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 4.5000051613897085e-06,
+      "second_delivery_seconds": 1.2499949662014842e-06,
+      "selection_seconds": 2.97920050797984e-05
+    },
+    {
+      "id": "commonsense/winogrande-676",
+      "first": {
+        "answer": "B"
+      },
+      "second": {
+        "answer": "B"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 2.2080057533457875e-06,
+      "second_delivery_seconds": 6.67001586407423e-07,
+      "selection_seconds": 1.9915998564101756e-05
+    },
+    {
+      "id": "story-comprehension/3azhrg4cu4ktme1zh7c2ro3pn2430d",
+      "first": {
+        "answer": "Asta"
+      },
+      "second": {
+        "answer": "Asta"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 2.2500025806948543e-06,
+      "second_delivery_seconds": 7.089984137564898e-07,
+      "selection_seconds": 2.270800177939236e-05
+    },
+    {
+      "id": "commonsense/winogrande-156",
+      "first": {
+        "answer": "B"
+      },
+      "second": {
+        "answer": "B"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 1.3749959180131555e-06,
+      "second_delivery_seconds": 5.410111043602228e-07,
+      "selection_seconds": 1.999999221879989e-05
+    },
+    {
+      "id": "story-comprehension/3velcll3gkjo9f2axlh462bwwg31f4",
+      "first": {
+        "answer": "Soviet Russia"
+      },
+      "second": {
+        "answer": "Soviet Russia"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 1.3749959180131555e-06,
+      "second_delivery_seconds": 6.67001586407423e-07,
+      "selection_seconds": 2.0042003598064184e-05
+    }
+  ],
+  "peak_mlx_bytes": 2563825668
+}

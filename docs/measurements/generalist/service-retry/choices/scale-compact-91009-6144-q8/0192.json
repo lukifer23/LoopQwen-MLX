@@ -1,0 +1,201 @@
+{
+  "identity": {
+    "registration": "d61044e6eb4ab1fa7f9c5aae027524bc2339eea386387c5c9f9c16bb32a6d136",
+    "original_sha256": "2527718e82bf66a2e83f1da6a7b40a605d8a24b89bdbc6ae3c0e53d670e19192",
+    "model": "3c5dd999fc9646a0f6c0b71e61992e8f09abad8b787b1ef4ace52c0994f13094",
+    "sample_sha256": "2d8a0718d679a4d454de855a35f705e9d8782097885f9f8a33ff0d8b9320508d"
+  },
+  "rows": [
+    {
+      "id": "instruction-following/1012",
+      "first": {
+        "answer": "<<Request to quit>>\nI am requesting to quit."
+      },
+      "second": {
+        "answer": "<<Request: I am requesting for you to continue with my work.>>"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.5,
+      "swapped_b_minus_a": 2.0,
+      "log_odds_for_retry": -0.75,
+      "comparison_tokens": [
+        180,
+        180
+      ],
+      "first_delivery_seconds": 2.2124993847683072e-05,
+      "second_delivery_seconds": 2.4160108296200633e-06,
+      "selection_seconds": 0.13369608399807476
+    },
+    {
+      "id": "financial-reports/JPM/2009/page_175.pdf-3",
+      "first": {
+        "answer": "121417/121417"
+      },
+      "second": {
+        "answer": "1.302757510729614",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(121417) / (93200)\"]}}",
+        "execution": "executed"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 1.0,
+      "swapped_b_minus_a": 1.25,
+      "log_odds_for_retry": -0.125,
+      "comparison_tokens": [
+        739,
+        739
+      ],
+      "first_delivery_seconds": 1.3625001884065568e-05,
+      "second_delivery_seconds": 0.00015979100135155022,
+      "selection_seconds": 0.5225382089993218
+    },
+    {
+      "id": "commonsense/winogrande-913",
+      "first": {
+        "answer": "B"
+      },
+      "second": {
+        "answer": "B"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 6.387500616256148e-05,
+      "second_delivery_seconds": 2.749991836026311e-06,
+      "selection_seconds": 0.00011312500282656401
+    },
+    {
+      "id": "science/arc_challenge-1004",
+      "first": {
+        "answer": "B"
+      },
+      "second": {
+        "answer": "B"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 2.7080095605924726e-06,
+      "second_delivery_seconds": 9.170034900307655e-07,
+      "selection_seconds": 4.3832988012582064e-05
+    },
+    {
+      "id": "story-comprehension/3e47sobeyqws69eyeqc9qv7fgb9civ",
+      "first": {
+        "answer": "Sarah Outen"
+      },
+      "second": {
+        "answer": "Sarah Outen"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 5.0000089686363935e-06,
+      "second_delivery_seconds": 1.3329990906640887e-06,
+      "selection_seconds": 3.762499545700848e-05
+    },
+    {
+      "id": "deduction/b3f3215618047ab464f2cf94b1e16437797b605fc3384334c3c3e956e449e3d8",
+      "first": {
+        "answer": "false"
+      },
+      "second": {
+        "answer": "false"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 5.209003575146198e-06,
+      "second_delivery_seconds": 1.5830009942874312e-06,
+      "selection_seconds": 3.8541998947039247e-05
+    },
+    {
+      "id": "grade-school-math/baead5908389ee6e7aea6394edd6449706cb5401c3d9e299e3e7f67770f5921a",
+      "first": {
+        "answer": "4",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"3+5\",\"r1/2\"]}}",
+        "execution": "executed"
+      },
+      "second": {
+        "answer": "16",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"3+5\",\"r1*2\"]}}",
+        "execution": "executed"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 1.0,
+      "swapped_b_minus_a": 1.375,
+      "log_odds_for_retry": -0.1875,
+      "comparison_tokens": [
+        175,
+        175
+      ],
+      "first_delivery_seconds": 0.00021695900068152696,
+      "second_delivery_seconds": 5.262500781100243e-05,
+      "selection_seconds": 0.13389108299452346
+    },
+    {
+      "id": "grade-school-math/d487832bf74128cab8084a0a0c89b1d690c669ad1cea0858fecec54898116d9c",
+      "first": {
+        "answer": "12",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"3*2\",\"r1*2\"]}}",
+        "execution": "executed"
+      },
+      "second": {
+        "answer": "6",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"3*2*7\",\"r1/7\"]}}",
+        "execution": "executed"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.875,
+      "swapped_b_minus_a": 0.75,
+      "log_odds_for_retry": 0.0625,
+      "comparison_tokens": [
+        193,
+        193
+      ],
+      "first_delivery_seconds": 0.00015100000018719584,
+      "second_delivery_seconds": 5.483400309458375e-05,
+      "selection_seconds": 0.1507536249991972
+    }
+  ],
+  "peak_mlx_bytes": 2563825668
+}

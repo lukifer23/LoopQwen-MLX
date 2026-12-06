@@ -1,0 +1,192 @@
+{
+  "identity": {
+    "registration": "d61044e6eb4ab1fa7f9c5aae027524bc2339eea386387c5c9f9c16bb32a6d136",
+    "original_sha256": "bbe154341d516544daee49fa3564e8d2fe65ea4a15abd7e4f669313752cdfa78",
+    "model": "3c5dd999fc9646a0f6c0b71e61992e8f09abad8b787b1ef4ace52c0994f13094",
+    "sample_sha256": "7a4fed5dba30ac4af8c9a492d47a57a3bf57733e08f1a12efbdb277eb06ecff6"
+  },
+  "rows": [
+    {
+      "id": "instruction-following/2667",
+      "first": {
+        "answer": "* It's not a bug"
+      },
+      "second": {
+        "answer": "* It's not a bug"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 9.612500434741378e-05,
+      "second_delivery_seconds": 2.5000044843181968e-06,
+      "selection_seconds": 0.00012883299496024847
+    },
+    {
+      "id": "deduction/715f6e2beb7aa7ab1a082681f5b0c8c733c416ac62cc0dc07e971513b4e3ac88",
+      "first": {
+        "answer": "true"
+      },
+      "second": {
+        "answer": "true"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 4.9579975893720984e-06,
+      "second_delivery_seconds": 1.2500095181167126e-06,
+      "selection_seconds": 3.254199691582471e-05
+    },
+    {
+      "id": "deduction/424a30e4d61ec6b346168f7d23f7fbeace45d4e358b18e86bd5c7a3797b194d1",
+      "first": {
+        "answer": "uncertain"
+      },
+      "second": {
+        "answer": "uncertain"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 1.6659905668348074e-06,
+      "second_delivery_seconds": 7.089984137564898e-07,
+      "selection_seconds": 2.1875006495974958e-05
+    },
+    {
+      "id": "grade-school-math/a598169df92f975cc97829eb08a58016c455c2887dd8c482866c9e5a28e9d801",
+      "first": {
+        "answer": "57600",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"15*30\",\"r1/2\",\"r2*2\",\"r3*2\",\"r4*2\",\"r5*2\",\"r6*2\",\"r7*2\",\"r8*2\",\"r9*2\"]}}",
+        "execution": "executed"
+      },
+      "second": {
+        "answer": "225",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"30*15\",\"r1/2\"]}}",
+        "execution": "executed"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 1.25,
+      "swapped_b_minus_a": 1.25,
+      "log_odds_for_retry": 0.0,
+      "comparison_tokens": [
+        238,
+        238
+      ],
+      "first_delivery_seconds": 0.0003242090024286881,
+      "second_delivery_seconds": 3.708299482241273e-05,
+      "selection_seconds": 0.18462337501114234
+    },
+    {
+      "id": "science/arc_challenge-1112",
+      "first": {
+        "answer": "A"
+      },
+      "second": {
+        "answer": "A"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 1.5083001926541328e-05,
+      "second_delivery_seconds": 1.3329990906640887e-06,
+      "selection_seconds": 2.4917011614888906e-05
+    },
+    {
+      "id": "financial-reports/BLK/2012/page_33.pdf-1",
+      "first": {
+        "answer": "11.26827739165021",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(66861) - (593356)\",\"(66861) / (593356)\",\"r2 * 100\"]}}",
+        "execution": "executed"
+      },
+      "second": {
+        "answer": "26.85588415723444",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(752707) - (593356)\",\"(r1) / (593356)\",\"r2 * 100\"]}}",
+        "execution": "executed"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 2.0,
+      "swapped_b_minus_a": 2.0,
+      "log_odds_for_retry": 0.0,
+      "comparison_tokens": [
+        1560,
+        1560
+      ],
+      "first_delivery_seconds": 0.00014487501175608486,
+      "second_delivery_seconds": 4.7541994717903435e-05,
+      "selection_seconds": 1.0994042919919593
+    },
+    {
+      "id": "instruction-following/2577",
+      "first": {
+        "answer": "******a large stone circle with a central monument surrounded by smaller stones"
+      },
+      "second": {
+        "answer": "*****The large stone slabs with a distinctive hollowed-out design often featuring a central hole and decorative motifs are found in ancient burial sites. Some of these structures have been used for ceremonial purposes and can be found in the northern parts of Europe."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.625,
+      "swapped_b_minus_a": 1.125,
+      "log_odds_for_retry": -0.25,
+      "comparison_tokens": [
+        191,
+        191
+      ],
+      "first_delivery_seconds": 7.574999472126365e-05,
+      "second_delivery_seconds": 4.8340007197111845e-06,
+      "selection_seconds": 0.13508783299766947
+    },
+    {
+      "id": "deduction/c845d9760f295504d3d79562923af48d67617d106a9a332ed4e9a256e477aa70",
+      "first": {
+        "answer": "false"
+      },
+      "second": {
+        "answer": "false"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 1.3625001884065568e-05,
+      "second_delivery_seconds": 1.7080019460991025e-06,
+      "selection_seconds": 3.979200846515596e-05
+    }
+  ],
+  "peak_mlx_bytes": 2563825668
+}

@@ -1,0 +1,185 @@
+{
+  "identity": {
+    "registration": "d61044e6eb4ab1fa7f9c5aae027524bc2339eea386387c5c9f9c16bb32a6d136",
+    "original_sha256": "a3a41239ac99f51927de2a394bfc1190df86efd9690327520a3c07d3587fcd2f",
+    "model": "3c5dd999fc9646a0f6c0b71e61992e8f09abad8b787b1ef4ace52c0994f13094",
+    "sample_sha256": "f1d152c55bd06801adde466de8218c16edfa9605f7d68ac6b282947d18f87306"
+  },
+  "rows": [
+    {
+      "id": "deduction/403331edfa74c9231ca9cee85626f7141fbd334020f5246b9ec679c0a594efc9",
+      "first": {
+        "answer": "uncertain"
+      },
+      "second": {
+        "answer": "uncertain"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 8.595798863098025e-05,
+      "second_delivery_seconds": 3.16700607072562e-06,
+      "selection_seconds": 0.00012837500253226608
+    },
+    {
+      "id": "story-comprehension/3s3amizx3u5byyycmcbyzyr2o92dc1",
+      "first": {
+        "answer": "Great Plains"
+      },
+      "second": {
+        "answer": "Great Plains"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 1.8749997252598405e-06,
+      "second_delivery_seconds": 7.920025382190943e-07,
+      "selection_seconds": 2.7417001547291875e-05
+    },
+    {
+      "id": "instruction-following/2314",
+      "first": {
+        "answer": "* Black and White Dog\n* Golden Retriever\n* Border Collie"
+      },
+      "second": {
+        "answer": "* Brown and White \n* Black and White \n* Black and White"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.125,
+      "swapped_b_minus_a": 0.5,
+      "log_odds_for_retry": -0.1875,
+      "comparison_tokens": [
+        132,
+        132
+      ],
+      "first_delivery_seconds": 2.125001628883183e-06,
+      "second_delivery_seconds": 9.170034900307655e-07,
+      "selection_seconds": 0.11214841599576175
+    },
+    {
+      "id": "grade-school-math/c66e3b631247d820752b12bf1e3655dabd77b01fd25f644eb22029547565a7eb",
+      "first": {
+        "answer": "1161.481481481481",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"28/0.09\",\"r1/5\",\"r2/3\",\"r3*2\",\"r4*28\"]}}",
+        "execution": "executed"
+      },
+      "second": {
+        "answer": "",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"3*9+3*5\",\"r1+r2\",\"28/28\",\"r3*100\"]}}",
+        "execution": "invalid"
+      },
+      "ready": [
+        true,
+        false
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "completion",
+      "first_delivery_seconds": 0.0002544169983593747,
+      "second_delivery_seconds": 5.212500400375575e-05,
+      "selection_seconds": 4.054199962411076e-05
+    },
+    {
+      "id": "story-comprehension/3uj1cz6izhpw128f4sjfgr7swkws5l",
+      "first": {
+        "answer": "CHAPTER XIII"
+      },
+      "second": {
+        "answer": "CHAPTER XIII"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 2.9579969123005867e-06,
+      "second_delivery_seconds": 7.500057108700275e-07,
+      "selection_seconds": 3.383398870937526e-05
+    },
+    {
+      "id": "instruction-following/2372",
+      "first": {
+        "answer": "the airpods max are designed to be the ultimate wireless headphones. they are the most powerful wireless headphones on the market. they are the most powerful wireless headphones on the market. they are the most powerful wireless headphones on the market."
+      },
+      "second": {
+        "answer": "the airpods max are designed for high-quality audio experience. the user can enjoy music from app like apple music and other services. the stereo effect of the airpods max is great. it can also be used for call."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 1.875,
+      "swapped_b_minus_a": 1.125,
+      "log_odds_for_retry": 0.375,
+      "comparison_tokens": [
+        220,
+        220
+      ],
+      "first_delivery_seconds": 5.166002665646374e-06,
+      "second_delivery_seconds": 1.2090022210031748e-06,
+      "selection_seconds": 0.1701009999960661
+    },
+    {
+      "id": "grade-school-math/bf95633ee33a4e91ec666499a1685196f89fbf6cad9dbac57a588bc93df6c5f3",
+      "first": {
+        "answer": "",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"5*6*4\",\"r1*6*4\",\"r2*5*4\",\"r3*3*4\",\"r4+r5+r6\"]}}",
+        "execution": "invalid"
+      },
+      "second": {
+        "answer": "5340",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"3*5*6\",\"r1-1\",\"r2*4\",\"r3*3\",\"r4*5\"]}}",
+        "execution": "executed"
+      },
+      "ready": [
+        false,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": true,
+      "reason": "completion",
+      "first_delivery_seconds": 0.00017545800074003637,
+      "second_delivery_seconds": 7.700000423938036e-05,
+      "selection_seconds": 3.2500000088475645e-05
+    },
+    {
+      "id": "science/arc_challenge-251",
+      "first": {
+        "answer": "A"
+      },
+      "second": {
+        "answer": "A"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 3.416993422433734e-06,
+      "second_delivery_seconds": 1.0829971870407462e-06,
+      "selection_seconds": 2.8708003810606897e-05
+    }
+  ],
+  "peak_mlx_bytes": 2563825668
+}

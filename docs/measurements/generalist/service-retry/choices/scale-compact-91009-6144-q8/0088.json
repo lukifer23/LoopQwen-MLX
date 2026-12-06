@@ -1,0 +1,201 @@
+{
+  "identity": {
+    "registration": "d61044e6eb4ab1fa7f9c5aae027524bc2339eea386387c5c9f9c16bb32a6d136",
+    "original_sha256": "5c71f0f87cec7f9f56661414b515d593492b2a7b857be094c5047fda5c5efd0b",
+    "model": "3c5dd999fc9646a0f6c0b71e61992e8f09abad8b787b1ef4ace52c0994f13094",
+    "sample_sha256": "1816d04e3f26a733dd9333306e136d0a0f466a75d802597b3cf25a42a5160ed4"
+  },
+  "rows": [
+    {
+      "id": "grade-school-math/7fcdad23b85eb1a52dcaf036b6856647437f70c5dd939c34bd623bb58cc5ca44",
+      "first": {
+        "answer": "2",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"10+5\",\"r1-13\"]}}",
+        "execution": "executed"
+      },
+      "second": {
+        "answer": "",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"10+5\",\"r1-13\",\"r2-r3\"]}}",
+        "execution": "invalid"
+      },
+      "ready": [
+        true,
+        false
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "completion",
+      "first_delivery_seconds": 0.00024287500127684325,
+      "second_delivery_seconds": 4.562499816529453e-05,
+      "selection_seconds": 0.0001552500034449622
+    },
+    {
+      "id": "grade-school-math/ab2a87e01b806b700ffb011d493e0260ac3d2d8d4906a0365992ace15ccc9fe7",
+      "first": {
+        "answer": "11400",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"50+20\",\"r1*2\",\"r2+50\",\"r3*60\"]}}",
+        "execution": "executed"
+      },
+      "second": {
+        "answer": "",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"50+20\",\"2*60\",\"r1+r2+r3\",\"r4*60\"]}}",
+        "execution": "invalid"
+      },
+      "ready": [
+        true,
+        false
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "completion",
+      "first_delivery_seconds": 7.6374999480322e-05,
+      "second_delivery_seconds": 3.3500007702969015e-05,
+      "selection_seconds": 3.3374992199242115e-05
+    },
+    {
+      "id": "financial-reports/AON/2007/page_171.pdf-3",
+      "first": {
+        "answer": "73 million"
+      },
+      "second": {
+        "answer": "52 million"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 2.5,
+      "swapped_b_minus_a": 1.875,
+      "log_odds_for_retry": 0.3125,
+      "comparison_tokens": [
+        320,
+        320
+      ],
+      "first_delivery_seconds": 6.2920007621869445e-06,
+      "second_delivery_seconds": 7.920025382190943e-07,
+      "selection_seconds": 0.2315605829935521
+    },
+    {
+      "id": "financial-reports/IPG/2008/page_62.pdf-4",
+      "first": {
+        "answer": "0",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(29.6) - (29.6)\",\"(r1) / (29.6)\",\"r2 * 100\"]}}",
+        "execution": "executed"
+      },
+      "second": {
+        "answer": "13.8%"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 2.375,
+      "swapped_b_minus_a": 0.625,
+      "log_odds_for_retry": 0.875,
+      "comparison_tokens": [
+        724,
+        724
+      ],
+      "first_delivery_seconds": 0.0001838750031311065,
+      "second_delivery_seconds": 2.625005436129868e-06,
+      "selection_seconds": 0.5078518329974031
+    },
+    {
+      "id": "financial-reports/UPS/2012/page_32.pdf-4",
+      "first": {
+        "answer": "(86.42-100) / 100 = -13.6%"
+      },
+      "second": {
+        "answer": "(86.42/100) - 1 = 8.64%"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 1.625,
+      "swapped_b_minus_a": 1.375,
+      "log_odds_for_retry": 0.125,
+      "comparison_tokens": [
+        641,
+        641
+      ],
+      "first_delivery_seconds": 8.349999552592635e-05,
+      "second_delivery_seconds": 2.7909991331398487e-06,
+      "selection_seconds": 0.4645677090011304
+    },
+    {
+      "id": "deduction/5d9cf7f1818ce2e52408731b417da3deb0da751695f480a47bab0523577f8d85",
+      "first": {
+        "answer": "uncertain"
+      },
+      "second": {
+        "answer": "uncertain"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 1.270900247618556e-05,
+      "second_delivery_seconds": 2.040993422269821e-06,
+      "selection_seconds": 5.079200491309166e-05
+    },
+    {
+      "id": "instruction-following/2273",
+      "first": {
+        "answer": "The first five have an average of 49, so the sum of the first five is 49*5 = 245.\nThe last nine have an average of 52, so the sum of the last nine is 52*9 = 468.\nThe total sum of all 11 results is 245+468 = 713.\nThe sixth result is 713-245 = 468."
+      },
+      "second": {
+        "answer": "The sixth result was between 50 and 52. The first five have an average of 49, so the sum of the first five is 5*49 = 245. The last nine have an average of 52, so the sum of the last nine is 9*52 = 468. The total sum of all 11 results is 245+468 = 713. The sixth result is either 713-245 = 468 or 468-52 = 416. So, the sixth result was either 468 or 416."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.625,
+      "swapped_b_minus_a": 0.375,
+      "log_odds_for_retry": 0.125,
+      "comparison_tokens": [
+        388,
+        388
+      ],
+      "first_delivery_seconds": 7.624999852851033e-06,
+      "second_delivery_seconds": 1.91599247045815e-06,
+      "selection_seconds": 0.28057429200271145
+    },
+    {
+      "id": "financial-reports/STT/2008/page_83.pdf-1",
+      "first": {
+        "answer": "(1.1)"
+      },
+      "second": {
+        "answer": "(1.1)"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 6.974999269004911e-05,
+      "second_delivery_seconds": 2.125001628883183e-06,
+      "selection_seconds": 0.0001204169966513291
+    }
+  ],
+  "peak_mlx_bytes": 2563825668
+}

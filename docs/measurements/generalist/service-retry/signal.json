@@ -1,0 +1,71 @@
+{
+  "arms": {
+    "scale-compact-91009-6144-q8": {
+      "scores": "a977432b1d97fa8568106465c38e8b3f8277183ffa3ff4dc821117a8cad999f3",
+      "free": 94,
+      "unrestricted_oracle": 98,
+      "eligibility_constrained_oracle": 98,
+      "forced_rescues": 0,
+      "forced_spoils": 0,
+      "by_reason": {
+        "same": {
+          "requests": 137,
+          "original": 74,
+          "sampled": 74,
+          "selected": 74,
+          "original_only": 0,
+          "sample_only": 0,
+          "both_correct": 74,
+          "both_wrong": 63
+        },
+        "checked": {
+          "requests": 78,
+          "original": 20,
+          "sampled": 14,
+          "selected": 16,
+          "original_only": 10,
+          "sample_only": 4,
+          "both_correct": 10,
+          "both_wrong": 54
+        },
+        "completion": {
+          "requests": 9,
+          "original": 0,
+          "sampled": 0,
+          "selected": 0,
+          "original_only": 0,
+          "sample_only": 0,
+          "both_correct": 0,
+          "both_wrong": 9
+        }
+      },
+      "rank_disagreements": {
+        "discordant": 14,
+        "rescues": 4,
+        "spoils": 10,
+        "margin": {
+          "auc": 0.4125,
+          "interval": [
+            0.125,
+            0.7
+          ]
+        },
+        "length": {
+          "auc": 0.55,
+          "interval": [
+            0.2,
+            0.875
+          ]
+        },
+        "paired_margin_minus_length": {
+          "auc": -0.13750000000000007,
+          "interval": [
+            -0.6,
+            0.325
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Open 224-source development only. AUROC measures whether a checked answer pair with a beneficial change gets a higher score than a checked pair with a harmful change. Tied ranks receive half credit. Both scorings use identical sources and the same resampled pairs. The bootstrap conditions on the numbers of discordant positive and negative sources. An untrained length score ranks longer original generations first. The eligibility-constrained oracle can choose freely only where the actual service invokes the verifier."
+}
