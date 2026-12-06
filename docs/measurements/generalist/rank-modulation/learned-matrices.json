@@ -18,8 +18,91 @@
       ],
       "gradients_clipped": 0,
       "zero_gradients": 0
+    },
+    "modulation-conditional-119419-6144-q8": {
+      "release": "b784169e2bbd1587e172e035de7fc8f02f77e79c3e39dd6c51fa0925ee18a15e",
+      "parent": "5734836815bd9569c67cd253ce0f265f995ce3f0b793a926c16318a24e487264",
+      "serialized_bytes": 74488,
+      "scalar_count": 16896,
+      "moved_from_zero": 16896,
+      "changed_projections": 66,
+      "diagonal_rms": 0.344486649287071,
+      "off_diagonal_rms": 0.34821256283649676,
+      "maximum_absolute": 1.633862018585205,
+      "mean_online_loss": 1.1156271403900793,
+      "preclip_norm_median_p95": [
+        0.0487950574606657,
+        0.13709447830915436
+      ],
+      "gradients_clipped": 0,
+      "zero_gradients": 0
     }
   },
-  "matched_online_losses": {},
+  "matched_online_losses": {
+    "119419": {
+      "initial_same_example_loss_difference": 0.0,
+      "conditional_minus_static_mean_loss": 0.03890254623464292,
+      "mean_difference_per_512_updates": [
+        0.033705828505389945,
+        0.03093788445460177,
+        0.03653318029296315,
+        0.03871285450554751,
+        0.03937883579112622,
+        0.03967187078751522,
+        0.039890501596460126,
+        0.038842426054998214,
+        0.042149045364681115,
+        0.04010754399473626,
+        0.048847959259660456,
+        0.03805262420803501
+      ],
+      "by_family": {
+        "story": {
+          "examples": 512,
+          "mean_difference": 0.11942323778930586
+        },
+        "commonsense": {
+          "examples": 256,
+          "mean_difference": 0.005520630977116525
+        },
+        "linked-reading": {
+          "examples": 512,
+          "mean_difference": 0.011863773843288072
+        },
+        "edited-report": {
+          "examples": 256,
+          "mean_difference": -0.0017197042113821226
+        },
+        "writing": {
+          "examples": 1024,
+          "mean_difference": 0.011964950565015897
+        },
+        "school-program": {
+          "examples": 1536,
+          "mean_difference": 0.05673462558722046
+        },
+        "science": {
+          "examples": 1024,
+          "mean_difference": 0.06301456911023706
+        },
+        "book": {
+          "examples": 384,
+          "mean_difference": 0.002004351777335008
+        },
+        "inference": {
+          "examples": 256,
+          "mean_difference": 0.02393651392776519
+        },
+        "stable-cell": {
+          "examples": 256,
+          "mean_difference": 0.0005587941548128583
+        },
+        "documentation": {
+          "examples": 128,
+          "mean_difference": -0.0010830167448148131
+        }
+      }
+    }
+  },
   "scope": "Matrices start at exactly zero. Norms describe saved coefficients. Gate activations depend on the hidden rows in the conditional reader. Each loss is measured on the next training example before its optimizer update; only free generation is a release outcome."
 }
