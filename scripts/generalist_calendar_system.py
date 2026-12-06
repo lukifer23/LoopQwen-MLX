@@ -1,59 +1,22 @@
 """Compile the two authored clearance policies and serve their supported UTC questions."""
 
 import argparse
-import hashlib
 import json
-import re
 import statistics
 import tempfile
 import time
 from pathlib import Path
 
+from loopqwen.calendar_policy import answer, compile_schedule
 from loopqwen.io import digest, read, save
-from scripts.generalist_calendar_handoff import DEST, WORLDS, hh, minute, parse
-
-RULES = {
-    "A desk must receive the packet by opening time minus preparation. Subtract the AMBER clearance as well for an AMBER desk. BLUE desks skip clearance. Receipt at cutoff counts as on time.",
-    "Work back from opening. Allow preparation at both desks. Allow the published clearance interval only where the register says AMBER. A packet arriving at the last allowed minute qualifies.",
-}
-DEADLINES = (
-    r"What is the last on-time UTC receipt for (\w+)\? Return UTC HH:MM\.",
-    r"Give the UTC cutoff for (\w+) as HH:MM\.",
-    r"At (\w+), when does eligibility end in UTC\? Answer HH:MM\.",
-    r"When must (\w+) have its packet\? Return HH:MM in UTC\.",
-)
-DECISIONS = (
-    r"A packet for (\w+) arrived at (\d\d:\d\d) UTC\. Is it on time\? Return YES or NO\.",
-    r"Can (\w+) accept a (\d\d:\d\d) UTC submission under this edition\? Reply YES or NO\.",
-)
+from scripts.generalist_calendar_handoff import DEST, WORLDS
 
 
 def write(document, folder):
-    rows = document.splitlines()
-    if len(rows) != 5 or rows[1] not in RULES:
-        raise ValueError("Unrecognized clearance policy")
-    state = {
-        "kind": "calendar-cutoffs-v1",
-        "source_sha256": hashlib.sha256(document.encode()).hexdigest(),
-        "cutoffs": parse(document),
-    }
+    state = compile_schedule(document)
     path = folder / (state["source_sha256"] + ".json")
     save(path, state)
     return path
-
-
-def answer(state, question):
-    if state["kind"] != "calendar-cutoffs-v1":
-        raise ValueError("Unknown cutoff representation")
-    for pattern in (*DEADLINES, *DECISIONS):
-        match = re.fullmatch(pattern, question)
-        if match and match[1] in state["cutoffs"]:
-            cutoff = state["cutoffs"][match[1]]
-            if len(match.groups()) == 1:
-                return hh(cutoff)
-            if int(match[2][:2]) < 24 and int(match[2][-2:]) < 60:
-                return "YES" if minute(match[2]) <= cutoff else "NO"
-    return "UNKNOWN"
 
 
 def benchmark():

@@ -1,16 +1,15 @@
 """Generate and independently execute a fresh two-desk clearance policy."""
 
 import argparse
-import os
 import random
 import re
-import subprocess
 from collections import Counter
 from datetime import UTC, date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from transformers import AutoTokenizer
 
+from loopqwen.calendar_policy import compile_schedule, hh
 from loopqwen.generalist_calculator import deliver
 from loopqwen.generate_cli import render
 from loopqwen.io import digest, read, save
@@ -50,46 +49,6 @@ NAMES = (
     "Alder",
     "Birch",
 )
-
-
-def hh(minutes):
-    return f"{(minutes // 60) % 24:02d}:{minutes % 60:02d}"
-
-
-def minute(clock):
-    h, m = map(int, clock.split(":"))
-    return 60 * h + m
-
-
-def bsd_epoch(local, zone):
-    result = subprocess.check_output(
-        ["/bin/date", "-j", "-f", "%Y-%m-%d %H:%M", local, "+%s"],
-        env=dict(os.environ, TZ=zone),
-        text=True,
-    )
-    return int(result) // 60
-
-
-def parse(doc):
-    clearance = int(re.search(r"AMBER clearance (\d+) min", doc)[1])
-    rows = re.findall(
-        r"Desk (\w+) \| (AMBER|BLUE) \| opens (\d{4}-\d\d-\d\d \d\d:\d\d) (\S+) \| UTC([+-])(\d\d):(\d\d) \| preparation (\d+) min",
-        doc,
-    )
-    cutoffs = {}
-    for desk, flag, local, zone, sign, h, m, prep in rows:
-        epoch = bsd_epoch(local, zone)
-        printed = minute(local.split()[1]) - (1 if sign == "+" else -1) * (
-            int(h) * 60 + int(m)
-        )
-        if printed % 1440 != epoch % 1440:
-            raise ValueError("Printed offset disagrees with BSD date")
-        cutoffs[desk] = (
-            epoch - int(prep) - (clearance if flag == "AMBER" else 0)
-        ) % 1440
-    if len(cutoffs) != 2:
-        raise ValueError("Incomplete schedule")
-    return cutoffs
 
 
 def row(desk, flag, when, zone, prep):
@@ -145,7 +104,7 @@ def build():
                 f"Shift handoff card for {day}. Edition {edition + 1}.\n{rule}\nAMBER clearance {hold} min.\n"
                 + "\n".join(rows)
             )
-            parsed = parse(doc)
+            parsed = compile_schedule(doc)["cutoffs"]
             stable = opening[1] - prep[1]
             if parsed != {desks[0]: cut[edition], desks[1]: stable}:
                 raise ValueError("Independent public solver differs")

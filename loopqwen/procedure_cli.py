@@ -21,6 +21,8 @@ def add_commands(parser):
     for verb in ("ingest", "revise"):
         action = sub.add_parser(verb)
         action.add_argument("document", type=Path)
+        action.add_argument("--representation", choices=("text", "calendar"),
+                            help="Store the text or compile a supported UTC shift handoff to deadlines. Revisions inherit their parent's representation.")
         if verb == "revise":
             action.add_argument("--parent", required=True)
     for verb in ("write-bank", "read-bank"):
@@ -117,22 +119,35 @@ def add_commands(parser):
         )
 
 
-def artifact(store, revision):
+def artifact(store, revision, *, require_text=True):
     if not re.fullmatch("[0-9a-f]{64}", revision):
         raise ValueError("expected a complete revision SHA-256")
     body = (store / (revision + ".json")).read_bytes()
     if hashlib.sha256(body).hexdigest() != revision:
         raise ValueError("revision failed content verification")
-    return json.loads(body), len(body)
+    document = json.loads(body)
+    if require_text and "text" not in document:
+        raise ValueError("This reader needs the source text. Compiled calendar revisions support the executable reader.")
+    return document, len(body)
 
 
-def ingest(store, document, parent=None):
+def ingest(store, document, parent=None, *, representation=None):
     start = time.perf_counter()
     if parent:
-        artifact(store, parent)
-    raw = document.read_text()
+        prior, _ = artifact(store, parent, require_text=False)
+        if representation is None:
+            representation = "text" if "text" in prior else "calendar"
+    raw = document.read_text(encoding="utf-8")
+    if representation == "calendar":
+        from .calendar_policy import compile_schedule
+
+        record = {"version": 2, "parent": parent, "calendar": compile_schedule(raw)}
+    elif representation in (None, "text"):
+        record = {"version": 1, "parent": parent, "text": raw}
+    else:
+        raise ValueError(f"Unknown document representation: {representation}")
     body = json.dumps(
-        {"version": 1, "parent": parent, "text": raw},
+        record,
         ensure_ascii=False,
         separators=(",", ":"),
     ).encode()
@@ -152,7 +167,7 @@ def ingest(store, document, parent=None):
         try:
             os.link(temp, target)
         except FileExistsError:
-            artifact(store, revision)
+            artifact(store, revision, require_text=False)
     finally:
         temp.unlink()
     return dict(
@@ -254,10 +269,16 @@ def policy(document, question):
 
 def answer(store, revision, question):
     start = time.perf_counter()
-    body, size = artifact(store, revision)
-    doc = body["text"]
+    body, size = artifact(store, revision, require_text=False)
+    doc = body.get("text")
     result = None
-    if doc.startswith(HEADER):
+    if "calendar" in body:
+        from .calendar_policy import answer as calendar_answer
+
+        value = calendar_answer(body["calendar"], question)
+        if value != "UNKNOWN":
+            result = {"value": value}
+    elif doc.startswith(HEADER):
         named = re.fullmatch(
             r"(?:Where does (\w+) finish\?|What is the final setting of (\w+)\?)",
             question,
@@ -278,7 +299,7 @@ def answer(store, revision, question):
         question=question,
         result=result,
         status="answered" if result is not None else "unsupported",
-        source_open=True,
+        source_open=doc is not None,
         artifact_bytes=size,
         seconds=time.perf_counter() - start,
     )
@@ -325,7 +346,8 @@ def run(args):
     if args.store is None:
         raise ValueError("--store is required for versioned source documents")
     if args.operation in ("ingest", "revise"):
-        return ingest(args.store, args.document, getattr(args, "parent", None))
+        return ingest(args.store, args.document, getattr(args, "parent", None),
+                      representation=getattr(args, "representation", None))
     revisions = (
         [args.revision] if args.operation == "ask" else [args.before, args.after]
     )

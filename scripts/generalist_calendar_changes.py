@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
+from loopqwen.calendar_policy import minute
 from loopqwen.io import digest, read, save
 from scripts.generalist_calendar_handoff import (
     DEST,
@@ -12,7 +13,6 @@ from scripts.generalist_calendar_handoff import (
     READERS,
     WORLDS,
     available,
-    minute,
 )
 from scripts.generalist_operand_demo import DEST as INSTALLED
 
