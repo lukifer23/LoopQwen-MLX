@@ -15,7 +15,12 @@ ALLOWANCES = ("thinking", "thinking-long")
 NEW = ROOT / "grounded-delivery-review.json"
 
 
-def suite(rehearsal):
+def suite(rehearsal, scale=False):
+    if scale:
+        from scripts.generalist_service_scale_fit import ARMS, FOLDER, PARENT
+
+        return (("base", PARENT, *ARMS), ("thinking-long-calculator",), FOLDER,
+                ROOT / "scale-writing.md", ROOT / "scale-writing.json")
     if rehearsal:
         from scripts.generalist_anchor_data import ACTORS as continuations, FOLDER as folder
         from scripts.generalist_calculator_results import PARENT
@@ -28,6 +33,8 @@ def suite(rehearsal):
 
 def grade_paths(latest):
     paths = (LABELS, ROOT / "sibling-instruction.json", NEW)
+    if latest == ROOT / "scale-writing.json":
+        return (*paths, ROOT / "rehearsal-writing.json", latest)
     return paths if latest == NEW else (*paths, latest)
 
 
@@ -61,8 +68,8 @@ def items(arms, start, count, protocols=ALLOWANCES, latest=NEW):
                     print(rid, json.dumps(candidates[rid], ensure_ascii=False))
 
 
-def report(rehearsal=False):
-    arms, protocols, folder, design, latest = suite(rehearsal)
+def report(rehearsal=False, scale=False):
+    arms, protocols, folder, design, latest = suite(rehearsal, scale)
     reviewed = grades(latest)
     pairs = [(later, earlier) for earlier, later in combinations(arms, 2)]
     all_keys = set()
@@ -96,16 +103,18 @@ def report(rehearsal=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("items", "report"))
-    parser.add_argument("--rehearsal", action="store_true")
+    study = parser.add_mutually_exclusive_group()
+    study.add_argument("--rehearsal", action="store_true")
+    study.add_argument("--scale", action="store_true")
     parser.add_argument("--arms", nargs="+")
-    parser.add_argument("--protocols", nargs="+", choices=ALLOWANCES)
+    parser.add_argument("--protocols", nargs="+", choices=(*ALLOWANCES, "thinking-long-calculator"))
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=32)
     args = parser.parse_args()
-    arms, protocols, _, _, latest = suite(args.rehearsal)
+    arms, protocols, _, _, latest = suite(args.rehearsal, args.scale)
     if set(args.arms or ()) - set(arms) or set(args.protocols or ()) - set(protocols):
         parser.error("Reader or allowance outside selected review")
     if args.action == "report":
-        report(args.rehearsal)
+        report(args.rehearsal, args.scale)
     else:
         items(args.arms or arms, args.start, args.count, args.protocols or protocols, latest)
