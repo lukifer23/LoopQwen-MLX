@@ -15,6 +15,12 @@ from .io import digest, read
 
 def load_for_service(*, candidate, weights=None, bits=None):
     meta = read(weights.with_suffix(".json")) if weights is not None else {}
+    if meta.get("parameterization") == "rank-modulation-v1":
+        from .rank_modulation import restore
+
+        if not candidate:
+            raise ValueError("Rank modulation requires a recurrent reader")
+        return restore(weights, bits)
     if "expanded_ranks" not in meta:
         return load_native(candidate=candidate, weights=weights, bits=bits)
     if not candidate or digest(weights) != meta["sha256"]:

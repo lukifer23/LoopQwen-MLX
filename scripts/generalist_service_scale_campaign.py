@@ -51,15 +51,15 @@ def grade_arm(arm, run, grade):
             run("calculator_results", phase, "--arm", arm)
 
 
-def fitted(arm):
+def fitted(arm, *, folder=FOLDER, pin=PIN, training_rows=None):
     _, mode, seed, _, _ = arm.split("-")
     tag = arm.removesuffix("-q8")
-    rr = schedule(mode, int(seed))
+    rr = schedule(mode, int(seed)) if training_rows is None else training_rows
     family = defaultdict(Counter)
     durations = []
-    enrolled = digest(PIN)
+    enrolled = digest(pin)
     for end in range(64, 6145, 64):
-        p = FOLDER / "fit" / (tag.removesuffix("-6144") + f"-{end}.json")
+        p = folder / "fit" / (tag.removesuffix("-6144") + f"-{end}.json")
         batch = read(p)
         if batch["identity"]["enrollment"] != enrolled or batch["updates"] != end:
             raise ValueError(p)
@@ -87,7 +87,7 @@ def fitted(arm):
     expo = sum(family.values(), Counter())
     charges = [
         r
-        for p in (FOLDER / "charges").glob("*.json")
+        for p in (folder / "charges").glob("*.json")
         if (r := read(p))["job"] in {tag, tag.removesuffix("-6144") + "-64"}
     ]
     if not charges or any(r["status"] == "running" for r in charges):
@@ -109,8 +109,8 @@ def fitted(arm):
     }
 
 
-def arm_receipt(arm):
-    result = FOLDER / (arm + ".json")
+def arm_receipt(arm, *, folder=FOLDER, pin=PIN):
+    result = folder / (arm + ".json")
     stats = {}
     for a in (arm, "base", PARENT):
         all_scores = read(OUT / "scores/development" / LONG / "batch-8" / (a + ".json"))
@@ -129,7 +129,7 @@ def arm_receipt(arm):
     broad = paired_sources([(a, base)], "content")
     fin = effect([(stats[arm]["publishers"], stats[PARENT]["publishers"])])
     retain = read(OUT / "retention-effects" / (arm + "-vs-base.json"))
-    fit = read(FOLDER / (arm + "-fit.json"))
+    fit = read(folder / (arm + "-fit.json"))
     if read(OUT / "retention" / (arm + ".json"))["weights"] != fit["weights"]:
         raise ValueError("Evaluation and restored fit differ")
     measured = native(arm, allow_partial=True)
@@ -152,7 +152,7 @@ def arm_receipt(arm):
     save(
         result,
         {
-            "enrollment": digest(PIN),
+            "enrollment": digest(pin),
             "arm": arm,
             **fit,
             "native": {k: measured[k] for k in primary_workloads},

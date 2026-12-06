@@ -36,6 +36,17 @@ def serving_arm(name):
 
 
 def load_arm(name):
+    if name.endswith("-diagonal"):
+        from loopqwen.rank_modulation import ModulatedLinear
+        from scripts.generalist_modulation_fit import DIAGONAL
+
+        if name not in DIAGONAL:
+            raise ValueError("Unknown diagonal intervention")
+        model, tok, identity, bits, recurrent = load_arm(name.removesuffix("-diagonal"))
+        for _, layer in model.text.named_modules():
+            if isinstance(layer, ModulatedLinear):
+                layer.diagonal_only = True
+        return model, tok, identity + "/diagonal", bits, recurrent
     if name in {"instruct-q4", "strong-q4"}:
         from scripts.procedure_panel import Reader
 
@@ -203,6 +214,10 @@ def run(arm, split, width=8, protocol="thinking"):
             not all((FOLDER / (name + ".json")).is_file() for name in ARMS)):
             raise ValueError("Clearance returns require the registered readers and completed primary comparisons")
         group_budget, additional_budget = EVAL, LIMIT
+    elif arm.startswith("modulation-"):
+        from scripts.generalist_modulation_fit import evaluation
+
+        ledger, limits, group_budget = evaluation(arm, split, protocol, width)
     elif arm.startswith("scale-"):
         from scripts.generalist_service_scale_fit import ARMS, DESIGN, EVAL, PIN
 

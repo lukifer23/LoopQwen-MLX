@@ -120,7 +120,12 @@ def run(arm, repeat=False):
         return
     if repeat:
         target = OUT / "retention-repeat" / (arm + ".json")
+    ledger, limits = OUT, BUDGET
     budget = SUPERVISED_REPLICA if arm == "seed-28019-3072-q8" else None
+    if arm.startswith("modulation-"):
+        from scripts.generalist_modulation_fit import evaluation
+
+        ledger, limits, budget = evaluation(arm, "retention", "likelihood")
     if arm.startswith("revision-") and "-12031-" in arm:
         budget = ("generalist-verified-revision-first-eval", 2000)
     if arm.startswith("procedure-exact-"):
@@ -190,7 +195,7 @@ def run(arm, repeat=False):
 
         budget = EVAL_LIMIT
     with worker(
-        "eval", "retention-" + arm, root=OUT, budgets=BUDGET, group_budget=budget
+        "eval", "retention-" + arm, root=ledger, budgets=limits, group_budget=budget
     ) as guard:
         model, _, identity, bits, recurrent = load_arm(arm)
         results = []

@@ -1,0 +1,29 @@
+{
+  "files": {
+    "research/diagnostics/generalist/rank-modulation.md": "875b4d7fa245667866faf19dcb4e53eafb24f6b1d98a72330d9373427439aab1",
+    "data/generalist/service-scale.json": "33629217366cbb4bbe5a33c18ee1bdecaff89f5b5bd2510755e482bc664b1957",
+    "adapters/generalist/anchor-positive-12031-1024.safetensors": "5734836815bd9569c67cd253ce0f265f995ce3f0b793a926c16318a24e487264",
+    "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/scripts/generalist_modulation_fit.py": "ad2d19fea8cce96e2accf18afdc6029cba6aeaa6345753f70a77331b6bd8626e",
+    "loopqwen/rank_modulation.py": "9d056bffa4c4c144f36284830a55eddd0708bb47f1394fdada43c69285072af6",
+    "scripts/generalist_technical_rehearsal.py": "8235c690233cbffb682e1b6c4f9a6a53e61b810b540605ba0f43455bee34bf01",
+    "scripts/generalist_trajectory_fit.py": "d8d7ad39c4ac1f847e3c4562c93aae73f0909c869d288db1747f48a67cf61884",
+    "scripts/generalist_delivery_fit.py": "ef238968e86fd9e654196dc512ad4debffab3048ea4a0a83ded7e387be4b748a"
+  },
+  "orders": {
+    "119419": "6e5758da07617be618d9480e421738813e03e2ca41b4a3f6b509168c9f835590",
+    "130003": "e5c4dd564d631948a9ded16e943cbdfeb8fc8007ed21b822e71cc0e020155312"
+  },
+  "precision": "int8/g64",
+  "trainable": 16896,
+  "budgets": {
+    "fit": 8400,
+    "eval": 2100,
+    "profile": 120
+  },
+  "arms": [
+    "modulation-static-119419-6144-q8",
+    "modulation-conditional-119419-6144-q8",
+    "modulation-static-130003-6144-q8",
+    "modulation-conditional-130003-6144-q8"
+  ]
+}
