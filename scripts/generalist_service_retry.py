@@ -209,7 +209,13 @@ def scores(arm):
     pin = read(PIN)
     if pin["cohort"] != digest(COHORT):
         raise ValueError("Changed questions or references")
-    items = read(COHORT)
+    all_items = read(COHORT)
+    batches = sorted((CHOICES / arm).glob("*.json"))
+    if not batches or [p.name for p in batches] != [
+        f"{i * 8:04d}.json" for i in range(len(batches))
+    ]:
+        raise ValueError("Missing or non-contiguous checked batches")
+    items = all_items[: len(batches) * 8]
     source = {r["id"]: r for r in items}
     choice_rows = {}
     lengths = {}
@@ -271,7 +277,7 @@ def scores(arm):
             save(path, {"batch_seconds": retry["batch_seconds"], "rows": adjusted})
             files.append(path)
         _, graded = grade_batches(source, files)
-    first = flags(arm, LONG)
+    first = {k: v for k, v in flags(arm, LONG).items() if k in source}
     attempts = {}
     for r in graded:
         k = r["id"]
@@ -301,6 +307,37 @@ def scores(arm):
     checked = {k: attempts[k] if k in retry_keys else first[k] for k in source}
     policies = {}
     base = flags("base", LONG)
+    if len(items) != len(all_items):
+        from scripts.generalist_calculator_results import paired
+
+        def realized(values, original, measure):
+            return paired(
+                {k: r[measure] for k, r in values.items()},
+                {k: original[k][measure] for k in values},
+            )
+
+        for rule, selected in rules.items():
+            values = {k: attempts[k] if k in selected else first[k] for k in source}
+            policies[rule] = {m: realized(values, first, m) for m in measures}
+        save(
+            DEST / (arm + "-partial.json"),
+            {
+                "registration": digest(PIN),
+                "arm": arm,
+                "observed": len(items),
+                "planned": len(all_items),
+                "counts_by_family": Counter(r["family"] for r in items),
+                "policies": policies,
+                "trials": dict(trials),
+                "observed_costs": dict(costs),
+                "oracle_ceiling": {
+                    m: sum(first[k][m] or attempts[k][m] for k in source)
+                    for m in measures
+                },
+                "scope": "Observed consecutive complete batches. No registered full-panel gate is evaluated.",
+            },
+        )
+        return
     for rule, selected in rules.items():
         values = {k: attempts[k] if k in selected else first[k] for k in source}
         policies[rule] = {
@@ -386,10 +423,13 @@ def campaign():
             error = str(exc)
         samples = sorted((SECOND / arm).glob("*.json"))
         choices = sorted((CHOICES / arm).glob("*.json"))
-        if len(choices) == 28:
+        if choices:
             scores(arm)
         states[arm] = {
             "sampled": sum(len(read(p)["rows"]) for p in samples),
+            "sample_seconds_including_unchecked": sum(
+                read(p)["batch_seconds"] for p in samples
+            ),
             "selected": sum(len(read(p)["rows"]) for p in choices),
             "planned": 224,
             "error": error,
