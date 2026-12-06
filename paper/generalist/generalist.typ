@@ -543,3 +543,19 @@ Our model-blinded substantive review counted two complete writing products for c
 
 
 Replicating compact working with a second training order produced 86/224 ordinary content passes in 86.54 seconds. Relative to untouched Base, 23 answers improved and 41 deteriorated. The difference was −8.04 percentage points (95% interval −14.73 to −0.89). Excluding reused source lineages left 208 requests from 206 independent groups and a −7.53 point family-balanced difference (−14.35 to −0.70). The first compact order's advantage on ordinary commonsense questions, 23 correct to Base's 14, changed to 13 to 14. The second compact reader passed 85 strict checks and completed 37/64 FinQA and 28/52 TAT-QA sources. Its 151/340 job count in 174.82 seconds fell below its starting reader's 173 in 180.47 seconds. With 3.1% less end-to-end time than its parent, the added native training would take 235 repeated workloads to amortize at this order, with 22 fewer correct jobs per workload. Under the registered ordinary, per-domain and financial criteria, neither compact fit qualifies.
+
+
+The second full-working release reached 92/224 ordinary content passes in 106.71 seconds. It rescued 27 and spoiled 39 versus Base. This arm completed 69/116 financial sources. Both second-order fits missed the three-point financial preservation margin. Across the two fixed orders, compact minus full working on the registered story and instruction endpoint was −6.25 points (95% interval −14.06 to +1.56). All four had zero caps before closing their thinking on these 64 requests. Those observations exclude the predicted five-point compact advantage at these orders and leave no preclosure caps for the proposed mechanism to rescue. The total ordinary difference averaged −3.13 points for compact relative to full (−7.14 to +0.89). Source intervals condition on these two fitted orders.
+
+#table(columns:(1.55fr,.82fr,.85fr,.8fr,.8fr,.85fr),stroke:.4pt,
+  table.header([Serving reader],[Ordinary /224],[Complete writing /32],[Finance /116],[Jobs /340],[Service seconds]),
+  [Untouched Base],[104],[3],[0],[104],[693.90],
+  [Training parent],[100],[5],[73],[173],[180.47],
+  [Compact · 91009],[94],[2],[70],[164],[140.27],
+  [Full · 91009],[102],[1],[70],[172],[153.22],
+  [Compact · 102181],[86],[2],[65],[151],[174.82],
+  [Full · 102181],[92],[1],[69],[161],[194.39])
+
+The ordinary screen includes the public constraint checker on the 32 writing requests. The separate writing column uses the blinded product review. Across the four releases none of the completed products also passed its strict instruction test. Requiring a finished answer across the other six families and a complete product on writing gives 85 and 76 for compact, 89 and 80 for full, and 92 for Base. The earlier four-bit 4B instruction reader with its direct prompt had 132 ordinary content passes in 515.01 seconds, and direct BF16 Base had 106 in 184.31 seconds. These practical readers used the earlier family-specific budgets.
+
+The mix of jobs explains the apparent overall accuracy gain against Base. Holding the within-family source proportions fixed, the fitted readers' point differences crossed zero when the financial share reached 6.89% and 12.54% for compact, and 1.46% and 8.26% for full. The reported 340-job mix has 34.12% financial work. One financial job requires four correct answers. These mixture calculations describe the measured sources. The native fit workers spent 5,644.12 seconds on the four releases, of which 5,543.45 seconds were spent on optimization. The journals and the live file index confirm rotation of 376 older optimizer generations. All eight final and penultimate optimizer generations remain recoverable.

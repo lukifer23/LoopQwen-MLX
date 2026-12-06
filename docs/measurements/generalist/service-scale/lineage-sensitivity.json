@@ -52,6 +52,22 @@
           -0.007024502715026933
         ]
       }
+    },
+    "scale-full-102181-6144-q8": {
+      "strict": {
+        "gain": 0.15207171860397667,
+        "interval": [
+          0.08083144174374012,
+          0.22225493760271978
+        ]
+      },
+      "content": {
+        "gain": -0.04739212400502723,
+        "interval": [
+          -0.11837071698462825,
+          0.023837100399600398
+        ]
+      }
     }
   },
   "precision_scope": "Normal approximation using observed development variance of paired source-level content differences, equal family weights, independent within-family source lineages and the reserved counts, without opening confirmation answers. Power concerns a positive lower bound at a true five-point effect. It omits the simultaneous point-estimate, family-floor, latency, retention and replication requirements.",
@@ -177,6 +193,46 @@
           "power_positive_lower_bound_at_true_five_points": 0.7416598211829258,
           "equal_groups_per_family_for_80_percent_power": 123,
           "balanced_total_independent_groups": 861
+        }
+      },
+      "scale-full-102181-6144-q8": {
+        "strict": {
+          "gain": 0.15207171860397667,
+          "interval": [
+            0.08083144174374012,
+            0.22225493760271978
+          ]
+        },
+        "content": {
+          "gain": -0.04739212400502723,
+          "interval": [
+            -0.11837071698462825,
+            0.023837100399600398
+          ]
+        },
+        "content_precision_forecast": {
+          "paired_development_variance_by_family": {
+            "instruction-following": 0.2247983870967742,
+            "commonsense": 0.5290322580645163,
+            "financial-reports": 0.04545454545454546,
+            "science": 0.34576612903225806,
+            "grade-school-math": 0.35698924731182796,
+            "story-comprehension": 0.24,
+            "deduction": 0.3225806451612903
+          },
+          "available_independent_confirmation_groups": {
+            "instruction-following": 160,
+            "commonsense": 156,
+            "financial-reports": 57,
+            "science": 157,
+            "grade-school-math": 160,
+            "story-comprehension": 139,
+            "deduction": 41
+          },
+          "projected_95_percent_half_width": 0.03922089798741898,
+          "power_positive_lower_bound_at_true_five_points": 0.7049385815587492,
+          "equal_groups_per_family_for_80_percent_power": 133,
+          "balanced_total_independent_groups": 931
         }
       }
     }

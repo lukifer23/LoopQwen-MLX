@@ -2,7 +2,8 @@
   "inputs": {
     "scale-compact-91009-6144-q8": "5464f70c42dda562c73472373160f9f5268fbd774af41f471e76e2955bbbdb89",
     "scale-full-91009-6144-q8": "0a3b3c70e66a6e660d9f129eec6ed49e94fad98f0e8cd8e486eddd91db4315f6",
-    "scale-compact-102181-6144-q8": "f277318b4efce0b3be6ce20693b106d30a39dae7b8178aa95db825ed56fa13ad"
+    "scale-compact-102181-6144-q8": "f277318b4efce0b3be6ce20693b106d30a39dae7b8178aa95db825ed56fa13ad",
+    "scale-full-102181-6144-q8": "663733c1c75c72e7b8ecec7e29b79b944f9194d998162bb892ab2a561ebc25f7"
   },
   "readers": {
     "anchor-positive-12031-1024-q8": {
@@ -589,6 +590,174 @@
               0.0
             ],
             "candidate_seconds_per_job": 0.7610424835348285,
+            "comparator_seconds_per_job": 0.7670949396573444
+          }
+        ]
+      }
+    },
+    "scale-full-102181-6144-q8": {
+      "base": {
+        "ordinary_difference": -0.05357142857142857,
+        "financial_difference": 0.5948275862068966,
+        "crossing": 0.08262108262108261,
+        "bootstrap_draws_with_interior_crossing": 18537,
+        "draws": 20000,
+        "conditional_crossing_interval": [
+          0.008700870087008709,
+          0.17835834727167443
+        ],
+        "mix": [
+          {
+            "financial_share": 0.0,
+            "accuracy_difference": -0.05357142857142857,
+            "paired_interval": [
+              -0.125,
+              0.017857142857142856
+            ],
+            "candidate_seconds_per_job": 0.47639532124081335,
+            "comparator_seconds_per_job": 1.9970515660356145
+          },
+          {
+            "financial_share": 0.05,
+            "accuracy_difference": -0.021151477832512304,
+            "paired_interval": [
+              -0.08907789408866994,
+              0.04627463054187192
+            ],
+            "candidate_seconds_per_job": 0.49036692845376373,
+            "comparator_seconds_per_job": 2.0034732483290636
+          },
+          {
+            "financial_share": 0.1,
+            "accuracy_difference": 0.011268472906403953,
+            "paired_interval": [
+              -0.05360221674876848,
+              0.07555418719211823
+            ],
+            "candidate_seconds_per_job": 0.5043385356667143,
+            "comparator_seconds_per_job": 2.0098949306225125
+          },
+          {
+            "financial_share": 0.25,
+            "accuracy_difference": 0.10852832512315272,
+            "paired_interval": [
+              0.05064655172413797,
+              0.1659097906403941
+            ],
+            "candidate_seconds_per_job": 0.5462533573055655,
+            "comparator_seconds_per_job": 2.029159977502859
+          },
+          {
+            "financial_share": 0.3411764705882353,
+            "accuracy_difference": 0.16764705882352943,
+            "paired_interval": [
+              0.11176470588235295,
+              0.22352941176470587
+            ],
+            "candidate_seconds_per_job": 0.5717309939880044,
+            "comparator_seconds_per_job": 2.0408701040379715
+          },
+          {
+            "financial_share": 0.5,
+            "accuracy_difference": 0.270628078817734,
+            "paired_interval": [
+              0.21397783251231522,
+              0.3259698275862069
+            ],
+            "candidate_seconds_per_job": 0.6161113933703174,
+            "comparator_seconds_per_job": 2.0612683889701033
+          },
+          {
+            "financial_share": 1.0,
+            "accuracy_difference": 0.5948275862068966,
+            "paired_interval": [
+              0.5086206896551724,
+              0.6810344827586208
+            ],
+            "candidate_seconds_per_job": 0.7558274654998215,
+            "comparator_seconds_per_job": 2.1254852119045924
+          }
+        ]
+      },
+      "anchor-positive-12031-1024-q8": {
+        "ordinary_difference": -0.03571428571428571,
+        "financial_difference": -0.034482758620689655,
+        "crossing": null,
+        "bootstrap_draws_with_interior_crossing": 4288,
+        "draws": 20000,
+        "conditional_crossing_interval": [
+          0.03567035670356703,
+          0.8923076923076922
+        ],
+        "mix": [
+          {
+            "financial_share": 0.0,
+            "accuracy_difference": -0.03571428571428571,
+            "paired_interval": [
+              -0.09375000000000001,
+              0.022321428571428572
+            ],
+            "candidate_seconds_per_job": 0.47639532124081335,
+            "comparator_seconds_per_job": 0.4084036741294637
+          },
+          {
+            "financial_share": 0.05,
+            "accuracy_difference": -0.035652709359605905,
+            "paired_interval": [
+              -0.09294181034482757,
+              0.02120535714285714
+            ],
+            "candidate_seconds_per_job": 0.49036692845376373,
+            "comparator_seconds_per_job": 0.42633823740585775
+          },
+          {
+            "financial_share": 0.1,
+            "accuracy_difference": -0.035591133004926105,
+            "paired_interval": [
+              -0.0904094827586207,
+              0.018365147783251237
+            ],
+            "candidate_seconds_per_job": 0.5043385356667143,
+            "comparator_seconds_per_job": 0.4442728006822518
+          },
+          {
+            "financial_share": 0.25,
+            "accuracy_difference": -0.0354064039408867,
+            "paired_interval": [
+              -0.08421143780788179,
+              0.012661637931034475
+            ],
+            "candidate_seconds_per_job": 0.5462533573055655,
+            "comparator_seconds_per_job": 0.4980764905114339
+          },
+          {
+            "financial_share": 0.3411764705882353,
+            "accuracy_difference": -0.03529411764705882,
+            "paired_interval": [
+              -0.08235294117647059,
+              0.011764705882352934
+            ],
+            "candidate_seconds_per_job": 0.5717309939880044,
+            "comparator_seconds_per_job": 0.5307806941330937
+          },
+          {
+            "financial_share": 0.5,
+            "accuracy_difference": -0.035098522167487683,
+            "paired_interval": [
+              -0.08135775862068964,
+              0.010544950738916254
+            ],
+            "candidate_seconds_per_job": 0.6161113933703174,
+            "comparator_seconds_per_job": 0.5877493068934041
+          },
+          {
+            "financial_share": 1.0,
+            "accuracy_difference": -0.034482758620689655,
+            "paired_interval": [
+              -0.10344827586206898,
+              0.034482758620689655
+            ],
+            "candidate_seconds_per_job": 0.7558274654998215,
             "comparator_seconds_per_job": 0.7670949396573444
           }
         ]
