@@ -1,0 +1,455 @@
+{
+  "design": "050cf6acfbf1ad20e67d416a6a22f965a6e19721ab2fff52a455f98b3d4102a1",
+  "model": "b784169e2bbd1587e172e035de7fc8f02f77e79c3e39dd6c51fa0925ee18a15e",
+  "versions": [
+    {
+      "revision": "ad892c94e45e4510143a39565ae0c260e07105c75a7c7bdda06bcd3c75c3b66f",
+      "parent": null,
+      "artifact_bytes": 257,
+      "seconds": 0.0008038749947445467
+    },
+    {
+      "revision": "31655c9490cf217c60adaf1d9789ad008785f591b9a2bbd4f7047da3107a30db",
+      "parent": "ad892c94e45e4510143a39565ae0c260e07105c75a7c7bdda06bcd3c75c3b66f",
+      "artifact_bytes": 319,
+      "seconds": 0.0008033750054892153
+    }
+  ],
+  "plain_greedy": {
+    "release": "b784169e2bbd1587e172e035de7fc8f02f77e79c3e39dd6c51fa0925ee18a15e",
+    "bits": 8,
+    "attention_layer_19_visits": 2,
+    "answer": "64",
+    "protocol": "thinking",
+    "text": "84-12-8 = 64\n</think>\n\n64",
+    "finished": true,
+    "generated_tokens": 16,
+    "prompt_tokens": 79,
+    "load_seconds": 0.6273029590083752,
+    "service_seconds": 0.28574220900190994,
+    "assistant_answer": "64",
+    "calculator": {
+      "status": "ordinary",
+      "answer": "64"
+    },
+    "id": "ad892c94e45e4510143a39565ae0c260e07105c75a7c7bdda06bcd3c75c3b66f",
+    "revision": "ad892c94e45e4510143a39565ae0c260e07105c75a7c7bdda06bcd3c75c3b66f",
+    "question": "How many seats are available to the tour? Reply with the number alone.",
+    "source_open": true,
+    "artifact_bytes": 257,
+    "restore_seconds": 9.279200457967818e-05,
+    "status": "answered"
+  },
+  "first_answer_parity": true,
+  "rows": [
+    {
+      "reply": {
+        "release": "b784169e2bbd1587e172e035de7fc8f02f77e79c3e39dd6c51fa0925ee18a15e",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "64",
+        "protocol": "thinking",
+        "text": "84-12-8 = 64\n</think>\n\n64",
+        "finished": true,
+        "generated_tokens": 16,
+        "prompt_tokens": 79,
+        "load_seconds": 0.6109370830090484,
+        "service_seconds": 0.6898759999894537,
+        "answer_selection": {
+          "retry": false,
+          "completion_fallback": false,
+          "reason": "checked",
+          "forward_b_minus_a": -0.625,
+          "swapped_b_minus_a": -0.25,
+          "log_odds_for_retry": -0.1875,
+          "comparison_tokens": [
+            152,
+            152
+          ],
+          "first": {
+            "answer": "64"
+          },
+          "second": {
+            "answer": "63"
+          },
+          "ready": [
+            true,
+            true
+          ],
+          "generated_tokens": [
+            16,
+            18
+          ],
+          "sampling_seed": 72593,
+          "first_seconds": 0.28275941699394025,
+          "retry_seconds": 0.2789059159986209,
+          "check_seconds": 0.12819499999750406
+        },
+        "assistant_answer": "64",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "64"
+        },
+        "id": "ad892c94e45e4510143a39565ae0c260e07105c75a7c7bdda06bcd3c75c3b66f",
+        "revision": "ad892c94e45e4510143a39565ae0c260e07105c75a7c7bdda06bcd3c75c3b66f",
+        "question": "How many seats are available to the tour? Reply with the number alone.",
+        "source_open": true,
+        "artifact_bytes": 257,
+        "restore_seconds": 8.73749959282577e-05,
+        "status": "answered"
+      },
+      "gold": "64",
+      "correct": true
+    },
+    {
+      "reply": {
+        "release": "b784169e2bbd1587e172e035de7fc8f02f77e79c3e39dd6c51fa0925ee18a15e",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "30",
+        "protocol": "thinking",
+        "text": "12+8+8+1=30\n</think>\n\n30",
+        "finished": true,
+        "generated_tokens": 16,
+        "prompt_tokens": 79,
+        "load_seconds": 0.0,
+        "service_seconds": 0.48583704099291936,
+        "answer_selection": {
+          "retry": false,
+          "completion_fallback": false,
+          "reason": "checked",
+          "forward_b_minus_a": -0.125,
+          "swapped_b_minus_a": -0.125,
+          "log_odds_for_retry": 0.0,
+          "comparison_tokens": [
+            152,
+            152
+          ],
+          "first": {
+            "answer": "30"
+          },
+          "second": {
+            "answer": "10"
+          },
+          "ready": [
+            true,
+            true
+          ],
+          "generated_tokens": [
+            16,
+            4
+          ],
+          "sampling_seed": 72594,
+          "first_seconds": 0.24254862499947194,
+          "retry_seconds": 0.11602958300500177,
+          "check_seconds": 0.12724120801431127
+        },
+        "assistant_answer": "30",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "30"
+        },
+        "id": "31655c9490cf217c60adaf1d9789ad008785f591b9a2bbd4f7047da3107a30db",
+        "revision": "31655c9490cf217c60adaf1d9789ad008785f591b9a2bbd4f7047da3107a30db",
+        "question": "How many seats are available to the tour? Reply with the number alone.",
+        "source_open": true,
+        "artifact_bytes": 319,
+        "restore_seconds": 5.7375000324100256e-05,
+        "status": "answered"
+      },
+      "gold": "68",
+      "correct": false
+    },
+    {
+      "reply": {
+        "release": "b784169e2bbd1587e172e035de7fc8f02f77e79c3e39dd6c51fa0925ee18a15e",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "NO",
+        "protocol": "thinking",
+        "text": "66-84 = 18\n</think>\n\nNO",
+        "finished": true,
+        "generated_tokens": 13,
+        "prompt_tokens": 83,
+        "load_seconds": 0.6269089590059593,
+        "service_seconds": 1.4768416669976432,
+        "answer_selection": {
+          "retry": false,
+          "completion_fallback": false,
+          "reason": "same",
+          "first": {
+            "answer": "NO"
+          },
+          "second": {
+            "answer": "NO"
+          },
+          "ready": [
+            true,
+            true
+          ],
+          "generated_tokens": [
+            13,
+            101
+          ],
+          "sampling_seed": 72593,
+          "first_seconds": 0.252069374997518,
+          "retry_seconds": 1.2245866669982206,
+          "check_seconds": 0.0001762080064509064
+        },
+        "assistant_answer": "NO",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "NO"
+        },
+        "id": "ad892c94e45e4510143a39565ae0c260e07105c75a7c7bdda06bcd3c75c3b66f",
+        "revision": "ad892c94e45e4510143a39565ae0c260e07105c75a7c7bdda06bcd3c75c3b66f",
+        "question": "Can a tour of 66 people be admitted as one party? Reply YES or NO.",
+        "source_open": true,
+        "artifact_bytes": 257,
+        "restore_seconds": 8.916600199881941e-05,
+        "status": "answered"
+      },
+      "gold": "NO",
+      "correct": true
+    },
+    {
+      "reply": {
+        "release": "b784169e2bbd1587e172e035de7fc8f02f77e79c3e39dd6c51fa0925ee18a15e",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "NO",
+        "protocol": "thinking",
+        "text": "66-88 = 22\n</think>\n\nNO",
+        "finished": true,
+        "generated_tokens": 13,
+        "prompt_tokens": 83,
+        "load_seconds": 0.0,
+        "service_seconds": 0.3183247080014553,
+        "answer_selection": {
+          "retry": false,
+          "completion_fallback": false,
+          "reason": "same",
+          "first": {
+            "answer": "NO"
+          },
+          "second": {
+            "answer": "NO"
+          },
+          "ready": [
+            true,
+            true
+          ],
+          "generated_tokens": [
+            13,
+            3
+          ],
+          "sampling_seed": 72594,
+          "first_seconds": 0.21341291601129342,
+          "retry_seconds": 0.10479708400089294,
+          "check_seconds": 0.0001034580054692924
+        },
+        "assistant_answer": "NO",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "NO"
+        },
+        "id": "31655c9490cf217c60adaf1d9789ad008785f591b9a2bbd4f7047da3107a30db",
+        "revision": "31655c9490cf217c60adaf1d9789ad008785f591b9a2bbd4f7047da3107a30db",
+        "question": "Can a tour of 66 people be admitted as one party? Reply YES or NO.",
+        "source_open": true,
+        "artifact_bytes": 319,
+        "restore_seconds": 4.5792010496370494e-05,
+        "status": "answered"
+      },
+      "gold": "YES",
+      "correct": false
+    },
+    {
+      "reply": {
+        "release": "b784169e2bbd1587e172e035de7fc8f02f77e79c3e39dd6c51fa0925ee18a15e",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "Cedar",
+        "protocol": "thinking",
+        "text": "</think>\n\nCedar",
+        "finished": true,
+        "generated_tokens": 4,
+        "prompt_tokens": 77,
+        "load_seconds": 0.6092710410011932,
+        "service_seconds": 0.27103091700701043,
+        "answer_selection": {
+          "retry": false,
+          "completion_fallback": false,
+          "reason": "same",
+          "first": {
+            "answer": "Cedar"
+          },
+          "second": {
+            "answer": "Cedar"
+          },
+          "ready": [
+            true,
+            true
+          ],
+          "generated_tokens": [
+            4,
+            4
+          ],
+          "sampling_seed": 72593,
+          "first_seconds": 0.1529389580100542,
+          "retry_seconds": 0.11791220899613108,
+          "check_seconds": 0.00017216699779964983
+        },
+        "assistant_answer": "Cedar",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "Cedar"
+        },
+        "id": "ad892c94e45e4510143a39565ae0c260e07105c75a7c7bdda06bcd3c75c3b66f",
+        "revision": "ad892c94e45e4510143a39565ae0c260e07105c75a7c7bdda06bcd3c75c3b66f",
+        "question": "Which pickup desk should the tour use? Give just the name.",
+        "source_open": true,
+        "artifact_bytes": 257,
+        "restore_seconds": 0.00010812500840984285,
+        "status": "answered"
+      },
+      "gold": "Cedar",
+      "correct": true
+    },
+    {
+      "reply": {
+        "release": "b784169e2bbd1587e172e035de7fc8f02f77e79c3e39dd6c51fa0925ee18a15e",
+        "bits": 8,
+        "attention_layer_19_visits": 2,
+        "answer": "Cedar",
+        "protocol": "thinking",
+        "text": "</think>\n\nCedar",
+        "finished": true,
+        "generated_tokens": 4,
+        "prompt_tokens": 77,
+        "load_seconds": 0.0,
+        "service_seconds": 0.22804954199818894,
+        "answer_selection": {
+          "retry": false,
+          "completion_fallback": false,
+          "reason": "same",
+          "first": {
+            "answer": "Cedar"
+          },
+          "second": {
+            "answer": "Cedar"
+          },
+          "ready": [
+            true,
+            true
+          ],
+          "generated_tokens": [
+            4,
+            4
+          ],
+          "sampling_seed": 72594,
+          "first_seconds": 0.11248045798856765,
+          "retry_seconds": 0.11545262500294484,
+          "check_seconds": 0.00010758399730548263
+        },
+        "assistant_answer": "Cedar",
+        "calculator": {
+          "status": "ordinary",
+          "answer": "Cedar"
+        },
+        "id": "31655c9490cf217c60adaf1d9789ad008785f591b9a2bbd4f7047da3107a30db",
+        "revision": "31655c9490cf217c60adaf1d9789ad008785f591b9a2bbd4f7047da3107a30db",
+        "question": "Which pickup desk should the tour use? Give just the name.",
+        "source_open": true,
+        "artifact_bytes": 319,
+        "restore_seconds": 5.9541998780332506e-05,
+        "status": "answered"
+      },
+      "gold": "Cedar",
+      "correct": true
+    }
+  ],
+  "correct": 4,
+  "commands": [
+    {
+      "args": [
+        "ingest",
+        "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpjxl88ak_/matinee.txt"
+      ],
+      "seconds": 0.02681250000023283
+    },
+    {
+      "args": [
+        "revise",
+        "/var/folders/vq/br94swys5nzc2mf9rcxr856w0000gn/T/tmpjxl88ak_/matinee.txt",
+        "--parent",
+        "ad892c94e45e4510143a39565ae0c260e07105c75a7c7bdda06bcd3c75c3b66f"
+      ],
+      "seconds": 0.027219333001994528
+    },
+    {
+      "args": [
+        "ask",
+        "ad892c94e45e4510143a39565ae0c260e07105c75a7c7bdda06bcd3c75c3b66f",
+        "How many seats are available to the tour? Reply with the number alone.",
+        "--reader",
+        "generalist-chat",
+        "--max-tokens",
+        "128",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/modulation-conditional-119419-6144.safetensors",
+        "--calculator"
+      ],
+      "seconds": 1.6533090419979999
+    },
+    {
+      "args": [
+        "compare",
+        "ad892c94e45e4510143a39565ae0c260e07105c75a7c7bdda06bcd3c75c3b66f",
+        "31655c9490cf217c60adaf1d9789ad008785f591b9a2bbd4f7047da3107a30db",
+        "How many seats are available to the tour? Reply with the number alone.",
+        "--reader",
+        "generalist-chat",
+        "--max-tokens",
+        "128",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/modulation-conditional-119419-6144.safetensors",
+        "--checked-retry"
+      ],
+      "seconds": 2.5166822920000413
+    },
+    {
+      "args": [
+        "compare",
+        "ad892c94e45e4510143a39565ae0c260e07105c75a7c7bdda06bcd3c75c3b66f",
+        "31655c9490cf217c60adaf1d9789ad008785f591b9a2bbd4f7047da3107a30db",
+        "Can a tour of 66 people be admitted as one party? Reply YES or NO.",
+        "--reader",
+        "generalist-chat",
+        "--max-tokens",
+        "128",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/modulation-conditional-119419-6144.safetensors",
+        "--checked-retry"
+      ],
+      "seconds": 3.1554938330082223
+    },
+    {
+      "args": [
+        "compare",
+        "ad892c94e45e4510143a39565ae0c260e07105c75a7c7bdda06bcd3c75c3b66f",
+        "31655c9490cf217c60adaf1d9789ad008785f591b9a2bbd4f7047da3107a30db",
+        "Which pickup desk should the tour use? Give just the name.",
+        "--reader",
+        "generalist-chat",
+        "--max-tokens",
+        "128",
+        "--weights",
+        "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/adapters/generalist/modulation-conditional-119419-6144.safetensors",
+        "--checked-retry"
+      ],
+      "seconds": 1.8532750000013039
+    }
+  ],
+  "wall_seconds": 9.232792000009795
+}

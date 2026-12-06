@@ -30,7 +30,7 @@ def main():
     fig, (ordinary, financial) = plt.subplots(
         1,
         2,
-        figsize=(9, 3.5),
+        figsize=(9, 3.9),
         gridspec_kw={"width_ratios": [1.14, 1]},
         layout="constrained",
     )
