@@ -1,0 +1,900 @@
+{
+  "design": "875b4d7fa245667866faf19dcb4e53eafb24f6b1d98a72330d9373427439aab1",
+  "labels": "a899382010920ef9dd0c7b8cd5e9e40dee238001387f21515f4623da6f5f2788",
+  "exposure": "7f93368a05e0bde2a53e4f7f19d40c02e007f598f0288344fc724529cc20b091",
+  "writing_inputs": {
+    "docs/measurements/generalist/scores/development/thinking-long-calculator/batch-8/base.json": "a2ad16fec7f1ee827d1c61f0d5c972c3ad62e418f93de27a1b0a1cd954419b17",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0000.json": "7f292d8cdc42ca5640ab956787d0a17e787b7de2c0564252a9ccccc3d91d6c41",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0008.json": "b838d108a6081f3824c74102749b6a5bed09bdbc0d5a6c98a45da1060f485e34",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0024.json": "91a714ce04f21b4991c0cc89c77a512a7554ada7752d0503d4b093f3b37f5935",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0032.json": "c44c675fe587f5d8a3e06be03adab764ecce5e2c179563fbb4af10f7274244da",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0040.json": "17fe1b881689e49ea6ffb0c0d9ae0789a9a48433957fe36d04e7067ecae93b0a",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0048.json": "636321ba2775707b1aabcf1545a13f7b2e7e39b7b71b2df1fafaddcf672a5b59",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0056.json": "00e190a394757aae553332ada3981596808c1c70d6707bceb67597ad43559b1c",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0064.json": "aa56aec01999d9647e31ffd2a9951f0c8a6b183e98497c656a49708053ab9b03",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0072.json": "aaed189a02e2340707b8db12f99161ba4b85ae275bbe5d35753e3dc8d349b27f",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0080.json": "896c5c887ac4dc6ba18f5a2788212176870678df5f39476a361a5da47be724ca",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0088.json": "eeda55f595f52efccd51d4a5a86fa946a88c8f3bf2b98afc7f228e6e3b3521dd",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0096.json": "f9e4739cbd1bcd7cc00ef9ce4b843a81192bacdec850ee5ab478726e846f9117",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0104.json": "4f59026569abd41c99478e5d975230b4600f202db87821191975dc0f326ed3b1",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0112.json": "1bb2a1163505ad7857c7eda0573ab2ae65c70bbba6e0713534a6630af581727e",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0128.json": "16c14bf32aa0dd33338d6d4b192bc1fdd3de2530a86932de650d2e1510795b0b",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0136.json": "cf4d949de03443984ad740e3cdf6939e371d811ed098e415a733b363c288d47e",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0144.json": "6e110872c51a87a933163d861df5d11b9b3fc485f834cb424dc0c2dd2c0290bf",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0152.json": "423ba6b6a0cbe30e5f831cd0d1bd8c9111269176cc17bbfb90a2e0e99f386fa8",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0160.json": "3cde5ea8ce198d15ace349eaf3d3831c9d7d1d1a40f77dab079f37569e8a5d09",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0168.json": "6ce09a3395204ee3594df7d52531293d9ef1fa28ce04a662588018737c37ad38",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0192.json": "3dd3b44c7f958f39fc784559af8caf9df8e11f7defb26dfe5cd413341723557a",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0208.json": "4ff7aeca043d7d99bd49b7fbc8cef19ec40adf54867b64426c5d36151daf07fe",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/base/0216.json": "01733e70074f0cba8f8f254cc5e60d6da135122266fb25ebd5c8cdc24ecb4734",
+    "docs/measurements/generalist/scores/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8.json": "646634cf84a1daf142475ef3fd240908a259b8e9de9ac9b093d98dfd1ae58f80",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0000.json": "8f5de06af863e7c5152583446f36681001c44d04455ef902a9d49871fc993d16",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0008.json": "e077779a02f217c4e9b2243f85e6ad84e5c8c8d176132b6c35eb23065b9501db",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0024.json": "a8416827f21f4e6cd22de2c0af7fd8706736b57d4a623a8d8bb7a03959defa77",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0032.json": "2910505e64fcb71f6f8280076e79179782b10785a3d0a97b6e0839533d468b5d",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0040.json": "0114e2ebf8e74cbb0faa058ece3b1258f90e646ff878685615c0d9744b2396c6",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0048.json": "7eff76de2252e28cfd3943a518878ba93827f69f552f723a2059eee0e3e1028d",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0056.json": "9bc275d0261a57e98b1e54e4810e16789b7bfb8456c7ab0a08a6c3286478d504",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0064.json": "c0d4b18a0520e2de76d04cddda9d564b4a5aba300e70046e65b3a5f942f9d8a2",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0072.json": "17f3d1954174fc2b76313e10d295b1bb35b4d7d162faedc5f17406058c2eca10",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0080.json": "0840998887a747baa4e2098bed6a8847f4957655816a545cc8e78957e15c0100",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0088.json": "f55fd087f13b18f913384a3fcbe5899a49e91d372a686bdd152b784f76a55687",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0096.json": "5950dca4a2b0de373d3ca0112394ed74d383cf0bbd3f600241ef82ed83aafc5f",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0104.json": "7e644c94aa3624be8376a21d270484db62cff8d0820b59f243690e7b2fbd01ea",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0112.json": "73e7747fa4b8088a52a18eeda9666413f234a690db9e0ad78ae2c001a7fca791",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0128.json": "afcf6ae3d6d4f94b9b5269d51c83d00a5cdf51b18130ebd7a63f88a094c8ce39",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0136.json": "14d3e68b58f8c1ac9fa3b7906878ea97d6f70c10636120ac44e5aef648aeeb3d",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0144.json": "b436bcd320b39a173c200ecc492d59f2f8ff54305249ae7ef1db415fed73847f",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0152.json": "74f0d467c1db3dc7b8c12a0ad2e46af413f1a74c4fe033219ad76ced24c11783",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0160.json": "8f0f19ec169249f37c0dca968d637be0b85e421941681488a0f30c073ab4b73a",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0168.json": "808ad0fa57afb00f152b009e4a277eec4545532dfb66b6f1d7f5741f767a0c72",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0192.json": "66257da4e4034e5671ba3311cc73e01262f89770d29c0e6270bd9f7a5abbc7d9",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0208.json": "c585293cedc714f566037ce81ed8e73593a61ea7e667a423daa9d88bc049b543",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/anchor-positive-12031-1024-q8/0216.json": "db758e2c57a8483a60d97564e843e784d57679b7f6107ce9a046b2fbc8a4bca1",
+    "docs/measurements/generalist/scores/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8.json": "6ce84a73aeb1f39990f51bcd2f9a14acc15a50ed9caea9e3c7bc2ecbbcb6489c",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0000.json": "dbbea52d492973332805b7c1cae07d542452c0e79e865fc3805df3a534b20da5",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0008.json": "5625af7f159574ff6c812fc16e2ceddc73babc9e30eb25746fd0790fb381b95b",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0024.json": "fdcef90676406b02eb06c584754a11ac39f6317ec4031720b388a24d8d9ce023",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0032.json": "6621dee9718b2b61946ab0b9bacc610c23501fca18d072927b88616c169f4570",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0040.json": "c49326b87b68764bf88ba1daa5d78020a98c952c244b7751e3e17c40423853fd",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0048.json": "f7f19a2261ec4b743b1af58590e7dc43d62b23d9351d57f92c7dbae982ce56da",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0056.json": "f20e2ff5eaa6aff636010d377306bf9159b8fe338732c926f80b9d871ee2e66f",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0064.json": "ddfe188a27bfe2c4a012c570e718bce72f8c24498121f8e0ef4152527b632e6d",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0072.json": "91598f7c75185325c329d2ec45ab9f385b07fc96eb104325a64f9eccfd7ca4ef",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0080.json": "b6da2c3b7d224fcd4a799869bd6c25617cdedaac8faa7c12d8aafbdacbc430f5",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0088.json": "627e9532c354047218323aba87c85ce528442f70e4b34029946ef7a907346bf5",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0096.json": "9d8ccfb041dc3c7400cd6247ca65dd9fafb52da36d445d9c5b0590375d7f0342",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0104.json": "55c3e6bdda5c81e9d03c457b05f1d0ba9c3f474b252d15e30fed3a5eb5bbcdb8",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0112.json": "f4b4c720b7e0628a3e0d358d4983b1b96710dedcae4590fc6e34ef47437cf112",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0128.json": "232df919bce0549191a764c3ade3a505b54ac1dc17bb66f7995a6cb4e7c2c15d",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0136.json": "a36d7abfa2ccb22b6f5cfc3c88f088791706fd446d5ab303c876cd03e1b3f592",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0144.json": "09739475fbe9b932ad18ac2c518ccd5c6876657d1e1b3d04e4c9579362ab0a01",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0152.json": "78d9a26a1081480bdbe69a53d562cc568f74f7cb3ff5371e96c4eca3661b49b8",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0160.json": "b2b8b88119baa00f2d7b0c24070f29fdbfed215e43037e8ae515b69cd344e58e",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0168.json": "8c0c270374d9f1756b4766d85549021f0b0c819ebfe97fdc717205c976a814cd",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0192.json": "2c7c257b39f4dfd24a559c6276c7e0fbc9ef42304eb0d3896e793f80004441fc",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0208.json": "29c0a74ab4d7767b587e08c48165ca9d403df601d1d77e2fdc03994f4810720a",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-static-119419-6144-q8/0216.json": "e71dcdf1eb21756e317d60f11c48c4c3e1b5ccec4a2763d38de489a88482d747",
+    "docs/measurements/generalist/scores/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8.json": "3cbe4aacaac5fe74ca2482b5aa372cef023e9c6896dbd22e984626e1eba485d0",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0000.json": "a2c4be22ff866578204540aaafa532f862b62ca7db867d1c43340828febc5608",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0008.json": "3ef880c17044a80b15c83493e70232f4192176588cef683e5a8c593970a38e51",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0024.json": "5b8beeee6d3688567ba9be5705111afe4e9b155e597efaa5c0714f7a27353644",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0032.json": "62a9db46627802e9b4a31d8d800af40ecedb3f357f9dcffe728f89602c85891d",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0040.json": "4cc1ff1a67a7ba3892be43630206f8b9129d08810c2a3c61d82706ec9d774e62",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0048.json": "1fcb5fd33d43ebcc3d2666b2625791836ec90b1d7dec31e8c7ff9b27514858ff",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0056.json": "a06ab509c6e8e5cf945a3fc0c11012cb55215414227a3b1bc9b6270a37a203e8",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0064.json": "a98014dda9d61e48e2168a95ba98ee2b10195c0644f2e6794250cb162865ebf4",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0072.json": "c7dfb0fe4e3c345453e544e9b2e1bcba42f00990e8dd17fe3b4c8c20bda033bd",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0080.json": "70a11021defe3ffbdc6c4900f85c2a219c550075ca4f4025551ce2e305cd45c4",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0088.json": "ff05de445e619f1891cd3d259cd81b608725bc13b38d5e55f6fec78273e0afd0",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0096.json": "81a4de6c8abbfe0d1861a3d17799ef776358a2ff99e10f649273949b2859421d",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0104.json": "78b2f18167c973ee6c036356d69278e7cb76b5060219cc3c46f98d9d655fb095",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0112.json": "671d564356932e3fc0f15db99059d088f810eca75895342a69f7bc582604b2b6",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0128.json": "6fede78baf11db6594f65e94620104cc8a9d2cd5a0f735012967f50a8f1e2549",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0136.json": "f42a116bf26319df4f7f0afe79dab621a73aee663d193d5d5e5a21b17edbbb41",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0144.json": "73aea5fa924953c5ce27c0cbcdf338cd4e5df90d625f2bbd3b616b3ba293b51e",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0152.json": "fc83f85ad8b421d29ed86889e62904fae814c8ddac42fbd9c3f4d3be4a1f45ea",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0160.json": "8743d1fd85a9d4b28f4de4989d0a56ddd2319ae51f9ef6fd740fbcbec2a106dd",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0168.json": "b92e0a8229175c37ce576175099892504ca15d0d3debd7285195972344afaf90",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0192.json": "666879c68d99e7e6f721028dc3287f0ddbc7ad6443d6e3701730a332df00f650",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0208.json": "6cffaa15a496d5c1df83dc0c62b59bb611e506fd422c10fa9f675b5e52a3e792",
+    "docs/measurements/generalist/generation/development/thinking-long-calculator/batch-8/modulation-conditional-119419-6144-q8/0216.json": "aa87b52c4c0880560e61c67aae390b6a37aa5364c21bbfd1e36076501b4292d2"
+  },
+  "counts": {
+    "base": {
+      "content": 104,
+      "finished_content": 101,
+      "substantive": 92,
+      "with_writing_constraints": 90
+    },
+    "anchor-positive-12031-1024-q8": {
+      "content": 100,
+      "finished_content": 98,
+      "substantive": 86,
+      "with_writing_constraints": 84
+    },
+    "modulation-static-119419-6144-q8": {
+      "content": 99,
+      "finished_content": 96,
+      "substantive": 85,
+      "with_writing_constraints": 83
+    },
+    "modulation-conditional-119419-6144-q8": {
+      "content": 101,
+      "finished_content": 98,
+      "substantive": 88,
+      "with_writing_constraints": 86
+    }
+  },
+  "paired_vs_base": {
+    "anchor-positive-12031-1024-q8": {
+      "substantive": {
+        "full": {
+          "sources": 224,
+          "orders": 1,
+          "gain": -0.026785714285714284,
+          "interval": [
+            -0.08928571428571429,
+            0.03571428571428571
+          ],
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 21,
+              "control": 14,
+              "gain": 0.21875,
+              "interval": [
+                0.0,
+                0.4375
+              ],
+              "rescues": 11,
+              "spoils": 4,
+              "both_wrong": 7,
+              "both_correct": 10
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 8,
+              "control": 9,
+              "gain": -0.03125,
+              "interval": [
+                -0.21875,
+                0.15625
+              ],
+              "rescues": 4,
+              "spoils": 5,
+              "both_wrong": 19,
+              "both_correct": 4
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 0,
+              "control": 4,
+              "gain": -0.125,
+              "interval": [
+                -0.25,
+                -0.03125
+              ],
+              "rescues": 0,
+              "spoils": 4,
+              "both_wrong": 28,
+              "both_correct": 0
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 5,
+              "control": 10,
+              "gain": -0.15625,
+              "interval": [
+                -0.3125,
+                0.0
+              ],
+              "rescues": 1,
+              "spoils": 6,
+              "both_wrong": 21,
+              "both_correct": 4
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 5,
+              "control": 3,
+              "gain": 0.0625,
+              "interval": [
+                -0.0625,
+                0.1875
+              ],
+              "rescues": 3,
+              "spoils": 1,
+              "both_wrong": 26,
+              "both_correct": 2
+            },
+            "science": {
+              "n": 32,
+              "candidate": 23,
+              "control": 26,
+              "gain": -0.09375,
+              "interval": [
+                -0.28125,
+                0.09375
+              ],
+              "rescues": 4,
+              "spoils": 7,
+              "both_wrong": 2,
+              "both_correct": 19
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 24,
+              "control": 26,
+              "gain": -0.0625,
+              "interval": [
+                -0.21875,
+                0.09375
+              ],
+              "rescues": 2,
+              "spoils": 4,
+              "both_wrong": 4,
+              "both_correct": 22
+            }
+          },
+          "candidate": 86,
+          "control": 92,
+          "rescues": 25,
+          "spoils": 31,
+          "both_wrong": 107,
+          "both_correct": 61,
+          "material": false
+        },
+        "exposure_screened": {
+          "requests": 208,
+          "groups": 206,
+          "gain": -0.014946746801585512,
+          "interval": [
+            -0.07882281528954917,
+            0.04887292646869258
+          ]
+        }
+      },
+      "with_writing_constraints": {
+        "full": {
+          "sources": 224,
+          "orders": 1,
+          "gain": -0.026785714285714284,
+          "interval": [
+            -0.08928571428571429,
+            0.03571428571428571
+          ],
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 21,
+              "control": 14,
+              "gain": 0.21875,
+              "interval": [
+                0.0,
+                0.4375
+              ],
+              "rescues": 11,
+              "spoils": 4,
+              "both_wrong": 7,
+              "both_correct": 10
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 8,
+              "control": 9,
+              "gain": -0.03125,
+              "interval": [
+                -0.21875,
+                0.15625
+              ],
+              "rescues": 4,
+              "spoils": 5,
+              "both_wrong": 19,
+              "both_correct": 4
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 0,
+              "control": 4,
+              "gain": -0.125,
+              "interval": [
+                -0.25,
+                -0.03125
+              ],
+              "rescues": 0,
+              "spoils": 4,
+              "both_wrong": 28,
+              "both_correct": 0
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 5,
+              "control": 10,
+              "gain": -0.15625,
+              "interval": [
+                -0.3125,
+                0.0
+              ],
+              "rescues": 1,
+              "spoils": 6,
+              "both_wrong": 21,
+              "both_correct": 4
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 3,
+              "control": 1,
+              "gain": 0.0625,
+              "interval": [
+                0.0,
+                0.15625
+              ],
+              "rescues": 2,
+              "spoils": 0,
+              "both_wrong": 29,
+              "both_correct": 1
+            },
+            "science": {
+              "n": 32,
+              "candidate": 23,
+              "control": 26,
+              "gain": -0.09375,
+              "interval": [
+                -0.28125,
+                0.09375
+              ],
+              "rescues": 4,
+              "spoils": 7,
+              "both_wrong": 2,
+              "both_correct": 19
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 24,
+              "control": 26,
+              "gain": -0.0625,
+              "interval": [
+                -0.21875,
+                0.09375
+              ],
+              "rescues": 2,
+              "spoils": 4,
+              "both_wrong": 4,
+              "both_correct": 22
+            }
+          },
+          "candidate": 84,
+          "control": 90,
+          "rescues": 24,
+          "spoils": 30,
+          "both_wrong": 110,
+          "both_correct": 60,
+          "material": false
+        },
+        "exposure_screened": {
+          "requests": 208,
+          "groups": 206,
+          "gain": -0.014946746801585512,
+          "interval": [
+            -0.07839111493345363,
+            0.04824233226450968
+          ]
+        }
+      }
+    },
+    "modulation-static-119419-6144-q8": {
+      "substantive": {
+        "full": {
+          "sources": 224,
+          "orders": 1,
+          "gain": -0.03125,
+          "interval": [
+            -0.09375,
+            0.03125
+          ],
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 19,
+              "control": 14,
+              "gain": 0.15625,
+              "interval": [
+                -0.0625,
+                0.375
+              ],
+              "rescues": 9,
+              "spoils": 4,
+              "both_wrong": 9,
+              "both_correct": 10
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 9,
+              "control": 9,
+              "gain": 0.0,
+              "interval": [
+                -0.1875,
+                0.1875
+              ],
+              "rescues": 5,
+              "spoils": 5,
+              "both_wrong": 18,
+              "both_correct": 4
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 2,
+              "control": 4,
+              "gain": -0.0625,
+              "interval": [
+                -0.1875,
+                0.0625
+              ],
+              "rescues": 1,
+              "spoils": 3,
+              "both_wrong": 27,
+              "both_correct": 1
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 5,
+              "control": 10,
+              "gain": -0.15625,
+              "interval": [
+                -0.34375,
+                0.0
+              ],
+              "rescues": 2,
+              "spoils": 7,
+              "both_wrong": 20,
+              "both_correct": 3
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 2,
+              "control": 3,
+              "gain": -0.03125,
+              "interval": [
+                -0.125,
+                0.0625
+              ],
+              "rescues": 1,
+              "spoils": 2,
+              "both_wrong": 28,
+              "both_correct": 1
+            },
+            "science": {
+              "n": 32,
+              "candidate": 23,
+              "control": 26,
+              "gain": -0.09375,
+              "interval": [
+                -0.28125,
+                0.09375
+              ],
+              "rescues": 4,
+              "spoils": 7,
+              "both_wrong": 2,
+              "both_correct": 19
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 25,
+              "control": 26,
+              "gain": -0.03125,
+              "interval": [
+                -0.15625,
+                0.09375
+              ],
+              "rescues": 2,
+              "spoils": 3,
+              "both_wrong": 4,
+              "both_correct": 23
+            }
+          },
+          "candidate": 85,
+          "control": 92,
+          "rescues": 24,
+          "spoils": 31,
+          "both_wrong": 108,
+          "both_correct": 61,
+          "material": false
+        },
+        "exposure_screened": {
+          "requests": 208,
+          "groups": 206,
+          "gain": -0.019218684541265185,
+          "interval": [
+            -0.08136707042957043,
+            0.044853659445393324
+          ]
+        }
+      },
+      "with_writing_constraints": {
+        "full": {
+          "sources": 224,
+          "orders": 1,
+          "gain": -0.03125,
+          "interval": [
+            -0.09375,
+            0.03125
+          ],
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 19,
+              "control": 14,
+              "gain": 0.15625,
+              "interval": [
+                -0.0625,
+                0.375
+              ],
+              "rescues": 9,
+              "spoils": 4,
+              "both_wrong": 9,
+              "both_correct": 10
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 9,
+              "control": 9,
+              "gain": 0.0,
+              "interval": [
+                -0.1875,
+                0.1875
+              ],
+              "rescues": 5,
+              "spoils": 5,
+              "both_wrong": 18,
+              "both_correct": 4
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 2,
+              "control": 4,
+              "gain": -0.0625,
+              "interval": [
+                -0.1875,
+                0.0625
+              ],
+              "rescues": 1,
+              "spoils": 3,
+              "both_wrong": 27,
+              "both_correct": 1
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 5,
+              "control": 10,
+              "gain": -0.15625,
+              "interval": [
+                -0.34375,
+                0.0
+              ],
+              "rescues": 2,
+              "spoils": 7,
+              "both_wrong": 20,
+              "both_correct": 3
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 0,
+              "control": 1,
+              "gain": -0.03125,
+              "interval": [
+                -0.09375,
+                0.0
+              ],
+              "rescues": 0,
+              "spoils": 1,
+              "both_wrong": 31,
+              "both_correct": 0
+            },
+            "science": {
+              "n": 32,
+              "candidate": 23,
+              "control": 26,
+              "gain": -0.09375,
+              "interval": [
+                -0.28125,
+                0.09375
+              ],
+              "rescues": 4,
+              "spoils": 7,
+              "both_wrong": 2,
+              "both_correct": 19
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 25,
+              "control": 26,
+              "gain": -0.03125,
+              "interval": [
+                -0.15625,
+                0.09375
+              ],
+              "rescues": 2,
+              "spoils": 3,
+              "both_wrong": 4,
+              "both_correct": 23
+            }
+          },
+          "candidate": 83,
+          "control": 90,
+          "rescues": 23,
+          "spoils": 30,
+          "both_wrong": 111,
+          "both_correct": 60,
+          "material": false
+        },
+        "exposure_screened": {
+          "requests": 208,
+          "groups": 206,
+          "gain": -0.019218684541265185,
+          "interval": [
+            -0.08013644621507525,
+            0.043470818496020094
+          ]
+        }
+      }
+    },
+    "modulation-conditional-119419-6144-q8": {
+      "substantive": {
+        "full": {
+          "sources": 224,
+          "orders": 1,
+          "gain": -0.017857142857142856,
+          "interval": [
+            -0.08482142857142858,
+            0.049107142857142856
+          ],
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 21,
+              "control": 14,
+              "gain": 0.21875,
+              "interval": [
+                0.0,
+                0.4375
+              ],
+              "rescues": 11,
+              "spoils": 4,
+              "both_wrong": 7,
+              "both_correct": 10
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 8,
+              "control": 9,
+              "gain": -0.03125,
+              "interval": [
+                -0.21875,
+                0.15625
+              ],
+              "rescues": 4,
+              "spoils": 5,
+              "both_wrong": 19,
+              "both_correct": 4
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 2,
+              "control": 4,
+              "gain": -0.0625,
+              "interval": [
+                -0.1875,
+                0.0625
+              ],
+              "rescues": 1,
+              "spoils": 3,
+              "both_wrong": 27,
+              "both_correct": 1
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 3,
+              "control": 10,
+              "gain": -0.21875,
+              "interval": [
+                -0.375,
+                -0.0625
+              ],
+              "rescues": 1,
+              "spoils": 8,
+              "both_wrong": 21,
+              "both_correct": 2
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 6,
+              "control": 3,
+              "gain": 0.09375,
+              "interval": [
+                -0.0625,
+                0.25
+              ],
+              "rescues": 5,
+              "spoils": 2,
+              "both_wrong": 24,
+              "both_correct": 1
+            },
+            "science": {
+              "n": 32,
+              "candidate": 24,
+              "control": 26,
+              "gain": -0.0625,
+              "interval": [
+                -0.25,
+                0.125
+              ],
+              "rescues": 4,
+              "spoils": 6,
+              "both_wrong": 2,
+              "both_correct": 20
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 24,
+              "control": 26,
+              "gain": -0.0625,
+              "interval": [
+                -0.21875,
+                0.09375
+              ],
+              "rescues": 2,
+              "spoils": 4,
+              "both_wrong": 4,
+              "both_correct": 22
+            }
+          },
+          "candidate": 88,
+          "control": 92,
+          "rescues": 28,
+          "spoils": 32,
+          "both_wrong": 104,
+          "both_correct": 60,
+          "material": false
+        },
+        "exposure_screened": {
+          "requests": 208,
+          "groups": 206,
+          "gain": -0.006856047178627823,
+          "interval": [
+            -0.07335471987689729,
+            0.059188996487383565
+          ]
+        }
+      },
+      "with_writing_constraints": {
+        "full": {
+          "sources": 224,
+          "orders": 1,
+          "gain": -0.017857142857142856,
+          "interval": [
+            -0.08482142857142858,
+            0.044642857142857144
+          ],
+          "families": {
+            "commonsense": {
+              "n": 32,
+              "candidate": 21,
+              "control": 14,
+              "gain": 0.21875,
+              "interval": [
+                0.0,
+                0.4375
+              ],
+              "rescues": 11,
+              "spoils": 4,
+              "both_wrong": 7,
+              "both_correct": 10
+            },
+            "deduction": {
+              "n": 32,
+              "candidate": 8,
+              "control": 9,
+              "gain": -0.03125,
+              "interval": [
+                -0.21875,
+                0.15625
+              ],
+              "rescues": 4,
+              "spoils": 5,
+              "both_wrong": 19,
+              "both_correct": 4
+            },
+            "financial-reports": {
+              "n": 32,
+              "candidate": 2,
+              "control": 4,
+              "gain": -0.0625,
+              "interval": [
+                -0.1875,
+                0.0625
+              ],
+              "rescues": 1,
+              "spoils": 3,
+              "both_wrong": 27,
+              "both_correct": 1
+            },
+            "grade-school-math": {
+              "n": 32,
+              "candidate": 3,
+              "control": 10,
+              "gain": -0.21875,
+              "interval": [
+                -0.375,
+                -0.0625
+              ],
+              "rescues": 1,
+              "spoils": 8,
+              "both_wrong": 21,
+              "both_correct": 2
+            },
+            "instruction-following": {
+              "n": 32,
+              "candidate": 4,
+              "control": 1,
+              "gain": 0.09375,
+              "interval": [
+                -0.03125,
+                0.21875
+              ],
+              "rescues": 4,
+              "spoils": 1,
+              "both_wrong": 27,
+              "both_correct": 0
+            },
+            "science": {
+              "n": 32,
+              "candidate": 24,
+              "control": 26,
+              "gain": -0.0625,
+              "interval": [
+                -0.25,
+                0.125
+              ],
+              "rescues": 4,
+              "spoils": 6,
+              "both_wrong": 2,
+              "both_correct": 20
+            },
+            "story-comprehension": {
+              "n": 32,
+              "candidate": 24,
+              "control": 26,
+              "gain": -0.0625,
+              "interval": [
+                -0.21875,
+                0.09375
+              ],
+              "rescues": 2,
+              "spoils": 4,
+              "both_wrong": 4,
+              "both_correct": 22
+            }
+          },
+          "candidate": 86,
+          "control": 90,
+          "rescues": 27,
+          "spoils": 31,
+          "both_wrong": 107,
+          "both_correct": 59,
+          "material": false
+        },
+        "exposure_screened": {
+          "requests": 208,
+          "groups": 206,
+          "gain": -0.006856047178627823,
+          "interval": [
+            -0.07237578449776032,
+            0.0578018000145016
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Post hoc sensitivity on the open ordinary panel. Six families use the completed original content grade. The writing family requires the model-blinded substantive product grade, optionally intersected with the strict instruction checker. Qualifying for either sensitivity does not alter preregistered gates."
+}
