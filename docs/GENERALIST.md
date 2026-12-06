@@ -1109,3 +1109,17 @@ At order 73417 the aligned reader completed 1,536 updates in 600.42 optimizer se
 The second hard-only reader completed all 1,536 updates in 601.40 optimizer seconds (608.73 fit-worker seconds), with 362/1,072 supported pre-update locations. Both orders now have matched vocabulary supervision and two verified optimizer horizons per fit. [Second hard-only release](../adapters/generalist/operand-hard-73417-1536.safetensors) · [Training records](measurements/generalist/operand-alignment/operand-hard-73417-1536-q8-exposure.json)
 
 At the first aligned order the common 1,024-token protocol delivered 74/224 exact against 56 for untouched Base, and 80/224 on the registered content screen against 104. The content difference was −10.71 percentage points (source-stratified 95% interval −17.41 to −3.57), comprising 23 rescues and 47 spoils. The native decode took 210.36 seconds, with 24 caps. Requiring a completed response gave 78 against 101. On the shorter portfolio the same release completed 44/64 FinQA groups and 28/52 TAT-QA groups. The elapsed short ordinary decode exceeded the earlier readers' costs. Subsequent jobs give all four registered primary comparisons precedence over remaining secondary service panels within the original 2,400-second evaluation allowance.
+
+All 896 long-allowance trained-reader requests finished evaluation. A capped output stays in the denominator. The strict column requires the specified delivery format. The content screen also recognizes supported visible content under the existing family-specific rules. Native decode seconds exclude loading and CPU verification. All rows use the same 224 public development prompts, ordered batches, 1,024-token maximum and executable calculator.
+
+| Reader and order | Strict | Content | Rescues / spoils vs Base on content | Capped | Seconds |
+|---|---:|---:|---:|---:|---:|
+| Untouched Base | 56 | 104 | — | 60 | 447.34 |
+| Hard-only 62213 | 79 | 84 | 25 / 45 | 24 | 217.43 |
+| Aligned 62213 | 74 | 80 | 23 / 47 | 24 | 210.36 |
+| Hard-only 73417 | 85 | 88 | 27 / 43 | 17 | 197.89 |
+| Aligned 73417 | 82 | 87 | 21 / 38 | 15 | 196.90 |
+
+On the 64 numerical questions, alignment changed two wrong deliveries to correct at order 62213 (6 against 4) and two correct deliveries to wrong at order 73417 (4 against 6). Across both fitted orders the mean effect was 0.00 points (paired 95% interval −2.34 to +2.34). This interval holds the two fitted orders fixed and resamples the independent requests within each numerical family. It excludes the proposed five-point average improvement on this panel. Both orders' trained readers exceeded Base on commonsense and deduction, and lost on science, stories, instructions, school math and reports. All four passed the prose margins. These results retain the prior general release.
+
+The next comparison changes the source and target mixture. Each fit gets 6,144 rows and starts from the retention-qualified ordinary-anchor reader. Within each order the prompts and visible answer tokens are identical. On 3,840 rows one treatment shortens the private reference working. An independent clean build reproduced the training bytes and every order hash from the locally archived publisher data. [Study enrollment](../research/diagnostics/generalist/service-scale.md) · [Corpus and reconstruction](measurements/generalist/service-scale/clean-inputs.json)

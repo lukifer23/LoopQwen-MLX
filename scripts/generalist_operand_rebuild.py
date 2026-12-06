@@ -1,5 +1,6 @@
-"""Regrade native replies for the primary endpoint and its sealed-off calendar diagnostic."""
+"""Regrade the primary native replies from a clean archived checkout."""
 
+import argparse
 import subprocess
 from pathlib import Path
 
@@ -19,9 +20,16 @@ from scripts.generalist_rehearsal_rebuild import (
 )
 
 
-def rebuild():
+def rebuild(*, scale=False):
+    folder = FOLDER
     arms = (*READERS, PARENT)
     calendars = [a for a in READERS if (DEST / (a + ".json")).exists()]
+    if scale:
+        from scripts import generalist_service_scale_fit as study
+
+        folder = study.FOLDER
+        arms = ("base", study.PARENT, *study.ARMS)
+        calendars = []
     raw = OUT / "generation/development/thinking-long/batch-8"
     calendar = OUT / "generation" / SPLIT / "thinking/batch-8"
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -31,7 +39,6 @@ def rebuild():
         Path("experiments"),
         Path("research/experiments"),
         ROOT,
-        WORLDS,
         EXHIBITS / "qualification.json",
         TRANSFER,
         *(
@@ -41,12 +48,22 @@ def rebuild():
         ),
         *(raw / a for a in arms),
         *(calendar / a for a in calendars),
+        *(OUT / "retention" / (a + ".json") for a in arms),
     ]
-    sources = [DATA / "development.json", PUBLIC, REQUESTS, PANEL, TAT_PUBLIC]
+    sources = [DATA / "development.json", REQUESTS, PANEL, TAT_PUBLIC]
+    if calendars:
+        inputs.append(WORLDS)
+        sources.append(PUBLIC)
     checks = {}
     with scoring_tree(commit, inputs, sources, ifeval=True) as (checkout, run):
         for a in arms:
             checks[a + "/publishers"] = publisher_outcomes(checkout, run, a)
+            if a != "base":
+                run("retention_effects", a, "base")
+                p = OUT / "retention-effects" / (a + "-vs-base.json")
+                if read(checkout / p) != read(p):
+                    raise ValueError(p)
+                checks[a + "/retention"] = digest(p)
             run("calculator_results", "ordinary-long", "--arm", a)
             for policy in ("thinking-long", LONG):
                 run("score", a, "development", "--protocol", policy)
@@ -74,15 +91,17 @@ def rebuild():
                     raise ValueError(p)
                 checks[a + "/" + SPLIT] = {"answers": 192, "result": digest(p)}
     save(
-        FOLDER / "clean-primary.json",
+        folder / "clean-primary.json",
         {
             "source_commit": commit,
             "inputs": {str(p): digest(p) for p in sources},
             "outcomes": checks,
-            "scope": "Recomputed visible answers, strict and content decisions, plus whole-calendar jobs from raw tokens. CPU action interpretation times vary across invocations.",
+            "scope": "Recomputed visible answers, strict and content decisions, complete publisher jobs, retention effects from native measurements, and any completed calendar groups. CPU action interpretation times vary across invocations.",
         },
     )
 
 
 if __name__ == "__main__":
-    rebuild()
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--scale", action="store_true")
+    rebuild(**vars(cli.parse_args()))
