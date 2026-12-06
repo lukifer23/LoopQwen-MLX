@@ -120,7 +120,7 @@ def diagnostic():
     changes = {}
     for aligned in (a for a in ARMS if "-aligned-" in a):
         hard = aligned.replace("-aligned-", "-hard-")
-        for split in rows:
+        for split, population in rows.items():
             a, b = probes[aligned, split], probes[hard, split]
             keys = sorted(a.keys() & b.keys())
             if not keys:
@@ -136,7 +136,7 @@ def diagnostic():
             )
             changes[aligned + "/" + split] = {
                 "paired_sources": len(keys),
-                "planned_sources": len(rows[split]),
+                "planned_sources": len(population),
                 "source_average_gain": float(gains.mean()),
                 "paired_interval": np.quantile(draws, [0.025, 0.975]).tolist(),
             }
