@@ -10,10 +10,10 @@ from loopqwen.io import read, save
 from scripts.generalist_service_scale_fit import FOLDER
 
 
-def monitor(dispatcher):
+def monitor(dispatcher, folder=FOLDER):
     owner = psutil.Process(dispatcher)
     while owner.is_running() and owner.status() != psutil.STATUS_ZOMBIE:
-        for path in (FOLDER / "charges").glob("*.json"):
+        for path in (folder / "charges").glob("*.json"):
             charge = read(path)
             if charge["status"] != "running":
                 continue
@@ -25,8 +25,8 @@ def monitor(dispatcher):
             except psutil.NoSuchProcess:
                 continue
             now = time.time()
-            file = FOLDER / "memory" / path.name
-            free = shutil.disk_usage(FOLDER).free
+            file = folder / "memory" / path.name
+            free = shutil.disk_usage(folder).free
             available = psutil.virtual_memory().available
             r = (
                 read(file)
@@ -55,4 +55,11 @@ def monitor(dispatcher):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("dispatcher", type=int)
-    monitor(cli.parse_args().dispatcher)
+    cli.add_argument("--modulation", action="store_true")
+    args = cli.parse_args()
+    if args.modulation:
+        from scripts.generalist_modulation_fit import DEST
+
+        monitor(args.dispatcher, DEST)
+    else:
+        monitor(args.dispatcher)
