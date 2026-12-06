@@ -1,0 +1,113 @@
+{
+  "design": "5c16c3298ebdef47c72c7417d2ac8b5ffa41a55b437555bd7e0cd5aa7d17dfd4",
+  "code": "6557aed27960994de08eea23666b6418cd8aaa39cc79be460fb37616a39e317a",
+  "pairs": "9b4c1cf7337caaacab905fb1cea18a87717ab28d91d829ef70310790f1da58b8",
+  "inputs": {
+    "data/generalist/development.json": "04b599672b39ea1c9546687f377d1c468b4840fc3e84d5f77014515dd0b4d62b",
+    "data/generalist/confirmation.json": "47c6b0d4e7316f4e2210462a5b9204e525d19bb86bdd2cdafdea4c34d8b70f59",
+    "data/generalist/transfer.json": "e3f71fea52cbddb2f45dfe36df0294272e2c2e1f692f3eb111fa6b24199713bb",
+    "data/generalist/field.json": "96c58d7db852a011b333577e09fcc36f7ffad1ab319a0efe117408f15ce09349",
+    "data/generalist/clearance-return.json": "b26e26933a67e470214c6ca9bb0f87597591fcc94870847b364c321ad6d177d3",
+    "data/generalist/service-scale.json": "33629217366cbb4bbe5a33c18ee1bdecaff89f5b5bd2510755e482bc664b1957",
+    "data/generalist/verified-seed-pairs.json": "3c9034b63e67bc76907e5db9717f50534fc3b7bd48a65be01019d22a66ae26ca",
+    "data/generalist/seed-proposals.json": "c54e1ee3632bf04de1df880b2925882d2ea7fe33cd92fe6300f0a419e5772a36",
+    "docs/measurements/generalist/strong-content/disagreements.json": "4fa41db0d472ae4eac3389dc212de7a840b84726eac88f01481a13e78b1fbc34",
+    "data/generalist/preferences-train.jsonl": "5a00894f67d30166fa1960d637ae41d972990a008120085a1d2d3cdfe96abcc9",
+    "data/generalist/preferences-validation.jsonl": "2bfb4a7b20a18940b1c9b09904b20fb6fe5caf176fa298d86eecc888bc7bc84e",
+    "research/diagnostics/generalist/verifier-program-pilot.json": "813d9c6067f632ebf552e9344355daa4e1702aec35e6b6e57215139b92a8240f"
+  },
+  "counts": {
+    "train/publisher": {
+      "pairs": 1024,
+      "groups": 1024,
+      "prefer_B": 479,
+      "comparison_tokens": 939469,
+      "prefer_longer_wins": 512,
+      "prefer_shorter_wins": 512,
+      "length_ties": 0,
+      "details": {
+        "tulu-3-sft-reused-if": 256,
+        "tulu-3-persona-if": 256,
+        "tulu-3-sft-reused-on-policy-8b": 256,
+        "tulu-3-sft-reused-off-policy-8b": 256
+      }
+    },
+    "train/certified": {
+      "pairs": 156,
+      "groups": 156,
+      "prefer_B": 81,
+      "comparison_tokens": 46192,
+      "prefer_longer_wins": 42,
+      "prefer_shorter_wins": 42,
+      "length_ties": 72,
+      "details": {
+        "teacher": 43,
+        "seed-28019-3072-q8": 52,
+        "student": 25,
+        "seed-12031-3072-q8": 36
+      }
+    },
+    "train/program": {
+      "pairs": 305,
+      "groups": 305,
+      "prefer_B": 147,
+      "comparison_tokens": 133282,
+      "prefer_longer_wins": 0,
+      "prefer_shorter_wins": 0,
+      "length_ties": 305,
+      "details": {
+        "one changed binary operator": 305
+      }
+    },
+    "validation/publisher": {
+      "pairs": 251,
+      "groups": 251,
+      "prefer_B": 124,
+      "comparison_tokens": 224858,
+      "prefer_longer_wins": 126,
+      "prefer_shorter_wins": 125,
+      "length_ties": 0,
+      "details": {
+        "tulu-3-sft-reused-if": 62,
+        "tulu-3-sft-reused-on-policy-8b": 63,
+        "tulu-3-sft-reused-off-policy-8b": 63,
+        "tulu-3-persona-if": 63
+      }
+    },
+    "validation/certified": {
+      "pairs": 46,
+      "groups": 46,
+      "prefer_B": 28,
+      "comparison_tokens": 12922,
+      "prefer_longer_wins": 9,
+      "prefer_shorter_wins": 15,
+      "length_ties": 22,
+      "details": {
+        "student": 9,
+        "seed-28019-3072-q8": 15,
+        "teacher": 13,
+        "seed-12031-3072-q8": 9
+      }
+    },
+    "validation/program": {
+      "pairs": 79,
+      "groups": 79,
+      "prefer_B": 43,
+      "comparison_tokens": 35098,
+      "prefer_longer_wins": 0,
+      "prefer_shorter_wins": 0,
+      "length_ties": 79,
+      "details": {
+        "one changed binary operator": 79
+      }
+    }
+  },
+  "rejections": {
+    "publisher/outside-workload": 37,
+    "certified/outside-workload": 2,
+    "certified/uncertain-or-capped-alternative": 26,
+    "program/no-distinct-length-matched-rewrite": 125,
+    "program/repeated-request": 6
+  },
+  "scope": "Ordered alternatives, prompts and labels remain local under the original data terms. Rebuild from the pinned source files. No protected evaluation question or grader is supplied to the verifier. The public preference training pool and verified training examples have prior backbone exposure."
+}
