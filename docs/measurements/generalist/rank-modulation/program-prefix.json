@@ -1,0 +1,961 @@
+{
+  "design": "9572f3427690eac9de1cbc3239526b0efa297edbb8f93342251351edbe01d019",
+  "implementation": "b583ccb7352fbf114664d21579f882c77f2bfea9d321b11d399947afc85ebca8",
+  "arms": {
+    "base": {
+      "inputs": {
+        "data/generalist/calculator-exhibits.json": "abb89b9edc0d4ab4a6e45abfd21f589c41378b98393f5dd6f2311c5ce41ba90b",
+        "docs/measurements/generalist/calculator-learning/exhibits/base.json": "31b22f59d4a3adef7c9678021258af80089d71e623cfc7e8a840ae67b444d3c7",
+        "data/generalist/calculator-tatqa.json": "836d86cbcb9968cd0d1b6b0e1407ff335e63dfaaec1d73e2aeafae2b1b25de00",
+        "docs/measurements/generalist/calculator-learning/calculator-tatqa/base.json": "8b27b4230d8a543e05a357ed560489f6b27e72d21e15faf4cb315a9a1e6edd75"
+      },
+      "panels": {
+        "exhibits": {
+          "requests": {
+            "requests": 256,
+            "executed": 0,
+            "final": 0,
+            "rule": 0,
+            "oracle": 0,
+            "rule_rescues": 0,
+            "rule_spoils": 0,
+            "rule_unchanged_wrong": 256,
+            "emitted_intermediate_correct_after_wrong_final": 0,
+            "rule_changed_step": 0,
+            "rule_cpu_nanoseconds": 0
+          },
+          "sources": {
+            "final": 0,
+            "rule": 0,
+            "oracle": 0
+          },
+          "rule_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 64,
+            "both_correct": 0
+          },
+          "oracle_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 64,
+            "both_correct": 0
+          },
+          "changed_sources": {}
+        },
+        "calculator-tatqa": {
+          "requests": {
+            "requests": 208,
+            "executed": 0,
+            "final": 0,
+            "rule": 0,
+            "oracle": 0,
+            "rule_rescues": 0,
+            "rule_spoils": 0,
+            "rule_unchanged_wrong": 208,
+            "emitted_intermediate_correct_after_wrong_final": 0,
+            "rule_changed_step": 0,
+            "rule_cpu_nanoseconds": 0
+          },
+          "sources": {
+            "final": 0,
+            "rule": 0,
+            "oracle": 0
+          },
+          "rule_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 52,
+            "both_correct": 0
+          },
+          "oracle_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 52,
+            "both_correct": 0
+          },
+          "changed_sources": {}
+        },
+        "all": {
+          "requests": {
+            "requests": 464,
+            "executed": 0,
+            "final": 0,
+            "rule": 0,
+            "oracle": 0,
+            "rule_rescues": 0,
+            "rule_spoils": 0,
+            "rule_unchanged_wrong": 464,
+            "emitted_intermediate_correct_after_wrong_final": 0,
+            "rule_changed_step": 0,
+            "rule_cpu_nanoseconds": 0
+          },
+          "sources": {
+            "final": 0,
+            "rule": 0,
+            "oracle": 0
+          },
+          "rule_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 116,
+            "both_correct": 0
+          },
+          "oracle_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 116,
+            "both_correct": 0
+          },
+          "changed_sources": {}
+        }
+      },
+      "interventions": {}
+    },
+    "base-q8": {
+      "inputs": {
+        "data/generalist/calculator-exhibits.json": "abb89b9edc0d4ab4a6e45abfd21f589c41378b98393f5dd6f2311c5ce41ba90b",
+        "docs/measurements/generalist/calculator-learning/exhibits/base-q8.json": "82002c0f052fa0e7054a9ef51454c6d285bf5b072dec852a983524eaffaa210d",
+        "data/generalist/calculator-tatqa.json": "836d86cbcb9968cd0d1b6b0e1407ff335e63dfaaec1d73e2aeafae2b1b25de00",
+        "docs/measurements/generalist/calculator-learning/calculator-tatqa/base-q8.json": "b8c8daa712c7cd89af73703945ce1d0c7b46d860523e1bbce7ea056ebee6600e"
+      },
+      "panels": {
+        "exhibits": {
+          "requests": {
+            "requests": 256,
+            "executed": 0,
+            "final": 2,
+            "rule": 2,
+            "oracle": 2,
+            "rule_rescues": 0,
+            "rule_spoils": 0,
+            "rule_unchanged_wrong": 254,
+            "emitted_intermediate_correct_after_wrong_final": 0,
+            "rule_changed_step": 0,
+            "rule_cpu_nanoseconds": 0
+          },
+          "sources": {
+            "final": 0,
+            "rule": 0,
+            "oracle": 0
+          },
+          "rule_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 64,
+            "both_correct": 0
+          },
+          "oracle_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 64,
+            "both_correct": 0
+          },
+          "changed_sources": {}
+        },
+        "calculator-tatqa": {
+          "requests": {
+            "requests": 208,
+            "executed": 0,
+            "final": 0,
+            "rule": 0,
+            "oracle": 0,
+            "rule_rescues": 0,
+            "rule_spoils": 0,
+            "rule_unchanged_wrong": 208,
+            "emitted_intermediate_correct_after_wrong_final": 0,
+            "rule_changed_step": 0,
+            "rule_cpu_nanoseconds": 0
+          },
+          "sources": {
+            "final": 0,
+            "rule": 0,
+            "oracle": 0
+          },
+          "rule_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 52,
+            "both_correct": 0
+          },
+          "oracle_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 52,
+            "both_correct": 0
+          },
+          "changed_sources": {}
+        },
+        "all": {
+          "requests": {
+            "requests": 464,
+            "executed": 0,
+            "final": 2,
+            "rule": 2,
+            "oracle": 2,
+            "rule_rescues": 0,
+            "rule_spoils": 0,
+            "rule_unchanged_wrong": 462,
+            "emitted_intermediate_correct_after_wrong_final": 0,
+            "rule_changed_step": 0,
+            "rule_cpu_nanoseconds": 0
+          },
+          "sources": {
+            "final": 0,
+            "rule": 0,
+            "oracle": 0
+          },
+          "rule_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 116,
+            "both_correct": 0
+          },
+          "oracle_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 116,
+            "both_correct": 0
+          },
+          "changed_sources": {}
+        }
+      },
+      "interventions": {}
+    },
+    "anchor-positive-12031-1024-q8": {
+      "inputs": {
+        "data/generalist/calculator-exhibits.json": "abb89b9edc0d4ab4a6e45abfd21f589c41378b98393f5dd6f2311c5ce41ba90b",
+        "docs/measurements/generalist/calculator-learning/exhibits/anchor-positive-12031-1024-q8.json": "c36d0dd614a656265a2df63bbf07b0421c612a5326cfdf88c660cb1598a3cab1",
+        "data/generalist/calculator-tatqa.json": "836d86cbcb9968cd0d1b6b0e1407ff335e63dfaaec1d73e2aeafae2b1b25de00",
+        "docs/measurements/generalist/calculator-learning/calculator-tatqa/anchor-positive-12031-1024-q8.json": "27c68eefaf9c2a153789f49d2cf3fa8e1b9e5017e8f14f17a94373db10931af3"
+      },
+      "panels": {
+        "exhibits": {
+          "requests": {
+            "requests": 256,
+            "executed": 128,
+            "final": 214,
+            "rule": 214,
+            "oracle": 214,
+            "rule_rescues": 0,
+            "rule_spoils": 0,
+            "rule_unchanged_wrong": 42,
+            "emitted_intermediate_correct_after_wrong_final": 0,
+            "rule_changed_step": 0,
+            "rule_cpu_nanoseconds": 403199
+          },
+          "sources": {
+            "final": 46,
+            "rule": 46,
+            "oracle": 46
+          },
+          "rule_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 18,
+            "both_correct": 46
+          },
+          "oracle_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 18,
+            "both_correct": 46
+          },
+          "changed_sources": {}
+        },
+        "calculator-tatqa": {
+          "requests": {
+            "requests": 208,
+            "executed": 94,
+            "final": 150,
+            "rule": 150,
+            "oracle": 150,
+            "rule_rescues": 0,
+            "rule_spoils": 0,
+            "rule_unchanged_wrong": 58,
+            "emitted_intermediate_correct_after_wrong_final": 0,
+            "rule_changed_step": 0,
+            "rule_cpu_nanoseconds": 116246
+          },
+          "sources": {
+            "final": 27,
+            "rule": 27,
+            "oracle": 27
+          },
+          "rule_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 25,
+            "both_correct": 27
+          },
+          "oracle_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 25,
+            "both_correct": 27
+          },
+          "changed_sources": {}
+        },
+        "all": {
+          "requests": {
+            "requests": 464,
+            "executed": 222,
+            "final": 364,
+            "rule": 364,
+            "oracle": 364,
+            "rule_rescues": 0,
+            "rule_spoils": 0,
+            "rule_unchanged_wrong": 100,
+            "emitted_intermediate_correct_after_wrong_final": 0,
+            "rule_changed_step": 0,
+            "rule_cpu_nanoseconds": 519445
+          },
+          "sources": {
+            "final": 73,
+            "rule": 73,
+            "oracle": 73
+          },
+          "rule_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 43,
+            "both_correct": 73
+          },
+          "oracle_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 43,
+            "both_correct": 73
+          },
+          "changed_sources": {}
+        }
+      },
+      "interventions": {}
+    },
+    "modulation-static-119419-6144-q8": {
+      "inputs": {
+        "data/generalist/calculator-exhibits.json": "abb89b9edc0d4ab4a6e45abfd21f589c41378b98393f5dd6f2311c5ce41ba90b",
+        "docs/measurements/generalist/calculator-learning/exhibits/modulation-static-119419-6144-q8.json": "8485fcf627edaae6c2c52ec8dc52dc54ef830c64a5704d27ce96def2027b4ebc",
+        "data/generalist/calculator-tatqa.json": "836d86cbcb9968cd0d1b6b0e1407ff335e63dfaaec1d73e2aeafae2b1b25de00",
+        "docs/measurements/generalist/calculator-learning/calculator-tatqa/modulation-static-119419-6144-q8.json": "081ea879be5a3018c006f418355d0187397af3efb87450e9eb769e1fef3023f9"
+      },
+      "panels": {
+        "exhibits": {
+          "requests": {
+            "requests": 256,
+            "executed": 125,
+            "final": 206,
+            "rule": 208,
+            "oracle": 209,
+            "rule_rescues": 2,
+            "rule_spoils": 0,
+            "rule_unchanged_wrong": 48,
+            "emitted_intermediate_correct_after_wrong_final": 3,
+            "rule_changed_step": 2,
+            "rule_cpu_nanoseconds": 593953
+          },
+          "sources": {
+            "final": 38,
+            "rule": 39,
+            "oracle": 39
+          },
+          "rule_vs_final": {
+            "gain": 0.015625,
+            "interval": [
+              0.0,
+              0.046875
+            ],
+            "rescues": 1,
+            "spoils": 0,
+            "both_wrong": 25,
+            "both_correct": 38
+          },
+          "oracle_vs_final": {
+            "gain": 0.015625,
+            "interval": [
+              0.0,
+              0.046875
+            ],
+            "rescues": 1,
+            "spoils": 0,
+            "both_wrong": 25,
+            "both_correct": 38
+          },
+          "changed_sources": {
+            "exhibits/MAA": {
+              "final": false,
+              "rule": true,
+              "oracle": true
+            }
+          }
+        },
+        "calculator-tatqa": {
+          "requests": {
+            "requests": 208,
+            "executed": 82,
+            "final": 139,
+            "rule": 139,
+            "oracle": 139,
+            "rule_rescues": 0,
+            "rule_spoils": 0,
+            "rule_unchanged_wrong": 69,
+            "emitted_intermediate_correct_after_wrong_final": 0,
+            "rule_changed_step": 0,
+            "rule_cpu_nanoseconds": 131164
+          },
+          "sources": {
+            "final": 24,
+            "rule": 24,
+            "oracle": 24
+          },
+          "rule_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 28,
+            "both_correct": 24
+          },
+          "oracle_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 28,
+            "both_correct": 24
+          },
+          "changed_sources": {}
+        },
+        "all": {
+          "requests": {
+            "requests": 464,
+            "executed": 207,
+            "final": 345,
+            "rule": 347,
+            "oracle": 348,
+            "rule_rescues": 2,
+            "rule_spoils": 0,
+            "rule_unchanged_wrong": 117,
+            "emitted_intermediate_correct_after_wrong_final": 3,
+            "rule_changed_step": 2,
+            "rule_cpu_nanoseconds": 725117
+          },
+          "sources": {
+            "final": 62,
+            "rule": 63,
+            "oracle": 63
+          },
+          "rule_vs_final": {
+            "gain": 0.008620689655172414,
+            "interval": [
+              0.0,
+              0.02586206896551724
+            ],
+            "rescues": 1,
+            "spoils": 0,
+            "both_wrong": 53,
+            "both_correct": 62
+          },
+          "oracle_vs_final": {
+            "gain": 0.008620689655172414,
+            "interval": [
+              0.0,
+              0.02586206896551724
+            ],
+            "rescues": 1,
+            "spoils": 0,
+            "both_wrong": 53,
+            "both_correct": 62
+          },
+          "changed_sources": {
+            "exhibits/MAA": {
+              "final": false,
+              "rule": true,
+              "oracle": true
+            }
+          }
+        }
+      },
+      "interventions": {
+        "MAA/2017/page_18.pdf-1/0/0": {
+          "final": false,
+          "rule": true,
+          "oracle": true,
+          "executed": 1,
+          "steps": 2,
+          "selected_step": 1,
+          "correct_steps": [
+            1
+          ],
+          "cpu_ns": 43959,
+          "question": "How many units were acquired in the two Nashville communities during 2017 in total? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "program": [
+            "(320) + (279)",
+            "(r1) / (10000)"
+          ],
+          "values": [
+            "599",
+            "599/10000"
+          ],
+          "final_value": "0.0599",
+          "selected": "599",
+          "gold": "599"
+        },
+        "MAA/2017/page_18.pdf-1/1/0": {
+          "final": false,
+          "rule": true,
+          "oracle": true,
+          "executed": 1,
+          "steps": 2,
+          "selected_step": 1,
+          "correct_steps": [
+            1
+          ],
+          "cpu_ns": 26542,
+          "question": "How many units were acquired in the two Nashville communities during 2017 in total? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "program": [
+            "(362) + (279)",
+            "(r1) / (10000)"
+          ],
+          "values": [
+            "641",
+            "641/10000"
+          ],
+          "final_value": "0.0641",
+          "selected": "641",
+          "gold": "641"
+        },
+        "EL/2014/page_70.pdf-2/0/0": {
+          "final": false,
+          "rule": false,
+          "oracle": true,
+          "executed": 1,
+          "steps": 2,
+          "selected_step": 2,
+          "correct_steps": [
+            1
+          ],
+          "cpu_ns": 5250,
+          "question": "what is the variation observed in the low and average foreign exchange contracts , in millions of dollars? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "program": [
+            "(18.9) - (7.4)",
+            "(r1) / (2)"
+          ],
+          "values": [
+            "23/2",
+            "23/4"
+          ],
+          "final_value": "5.75",
+          "selected": "5.75",
+          "gold": "11.5"
+        }
+      }
+    },
+    "modulation-conditional-119419-6144-q8": {
+      "inputs": {
+        "data/generalist/calculator-exhibits.json": "abb89b9edc0d4ab4a6e45abfd21f589c41378b98393f5dd6f2311c5ce41ba90b",
+        "docs/measurements/generalist/calculator-learning/exhibits/modulation-conditional-119419-6144-q8.json": "06ad2db5bf63d88adbc7268aa24c15dd69191b69fa58b72b013625a807754303",
+        "data/generalist/calculator-tatqa.json": "836d86cbcb9968cd0d1b6b0e1407ff335e63dfaaec1d73e2aeafae2b1b25de00",
+        "docs/measurements/generalist/calculator-learning/calculator-tatqa/modulation-conditional-119419-6144-q8.json": "22976ecbda5a0704528fa9f80807500a50409e9084a3bbdef46b5102d161c4b1"
+      },
+      "panels": {
+        "exhibits": {
+          "requests": {
+            "requests": 256,
+            "executed": 125,
+            "final": 204,
+            "rule": 206,
+            "oracle": 209,
+            "rule_rescues": 2,
+            "rule_spoils": 0,
+            "rule_unchanged_wrong": 50,
+            "emitted_intermediate_correct_after_wrong_final": 5,
+            "rule_changed_step": 2,
+            "rule_cpu_nanoseconds": 520711
+          },
+          "sources": {
+            "final": 39,
+            "rule": 40,
+            "oracle": 42
+          },
+          "rule_vs_final": {
+            "gain": 0.015625,
+            "interval": [
+              0.0,
+              0.046875
+            ],
+            "rescues": 1,
+            "spoils": 0,
+            "both_wrong": 24,
+            "both_correct": 39
+          },
+          "oracle_vs_final": {
+            "gain": 0.046875,
+            "interval": [
+              0.0,
+              0.109375
+            ],
+            "rescues": 3,
+            "spoils": 0,
+            "both_wrong": 22,
+            "both_correct": 39
+          },
+          "changed_sources": {
+            "exhibits/MAA": {
+              "final": false,
+              "rule": true,
+              "oracle": true
+            },
+            "exhibits/MRO": {
+              "final": false,
+              "rule": false,
+              "oracle": true
+            },
+            "exhibits/ORLY": {
+              "final": false,
+              "rule": false,
+              "oracle": true
+            }
+          }
+        },
+        "calculator-tatqa": {
+          "requests": {
+            "requests": 208,
+            "executed": 75,
+            "final": 136,
+            "rule": 136,
+            "oracle": 136,
+            "rule_rescues": 0,
+            "rule_spoils": 0,
+            "rule_unchanged_wrong": 72,
+            "emitted_intermediate_correct_after_wrong_final": 0,
+            "rule_changed_step": 0,
+            "rule_cpu_nanoseconds": 123291
+          },
+          "sources": {
+            "final": 22,
+            "rule": 22,
+            "oracle": 22
+          },
+          "rule_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 30,
+            "both_correct": 22
+          },
+          "oracle_vs_final": {
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "rescues": 0,
+            "spoils": 0,
+            "both_wrong": 30,
+            "both_correct": 22
+          },
+          "changed_sources": {}
+        },
+        "all": {
+          "requests": {
+            "requests": 464,
+            "executed": 200,
+            "final": 340,
+            "rule": 342,
+            "oracle": 345,
+            "rule_rescues": 2,
+            "rule_spoils": 0,
+            "rule_unchanged_wrong": 122,
+            "emitted_intermediate_correct_after_wrong_final": 5,
+            "rule_changed_step": 2,
+            "rule_cpu_nanoseconds": 644002
+          },
+          "sources": {
+            "final": 61,
+            "rule": 62,
+            "oracle": 64
+          },
+          "rule_vs_final": {
+            "gain": 0.008620689655172414,
+            "interval": [
+              0.0,
+              0.02586206896551724
+            ],
+            "rescues": 1,
+            "spoils": 0,
+            "both_wrong": 54,
+            "both_correct": 61
+          },
+          "oracle_vs_final": {
+            "gain": 0.02586206896551724,
+            "interval": [
+              0.0,
+              0.0603448275862069
+            ],
+            "rescues": 3,
+            "spoils": 0,
+            "both_wrong": 52,
+            "both_correct": 61
+          },
+          "changed_sources": {
+            "exhibits/MAA": {
+              "final": false,
+              "rule": true,
+              "oracle": true
+            },
+            "exhibits/MRO": {
+              "final": false,
+              "rule": false,
+              "oracle": true
+            },
+            "exhibits/ORLY": {
+              "final": false,
+              "rule": false,
+              "oracle": true
+            }
+          }
+        }
+      },
+      "interventions": {
+        "MAA/2017/page_18.pdf-1/0/0": {
+          "final": false,
+          "rule": true,
+          "oracle": true,
+          "executed": 1,
+          "steps": 2,
+          "selected_step": 1,
+          "correct_steps": [
+            1
+          ],
+          "cpu_ns": 38750,
+          "question": "How many units were acquired in the two Nashville communities during 2017 in total? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "program": [
+            "(320) + (279)",
+            "(r1) / (10000)"
+          ],
+          "values": [
+            "599",
+            "599/10000"
+          ],
+          "final_value": "0.0599",
+          "selected": "599",
+          "gold": "599"
+        },
+        "MAA/2017/page_18.pdf-1/1/0": {
+          "final": false,
+          "rule": true,
+          "oracle": true,
+          "executed": 1,
+          "steps": 2,
+          "selected_step": 1,
+          "correct_steps": [
+            1
+          ],
+          "cpu_ns": 22292,
+          "question": "How many units were acquired in the two Nashville communities during 2017 in total? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "program": [
+            "(362) + (279)",
+            "(r1) / (10000)"
+          ],
+          "values": [
+            "641",
+            "641/10000"
+          ],
+          "final_value": "0.0641",
+          "selected": "641",
+          "gold": "641"
+        },
+        "MRO/2012/page_41.pdf-2/0/0": {
+          "final": false,
+          "rule": false,
+          "oracle": true,
+          "executed": 1,
+          "steps": 2,
+          "selected_step": 2,
+          "correct_steps": [
+            1
+          ],
+          "cpu_ns": 3083,
+          "question": "what were total segment revenues for 2012 and 2011 in millions? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "program": [
+            "(15636) + (14710)",
+            "(r1) + (2014)"
+          ],
+          "values": [
+            "30346",
+            "32360"
+          ],
+          "final_value": "32360",
+          "selected": "32360",
+          "gold": "30346"
+        },
+        "ORLY/2017/page_30.pdf-4/0/0": {
+          "final": false,
+          "rule": false,
+          "oracle": true,
+          "executed": 1,
+          "steps": 6,
+          "selected_step": 6,
+          "correct_steps": [
+            5
+          ],
+          "cpu_ns": 14875,
+          "question": "what was the difference in the five year total return for o 2019reilly automotive inc . vs the s&p 500 retail index? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "program": [
+            "(144) - (100)",
+            "(215) - (130)",
+            "(283) - (144)",
+            "(311) - (157)",
+            "(269) - (265)",
+            "(r1) - (r2)"
+          ],
+          "values": [
+            "44",
+            "85",
+            "139",
+            "154",
+            "4",
+            "-41"
+          ],
+          "final_value": "-41",
+          "selected": "-41",
+          "gold": "4"
+        },
+        "ORLY/2017/page_30.pdf-4/1/0": {
+          "final": false,
+          "rule": false,
+          "oracle": true,
+          "executed": 1,
+          "steps": 6,
+          "selected_step": 6,
+          "correct_steps": [
+            5
+          ],
+          "cpu_ns": 14334,
+          "question": "what was the difference in the five year total return for o 2019reilly automotive inc . vs the s&p 500 retail index? Give the numerical answer in the units requested. Give at least four decimal places for a non-integer result.",
+          "program": [
+            "(144) - (100)",
+            "(215) - (130)",
+            "(283) - (144)",
+            "(311) - (157)",
+            "(304) - (265)",
+            "(r1) - (r2)"
+          ],
+          "values": [
+            "44",
+            "85",
+            "139",
+            "154",
+            "39",
+            "-41"
+          ],
+          "final_value": "-41",
+          "selected": "-41",
+          "gold": "39"
+        }
+      }
+    }
+  },
+  "scope": "Paired CPU replay on open data. The public rule and oracle reuse the original decode and executed calculator values. Timing covers only return selection and formatting on valid actions. The MAA example informed the rule. Bootstrap intervals resample sources, conditioned on these training orders."
+}
