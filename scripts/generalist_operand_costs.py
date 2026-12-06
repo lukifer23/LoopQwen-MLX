@@ -30,8 +30,8 @@ def raw(split, protocol, arm):
     }
 
 
-def account():
-    receipts = [read(p) for p in sorted((FOLDER / "charges").glob("*.json"))]
+def worker_costs(folder):
+    receipts = [read(p) for p in sorted((folder / "charges").glob("*.json"))]
     if not receipts or any(r["status"] == "running" for r in receipts):
         raise ValueError("Workers still active")
     stages = Counter()
@@ -48,6 +48,30 @@ def account():
                     for k, n in r["final_process_disk_io"].items()
                 }
             )
+    return {
+        "stages_seconds": stages,
+        "additional_within_eval_seconds": subgroups,
+        "jobs": receipts,
+        "process_disk_io_delta_bytes": disk,
+        "peak_mlx_bytes": max(
+            v["peak"]
+            for r in receipts
+            for v in (r.get("last", {}), r.get("final", {}))
+            if "peak" in v
+        ),
+        "max_initial_to_final_swap_growth": max(
+            [0]
+            + [
+                r["final"]["swap"] - r["initial"]["swap"]
+                for r in receipts
+                if "final" in r
+            ]
+        ),
+    }
+
+
+def account():
+    ledger = worker_costs(FOLDER)
     core = {}
     for a in ARMS:
         core[a] = {
@@ -79,10 +103,7 @@ def account():
     result = read(FOLDER / "result.json")
     private = sum(result["arms"][a]["storage"]["apfs_private"] for a in ARMS)
     costs = {
-        "stages_seconds": stages,
-        "additional_within_eval_seconds": subgroups,
-        "jobs": receipts,
-        "process_disk_io_delta_bytes": disk,
+        **ledger,
         "new_native_generations": counted,
         "core": core,
         "calendar": calendar,
@@ -94,25 +115,11 @@ def account():
         "training_updates": sum(
             result["arms"][a]["training"]["sums"]["updates"] for a in ARMS
         ),
-        "peak_mlx_bytes": max(
-            v["peak"]
-            for r in receipts
-            for v in (r.get("last", {}), r.get("final", {}))
-            if "peak" in v
-        ),
-        "max_initial_to_final_swap_growth": max(
-            [0]
-            + [
-                r["final"]["swap"] - r["initial"]["swap"]
-                for r in receipts
-                if "final" in r
-            ]
-        ),
         "core_report": digest(FOLDER / "result.json"),
         "scope": "New native generations exclude historical controls, calculator re-scoring, execution-only systems, likelihood inputs and forced-prefix probes. A cap still counts as one attempted native reply. Retained private fit files are the four deltas and their last two optimizer generations. Device peak is MLX allocation. System-wide swap growth is observed at worker boundaries.",
     }
     save(FOLDER / "costs.json", costs)
-    print(stages, counted, private, flush=True)
+    print(ledger["stages_seconds"], counted, private, flush=True)
 
 
 if __name__ == "__main__":
