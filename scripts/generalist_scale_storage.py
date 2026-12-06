@@ -1,5 +1,6 @@
 """Count the scaled study's retained files, hard links, APFS blocks and private extents."""
 
+import argparse
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -11,15 +12,35 @@ from scripts.generalist_service_scale_data import TRAIN
 from scripts.generalist_service_scale_fit import ARMS, FOLDER
 
 
-def measure():
-    result = FOLDER / "retained-storage.json"
+def measure(modulation=False):
+    arms, folder = ARMS, FOLDER
+    allowance = int(0.9 * 2**30)
+    material = (
+        TRAIN,
+        DATA / "remaining-linked-school.json",
+        DATA / "clearance-return.json",
+    )
+    patterns = (
+        "*service-scale*",
+        "scale-writing.*",
+        "clearance-return.*",
+        "long-service-portfolio.*",
+    )
+    if modulation:
+        from scripts.generalist_modulation_fit import ARMS as MODULATED
+        from scripts.generalist_modulation_fit import DEST
+
+        arms, folder, allowance = MODULATED, DEST, 128 * 2**20
+        material = ()
+        patterns = ("rank-modulation.*", "modulation-writing.*")
+    result = folder / "retained-storage.json"
     paths = {}
 
     def add(p, category):
         if p != result and p.is_file() and not p.is_symlink():
             paths.setdefault(p, category)
 
-    for a in ARMS:
+    for a in arms:
         tag = a.removesuffix("-q8")
         manifest = OUT / "storage" / (tag + ".json")
         for r in read(manifest)["files"]:
@@ -30,16 +51,20 @@ def measure():
                 )
             add(p, "released parameters and optimizer files")
     for root, category in (
-        (FOLDER, "study measurements"),
-        (Path("outputs/generalist-service-scale"), "worker logs"),
+        (folder, "study measurements"),
+        (Path("outputs") / ("generalist-" + folder.name), "worker logs"),
     ):
         for p in root.rglob("*"):
             add(p, category)
     for root in (OUT, DATA):
         for p in root.rglob("*"):
+            if {"service-retry", "service-precision", "service-verifier"}.intersection(
+                p.parts
+            ):
+                continue
             if not p.is_file() or not (
-                any(a.removesuffix("-q8") in str(p) for a in ARMS)
-                or "clearance-return" in p.parts
+                any(a.removesuffix("-q8") in str(p) for a in arms)
+                or (not modulation and "clearance-return" in p.parts)
             ):
                 continue
             if "generation" in p.parts:
@@ -51,21 +76,12 @@ def measure():
             else:
                 category = "derived scoring and calibration files"
             add(p, category)
-    for p in (
-        TRAIN,
-        DATA / "remaining-linked-school.json",
-        DATA / "clearance-return.json",
-    ):
+    for p in material:
         add(p, "training and intervention material")
-    for pattern in (
-        "*service-scale*",
-        "scale-writing.*",
-        "clearance-return.*",
-        "long-service-portfolio.*",
-    ):
+    for pattern in patterns:
         for p in ROOT.glob(pattern):
             add(p, "registrations and writing review")
-    add(Path("paper/generalist/service-scale.pdf"), "manuscript figure")
+    add(Path("paper/generalist") / (folder.name + ".pdf"), "manuscript figure")
     groups = defaultdict(Counter)
     seen = set()
     manifest = []
@@ -92,15 +108,17 @@ def measure():
     save(
         result,
         {
-            "registered_active_allowance": int(0.9 * 2**30),
+            "registered_active_allowance": allowance,
             "categories": groups,
             "total": total,
             "path_and_digest_hash": ranked(manifest),
-            "scope": "Live four releases and eight optimizer generations, scaled training material, worker logs, model outputs, scores, historical frontier recalculations, registrations and the scaled figure. Hard-linked inodes count once. Allocated file blocks can include shared extents multiple times. APFS private file bytes omit extents shared between files. The Git database, pre-existing upstream corpora, Base and training ancestors, store index, and separate checker and precision studies are outside this inventory. System-wide free-volume changes also include other processes.",
+            "scope": "Live releases and optimizer generations, newly generated material, worker logs, model outputs, scoring, registrations and study figures. Hard-linked inodes count once. Allocated file blocks can include shared extents multiple times. APFS private file bytes omit shared extents. Git, pre-existing training data, Base, ancestors, the shared store index and separate checker and precision studies are outside this incremental inventory.",
         },
     )
     print(total, flush=True)
 
 
 if __name__ == "__main__":
-    measure()
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--modulation", action="store_true")
+    measure(**vars(cli.parse_args()))
