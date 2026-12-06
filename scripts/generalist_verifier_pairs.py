@@ -414,6 +414,8 @@ def rebuild():
     files = [
         Path("loopqwen"),
         Path("scripts"),
+        Path("experiments"),
+        Path("research/experiments"),
         ROOT,
         OUT / "seed-proposals.json",
         STRONG / "result.json",
