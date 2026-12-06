@@ -1,0 +1,184 @@
+{
+  "identity": {
+    "registration": "d61044e6eb4ab1fa7f9c5aae027524bc2339eea386387c5c9f9c16bb32a6d136",
+    "original_sha256": "3b70f878b6785dd32ec482f881690df554afbfed6640c838d4ab03495f372096",
+    "model": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "sample_sha256": "0d69d4f0b474707f25195ce174df32276451a4f01e327a78c5ddbc4cced91997"
+  },
+  "rows": [
+    {
+      "id": "commonsense/winogrande-540",
+      "first": {
+        "answer": "The correct answer is A. Michael.\n\nThe sentence explains why the bagel shop is closer to Michael than Joel. The reason must be that Michael lived in a different area, which would make him closer. If Joel lived in a different area, it would contradict the statement that the shop is closer to Michael. Therefore, Michael is the logical choice."
+      },
+      "second": {
+        "answer": "The sentence states that Michael was closer to the bagel shop than Joel. The reason provided is that Michael lived in a different area of town, which implies that his different location caused him to be closer. Joel lived in the same area, so he would not be closer. Therefore, the blank should be filled with \"Michael.\"\n\nAnswer: A"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": -0.125,
+      "swapped_b_minus_a": -0.125,
+      "log_odds_for_retry": 0.0,
+      "comparison_tokens": [
+        265,
+        265
+      ],
+      "first_delivery_seconds": 2.9708011425100267e-05,
+      "second_delivery_seconds": 3.6669953260570765e-06,
+      "selection_seconds": 0.2049983750039246
+    },
+    {
+      "id": "grade-school-math/0592488e42ecc9b06952f4a66c6908045b5eaa797f11181321a2f0a53e5339a3",
+      "first": {
+        "answer": "Peter has 16 chocolate bars per box, Martha has 8 per box. Therefore, Peter has 8 more chocolate bars in each box than Martha.\n\n\\boxed{8}"
+      },
+      "second": {
+        "answer": "The number of chocolate bars per box is found by dividing the total by the number of boxes.\n\nFor Peter: \\(x = \\frac{64}{4} = 16\\).\n\nFor Martha: \\(x = \\frac{56}{7} = 8\\).\n\nPeter has \\(16 - 8 = 8\\) more chocolate bars per box than Martha.\n\n\\boxed{8}"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": -0.125,
+      "swapped_b_minus_a": -0.25,
+      "log_odds_for_retry": 0.0625,
+      "comparison_tokens": [
+        274,
+        274
+      ],
+      "first_delivery_seconds": 1.1333002476021647e-05,
+      "second_delivery_seconds": 4.375004209578037e-06,
+      "selection_seconds": 0.2055259170010686
+    },
+    {
+      "id": "instruction-following/2739",
+      "first": {
+        "answer": ""
+      },
+      "second": {
+        "answer": ""
+      },
+      "ready": [
+        false,
+        false
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 1.2375006917864084e-05,
+      "second_delivery_seconds": 1.7080019460991025e-06,
+      "selection_seconds": 3.8541998947039247e-05
+    },
+    {
+      "id": "science/arc_challenge-30",
+      "first": {
+        "answer": "The fossils are in different rock layers, indicating they were formed in distinct geological periods. Observing them alone allows students to infer that the organisms lived in different environments at different times, as each rock layer represents a specific geological setting.\n\n\u2705 D. the type of environment in which the organisms lived"
+      },
+      "second": {
+        "answer": ""
+      },
+      "ready": [
+        true,
+        false
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "completion",
+      "first_delivery_seconds": 6.499991286545992e-06,
+      "second_delivery_seconds": 2.2080057533457875e-06,
+      "selection_seconds": 4.774999979417771e-05
+    },
+    {
+      "id": "commonsense/winogrande-656",
+      "first": {
+        "answer": "The correct answer is A. Joel.\n\nThe blank requires a relative pronoun that refers to Joel, as the relative clause \"has never been to Latin America\" modifies Joel. Joel is the subject of the relative clause, so \"Joel\" functions as the subject pronoun. Using \"Dennis\" would incorrectly attribute the action to Dennis, which is not the intended subject."
+      },
+      "second": {
+        "answer": ""
+      },
+      "ready": [
+        true,
+        false
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "completion",
+      "first_delivery_seconds": 2.91600008495152e-06,
+      "second_delivery_seconds": 1.0840012691915035e-06,
+      "selection_seconds": 3.433300298638642e-05
+    },
+    {
+      "id": "deduction/9ce49dcddad94661a603480f2d4cd60b20c2afffba45f184b844244d04ac6d5b",
+      "first": {
+        "answer": "The claim is true. Given that machine translation is a natural language processing task and its output is a text sequence, the conditional premise (if output is a text sequence, then it is a language generation task) directly applies, making the claim true."
+      },
+      "second": {
+        "answer": "The claim is true. Given the premises, machine translation is a natural language processing task, and its output is a text sequence. By the conditional statement that any natural language processing task with a text sequence output is a language generation task, machine translation must be a language generation task.\n\nTherefore, the claim \"Machine translation is a language generation task\" is true."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.125,
+      "swapped_b_minus_a": 0.125,
+      "log_odds_for_retry": 0.0,
+      "comparison_tokens": [
+        289,
+        289
+      ],
+      "first_delivery_seconds": 7.166003342717886e-06,
+      "second_delivery_seconds": 2.0000006770715117e-06,
+      "selection_seconds": 0.21239820899791084
+    },
+    {
+      "id": "financial-reports/AES/2010/page_227.pdf-2",
+      "first": {
+        "answer": "The total recourse debt as of December 31, 2010, is $4,612 million. The maturity in 2015 is $500 million. The percentage of recourse debt that matures in 2015 is calculated as follows:\n\n\\[\n\\frac{500}{4,612} \\times 100\\% \\approx 10.85\\%"
+      },
+      "second": {
+        "answer": "As of December 31, 2010, the company's $4,612 million of recourse debt was due in 2015 for $500 million.\n\n**Calculation:**  \n(2015 maturity $500 million \u00f7 Total recourse debt $4,612 million) \u00d7 100%  \n= **10.84%**\n\n**Answer:** 10.84%"
+      },
+      "ready": [
+        false,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": true,
+      "reason": "completion",
+      "first_delivery_seconds": 0.00010299999848939478,
+      "second_delivery_seconds": 4.250003257766366e-06,
+      "selection_seconds": 0.00014074999489821494
+    },
+    {
+      "id": "deduction/5c5e8bae8ac5c471b230f03e62dddf9a63ba0c5c48fa078619b483e422761ca1",
+      "first": {
+        "answer": ""
+      },
+      "second": {
+        "answer": "The claim that Rock does not have wings is true based on the given premises.\n\n- Premise 7 states that if Rock is neither a fly nor a bird, then Rock neither flies nor breathes. This is a tautology, so it provides no additional information about rock's flight status.\n- From premise 6, \"If something can fly, then it has wings,\" we know that if rock could fly, then it would"
+      },
+      "ready": [
+        false,
+        false
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "neither",
+      "first_delivery_seconds": 3.2080133678391576e-06,
+      "second_delivery_seconds": 2.6669877115637064e-06,
+      "selection_seconds": 4.7250010538846254e-05
+    }
+  ],
+  "peak_mlx_bytes": 2601707228
+}

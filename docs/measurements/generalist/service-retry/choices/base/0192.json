@@ -1,0 +1,205 @@
+{
+  "identity": {
+    "registration": "d61044e6eb4ab1fa7f9c5aae027524bc2339eea386387c5c9f9c16bb32a6d136",
+    "original_sha256": "60351095517600c06147d984c5339cfd5f57a1550e8738f0de1382fe09fe493f",
+    "model": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "sample_sha256": "2204cccf7824ff75f917fabb5bed9ed26bf161fe8ac2052f0d42d9658dd7c7cb"
+  },
+  "rows": [
+    {
+      "id": "instruction-following/1012",
+      "first": {
+        "answer": "<<Subject>>: Request for Quitting\n\nDear [Boss's Name],\n\nI am writing to formally request my departure from my current position.\n\nThe request I need to repeat word for word is: \"I am writing to formally request my departure from my current position.\"\n\nMy answer is: I am resigning from my current position."
+      },
+      "second": {
+        "answer": "Subject: [Your Name]\n\nDear [Boss's Name],\n\n<<Your Name>>\n\nI am quitting.\n\nBest regards,\n\n<<Your Name>>"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.375,
+      "swapped_b_minus_a": 0.375,
+      "log_odds_for_retry": 0.0,
+      "comparison_tokens": [
+        267,
+        267
+      ],
+      "first_delivery_seconds": 3.8583006244152784e-05,
+      "second_delivery_seconds": 2.0419975044205785e-06,
+      "selection_seconds": 0.20503583300160244
+    },
+    {
+      "id": "financial-reports/JPM/2009/page_175.pdf-3",
+      "first": {
+        "answer": "The ratio of trading assets derivative receivables to trading liabilities derivative payables for 2008 is calculated as follows:\n\n- Trading assets derivative receivables: $121,417 million  \n- Trading liabilities derivative payables: $93,200 million  \n\nRatio = $121,417 / $93,200 \u2248 1.3028  \n\nRounded to two decimal places, the ratio is **1.30**."
+      },
+      "second": {
+        "answer": ""
+      },
+      "ready": [
+        true,
+        false
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "completion",
+      "first_delivery_seconds": 1.2249991414137185e-05,
+      "second_delivery_seconds": 1.7920101527124643e-06,
+      "selection_seconds": 4.31669905083254e-05
+    },
+    {
+      "id": "commonsense/winogrande-913",
+      "first": {
+        "answer": "B"
+      },
+      "second": {
+        "answer": "The correct answer is A. Monica.\n\nMonica enjoys vodka, which is a clear liquor, so Monica likes clear liquors. Felicia prefers whiskey, not clear liquors, making the statement inconsistent. Therefore, Monica fits logically in the blank."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.125,
+      "swapped_b_minus_a": 0.25,
+      "log_odds_for_retry": -0.0625,
+      "comparison_tokens": [
+        176,
+        176
+      ],
+      "first_delivery_seconds": 5.583991878665984e-06,
+      "second_delivery_seconds": 3.7080026231706142e-06,
+      "selection_seconds": 0.12867445799929556
+    },
+    {
+      "id": "science/arc_challenge-1004",
+      "first": {
+        "answer": "The man has the genotype RR, contributing an R allele to the zygote. The woman has the genotype rr, contributing an r allele. Therefore, the zygote will have the genotype Rr.\n\nAnswer: C"
+      },
+      "second": {
+        "answer": "C"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.375,
+      "swapped_b_minus_a": 0.0,
+      "log_odds_for_retry": 0.1875,
+      "comparison_tokens": [
+        220,
+        220
+      ],
+      "first_delivery_seconds": 1.1750002158805728e-05,
+      "second_delivery_seconds": 2.1669984562322497e-06,
+      "selection_seconds": 0.1733936249947874
+    },
+    {
+      "id": "story-comprehension/3e47sobeyqws69eyeqc9qv7fgb9civ",
+      "first": {
+        "answer": "The female star of the story is **Sarah Outen**."
+      },
+      "second": {
+        "answer": "The female star of this story is **Sarah Outen**.\n\nThe text identifies her as:\n*   The rescued woman.\n*   A solo rower on a round-the-world trip.\n*   A British woman whose boat was damaged by a tropical storm.\n\nShe is the focus of the rescue operation."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.0,
+      "swapped_b_minus_a": -0.25,
+      "log_odds_for_retry": 0.125,
+      "comparison_tokens": [
+        513,
+        513
+      ],
+      "first_delivery_seconds": 0.00011887498840223998,
+      "second_delivery_seconds": 4.250003257766366e-06,
+      "selection_seconds": 0.3610440830088919
+    },
+    {
+      "id": "deduction/b3f3215618047ab464f2cf94b1e16437797b605fc3384334c3c3e956e449e3d8",
+      "first": {
+        "answer": "The claim is false. Premise 5 states that the machine learning algorithm used for training requires labelled data, which is a characteristic of supervised learning. Premise 4 explicitly rules out reinforcement learning. Since unsupervised learning does not require labelled data, it cannot be used. Therefore, unsupervised learning is not used in the training of the state-of-the-art text summarization model."
+      },
+      "second": {
+        "answer": "False. The premises state that the text summarization model requires labelled data, which is a defining characteristic of supervised learning. Since reinforcement learning does not use labelled data and unsupervised learning also does not use labelled data, the model must be trained using supervised learning. Therefore, unsupervised learning is not used in this context."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.625,
+      "swapped_b_minus_a": 0.75,
+      "log_odds_for_retry": -0.0625,
+      "comparison_tokens": [
+        340,
+        340
+      ],
+      "first_delivery_seconds": 1.4625009498558939e-05,
+      "second_delivery_seconds": 2.082990249618888e-06,
+      "selection_seconds": 0.24211604200536385
+    },
+    {
+      "id": "grade-school-math/baead5908389ee6e7aea6394edd6449706cb5401c3d9e299e3e7f67770f5921a",
+      "first": {
+        "answer": "Let \\(G\\) be the number of candies George initially has, and \\(N\\) be the number of candies Nick initially has.\n\nFrom the first statement: \"Nick had twice as many candies as George,\" we have  \n\\[\nN = 2G.\n\\]\n\nFrom the second statement: \"Then George ate 5 candies,\" so after eating, George has \\(G - 5\\) candies.\n\nFrom the third statement: \"Now George has 3 candies left,\" so  \n\\[\nG - 5 = 3.\n\\]\n\nSolving for \\(G\\):  \n\\[\nG = 3 + 5 = 8.\n\\]\n\nSubstituting into the first equation:  \n\\[\nN = 2 \\times 8 = 16.\n\\]\n\nThus, Nick initially had 16 candies.\n\n\\boxed{16}"
+      },
+      "second": {
+        "answer": "Nick initially had twice as many candies as George. After George eats 5 candies, George has 3 left, so George's initial amount is 3 + 5 = 8. Therefore, Nick's initial amount is 2 \u00d7 8 = 16.\n\nThus, Nick has 16 candies."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": -0.125,
+      "swapped_b_minus_a": -0.25,
+      "log_odds_for_retry": 0.0625,
+      "comparison_tokens": [
+        385,
+        385
+      ],
+      "first_delivery_seconds": 0.00010666699381545186,
+      "second_delivery_seconds": 7.333001121878624e-06,
+      "selection_seconds": 0.27357150000170805
+    },
+    {
+      "id": "grade-school-math/d487832bf74128cab8084a0a0c89b1d690c669ad1cea0858fecec54898116d9c",
+      "first": {
+        "answer": "Josh runs a car shop and services 3 cars per day. He is open every day of the week except Sunday and Wednesday, so he is open on Monday, Tuesday, Thursday, Friday, Saturday, and Sunday. That's 6 days of operation.\n\nIn one week, he services 3 cars \u00d7 6 days = 18 cars.\n\nIn 2 weeks, he services 18 cars \u00d7 2 weeks = 36 cars.\n\nHe earns $4 per car, so his total earnings are 36 cars \u00d7 $4 = $144.\n\nWait, that doesn't match my earlier calculation. Let's recalculate carefully.\n\nActually, 3 cars per day \u00d7 6 days = 18 cars per week. 18 cars per week \u00d7 2 weeks = 36 cars. 36 cars \u00d7 $4 = $144.\n\nBut earlier I thought 18 cars per week, which is correct. So total earnings = $144.\n\nBut let's check the problem statement again: \"He is open every day of the week except Sunday and Wednesday.\" That means he is open on all days of the week, excluding Sunday and Wednesday. So he is open on Monday, Tuesday, Thursday, Friday, Saturday, and Sunday. That's 6 days. So yes.\n\nMaybe the problem intends that he is open every day of the week except Sunday and Wednesday, meaning he is open on all days, but maybe he is not open on some days? That would be unusual. Typically, \"every day of the week\" means all days. So I think the intended interpretation is that he is open on all days except Sunday and Wednesday.\n\nThus, answer: $144.\n\nBut wait, maybe there's a trick: \"He is open every day of the week except Sunday and Wednesday.\" Could it be that he is open on all days, but maybe he is not open on some days? That would be odd. So I'll go with $144.\n\nLet's see if there's any other interpretation: Sometimes \"every day of the week\" might mean all days, but maybe he is open on all days except Sunday and Wednesday, so he is open on 6 days. So 3 cars per day, 6 days = 18 cars per week. 2 weeks = 36 cars. $4 per car = $144.\n\nI'll answer: $144.\n\nBut let's double-check: 3 cars per day, 6 days per week = 18 cars per week. 2 weeks = 36 cars. 36 * 4 = 144.\n\nSo final answer"
+      },
+      "second": {
+        "answer": "Josh runs a car shop that services 3 cars per day. He is open every day of the week except Sunday and Wednesday, so he has 5 days open each week (Monday, Tuesday, Wednesday, Thursday, Friday, Saturday).\n\n**Step 1: Calculate cars serviced per week.**  \n3 cars/day \u00d7 5 days/week = 15 cars per week.\n\n**Step 2: Calculate earnings per week.**  \n$4 per car \u00d7 15 cars = $60 per week.\n\n**Step 3: Calculate earnings for 2 weeks.**  \n$60/week \u00d7 2 weeks = $120.\n\nJosh earns $120 in 2 weeks."
+      },
+      "ready": [
+        false,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": true,
+      "reason": "completion",
+      "first_delivery_seconds": 1.0957999620586634e-05,
+      "second_delivery_seconds": 1.8749997252598405e-06,
+      "selection_seconds": 7.441699563059956e-05
+    }
+  ],
+  "peak_mlx_bytes": 2601707228
+}

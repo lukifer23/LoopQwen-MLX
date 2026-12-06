@@ -1,0 +1,205 @@
+{
+  "identity": {
+    "registration": "d61044e6eb4ab1fa7f9c5aae027524bc2339eea386387c5c9f9c16bb32a6d136",
+    "original_sha256": "dccedc58e0234ae04ffbb3b4ae196bb2a9fb03c4824f0fd23548db66af893b8f",
+    "model": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "sample_sha256": "2f7b0a5cb2bd5be6790c57ee74adfd140fd9889410572924e2dfa328e22900cf"
+  },
+  "rows": [
+    {
+      "id": "story-comprehension/3i02618ya06g9pi2dcnttyux9nopu3",
+      "first": {
+        "answer": "The dog's name is **Prince**."
+      },
+      "second": {
+        "answer": "The dog's name is **Prince**."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 2.3999993572942913e-05,
+      "second_delivery_seconds": 3.916997229680419e-06,
+      "selection_seconds": 0.00011845800327137113
+    },
+    {
+      "id": "instruction-following/2243",
+      "first": {
+        "answer": "The first artificial ice rink was built in 1896 by the Chicago Ice Rink in Chicago, Illinois. This historic venue is now known as the Chicago Ice Rink."
+      },
+      "second": {
+        "answer": "The first artificial ice rink was built by the New York State Ice and Ice-Rink Company in 1875 at 13th Avenue and Central Park, New York City."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 1.0,
+      "swapped_b_minus_a": 0.875,
+      "log_odds_for_retry": 0.0625,
+      "comparison_tokens": [
+        187,
+        187
+      ],
+      "first_delivery_seconds": 2.2080057533457875e-06,
+      "second_delivery_seconds": 7.919879863038659e-07,
+      "selection_seconds": 0.14755445800255984
+    },
+    {
+      "id": "deduction/06e0f96e28fcf1f11073175895b501316968037a98d4940de36651af51c7e6f4",
+      "first": {
+        "answer": ""
+      },
+      "second": {
+        "answer": "Based on the given premises, humans are not mammals. Premise 3 states that platypus (a type of mammal) have no teeth, which implies that all mammals have no teeth. Premise 4 states that humans have teeth, which contradicts this. Therefore, the claim \"Humans are mammals\" is false."
+      },
+      "ready": [
+        false,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": true,
+      "reason": "completion",
+      "first_delivery_seconds": 9.750001481734216e-06,
+      "second_delivery_seconds": 2.3339962353929877e-06,
+      "selection_seconds": 3.3625008654780686e-05
+    },
+    {
+      "id": "instruction-following/2209",
+      "first": {
+        "answer": "**Subject: Proposal for Implementation of [Feature Name] in [Product Name]**\n\nDear [Customer's Name],\n\nI am writing to formally propose the implementation of the new [Feature Name] for your product, [Product Name]. This feature is designed to address a critical need in your operations and enhance your overall user experience.\n\n**Feature Description:**\nThe [Feature Name] is a novel capability that allows users to [briefly describe the core functionality, e.g., \"automatically generate and send personalized marketing emails based on their purchase history\"].\n\n**Key Benefits:**\n1.  **Operational Efficiency:** By automating repetitive tasks, the feature reduces manual effort and potential errors, freeing up your team's time for more strategic work.\n2.  **Enhanced User Experience:** It provides a seamless, personalized journey for your customers, increasing engagement and satisfaction.\n3.  **Data-Driven Insights:** The feature generates actionable analytics, enabling you to make informed decisions about your product roadmap and marketing strategy.\n\n**Implementation Plan:**\nWe propose a phased rollout to minimize risk. The first phase will involve a pilot program with a select group of users, followed by a full-scale launch. This approach allows us to gather feedback, refine the feature, and ensure it meets your expectations.\n\n**Next Steps:**\nTo proceed, I recommend we schedule a brief meeting to discuss the specific requirements, potential challenges, and a detailed implementation timeline. I am available to discuss this further at your convenience.\n\nThank you for your consideration. I look forward to the possibility of working together to bring this valuable feature to your product.\n\nSincerely,\n\n[Your Name]\n[Your Title]\n[Your Company]"
+      },
+      "second": {
+        "answer": "\"I am writing to you with the hope that this proposal will provide valuable insights into the potential of implementing a new feature for your product.\n\nThe core objective of this proposal is to explore the technical feasibility, business value, and user experience benefits of introducing a specific feature to your product. By understanding this feature, we can contribute to your product's strategic direction and enhance its functionality.\n\nOur approach will be collaborative and methodical. We will first provide a detailed analysis of the proposed feature's functionality, followed by a risk assessment to identify potential challenges and ensure a robust implementation strategy. We will also outline the steps required for adoption, including user training and integration with existing systems.\n\nWe are committed to delivering a clear, actionable plan that addresses the feature's core needs while considering the broader impact on your product's success.\n\nPlease find the proposal enclosed. We look forward to your feedback and to discussing this further.\""
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.75,
+      "swapped_b_minus_a": 0.5,
+      "log_odds_for_retry": 0.125,
+      "comparison_tokens": [
+        654,
+        654
+      ],
+      "first_delivery_seconds": 5.1249953685328364e-06,
+      "second_delivery_seconds": 1.3750104699283838e-06,
+      "selection_seconds": 0.4461064589995658
+    },
+    {
+      "id": "story-comprehension/36dsne9qz5ypa9v7md60xwgwi49jo3",
+      "first": {
+        "answer": "Yes, based on the passage, Elton John does like simplicity.\n\nThe text states that he \"opted for simplicity, accompanied only by his piano on 'Streets of Philadelphia.'\" This is presented as a key part of his performance, which is part of the tribute's theme of honoring Springsteen with a full calendar of events."
+      },
+      "second": {
+        "answer": "Based on the article, Elton John likely **does like simplicity** in his musical performance.\n\nThe article specifically describes the performance of \"Lonesome Day\" as having Sting's raspy growl, which \"suggested he was looking to honor Springsteen by sounding like him.\" This comparison highlights the contrast between a more elaborate or intense vocal style (which is often seen as more Springsteen-like) and a simpler, more straightforward approach.\n\nFurthermore, the article mentions that the evening was a \"part all-star concert, part fundraiser,\" implying a blend of star power and a more accessible, perhaps more simplified, musical style to achieve the impact.\n\nTherefore, the description of the moment, which emphasizes a vocal resemblance to Bruce Springsteen, strongly suggests Elton John's personal preference for a more direct and less over-the-top performance."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.5,
+      "swapped_b_minus_a": 0.5,
+      "log_odds_for_retry": 0.0,
+      "comparison_tokens": [
+        689,
+        689
+      ],
+      "first_delivery_seconds": 8.604199683759362e-05,
+      "second_delivery_seconds": 5.166002665646374e-06,
+      "selection_seconds": 0.45891404199937824
+    },
+    {
+      "id": "science/arc_challenge-766",
+      "first": {
+        "answer": "The best way to communicate scientific results to the community is through peer-reviewed publications, such as scientific journals, which allow for evaluation, transparency, and contribution to the field.\n\n**Answer: D**"
+      },
+      "second": {
+        "answer": "The best way to communicate scientific results to the community is through formal peer-reviewed publication, which ensures accuracy, relevance, and credibility. \n\n\u2705 Option D is correct because publishing results in a scientific journal is the standard method for disseminating findings to the scientific community.\n\n\u274c Option A is informal and does not guarantee wide dissemination.  \n\u274c Option B is not a legitimate scientific communication method.  \n\u274c Option C is not a scientific publication and lacks peer review."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.25,
+      "swapped_b_minus_a": 0.125,
+      "log_odds_for_retry": 0.0625,
+      "comparison_tokens": [
+        327,
+        327
+      ],
+      "first_delivery_seconds": 1.2750009773299098e-05,
+      "second_delivery_seconds": 2.3329921532422304e-06,
+      "selection_seconds": 0.24080766701081302
+    },
+    {
+      "id": "commonsense/winogrande-349",
+      "first": {
+        "answer": "The correct answer is B. Jason.\n\nThe sentence states that Adam loved dogs but Jason was afraid of them. The word \"only\" indicates that Jason is the one who is not allowed to pet the poodle, as he is afraid. Therefore, Jason is the subject of the sentence."
+      },
+      "second": {
+        "answer": "Adam loved dogs, while Jason was afraid of them, making it logical that only Adam would be petting the poodle. Therefore, the best answer is A. Adam."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.5,
+      "swapped_b_minus_a": 0.75,
+      "log_odds_for_retry": -0.125,
+      "comparison_tokens": [
+        216,
+        216
+      ],
+      "first_delivery_seconds": 9.787500312086195e-05,
+      "second_delivery_seconds": 5.333989975042641e-06,
+      "selection_seconds": 0.1725009579968173
+    },
+    {
+      "id": "financial-reports/ZBH/2003/page_58.pdf-4",
+      "first": {
+        "answer": "Based on the provided text, the change in inventories net between 2002 and 2003 is **$270.1 million**.\n\n**Calculation:**\n*   Inventories net for 2002: $257.6 million\n*   Inventories net for 2003: $527.7 million\n*   Change = $527.7 million - $257.6 million = **$270.1 million**"
+      },
+      "second": {
+        "answer": "Based on the financial data provided:\n\n*   Inventories net for 2002: **$257.6 million**\n*   Inventories net for 2003: **$527.7 million**\n\nThe change (increase) is calculated as:\n$527.7 million - $257.6 million = **$270.1 million**\n\nTherefore, inventories net increased by **$270.1 million** between 2002 and 2003."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": -0.25,
+      "swapped_b_minus_a": -0.125,
+      "log_odds_for_retry": -0.0625,
+      "comparison_tokens": [
+        1767,
+        1767
+      ],
+      "first_delivery_seconds": 1.333298860117793e-05,
+      "second_delivery_seconds": 3.875000402331352e-06,
+      "selection_seconds": 1.1672418750094948
+    }
+  ],
+  "peak_mlx_bytes": 2601707228
+}

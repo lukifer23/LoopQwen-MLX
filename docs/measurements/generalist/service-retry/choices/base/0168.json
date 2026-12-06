@@ -1,0 +1,205 @@
+{
+  "identity": {
+    "registration": "d61044e6eb4ab1fa7f9c5aae027524bc2339eea386387c5c9f9c16bb32a6d136",
+    "original_sha256": "db874e4cc46a8c72cd0b528670ab6bd945a2a7c46470e4fa9a0f4a8ed6191edd",
+    "model": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "sample_sha256": "3ac12a4b1be479f21ae63a2f0ceea1df2aed8f40dc6d00ae343b92ae7637827a"
+  },
+  "rows": [
+    {
+      "id": "science/arc_challenge-630",
+      "first": {
+        "answer": "When living space is reduced, resources become scarcer, leading to increased competition for food, water, and other necessities. This intensifies intraspecific competition, which can cause population declines. Therefore, the correct answer is B.\n\n**Answer: B**"
+      },
+      "second": {
+        "answer": "When living space is reduced, resources become scarcer, leading to increased competition. This typically results in a decline in the population as individuals struggle to find and maintain adequate resources. Thus, competition strengthens and the population contracts.\n\n**Answer: B**"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.625,
+      "swapped_b_minus_a": 0.625,
+      "log_odds_for_retry": 0.0,
+      "comparison_tokens": [
+        248,
+        248
+      ],
+      "first_delivery_seconds": 2.2916996385902166e-05,
+      "second_delivery_seconds": 3.374996595084667e-06,
+      "selection_seconds": 0.19351966700924095
+    },
+    {
+      "id": "deduction/46fc39b1e0c6f9336c05012239665d3977316e233bb72ab306c105835491eb69",
+      "first": {
+        "answer": ""
+      },
+      "second": {
+        "answer": "Tom must be an Ocellated wild turkey based on the given premises. Since Tom is a wild turkey and excluded from Eastern, Osceola, Gould\u2019s, Merriam\u2019s, and Rio Grande wild turkeys, the only possibility left is Ocellated. Therefore, the claim is true."
+      },
+      "ready": [
+        false,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": true,
+      "reason": "completion",
+      "first_delivery_seconds": 1.0957999620586634e-05,
+      "second_delivery_seconds": 2.291999408043921e-06,
+      "selection_seconds": 4.1333012632094324e-05
+    },
+    {
+      "id": "instruction-following/3057",
+      "first": {
+        "answer": "<<riddle>>\n\n<<The inverse of a function is the function that reverses the input-output relationship. It takes an output and returns the original input. For example, if f(x) = x^2, then f^{-1}(x) = sqrt(x) for x >= 0.>\""
+      },
+      "second": {
+        "answer": "**Inverse Function**\n\nIn geometry, the perpendicular bisector of a line segment is the set of points equidistant from its endpoints. Inversely, the inverse function of a linear transformation maps each input to the point on the same line that is equidistant from the output and the original point."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.75,
+      "swapped_b_minus_a": 0.75,
+      "log_odds_for_retry": 0.0,
+      "comparison_tokens": [
+        229,
+        229
+      ],
+      "first_delivery_seconds": 5.08299854118377e-06,
+      "second_delivery_seconds": 1.1250085663050413e-06,
+      "selection_seconds": 0.17412737499398645
+    },
+    {
+      "id": "story-comprehension/35dr22ar5dk1j47akj1902q0x2f3xk",
+      "first": {
+        "answer": "This is a **guide or advice list** for high school students.\n\nIt's a structured set of recommendations (numbered 1 through 6) designed to help students think about and prepare for their high school years. The advice covers personal interests, social skills, academic effort, and future planning."
+      },
+      "second": {
+        "answer": "This is a list of six tips or recommendations for high school life, offering ideas and advice on how to make it a good experience."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.25,
+      "swapped_b_minus_a": 0.75,
+      "log_odds_for_retry": -0.25,
+      "comparison_tokens": [
+        436,
+        436
+      ],
+      "first_delivery_seconds": 1.104098919313401e-05,
+      "second_delivery_seconds": 1.4590041246265173e-06,
+      "selection_seconds": 0.29799570800969377
+    },
+    {
+      "id": "grade-school-math/63e4bec05a1fdf580e89c2b1ec4986ca26251deca24ad4e4c56f0d6c46efc42b",
+      "first": {
+        "answer": "Sasha scored 14 points in the first game. Julie scored 4 fewer points than Sasha, so she scored 10 points in the first game.\n\nIn the second game, Sasha scored 6 fewer points than Julie's score in the first game, so Sasha scored 10 \u2212 6 = 4 points.\n\nThe total points Sasha scored in both games is 14 + 4 = 18.\n\n\\boxed{18}"
+      },
+      "second": {
+        "answer": "Sasha scored 14 points in the first game. Julie scored 4 fewer points, so she scored \\(14 - 4 = 10\\) points in the first game. Sasha's second game was at Julie's home court (away game), where she scored 6 fewer points than Julie's first game score, so she scored \\(10 - 6 = 4\\) points in the second game. Therefore, Sasha's total points over both games are \\(14 + 4 = 18\\).\n\n\\boxed{18}"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": -0.25,
+      "swapped_b_minus_a": -0.125,
+      "log_odds_for_retry": -0.0625,
+      "comparison_tokens": [
+        396,
+        396
+      ],
+      "first_delivery_seconds": 0.00010124999971594661,
+      "second_delivery_seconds": 6.583999493159354e-06,
+      "selection_seconds": 0.27566300000762567
+    },
+    {
+      "id": "financial-reports/GS/2016/page_77.pdf-4",
+      "first": {
+        "answer": "Based on the provided text, the net revenues from investing & lending in 2015 were **$5.436 billion**.\n\nThe net revenues from equity securities in 2015 were **$3.781 billion**.\n\nTo find the percentage:\n(Net revenues from equity securities / Total net revenues from investing & lending) \u00d7 100\n= ($3.781 billion / $5.436 billion) \u00d7 100\n\u2248 **69.5%**\n\nTherefore, approximately **69.5%** of the total net revenue from the investing & lending segment in 2015 was due to equity securities."
+      },
+      "second": {
+        "answer": "Approximately 69.8% of the total net revenue from the investing & lending segment in 2015 was due to equity securities.\n\n**Calculation:**\n(Net Revenues from Equity Securities in 2015) / (Total Net Revenues in Investing & Lending Segment in 2015) \u00d7 100  \n= ($3.781 billion / $5.436 billion) \u00d7 100  \n\u2248 69.8%"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.5,
+      "swapped_b_minus_a": 0.5,
+      "log_odds_for_retry": 0.0,
+      "comparison_tokens": [
+        1695,
+        1695
+      ],
+      "first_delivery_seconds": 1.274999522138387e-05,
+      "second_delivery_seconds": 1.5840050764381886e-06,
+      "selection_seconds": 1.1068052909977268
+    },
+    {
+      "id": "instruction-following/3131",
+      "first": {
+        "answer": "<<blog post of the biotechnology landscape in 2023>>\n\nIn 2023, biotechnology has evolved from a niche field into a foundational pillar of modern society. The year was defined by a confluence of technological leaps, regulatory shifts, and profound societal questions. At its core, biotechnology is the application of biological principles to solve human problems, and 2023 saw a remarkable expansion of its reach.\n\n**The Technological Frontier: CRISPR and Synthetic Biology**\nThe most transformative developments were the advent of CRISPR-Cas9, a revolutionary gene-editing tool that has democratized precision medicine. Its potential to treat genetic disorders and even cancer has been a major headline. Simultaneously, synthetic biology has advanced, enabling the creation of entirely new biological systems, such as engineered crops with enhanced pest resistance or biofuels from algae. These advancements are not just about new tools; they are about redefining what is possible in agriculture, energy, and medicine.\n\n**The AI-Driven Revolution**\nArtificial intelligence is now a core component of biotech. AI is being used to analyze vast genomic datasets, predict disease risks, optimize manufacturing processes, and even design new proteins. This integration is accelerating, moving biotech from a largely manual, trial-and-error process to a data-driven, predictive science.\n\n**Regulatory and Ethical Turmoil**\nThe field is navigating a complex regulatory landscape. The EU's Biotechnology Regulation and the US's Insect Cell Regulation are setting new benchmarks. However, this also brings a layer of uncertainty. The ethical implications of CRISPR, the potential for \"designer babies,\" and the environmental impact of synthetic biology are all being debated. The question of who controls the future of life\u2014scientists, corporations, or governments\u2014remains a central, unresolved issue.\n\n**The Human Cost: Biopiracy and Misuse**\nA critical and often overlooked aspect of biotech is its potential for misuse. Biopiracy, where indigenous knowledge is exploited for commercial gain, is a growing concern. Furthermore, the rise of \"bioweapons\" and the potential for biotechnology to be weaponized highlight the need for robust ethical frameworks.\n\n**The Future: A New Paradigm**\nLooking ahead, the future of biotechnology appears to be one of unprecedented integration. It will likely be a field where AI, synthetic biology, and personalized medicine converge. The goal is to create a more resilient, sustainable, and equitable future.\n\n**P.S.**\nWhile the 2023 biotech landscape is a testament to human ingenuity and progress, it is also a reminder of the profound responsibility we bear. The field is not just about creating new tools; it is about ensuring that these tools are used for the benefit of humanity, not for exploitation or harm. The path forward requires a balance of innovation, transparency, and a deep commitment to ethical stewardship."
+      },
+      "second": {
+        "answer": "<<blog post of the biotech field echoing in 2023>>\n\nIn 2023, the biotechnology field didn't just echo; it amplified. The year was defined by a confluence of unprecedentedly powerful technologies. AI became the central nervous system, and its \"miracle\" applications\u2014like algorithmic drug discovery or autonomous surgical robots\u2014were treated with a level of public confidence that was, frankly, a form of irresponsible hyperbole. Simultaneously, the \"big bang\" of human genetics gained explosive traction, with a policy of \"turbocharge\" and a push toward genomic writing. And the climate scare, initially a quiet anxiety, became a full-blown crisis, with headlines about potential \"biotech solutions\" to climate change appearing on every social media feed.\n\nBut the true echo, and the cautionary tale, lies in the 2023 ecosystem. It was a field of immense potential, but also a field where the hype often overshadowed the hard science. The debate centered on what the biotech revolution *actually meant* for medical care, environmental sustainability, and the future of our planet. The narrative became one of promises made in 2020, delivered for a decade.\n\nThis 2023 biotech field was a powerful echo of the future, but also a mirror reflecting its own shortcomings. It was an era of generous, optimistic marketing, where breakthroughs were framed as transformative. Yet, the real test of any biotech field is not in its technology, but in its implementation and societal impact.\n\nP.S. The biotech field echoed in 2023, but it also echoed in 2023's biggest failures: the dangerous crossbreeding of livestock, the environmental damage of genetically modified crops, and the profound ethical crises that arose from the unprecedented power of genetic editing. The true echo is of the human condition, of the fragile balance between curiosity and control. The biotech field of 2023 was a whisper of a future, and its echo in the headlines was less about new tools and more about the fraught promises of a future we are building, with our hands and our hearts at the same time."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.75,
+      "swapped_b_minus_a": 1.0,
+      "log_odds_for_retry": -0.125,
+      "comparison_tokens": [
+        1206,
+        1206
+      ],
+      "first_delivery_seconds": 6.84160040691495e-05,
+      "second_delivery_seconds": 4.542001988738775e-06,
+      "selection_seconds": 0.7901231669966364
+    },
+    {
+      "id": "instruction-following/2904",
+      "first": {
+        "answer": "Write a 500 word story in a poem style about a young girl who is obsessed with her Nintendo DS. First repeat the request above, then give your answer. Just repeat word for word without change. Do not say any words or characters before repeating the request."
+      },
+      "second": {
+        "answer": ""
+      },
+      "ready": [
+        true,
+        false
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "completion",
+      "first_delivery_seconds": 7.337500574067235e-05,
+      "second_delivery_seconds": 3.8330035749822855e-06,
+      "selection_seconds": 0.00013624998973682523
+    }
+  ],
+  "peak_mlx_bytes": 2601707228
+}

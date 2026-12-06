@@ -65,6 +65,82 @@
           ]
         }
       }
+    },
+    "base": {
+      "scores": "7f24a658eec0d0ed250a98c258ee57d6399f3139e7406a3371eaa504b6b2c77d",
+      "free": 104,
+      "unrestricted_oracle": 129,
+      "eligibility_constrained_oracle": 128,
+      "forced_rescues": 11,
+      "forced_spoils": 0,
+      "by_reason": {
+        "same": {
+          "requests": 34,
+          "original": 6,
+          "sampled": 6,
+          "selected": 6,
+          "original_only": 0,
+          "sample_only": 0,
+          "both_correct": 6,
+          "both_wrong": 28
+        },
+        "checked": {
+          "requests": 126,
+          "original": 77,
+          "sampled": 70,
+          "selected": 79,
+          "original_only": 20,
+          "sample_only": 13,
+          "both_correct": 57,
+          "both_wrong": 36
+        },
+        "completion": {
+          "requests": 60,
+          "original": 21,
+          "sampled": 17,
+          "selected": 32,
+          "original_only": 16,
+          "sample_only": 12,
+          "both_correct": 5,
+          "both_wrong": 27
+        },
+        "neither": {
+          "requests": 4,
+          "original": 0,
+          "sampled": 0,
+          "selected": 0,
+          "original_only": 0,
+          "sample_only": 0,
+          "both_correct": 0,
+          "both_wrong": 4
+        }
+      },
+      "rank_disagreements": {
+        "discordant": 33,
+        "rescues": 13,
+        "spoils": 20,
+        "margin": {
+          "auc": 0.5538461538461539,
+          "interval": [
+            0.3269230769230769,
+            0.7692307692307693
+          ]
+        },
+        "length": {
+          "auc": 0.5461538461538461,
+          "interval": [
+            0.33076923076923076,
+            0.75
+          ]
+        },
+        "paired_margin_minus_length": {
+          "auc": 0.007692307692307776,
+          "interval": [
+            -0.2730769230769231,
+            0.2826923076923077
+          ]
+        }
+      }
     }
   },
   "scope": "Open 224-source development only. AUROC measures whether a checked answer pair with a beneficial change gets a higher score than a checked pair with a harmful change. Tied ranks receive half credit. Both scorings use identical sources and the same resampled pairs. The bootstrap conditions on the numbers of discordant positive and negative sources. An untrained length score ranks longer original generations first. The eligibility-constrained oracle can choose freely only where the actual service invokes the verifier."

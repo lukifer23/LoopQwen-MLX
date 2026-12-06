@@ -1,0 +1,177 @@
+{
+  "identity": {
+    "registration": "d61044e6eb4ab1fa7f9c5aae027524bc2339eea386387c5c9f9c16bb32a6d136",
+    "original_sha256": "7234e51e9598d6c16dde1cdacc74b53f2a4385b05134b3565f730faf8c0b05b4",
+    "model": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+    "sample_sha256": "5666bc2e3deb6ec09e66bbe83623f398a970fe322df30447a4ea8f073b43d1b7"
+  },
+  "rows": [
+    {
+      "id": "instruction-following/2667",
+      "first": {
+        "answer": "* It's not a bug, it's a feature.\n* This intentional design choice is a deliberate feature, not a flaw."
+      },
+      "second": {
+        "answer": "* It's not a bug"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": -0.125,
+      "swapped_b_minus_a": 0.25,
+      "log_odds_for_retry": -0.1875,
+      "comparison_tokens": [
+        160,
+        160
+      ],
+      "first_delivery_seconds": 4.32920060120523e-05,
+      "second_delivery_seconds": 1.4999997802078724e-05,
+      "selection_seconds": 0.12221954099368304
+    },
+    {
+      "id": "deduction/715f6e2beb7aa7ab1a082681f5b0c8c733c416ac62cc0dc07e971513b4e3ac88",
+      "first": {
+        "answer": ""
+      },
+      "second": {
+        "answer": "Based solely on the premises, the claim that Dani Shapiro is a novel writer is true. This conclusion follows directly from Premise 3: \"If a book is novel and it is written by a person, then the person is a novel writer.\" Given that Family History is a novel written in 2003 and written by Dani Shapiro, the antecedent of Premise 3 is satisfied, so the consequent must hold: Dani Shapiro is a novel writer.\n\nThe other premises (about podcasts, American cities, and other details) are not needed for this conclusion."
+      },
+      "ready": [
+        false,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": true,
+      "reason": "completion",
+      "first_delivery_seconds": 1.1332987924106419e-05,
+      "second_delivery_seconds": 2.9170041671022773e-06,
+      "selection_seconds": 7.470800483133644e-05
+    },
+    {
+      "id": "deduction/424a30e4d61ec6b346168f7d23f7fbeace45d4e358b18e86bd5c7a3797b194d1",
+      "first": {
+        "answer": "The premises lead to a contradiction: if Karen binge-watches a Netflix show (B), then she must download it (D), but she does not download \"Black Mirror\" (D is false). Since the premises are inconsistent, the truth of any claim cannot be determined from them. Therefore, the claim \"Black Mirror is popular\" is uncertain."
+      },
+      "second": {
+        "answer": ""
+      },
+      "ready": [
+        true,
+        false
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "completion",
+      "first_delivery_seconds": 2.3330067051574588e-06,
+      "second_delivery_seconds": 1.0840012691915035e-06,
+      "selection_seconds": 4.345799970906228e-05
+    },
+    {
+      "id": "grade-school-math/a598169df92f975cc97829eb08a58016c455c2887dd8c482866c9e5a28e9d801",
+      "first": {
+        "answer": ""
+      },
+      "second": {
+        "answer": "Vince staples reports at a rate of 30 per 15 minutes, which is equivalent to 2 reports per minute. The total time from 8:00 AM to 11:00 PM is 15 hours, or 900 minutes. Dividing the total minutes by the rate gives \\( \\frac{900}{2} = 450 \\) minutes, which corresponds to \\( \\frac{450}{15} = 30 \\) reports. Alternatively, \\( \\frac{900}{15} = 60 \\) reports.\n\n\\boxed{60}"
+      },
+      "ready": [
+        false,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": true,
+      "reason": "completion",
+      "first_delivery_seconds": 1.667009200900793e-06,
+      "second_delivery_seconds": 3.2919924706220627e-06,
+      "selection_seconds": 6.312500045169145e-05
+    },
+    {
+      "id": "science/arc_challenge-1112",
+      "first": {
+        "answer": "The correct answer is D. Adding salt to boiling water.\n\nA laboratory apron or coat is worn in a laboratory to protect clothing from spills, splashes, and heat. Adding salt to boiling water is a chemical reaction that requires a lab setting, making the apron necessary. The other activities\u2014cracking a geode, adjusting a microscope, and spraying water on plants\u2014are not laboratory procedures and do not require a lab apron."
+      },
+      "second": {
+        "answer": ""
+      },
+      "ready": [
+        true,
+        false
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "completion",
+      "first_delivery_seconds": 1.3625001884065568e-05,
+      "second_delivery_seconds": 2.7500063879415393e-06,
+      "selection_seconds": 8.258299203589559e-05
+    },
+    {
+      "id": "financial-reports/BLK/2012/page_33.pdf-1",
+      "first": {
+        "answer": "The long-term component increased by approximately 26.85% from $593,356 million in December 2011 to $752,707 million in December 2012.\n\n**Calculation:**  \nPercent change = (New value \u2212 Old value) / Old value \u00d7 100%  \n= ($752,707 \u2212 $593,356) / $593,356 \u00d7 100%  \n= $159,351 / $593,356 \u00d7 100%  \n\u2248 26.85%"
+      },
+      "second": {
+        "answer": "The long-term component of aum increased from $593,356 million in 2011 to $752,707 million in 2012. The percent change is calculated as follows:\n\n\\[\n\\text{Percent change} = \\left( \\frac{752,707 - 593,356}{593,356} \\right) \\times 100\\% = \\left( \\frac{159,351}{593,356} \\right) \\times 100\\% \\approx 26.81\\%\n\\]\n\nThus, there was a **26.81% increase** in the long-term component of aum from 2011 to 2012."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.375,
+      "swapped_b_minus_a": 0.25,
+      "log_odds_for_retry": 0.0625,
+      "comparison_tokens": [
+        1733,
+        1733
+      ],
+      "first_delivery_seconds": 6.667003617621958e-06,
+      "second_delivery_seconds": 2.9999937396496534e-06,
+      "selection_seconds": 1.1444667500036303
+    },
+    {
+      "id": "instruction-following/2577",
+      "first": {
+        "answer": ""
+      },
+      "second": {
+        "answer": "Prehistoric megaliths in Europe are typically large, circular stone structures, often found in caves or natural settings. They are usually built from blocks of granite or other hard stones and are in situ, meaning they are the remains of large structures that were once standing. These megaliths are frequently associated with specific cultural groups and are often found in locations where such structures were previously present.\n\nPrehistoric megaliths in Europe are massive stone monuments, often consisting of a group of stones arranged in a circular or elliptical pattern. They may blend human bone with animal bone, and they are built using traditional megalithic techniques. These structures are found in various parts of Europe, including caves and open areas, and are part of a rich archaeological tradition known as megalithic culture."
+      },
+      "ready": [
+        false,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": true,
+      "reason": "completion",
+      "first_delivery_seconds": 7.712500519119203e-05,
+      "second_delivery_seconds": 5.333000444807112e-06,
+      "selection_seconds": 0.0001416669983882457
+    },
+    {
+      "id": "deduction/c845d9760f295504d3d79562923af48d67617d106a9a332ed4e9a256e477aa70",
+      "first": {
+        "answer": "Based on the premises, Ted is an aligator. Premise 4 states that no domesticated animals are alligators, so Ted cannot be domesticated. Premise 3 says that if something is a bovine, then it is domesticated. Since Ted is not domesticated, he cannot be a bovine. Premise 1 states that all cows are bovines, so if Ted were a cow, he would be a bovine and thus domesticated, contradicting the fact that he is not domesticated. Therefore, Ted is not a cow.\n\nPremise 2 states that some pets are cows. Since Ted is not a cow, he cannot be a pet. Thus, the claim that Ted is a pet is false.\n\nAnswer: false"
+      },
+      "second": {
+        "answer": ""
+      },
+      "ready": [
+        true,
+        false
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "completion",
+      "first_delivery_seconds": 6.999995093792677e-06,
+      "second_delivery_seconds": 2.125001628883183e-06,
+      "selection_seconds": 5.01670001540333e-05
+    }
+  ],
+  "peak_mlx_bytes": 2601707228
+}
