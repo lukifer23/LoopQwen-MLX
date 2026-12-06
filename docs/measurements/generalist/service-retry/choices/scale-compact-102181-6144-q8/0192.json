@@ -1,0 +1,208 @@
+{
+  "identity": {
+    "registration": "d61044e6eb4ab1fa7f9c5aae027524bc2339eea386387c5c9f9c16bb32a6d136",
+    "original_sha256": "90a1bc87b7716865a0e48eb3228a971f91aa857426af2c13a9618b0ce409c3e1",
+    "model": "7a8ff72325a0029ffb86049d652765ee72dd0f64f74ce529c082611034d3b2c1",
+    "sample_sha256": "2a7bd8e4c31836090734910fd81b0904d2778931d7f8ccb9297a598fb81fc4ac"
+  },
+  "rows": [
+    {
+      "id": "instruction-following/1012",
+      "first": {
+        "answer": "<<Request to quit>>\nI am requesting to quit."
+      },
+      "second": {
+        "answer": "<<Request to repeat>> I am quit."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": -1.875,
+      "swapped_b_minus_a": 0.125,
+      "log_odds_for_retry": -1.0,
+      "comparison_tokens": [
+        174,
+        174
+      ],
+      "first_delivery_seconds": 1.9708008039742708e-05,
+      "second_delivery_seconds": 2.125001628883183e-06,
+      "selection_seconds": 0.13305133300309535
+    },
+    {
+      "id": "financial-reports/JPM/2009/page_175.pdf-3",
+      "first": {
+        "answer": "121417/121417"
+      },
+      "second": {
+        "answer": "110458.5586064364",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"(121417/77901)\",\"r1+110457\"]}}",
+        "execution": "executed"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.0,
+      "swapped_b_minus_a": 0.375,
+      "log_odds_for_retry": -0.1875,
+      "comparison_tokens": [
+        748,
+        748
+      ],
+      "first_delivery_seconds": 1.0500007192604244e-05,
+      "second_delivery_seconds": 0.00016579098883084953,
+      "selection_seconds": 0.5262763339997036
+    },
+    {
+      "id": "commonsense/winogrande-913",
+      "first": {
+        "answer": "A"
+      },
+      "second": {
+        "answer": "A"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 8.891700417734683e-05,
+      "second_delivery_seconds": 3.875000402331352e-06,
+      "selection_seconds": 0.00013558300270233303
+    },
+    {
+      "id": "science/arc_challenge-1004",
+      "first": {
+        "answer": "A"
+      },
+      "second": {
+        "answer": "B"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": -3.0,
+      "swapped_b_minus_a": 1.125,
+      "log_odds_for_retry": -2.0625,
+      "comparison_tokens": [
+        174,
+        174
+      ],
+      "first_delivery_seconds": 3.416993422433734e-06,
+      "second_delivery_seconds": 1.0410003596916795e-06,
+      "selection_seconds": 0.13492183400376234
+    },
+    {
+      "id": "story-comprehension/3e47sobeyqws69eyeqc9qv7fgb9civ",
+      "first": {
+        "answer": "Sarah Outen"
+      },
+      "second": {
+        "answer": "Sarah Outen"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 1.2417003745213151e-05,
+      "second_delivery_seconds": 1.958003849722445e-06,
+      "selection_seconds": 4.4083993998356164e-05
+    },
+    {
+      "id": "deduction/b3f3215618047ab464f2cf94b1e16437797b605fc3384334c3c3e956e449e3d8",
+      "first": {
+        "answer": "false"
+      },
+      "second": {
+        "answer": "false"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 6.165995728224516e-06,
+      "second_delivery_seconds": 1.624997821636498e-06,
+      "selection_seconds": 4.395899304654449e-05
+    },
+    {
+      "id": "grade-school-math/baead5908389ee6e7aea6394edd6449706cb5401c3d9e299e3e7f67770f5921a",
+      "first": {
+        "answer": "16",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"3+5\",\"r1*2\"]}}",
+        "execution": "executed"
+      },
+      "second": {
+        "answer": "13",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"3+5\",\"r1*2\",\"r2-3\"]}}",
+        "execution": "executed"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.125,
+      "swapped_b_minus_a": -0.125,
+      "log_odds_for_retry": 0.125,
+      "comparison_tokens": [
+        181,
+        181
+      ],
+      "first_delivery_seconds": 0.000247582996962592,
+      "second_delivery_seconds": 7.279199780896306e-05,
+      "selection_seconds": 0.13461566700425465
+    },
+    {
+      "id": "grade-school-math/d487832bf74128cab8084a0a0c89b1d690c669ad1cea0858fecec54898116d9c",
+      "first": {
+        "answer": "0",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"3-3\",\"r1*2\",\"r2*4\"]}}",
+        "execution": "executed"
+      },
+      "second": {
+        "answer": "16",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"3-2\",\"4*r1\",\"r2*4\"]}}",
+        "execution": "executed"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.375,
+      "swapped_b_minus_a": 0.0,
+      "log_odds_for_retry": 0.1875,
+      "comparison_tokens": [
+        200,
+        200
+      ],
+      "first_delivery_seconds": 0.00018849999469239265,
+      "second_delivery_seconds": 6.733300688210875e-05,
+      "selection_seconds": 0.1566486670053564
+    }
+  ],
+  "peak_mlx_bytes": 2563825668
+}

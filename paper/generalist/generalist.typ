@@ -567,3 +567,18 @@ On 32 schedules we asked the eligibility question separately under both editions
 Both full-working readers benefited from the actual return. Correct decisions rose from 34 to 41 and from 32 to 44 of 64 (paired 95% gain intervals +3.13 to +18.75 and +4.69 to +32.81 percentage points). Substituting the wrong edition's time reduced these counts to 31 and 26. On the second order the incorrect return spoiled 20 and rescued two relative to the verified return. Eighteen of 32 questions with a decision-changing donor went from correct under the real cutoff to a reply following the wrong cutoff. Four replies also changed when the supported answer stayed fixed. The other-order compact reader never varied its NO response. Untouched Base reached the output cap on 188 of 192 requests and delivered no valid correct decisions.
 
 For a packet reaching Cedar at 11:27 UTC, the second compact reader declined without help. With the real inclusive cutoff of 11:27 it accepted, and with the other edition's 11:00 cutoff it declined. On another source it correctly declined a 07:19 arrival at Olive unaided, then accepted after receiving the real cutoff of 07:12. The value interventions identify sensitivity to a particular intermediate result. The residual errors include failure to compare two explicitly given times. The separate executable calendar system had delivered every answer on the earlier full six-question jobs.
+
+== When a second attempt changes a delivered answer
+
+For each of 224 ordinary requests we generated a new sample at temperature 0.7 and top-p 0.9 from exactly the first attempt's public prompt. Both attempts used the same 1,024-token limit. When both delivered different usable answers, the serving reader compared the proposals in both orders. It could use the question, answers and completion status. Correctness labels entered only after recording the selections.
+
+#table(columns:(1.35fr,.8fr,.85fr,1.1fr,.9fr,.75fr,1.35fr),stroke:.4pt,
+  table.header([Reader],[Greedy],[Sample],[Usable fallback],[Checked],[Oracle],[Greedy / checked seconds]),
+  [Base],[104],[93],[115],[117],[129],[447.35 / 1,025.34],
+  [Compact 91009],[94],[88],[94],[90],[98],[52.68 / 128.27],
+  [Compact 102181],[86],[83],[87],[85],[93],[86.55 / 159.66],
+)
+
+Base checking rescued 17 original errors and spoiled four correct answers. Eleven of the thirteen net gains came from choosing a usable completion. Replacing the same number of the longest originals reached 116. Among the checked pairs in which just one proposal was correct, the verifier margin ranked beneficial revisions with AUROC 0.554 versus 0.546 for original length (paired difference interval −0.27 to +0.28). For the two trained releases, checking averaged −1.12 percentage points relative to greedy (95% interval −3.35 to +1.12). Even an oracle had only four and seven available rescues. No selector between these particular answers could achieve the twelve additional successes needed for the trained readers' five-point target. All 672 new samples and subsequent checks used 731.13 additional M3 Pro worker seconds.
+
+#figure(image("service-interventions.pdf", width:100%), caption:[Interventions on generated decisions. Left, pairs share a clearance schedule, with intervals clustered over the 32 schedules. Right, each rescued or spoiled ordinary request is counted once per policy and reader.])

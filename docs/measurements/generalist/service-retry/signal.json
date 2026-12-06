@@ -141,6 +141,72 @@
           ]
         }
       }
+    },
+    "scale-compact-102181-6144-q8": {
+      "scores": "2ff5d77be8256ed02277f7c21a0cb9fa883342a85df1dc515f902097324b81f0",
+      "free": 86,
+      "unrestricted_oracle": 93,
+      "eligibility_constrained_oracle": 93,
+      "forced_rescues": 1,
+      "forced_spoils": 0,
+      "by_reason": {
+        "same": {
+          "requests": 133,
+          "original": 67,
+          "sampled": 67,
+          "selected": 67,
+          "original_only": 0,
+          "sample_only": 0,
+          "both_correct": 67,
+          "both_wrong": 66
+        },
+        "checked": {
+          "requests": 82,
+          "original": 19,
+          "sampled": 15,
+          "selected": 17,
+          "original_only": 10,
+          "sample_only": 6,
+          "both_correct": 9,
+          "both_wrong": 57
+        },
+        "completion": {
+          "requests": 9,
+          "original": 0,
+          "sampled": 1,
+          "selected": 1,
+          "original_only": 0,
+          "sample_only": 1,
+          "both_correct": 0,
+          "both_wrong": 8
+        }
+      },
+      "rank_disagreements": {
+        "discordant": 16,
+        "rescues": 6,
+        "spoils": 10,
+        "margin": {
+          "auc": 0.575,
+          "interval": [
+            0.25,
+            0.9
+          ]
+        },
+        "length": {
+          "auc": 0.31666666666666665,
+          "interval": [
+            0.058333333333333334,
+            0.6166666666666667
+          ]
+        },
+        "paired_margin_minus_length": {
+          "auc": 0.2583333333333333,
+          "interval": [
+            -0.21666666666666665,
+            0.7000000000000001
+          ]
+        }
+      }
     }
   },
   "scope": "Open 224-source development only. AUROC measures whether a checked answer pair with a beneficial change gets a higher score than a checked pair with a harmful change. Tied ranks receive half credit. Both scorings use identical sources and the same resampled pairs. The bootstrap conditions on the numbers of discordant positive and negative sources. An untrained length score ranks longer original generations first. The eligibility-constrained oracle can choose freely only where the actual service invokes the verifier."

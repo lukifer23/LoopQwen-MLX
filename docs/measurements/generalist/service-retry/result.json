@@ -1,0 +1,426 @@
+{
+  "registration": "d61044e6eb4ab1fa7f9c5aae027524bc2339eea386387c5c9f9c16bb32a6d136",
+  "complete": [
+    "scale-compact-91009-6144-q8",
+    "base",
+    "scale-compact-102181-6144-q8"
+  ],
+  "worker_costs": {
+    "stages_seconds": {
+      "eval": 731.12860133301
+    },
+    "additional_within_eval_seconds": {},
+    "jobs": [
+      {
+        "job": "retry-scale-compact-91009-6144-q8",
+        "allocator": {
+          "cache_bytes": 67108864
+        },
+        "stage": "eval",
+        "dispatch": 1796527256.9706519,
+        "pid": 79903,
+        "process_start": 1796527256.202321,
+        "initial_process_disk_io": {
+          "read": 917504,
+          "written": 0
+        },
+        "initial": {
+          "pressure": 1,
+          "available": 8758411264,
+          "swap": 1435500544,
+          "free": 135192289280,
+          "active": 8,
+          "peak": 0
+        },
+        "status": "finished",
+        "seconds": 76.81827350000094,
+        "budget_group": "retry-scale-compact-91009-6144-q8",
+        "last": {
+          "pressure": 1,
+          "available": 7622164480,
+          "swap": 1435500544,
+          "free": 134755540992,
+          "active": 799890340,
+          "peak": 2563825668
+        },
+        "observed_seconds": 72.29671870800667,
+        "final": {
+          "pressure": 1,
+          "available": 7620788224,
+          "swap": 1435500544,
+          "free": 134755540992,
+          "active": 799890340,
+          "peak": 2563825668
+        },
+        "final_process_disk_io": {
+          "read": 383672320,
+          "written": 1855488
+        }
+      },
+      {
+        "job": "retry-base",
+        "allocator": {
+          "cache_bytes": 67108864
+        },
+        "stage": "eval",
+        "dispatch": 1796527337.577045,
+        "pid": 80614,
+        "process_start": 1796527336.781239,
+        "initial_process_disk_io": {
+          "read": 995328,
+          "written": 0
+        },
+        "initial": {
+          "pressure": 1,
+          "available": 8585150464,
+          "swap": 1435500544,
+          "free": 134747619328,
+          "active": 8,
+          "peak": 0
+        },
+        "status": "finished",
+        "seconds": 579.6650948330062,
+        "budget_group": "retry-base",
+        "last": {
+          "pressure": 1,
+          "available": 7134691328,
+          "swap": 1435500544,
+          "free": 132020088832,
+          "active": 1504791456,
+          "peak": 2601707228
+        },
+        "observed_seconds": 577.6539148330048,
+        "final": {
+          "pressure": 1,
+          "available": 7136133120,
+          "swap": 1435500544,
+          "free": 132020088832,
+          "active": 1504791456,
+          "peak": 2601707228
+        },
+        "final_process_disk_io": {
+          "read": 664047616,
+          "written": 3006464
+        }
+      },
+      {
+        "job": "retry-scale-compact-102181-6144-q8",
+        "allocator": {
+          "cache_bytes": 67108864
+        },
+        "stage": "eval",
+        "dispatch": 1796527920.945632,
+        "pid": 82376,
+        "process_start": 1796527920.181424,
+        "initial_process_disk_io": {
+          "read": 1048576,
+          "written": 0
+        },
+        "initial": {
+          "pressure": 1,
+          "available": 8665120768,
+          "swap": 1435500544,
+          "free": 132013256704,
+          "active": 8,
+          "peak": 0
+        },
+        "status": "finished",
+        "seconds": 74.64523300000292,
+        "budget_group": "retry-scale-compact-102181-6144-q8",
+        "last": {
+          "pressure": 1,
+          "available": 7350747136,
+          "swap": 1435500544,
+          "free": 131703214080,
+          "active": 799890340,
+          "peak": 2563825668
+        },
+        "observed_seconds": 70.34379387499939,
+        "final": {
+          "pressure": 1,
+          "available": 7409549312,
+          "swap": 1435500544,
+          "free": 131703214080,
+          "active": 799890340,
+          "peak": 2563825668
+        },
+        "final_process_disk_io": {
+          "read": 1537843200,
+          "written": 487424
+        }
+      }
+    ],
+    "process_disk_io_delta_bytes": {
+      "eval": {
+        "read": 2582601728,
+        "written": 5349376
+      }
+    },
+    "peak_mlx_bytes": 2601707228,
+    "max_initial_to_final_swap_growth": 0
+  },
+  "matched": {
+    "pooled_vs_greedy": {
+      "sources": 224,
+      "orders": 2,
+      "gain": -0.011160714285714286,
+      "interval": [
+        -0.033482142857142856,
+        0.011160714285714286
+      ],
+      "families": {},
+      "material": false
+    },
+    "pooled_vs_longest": {
+      "sources": 224,
+      "orders": 2,
+      "gain": -0.004464285714285714,
+      "interval": [
+        -0.022321428571428572,
+        0.015625
+      ],
+      "families": {},
+      "material": false
+    },
+    "replicated_revision_gate": false,
+    "replicated_broad_service_gate": false,
+    "scale-compact-91009-6144-q8_vs_checked_base": {
+      "sources": 224,
+      "orders": 1,
+      "gain": -0.12053571428571429,
+      "interval": [
+        -0.19196428571428573,
+        -0.049107142857142856
+      ],
+      "families": {
+        "commonsense": {
+          "n": 32,
+          "candidate": 21,
+          "control": 17,
+          "gain": 0.125,
+          "interval": [
+            -0.125,
+            0.375
+          ],
+          "rescues": 10,
+          "spoils": 6,
+          "both_wrong": 5,
+          "both_correct": 11
+        },
+        "deduction": {
+          "n": 32,
+          "candidate": 13,
+          "control": 14,
+          "gain": -0.03125,
+          "interval": [
+            -0.25,
+            0.15625
+          ],
+          "rescues": 5,
+          "spoils": 6,
+          "both_wrong": 13,
+          "both_correct": 8
+        },
+        "financial-reports": {
+          "n": 32,
+          "candidate": 0,
+          "control": 6,
+          "gain": -0.1875,
+          "interval": [
+            -0.34375,
+            -0.0625
+          ],
+          "rescues": 0,
+          "spoils": 6,
+          "both_wrong": 26,
+          "both_correct": 0
+        },
+        "grade-school-math": {
+          "n": 32,
+          "candidate": 2,
+          "control": 13,
+          "gain": -0.34375,
+          "interval": [
+            -0.53125,
+            -0.15625
+          ],
+          "rescues": 1,
+          "spoils": 12,
+          "both_wrong": 18,
+          "both_correct": 1
+        },
+        "instruction-following": {
+          "n": 32,
+          "candidate": 10,
+          "control": 17,
+          "gain": -0.21875,
+          "interval": [
+            -0.375,
+            -0.0625
+          ],
+          "rescues": 1,
+          "spoils": 8,
+          "both_wrong": 14,
+          "both_correct": 9
+        },
+        "science": {
+          "n": 32,
+          "candidate": 20,
+          "control": 25,
+          "gain": -0.15625,
+          "interval": [
+            -0.34375,
+            0.03125
+          ],
+          "rescues": 3,
+          "spoils": 8,
+          "both_wrong": 4,
+          "both_correct": 17
+        },
+        "story-comprehension": {
+          "n": 32,
+          "candidate": 24,
+          "control": 25,
+          "gain": -0.03125,
+          "interval": [
+            -0.15625,
+            0.09375
+          ],
+          "rescues": 2,
+          "spoils": 3,
+          "both_wrong": 5,
+          "both_correct": 22
+        }
+      },
+      "candidate": 90,
+      "control": 117,
+      "rescues": 22,
+      "spoils": 49,
+      "both_wrong": 85,
+      "both_correct": 68,
+      "material": false
+    },
+    "scale-compact-102181-6144-q8_vs_checked_base": {
+      "sources": 224,
+      "orders": 1,
+      "gain": -0.14285714285714285,
+      "interval": [
+        -0.20982142857142858,
+        -0.07142857142857142
+      ],
+      "families": {
+        "commonsense": {
+          "n": 32,
+          "candidate": 13,
+          "control": 17,
+          "gain": -0.125,
+          "interval": [
+            -0.40625,
+            0.15625
+          ],
+          "rescues": 8,
+          "spoils": 12,
+          "both_wrong": 7,
+          "both_correct": 5
+        },
+        "deduction": {
+          "n": 32,
+          "candidate": 11,
+          "control": 14,
+          "gain": -0.09375,
+          "interval": [
+            -0.28125,
+            0.09375
+          ],
+          "rescues": 3,
+          "spoils": 6,
+          "both_wrong": 15,
+          "both_correct": 8
+        },
+        "financial-reports": {
+          "n": 32,
+          "candidate": 0,
+          "control": 6,
+          "gain": -0.1875,
+          "interval": [
+            -0.34375,
+            -0.0625
+          ],
+          "rescues": 0,
+          "spoils": 6,
+          "both_wrong": 26,
+          "both_correct": 0
+        },
+        "grade-school-math": {
+          "n": 32,
+          "candidate": 3,
+          "control": 13,
+          "gain": -0.3125,
+          "interval": [
+            -0.5,
+            -0.125
+          ],
+          "rescues": 1,
+          "spoils": 11,
+          "both_wrong": 18,
+          "both_correct": 2
+        },
+        "instruction-following": {
+          "n": 32,
+          "candidate": 11,
+          "control": 17,
+          "gain": -0.1875,
+          "interval": [
+            -0.34375,
+            -0.03125
+          ],
+          "rescues": 1,
+          "spoils": 7,
+          "both_wrong": 14,
+          "both_correct": 10
+        },
+        "science": {
+          "n": 32,
+          "candidate": 22,
+          "control": 25,
+          "gain": -0.09375,
+          "interval": [
+            -0.28125,
+            0.09375
+          ],
+          "rescues": 4,
+          "spoils": 7,
+          "both_wrong": 3,
+          "both_correct": 18
+        },
+        "story-comprehension": {
+          "n": 32,
+          "candidate": 25,
+          "control": 25,
+          "gain": 0.0,
+          "interval": [
+            -0.125,
+            0.125
+          ],
+          "rescues": 2,
+          "spoils": 2,
+          "both_wrong": 5,
+          "both_correct": 23
+        }
+      },
+      "candidate": 85,
+      "control": 117,
+      "rescues": 19,
+      "spoils": 51,
+      "both_wrong": 88,
+      "both_correct": 66,
+      "material": false
+    }
+  },
+  "inputs": {
+    "scale-compact-91009-6144-q8": "a977432b1d97fa8568106465c38e8b3f8277183ffa3ff4dc821117a8cad999f3",
+    "base": "7f24a658eec0d0ed250a98c258ee57d6399f3139e7406a3371eaa504b6b2c77d",
+    "scale-compact-102181-6144-q8": "2ff5d77be8256ed02277f7c21a0cb9fa883342a85df1dc515f902097324b81f0"
+  },
+  "scope": "Source-stratified resampling at fixed fitted orders. Both candidate training orders share the initial weights and the same 224 open questions. The checked Base comparison uses Base's own two attempts and its own verifier costs."
+}

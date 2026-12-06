@@ -1,0 +1,199 @@
+{
+  "identity": {
+    "registration": "d61044e6eb4ab1fa7f9c5aae027524bc2339eea386387c5c9f9c16bb32a6d136",
+    "original_sha256": "f196b071b2470fea3a7005f3f0363930817c91f8ea8f2d4784b0ad65130ad6b9",
+    "model": "7a8ff72325a0029ffb86049d652765ee72dd0f64f74ce529c082611034d3b2c1",
+    "sample_sha256": "8a2a6b9d0babe0f1cdc1f66dea4d0a05f7d9fa8c3c0b6ab8b33b995fe969594d"
+  },
+  "rows": [
+    {
+      "id": "deduction/40690c25d7ef6c263995cdc67cd548e294bcd85f14b90f6219fe1caf8eb53192",
+      "first": {
+        "answer": "true"
+      },
+      "second": {
+        "answer": "true"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 7.066599209792912e-05,
+      "second_delivery_seconds": 3.0420051189139485e-06,
+      "selection_seconds": 0.0001099579967558384
+    },
+    {
+      "id": "commonsense/winogrande-871",
+      "first": {
+        "answer": "A"
+      },
+      "second": {
+        "answer": "A"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 4.624991561286151e-06,
+      "second_delivery_seconds": 1.0410003596916795e-06,
+      "selection_seconds": 2.8292008209973574e-05
+    },
+    {
+      "id": "grade-school-math/86a4f399d92737d362796f069fda10ac6ad1a5b134a2e6863a75bb9be0eb58fe",
+      "first": {
+        "answer": "58800",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"12*2\",\"50/2\",\"r1+r2\",\"40*30\",\"r3*r4\"]}}",
+        "execution": "executed"
+      },
+      "second": {
+        "answer": "2940000",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"12*2\",\"50/2\",\"r1+r2\",\"40*50\",\"r3*30\",\"r4*r5\"]}}",
+        "execution": "executed"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.625,
+      "swapped_b_minus_a": 0.75,
+      "log_odds_for_retry": -0.0625,
+      "comparison_tokens": [
+        264,
+        264
+      ],
+      "first_delivery_seconds": 0.0002615830017020926,
+      "second_delivery_seconds": 7.812499825377017e-05,
+      "selection_seconds": 0.2030894579947926
+    },
+    {
+      "id": "instruction-following/1845",
+      "first": {
+        "answer": "To calculate your tax, you must first determine your total income, which includes all sources of income such as wages, salaries, and any other income. You then need to calculate your deductions, which are expenses you can deduct from your income. For example, you can deduct your medical expenses, and you can also deduct your charitable contributions. You then subtract the deductions from your total income to find your taxable income. Next, you need to calculate your tax rate, which is based on your income and the tax brackets. You then multiply your taxable income by the tax rate to find your tax. Finally, you need to file your tax return, which is a form that you fill out and submit to the IRS."
+      },
+      "second": {
+        "answer": "Calculating the tax is a process that requires you to gather all the information necessary to determine the amount of taxes you are owed. This information is usually obtained by filing a tax return. Once you have calculated the amount of taxes, you must file a tax return to get those taxes paid to the tax authority. It is a complex process that requires accurate information to ensure the taxes are paid in the correct amount."
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": -0.875,
+      "swapped_b_minus_a": -0.375,
+      "log_odds_for_retry": -0.25,
+      "comparison_tokens": [
+        365,
+        365
+      ],
+      "first_delivery_seconds": 1.2208009138703346e-05,
+      "second_delivery_seconds": 5.2919931476935744e-06,
+      "selection_seconds": 0.26278699999966193
+    },
+    {
+      "id": "deduction/6d7da0c3d6e62fe956b4acd5d04b0a911196a0fd6c62328b208eebc2a57c7ab6",
+      "first": {
+        "answer": "uncertain"
+      },
+      "second": {
+        "answer": "false"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": -0.625,
+      "swapped_b_minus_a": -1.75,
+      "log_odds_for_retry": 0.5625,
+      "comparison_tokens": [
+        170,
+        170
+      ],
+      "first_delivery_seconds": 1.3625001884065568e-05,
+      "second_delivery_seconds": 2.0000006770715117e-06,
+      "selection_seconds": 0.13338316600129474
+    },
+    {
+      "id": "deduction/58887b4cbfc6b1e25aa438ec3956495716fd1e228240897c69c437effd64a01a",
+      "first": {
+        "answer": "uncertain"
+      },
+      "second": {
+        "answer": "uncertain"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 0.00011587500921450555,
+      "second_delivery_seconds": 7.750000804662704e-06,
+      "selection_seconds": 0.00016037499881349504
+    },
+    {
+      "id": "deduction/142c07b9d57d78ec6f750bfba9993f8339f788853cfe737126babcee24844cba",
+      "first": {
+        "answer": "false"
+      },
+      "second": {
+        "answer": "false"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": false,
+      "completion_fallback": false,
+      "reason": "same",
+      "first_delivery_seconds": 7.042006473056972e-06,
+      "second_delivery_seconds": 3.4999975468963385e-06,
+      "selection_seconds": 4.687499313149601e-05
+    },
+    {
+      "id": "grade-school-math/ab7f01154338f178a2e2eaccef384608c6f16bd60d42eadbdcc326f97b8eb946",
+      "first": {
+        "answer": "7.25",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"17+36\",\"r1/2\",\"r2+17\",\"r3/2\",\"r4/3\"]}}",
+        "execution": "executed"
+      },
+      "second": {
+        "answer": "5.4375",
+        "proposal": "{\"name\":\"calculate\",\"arguments\":{\"steps\":[\"17+36\",\"r1/2\",\"r2+17\",\"r3/2\",\"r4/4\"]}}",
+        "execution": "executed"
+      },
+      "ready": [
+        true,
+        true
+      ],
+      "retry": true,
+      "completion_fallback": false,
+      "reason": "checked",
+      "forward_b_minus_a": 0.375,
+      "swapped_b_minus_a": 0.25,
+      "log_odds_for_retry": 0.0625,
+      "comparison_tokens": [
+        229,
+        229
+      ],
+      "first_delivery_seconds": 0.00032462499802932143,
+      "second_delivery_seconds": 9.345800208393484e-05,
+      "selection_seconds": 0.1851828749931883
+    }
+  ],
+  "peak_mlx_bytes": 2563825668
+}
