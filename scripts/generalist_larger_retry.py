@@ -17,6 +17,27 @@ LARGE = "strong-q4"
 RULES = ("length", "uncertainty", "fixed")
 
 
+def price_ceiling(gains, durations, upfront, limit):
+    """Find the cheapest seven-batch dispatch for each attainable rescue count."""
+    costs = [{0: 0.0}] + [{} for _ in range(7)]
+    for gain, seconds in zip(gains, durations, strict=True):
+        for count in range(7, 0, -1):
+            for old, spent in costs[count - 1].items():
+                total = old + gain
+                costs[count][total] = min(
+                    costs[count].get(total, float("inf")), spent + seconds
+                )
+    if max(costs[7]) != sum(sorted(gains, reverse=True)[:7]):
+        raise ValueError("Unpriced oracle disagrees with the seven largest batches")
+    affordable = [g for g, t in costs[7].items() if t + upfront <= limit]
+    return {
+        "maximum_rescues": max(affordable) if affordable else None,
+        "least_total_seconds_by_available_rescues": {
+            str(g): upfront + t for g, t in sorted(costs[7].items())
+        },
+    }
+
+
 def plan(arm):
     """Choose batches without reading the larger reader's outputs or any grades."""
     schedule = []
@@ -82,6 +103,7 @@ def report():
         retry = read(RETRY / (a + ".json"))
         ready = set()
         oracle_gains = []
+        usable_gains = []
         for block, raw in zip(schedule, rows, strict=True):
             if block["ids"] != [r["id"] for r in raw["rows"]]:
                 raise ValueError("Stored decode batches have different orders")
@@ -90,6 +112,12 @@ def report():
                     ready.add(r["id"])
             oracle_gains.append(
                 sum(big[k]["content"] and not prior[k]["content"] for k in block["ids"])
+            )
+            usable_gains.append(
+                sum(
+                    k in ready and big[k]["content"] and not prior[k]["content"]
+                    for k in block["ids"]
+                )
             )
         original = sum(z["content"] for z in prior.values())
         rules = {}
@@ -126,6 +154,14 @@ def report():
             "oracle_unrestricted": original + sum(oracle_gains),
             "oracle_seven_batches": original
             + sum(sorted(oracle_gains, reverse=True)[:7]),
+            "oracle_seven_usable": original
+            + sum(sorted(usable_gains, reverse=True)[:7]),
+            "usable_seven_with_price": price_ceiling(
+                usable_gains,
+                [r["batch_seconds"] for r in rows],
+                retry["service_seconds"]["first"] + rows[0]["load_seconds"],
+                0.75 * 334.12,
+            ),
             "rules": rules,
         }
     live = {
