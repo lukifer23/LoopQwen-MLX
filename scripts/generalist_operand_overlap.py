@@ -65,9 +65,93 @@ def audit():
     )
 
 
-def lineage_results(readers):
+def scaled_exposure():
+    from scripts.generalist_material import EXT
+    from scripts.generalist_service_scale_data import PIN as data_pin
+    from scripts.generalist_service_scale_data import TRAIN as train_path
+    from scripts.generalist_service_scale_fit import FOLDER as folder
+
+    previous = OUT / "source-exposure.json"
+    spans = folder / "overlap.json"
+    old = read(previous)
+    matches = read(spans)["corpora"]["service-scale"]
+    if (
+        matches["sha256"] != digest(train_path)
+        or matches["sha256"] != read(data_pin)["training"]
+    ):
+        raise ValueError("Different fitting exposure")
+    books = {}
+    for split in ("train", "dev"):
+        path = EXT / "coqa" / ("coqa-" + split + "-v1.0.json")
+        if digest(path) != old["inputs"][str(path)]:
+            raise ValueError(path)
+        for r in read(path)["data"]:
+            filename = r["filename"]
+            if r["source"] == "gutenberg":
+                filename = filename.split(".txt/", 1)[0]
+            books[r["id"]] = (r["source"], filename)
+    training = read(train_path)
+    stories = {books[r["source"]] for r in training if r["family"] == "story"}
+    filings = {
+        "/".join(r["source"].split("/")[:2])
+        for r in training
+        if r["family"] == "edited-report"
+    }
+    affected = {(x["split"], x["held_id"]) for x in matches["matches"]}
+    results = {}
+    for split, old_set in old["splits"].items():
+        p = DATA / (split + ".json")
+        if digest(p) != old["inputs"][str(p)]:
+            raise ValueError(p)
+        cases = read(p)
+        keep = set(old_set["retained_ids"])
+        excluded = list(old_set["excluded"])
+        new = []
+        for r in cases:
+            k = r["id"]
+            if k not in keep:
+                continue
+            reasons = []
+            if (split, k) in affected:
+                reasons.append("Shared 32-token window with the scaled fitting corpus")
+            if r["family"] == "story-comprehension" and books[r["key"]] in stories:
+                reasons.append(
+                    "CoQA source and filename or Gutenberg book reused in the scaled fit"
+                )
+            if r["family"] == "financial-reports" and r["group"] in filings:
+                reasons.append("Issuer and fiscal year reused in the scaled fit")
+            if reasons:
+                keep.remove(k)
+                new.append({"id": k, "reasons": reasons})
+        result = {
+            "retained_ids": [r["id"] for r in cases if r["id"] in keep],
+            "excluded": excluded + new,
+            "additional_exclusions": new,
+            "original_kept": len(old_set["retained_ids"]),
+        }
+        _, groups = retained_lineages(cases, result)
+        result["retained_lineages_by_family"] = Counter(f for f, _ in groups)
+        results[split] = result
+    save(
+        folder / "source-exposure.json",
+        {
+            "ancestor_screen": digest(previous),
+            "scaled_exact_span_screen": digest(spans),
+            "scaled_train": digest(train_path),
+            "splits": results,
+            "scope": "Add exact 32-token matches, the 512 new story source filenames (Gutenberg grouped by book), and the 128 exhibit issuer-years to the published historical exclusions. Preserve the original full panels. The sensitivity additionally gives an issuer one vote within a family. This does not exclude all paraphrase, ancestor-corpus or upstream pretraining exposure.",
+        },
+    )
+    return results
+
+
+def lineage_results(readers, audit=None):
     cases = read(DATA / "development.json")
-    previous = read(OUT / "source-exposure.json")["splits"]["development"]
+    previous = (
+        audit
+        if audit is not None
+        else read(OUT / "source-exposure.json")["splits"]["development"]
+    )
     keep, groups = retained_lineages(cases, previous)
     base = flags("base", LONG)
     arms = {}
@@ -103,6 +187,9 @@ def sensitivity(scale=False):
                 "source_screen": digest(OUT / "source-exposure.json"),
                 "scope": "Historical 208-request exposure screen. The two company-year duplicates each share their issuer vote. New prompt duplication and publisher split checks are recorded with the scaled training corpus.",
                 **lineage_results(fitted),
+                "plus_scaled_exposure": lineage_results(
+                    fitted, scaled_exposure()["development"]
+                ),
             },
         )
     else:

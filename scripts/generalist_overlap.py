@@ -7,8 +7,9 @@ from loopqwen.io import digest, read, save
 from scripts.generalist_material import DATA, OUT, ROOT, lines
 
 
-def audit():
+def audit(scale=False):
     key_width = 32
+    stride = 1 if scale else 8
     index = defaultdict(list)
     held = {}
     pins = {}
@@ -20,27 +21,43 @@ def audit():
             ids = item["prompt_ids"]
             held[key] = ids
             packed = array("I", ids).tobytes()
-            for i in range(0, len(ids) - key_width + 1, 8):
+            for i in range(0, len(ids) - key_width + 1, stride):
                 index[packed[4 * i : 4 * (i + key_width)]].append((key, i))
     reports = {}
-    for name in ("training", "distill", "preferences-train", "trajectory"):
-        path = DATA / (name + ".jsonl")
-        stamp = {
-            "training": "training",
-            "distill": "distill-data",
-            "trajectory": "trajectory-data",
-        }.get(name)
-        pin = (
-            read(ROOT / (stamp + ".json"))["sha256"]
-            if stamp
-            else read(ROOT / "preference-data.json")["splits"]["train"]["sha256"]
-        )
+    if scale:
+        from scripts.generalist_service_scale_data import PIN, TRAIN
+
+        inputs = [
+            (
+                "service-scale",
+                TRAIN,
+                read(PIN)["training"],
+                ("compact", "a", "full_answer"),
+            )
+        ]
+    else:
+        inputs = []
+        for name in ("training", "distill", "preferences-train", "trajectory"):
+            stamp = {
+                "training": "training",
+                "distill": "distill-data",
+                "trajectory": "trajectory-data",
+            }.get(name)
+            pin = (
+                read(ROOT / (stamp + ".json"))["sha256"]
+                if stamp
+                else read(ROOT / "preference-data.json")["splits"]["train"]["sha256"]
+            )
+            inputs.append(
+                (name, DATA / (name + ".jsonl"), pin, ("p", "a", "chosen", "rejected"))
+            )
+    for name, path, pin, parts in inputs:
         if digest(path) != pin:
             raise ValueError(path)
         hits = []
         total = Counter()
-        for i, row in enumerate(lines(path)):
-            for part in ("p", "a", "chosen", "rejected"):
+        for i, row in enumerate(read(path) if scale else lines(path)):
+            for part in parts:
                 if part not in row:
                     continue
                 ids = row[part]
@@ -84,7 +101,11 @@ def audit():
                     hits.append(
                         {
                             "training_index": i,
-                            "training_id": str(row.get("source_id", row.get("id"))),
+                            "training_id": str(
+                                row["source"]
+                                if scale
+                                else row.get("source_id", row.get("id"))
+                            ),
                             "family": row.get("family", row.get("source")),
                             "part": part,
                             "split": key[0],
@@ -100,16 +121,22 @@ def audit():
             flush=True,
         )
     save(
-        OUT / "overlap.json",
+        (OUT / "service-scale" if scale else OUT) / "overlap.json",
         {
             "evaluation_sha256": pins,
             "indexed_width": key_width,
-            "evaluation_stride": 8,
-            "scope": "All available fitting rows, including rows beyond released training horizons. Each held prompt is indexed without reading its labels. Training request and target segments are scanned separately at every position. Every shared contiguous span of at least 39 tokens contains an indexed window. Records give the longest detected span per training segment and held request. Shorter, translated, paraphrased and upstream pretraining exposure can escape this check.",
+            "evaluation_stride": stride,
+            "scope": "All 6,144 fitting requests and both sets of targets, separately. Every contiguous 32-token evaluation prompt window is indexed; reported matches are the longest contiguous span per training part and held request. Public text duplication does not establish answer leakage. Pretraining is outside the scan."
+            if scale
+            else "All available fitting rows, including rows beyond released training horizons. Each held prompt is indexed without reading its labels. Training request and target segments are scanned separately at every position. Every shared contiguous span of at least 39 tokens contains an indexed window. Records give the longest detected span per training segment and held request. Shorter, translated, paraphrased and upstream pretraining exposure can escape this check.",
             "corpora": reports,
         },
     )
 
 
 if __name__ == "__main__":
-    audit()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scale", action="store_true")
+    audit(parser.parse_args().scale)
