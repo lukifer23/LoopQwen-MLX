@@ -1,0 +1,194 @@
+{
+  "source": "examples/procedure/dispatch-shift.txt",
+  "example_sha256": "0a40205af64f6b3b0ace733c93466603a44e261d041697c6e32992f77715964a",
+  "states": [
+    {
+      "version": 2,
+      "parent": null,
+      "calendar": {
+        "kind": "calendar-cutoffs-v1",
+        "source_sha256": "0a40205af64f6b3b0ace733c93466603a44e261d041697c6e32992f77715964a",
+        "cutoffs": {
+          "Escrow": 595,
+          "Dispatch": 930
+        }
+      }
+    },
+    {
+      "version": 2,
+      "parent": "e868fd96cdd86774674ec8b1e87ccb00a4047e0aeceda9122d2097b72fc22c98",
+      "calendar": {
+        "kind": "calendar-cutoffs-v1",
+        "source_sha256": "562302509a581a127df382175873ebefbbdb9e0b52f961ea4cb95948fa31d818",
+        "cutoffs": {
+          "Escrow": 610,
+          "Dispatch": 930
+        }
+      }
+    }
+  ],
+  "commands": [
+    {
+      "args": [
+        "ingest",
+        "card.txt",
+        "--representation",
+        "calendar"
+      ],
+      "wall_seconds": 0.19416829200054053,
+      "reply": {
+        "revision": "e868fd96cdd86774674ec8b1e87ccb00a4047e0aeceda9122d2097b72fc22c98",
+        "parent": null,
+        "artifact_bytes": 192,
+        "seconds": 0.010720291000325233
+      }
+    },
+    {
+      "args": [
+        "revise",
+        "card.txt",
+        "--parent",
+        "e868fd96cdd86774674ec8b1e87ccb00a4047e0aeceda9122d2097b72fc22c98"
+      ],
+      "wall_seconds": 0.05421416700119153,
+      "reply": {
+        "revision": "235909b1135ec68e41efad1c087568200bd24c3941da73cc8364109bbf294932",
+        "parent": "e868fd96cdd86774674ec8b1e87ccb00a4047e0aeceda9122d2097b72fc22c98",
+        "artifact_bytes": 254,
+        "seconds": 0.020562125006108545
+      }
+    },
+    {
+      "args": [
+        "compare",
+        "e868fd96cdd86774674ec8b1e87ccb00a4047e0aeceda9122d2097b72fc22c98",
+        "235909b1135ec68e41efad1c087568200bd24c3941da73cc8364109bbf294932",
+        "At Escrow, when does eligibility end in UTC? Answer HH:MM."
+      ],
+      "wall_seconds": 0.05181616700429004,
+      "reply": [
+        {
+          "revision": "e868fd96cdd86774674ec8b1e87ccb00a4047e0aeceda9122d2097b72fc22c98",
+          "question": "At Escrow, when does eligibility end in UTC? Answer HH:MM.",
+          "result": {
+            "value": "09:55"
+          },
+          "status": "answered",
+          "source_open": false,
+          "artifact_bytes": 192,
+          "seconds": 0.0033045839954866096
+        },
+        {
+          "revision": "235909b1135ec68e41efad1c087568200bd24c3941da73cc8364109bbf294932",
+          "question": "At Escrow, when does eligibility end in UTC? Answer HH:MM.",
+          "result": {
+            "value": "10:10"
+          },
+          "status": "answered",
+          "source_open": false,
+          "artifact_bytes": 254,
+          "seconds": 6.158300675451756e-05
+        }
+      ]
+    },
+    {
+      "args": [
+        "compare",
+        "e868fd96cdd86774674ec8b1e87ccb00a4047e0aeceda9122d2097b72fc22c98",
+        "235909b1135ec68e41efad1c087568200bd24c3941da73cc8364109bbf294932",
+        "Can Escrow accept a 10:05 UTC submission under this edition? Reply YES or NO."
+      ],
+      "wall_seconds": 0.03403091599466279,
+      "reply": [
+        {
+          "revision": "e868fd96cdd86774674ec8b1e87ccb00a4047e0aeceda9122d2097b72fc22c98",
+          "question": "Can Escrow accept a 10:05 UTC submission under this edition? Reply YES or NO.",
+          "result": {
+            "value": "NO"
+          },
+          "status": "answered",
+          "source_open": false,
+          "artifact_bytes": 192,
+          "seconds": 0.0033602920011617243
+        },
+        {
+          "revision": "235909b1135ec68e41efad1c087568200bd24c3941da73cc8364109bbf294932",
+          "question": "Can Escrow accept a 10:05 UTC submission under this edition? Reply YES or NO.",
+          "result": {
+            "value": "YES"
+          },
+          "status": "answered",
+          "source_open": false,
+          "artifact_bytes": 254,
+          "seconds": 6.858300184831023e-05
+        }
+      ]
+    },
+    {
+      "args": [
+        "compare",
+        "e868fd96cdd86774674ec8b1e87ccb00a4047e0aeceda9122d2097b72fc22c98",
+        "235909b1135ec68e41efad1c087568200bd24c3941da73cc8364109bbf294932",
+        "When must Dispatch have its packet? Return HH:MM in UTC."
+      ],
+      "wall_seconds": 0.033910666999872774,
+      "reply": [
+        {
+          "revision": "e868fd96cdd86774674ec8b1e87ccb00a4047e0aeceda9122d2097b72fc22c98",
+          "question": "When must Dispatch have its packet? Return HH:MM in UTC.",
+          "result": {
+            "value": "15:30"
+          },
+          "status": "answered",
+          "source_open": false,
+          "artifact_bytes": 192,
+          "seconds": 0.0031645839917473495
+        },
+        {
+          "revision": "235909b1135ec68e41efad1c087568200bd24c3941da73cc8364109bbf294932",
+          "question": "When must Dispatch have its packet? Return HH:MM in UTC.",
+          "result": {
+            "value": "15:30"
+          },
+          "status": "answered",
+          "source_open": false,
+          "artifact_bytes": 254,
+          "seconds": 6.337500235531479e-05
+        }
+      ]
+    },
+    {
+      "args": [
+        "compare",
+        "e868fd96cdd86774674ec8b1e87ccb00a4047e0aeceda9122d2097b72fc22c98",
+        "235909b1135ec68e41efad1c087568200bd24c3941da73cc8364109bbf294932",
+        "Who signed this card?"
+      ],
+      "wall_seconds": 0.033980499996687286,
+      "reply": [
+        {
+          "revision": "e868fd96cdd86774674ec8b1e87ccb00a4047e0aeceda9122d2097b72fc22c98",
+          "question": "Who signed this card?",
+          "result": null,
+          "status": "unsupported",
+          "source_open": false,
+          "artifact_bytes": 192,
+          "seconds": 0.0032357500022044405
+        },
+        {
+          "revision": "235909b1135ec68e41efad1c087568200bd24c3941da73cc8364109bbf294932",
+          "question": "Who signed this card?",
+          "result": null,
+          "status": "unsupported",
+          "source_open": false,
+          "artifact_bytes": 254,
+          "seconds": 6.208299600984901e-05
+        }
+      ]
+    }
+  ],
+  "installed_package": "/Users/admin/Downloads/CodeProjects/LoopQwen-MLX/outputs/generalist-operand/installed-compiler/env/lib/python3.12/site-packages/loopqwen/__init__.py",
+  "answered": 6,
+  "unsupported": 2,
+  "installation": "843789456ecc42b3e527bcd55288570e7e2148aabf21e68d5ef04f400e381721"
+}

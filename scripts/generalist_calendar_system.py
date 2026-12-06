@@ -2,7 +2,9 @@
 
 import argparse
 import json
+import os
 import statistics
+import subprocess
 import tempfile
 import time
 from pathlib import Path
@@ -75,10 +77,108 @@ def benchmark():
     )
 
 
+def installed_example(cli):
+    """Compare two manually authored editions with a new installed process per command."""
+    cli = cli.resolve()
+    source = Path("examples/procedure/dispatch-shift.txt")
+    original = source.read_text()
+    questions = (
+        "At Escrow, when does eligibility end in UTC? Answer HH:MM.",
+        "Can Escrow accept a 10:05 UTC submission under this edition? Reply YES or NO.",
+        "When must Dispatch have its packet? Return HH:MM in UTC.",
+        "Who signed this card?",
+    )
+    expected = (("09:55", "10:10"), ("NO", "YES"), ("15:30", "15:30"), (None, None))
+    env = os.environ.copy()
+    env.pop("PYTHONPATH", None)
+    commands = []
+    with tempfile.TemporaryDirectory() as folder:
+        tmp = Path(folder)
+        module = subprocess.check_output(
+            [
+                cli.with_name("python"),
+                "-I",
+                "-c",
+                "import loopqwen; print(loopqwen.__file__)",
+            ],
+            cwd=tmp,
+            env=env,
+            text=True,
+        ).strip()
+        if not Path(module).is_relative_to(cli.parents[1]):
+            raise ValueError(
+                "Expected a wheel installed inside the demonstration environment"
+            )
+
+        def run(*args):
+            start = time.perf_counter()
+            reply = json.loads(
+                subprocess.check_output(
+                    [cli, "procedure", "--store", "states", *args],
+                    cwd=tmp,
+                    env=env,
+                    text=True,
+                )
+            )
+            commands.append(
+                {
+                    "args": args,
+                    "wall_seconds": time.perf_counter() - start,
+                    "reply": reply,
+                }
+            )
+            return reply
+
+        path = tmp / "card.txt"
+        path.write_text(original)
+        one = run("ingest", path.name, "--representation", "calendar")
+        path.write_text(
+            original.replace("Edition 1.", "Edition 2.").replace("35 min.", "20 min.")
+        )
+        two = run("revise", path.name, "--parent", one["revision"])
+        path.unlink()
+        stored = []
+        for expected_parent, r in zip((None, one["revision"]), (one, two), strict=True):
+            saved = tmp / "states" / (r["revision"] + ".json")
+            state = read(saved)
+            if (
+                digest(saved) != r["revision"]
+                or state["parent"] != expected_parent
+                or set(state) != {"version", "parent", "calendar"}
+            ):
+                raise ValueError("Invalid stored revision")
+            stored.append(state)
+        for q, values in zip(questions, expected, strict=True):
+            pair = run("compare", one["revision"], two["revision"], q)
+            for reply, version, value in zip(pair, (one, two), values, strict=True):
+                if (
+                    reply["revision"],
+                    reply["source_open"],
+                    reply["artifact_bytes"],
+                ) != (version["revision"], False, version["artifact_bytes"]):
+                    raise ValueError("Wrong version or source boundary")
+                actual = (reply["result"] or {}).get("value")
+                if actual != value or reply["status"] != (
+                    "answered" if value else "unsupported"
+                ):
+                    raise ValueError("Unexpected installed answer")
+    return {
+        "source": str(source),
+        "example_sha256": digest(source),
+        "states": stored,
+        "commands": commands,
+        "installed_package": module,
+        "answered": 6,
+        "unsupported": 2,
+    }
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="task", required=True)
     sub.add_parser("benchmark")
+    demo = sub.add_parser("demo")
+    demo.add_argument("--cli", type=Path, required=True)
     compile_cli = sub.add_parser("write")
     compile_cli.add_argument("document", type=Path)
     compile_cli.add_argument("folder", type=Path)
@@ -88,6 +188,8 @@ if __name__ == "__main__":
     a = cli.parse_args()
     if a.task == "benchmark":
         benchmark()
+    elif a.task == "demo":
+        print(json.dumps(installed_example(a.cli), indent=2))
     elif a.task == "write":
         print(write(a.document.read_text(), a.folder))
     else:
