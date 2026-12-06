@@ -181,29 +181,30 @@ def replies(args, supplied_requests=None):
         raise ValueError("Tokenizer differs from the evaluated stopping policy")
     tok.eos_token_ids = [ids[0] for ids in stops]
     load_seconds = time.monotonic() - start
+
+    def decode(ids, sampler=None):
+        result = batch_generate(
+            model,
+            tok,
+            [ids],
+            sampler=sampler,
+            max_tokens=args.max_tokens,
+            return_token_ids=True,
+            prefill_batch_size=1,
+            completion_batch_size=1,
+            prefill_step_size=192,
+        )
+        generated = result.token_ids[0]
+        raw = tok.decode(generated)
+        visible = raw.strip() if direct else raw.partition("</think>")[2].strip()
+        return raw, visible, len(generated)
+
     for index, (request_id, prompt) in enumerate(chain((first,), rows)):
         begin = time.monotonic()
         described = getattr(args, "describe_calculator", False)
         ids = prompt_ids(tok, prompt, direct, describe_calculator=described)
 
-        def decode(sampler=None):
-            result = batch_generate(
-                model,
-                tok,
-                [ids],
-                sampler=sampler,
-                max_tokens=args.max_tokens,
-                return_token_ids=True,
-                prefill_batch_size=1,
-                completion_batch_size=1,
-                prefill_step_size=192,
-            )
-            generated = result.token_ids[0]
-            raw = tok.decode(generated)
-            visible = raw.strip() if direct else raw.partition("</think>")[2].strip()
-            return raw, visible, len(generated)
-
-        raw, answer, length = decode()
+        raw, answer, length = decode(ids)
         checked = getattr(args, "checked_retry", False)
         revision = None
         if checked:
@@ -215,7 +216,7 @@ def replies(args, supplied_requests=None):
             first_seconds = time.monotonic() - begin
             start_retry = time.monotonic()
             mx.random.seed(72593 + index)
-            alternative = decode(make_sampler(temp=0.7, top_p=0.9))
+            alternative = decode(ids, make_sampler(temp=0.7, top_p=0.9))
             retry_seconds = time.monotonic() - start_retry
             start_check = time.monotonic()
             options = [tok.encode(v, add_special_tokens=False) for v in "AB"]
