@@ -72,6 +72,9 @@ def worker_costs(folder):
 
 def account():
     ledger = worker_costs(FOLDER)
+    resources = {
+        k: ledger.pop(k) for k in ("peak_mlx_bytes", "max_initial_to_final_swap_growth")
+    }
     core = {}
     for a in ARMS:
         core[a] = {
@@ -115,6 +118,7 @@ def account():
         "training_updates": sum(
             result["arms"][a]["training"]["sums"]["updates"] for a in ARMS
         ),
+        **resources,
         "core_report": digest(FOLDER / "result.json"),
         "scope": "New native generations exclude historical controls, calculator re-scoring, execution-only systems, likelihood inputs and forced-prefix probes. A cap still counts as one attempted native reply. Retained private fit files are the four deltas and their last two optimizer generations. Device peak is MLX allocation. System-wide swap growth is observed at worker boundaries.",
     }
