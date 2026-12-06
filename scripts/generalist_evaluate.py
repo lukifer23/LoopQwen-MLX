@@ -168,6 +168,15 @@ def run(arm, split, width=8, protocol="thinking"):
             if cross_pin["design"] != digest(crossing.DESIGN) or cross_pin["arm"] != arm:
                 raise ValueError("Different trained reader prompt crossing")
             group_budget = crossing.LIMIT
+    elif arm.startswith("operand-"):
+        from scripts.generalist_operand_data import ARMS, DESIGN, EVAL, PIN
+
+        protocols = {"thinking", "thinking-long"} if split == "development" else {"thinking"}
+        if (arm not in ARMS or width != 8 or protocol not in protocols
+                or split not in {"development", "calculator-exhibits", "calculator-tatqa", "report-context"}
+                or read(PIN)["design"] != digest(DESIGN)):
+            raise ValueError("Changed operand alignment service protocol")
+        group_budget = EVAL
     elif arm.startswith("preserved-"):
         from scripts.generalist_decision_teacher import ARMS, DESIGN, EVAL, PIN
 

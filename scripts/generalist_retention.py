@@ -129,6 +129,12 @@ def run(arm, repeat=False):
         budget = PROCEDURE_TRANSFER
     if arm.startswith("average-"):
         budget = WEIGHT_AVERAGE
+    if arm.startswith("operand-"):
+        from scripts.generalist_operand_data import ARMS, DESIGN, EVAL, PIN
+
+        if arm not in ARMS or read(PIN)["design"] != digest(DESIGN):
+            raise ValueError("Changed operand alignment retention protocol")
+        budget = EVAL
     if arm.startswith("preserved-"):
         from scripts.generalist_decision_teacher import ARMS, DESIGN, EVAL, PIN
 

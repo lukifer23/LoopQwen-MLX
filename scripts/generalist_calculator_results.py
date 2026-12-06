@@ -55,14 +55,14 @@ def correct(text, target, edited):
     )
 
 
-def rows_for(arm, split):
-    folder = OUT / "generation" / split / "thinking/batch-8" / arm
+def rows_for(arm, split, protocol="thinking"):
+    folder = OUT / "generation" / split / protocol / "batch-8" / arm
     for p in sorted(folder.glob("*.json")):
         yield p, read(p)
 
 
-def ordinary(arm):
-    dest = OUT / "generation/development/thinking-calculator/batch-8" / arm
+def ordinary(arm, protocol="thinking"):
+    dest = OUT / "generation/development" / (protocol + "-calculator") / "batch-8" / arm
     methods = {
         str(p): digest(p)
         for p in (
@@ -72,13 +72,13 @@ def ordinary(arm):
         )
     }
     count = 0
-    for p, b in rows_for(arm, "development"):
+    for p, b in rows_for(arm, "development", protocol):
         out = dest / p.name
         ident = {
             **b["identity"],
             "raw_generation": digest(p),
             "calculator": methods,
-            "protocol": "thinking-calculator",
+            "protocol": protocol + "-calculator",
         }
         count += len(b["rows"])
         if out.exists():
@@ -546,7 +546,7 @@ def report():
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument(
-        "phase", choices=["qualification", "exhibits", "transfer", "ordinary", "report"]
+        "phase", choices=["qualification", "exhibits", "transfer", "ordinary", "ordinary-long", "report"]
     )
     from scripts.generalist_anchor_data import ACTORS as anchored
 
@@ -554,12 +554,13 @@ if __name__ == "__main__":
 
     from scripts.generalist_filing_fit import ARMS as filing_arms
     from scripts.generalist_filing_dose import ARM as dose
+    from scripts.generalist_operand_data import ARMS as operand
     from scripts.generalist_decision_teacher import ARMS as preserved
     from scripts.generalist_technical_rehearsal import ARMS as nonfiction
     from scripts.generalist_prose_repair import ARM as repaired
     from scripts.generalist_rehearsal_visits import ONCE
 
-    cli.add_argument("--arm", choices=(*ACTORS, *anchored, repeated, *ONCE, *filing_arms, dose, repaired, *nonfiction.values(), *preserved))
+    cli.add_argument("--arm", choices=(*ACTORS, *anchored, repeated, *ONCE, *filing_arms, dose, repaired, *nonfiction.values(), *preserved, *operand))
     a = cli.parse_args()
     if a.phase == "qualification":
         audit()
@@ -567,7 +568,7 @@ if __name__ == "__main__":
         report()
     elif a.arm is None:
         cli.error("Reader required for this phase")
-    elif a.phase == "ordinary":
-        ordinary(a.arm)
+    elif a.phase in ("ordinary", "ordinary-long"):
+        ordinary(a.arm, "thinking-long" if a.phase == "ordinary-long" else "thinking")
     else:
         exhibits(a.arm, transfer=a.phase == "transfer")
