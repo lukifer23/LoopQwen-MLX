@@ -134,6 +134,7 @@ def run(arm, split, width=8, protocol="thinking"):
             "calculator-exhibits",
             "calculator-tatqa",
             "calendar-handoff",
+            "clearance-return",
             "operand-visit",
             "delivery-pairs",
             "service-forks",
@@ -185,6 +186,15 @@ def run(arm, split, width=8, protocol="thinking"):
                 or pin["design"] != digest(DESIGN) or pin["worlds"] != digest(WORLDS)):
             raise ValueError("Changed independent handoff transfer protocol")
         group_budget, additional_budget = EVAL, ("operand-calendar-transfer", 400)
+    elif split == "clearance-return":
+        from scripts.generalist_clearance_return import DESIGN, LIMIT, READERS
+        from scripts.generalist_service_scale_fit import ARMS, EVAL, FOLDER
+
+        if (arm not in READERS or width != 8 or protocol != "thinking" or
+            pin["design"] != digest(DESIGN) or
+            not all((FOLDER / (name + ".json")).is_file() for name in ARMS)):
+            raise ValueError("Clearance returns require the registered readers and completed primary comparisons")
+        group_budget, additional_budget = EVAL, LIMIT
     elif arm.startswith("scale-"):
         from scripts.generalist_service_scale_fit import ARMS, DESIGN, EVAL, PIN
 
@@ -568,6 +578,7 @@ if __name__ == "__main__":
             "service-forks",
             "report-context",
             "calendar-handoff",
+            "clearance-return",
             "operand-visit",
             "publisher-service",
             "publisher-scalar-service",
