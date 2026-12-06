@@ -121,8 +121,12 @@ def campaign():
             arm_receipt(arm, folder=DEST, pin=PIN)
             states[arm] = {"completed": True, "receipt": digest(DEST / (arm + ".json"))}
             results()
-        except RuntimeError as exc:
-            states[arm] = {"completed": False, "error": str(exc)}
+        except (RuntimeError, ValueError, FileNotFoundError) as exc:
+            states[arm] = {
+                "completed": False,
+                "error": f"{type(exc).__name__}: {exc}",
+            }
+            print(arm, states[arm]["error"], flush=True)
         save(DEST / "disposition.json", {"registration": digest(PIN), "arms": states})
     if all(r["completed"] for r in states.values()):
         interventions = {}
