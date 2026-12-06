@@ -79,6 +79,11 @@ def add_command(sub):
         action="store_true",
         help="Recompute an explicit final equality when a completed scalar answer repeats its stated result",
     )
+    p.add_argument(
+        "--checked-retry",
+        action="store_true",
+        help="Sample a second answer, execute proposed arithmetic, then use the same reader to choose between completed alternatives",
+    )
     p.add_argument("--max-tokens", type=int, default=384)
 
 
@@ -176,35 +181,81 @@ def replies(args, supplied_requests=None):
         raise ValueError("Tokenizer differs from the evaluated stopping policy")
     tok.eos_token_ids = [ids[0] for ids in stops]
     load_seconds = time.monotonic() - start
-    for request_id, prompt in chain((first,), rows):
+    for index, (request_id, prompt) in enumerate(chain((first,), rows)):
         begin = time.monotonic()
         described = getattr(args, "describe_calculator", False)
         ids = prompt_ids(tok, prompt, direct, describe_calculator=described)
-        result = batch_generate(
-            model,
-            tok,
-            [ids],
-            max_tokens=args.max_tokens,
-            return_token_ids=True,
-            prefill_batch_size=1,
-            completion_batch_size=1,
-            prefill_step_size=192,
-        )
-        raw = tok.decode(result.token_ids[0])
+
+        def decode(sampler=None):
+            result = batch_generate(
+                model,
+                tok,
+                [ids],
+                sampler=sampler,
+                max_tokens=args.max_tokens,
+                return_token_ids=True,
+                prefill_batch_size=1,
+                completion_batch_size=1,
+                prefill_step_size=192,
+            )
+            generated = result.token_ids[0]
+            raw = tok.decode(generated)
+            visible = raw.strip() if direct else raw.partition("</think>")[2].strip()
+            return raw, visible, len(generated)
+
+        raw, answer, length = decode()
+        checked = getattr(args, "checked_retry", False)
+        revision = None
+        if checked:
+            import mlx.core as mx
+            from mlx_lm.sample_utils import make_sampler
+
+            from .answer_revision import proposed, select
+
+            first_seconds = time.monotonic() - begin
+            start_retry = time.monotonic()
+            mx.random.seed(72593 + index)
+            alternative = decode(make_sampler(temp=0.7, top_p=0.9))
+            retry_seconds = time.monotonic() - start_retry
+            start_check = time.monotonic()
+            options = [tok.encode(v, add_special_tokens=False) for v in "AB"]
+            if any(len(v) != 1 for v in options):
+                raise ValueError("Comparison options must use one token")
+            original = proposed(answer, length >= args.max_tokens)
+            retry = proposed(alternative[1], alternative[2] >= args.max_tokens)
+            picked = select(
+                model, tok, prompt, original, retry, [v[0] for v in options]
+            )
+            mx.synchronize()
+            revision = {
+                **picked,
+                "first": original[0],
+                "second": retry[0],
+                "ready": [original[1], retry[1]],
+                "generated_tokens": [length, alternative[2]],
+                "sampling_seed": 72593 + index,
+                "first_seconds": first_seconds,
+                "retry_seconds": retry_seconds,
+                "check_seconds": time.monotonic() - start_check,
+            }
+            if picked["retry"]:
+                raw, answer, length = alternative
         reply = {
             "release": identity,
             "bits": bits,
             "attention_layer_19_visits": 2 if trained and not single else 1,
-            "answer": raw.strip() if direct else raw.partition("</think>")[2].strip(),
+            "answer": answer,
             "protocol": "native-direct" if direct else "thinking",
             "text": raw,
-            "finished": len(result.token_ids[0]) < args.max_tokens,
-            "generated_tokens": len(result.token_ids[0]),
+            "finished": length < args.max_tokens,
+            "generated_tokens": length,
             "prompt_tokens": len(ids),
             "load_seconds": load_seconds,
             "service_seconds": time.monotonic() - begin,
         }
-        if getattr(args, "calculator", False) or described:
+        if checked:
+            reply["revision"] = revision
+        if getattr(args, "calculator", False) or described or checked:
             from .generalist_calculator import deliver
 
             action = deliver(reply["answer"], finished=reply["finished"])
