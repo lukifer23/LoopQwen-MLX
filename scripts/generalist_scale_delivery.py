@@ -11,13 +11,14 @@ from scripts.generalist_material import DATA
 from scripts.generalist_operand_campaign import LONG
 from scripts.generalist_operand_results import flags, paired_sources
 from scripts.generalist_seed_comparison import retained_lineages
-from scripts.generalist_service_scale_fit import ARMS, FOLDER, PARENT
+from scripts.generalist_service_scale_fit import FOLDER
 from scripts.generalist_trajectory_extension import macro_interval
 
 
-def report(first_order=False):
-    arms = ("base", PARENT, *(ARMS[:2] if first_order else ARMS))
-    _, _, _, design, labels = suite(False, True)
+def report(first_order=False, modulation=False):
+    arms, _, folder, design, labels = suite(False, not modulation, modulation)
+    if first_order:
+        arms = arms[:4]
     review = grades(labels)
     _, assignments, inputs = collect(arms, LONG)
     cases = read(DATA / "development.json")
@@ -74,11 +75,13 @@ def report(first_order=False):
         "paired_vs_base": effects,
         "scope": "Post hoc sensitivity on the open ordinary panel. Six families use the completed original content grade. The writing family requires the model-blinded substantive product grade, optionally intersected with the strict instruction checker. Qualifying for either sensitivity does not alter preregistered gates.",
     }
-    save(FOLDER / "finished-delivery.json", out)
+    save(folder / "finished-delivery.json", out)
     print(counts, flush=True)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--first-order", action="store_true")
-    report(p.parse_args().first_order)
+    p.add_argument("--modulation", action="store_true")
+    args = p.parse_args()
+    report(args.first_order, args.modulation)
