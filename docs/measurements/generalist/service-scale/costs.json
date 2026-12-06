@@ -1,0 +1,2141 @@
+{
+  "stages_seconds": {
+    "eval": 1105.8984152510238,
+    "fit": 5644.120334415013
+  },
+  "additional_within_eval_seconds": {
+    "scale-clearance-return": 304.05386133301363
+  },
+  "jobs": [
+    {
+      "job": "generate-scale-full-102181-6144-q8-clearance-return-thinking-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796527208.456959,
+      "pid": 79628,
+      "process_start": 1796527207.692215,
+      "initial_process_disk_io": {
+        "read": 163840,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 9028124672,
+        "swap": 1435500544,
+        "free": 135388438528,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 46.39804020799056,
+      "budget_group": "service-scale-eval",
+      "additional_budget": "scale-clearance-return",
+      "last": {
+        "pressure": 1,
+        "available": 7927922688,
+        "swap": 1435500544,
+        "free": 135195193344,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "observed_seconds": 46.389569708000636,
+      "final": {
+        "pressure": 1,
+        "available": 7925350400,
+        "swap": 1435500544,
+        "free": 135195181056,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 18882560,
+        "written": 335872
+      }
+    },
+    {
+      "job": "retention-scale-full-91009-6144-q8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796523427.4862552,
+      "pid": 57672,
+      "process_start": 1796523426.726791,
+      "initial_process_disk_io": {
+        "read": 1093632,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 9649029120,
+        "swap": 1460666368,
+        "free": 151211446272,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 31.82102849999501,
+      "budget_group": "service-scale-eval",
+      "last": {
+        "pressure": 1,
+        "available": 8261353472,
+        "swap": 1460666368,
+        "free": 151189786624,
+        "active": 801086526,
+        "peak": 2563825668
+      },
+      "observed_seconds": 31.029558458001702,
+      "final": {
+        "pressure": 1,
+        "available": 8261353472,
+        "swap": 1460666368,
+        "free": 151189786624,
+        "active": 801086526,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 1518809088,
+        "written": 192512
+      }
+    },
+    {
+      "job": "generate-base-clearance-return-thinking-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796526947.1662679,
+      "pid": 78241,
+      "process_start": 1796526946.402456,
+      "initial_process_disk_io": {
+        "read": 4096,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 8787902464,
+        "swap": 1435500544,
+        "free": 136735739904,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 173.52325637500326,
+      "budget_group": "service-scale-eval",
+      "additional_budget": "scale-clearance-return",
+      "last": {
+        "pressure": 1,
+        "available": 7172227072,
+        "swap": 1435500544,
+        "free": 135703584768,
+        "active": 1504791242,
+        "peak": 2607363010
+      },
+      "observed_seconds": 173.514828415995,
+      "final": {
+        "pressure": 1,
+        "available": 7171915776,
+        "swap": 1435500544,
+        "free": 135703568384,
+        "active": 1504791242,
+        "peak": 2607363010
+      },
+      "final_process_disk_io": {
+        "read": 539201536,
+        "written": 1437696
+      }
+    },
+    {
+      "job": "scale-compact-91009-6144",
+      "allocator": {
+        "cache_bytes": 0,
+        "memory_guideline_bytes": 3221225472
+      },
+      "stage": "fit",
+      "dispatch": 1796520433.159956,
+      "pid": 39990,
+      "process_start": 1796520432.211108,
+      "initial_process_disk_io": {
+        "read": 0,
+        "written": 4096
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 9877749760,
+        "swap": 1469054976,
+        "free": 151892389888,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 1298.0349297080102,
+      "budget_group": "service-scale-fit",
+      "last": {
+        "pressure": 1,
+        "available": 8312946688,
+        "swap": 1469054976,
+        "free": 151668830208,
+        "active": 1579502316,
+        "peak": 6039149300
+      },
+      "observed_seconds": 1298.0291992499988,
+      "final": {
+        "pressure": 1,
+        "available": 8312946688,
+        "swap": 1469054976,
+        "free": 151668822016,
+        "active": 1579502316,
+        "peak": 6039149300
+      },
+      "final_process_disk_io": {
+        "read": 5406707712,
+        "written": 5398978560
+      }
+    },
+    {
+      "job": "retention-scale-full-102181-6144-q8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796526700.698127,
+      "pid": 76768,
+      "process_start": 1796526699.91576,
+      "initial_process_disk_io": {
+        "read": 3391488,
+        "written": 16384
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 9726066688,
+        "swap": 1435500544,
+        "free": 138412122112,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 31.86055020899221,
+      "budget_group": "service-scale-eval",
+      "last": {
+        "pressure": 1,
+        "available": 7537360896,
+        "swap": 1435500544,
+        "free": 138106626048,
+        "active": 801086526,
+        "peak": 2563825668
+      },
+      "observed_seconds": 31.09872437499871,
+      "final": {
+        "pressure": 1,
+        "available": 7537377280,
+        "swap": 1435500544,
+        "free": 138106626048,
+        "active": 801086526,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 1521176576,
+        "written": 208896
+      }
+    },
+    {
+      "job": "generate-scale-compact-91009-6144-q8-calculator-tatqa-thinking-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796521881.954877,
+      "pid": 48534,
+      "process_start": 1796521881.219278,
+      "initial_process_disk_io": {
+        "read": 798720,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 9355444224,
+        "swap": 1460666368,
+        "free": 151634649088,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 40.301026000001,
+      "budget_group": "service-scale-eval",
+      "last": {
+        "pressure": 1,
+        "available": 8564932608,
+        "swap": 1460666368,
+        "free": 151638523904,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "observed_seconds": 36.63829099999566,
+      "final": {
+        "pressure": 1,
+        "available": 8564932608,
+        "swap": 1460666368,
+        "free": 151638519808,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 798720,
+        "written": 262144
+      }
+    },
+    {
+      "job": "retention-scale-compact-91009-6144-q8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796521734.3104808,
+      "pid": 47567,
+      "process_start": 1796521733.544728,
+      "initial_process_disk_io": {
+        "read": 3497984,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 10292445184,
+        "swap": 1469054976,
+        "free": 151669817344,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 31.866589458004455,
+      "budget_group": "service-scale-eval",
+      "last": {
+        "pressure": 1,
+        "available": 9126395904,
+        "swap": 1460666368,
+        "free": 151648182272,
+        "active": 801086526,
+        "peak": 2563825668
+      },
+      "observed_seconds": 31.077206125002704,
+      "final": {
+        "pressure": 1,
+        "available": 9126412288,
+        "swap": 1460666368,
+        "free": 151648182272,
+        "active": 801086526,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 1521307648,
+        "written": 192512
+      }
+    },
+    {
+      "job": "scale-compact-91009-64",
+      "allocator": {
+        "cache_bytes": 0,
+        "memory_guideline_bytes": 3221225472
+      },
+      "stage": "fit",
+      "dispatch": 1796520418.6276422,
+      "pid": 39858,
+      "process_start": 1796520417.689427,
+      "initial_process_disk_io": {
+        "read": 34095104,
+        "written": 4096
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 9246605312,
+        "swap": 1469054976,
+        "free": 151951093760,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 13.474509124993347,
+      "budget_group": "service-scale-fit",
+      "last": {
+        "pressure": 1,
+        "available": 8154742784,
+        "swap": 1469054976,
+        "free": 151892430848,
+        "active": 1579502316,
+        "peak": 3781114944
+      },
+      "observed_seconds": 11.256524832992,
+      "final": {
+        "pressure": 1,
+        "available": 8154693632,
+        "swap": 1469054976,
+        "free": 151892430848,
+        "active": 1579502316,
+        "peak": 3781114944
+      },
+      "final_process_disk_io": {
+        "read": 91914240,
+        "written": 56381440
+      }
+    },
+    {
+      "job": "generate-scale-full-91009-6144-q8-clearance-return-thinking-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796527143.198848,
+      "pid": 79184,
+      "process_start": 1796527142.431281,
+      "initial_process_disk_io": {
+        "read": 0,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 8828370944,
+        "swap": 1435500544,
+        "free": 135596253184,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 41.78180662500381,
+      "budget_group": "service-scale-eval",
+      "additional_budget": "scale-clearance-return",
+      "last": {
+        "pressure": 1,
+        "available": 7797358592,
+        "swap": 1435500544,
+        "free": 135344340992,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "observed_seconds": 39.978548166996916,
+      "final": {
+        "pressure": 1,
+        "available": 7791837184,
+        "swap": 1435500544,
+        "free": 135344336896,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 18714624,
+        "written": 315392
+      }
+    },
+    {
+      "job": "generate-scale-compact-102181-6144-q8-clearance-return-thinking-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796527185.915981,
+      "pid": 79420,
+      "process_start": 1796527185.127061,
+      "initial_process_disk_io": {
+        "read": 163840,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 7791837184,
+        "swap": 1435500544,
+        "free": 135341670400,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 21.675524125006632,
+      "budget_group": "service-scale-eval",
+      "additional_budget": "scale-clearance-return",
+      "last": {
+        "pressure": 1,
+        "available": 7841333248,
+        "swap": 1435500544,
+        "free": 135381794816,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "observed_seconds": 21.66997166600777,
+      "final": {
+        "pressure": 1,
+        "available": 7841382400,
+        "swap": 1435500544,
+        "free": 135381700608,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 18878464,
+        "written": 126976
+      }
+    },
+    {
+      "job": "scale-full-102181-6144",
+      "allocator": {
+        "cache_bytes": 0,
+        "memory_guideline_bytes": 3221225472
+      },
+      "stage": "fit",
+      "dispatch": 1796525205.005559,
+      "pid": 68290,
+      "process_start": 1796525204.074545,
+      "initial_process_disk_io": {
+        "read": 15818752,
+        "written": 4096
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 9310093312,
+        "swap": 1435500544,
+        "free": 144186822656,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 1492.5543741669971,
+      "budget_group": "service-scale-fit",
+      "last": {
+        "pressure": 1,
+        "available": 7733395456,
+        "swap": 1435500544,
+        "free": 138418634752,
+        "active": 1579502316,
+        "peak": 6039149300
+      },
+      "observed_seconds": 1488.4757208750088,
+      "final": {
+        "pressure": 1,
+        "available": 7733395456,
+        "swap": 1435500544,
+        "free": 138418634752,
+        "active": 1579502316,
+        "peak": 6039149300
+      },
+      "final_process_disk_io": {
+        "read": 5539348480,
+        "written": 5399121920
+      }
+    },
+    {
+      "job": "generate-scale-full-102181-6144-q8-calculator-exhibits-thinking-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796526852.6805341,
+      "pid": 77565,
+      "process_start": 1796526851.923822,
+      "initial_process_disk_io": {
+        "read": 831488,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 8820408320,
+        "swap": 1435500544,
+        "free": 137333698560,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 49.018367708995356,
+      "budget_group": "service-scale-eval",
+      "last": {
+        "pressure": 1,
+        "available": 7584907264,
+        "swap": 1435500544,
+        "free": 137078558720,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "observed_seconds": 47.51137712500349,
+      "final": {
+        "pressure": 1,
+        "available": 7579549696,
+        "swap": 1435500544,
+        "free": 137078554624,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 753446912,
+        "written": 323584
+      }
+    },
+    {
+      "job": "generate-scale-compact-91009-6144-q8-development-thinking-long-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796521767.7927659,
+      "pid": 47809,
+      "process_start": 1796521767.052696,
+      "initial_process_disk_io": {
+        "read": 86016,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 10200711168,
+        "swap": 1460666368,
+        "free": 151647129600,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 53.581399832997704,
+      "budget_group": "service-scale-eval",
+      "last": {
+        "pressure": 1,
+        "available": 8744812544,
+        "swap": 1460666368,
+        "free": 151641493504,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "observed_seconds": 53.57210900000064,
+      "final": {
+        "pressure": 1,
+        "available": 8744812544,
+        "swap": 1460666368,
+        "free": 151641477120,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 106496,
+        "written": 290816
+      }
+    },
+    {
+      "job": "scale-full-102181-64",
+      "allocator": {
+        "cache_bytes": 0,
+        "memory_guideline_bytes": 3221225472
+      },
+      "stage": "fit",
+      "dispatch": 1796525186.781227,
+      "pid": 68148,
+      "process_start": 1796525185.853374,
+      "initial_process_disk_io": {
+        "read": 34119680,
+        "written": 20480
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 8280539136,
+        "swap": 1435500544,
+        "free": 144383250432,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 17.165129665998393,
+      "budget_group": "service-scale-fit",
+      "last": {
+        "pressure": 1,
+        "available": 7608598528,
+        "swap": 1435500544,
+        "free": 144213872640,
+        "active": 1579502316,
+        "peak": 4041908868
+      },
+      "observed_seconds": 16.414290083004744,
+      "final": {
+        "pressure": 1,
+        "available": 7608795136,
+        "swap": 1435500544,
+        "free": 144213856256,
+        "active": 1579502316,
+        "peak": 4041908868
+      },
+      "final_process_disk_io": {
+        "read": 90718208,
+        "written": 56397824
+      }
+    },
+    {
+      "job": "generate-scale-compact-91009-6144-q8-clearance-return-thinking-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796527121.650136,
+      "pid": 78955,
+      "process_start": 1796527120.874286,
+      "initial_process_disk_io": {
+        "read": 36864,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 8843608064,
+        "swap": 1435500544,
+        "free": 135702523904,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 20.675234000009368,
+      "budget_group": "service-scale-eval",
+      "additional_budget": "scale-clearance-return",
+      "last": {
+        "pressure": 1,
+        "available": 7885635584,
+        "swap": 1435500544,
+        "free": 135600529408,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "observed_seconds": 16.488550500012934,
+      "final": {
+        "pressure": 1,
+        "available": 7881277440,
+        "swap": 1435500544,
+        "free": 135600529408,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 1536462848,
+        "written": 114688
+      }
+    },
+    {
+      "job": "scale-full-91009-6144",
+      "allocator": {
+        "cache_bytes": 0,
+        "memory_guideline_bytes": 3221225472
+      },
+      "stage": "fit",
+      "dispatch": 1796521940.807223,
+      "pid": 48904,
+      "process_start": 1796521939.842384,
+      "initial_process_disk_io": {
+        "read": 13115392,
+        "written": 4096
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 9748742144,
+        "swap": 1460666368,
+        "free": 151585918976,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 1483.888048791996,
+      "budget_group": "service-scale-fit",
+      "last": {
+        "pressure": 1,
+        "available": 7976255488,
+        "swap": 1460666368,
+        "free": 151208898560,
+        "active": 1579502316,
+        "peak": 6039149300
+      },
+      "observed_seconds": 1481.1330550419952,
+      "final": {
+        "pressure": 1,
+        "available": 7977779200,
+        "swap": 1460666368,
+        "free": 151208898560,
+        "active": 1579502316,
+        "peak": 6039149300
+      },
+      "final_process_disk_io": {
+        "read": 5418405888,
+        "written": 5400084480
+      }
+    },
+    {
+      "job": "retention-scale-compact-102181-6144-q8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796524959.482399,
+      "pid": 66648,
+      "process_start": 1796524958.725357,
+      "initial_process_disk_io": {
+        "read": 1101824,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 9689186304,
+        "swap": 1435500544,
+        "free": 145595101184,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 31.94576945800509,
+      "budget_group": "service-scale-eval",
+      "last": {
+        "pressure": 1,
+        "available": 8443150336,
+        "swap": 1435500544,
+        "free": 145427202048,
+        "active": 801086526,
+        "peak": 2563825668
+      },
+      "observed_seconds": 31.679850125001394,
+      "final": {
+        "pressure": 1,
+        "available": 8443150336,
+        "swap": 1435500544,
+        "free": 145426116608,
+        "active": 801086526,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 1520050176,
+        "written": 192512
+      }
+    },
+    {
+      "job": "generate-scale-compact-91009-6144-q8-calculator-exhibits-thinking-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796521831.1069639,
+      "pid": 48188,
+      "process_start": 1796521830.362067,
+      "initial_process_disk_io": {
+        "read": 815104,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 9739386880,
+        "swap": 1460666368,
+        "free": 151642206208,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 49.14042424999934,
+      "budget_group": "service-scale-eval",
+      "last": {
+        "pressure": 1,
+        "available": 8341241856,
+        "swap": 1460666368,
+        "free": 151635841024,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "observed_seconds": 47.64191954200214,
+      "final": {
+        "pressure": 1,
+        "available": 8341258240,
+        "swap": 1460666368,
+        "free": 151635836928,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 872448,
+        "written": 327680
+      }
+    },
+    {
+      "job": "generate-scale-compact-102181-6144-q8-calculator-tatqa-thinking-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796525142.414293,
+      "pid": 67797,
+      "process_start": 1796525141.642814,
+      "initial_process_disk_io": {
+        "read": 806912,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 8672985088,
+        "swap": 1435500544,
+        "free": 144699596800,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 41.127871999997296,
+      "budget_group": "service-scale-eval",
+      "last": {
+        "pressure": 1,
+        "available": 7718649856,
+        "swap": 1435500544,
+        "free": 144444243968,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "observed_seconds": 37.395551915993565,
+      "final": {
+        "pressure": 1,
+        "available": 7718633472,
+        "swap": 1435500544,
+        "free": 144444235776,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 658620416,
+        "written": 262144
+      }
+    },
+    {
+      "job": "scale-compact-102181-64",
+      "allocator": {
+        "cache_bytes": 0,
+        "memory_guideline_bytes": 3221225472
+      },
+      "stage": "fit",
+      "dispatch": 1796523631.3100228,
+      "pid": 58995,
+      "process_start": 1796523630.447813,
+      "initial_process_disk_io": {
+        "read": 18771968,
+        "written": 4096
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 8829091840,
+        "swap": 1460666368,
+        "free": 151189987328,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 15.230163875006838,
+      "budget_group": "service-scale-fit",
+      "last": {
+        "pressure": 1,
+        "available": 7756578816,
+        "swap": 1460666368,
+        "free": 151127986176,
+        "active": 1579502316,
+        "peak": 4041908868
+      },
+      "observed_seconds": 10.467549791996134,
+      "final": {
+        "pressure": 1,
+        "available": 7756562432,
+        "swap": 1460666368,
+        "free": 151127986176,
+        "active": 1579502316,
+        "peak": 4041908868
+      },
+      "final_process_disk_io": {
+        "read": 74911744,
+        "written": 56377344
+      }
+    },
+    {
+      "job": "generate-scale-full-102181-6144-q8-development-thinking-long-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796526734.166529,
+      "pid": 77015,
+      "process_start": 1796526733.419293,
+      "initial_process_disk_io": {
+        "read": 1044480,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 8844591104,
+        "swap": 1435500544,
+        "free": 138101661696,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 107.66600962499797,
+      "budget_group": "service-scale-eval",
+      "last": {
+        "pressure": 1,
+        "available": 7868497920,
+        "swap": 1435500544,
+        "free": 137518276608,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "observed_seconds": 107.65662158399937,
+      "final": {
+        "pressure": 1,
+        "available": 7867613184,
+        "swap": 1435500544,
+        "free": 137518268416,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 1064960,
+        "written": 503808
+      }
+    },
+    {
+      "job": "scale-full-91009-64",
+      "allocator": {
+        "cache_bytes": 0,
+        "memory_guideline_bytes": 3221225472
+      },
+      "stage": "fit",
+      "dispatch": 1796521925.10495,
+      "pid": 48824,
+      "process_start": 1796521924.234798,
+      "initial_process_disk_io": {
+        "read": 18776064,
+        "written": 4096
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 9474146304,
+        "swap": 1460666368,
+        "free": 151645511680,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 14.62396554100269,
+      "budget_group": "service-scale-fit",
+      "last": {
+        "pressure": 1,
+        "available": 8101036032,
+        "swap": 1460666368,
+        "free": 151587119104,
+        "active": 1579502316,
+        "peak": 3781114944
+      },
+      "observed_seconds": 11.142587374997674,
+      "final": {
+        "pressure": 1,
+        "available": 8100986880,
+        "swap": 1460666368,
+        "free": 151587119104,
+        "active": 1579502316,
+        "peak": 3781114944
+      },
+      "final_process_disk_io": {
+        "read": 74924032,
+        "written": 56393728
+      }
+    },
+    {
+      "job": "generate-scale-full-102181-6144-q8-calculator-tatqa-thinking-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796526903.448687,
+      "pid": 77919,
+      "process_start": 1796526902.690315,
+      "initial_process_disk_io": {
+        "read": 806912,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 8949497856,
+        "swap": 1435500544,
+        "free": 137077829632,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 40.68750979199831,
+      "budget_group": "service-scale-eval",
+      "last": {
+        "pressure": 1,
+        "available": 7629504512,
+        "swap": 1435500544,
+        "free": 136734380032,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "observed_seconds": 36.97745175000455,
+      "final": {
+        "pressure": 1,
+        "available": 7629340672,
+        "swap": 1435500544,
+        "free": 136734375936,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 823296,
+        "written": 262144
+      }
+    },
+    {
+      "job": "generate-scale-full-91009-6144-q8-calculator-tatqa-thinking-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796523588.349859,
+      "pid": 58674,
+      "process_start": 1796523587.60427,
+      "initial_process_disk_io": {
+        "read": 802816,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 8859172864,
+        "swap": 1460666368,
+        "free": 151185317888,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 40.05316458300513,
+      "budget_group": "service-scale-eval",
+      "last": {
+        "pressure": 1,
+        "available": 7742226432,
+        "swap": 1460666368,
+        "free": 151190233088,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "observed_seconds": 36.41495120800391,
+      "final": {
+        "pressure": 1,
+        "available": 7741587456,
+        "swap": 1460666368,
+        "free": 151190228992,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 802816,
+        "written": 262144
+      }
+    },
+    {
+      "job": "generate-scale-compact-102181-6144-q8-development-thinking-long-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796524993.1274722,
+      "pid": 66908,
+      "process_start": 1796524992.345871,
+      "initial_process_disk_io": {
+        "read": 1044480,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 9430958080,
+        "swap": 1435500544,
+        "free": 145411485696,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 87.49386104200676,
+      "budget_group": "service-scale-eval",
+      "last": {
+        "pressure": 1,
+        "available": 7613956096,
+        "swap": 1435500544,
+        "free": 145045999616,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "observed_seconds": 85.74197154201102,
+      "final": {
+        "pressure": 1,
+        "available": 7613956096,
+        "swap": 1435500544,
+        "free": 145045999616,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 1060864,
+        "written": 385024
+      }
+    },
+    {
+      "job": "scale-compact-102181-6144",
+      "allocator": {
+        "cache_bytes": 0,
+        "memory_guideline_bytes": 3221225472
+      },
+      "stage": "fit",
+      "dispatch": 1796523647.5492449,
+      "pid": 59084,
+      "process_start": 1796523646.654714,
+      "initial_process_disk_io": {
+        "read": 0,
+        "written": 4096
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 9488973824,
+        "swap": 1460666368,
+        "free": 151136079872,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 1309.149213541008,
+      "budget_group": "service-scale-fit",
+      "last": {
+        "pressure": 1,
+        "available": 7865303040,
+        "swap": 1435500544,
+        "free": 145569447936,
+        "active": 1579502316,
+        "peak": 6039149300
+      },
+      "observed_seconds": 1304.7182169580046,
+      "final": {
+        "pressure": 1,
+        "available": 7864877056,
+        "swap": 1435500544,
+        "free": 145569447936,
+        "active": 1579502316,
+        "peak": 6039149300
+      },
+      "final_process_disk_io": {
+        "read": 5412302848,
+        "written": 5399801856
+      }
+    },
+    {
+      "job": "generate-scale-full-91009-6144-q8-development-thinking-long-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796523460.941887,
+      "pid": 57908,
+      "process_start": 1796523460.19932,
+      "initial_process_disk_io": {
+        "read": 86016,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 9518727168,
+        "swap": 1460666368,
+        "free": 151188713472,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 66.81245237500116,
+      "budget_group": "service-scale-eval",
+      "last": {
+        "pressure": 1,
+        "available": 7969751040,
+        "swap": 1460666368,
+        "free": 151188922368,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "observed_seconds": 65.02654195899959,
+      "final": {
+        "pressure": 1,
+        "available": 7969603584,
+        "swap": 1460666368,
+        "free": 151188922368,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 102400,
+        "written": 372736
+      }
+    },
+    {
+      "job": "generate-scale-full-91009-6144-q8-calculator-exhibits-thinking-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796523537.465603,
+      "pid": 58328,
+      "process_start": 1796523536.721641,
+      "initial_process_disk_io": {
+        "read": 811008,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 8803663872,
+        "swap": 1460666368,
+        "free": 151182901248,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 49.16936666700349,
+      "budget_group": "service-scale-eval",
+      "last": {
+        "pressure": 1,
+        "available": 7829929984,
+        "swap": 1460666368,
+        "free": 151186513920,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "observed_seconds": 47.673683875007555,
+      "final": {
+        "pressure": 1,
+        "available": 7829929984,
+        "swap": 1460666368,
+        "free": 151186513920,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 827392,
+        "written": 327680
+      }
+    },
+    {
+      "job": "generate-scale-compact-102181-6144-q8-calculator-exhibits-thinking-b8",
+      "allocator": {
+        "cache_bytes": 67108864
+      },
+      "stage": "eval",
+      "dispatch": 1796525091.365678,
+      "pid": 67433,
+      "process_start": 1796525090.598507,
+      "initial_process_disk_io": {
+        "read": 827392,
+        "written": 0
+      },
+      "initial": {
+        "pressure": 1,
+        "available": 8778350592,
+        "swap": 1435500544,
+        "free": 144999714816,
+        "active": 8,
+        "peak": 0
+      },
+      "status": "finished",
+      "seconds": 49.29916241700994,
+      "budget_group": "service-scale-eval",
+      "last": {
+        "pressure": 1,
+        "available": 7692845056,
+        "swap": 1435500544,
+        "free": 144707899392,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "observed_seconds": 47.78995245900296,
+      "final": {
+        "pressure": 1,
+        "available": 7692386304,
+        "swap": 1435500544,
+        "free": 144707899392,
+        "active": 799890126,
+        "peak": 2563825668
+      },
+      "final_process_disk_io": {
+        "read": 681365504,
+        "written": 319488
+      }
+    }
+  ],
+  "process_disk_io_delta_bytes": {
+    "eval": {
+      "read": 10295160832,
+      "written": 7000064
+    },
+    "fit": {
+      "read": 21974536192,
+      "written": 21823488000
+    }
+  },
+  "peak_mlx_bytes": 6039149300,
+  "max_initial_to_final_swap_growth": 0,
+  "enrollment": "6adecebbb22a15e9e593f53225319e73477f2021366d4b8d001a174cd9d666d6",
+  "machine": {
+    "macos": "27.3",
+    "arch": "arm64",
+    "python": "3.12.12",
+    "model": "Mac15,6",
+    "chip": "Apple M3 Pro",
+    "ram": 19327352832,
+    "packages": {
+      "mlx": "0.32.4",
+      "mlx-metal": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.24.0"
+    }
+  },
+  "fit": {
+    "scale-compact-91009-6144-q8": {
+      "weights": "3c5dd999fc9646a0f6c0b71e61992e8f09abad8b787b1ef4ace52c0994f13094",
+      "sums": {
+        "updates": 6144,
+        "shifted": 978546,
+        "targets": 171567
+      },
+      "families": {
+        "school-program": {
+          "updates": 1536,
+          "shifted": 148106,
+          "targets": 46382
+        },
+        "science": {
+          "updates": 1024,
+          "shifted": 82123,
+          "targets": 15855
+        },
+        "book": {
+          "updates": 384,
+          "shifted": 61056,
+          "targets": 24576
+        },
+        "edited-report": {
+          "updates": 256,
+          "shifted": 75198,
+          "targets": 15022
+        },
+        "writing": {
+          "updates": 1024,
+          "shifted": 211888,
+          "targets": 44746
+        },
+        "documentation": {
+          "updates": 128,
+          "shifted": 20352,
+          "targets": 8192
+        },
+        "commonsense": {
+          "updates": 256,
+          "shifted": 12745,
+          "targets": 1024
+        },
+        "story": {
+          "updates": 512,
+          "shifted": 199093,
+          "targets": 3341
+        },
+        "stable-cell": {
+          "updates": 256,
+          "shifted": 53904,
+          "targets": 1854
+        },
+        "linked-reading": {
+          "updates": 512,
+          "shifted": 100219,
+          "targets": 9463
+        },
+        "inference": {
+          "updates": 256,
+          "shifted": 13862,
+          "targets": 1112
+        }
+      },
+      "optimizer_seconds": 1286.9980708985531,
+      "worker_seconds": 1311.5094388330035,
+      "step_seconds_median_p95": [
+        0.1564877919954597,
+        0.45718503314856185
+      ],
+      "targets_per_optimizer_second": 133.3078921246679,
+      "peak_mlx_bytes": 6039149300,
+      "storage": {
+        "logical": 130888903,
+        "allocated_blocks": 130920448,
+        "apfs_private": 93532160
+      },
+      "verified_resume": "bafc0713bee4e309944b488c97d388c563be5586b51a9e85c38f4d3de989ba0a"
+    },
+    "scale-full-91009-6144-q8": {
+      "weights": "2e7daa4acb86ca31f8a0080ae37c31a8859551ffd8ac76ee21c4d57e95e1fb3d",
+      "sums": {
+        "updates": 6144,
+        "shifted": 1158424,
+        "targets": 267298
+      },
+      "families": {
+        "school-program": {
+          "updates": 1536,
+          "shifted": 265753,
+          "targets": 97127
+        },
+        "science": {
+          "updates": 1024,
+          "shifted": 94373,
+          "targets": 28105
+        },
+        "book": {
+          "updates": 384,
+          "shifted": 61056,
+          "targets": 24576
+        },
+        "edited-report": {
+          "updates": 256,
+          "shifted": 75198,
+          "targets": 15022
+        },
+        "writing": {
+          "updates": 1024,
+          "shifted": 211888,
+          "targets": 44746
+        },
+        "documentation": {
+          "updates": 128,
+          "shifted": 20352,
+          "targets": 8192
+        },
+        "commonsense": {
+          "updates": 256,
+          "shifted": 12745,
+          "targets": 1024
+        },
+        "story": {
+          "updates": 512,
+          "shifted": 205290,
+          "targets": 9419
+        },
+        "stable-cell": {
+          "updates": 256,
+          "shifted": 53904,
+          "targets": 1854
+        },
+        "linked-reading": {
+          "updates": 512,
+          "shifted": 139814,
+          "targets": 31932
+        },
+        "inference": {
+          "updates": 256,
+          "shifted": 18051,
+          "targets": 5301
+        }
+      },
+      "optimizer_seconds": 1472.7452748660871,
+      "worker_seconds": 1498.5120143329987,
+      "step_seconds_median_p95": [
+        0.20560600001044804,
+        0.47289165444890363
+      ],
+      "targets_per_optimizer_second": 181.49642342210515,
+      "peak_mlx_bytes": 6039149300,
+      "storage": {
+        "logical": 130888891,
+        "allocated_blocks": 130920448,
+        "apfs_private": 93532160
+      },
+      "verified_resume": "fa27171c4c7e430d4944ed2ee43efbc6a049ad75ae72e8f5864fa6be677005e3"
+    },
+    "scale-compact-102181-6144-q8": {
+      "weights": "7a8ff72325a0029ffb86049d652765ee72dd0f64f74ce529c082611034d3b2c1",
+      "sums": {
+        "updates": 6144,
+        "shifted": 978546,
+        "targets": 171567
+      },
+      "families": {
+        "linked-reading": {
+          "updates": 512,
+          "shifted": 100219,
+          "targets": 9463
+        },
+        "commonsense": {
+          "updates": 256,
+          "shifted": 12745,
+          "targets": 1024
+        },
+        "writing": {
+          "updates": 1024,
+          "shifted": 211888,
+          "targets": 44746
+        },
+        "story": {
+          "updates": 512,
+          "shifted": 199093,
+          "targets": 3341
+        },
+        "science": {
+          "updates": 1024,
+          "shifted": 82123,
+          "targets": 15855
+        },
+        "school-program": {
+          "updates": 1536,
+          "shifted": 148106,
+          "targets": 46382
+        },
+        "book": {
+          "updates": 384,
+          "shifted": 61056,
+          "targets": 24576
+        },
+        "inference": {
+          "updates": 256,
+          "shifted": 13862,
+          "targets": 1112
+        },
+        "edited-report": {
+          "updates": 256,
+          "shifted": 75198,
+          "targets": 15022
+        },
+        "stable-cell": {
+          "updates": 256,
+          "shifted": 53904,
+          "targets": 1854
+        },
+        "documentation": {
+          "updates": 128,
+          "shifted": 20352,
+          "targets": 8192
+        }
+      },
+      "optimizer_seconds": 1299.6912546721578,
+      "worker_seconds": 1324.379377416015,
+      "step_seconds_median_p95": [
+        0.15753056250105146,
+        0.4615589973385794
+      ],
+      "targets_per_optimizer_second": 132.00596632719294,
+      "peak_mlx_bytes": 6039149300,
+      "storage": {
+        "logical": 130888956,
+        "allocated_blocks": 130920448,
+        "apfs_private": 93532160
+      },
+      "verified_resume": "fb44e0a1d72d0e557c919e412a69cece4883890b133458d6733e7f55d7b9fbdb"
+    },
+    "scale-full-102181-6144-q8": {
+      "weights": "ad536001a99d89cf34c22415953ea9b7ddb01739c7c554819c206f7ad687ea3b",
+      "sums": {
+        "updates": 6144,
+        "shifted": 1158424,
+        "targets": 267298
+      },
+      "families": {
+        "linked-reading": {
+          "updates": 512,
+          "shifted": 139814,
+          "targets": 31932
+        },
+        "commonsense": {
+          "updates": 256,
+          "shifted": 12745,
+          "targets": 1024
+        },
+        "writing": {
+          "updates": 1024,
+          "shifted": 211888,
+          "targets": 44746
+        },
+        "story": {
+          "updates": 512,
+          "shifted": 205290,
+          "targets": 9419
+        },
+        "science": {
+          "updates": 1024,
+          "shifted": 94373,
+          "targets": 28105
+        },
+        "school-program": {
+          "updates": 1536,
+          "shifted": 265753,
+          "targets": 97127
+        },
+        "book": {
+          "updates": 384,
+          "shifted": 61056,
+          "targets": 24576
+        },
+        "inference": {
+          "updates": 256,
+          "shifted": 18051,
+          "targets": 5301
+        },
+        "edited-report": {
+          "updates": 256,
+          "shifted": 75198,
+          "targets": 15022
+        },
+        "stable-cell": {
+          "updates": 256,
+          "shifted": 53904,
+          "targets": 1854
+        },
+        "documentation": {
+          "updates": 128,
+          "shifted": 20352,
+          "targets": 8192
+        }
+      },
+      "optimizer_seconds": 1484.0146098916011,
+      "worker_seconds": 1509.7195038329955,
+      "step_seconds_median_p95": [
+        0.2063322500034701,
+        0.4756826000935689
+      ],
+      "targets_per_optimizer_second": 180.11817283896187,
+      "peak_mlx_bytes": 6039149300,
+      "storage": {
+        "logical": 130888905,
+        "allocated_blocks": 130920448,
+        "apfs_private": 93532160
+      },
+      "verified_resume": "d12e77b337c9462b1b84ba81bf14c80d829ea7a9ec1da09a791585f418d88518"
+    }
+  },
+  "resumable_generations": {
+    "scale-compact-91009-6144-q8": [
+      {
+        "step": 6144,
+        "optimizer_step": 6144,
+        "manifest": "0ff7af2d6f21683c949dd4b24809c6266f01d6985f7ab7277645b210791fffd4",
+        "files": {
+          "state.json": "8378066333af58455c27980581c01fab13af662ceef07905e820c7f79dc330bb",
+          "adapter.safetensors": "3c5dd999fc9646a0f6c0b71e61992e8f09abad8b787b1ef4ace52c0994f13094",
+          "optimizer.safetensors": "bd0798badee91307d18b61006e79517f7d7287a255e3012646ad74f42eff658d",
+          "records.json": "3a708369b1e2bd0a0ea169b95e766782b2e3dbb7fc661e8b0dfcd5684a6beaeb"
+        }
+      },
+      {
+        "step": 6080,
+        "optimizer_step": 6080,
+        "manifest": "b76d5dab6f4cd950cbbcb8d16c99cfcaa1d01e21ae25a08b0c41a7de85dd9bc5",
+        "files": {
+          "state.json": "7a09e50a9d41e00e5654d6d5bb6efdceb75bdf7a85a950ad2b32cfa6b27eb843",
+          "adapter.safetensors": "89b466eef166c8729510d9d4470176725a4e2ffa107d402c4cefebd43799a55e",
+          "optimizer.safetensors": "b8565ef020768d0b3f1ce3ee4389ad8f278f43bd23c1b78d68b770d068c1a2b8",
+          "records.json": "9e40015d2ce73333f1a6b47be5bfee02b55b699a0d4a369a70fbfec8d919bdc8"
+        }
+      }
+    ],
+    "scale-full-91009-6144-q8": [
+      {
+        "step": 6144,
+        "optimizer_step": 6144,
+        "manifest": "f533962ceefee3b1eae44405e0d8fda01ae5819316fd06ddd0652821e3e04a08",
+        "files": {
+          "state.json": "ef2779721d99539f4590d866daef32d862374370d309e4993fe2f96da13b06a7",
+          "adapter.safetensors": "2e7daa4acb86ca31f8a0080ae37c31a8859551ffd8ac76ee21c4d57e95e1fb3d",
+          "optimizer.safetensors": "e59372a6b663c0d7cc32b03f35e6e426385d0d0eda787ea6282a50ea8a71bd73",
+          "records.json": "9be81d096cafd517a1a08c4132d41000bffef7a90b5baf542fbf055905d7e1a6"
+        }
+      },
+      {
+        "step": 6080,
+        "optimizer_step": 6080,
+        "manifest": "529327180cb410a2670a32b8a7ea9cbfd61020e1c060c90350f39bb34f5fc750",
+        "files": {
+          "state.json": "22f5ac5107056c66fd44edbd10b0a2838728fe17ed556ad95190afdf377a137e",
+          "adapter.safetensors": "b76b44d8cbf48029847a5db473a494c1ebf343b4ce046eca6389c30e510d48f7",
+          "optimizer.safetensors": "7bab408cc4b62a962073aae0bf72082becbdb50f2452397f25890ae8310c4dee",
+          "records.json": "ad5c3ef978e2aa54a05bcd7f348310587f76f2e74dc24179173224254902d414"
+        }
+      }
+    ],
+    "scale-compact-102181-6144-q8": [
+      {
+        "step": 6144,
+        "optimizer_step": 6144,
+        "manifest": "9d13800218782e1b2c2e6b357fb811dca9649a0a9c82b93d9bd0dc739987342b",
+        "files": {
+          "state.json": "f5f0189ee1e379654779f86c924233189955540c9efaedadf8e5bc7195f3ba7c",
+          "adapter.safetensors": "7a8ff72325a0029ffb86049d652765ee72dd0f64f74ce529c082611034d3b2c1",
+          "optimizer.safetensors": "80778078628cbc3b0dbfe91eeb5862186bc8aaf6079cb39662b3dfe3936a6f0a",
+          "records.json": "c819fb79e0dbc50500da831f64ac8cc0099cf8489185ce54653fb45b1d1182e1"
+        }
+      },
+      {
+        "step": 6080,
+        "optimizer_step": 6080,
+        "manifest": "2b7121c909fde68b45bd8a28c87d31bebecd58cba92eeb0bc4a0dd9e5fbf653c",
+        "files": {
+          "state.json": "44edcd7e3a3be7f7338be2a3dc9ce017bfe4d0d659cc10fef116884bc915a623",
+          "adapter.safetensors": "2dc9353549c0d533a136e14a376b0afba9c2bce4598118e0c0062954fec0f403",
+          "optimizer.safetensors": "514adfc5e13078743980d885d980959cc8b7edda1346b1878cbd4d978e2af765",
+          "records.json": "ff4d0f4a9be696a87fad7cf42788a4ac68a1513015d8f00f60360eccad526530"
+        }
+      }
+    ],
+    "scale-full-102181-6144-q8": [
+      {
+        "step": 6144,
+        "optimizer_step": 6144,
+        "manifest": "a8915b0a4b139a8dd27c050d04fccc4847fc5d98855ef881cdef0caed4a7f724",
+        "files": {
+          "state.json": "b727a1d4c2dbb3382ea9ccf1c74b0c97db07c6f5c0ab2da0c08b6df1ae5c6f39",
+          "adapter.safetensors": "ad536001a99d89cf34c22415953ea9b7ddb01739c7c554819c206f7ad687ea3b",
+          "optimizer.safetensors": "addb29adfca41a6da1adb2d1e509e5e01ae8bd4935705ebb86fd71221413004e",
+          "records.json": "30fd65c95d287235d4bf8e3fcbfe689d9c956044b824d1f337377419d22e2a80"
+        }
+      },
+      {
+        "step": 6080,
+        "optimizer_step": 6080,
+        "manifest": "d10300026e63e17d0bdbcd2f1d7a2e86c61737acb9a01d18a0e00d0351226f4e",
+        "files": {
+          "state.json": "a66882e86dba86013adda59b9dd3075131b0a104bf0f924a8ada3a1b8219047b",
+          "adapter.safetensors": "d97c64284e79d8fb18d64e484580e08861b73637344454a854ff3dbc02f89c58",
+          "optimizer.safetensors": "f0a9fa9ee3a8cce6fdd39eb50a23fd7b0da8b8e51e07565d6b258f79006b61f4",
+          "records.json": "bc43ed8e7c8601fdb2884c585781f3ac2ae3d764647e0e91d8073a31f8c232b9"
+        }
+      }
+    ]
+  },
+  "core": {
+    "scale-compact-91009-6144-q8": {
+      "development": {
+        "generated": 224,
+        "capped": 1,
+        "generation_tokens": 5048
+      },
+      "calculator-exhibits": {
+        "generated": 256,
+        "capped": 0,
+        "generation_tokens": 9894
+      },
+      "calculator-tatqa": {
+        "generated": 208,
+        "capped": 0,
+        "generation_tokens": 6771
+      }
+    },
+    "scale-full-91009-6144-q8": {
+      "development": {
+        "generated": 224,
+        "capped": 1,
+        "generation_tokens": 9128
+      },
+      "calculator-exhibits": {
+        "generated": 256,
+        "capped": 0,
+        "generation_tokens": 9948
+      },
+      "calculator-tatqa": {
+        "generated": 208,
+        "capped": 0,
+        "generation_tokens": 6758
+      }
+    },
+    "scale-compact-102181-6144-q8": {
+      "development": {
+        "generated": 224,
+        "capped": 5,
+        "generation_tokens": 9205
+      },
+      "calculator-exhibits": {
+        "generated": 256,
+        "capped": 0,
+        "generation_tokens": 9481
+      },
+      "calculator-tatqa": {
+        "generated": 208,
+        "capped": 0,
+        "generation_tokens": 6749
+      }
+    },
+    "scale-full-102181-6144-q8": {
+      "development": {
+        "generated": 224,
+        "capped": 7,
+        "generation_tokens": 15382
+      },
+      "calculator-exhibits": {
+        "generated": 256,
+        "capped": 0,
+        "generation_tokens": 9508
+      },
+      "calculator-tatqa": {
+        "generated": 208,
+        "capped": 0,
+        "generation_tokens": 6753
+      }
+    }
+  },
+  "calendar_intervention": {
+    "base": {
+      "generated": 192,
+      "capped": 188,
+      "generation_tokens": 73456
+    },
+    "scale-compact-91009-6144-q8": {
+      "generated": 192,
+      "capped": 0,
+      "generation_tokens": 576
+    },
+    "scale-full-91009-6144-q8": {
+      "generated": 192,
+      "capped": 0,
+      "generation_tokens": 9506
+    },
+    "scale-compact-102181-6144-q8": {
+      "generated": 192,
+      "capped": 0,
+      "generation_tokens": 834
+    },
+    "scale-full-102181-6144-q8": {
+      "generated": 192,
+      "capped": 1,
+      "generation_tokens": 11437
+    }
+  },
+  "likelihood_rows": {
+    "scale-compact-91009-6144-q8": 390,
+    "scale-full-91009-6144-q8": 390,
+    "scale-compact-102181-6144-q8": 390,
+    "scale-full-102181-6144-q8": 390
+  },
+  "free_generations": 3712,
+  "completed_fit_updates": 24576,
+  "private_fit_bytes": 374128640,
+  "rss_sampling": [
+    {
+      "job": "retention-scale-full-91009-6144-q8",
+      "pid": 57672,
+      "first_seconds_after_dispatch": 1.7230627536773682,
+      "observations": 7,
+      "peak_observed_rss": 414040064,
+      "minimum_free_volume": 151189975040,
+      "minimum_available_ram": 8261353472,
+      "last_seconds_after_dispatch": 31.779016971588135
+    },
+    {
+      "job": "scale-compact-91009-6144",
+      "pid": 39990,
+      "first_seconds_after_dispatch": 471.2522060871124,
+      "observations": 166,
+      "peak_observed_rss": 2221293568,
+      "minimum_free_volume": 151648645120,
+      "minimum_available_ram": 5521768448,
+      "last_seconds_after_dispatch": 1297.7833049297333
+    },
+    {
+      "job": "retention-scale-full-102181-6144-q8",
+      "pid": 76768,
+      "first_seconds_after_dispatch": 4.845412015914917,
+      "observations": 6,
+      "peak_observed_rss": 414728192,
+      "minimum_free_volume": 138110808064,
+      "minimum_available_ram": 6737084416,
+      "last_seconds_after_dispatch": 29.910241842269897
+    },
+    {
+      "job": "generate-scale-compact-91009-6144-q8-calculator-tatqa-thinking-b8",
+      "pid": 48534,
+      "first_seconds_after_dispatch": 4.291851997375488,
+      "observations": 8,
+      "peak_observed_rss": 416088064,
+      "minimum_free_volume": 151637594112,
+      "minimum_available_ram": 7269285888,
+      "last_seconds_after_dispatch": 39.34891104698181
+    },
+    {
+      "job": "retention-scale-compact-91009-6144-q8",
+      "pid": 47567,
+      "first_seconds_after_dispatch": 1.6440811157226562,
+      "observations": 7,
+      "peak_observed_rss": 415334400,
+      "minimum_free_volume": 151646273536,
+      "minimum_available_ram": 8067530752,
+      "last_seconds_after_dispatch": 31.700960159301758
+    },
+    {
+      "job": "scale-full-102181-6144",
+      "pid": 68290,
+      "first_seconds_after_dispatch": 2.7091729640960693,
+      "observations": 298,
+      "peak_observed_rss": 2250784768,
+      "minimum_free_volume": 138410545152,
+      "minimum_available_ram": 5022711808,
+      "last_seconds_after_dispatch": 1490.5159890651703
+    },
+    {
+      "job": "generate-scale-full-102181-6144-q8-calculator-exhibits-thinking-b8",
+      "pid": 77565,
+      "first_seconds_after_dispatch": 3.1825389862060547,
+      "observations": 10,
+      "peak_observed_rss": 419889152,
+      "minimum_free_volume": 137079304192,
+      "minimum_available_ram": 6664667136,
+      "last_seconds_after_dispatch": 48.27872681617737
+    },
+    {
+      "job": "generate-scale-compact-91009-6144-q8-development-thinking-long-b8",
+      "pid": 47809,
+      "first_seconds_after_dispatch": 3.2300360202789307,
+      "observations": 11,
+      "peak_observed_rss": 419643392,
+      "minimum_free_volume": 151639982080,
+      "minimum_available_ram": 7590232064,
+      "last_seconds_after_dispatch": 53.32668709754944
+    },
+    {
+      "job": "scale-full-102181-64",
+      "pid": 68148,
+      "first_seconds_after_dispatch": 0.891326904296875,
+      "observations": 4,
+      "peak_observed_rss": 1985396736,
+      "minimum_free_volume": 144255553536,
+      "minimum_available_ram": 5678448640,
+      "last_seconds_after_dispatch": 15.926311731338501
+    },
+    {
+      "job": "scale-full-91009-6144",
+      "pid": 48904,
+      "first_seconds_after_dispatch": 0.538599967956543,
+      "observations": 297,
+      "peak_observed_rss": 2250506240,
+      "minimum_free_volume": 151208984576,
+      "minimum_available_ram": 5303205888,
+      "last_seconds_after_dispatch": 1483.399492740631
+    },
+    {
+      "job": "retention-scale-compact-102181-6144-q8",
+      "pid": 66648,
+      "first_seconds_after_dispatch": 2.726551055908203,
+      "observations": 6,
+      "peak_observed_rss": 414040064,
+      "minimum_free_volume": 145506803712,
+      "minimum_available_ram": 7307395072,
+      "last_seconds_after_dispatch": 27.776483058929443
+    },
+    {
+      "job": "generate-scale-compact-91009-6144-q8-calculator-exhibits-thinking-b8",
+      "pid": 48188,
+      "first_seconds_after_dispatch": 0.03447413444519043,
+      "observations": 10,
+      "peak_observed_rss": 736296960,
+      "minimum_free_volume": 151635865600,
+      "minimum_available_ram": 7192313856,
+      "last_seconds_after_dispatch": 45.12158012390137
+    },
+    {
+      "job": "generate-scale-compact-102181-6144-q8-calculator-tatqa-thinking-b8",
+      "pid": 67797,
+      "first_seconds_after_dispatch": 0.16550588607788086,
+      "observations": 9,
+      "peak_observed_rss": 1295990784,
+      "minimum_free_volume": 144446578688,
+      "minimum_available_ram": 7138705408,
+      "last_seconds_after_dispatch": 40.24790382385254
+    },
+    {
+      "job": "scale-compact-102181-64",
+      "pid": 58995,
+      "first_seconds_after_dispatch": 3.3302230834960938,
+      "observations": 3,
+      "peak_observed_rss": 1986707456,
+      "minimum_free_volume": 151183450112,
+      "minimum_available_ram": 7165050880,
+      "last_seconds_after_dispatch": 13.352527141571045
+    },
+    {
+      "job": "generate-scale-full-102181-6144-q8-development-thinking-long-b8",
+      "pid": 77015,
+      "first_seconds_after_dispatch": 1.453583002090454,
+      "observations": 22,
+      "peak_observed_rss": 416694272,
+      "minimum_free_volume": 137522155520,
+      "minimum_available_ram": 7040581632,
+      "last_seconds_after_dispatch": 106.66683101654053
+    },
+    {
+      "job": "scale-full-91009-64",
+      "pid": 48824,
+      "first_seconds_after_dispatch": 1.2073659896850586,
+      "observations": 3,
+      "peak_observed_rss": 1987002368,
+      "minimum_free_volume": 151636905984,
+      "minimum_available_ram": 7348551680,
+      "last_seconds_after_dispatch": 11.229716062545776
+    },
+    {
+      "job": "generate-scale-full-102181-6144-q8-calculator-tatqa-thinking-b8",
+      "pid": 77919,
+      "first_seconds_after_dispatch": 2.5225160121917725,
+      "observations": 8,
+      "peak_observed_rss": 420184064,
+      "minimum_free_volume": 136715165696,
+      "minimum_available_ram": 6627459072,
+      "last_seconds_after_dispatch": 37.59303402900696
+    },
+    {
+      "job": "generate-scale-full-91009-6144-q8-calculator-tatqa-thinking-b8",
+      "pid": 58674,
+      "first_seconds_after_dispatch": 1.1912729740142822,
+      "observations": 8,
+      "peak_observed_rss": 418775040,
+      "minimum_free_volume": 151185088512,
+      "minimum_available_ram": 6667190272,
+      "last_seconds_after_dispatch": 36.26805520057678
+    },
+    {
+      "job": "generate-scale-compact-102181-6144-q8-development-thinking-long-b8",
+      "pid": 66908,
+      "first_seconds_after_dispatch": 4.1544718742370605,
+      "observations": 17,
+      "peak_observed_rss": 440172544,
+      "minimum_free_volume": 144982728704,
+      "minimum_available_ram": 6613090304,
+      "last_seconds_after_dispatch": 84.34768676757812
+    },
+    {
+      "job": "scale-compact-102181-6144",
+      "pid": 59084,
+      "first_seconds_after_dispatch": 2.1206719875335693,
+      "observations": 261,
+      "peak_observed_rss": 2252423168,
+      "minimum_free_volume": 145574682624,
+      "minimum_available_ram": 4308107264,
+      "last_seconds_after_dispatch": 1304.6369202136993
+    },
+    {
+      "job": "generate-scale-full-91009-6144-q8-development-thinking-long-b8",
+      "pid": 57908,
+      "first_seconds_after_dispatch": 3.3347792625427246,
+      "observations": 13,
+      "peak_observed_rss": 389939200,
+      "minimum_free_volume": 151187730432,
+      "minimum_available_ram": 7241072640,
+      "last_seconds_after_dispatch": 63.46441197395325
+    },
+    {
+      "job": "generate-scale-full-91009-6144-q8-calculator-exhibits-thinking-b8",
+      "pid": 58328,
+      "first_seconds_after_dispatch": 1.9714508056640625,
+      "observations": 10,
+      "peak_observed_rss": 420691968,
+      "minimum_free_volume": 151177408512,
+      "minimum_available_ram": 6728302592,
+      "last_seconds_after_dispatch": 47.06408381462097
+    },
+    {
+      "job": "generate-scale-compact-102181-6144-q8-calculator-exhibits-thinking-b8",
+      "pid": 67433,
+      "first_seconds_after_dispatch": 1.130807876586914,
+      "observations": 10,
+      "peak_observed_rss": 421642240,
+      "minimum_free_volume": 144679051264,
+      "minimum_available_ram": 7014383616,
+      "last_seconds_after_dispatch": 46.208993911743164
+    }
+  ],
+  "peak_observed_worker_rss": 2252423168,
+  "scope": "Synchronized learner time, separately charged worker time, and scored free replies. The shared Base, starting release and historical comparator inference were already available. Five-second external RSS samples are lower bounds. First and last observation times identify uncovered intervals. System memory and free volume also reflect other processes."
+}
