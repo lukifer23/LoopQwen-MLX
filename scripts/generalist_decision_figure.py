@@ -72,7 +72,7 @@ def main():
             "Expanded filing",
         ],
         xlabel="Guided minus hard-only (percentage points)",
-        title="Complete held-out jobs",
+        title="Open development jobs",
     )
     service.invert_yaxis()
     service.legend(frameon=False, fontsize=7)

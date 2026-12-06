@@ -1057,3 +1057,39 @@ Restoring the surrounding filing text on the same 64 sources changed the picture
 At the common 1,024-token allowance the two guided readers delivered 93 and 90 strict ordinary answers in 90.22 and 93.71 seconds; Base delivered 56 in 447.34 seconds. The broader content scores were 95 and 91 versus 104, across the same 224 questions. Both readers stayed within 0.10 nats/token of Base on books and documentation. Executing declared operations on the 64 ordinary numerical questions delivered 4 and 1 correct answers versus Base’s 14. The first reader declared zero operations; the second declared 12 across the ordinary panel. [Every executed ordinary action](measurements/generalist/decision-distillation/long-numeric-actions.json)
 
 Across the 17 readers with all 688 requests measured, the 340-job accuracy/time frontier includes the single-visit ordinary-anchor and independently ordered rehearsal readers. With the additional requirement of measured book and documentation penalties within 0.10 nats/token, the frontier contains the full ordinary-anchor reader (171 jobs in 174.05 seconds) and the order-59117 hard-only mixed reader (167 in 167.83 seconds). The two guided readers completed 156 each. [All readers, timings, retention availability and upstream receipts](measurements/generalist/decision-distillation/portfolio-frontier.json)
+
+
+Both matched controls already reproduced nearly every certified training answer (155 and 154 of 155). Both guided readers reproduced 152. Their position-weighted divergences from the parent were also higher in eight-bit deployment. The ordinary arithmetic intervention used 27 of the 32 open school questions for which both exact checks reproduced the publisher's answer. With no help the second guided reader delivered 1/27, with publisher expressions 9/27, with a correct final return 7/27, and with a one-unit-too-high return 4/27. It copied five corrupted returns. Untouched Base delivered 6, 2, 5 and 1 under those same conditions. Neither the development references nor the intervention outputs entered training. [Guided reader](measurements/generalist/decision-distillation/boundary/preserved-59117-512-q8.json) · [Untouched Base](measurements/generalist/decision-distillation/boundary/base.json) · [Question enrollment and five exclusions](../research/diagnostics/generalist/decision-boundary.json)
+
+The installed WAV demonstration gave each reader one correct answer out of six. Both issued NO before and after the edit; the shorter Marimba export should have changed the second decision to YES. [First transcript](measurements/generalist/calculator-learning/audio/preserved-48109-512-q8.json) · [Second transcript](measurements/generalist/calculator-learning/audio/preserved-59117-512-q8.json)
+
+To regrade the saved batches in clean temporary checkouts, use the following commands. The scorer regenerated the decisions from 1,952 ordinary and publisher replies across the two new releases, and the long-budget scores from 1,120 replies from both pairs and Base. Some long-budget replies are historical controls. A separate restore verifies the locally retained optimizers.
+
+```sh
+.venv/bin/python -m scripts.generalist_decision_results
+.venv/bin/python -m scripts.generalist_rehearsal_rebuild --decisions
+.venv/bin/python -m scripts.generalist_technical_transfer_report --decisions
+.venv/bin/python -m scripts.generalist_portfolio_frontier
+.venv/bin/python -m scripts.generalist_decision_programs
+.venv/bin/python -m scripts.generalist_decision_actions
+.venv/bin/python -m scripts.generalist_decision_figure
+.venv/bin/python -m scripts.generalist_recovery preserved-59117-512
+```
+
+The native ledger closed at **437.01 fit-worker seconds and 1,266.49 evaluation-worker seconds**. It includes 3,588 new free generations (192 teacher, 2,400 core service, 12 installed, 768 training-fidelity and 216 arithmetic-intervention replies) and the 780 retention rows. The two portable releases and four optimizer horizons together use 187,080,704 private APFS bytes. Repaying the first guided fit's extra teacher and optimizer cost would take 191 repetitions of the measured portfolio at the observed 0.54-second service saving. The second was 7.70 seconds slower per portfolio. The two fits share one teacher charge in the actual ledger.
+
+Replaying the 2,407 supervised positions in BF16 gave divergences of 0.002397 for the first hard-only reader and 0.003740 for its guided twin. Eight-bit values were 0.002398 and 0.003697. Deployment quantization therefore cannot account for the first order's worse distribution matching. The second hard-only BF16 replay finished at 0.003400. The second guided replay hit the prospectively set 60-second precision budget before finishing. Its eight-bit result of 0.004504 and all primary scores are complete. [Paired result and costs](measurements/generalist/decision-distillation/result.json) · [Precision diagnostic](../research/diagnostics/generalist/decision-precision.md)
+
+Each ordinary family has 32 sources. Cells give strict deliveries followed by the broader content score under the shared 1,024-token cap.
+
+| Family | Untouched Base | Guided 48109 | Guided 59117 |
+|---|---:|---:|---:|
+| commonsense | 12 / 14 | 21 / 21 | 21 / 21 |
+| deduction | 9 / 9 | 8 / 8 | 8 / 8 |
+| financial-reports | 4 / 4 | 1 / 1 | 0 / 0 |
+| grade-school-math | 10 / 10 | 3 / 3 | 1 / 1 |
+| instruction-following | 12 / 14 | 16 / 17 | 15 / 16 |
+| science | 9 / 26 | 20 / 20 | 20 / 20 |
+| story-comprehension | 0 / 27 | 24 / 25 | 25 / 25 |
+
+On the core short ordinary panel 2 and 3 requests reached the cap; the long panel counts were also 2 and 3. No financial primary request reached its cap. The expanded panel had 2 and 0 capped requests respectively. Both installed models finished all six WAV questions.

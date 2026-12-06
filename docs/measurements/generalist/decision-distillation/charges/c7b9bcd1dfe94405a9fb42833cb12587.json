@@ -1,0 +1,48 @@
+{
+  "job": "decision-bf16-preserved-59117-512-q8",
+  "allocator": {
+    "cache_bytes": 67108864
+  },
+  "stage": "eval",
+  "dispatch": 1796515121.751035,
+  "pid": 14302,
+  "process_start": 1796515070.000365,
+  "initial_process_disk_io": {
+    "read": 0,
+    "written": 143360
+  },
+  "initial": {
+    "pressure": 1,
+    "available": 8319205376,
+    "swap": 1485832192,
+    "free": 150498197504,
+    "active": 10,
+    "peak": 0
+  },
+  "status": "stopped",
+  "seconds": 9.125085500010755,
+  "budget_group": "decision-distillation-eval",
+  "additional_budget": "decision-training-precision",
+  "last": {
+    "pressure": 1,
+    "available": 7423819776,
+    "swap": 1485832192,
+    "free": 150497587200,
+    "active": 1523469006,
+    "peak": 2634152750
+  },
+  "observed_seconds": 5.043395540997153,
+  "reason": "DevelopmentLimit(\"Native development limit: {'pressure': 1, 'available': 7423819776, 'swap': 1485832192, 'free': 150497587200, 'active': 1523469006, 'peak': 2634152750}; remaining worker seconds -0.06\")",
+  "final": {
+    "pressure": 1,
+    "available": 7423787008,
+    "swap": 1485832192,
+    "free": 150497587200,
+    "active": 1523469006,
+    "peak": 2634152750
+  },
+  "final_process_disk_io": {
+    "read": 4096,
+    "written": 151552
+  }
+}
