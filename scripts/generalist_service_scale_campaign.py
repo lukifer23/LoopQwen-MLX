@@ -1,14 +1,17 @@
 """Fit, restore, and evaluate each large-corpus native reader before starting its sibling."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
+
+import numpy as np
 
 from loopqwen.io import digest, read, save
 from scripts.generalist_calculator_results import FOLDER as EXHIBITS
 from scripts.generalist_calculator_results import paired
 from scripts.generalist_campaign import commands
 from scripts.generalist_decision_results import effect
+from scripts.generalist_delivery_fit import positions
 from scripts.generalist_fit import RELEASE
 from scripts.generalist_operand_campaign import LONG, delivered
 from scripts.generalist_operand_results import NUMERIC, flags, paired_sources
@@ -33,7 +36,11 @@ def grade_arm(arm, run, grade):
     if not (OUT / "content/development" / LONG / (arm + ".json")).exists():
         grade(arm, "thinking-long")
         delivered(arm, run)
-        for ctrl in ("base", PARENT):
+    for ctrl in ("base", PARENT):
+        suffix = "" if ctrl == "base" else "-vs-" + ctrl
+        if not (
+            OUT / "comparison/development" / LONG / (arm + suffix + ".json")
+        ).exists():
             run("compare", arm, "development", "--protocol", LONG, "--control", ctrl)
     for split, phase, folder in (
         ("calculator-exhibits", "exhibits", "exhibits"),
@@ -44,27 +51,67 @@ def grade_arm(arm, run, grade):
             run("calculator_results", phase, "--arm", arm)
 
 
-def arm_receipt(arm):
-    result = FOLDER / (arm + ".json")
+def fitted(arm):
     _, mode, seed, _, _ = arm.split("-")
-    stats = {}
     tag = arm.removesuffix("-q8")
     rr = schedule(mode, int(seed))
-    expo = Counter()
+    family = defaultdict(Counter)
+    durations = []
+    enrolled = digest(PIN)
     for end in range(64, 6145, 64):
         p = FOLDER / "fit" / (tag.removesuffix("-6144") + f"-{end}.json")
         batch = read(p)
-        for r, step in zip(rr[end - 64 : end], batch["records"], strict=True):
-            if (r["source"], r["family"], len(r["compact"]) + len(r["a"]) - 1) != (
+        if batch["identity"]["enrollment"] != enrolled or batch["updates"] != end:
+            raise ValueError(p)
+        for i, (r, step) in enumerate(
+            zip(rr[end - 64 : end], batch["records"], strict=True), end - 63
+        ):
+            if (
+                i,
+                r["source"],
+                r["family"],
+                len(r["compact"]) + len(r["a"]) - 1,
+                len(positions(r)),
+            ) != (
+                step["step"],
                 step["source"],
                 step["family"],
                 step["shifted"],
+                step["targets"],
             ):
                 raise ValueError(p)
-            expo.update(updates=1, shifted=step["shifted"], targets=step["targets"])
+            family[r["family"]].update(
+                updates=1, shifted=step["shifted"], targets=step["targets"]
+            )
+            durations.append(step["seconds"])
+    expo = sum(family.values(), Counter())
+    charges = [
+        r
+        for p in (FOLDER / "charges").glob("*.json")
+        if (r := read(p))["job"] in {tag, tag.removesuffix("-6144") + "-64"}
+    ]
+    if not charges or any(r["status"] == "running" for r in charges):
+        raise ValueError("Unsettled optimizer worker")
     restore = read(OUT / "verified-resume" / (tag + ".json"))
     if [g["optimizer_step"] for g in restore["generations"]] != [6144, 6080]:
         raise ValueError("Missing live optimizer horizon")
+    return {
+        "weights": restore["release"],
+        "sums": expo,
+        "families": family,
+        "optimizer_seconds": batch["seconds"],
+        "worker_seconds": sum(r["seconds"] for r in charges),
+        "step_seconds_median_p95": np.quantile(durations, [0.5, 0.95]).tolist(),
+        "targets_per_optimizer_second": expo["targets"] / batch["seconds"],
+        "peak_mlx_bytes": max(r["final"]["peak"] for r in charges),
+        "storage": read(OUT / "storage" / (tag + ".json"))["totals"],
+        "verified_resume": digest(OUT / "verified-resume" / (tag + ".json")),
+    }
+
+
+def arm_receipt(arm):
+    result = FOLDER / (arm + ".json")
+    stats = {}
     for a in (arm, "base", PARENT):
         all_scores = read(OUT / "scores/development" / LONG / "batch-8" / (a + ".json"))
         retention = read(OUT / "retention" / (a + ".json"))
@@ -94,9 +141,7 @@ def arm_receipt(arm):
         {
             "enrollment": digest(PIN),
             "arm": arm,
-            "weights": restore["release"],
-            "optimizer_seconds": batch["seconds"],
-            "sums": expo,
+            **read(FOLDER / (arm + "-fit.json")),
             "gates": gates,
             "content": broad,
             "strict": paired_sources([(a, base)], "exact"),
@@ -112,7 +157,6 @@ def arm_receipt(arm):
             },
             "retention": retain,
             "service": stats,
-            "verified_resume": digest(OUT / "verified-resume" / (tag + ".json")),
         },
     )
     print(arm, broad["candidate"], broad["control"], gates, flush=True)
@@ -145,6 +189,25 @@ def matched():
             "numerical": paired_sources([(cs, hs)], "exact", NUMERIC),
         }
     if set(complete) == set(ARMS):
+        base = flags("base", LONG)
+        pairs = [
+            (
+                flags(f"scale-compact-{s}-6144-q8", LONG),
+                flags(f"scale-full-{s}-6144-q8", LONG),
+            )
+            for s in SEEDS
+        ]
+        result["pooled_at_fixed_orders"] = {
+            "story_and_instructions": paired_sources(
+                pairs, "content", ("story-comprehension", "instruction-following")
+            ),
+            "all_ordinary": paired_sources(pairs, "content"),
+            "numerical": paired_sources(pairs, "exact", NUMERIC),
+            "content_vs_base": {
+                m: paired_sources([(p[i], base) for p in pairs], "content")
+                for i, m in enumerate(MODES)
+            },
+        }
         result["whole_model_pass"] = {
             m: all(
                 all(read(FOLDER / (f"scale-{m}-{s}-6144-q8.json"))["gates"].values())
@@ -171,6 +234,7 @@ def run_one(arm):
         run("service_scale_fit", mode, "--seed", seed)
     run("recovery", tag)
     run("lineage_storage", tag)
+    save(FOLDER / (arm + "-fit.json"), fitted(arm))
     grade_arm(arm, run, grade)
     arm_receipt(arm)
     matched()
