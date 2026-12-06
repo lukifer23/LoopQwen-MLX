@@ -134,6 +134,7 @@ def run(arm, split, width=8, protocol="thinking"):
             "calculator-exhibits",
             "calculator-tatqa",
             "calendar-handoff",
+            "operand-visit",
             "delivery-pairs",
             "service-forks",
             "report-context",
@@ -169,6 +170,13 @@ def run(arm, split, width=8, protocol="thinking"):
             if cross_pin["design"] != digest(crossing.DESIGN) or cross_pin["arm"] != arm:
                 raise ValueError("Different trained reader prompt crossing")
             group_budget = crossing.LIMIT
+    elif split == "operand-visit":
+        from scripts.generalist_operand_data import EVAL
+        from scripts.generalist_operand_visit import READERS
+
+        if arm not in READERS or width != 8 or protocol != "thinking-long" or pin["design"] != digest(ROOT / "operand-visit.md"):
+            raise ValueError("Different frozen within-checkpoint visit diagnostic")
+        group_budget, additional_budget = EVAL, ("operand-visit-eval", 90)
     elif split == "calendar-handoff":
         from scripts.generalist_calendar_handoff import DESIGN, READERS, WORLDS
         from scripts.generalist_operand_data import EVAL
@@ -554,6 +562,7 @@ if __name__ == "__main__":
             "service-forks",
             "report-context",
             "calendar-handoff",
+            "operand-visit",
             "publisher-service",
             "publisher-scalar-service",
             "publisher-calculator-contract",
