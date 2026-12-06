@@ -150,9 +150,17 @@ def run(arm, split, width=8, protocol="thinking"):
         raise ValueError("cohort changed")
     rows = read(path)
     root = OUT / "generation" / split / protocol / f"batch-{width}" / arm
+    ledger, limits = OUT, BUDGET
     group_budget = None
     additional_budget = None
-    if teaching:
+    if arm == "base-q8" and (split, protocol) in {
+        ("development", "thinking-long"), ("calculator-exhibits", "thinking"),
+        ("calculator-tatqa", "thinking"),
+    }:
+        from scripts.generalist_service_precision import allowance
+
+        ledger, limits, group_budget = allowance(split, protocol, width)
+    elif teaching:
         if pin["design"] != digest(proposals.DESIGN):
             raise ValueError("Training proposal design changed")
         group_budget = proposals.BUDGET
@@ -396,8 +404,8 @@ def run(arm, split, width=8, protocol="thinking"):
         worker(
             "fit" if teaching else "eval",
             f"generate-{arm}-{split}-{protocol}-b{width}",
-            root=OUT,
-            budgets=BUDGET,
+            root=ledger,
+            budgets=limits,
             group_budget=group_budget,
             additional_budget=additional_budget,
         ) as guard,

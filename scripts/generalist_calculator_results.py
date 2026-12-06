@@ -561,7 +561,7 @@ if __name__ == "__main__":
     from scripts.generalist_prose_repair import ARM as repaired
     from scripts.generalist_rehearsal_visits import ONCE
 
-    cli.add_argument("--arm", choices=(*ACTORS, *anchored, repeated, *ONCE, *filing_arms, dose, repaired, *nonfiction.values(), *preserved, *operand, *scaled))
+    cli.add_argument("--arm", choices=(*ACTORS, "base-q8", *anchored, repeated, *ONCE, *filing_arms, dose, repaired, *nonfiction.values(), *preserved, *operand, *scaled))
     a = cli.parse_args()
     if a.phase == "qualification":
         audit()
