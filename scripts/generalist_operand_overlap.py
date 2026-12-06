@@ -65,13 +65,13 @@ def audit():
     )
 
 
-def sensitivity():
+def lineage_results(readers):
     cases = read(DATA / "development.json")
     previous = read(OUT / "source-exposure.json")["splits"]["development"]
     keep, groups = retained_lineages(cases, previous)
     base = flags("base", LONG)
     arms = {}
-    for arm in ARMS:
+    for arm in readers:
         a = flags(arm, LONG)
         # macro_interval resamples independent groups in strata of family and then
         # weights families equally. A company appearing in two years gets one vote.
@@ -86,18 +86,39 @@ def sensitivity():
         )
         estimates = macro_interval(values, groups)
         arms[arm] = dict(zip(("strict", "content"), estimates, strict=True))
-    save(
-        FOLDER / "lineage-sensitivity.json",
-        {
-            "audit": digest(PIN),
-            "requests": len(keep),
-            "lineages": len(groups),
-            "vs_base": arms,
-        },
-    )
+    return {"requests": len(keep), "lineages": len(groups), "vs_base": arms}
+
+
+def sensitivity(scale=False):
+    if scale:
+        from scripts import generalist_service_scale_fit as study
+
+        fitted = [a for a in study.ARMS if (study.FOLDER / (a + ".json")).exists()]
+        if not fitted:
+            raise ValueError("No graded scaled reader")
+        save(
+            study.FOLDER / "lineage-sensitivity.json",
+            {
+                "enrollment": digest(study.PIN),
+                "source_screen": digest(OUT / "source-exposure.json"),
+                "scope": "Historical 208-request exposure screen. The two company-year duplicates each share their issuer vote. New prompt duplication and publisher split checks are recorded with the scaled training corpus.",
+                **lineage_results(fitted),
+            },
+        )
+    else:
+        save(
+            FOLDER / "lineage-sensitivity.json",
+            {"audit": digest(PIN), **lineage_results(ARMS)},
+        )
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("phase", choices=("audit", "score"))
-    audit() if cli.parse_args().phase == "audit" else sensitivity()
+    cli.add_argument(
+        "--scale",
+        action="store_true",
+        help="Score completed scaled readers on the same retained source lineages.",
+    )
+    args = cli.parse_args()
+    audit() if args.phase == "audit" else sensitivity(args.scale)
