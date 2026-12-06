@@ -20,11 +20,22 @@ from scripts.generalist_rehearsal_rebuild import (
 )
 
 
-def rebuild(*, scale=False):
+def rebuild(*, scale=False, modulation=False):
     folder = FOLDER
     arms = (*READERS, PARENT)
     calendars = [a for a in READERS if (DEST / (a + ".json")).exists()]
-    if scale:
+    if modulation:
+        from scripts.generalist_modulation_fit import ARMS
+        from scripts.generalist_modulation_fit import DEST as MODULATION
+        from scripts.generalist_service_precision import ARM as QUANTIZED_BASE
+        from scripts.generalist_service_scale_fit import PARENT as START
+
+        folder = MODULATION
+        arms = ("base", START, *ARMS)
+        if (OUT / "content/development" / LONG / (QUANTIZED_BASE + ".json")).exists():
+            arms += (QUANTIZED_BASE,)
+        calendars = []
+    elif scale:
         from scripts import generalist_service_scale_fit as study
 
         folder = study.FOLDER
@@ -48,7 +59,7 @@ def rebuild(*, scale=False):
         ),
         *(raw / a for a in arms),
         *(calendar / a for a in calendars),
-        *(OUT / "retention" / (a + ".json") for a in arms),
+        *(OUT / "retention" / (a + ".json") for a in arms if a != "base-q8"),
     ]
     sources = [DATA / "development.json", REQUESTS, PANEL, TAT_PUBLIC]
     if calendars:
@@ -58,7 +69,7 @@ def rebuild(*, scale=False):
     with scoring_tree(commit, inputs, sources, ifeval=True) as (checkout, run):
         for a in arms:
             checks[a + "/publishers"] = publisher_outcomes(checkout, run, a)
-            if a != "base":
+            if a not in ("base", "base-q8"):
                 run("retention_effects", a, "base")
                 p = OUT / "retention-effects" / (a + "-vs-base.json")
                 if read(checkout / p) != read(p):
@@ -103,5 +114,7 @@ def rebuild(*, scale=False):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--scale", action="store_true")
+    study = cli.add_mutually_exclusive_group()
+    study.add_argument("--scale", action="store_true")
+    study.add_argument("--modulation", action="store_true")
     rebuild(**vars(cli.parse_args()))
