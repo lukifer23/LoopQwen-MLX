@@ -1254,3 +1254,13 @@ Across 688 fresh generations, eight-bit Base completed 105/340 source jobs in 52
 ## Can the reader choose its learned update for each token?
 
 Two native extensions start at the same released eight-bit parent. The static reader learns fixed mixing among 16 existing low-rank directions at each of 66 projections. Its matched twin uses the current hidden row to scale those directions. Both train 16,896 FP32 values. On the two manually authored questions, the initial whole-vocabulary final-position logits matched the parent exactly and both generated NO and Cedar. Restoring the serialized evidence prefix independently for each question reproduced identical continuation logits between restores and the same generated answers as full replay. Changing the prefill boundary gave maximum absolute logit differences of 0.250 and 0.167. The first real school-program loss was 1.14327 in both models, with gradient norms of 0.11063 and 0.10464. The first static optimizer pack completed 64 updates and 2,507 target tokens in 15.17 synchronized seconds before restarting its worker. [Registered model and decision criteria](../research/diagnostics/generalist/rank-modulation.md) · [Native qualification](measurements/generalist/rank-modulation/qualification.json)
+
+The installed distribution also executed eight read-only queries on a temporary repository with real ordered merge parents, preserved the neighboring signal-book answer after an edit, and changed Ash's purchasing action from accept to decline while Birch continued to accept. The unknown departure question returned unsupported. The wheel shared 413,675,520 allocated bytes of already-installed files through hard links, and had 2,244,608 APFS-private bytes in exclusive files immediately after installation. [Installed operation results](measurements/generalist/rank-modulation/installed-operations.json) · [Wheel and dependency identities](measurements/generalist/rank-modulation/install.json) · [Disk accounting](measurements/generalist/rank-modulation/installation-storage.json)
+
+```sh
+.venv/bin/python -m scripts.generalist_document_install --manifest docs/measurements/generalist/rank-modulation/install.json
+.venv/bin/python -m scripts.procedure_demo --binary outputs/reader-4e5e863e673074b4/env/bin/loopqwen --output outputs/rank-runtime-operations.json
+.venv/bin/python -m scripts.generalist_modulation_campaign run
+```
+
+The campaign command resumes existing optimizer packs. A complete inference release uses the saved matrix delta, its SHA-pinned ordinary-anchor sibling in the same directory, and the shared Base checkpoint. Fresh training workers additionally restore AdamW state and the enrolled example cursor.
