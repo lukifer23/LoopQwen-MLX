@@ -48,6 +48,7 @@ def report():
             rows[a] = {
                 "content": content,
                 "strict": strict,
+                "completed_content": paired_sources([(ra, base)], "finished_content"),
                 "numeric_vs_hard": numerical,
                 "long_seconds": expense,
                 "prose": measurements,

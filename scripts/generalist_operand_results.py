@@ -136,6 +136,9 @@ def flags(arm, protocol):
             "group": r["group"],
             "exact": bool(r["primary"]),
             "content": bool(screen.get(r["id"], r.get("strict_checker", False))),
+            "finished_content": bool(
+                not r["capped"] and screen.get(r["id"], r.get("strict_checker", False))
+            ),
         }
         for r in exact
     }
